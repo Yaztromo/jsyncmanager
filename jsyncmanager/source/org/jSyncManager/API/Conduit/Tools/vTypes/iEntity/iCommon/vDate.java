@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.2 2004/09/03 05:29:49 dingodave Exp $
+// $Id: vDate.java,v 1.3 2004/09/03 23:31:06 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 05:29:49 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 23:31:06 $.
+ * @version $Revision: 1.3 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -140,7 +140,7 @@ public class vDate extends vProperty {
    
 // --------------------------------------------------------------------------
 
-   /** Create String containing formatted version of vvDate for iCalendar output.
+   /** Create String containing formatted version of vDate for iCalendar output.
     * @return Value of formatted vDate String
     */
    public String format() {
