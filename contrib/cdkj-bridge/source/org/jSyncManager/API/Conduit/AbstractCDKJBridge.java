@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractCDKJBridge.java,v 1.2 2004/05/06 03:24:23 yaztromo Exp $
+// $Id: AbstractCDKJBridge.java,v 1.3 2004/05/06 03:28:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -46,12 +46,13 @@ import java.awt.event.*;
   * specification, and those conduits written to Palm's CDK-Java 
   * specification.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 03:24:23 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 03:28:49 $.
+  * @version $Revision: 1.3 $
   */
 
 public abstract class AbstractCDKJBridge extends AbstractConduit implements ActionListener {
    private transient palm.conduit.Conduit cdkjConduit=null;
+   private transient ResourceBundle cdkjResources=null;
 
 // ==========================================================================
 
@@ -178,7 +179,7 @@ public final void startSync(ConduitHandler conduitHandler, DLPUserInfo user) thr
    DLPBlock tempBlock;
    byte dbID;
 
-   conduitHandler.setStatus(getConduitResourceBundle().getString("conduit.bridge.running")+" "+getConduitName());
+   conduitHandler.setStatus(getCDKJBridgeResourceBundle().getString("conduit.bridge.running")+" "+getConduitName());
    
    try {
       SyncManager.setConduitHandler(conduitHandler);
@@ -243,7 +244,7 @@ public final void startSync(ConduitHandler conduitHandler, DLPUserInfo user) thr
   */
 protected JPanel constructConfigPanel() {
    JPanel ret = new JPanel();
-   JButton btn=new JButton(getConduitResourceBundle().getString("conduit.bridge.buttontitle"));
+   JButton btn=new JButton(getCDKJBridgeResourceBundle().getString("conduit.bridge.buttontitle"));
    btn.addActionListener(this);
    ret.add(btn, BorderLayout.CENTER);
    return ret;
@@ -251,11 +252,12 @@ protected JPanel constructConfigPanel() {
 
 // --------------------------------------------------------------------------
 
-/** Retreives the name of this jConduits resource bundle.
-  * @return the name of this jConduits resource bundle.
+/** Retreives the name of this jConduits core resource bundle.
+  * @return the name of this jConduits core resource bundle.
   */
-protected final String getResourceBundleName() {
-   return "org.jSyncManager.API.Conduit.Resources.Text.AbstractCDKJBridgeResources";
+private final String getCDKJBridgeResourceBundle() {
+   if (cdkjResources==null) cdkjResources=ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Resources.Text.AbstractCDKJBridgeResources");
+   return cdkjResources;
 } // end-method
 
 // ==========================================================================
