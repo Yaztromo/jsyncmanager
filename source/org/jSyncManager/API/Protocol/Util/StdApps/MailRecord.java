@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.16 2003/03/24 04:19:37 yaztromo Exp $
+// $Id: MailRecord.java,v 1.17 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/24 04:19:37 $.
-  * @version $Revision: 1.16 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.17 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -77,8 +77,7 @@ public class MailRecord extends DLPRecord {
 
 // ==========================================================================
 
-/**
-  *
+/** MailRecord default constructor.
   */
 public MailRecord() {
    super();
@@ -86,8 +85,7 @@ public MailRecord() {
 
 // --------------------------------------------------------------------------
 
-/**
-  *
+/** MailRecord constructor with given DLPRecord.
   * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
   */
 
@@ -103,7 +101,9 @@ public MailRecord(DLPRecord record) {
 
 // ==========================================================================
 
-
+/** Set the MailRecord information from the given MailRecord.
+ * @param record MailRecord.
+ */
 public void setRecord(MailRecord record) {
 	this.recordID=record.getRecordID();
 	this.index=record.getIndex();
@@ -116,8 +116,8 @@ public void setRecord(MailRecord record) {
 
 // --------------------------------------------------------------------------
 
-/**
-  */
+/** Parse the data fields.
+ */
 protected void parseFields() {
    int i=0;int j;
 
@@ -167,6 +167,8 @@ protected void parseFields() {
 
 // --------------------------------------------------------------------------
 
+/** Generate the raw data block from the existing fields.
+ */
 protected synchronized void generateData() {
    // Calculate the new size for the record
    int size=14;                // Date, Time, and Flags, plus the null terminations for the char array fields.
@@ -264,7 +266,11 @@ protected synchronized void generateData() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Parse the input byte array into a String value, given the offset <code>i</code>.
+ * @param array byte[] value.
+ * @param i int value of the offset.
+ * @return String.
+ */
 private String parseString(byte[] array, int i) {
    int j=0, k=i, m=0;
 
@@ -283,163 +289,239 @@ private String parseString(byte[] array, int i) {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the message time value as a Calendar object.
+ * @return Calendar.
+ */
 public Calendar getTime() {
    return messageTime;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the Subject value.
+ * @return String.
+ */
 public String getSubject() {
    return subject;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the From address value.
+ * @return String.
+ */
 public String getFrom() {
    return from;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the To address value.
+ * @return String.
+ */
 public String getTo() {
    return to;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the CC address value.
+ * @return String.
+ */
 public String getCC() {
    return cc;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the BCC address value.
+ * @return String.
+ */
 public String getBCC() {
    return bcc;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the ReplyTo address value.
+ * @return String.
+ */
 public String getReplyTo() {
    return replyTo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the SentTo address value.
+ * @return String.
+ */
 public String getSentTo() {
    return sentTo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the message body value.
+ * @return String.
+ */
 public String getMessageBody() {
    return body;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the flags values.
+ * @return byte.
+ */
 public byte getFlags() {
    return flags;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the time value from a Calendar object.
+ * @return s Calendar value.
+ */
 public void setTime(Calendar s) {
    messageTime = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the subject value from a String object.
+ * @return s String value.
+ */
 public void setSubject(String s) {
    subject = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the From value from a String object.
+ * @return s String value.
+ */
 public void setFrom(String s) {
    from = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the To value from a String object.
+ * @return s String value.
+ */
 public void setTo(String s) {
    to = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the CC value from a String object.
+ * @return s String value.
+ */
 public void setCC(String s) {
    cc = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the BCC value from a String object.
+ * @return s String value.
+ */
 public void setBCC(String s) {
    bcc = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the ReplyTo value from a String object.
+ * @return s String value.
+ */
 public void setReplyTo(String s) {
    replyTo = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the SentTo value from a String object.
+ * @return s String value.
+ */
 public void setSentTo(String s) {
    sentTo = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the message body value from a String object.
+ * @return s String value.
+ */
 public void setMessageBody(String s) {
    body = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the message flag values from a byte value.
+ * @return newflags byte value.
+ */
 public void setFlags(byte newflags) {
    flags = newflags;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the read message flag.
+ * @return boolean.
+ */
 public boolean getReadFlag() {
    return ((flags & READ_FLAG) >> READ_FLAG_ROTATE) == 1;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the signature message flag.
+ * @return boolean.
+ */
 public boolean getSignatureFlag() {
    return ((flags & SIGNATURE_FLAG) >> SIGNATURE_FLAG_ROTATE) == 1;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the Confirm Read message flag.
+ * @return boolean.
+ */
 public boolean getConfirmReadFlag() {
    return ((flags & CONFIRM_READ_FLAG) >> CONFIRM_READ_FLAG_ROTATE) == 1;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the Confirm Delivery message flag.
+ * @return boolean.
+ */
 public boolean getConfirmDeliveryFlag() {
    return ((flags & CONFIRM_DELIVERY_FLAG) >> CONFIRM_DELIVERY_FLAG_ROTATE) == 1;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the message Priority value.
+ * @return int.
+ */
 public int getPriority() {
    return (flags & PRIORITY_FLAG) >> PRIORITY_FLAG_ROTATE;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the addressing message flag.
+ * @return int.
+ */
 public int getAddressing() {
    return (flags & ADDRESSING_FLAG) >> ADDRESSING_FLAG_ROTATE;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the read message flag.
+ * @param b boolean.
+ */
 public void setReadFlag(boolean b) {
    if (b) flags|=READ_FLAG;
    else flags&=(256-READ_FLAG);
@@ -447,6 +529,9 @@ public void setReadFlag(boolean b) {
 
 // --------------------------------------------------------------------------
 
+/** Set the signature message flag.
+ * @param b boolean.
+ */
 public void setSignatureFlag(boolean b) {
    if (b) flags |= SIGNATURE_FLAG;
    else flags &= (256 - SIGNATURE_FLAG);
@@ -454,6 +539,9 @@ public void setSignatureFlag(boolean b) {
 
 // --------------------------------------------------------------------------
 
+/** Set the confirm read message flag.
+ * @param b boolean.
+ */
 public void setConfirmReadFlag(boolean b) {
    if (b) flags |= CONFIRM_READ_FLAG;
    else flags &= (256 - CONFIRM_READ_FLAG);
@@ -461,6 +549,9 @@ public void setConfirmReadFlag(boolean b) {
 
 // --------------------------------------------------------------------------
 
+/** Set the confirm delivary message flag.
+ * @param b boolean.
+ */
 public void setConfirmDeliveryFlag(boolean b) {
    if (b) flags |= CONFIRM_DELIVERY_FLAG;
    else flags &= (256 - CONFIRM_DELIVERY_FLAG);
@@ -468,6 +559,10 @@ public void setConfirmDeliveryFlag(boolean b) {
 
 // --------------------------------------------------------------------------
 
+/** Set the message priority from an int value.
+ * @param priority int.
+ * @throws IndexOutOfBoundsException.
+ */
 public void setPriority(int priority) throws IndexOutOfBoundsException {
    if (priority <0 || priority > 2) throw new IndexOutOfBoundsException("Value "+priority+" is either less than 0 or greater than 2.");
    if (priority==PRIORITY_HIGH) flags &= (256-PRIORITY_FLAG);  // Clear the flags
@@ -480,6 +575,10 @@ public void setPriority(int priority) throws IndexOutOfBoundsException {
 
 // --------------------------------------------------------------------------
 
+/** Set the addressing message value from an int value.
+ * @param addressing int.
+ * @throws IndexOutOfBoundsException.
+ */
 public void setAddressing(int addressing) throws IndexOutOfBoundsException {
    if (addressing <0 || addressing > 2) throw new IndexOutOfBoundsException("Value "+addressing+" is either less than 0 or greater than 2.");
    if (addressing==ADDRESSING_SENT_TO) flags &= (256-ADDRESSING_FLAG);  // Clear the flags
@@ -491,7 +590,9 @@ public void setAddressing(int addressing) throws IndexOutOfBoundsException {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return a String representation of this MailRecord.
+ * @return String.
+ */
 public String toString() {
    StringBuffer sb=new StringBuffer();
    int i;

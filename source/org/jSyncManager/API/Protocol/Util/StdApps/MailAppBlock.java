@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 1.5 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: MailAppBlock.java,v 1.6 2003/04/16 04:56:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,11 +30,10 @@ import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
 
-/**
-  * 
+/** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
+  * @version $Revision: 1.6 $
   */
 
 public class MailAppBlock extends DLPBlock {
@@ -54,7 +53,7 @@ public class MailAppBlock extends DLPBlock {
 // ==========================================================================
 
 /**
-  * MailAppBlock constructor comment.
+  * MailAppBlock default constructor.
   */
 
 public MailAppBlock() {
@@ -63,8 +62,7 @@ public MailAppBlock() {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
+/** MailAppBlock constructor from a DLPBlock value.
   * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
   */
 public MailAppBlock(DLPBlock block) {
@@ -75,9 +73,8 @@ public MailAppBlock(DLPBlock block) {
 
 // ==========================================================================
 
-/**
-  * 
-  */
+/** Generate the raw data block from the existing fields.
+ */
 protected void generateData() {
 	// Determine the size of the data array
 	int size=0, i=0;
@@ -145,10 +142,9 @@ protected void generateData() {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @return byte[]
-  */
+/** Generate and return the data block.
+ * @return byte[]
+ */
 public byte[] getData() {
 	generateData();
 	return data;
@@ -156,9 +152,8 @@ public byte[] getData() {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  */
+/** Parse the data fields.
+ */
 protected void parseFields() {
 	// Convert from a byte array to an AddressAppBlock object.
 	char renamedCatsBitmap;
@@ -215,72 +210,103 @@ protected void parseFields() {
 
 // --------------------------------------------------------------------------
 
+/** Return the number of categories.
+ * @return int
+ */
 public int getNumCategories() {
    return numCategories;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the sort order for the data records.
+ * @return byte Sort order.
+ */
 public byte getSortOrder() {
    return sortOrder;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the sort order of this application block.
+ * @param byte0 byte representation of the sort order.
+ */
 public void setSortOrder(byte b) {
    sortOrder=b;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the last unique ID.
+ * @return byte Last unique ID.
+ */
 public byte getLastUniqueID() {
    return lastUniqueID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the last unique ID value.
+ * @param b byte value of last unique ID.
+ */
 public void setLastUniqueID(byte b) {
    lastUniqueID=b;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return an array of the category info blocks.
+ * @return CategoryInfo[]
+ */
 public CategoryInfo[] getCategories() {
    return categories;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the designator for Whether the app info has changed and needs to be refreshed.
+ * @return char Dirty App info indicator.
+ */
 public char getDirtyAppInfo() {
    return dirtyAppInfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the designator for Whether the app info has changed and needs to be refreshed.
+ * @param char Dirty App info indicator.
+ */
 public void setDirtyAppInfo(char c) {
    dirtyAppInfo=c;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the signature offset.
+ * @return char Signature offset.
+ */
 public char getSignatureOffset() {
    return signatureOffset;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the signature offset.
+ * @param char Signature offset.
+ */
 public void setSignatureOffset(char c) {
    signatureOffset=c;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the unsent message indicator value.
+ * @return long Unsent message indicator value.
+ */
 public long getUnsentMessage() {
    return unsentMessage;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the unsent message indicator value.
+ * @param long Unsent message indicator value.
+ */
 public void setUnsentMessage(long l) {
    unsentMessage=l;
 } // end-method
