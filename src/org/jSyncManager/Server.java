@@ -414,7 +414,6 @@ public Boolean stopServer(String password) throws java.rmi.RemoteException {
 		try {
 			synchronizers[i].stopSync();
 			threads[i].interrupt();
-			threads[i].stop();
 		} catch (Exception e) {}
 	}
 	System.out.println("Done!");
