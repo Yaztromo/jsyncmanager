@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.1.1.1 2002/11/27 17:28:18 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 1.2 2002/12/12 12:54:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import java.util.Calendar;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:18 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:09 $.
+  * @version $Revision: 1.2 $
   */
 
 public class ToDoListRecord extends DLPRecord {
@@ -197,10 +197,7 @@ public String getDTD(int indent, boolean needHeader) {
 	xmlstr += getIndent(indent + 2) + "<!ELEMENT hour (#PCDATA)>\n";
 	xmlstr += getIndent(indent + 2) + "<!ELEMENT minute (#PCDATA)>\n";
 	xmlstr += getIndent(indent + 2) + "<!ELEMENT second (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 2) + "<!ELEMENT timezone (direction, tzhours, tzminutes)>\n";
-	xmlstr += getIndent(indent + 3) + "<!ELEMENT direction (plus|minus)>\n";
-	xmlstr += getIndent(indent + 3) + "<!ELEMENT tzhours (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 3) + "<!ELEMENT tzminutes (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT timezone (#PCDATA)>\n";
 	xmlstr += getIndent(indent + 1) + "<!ELEMENT priority (#PCDATA)>\n";
 	xmlstr += getIndent(indent + 1) + "<!ELEMENT description (#PCDATA)>\n";
 	xmlstr += getIndent(indent + 1) + "<!ELEMENT note (#PCDATA)>\n";
@@ -216,7 +213,7 @@ public String getXML(int indent)
 {
 	String xmlstr = new String();
 	
-	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "<jSyncManagerToDoListRecord>\n";
 	
 	xmlstr += super.getXML(indent + 1);
 
@@ -226,7 +223,7 @@ public String getXML(int indent)
 	xmlstr += getIndent(indent + 1) + "<priority>" + getPriority() + "</priority>\n";
 	xmlstr += getIndent(indent + 1) + "<description>" + getDescription() + "</description>\n";
 	xmlstr += getIndent(indent + 1) + "<note>" + getNote() + "</note>\n";
-	xmlstr += getIndent(indent) + "</jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "</jSyncManagerToDoListRecord>\n";
 	
 	return xmlstr;
 }
@@ -245,13 +242,7 @@ protected String getDateXML(int indent, Calendar newdate)
 	tmpstr += getIndent(indent + 1) + "<minute>" + newdate.get(Calendar.MINUTE) + "</minute>\n";
 	tmpstr += getIndent(indent + 1) + "<second>" + newdate.get(Calendar.SECOND) + "</second>\n";
 	tmpstr += getIndent(indent + 1) + "<timezone>\n";
-
-	// parse timezone
-	String tmptz = newdate.getTimeZone().getID();
-
-	tmpstr += getIndent(indent + 2) + "<direction>" + tmptz.substring(3,4) + "</direction>\n";
-	tmpstr += getIndent(indent + 2) + "<tzhours>" + tmptz.substring(4,6) + "</tzhours>\n";
-	tmpstr += getIndent(indent + 2) + "<tzminutes>" + tmptz.substring(7) + "</tzminutes>\n";
+	tmpstr += getIndent(indent + 2) + newdate.getTimeZone().getDisplayName() + "\n";
 	tmpstr += getIndent(indent + 1) + "</timezone>\n";
 	tmpstr += getIndent(indent) + "</Date>\n";
 
