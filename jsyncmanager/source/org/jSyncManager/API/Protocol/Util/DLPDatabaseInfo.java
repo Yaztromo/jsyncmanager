@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 3.7 2004/07/28 08:40:50 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 3.8 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,30 +35,30 @@ import java.io.Serializable;
 /** A class to store information on a handheld database.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/28 08:40:50 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.8 $
   */
 public class DLPDatabaseInfo implements Serializable {
    /** A flag to denote that this database should be excluded from synchronization.    */
-	public static final byte EXCLUDE_FROM_SYNC = -128;
+   public static final byte EXCLUDE_FROM_SYNC = -128;
 
    /** A flag to denote that this database is RAM based.                               */
-	public static final byte RAM_BASED = 64;
+   public static final byte RAM_BASED = (byte)0x40;
 
    /** A value denoting an unknown database index.                                     */
-	public static final char UNKNOWN_DB_INDEX= '\uFFFF';
+   public static final char UNKNOWN_DB_INDEX= '\uFFFF';
 
-	private byte miscFlags=0;
-	private char databaseFlags=0;
-	private int type=0;
-	private int creator=0;
-	private int version=0;
-	private int modificationNumber=0;
-	private DLP_Date creationTime=null;
-	private DLP_Date backupTime=null;
-	private DLP_Date modificationTime=null;
-	private String name=null;
-	private char databaseIndex=0;
+   private byte miscFlags=0;
+   private char databaseFlags=0;
+   private int type=0;
+   private int creator=0;
+   private int version=0;
+   private int modificationNumber=0;
+   private DLP_Date creationTime=null;
+   private DLP_Date backupTime=null;
+   private DLP_Date modificationTime=null;
+   private String name=null;
+   private char databaseIndex=0;
 
    private static final long serialVersionUID = 9154021653478283089L;
 
@@ -77,43 +77,43 @@ DLPDatabaseInfo() {
  * @throws DLPFunctionCallException if a parsing error occurs.
  */
 public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
-	int i = 0;
+   int i = 0;
 
-	try {
-		int j = UnsignedByte.intValue(dbInfoData[i++]);
-		if((dbInfoData.length < j) | (j > dbInfoData.length + 1)) throw new DLPFunctionCallException("DB Info record size mismatch!", DLPFunctionCallException.NO_DLP_ERROR);
-		setMiscFlags(dbInfoData[i++]);
-		setDatabaseFlags(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
-		setType(UnsignedByte.unsignedBytes2Int(dbInfoData[i++], dbInfoData[i++], dbInfoData[i++], dbInfoData[i++]));
-		setCreator(UnsignedByte.unsignedBytes2Int(dbInfoData[i++], dbInfoData[i++], dbInfoData[i++], dbInfoData[i++]));
-		setVersion(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
-		setModificationNumber(UnsignedByte.unsignedBytes2Int(dbInfoData[i++], dbInfoData[i++], dbInfoData[i++], dbInfoData[i++]));
-		byte nameArray[] = new byte[8];
-		System.arraycopy(dbInfoData, i, nameArray, 0, 8);
-		i+=8;
-		
-		setCreationTime(new DLP_Date(nameArray));
-		System.arraycopy(dbInfoData, i, nameArray, 0, 8);
-		i+=8;
-		
-		setModificationTime(new DLP_Date(nameArray));
-		System.arraycopy(dbInfoData, i, nameArray, 0, 8);
-		i+=8;
+   try {
+      int j = UnsignedByte.intValue(dbInfoData[i++]);
+      if((dbInfoData.length < j) | (j > dbInfoData.length + 1)) throw new DLPFunctionCallException("DB Info record size mismatch!", DLPFunctionCallException.NO_DLP_ERROR);
+      setMiscFlags(dbInfoData[i++]);
+      setDatabaseFlags(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
+      setType(UnsignedByte.unsignedBytes2Int(dbInfoData[i++], dbInfoData[i++], dbInfoData[i++], dbInfoData[i++]));
+      setCreator(UnsignedByte.unsignedBytes2Int(dbInfoData[i++], dbInfoData[i++], dbInfoData[i++], dbInfoData[i++]));
+      setVersion(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
+      setModificationNumber(UnsignedByte.unsignedBytes2Int(dbInfoData[i++], dbInfoData[i++], dbInfoData[i++], dbInfoData[i++]));
+      byte nameArray[] = new byte[8];
+      System.arraycopy(dbInfoData, i, nameArray, 0, 8);
+      i+=8;
+      
+      setCreationTime(new DLP_Date(nameArray));
+      System.arraycopy(dbInfoData, i, nameArray, 0, 8);
+      i+=8;
+      
+      setModificationTime(new DLP_Date(nameArray));
+      System.arraycopy(dbInfoData, i, nameArray, 0, 8);
+      i+=8;
 
-		setBackupTime(new DLP_Date(nameArray));
-		setDatabaseIndex(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
+      setBackupTime(new DLP_Date(nameArray));
+      setDatabaseIndex(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
 
       int k=0;
       for (int n=i;dbInfoData[n++]!=0;k++);
 
-		nameArray = new byte[k];
-		System.arraycopy(dbInfoData, i, nameArray, 0, nameArray.length);
-		i+=nameArray.length;
+      nameArray = new byte[k];
+      System.arraycopy(dbInfoData, i, nameArray, 0, nameArray.length);
+      i+=nameArray.length;
 
-		setName(new String(nameArray));
-	} catch(Throwable throwable) {
-		throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
-	}
+      setName(new String(nameArray));
+   } catch(Throwable throwable) {
+      throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
+   }
 } // end-constructor
 
 // ==========================================================================
@@ -123,7 +123,7 @@ public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
  * @return boolean.
  */
 public boolean checkDatabaseFlag(char c) {
-	return (databaseFlags & c) != 0;
+   return (databaseFlags & c) != 0;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -133,7 +133,7 @@ public boolean checkDatabaseFlag(char c) {
  * @return boolean.
  */
 public boolean checkMiscFlag(byte byte0) {
-	return (miscFlags & byte0) != 0;
+   return (miscFlags & byte0) != 0;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -142,7 +142,7 @@ public boolean checkMiscFlag(byte byte0) {
  * @return DLP_Date.
  */
 public DLP_Date getBackupTime() {
-	return backupTime;
+   return backupTime;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -151,7 +151,7 @@ public DLP_Date getBackupTime() {
  * @return DLP_Date.
  */
 public DLP_Date getCreationTime() {
-	return creationTime;
+   return creationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -160,7 +160,7 @@ public DLP_Date getCreationTime() {
  * @return int.
  */
 public int getCreator() {
-	return creator;
+   return creator;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -169,10 +169,10 @@ public int getCreator() {
  * @return java.lang.String.
  */
 public String getCreatorID() {
-	byte data[] = new byte[4];
-	int i = 0;
+   byte data[] = new byte[4];
+   int i = 0;
    UnsignedByte.copyIntToByteArray(creator, data, 0);
-	return new String(data);
+   return new String(data);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -181,7 +181,7 @@ public String getCreatorID() {
  * @return char databaseFlags.
  */
 public char getDatabaseFlags() {
-	return databaseFlags;
+   return databaseFlags;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -190,7 +190,7 @@ public char getDatabaseFlags() {
  * @return char databaseIndex.
  */
 public char getDatabaseIndex() {
-	return databaseIndex;
+   return databaseIndex;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -199,7 +199,7 @@ public char getDatabaseIndex() {
  * @return byte miscFlags.
  */
 public byte getMiscFlags() {
-	return miscFlags;
+   return miscFlags;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -208,7 +208,7 @@ public byte getMiscFlags() {
  * @return int modificationNumber.
  */
 public int getModificationNumber() {
-	return modificationNumber;
+   return modificationNumber;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -217,7 +217,7 @@ public int getModificationNumber() {
  * @return DLP_Date modificationTime.
  */
 public DLP_Date getModificationTime() {
-	return modificationTime;
+   return modificationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -226,7 +226,7 @@ public DLP_Date getModificationTime() {
  * @return java.lang.String name.
  */
 public String getName() {
-	return name;
+   return name;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -235,7 +235,7 @@ public String getName() {
  * @return int type.
  */
 public int getType() {
-	return type;
+   return type;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -244,10 +244,10 @@ public int getType() {
  * @return java.lang.String type ID.
  */
 public String getTypeID() {
-	byte data[] = new byte[4];
-	int i = 0;
+   byte data[] = new byte[4];
+   int i = 0;
    UnsignedByte.copyIntToByteArray(type, data, 0);
-	return new String(data);
+   return new String(data);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -265,7 +265,7 @@ String getUniqueDBID() {
  * @return int version.
  */
 public int getVersion() {
-	return version;
+   return version;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -274,7 +274,7 @@ public int getVersion() {
  * @param dlp_date DLP_Date object.
  */
 void setBackupTime(DLP_Date dlp_date) {
-	backupTime = dlp_date;
+   backupTime = dlp_date;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -283,7 +283,7 @@ void setBackupTime(DLP_Date dlp_date) {
  * @param dlp_date DLP_Date object.
  */
 void setCreationTime(DLP_Date dlp_date) {
-	creationTime = dlp_date;
+   creationTime = dlp_date;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -292,7 +292,7 @@ void setCreationTime(DLP_Date dlp_date) {
  * @param i int value of new creator ID.
  */
 void setCreator(int i) {
-	creator = i;
+   creator = i;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -301,7 +301,7 @@ void setCreator(int i) {
  * @param c char value of database flags.
  */
 void setDatabaseFlags(char c) {
-	databaseFlags = c;
+   databaseFlags = c;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -310,7 +310,7 @@ void setDatabaseFlags(char c) {
  * @param c char value of new database index.
  */
 void setDatabaseIndex(char c) {
-	databaseIndex = c;
+   databaseIndex = c;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -319,7 +319,7 @@ void setDatabaseIndex(char c) {
  * @param flags byte value of misc flags.
  */
 void setMiscFlags(byte flags) {
-	miscFlags = flags;
+   miscFlags = flags;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -328,7 +328,7 @@ void setMiscFlags(byte flags) {
  * @param i int value of new modification number.
  */
 void setModificationNumber(int i) {
-	modificationNumber = i;
+   modificationNumber = i;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -337,7 +337,7 @@ void setModificationNumber(int i) {
  * @param dlp_date new DLP_Date modification time value.
  */
 void setModificationTime(DLP_Date dlp_date) {
-	modificationTime = dlp_date;
+   modificationTime = dlp_date;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -346,7 +346,7 @@ void setModificationTime(DLP_Date dlp_date) {
  * @param s String new name.
  */
 void setName(String s) {
-	name = s;
+   name = s;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -355,7 +355,7 @@ void setName(String s) {
  * @param i int new type value.
  */
 void setType(int i) {
-	type = i;
+   type = i;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -364,7 +364,7 @@ void setType(int i) {
  * @param i int new version value.
  */
 void setVersion(int i) {
-	version = i;
+   version = i;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -406,41 +406,42 @@ public boolean hasMiscFlag(byte testFlag) {
  * @return String.
  */
 public String toString() {
-	StringBuffer stringbuffer = new StringBuffer();
-	stringbuffer.append("  Database Flags:      ");
-	if(hasDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)) stringbuffer.append("RESOURCE_DATABASE ");
-	if(hasDatabaseFlag(DLPDatabase.READ_ONLY)) stringbuffer.append("READ_ONLY ");
-	if(hasDatabaseFlag(DLPDatabase.APP_INFO_DIRTY)) stringbuffer.append("APP_INFO_DIRTY ");
-	if(hasDatabaseFlag(DLPDatabase.BACKUP_FLAG)) stringbuffer.append("BACKUP_FLAG ");
-	if(hasDatabaseFlag(DLPDatabase.INSTALL_NEWER)) stringbuffer.append("INSTALL_NEWER ");
-	if(hasDatabaseFlag( DLPDatabase.RESET_AFTER_INSTALL)) stringbuffer.append("RESET_AFTER_INSTALL ");
-	if(hasDatabaseFlag(DLPDatabase.COPY_PREVENTION)) stringbuffer.append("COPY_PREVENTION ");
-	if(hasDatabaseFlag(DLPDatabase.DB_OPEN)) stringbuffer.append("DB_OPEN ");
-	if(databaseFlags == 0) stringbuffer.append("NONE");
-	stringbuffer.append("\n");
-	stringbuffer.append("  Misc. Flags:         ");
+   StringBuffer stringbuffer = new StringBuffer();
+   stringbuffer.append("  Database Flags:      ");
+   if(hasDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)) stringbuffer.append("RESOURCE_DATABASE ");
+   if(hasDatabaseFlag(DLPDatabase.READ_ONLY)) stringbuffer.append("READ_ONLY ");
+   if(hasDatabaseFlag(DLPDatabase.APP_INFO_DIRTY)) stringbuffer.append("APP_INFO_DIRTY ");
+   if(hasDatabaseFlag(DLPDatabase.BACKUP_FLAG)) stringbuffer.append("BACKUP_FLAG ");
+   if(hasDatabaseFlag(DLPDatabase.INSTALL_NEWER)) stringbuffer.append("INSTALL_NEWER ");
+   if(hasDatabaseFlag(DLPDatabase.RESET_AFTER_INSTALL)) stringbuffer.append("RESET_AFTER_INSTALL ");
+   if(hasDatabaseFlag(DLPDatabase.COPY_PREVENTION)) stringbuffer.append("COPY_PREVENTION ");
+   if(hasDatabaseFlag(DLPDatabase.DB_OPEN)) stringbuffer.append("DB_OPEN ");
+   if(databaseFlags == 0) stringbuffer.append("NONE");
+   stringbuffer.append("\n");
+   stringbuffer.append("  Misc. Flags:         ");
 
-	if(hasMiscFlag(EXCLUDE_FROM_SYNC)) stringbuffer.append("EXCLUDE_FROM_SYNC ");
-	if(hasMiscFlag(DLPDatabase.RAM_BASED_DB_FLAG)) stringbuffer.append("RAM_BASED ");
-   if(hasMiscFlag(DLPDatabase.ROM_BASED_DB_FLAG)) stringbuffer.append("ROM_BASED ");
-	if(miscFlags == 0) stringbuffer.append("NONE");
-	stringbuffer.append("\n");
-	stringbuffer.append("  Database Name:       " + name.trim() + "\n");
-	stringbuffer.append("  Database Type #:     " + getType() + "\n");
-	stringbuffer.append("  Database Creator #:  " + getCreator() + "\n");
-	stringbuffer.append("  Database Type:       " + getTypeID() + "\n");
-	stringbuffer.append("  Database Creator:    " + getCreatorID() + "\n");
-	stringbuffer.append("  Database Version:    " + version + "\n");
-	stringbuffer.append("  Modification Number: " + modificationNumber + "\n");
-	stringbuffer.append("  Creation Time:       " + creationTime.toString() + "\n");
-	stringbuffer.append("  Backup Time:         " + backupTime.toString() + "\n");
-	stringbuffer.append("  Modification Time:   " + modificationTime.toString() + "\n");
-	stringbuffer.append("  Database Index:      ");
+   if(hasMiscFlag(EXCLUDE_FROM_SYNC)) stringbuffer.append("EXCLUDE_FROM_SYNC ");
+   
+   if(hasMiscFlag(RAM_BASED)) stringbuffer.append("RAM_BASED ");
+   else stringbuffer.append("ROM_BASED ");
+   stringbuffer.append("\n");
 
-	if(getDatabaseIndex() == UNKNOWN_DB_INDEX) stringbuffer.append("Unknown\n");
-	else stringbuffer.append((int)getDatabaseIndex());
+   stringbuffer.append("  Database Name:       " + name.trim() + "\n");
+   stringbuffer.append("  Database Type #:     " + getType() + "\n");
+   stringbuffer.append("  Database Creator #:  " + getCreator() + "\n");
+   stringbuffer.append("  Database Type:       " + getTypeID() + "\n");
+   stringbuffer.append("  Database Creator:    " + getCreatorID() + "\n");
+   stringbuffer.append("  Database Version:    " + version + "\n");
+   stringbuffer.append("  Modification Number: " + modificationNumber + "\n");
+   stringbuffer.append("  Creation Time:       " + creationTime.toString() + "\n");
+   stringbuffer.append("  Backup Time:         " + backupTime.toString() + "\n");
+   stringbuffer.append("  Modification Time:   " + modificationTime.toString() + "\n");
+   stringbuffer.append("  Database Index:      ");
 
-	return stringbuffer.toString();
+   if(getDatabaseIndex() == UNKNOWN_DB_INDEX) stringbuffer.append("Unknown\n");
+   else stringbuffer.append((int)getDatabaseIndex());
+
+   return stringbuffer.toString();
 } // end-method
 
 // ==========================================================================

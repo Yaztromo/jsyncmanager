@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.13 2004/11/07 05:46:45 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.14 2004/11/14 16:50:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/07 05:46:45 $.
-  * @version $Revision: 3.13 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 16:50:15 $.
+  * @version $Revision: 3.14 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -855,7 +855,7 @@ private void startHotSync() {
                do {
                   i=0;
                   jhsHandler.openConduit();
-                  dbList = jhsHandler.getDatabaseList((byte)(DLPDatabase.RAM_BASED_DB_FLAG | DLPDatabase.ROM_BASED_DB_FLAG | (dlpVersion>=1.2?DLPDatabase.READ_MULTI_FLAG:0)), (byte)0, (char)j);
+                  dbList = jhsHandler.getDatabaseList((byte)(DLPDatabase.SEARCH_RAM_BASED_DB_FLAG | DLPDatabase.SEARCH_ROM_BASED_DB_FLAG | (dlpVersion>=1.2?DLPDatabase.READ_MULTI_FLAG:0)), (byte)0, (char)j);
                   do {
                      dbInfoTemp=(DLPDatabaseInfo)dbList.nextElement();
                      databaseInfo.addElement(dbInfoTemp);
