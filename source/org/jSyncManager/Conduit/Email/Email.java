@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.10 2003/07/08 23:11:59 dingodave Exp $
+// $Id: Email.java,v 1.11 2003/07/08 23:29:40 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -46,7 +46,7 @@ import javax.mail.internet.*;
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
  * <br> Last modified by: $Author: dingodave $.
- * @version $Revision: 1.10 $
+ * @version $Revision: 1.11 $
  */
 
 public class Email extends AbstractConduit {
@@ -66,6 +66,8 @@ public class Email extends AbstractConduit {
    protected transient byte outbox = -1;   // outbox category id
    protected transient byte inbox = -1;    // inbox category id
    protected transient byte sent = -1; // sent category id
+
+   private static final long serialVersionUID = 5668195204890920577L;
     
 // ==========================================================================
 

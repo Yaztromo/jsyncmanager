@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.13 2003/06/16 23:30:56 dingodave Exp $
+// $Id: TextDump.java,v 1.14 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import javax.swing.border.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.13 $
+ * @author Last modified by: $Author: yaztromo $.
+ * @version $Revision: 1.14 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -94,6 +94,8 @@ public class TextDump extends AbstractConduit {
    private transient MemoDBCSV memocsv = null;
    private transient MailDBCSV mailcsv = null;
    private transient ExpenseDBCSV expensecsv = null;
+
+   private static final long serialVersionUID = 2124995205542701392L;
 
 // ==========================================================================
     

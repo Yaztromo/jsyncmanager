@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewer.java,v 1.5 2003/06/17 21:04:06 yaztromo Exp $
+// $Id: NotepadViewer.java,v 1.6 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -43,11 +43,13 @@ import java.awt.image.*;
   * in a standard graphic format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.5 $
+  * @version $Revision: 1.6 $
   */
 
 public class NotepadViewer extends AbstractConduit {
    protected transient NotepadViewerJPanel npPanel = null;
+
+   private static final long serialVersionUID = 980534106649418645L;
 
 // ==========================================================================
 
