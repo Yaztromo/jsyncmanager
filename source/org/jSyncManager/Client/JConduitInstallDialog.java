@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.3 2003/06/16 07:01:05 dingodave Exp $
+// $Id: JConduitInstallDialog.java,v 1.4 2003/06/17 04:47:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 07:01:05 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 04:47:40 $.
+ * @version $Revision: 1.4 $
  */
 
 public class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
@@ -281,7 +281,7 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
 
     protected void setJConduitResources() {
         try {
-            java.io.FileOutputStream out = new java.io.FileOutputStream(System.getProperty("user.home") + System.getProperty("file.separator") + ".jsyncmanager/jsyncman_known_jconduits.properties");
+            java.io.FileOutputStream out = new java.io.FileOutputStream(Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + "jsyncman_known_jconduits.properties");
             stdjconduits.store(out, "Pre-existing Known JConduits");
             out.flush();
             out.close();
