@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 3.4 2004/05/13 05:18:58 yaztromo Exp $
+// $Id: DLPRecordXML.java,v 3.5 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,9 +38,11 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
+ * @deprecated This class has been moved to the org.jSyncManager.API.Conduit.Tools package.
+ * Please update your code to use this new package instead.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/13 05:18:58 $.
- * @version $Revision: 3.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+ * @version $Revision: 3.5 $
  */
 public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocument {
    /** JSXMLElement document */
