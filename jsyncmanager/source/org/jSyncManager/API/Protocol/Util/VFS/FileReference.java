@@ -20,18 +20,19 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: FileReference.java,v 1.1 2003/12/21 21:48:09 yaztromo Exp $
+// $Id: FileReference.java,v 1.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.VFS;
 
 // ==========================================================================
 
-/** 
-  *
+/** A representation of a file reference for use with VFS on a device.
+  * This class is used by nearly all VFS functions that do any sort of file I/O.
+  * It provides a mechanism for identifying the file being worked on.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 21:48:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 1.2 $
   */
 
 public class FileReference {
@@ -71,4 +72,3 @@ public int getFileReferenceAsInt() {
 // ==========================================================================
 
 } // end-class
-

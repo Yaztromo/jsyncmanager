@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB_Packet.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: USB_Packet.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** USB_Packet class.
   * This class holds a USB packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 
 public class USB_Packet implements Serializable {
@@ -121,7 +121,7 @@ public static USB_Packet bytes2Packet(byte pkt[]) {
 	usb_packet.packetType = pkt[i++];
 	usb_packet.transactionID = pkt[i++];
 	usb_packet.packetSize = UnsignedByte.unsignedBytes2Int(pkt[i++], pkt[i++], pkt[i++], pkt[i++]);
-	if(pkt.length-6 == 0) return usb_packet;
+	if(pkt.length == 6) return usb_packet;
 	byte data[] = new byte[pkt.length-6];
 	System.arraycopy(pkt, 6, data, 0, pkt.length-6);
 
@@ -131,7 +131,7 @@ public static USB_Packet bytes2Packet(byte pkt[]) {
 
 // --------------------------------------------------------------------------
 
-/** Convert two arrays of bytess representing a USB packet header 
+/** Convert two arrays of bytes representing a USB packet header 
   * and data to a USB_Packet instance.
   * @param headerPkt the byte array containing the packet header.
   * @param dataPkt the data that is encapsulated inside this packet.

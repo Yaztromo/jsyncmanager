@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.6 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.7 2004/07/16 05:58:07 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -28,6 +28,7 @@ package org.jSyncManager.API.Conduit;
 import org.jSyncManager.API.Protocol.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.Util.VFS.*;
+
 import java.awt.Frame;
 import java.util.Hashtable;
 import java.util.Vector;
@@ -40,15 +41,15 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
- * @version $Revision: 3.6 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/16 05:58:07 $.
+ * @version $Revision: 3.7 $
  */
 
 public final class ConduitHandler {
 	private ConduitManager cManager;
 	private JHotSync jHotSync;
 	private Hashtable hash;
-	public static final double version = 1.099d;
+	public static final double version = 1.299d;
 	public static Frame frame=null;
 
 	public static final byte READ_ID_LIST_SORT_FLAG = (byte)0x80;
@@ -1462,9 +1463,43 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, Str
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
-public int[] getSlotEnumeration() throws ConduitHandlerException, NotConnectedException {
+public int[] getExpansionSlotEnumeration() throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.getSlotEnumeration();
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Tests to see wether a card is present in the specified expansion slot.
+  * @param cardRef the expansion slot reference to test.
+  * @return <B>true</B> if a card is present, <B>false</B> otherwise.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  */
+public boolean isExpansionCardPresent(int cardRef) throws ConduitHandlerException, NotConnectedException {
+   try {
+      char val = (char)(cardRef & 0x0000FFFF);
+      return jHotSync.isExpansionCardPresent(val);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the information for the specified expansion card.
+  * @param cardRef the expansion slot reference to query.
+  * @return the information for the specified expansion card.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  */
+public DLPExpansionCardInfo getExpansionCardInfo(int cardRef) throws ConduitHandlerException, NotConnectedException {
+   try {
+      char val = (char)(cardRef & 0x0000FFFF);
+      return jHotSync.getExpansionCardInfo(val);
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}

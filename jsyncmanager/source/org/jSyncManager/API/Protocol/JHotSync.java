@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.7 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: JHotSync.java,v 3.8 2004/07/16 05:58:07 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/16 05:58:07 $.
+  * @version $Revision: 3.8 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1923,6 +1923,56 @@ public int[] getSlotEnumeration() throws DLPFunctionCallException, NotConnectedE
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getSlotEnumeration()", dlperror.getErrorCode());
    }
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Tests to see whether a card is present in the specified expansion slot.
+  * @param cardRef the expansion slot reference to test.
+  * @return <B>true</B> if a card is present, <B>false</B> otherwise.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public boolean isExpansionCardPresent(char cardRef) throws DLPFunctionCallException, NotConnectedException {
+   byte pktData[][] = new byte[1][2];
+   pktData[0][0] = (byte)((cardRef & 0xFF00)>>8);
+   pktData[0][1] = (byte)(cardRef & 0x00FF);
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.EXPANSION_CARD_PRESENT, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      cmpDlpHandler.getDLPPacket(dlp_packet);
+      return true;
+   } catch(DLPError dlperror) {
+      // FIXME -- Check online to determine which error codes are thrown for this function.
+      if (dlperror.getErrorCode() == DLP_Packet.ERR_NOT_FOUND) return false;
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.isExpansionCardPresent()", dlperror.getErrorCode());
+   }
+} //end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the expansion card information for the given slot ID.
+  * @param cardRef the expansion slot reference to test.
+  * @return the expansion card information for the given slot ID.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public DLPExpansionCardInfo getExpansionCardInfo(char cardRef) throws DLPFunctionCallException, NotConnectedException {
+   byte pktData[][] = new byte[1][2];
+   pktData[0][0] = (byte)((cardRef & 0xFF00)>>8);
+   pktData[0][1] = (byte)(cardRef & 0x00FF);
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.EXPANSION_CARD_INFO, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt = cmpDlpHandler.getDLPPacket(dlp_packet);
+      return new DLPExpansionCardInfo(pkt.readArgument(1));
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getExpansionCardInfo()", dlperror.getErrorCode());
+   }
+} //end-method
 
 // ==========================================================================
 

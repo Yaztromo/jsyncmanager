@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Packet.java,v 3.3 2004/07/08 19:24:52 yaztromo Exp $
+// $Id: CMP_Packet.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_Packet class.
   * This class provides the class representation of a CMP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/08 19:24:52 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.4 $
   */
 
 public class CMP_Packet implements Serializable {
@@ -141,7 +141,8 @@ CMP_Packet(byte pktType, byte flgs, byte majorVer, byte minorVer, int baud) {
   * @param pkt the byte array containing a CMP packet to convert.
   * @return the CMP_Packet object containing the data from the byte array.
   */
-static CMP_Packet bytes2Packet(byte pkt[]) {
+static CMP_Packet bytes2Packet(byte pkt[]) throws CMPWrongPacketTypeException {
+   if (pkt[0]==CMP_EXTENDED) throw new CMPWrongPacketTypeException();
 	CMP_Packet cmpPkt = new CMP_Packet();
 	cmpPkt.packetType = pkt[0];
 	cmpPkt.flags = pkt[1];

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPNetSyncInfo.java,v 1.1 2003/12/21 03:40:09 yaztromo Exp $
+// $Id: DLPNetSyncInfo.java,v 1.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -30,11 +30,11 @@ import java.io.Serializable;
 
 // ==========================================================================
 
-/** 
-  *
+/** The Network Sync Information class.
+  * This class is used to contains a handhelds network synchronization information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 03:40:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DLPNetSyncInfo implements Serializable {

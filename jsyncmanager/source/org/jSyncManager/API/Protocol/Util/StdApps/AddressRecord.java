@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.4 2004/04/06 02:43:49 dingodave Exp $
+// $Id: AddressRecord.java,v 3.5 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2004/04/06 02:43:49 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.5 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -591,9 +591,9 @@ protected void parseFields() {
    displayForList=(byte)((data[i]&0xF0)/0x10);
 
    phoneFieldOrders[4]=data[i++]&0x0F;
-   phoneFieldOrders[3]=(byte)((data[i]&0xF0)/0x10);
+   phoneFieldOrders[3]=(byte)((data[i]&0xF0) >> 4);
    phoneFieldOrders[2]=data[i++]&0x0F;
-   phoneFieldOrders[1]=(byte)((data[i]&0xF0)/0x10);
+   phoneFieldOrders[1]=(byte)((data[i]&0xF0) >> 4);
    phoneFieldOrders[0]=data[i++]&0x0F;
 
    // Next 4 bytes denote which entries are present

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.2 2004/07/08 19:24:52 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/08 19:24:52 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.3 $
   */
 
 public class CMP_DLP {
@@ -87,9 +87,25 @@ public void connect() throws NotConnectedException {
    byte flags = 0;
 
    if (padpHandler instanceof PADP) {
-      GenericPacket pkt = padpHandler.readPacket();
-      if(determinePacketType(pkt)) return;
-      CMP_Packet cmpPkt = CMP_Packet.bytes2Packet(pkt.data);
+      GenericPacket pkt;
+      CMP_Packet cmpPkt;
+      while(true) {
+         pkt = padpHandler.readPacket();
+         if(determinePacketType(pkt)) {
+            System.err.println("CMP > Received a PADP Packet when we were expecting a CMP Packet.  Retrying...");
+            continue;
+         } /* endif */
+      
+         try {
+            cmpPkt = CMP_Packet.bytes2Packet(pkt.data);
+            break;
+         } catch (CMPWrongPacketTypeException wrongType) {
+            // We weren't expecting a CMP Extended packet here.  Report the eror and return.
+            System.err.println("CMP > Received a CMP Extended Packet when we were expecting a CMP Basic Packet.");
+            continue;
+         }
+      } /* endwhile */
+      
       if(speed!=9600) flags = CMP_Packet.CHANGE_BAUD_RATE;
       if(cmpPkt.testFlag(CMP_Packet.LONG_PACKET_SUPPORT)) flags |= CMP_Packet.LONG_PACKET_SUPPORT;
 
@@ -272,26 +288,23 @@ public void suspend() throws NotConnectedException {
  */
 protected void rxHandshake() throws Exception {
    byte[] msg1 = {
-      (byte)0x12,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x24,(byte)0xff,(byte)0xff,(byte)0xff,(byte)0xff,
-      (byte)0x3c,(byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0xc0,(byte)0xa8,(byte)0xa5,(byte)0x1f,(byte)0x04,(byte)0x27,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x12,(byte)0x01,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x24,(byte)0xff,(byte)0xff,
+      (byte)0xff,(byte)0xff,(byte)0x3c,(byte)0x00, (byte)0x3c,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0xc0,(byte)0xa8,
+      (byte)0xa5,(byte)0x1f,(byte)0x04,(byte)0x27, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
       (byte)0x00,(byte)0x00
    };
 
    byte[] msg2 = {
-      (byte)0x13,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x20,(byte)0xff,(byte)0xff,(byte)0xff,(byte)0xff,
-      (byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x01,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00 };
+      (byte)0x13,(byte)0x01,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x20,(byte)0xff,(byte)0xff,
+      (byte)0xff,(byte)0xff,(byte)0x00,(byte)0x3c, (byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x01,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00 
+   };
 
    GenericPacket pkt;
 
@@ -312,4 +325,3 @@ protected void rxHandshake() throws Exception {
 // ==========================================================================
 
 } // end-class
-

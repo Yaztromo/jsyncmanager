@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 3.6 2004/05/13 05:02:50 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.7 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/13 05:02:50 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.7 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -176,350 +176,6 @@ public class DLP_Packet implements Serializable {
    // --- DLP Response Header Class ends
 
 // --------------------------------------------------------------------------
-
-   // --- DLP Argument Abstract Class begins
-   /** An abstract class representing an argument.
-     * This class provides the interface for accessing the data in all the different
-     * argument formats.  Argument types must implement this interface to be accessable by the
-     * DLP_Packet class.
-     */
-   private abstract class Argument implements Serializable {
-      /** Constructs a new Argument.  As this class is abstract, 
-        * direct calls to this constructor will fail.
-        */
-      Argument() { }
-
-      /** Converts an array of bytes containing an argument into an Argument object.
-        * @param data the byte array containing the argument.
-        */
-      abstract Argument bytes2Arg(byte data[]);
-
-      /** Converts this argument into an array of bytes.
-        * @return a byte array representation of this argument.
-        */
-      abstract byte[] arg2Bytes();
-
-      /** Retreives the size of this argument.
-        * @return the size of this argument.
-        */
-      abstract int getSize();
-
-      /** Gets this arguments data as an array of bytes.
-        * Calls to this method differ from arg2Bytes in that where it returns
-        * the full bytes of the argument (including any header information), calls to this
-        * method will return only the data that this argument contains.
-        * @return an array of bytes containing this argument objects data.
-        */
-      abstract byte[] getArgument();
-   } // end-inner-class
-   // --- DLP Argument Abstract Class ends
-
-// --------------------------------------------------------------------------
-
-   // --- DLP RPC Argument Class Begins
-   /** An Argument subclass for RPC responses.
-     * Remote Procedure Call (RPC) responses from the handheld are as one big
-     * byte array, all of which is data.  There are no headers.  As our DLP implementation
-     * will only hold "arguments", this class is provided as a sort of headerless argument type.
-     */
-   private class RPCArgument extends Argument implements Serializable {
-
-      /** The bytes of the argument.
-        * RPC "arguments" are just one big array of bytes, with no other info.
-        */
-      byte data[];
-
-      /** Create a new RPC argument.                                       */
-      RPCArgument() {
-         super();
-      } // end-inner-constructor
-
-      /** Converts an array of bytes to an RPC argument type.
-        * @param inData in input byte array.
-        * @return an Argument representation of the input data byte array.
-        */
-      Argument bytes2Arg(byte inData[]) {
-         RPCArgument ret=new RPCArgument();
-         ret.data=new byte[inData.length];
-         System.arraycopy(inData, 0, ret.data, 0, inData.length);
-         return ret;
-      } // end-inner-method
-
-      /** Converts this argument into an array of bytes.
-        * @return a byte array representation of this argument.
-        */
-      byte[] arg2Bytes() {
-         return data;
-      } // end-inner-method
-
-      /** Retreives the size of this argument.
-        * @return the size of this argument.
-        */
-      int getSize() {
-         return data.length;
-      } // end-inner-method
-
-      /** Gets this arguments data as an array of bytes.
-        * in the RPC Argument, this returns the same information as arg2Bytes.
-        * @return an array of bytes containing this argument objects data.
-        */
-      byte[] getArgument() {
-         return data;
-      } // end-inner-method
-   } // end-inner-class
-
-   // --- DLP RPC Argument Class Ends
-
-// --------------------------------------------------------------------------
-
-   // --- DLP Short Argument Class begins
-   /** The short argument abstract class.
-     * This argument type is used as a parent to all "short" arguments.  Short arguments
-     * all contain an argument ID, and can have multiple representations.
-     */
-   private abstract class ShortArgument extends Argument implements Serializable {
-      /** A field to hold this arguments ID number.            */
-      byte argumentID;
-
-      /** The data contained by this argument.                 */
-      byte data[];
-
-      /** Create a new short argument.
-        * This class cannot be constructed directly, as it is marked as abstract.
-        * Instead, this is provided so subclasses can call super() in their constructors.
-        */
-      ShortArgument() {
-         super();
-      } // end-inner-constructor
-   } // end-inner-class
-   // --- DLP Short Argument Class ends
-
-// --------------------------------------------------------------------------
-
-   // --- DLP Tiny Argument Class begins
-   /** The Tiny Argument type.
-     * This argument type is used for arguments no more than 256 bytes in length.
-     */
-   private class TinyArgument extends ShortArgument implements Serializable {
-      /** The unsigned size of the argument.                               */
-      byte argumentSize;
-
-      /** Creates a new TinyArgument.                                      */
-      TinyArgument() {
-         super();
-      } // end-inner-constructor
-
-      /** Converts an array of bytes to a tiny argument type.
-        * @param inData in input byte array.
-        * @return an Argument representation of the input data byte array.
-        */
-      Argument bytes2Arg(byte data[]) {
-         if(data.length == 0) return null;
-         TinyArgument tinyargument = new TinyArgument();
-         tinyargument.argumentID = data[0];
-         tinyargument.argumentSize = data[1];
-         tinyargument.data = new byte[data.length - 2];
-         System.arraycopy(data, 2, tinyargument.data, 0, data.length-2);
-         return tinyargument;
-      } // end-inner-method
-
-      /** Converts this argument into an array of bytes.
-        * @return a byte array representation of this argument.
-        */
-      byte[] arg2Bytes() {
-         byte ret[];
-         if(data == null) {
-            ret = new byte[2];
-            ret[0] = argumentID;
-            ret[1] = argumentSize;
-         } else {
-            ret = new byte[data.length + 2];
-            ret[0] = argumentID;
-            ret[1] = argumentSize;
-            System.arraycopy(data, 0, ret, 2, ret.length-2);
-         }
-         return ret;
-      } // end-inner-method
-
-      /** Retreives the size of this argument.
-        * @return the size of this argument.
-        */
-      int getSize() {
-         if(data == null) return 2;
-         else return data.length + 2;
-      } // end-inner-method
-
-      /** Gets this arguments data as an array of bytes.
-        * Calls to this method differ from arg2Bytes in that where it returns
-        * the full bytes of the argument (including any header information), calls to this
-        * method will return only the data that this argument contains.
-        * @return an array of bytes containing this argument objects data.
-        */
-      byte[] getArgument() {
-         if(data == null) return null;
-         else return data;
-      } // end-inner-method
-   } // end-inner-class
-   // --- DLP Tiny Argument Class ends
-
-// --------------------------------------------------------------------------
-
-   // --- DLP Small Argument Class begins
-   /** The Small Argument type.
-     * This argument type is for arguments that are at most 65 536 bytes in length.
-     */
-   private class SmallArgument extends ShortArgument implements Serializable {
-      /** An unused alignment byte.                                        */
-      byte unused=0;
-
-      /** The size of the argument.                                        */
-      char argumentSize;
-
-      /** Constructs a new Small Argument object.                          */
-      SmallArgument() {
-         super();
-      } // end-inner-constructor
-
-      /** Converts an array of bytes to a small argument type.
-        * @param inData in input byte array.
-        * @return an Argument representation of the input data byte array.
-        */
-      Argument bytes2Arg(byte data[]) {
-         if(data.length == 0) return null;
-         SmallArgument smallargument = new SmallArgument();
-         smallargument.argumentID = data[0];
-         smallargument.argumentSize = UnsignedByte.unsignedBytes2Char(data[2], data[3]);
-         smallargument.data = new byte[data.length - 4];
-         System.arraycopy(data, 4, smallargument.data, 0, data.length-4);
-         return smallargument;
-      } // end-inner-method
-
-      /** Converts this argument into an array of bytes.
-        * @return a byte array representation of this argument.
-        */
-      byte[] arg2Bytes() {
-         byte ret[];
-         if(data == null) {
-            ret = new byte[4];
-            ret[0] = argumentID;
-            ret[1] = 0;
-            ret[2] = (byte)(argumentSize >> 8);
-            ret[3] = (byte)(argumentSize & 0x00FF);
-         } else {
-            ret = new byte[data.length + 4];
-            ret[0] = argumentID;
-            ret[1] = 0;
-            ret[2] = (byte)(argumentSize >> 8);
-            ret[3] = (byte)(argumentSize & 0x00FF);
-            System.arraycopy(data, 0, ret, 4, ret.length-4);
-         }
-         return ret;
-      } // end-inner-method
-
-      /** Retreives the size of this argument.
-        * @return the size of this argument.
-        */
-      int getSize() {
-         if(data == null) return 4;
-         else return data.length + 4;
-      } // end-inner-method
-
-      /** Gets this arguments data as an array of bytes.
-        * Calls to this method differ from arg2Bytes in that where it returns
-        * the full bytes of the argument (including any header information), calls to this
-        * method will return only the data that this argument contains.
-        * @return an array of bytes containing this argument objects data.
-        */
-      byte[] getArgument() {
-         if(data == null) return null;
-         else return data;
-      } // end-inner-method
-   } // end-inner-class
-   // --- DLP Small Argument Class ends
-
-// --------------------------------------------------------------------------
-
-   // --- DLP Long Argument Class begins
-   /** The Long argument type.  This is used for arguments up to a whopping
-     * 4294967295 (2**32-1) bytes in size!
-     */
-   private class LongArgument extends Argument implements Serializable {
-      /** This arguments ID value.                                         */
-      char argumentID;
-
-      /** The size of this argument (excluding the header).                */
-      int argumentSize;
-
-      /** The data contained within this argument.                         */
-      byte data[];
-
-      /** Creates a new Long Argument.                                     */
-      LongArgument() {
-         super();
-      } // end-inner-constructor
-
-      /** Converts an array of bytes to a long argument type.
-        * @param inData in input byte array.
-        * @return an Argument representation of the input data byte array.
-        */
-      Argument bytes2Arg(byte data[]) {
-         if(data.length == 0) return null;
-         LongArgument longargument = new LongArgument();
-         longargument.argumentID = UnsignedByte.unsignedBytes2Char(data[0], data[1]);
-         longargument.argumentSize = UnsignedByte.unsignedBytes2Int(data[2], data[3], data[4], data[5]);
-         longargument.data = new byte[data.length - 6];
-         System.arraycopy(data, 6, longargument.data, 0, data.length-6);
-         return longargument;
-      } // end-inner-method
-
-      /** Converts this argument into an array of bytes.
-        * @return a byte array representation of this argument.
-        */
-      byte[] arg2Bytes() {
-         byte ret[];
-         if(data == null) {
-            ret = new byte[6];
-            ret[0] = (byte)(argumentID >> 8);
-            ret[1] = (byte)(argumentID & 0x00FF);
-            ret[2] = (byte)(argumentSize >> 24);
-            ret[3] = (byte)((argumentSize & 0xff0000) >> 16);
-            ret[4] = (byte)((argumentSize & 0xff00) >> 8);
-            ret[5] = (byte)(argumentSize & 0xff);
-         } else {
-            ret = new byte[data.length + 6];
-            ret[0] = (byte)(argumentID >> 8);
-            ret[1] = (byte)(argumentID & 0x00FF);
-            ret[2] = (byte)(argumentSize >> 24);
-            ret[3] = (byte)((argumentSize & 0xff0000) >> 16);
-            ret[4] = (byte)((argumentSize & 0xff00) >> 8);
-            ret[5] = (byte)(argumentSize & 0x100);
-            System.arraycopy(data, 0, ret, 6, ret.length-6);
-         }
-         return ret;
-      } // end-inner-method
-
-      /** Retreives the size of this argument.
-        * @return the size of this argument.
-        */
-      int getSize() {
-         if(data == null) return 6;
-         else return data.length + 6;
-      } // end-inner-method
-
-      /** Gets this arguments data as an array of bytes.
-        * Calls to this method differ from arg2Bytes in that where it returns
-        * the full bytes of the argument (including any header information), calls to this
-        * method will return only the data that this argument contains.
-        * @return an array of bytes containing this argument objects data.
-        */
-      byte[] getArgument() {
-         if(data == null) return null;
-         else return data;
-      } // end-inner-method
-   } // end-inner-class
-   // --- DLP Long Argument Class ends
-
-// ==========================================================================
 
    // DLP Function codes
 
@@ -867,33 +523,10 @@ public class DLP_Packet implements Serializable {
      * DLP Response packet.
      */
    private static final byte DLP_FUNCTION_ID_MASK = (byte)0x7F;
-
+   
    /** The ID number for the first argument in any DLP packet containing arguments.
      */
-   public static final byte DLP_FIRST_ARG_ID = (byte)0x20;
-
-   /** A flag that denotes that this argument is a Small Argument.            */
-   private static final byte SMALL_ARGUMENT_FLAG = (byte)0x80;
-
-   /** A masking value to extract the small argument ID from its argument type.
-     */
-   private static final byte SMALL_ARGUMENT_ID_MASK = (byte)0x7F;
-
-   /** A flag that denotes that this argument is a Long Argument.             */
-   private static final char LONG_ARGUMENT_FLAG = 0xC000;
-
-   /** A masking value to extract the long argument ID from its argument type.
-     */
-   private static final char LONG_ARGUMENT_ID_MASK = 0x3FFF;
-
-   /** The maximum size of a Tiny argument.                                   */
-   private static final long MAX_TINY_ARG_SIZE = 255L;
-
-   /** The maximum size of a small argument.                                  */
-   private static final long MAX_SMALL_ARG_SIZE = 65535L;
-
-   /** The maximum size of a long argument.                                   */
-   private static final long MAX_LONG_ARG_SIZE = -1L;
+   public static final byte DLP_FIRST_ARG_ID = Argument.FIRST_ARG_ID;
 
 // --------------------------------------------------------------------------
 
@@ -938,7 +571,7 @@ private DLP_Packet(byte funcID, byte numArgs, byte args[]) {
    if (funcID==PROCESS_RPC) {
       packet.args=parseRPCArguments(args);
    }
-   else packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
+   else packet.args = Argument.parseArguments(UnsignedByte.intValue(numArgs), args);
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -957,7 +590,7 @@ private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
    if (funcID==PROCESS_RPC) {
       packet.args=parseRPCArguments(args);
    }
-   else if(args != null) packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
+   else if(args != null) packet.args = Argument.parseArguments(UnsignedByte.intValue(numArgs), args);
    else packet.args = null;
 } // end-constructor
 
@@ -982,7 +615,7 @@ DLP_Packet(byte funcID, char error, byte args[][]) {
    packet.args = new Argument[args.length];
    for(int i = 0; i < packet.argCount; i++) {
       if (funcID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
-      else packet.args[i] = createArgument(args[i], i + 32);
+      else packet.args[i] = Argument.createArgument(args[i], i + 32);
    } /* endfor */
 } // end-constructor
 
@@ -1006,7 +639,7 @@ DLP_Packet(byte funcID, byte args[][]) {
    packet.args = new Argument[args.length];
    for(int i = 0; i < packet.argCount; i++) {
       if (funcID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
-      else packet.args[i] = createArgument(args[i], i + 32);
+      else packet.args[i] = Argument.createArgument(args[i], i + 32);
    } /* endfor */
 } // end-constructor
 
@@ -1032,7 +665,7 @@ DLP_Packet(byte funcID, byte args[][], int argID) {
 
    for(int j = 0; j < packet.argCount; j++) {
       if (funcID==PROCESS_RPC) packet.args[j] = parseRPCArgument(args[j]);
-      else packet.args[j] = createArgument(args[j], j + argID);
+      else packet.args[j] = Argument.createArgument(args[j], j + argID);
    }
 } // end-constructor
 
@@ -1061,41 +694,6 @@ static DLP_Packet bytes2Packet(byte pkt[]) {
    }
    return dlp_packet;
 } // end-static-method
-
-// --------------------------------------------------------------------------
-
-/** Creates an argument from a byte array.
-  * This method will construct the proper Argument subclass according the size
-  * of the input data.
-  * @param data the data to be included in the argument.
-  * @param i the ID of the first argument in this packet.
-  * @return the Argument object representing the input data.
-  */
-private Argument createArgument(byte data[], int i) {
-   Object obj = null;
-
-   if((long)data.length <= MAX_TINY_ARG_SIZE) {
-      obj = new TinyArgument();
-      ((TinyArgument)obj).argumentID = (byte)i;
-      ((TinyArgument)obj).argumentSize = (byte)data.length;
-      ((TinyArgument)obj).data = data;
-   }
-
-   if((long)data.length <= MAX_SMALL_ARG_SIZE) {
-      obj = new SmallArgument();
-      ((SmallArgument)obj).argumentID = (byte)(i | SMALL_ARGUMENT_FLAG);
-      ((SmallArgument)obj).argumentSize = (char)data.length;
-      ((SmallArgument)obj).data = data;
-   }
-
-   if((long)data.length <= MAX_LONG_ARG_SIZE) {
-      obj = new LongArgument();
-      ((LongArgument)obj).argumentID = (char)(i | LONG_ARGUMENT_ID_MASK);
-      ((LongArgument)obj).argumentSize = data.length;
-      ((LongArgument)obj).data = data;
-   }
-   return ((Argument) (obj));
-} // end-method
 
 // --------------------------------------------------------------------------
 
@@ -1147,77 +745,13 @@ byte[] packet2Bytes() {
 
 // --------------------------------------------------------------------------
 
-/** Parses a byte array representing an argument into its corresponding Argument object.
-  * @param inData the input byte array to be parsed.
-  * @return the argument object representing by the input data.
-  */
-private Argument parseArgument(byte inData[]) {
-   Object obj = null;
-   char c = UnsignedByte.unsignedBytes2Char(inData[0], inData[1]);
-
-   if((c & LONG_ARGUMENT_FLAG) == LONG_ARGUMENT_FLAG) {
-      obj = new LongArgument();
-      obj = ((Argument) (obj)).bytes2Arg(inData);
-   } else {
-      if((inData[0] & DLP_RESPONSE_FLAG) == DLP_RESPONSE_FLAG) {
-         obj = new SmallArgument();
-         obj = ((Argument) (obj)).bytes2Arg(inData);
-      } else {
-         obj = new TinyArgument();
-         obj = ((Argument) (obj)).bytes2Arg(inData);
-      }
-   }
-   return ((Argument) (obj));
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Parses a series of arguments into an array of argument objects.
-  * @param i the number of arguments to parse.
-  * @param data the input data array.
-  */
-private Argument[] parseArguments(int i, byte data[]) {
-   Argument arg[] = new Argument[i];
-   int j = 0;
-
-   for(int i1 = 0; i1 < i; i1++) {
-      int k = j;
-      byte byte0 = data[j++];
-      byte byte1 = data[j++];
-      char c = UnsignedByte.unsignedBytes2Char(byte0, byte1);
-      int l, m;
-
-      if((c & LONG_ARGUMENT_FLAG) == LONG_ARGUMENT_FLAG) {
-         m = UnsignedByte.unsignedBytes2Int(data[j++], data[j++], data[j++], data[j++]);
-         l = m + 6;
-      } else {
-         if((byte0 & SMALL_ARGUMENT_FLAG) == SMALL_ARGUMENT_FLAG) {
-            m = UnsignedByte.unsignedBytes2Char(data[j++], data[j++]);
-	    l = m + 4;
-         } else {
-            m = UnsignedByte.intValue(byte1);
-	    l = m + 2;
-         }
-      }
-
-      byte argData[] = new byte[l];
-      System.arraycopy(data, k, argData, 0, l);
-      j+=m;
-      arg[i1] = parseArgument(argData);
-   }
-   return arg;
-} // end-method
-
-// --------------------------------------------------------------------------
-
 /** Parse an RPC argument into an Argument object.
   * There isn't any actual parsing involved -- the naming is simply for the sake of consistency.
   * @param data the data to be parsed.
   * @return the Argument object representing the input data.
   */
 private Argument parseRPCArgument(byte data[]) {
-   RPCArgument ret=new RPCArgument();
-   return ret.bytes2Arg(data);
+   return new RPCArgument(data);
 } // end-method
 
 // --------------------------------------------------------------------------
