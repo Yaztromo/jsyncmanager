@@ -1,0 +1,38 @@
+Manifest-Version: 1.0
+Created-By: Brad BARCLAY <bbarclay@jsyncmanager.org>
+Implementation-Version: $Revision$
+Specification-Title: The jSyncManager API.
+Specification-Version: 1.0
+Extension-Name: org.jSyncManager.API
+Implementation-Vendor-Id: org.jsyncmanager
+Implementation-Vendor: The jSyncManager Project.
+Specification-Vendor: The jSyncManager Project.
+Sealed: false
+
+Name: org/jSyncManager/API/Resources/Text/JSyncManAPIResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/API/Resources/Text/JSyncManAPIResources_fr.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/API/Resources/Text/JSyncManAPIResources_sv.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Transport/Resources/Text/CommAPITransportResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Transport/Resources/Text/JUSBTransportResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Transport/Resources/Text/CommAPITransportResources_fr.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Transport/Resources/Text/JUSBTransportResources_fr.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Transport/Resources/Text/CommAPITransportResources_sv.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Transport/Resources/Text/JUSBTransportResources_sv.properties
+Content-Type: text/plain
+
