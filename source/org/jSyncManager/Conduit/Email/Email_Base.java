@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email_Base.java,v 1.12 2003/08/04 00:13:49 dingodave Exp $
+// $Id: Email_Base.java,v 1.13 2003/08/04 00:33:12 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
   * @see org.jSyncManager.Conduit.Email.SmtpMail
   * @see org.jSyncManager.Conduit.Email.PopMail
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/08/04 00:13:49 $
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/08/04 00:33:12 $
+  * @version $Revision: 1.13 $
   */
 public class Email_Base extends MailRecord implements java.io.Serializable {
    private transient java.lang.String name = null;
@@ -79,6 +79,26 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
       this.setName(newname);
       this.setHost(address);
       this.setPort(port);
+      this.setUserid(user);
+      this.setPwd(passwd);
+      this.setFrom(from);
+   } // end-constructor
+    
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
+     * @param newname Name of this email configuration.
+     * @param address Address (or name) of email server.
+     * @param port Port number string of email server.
+     * @param user User ID on email server.
+     * @param passwd Password of User on email server.
+     * @param from "Sent from:" email tag.
+     */
+   public Email_Base(String newname, String address, String port, String user, String passwd, String from) {
+      super();
+      this.setName(newname);
+      this.setHost(address);
+      this.setPort(Integer.parseInt(port));
       this.setUserid(user);
       this.setPwd(passwd);
       this.setFrom(from);
