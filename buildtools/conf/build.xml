@@ -20,6 +20,7 @@
 	<property name="src.jar"						value="${ant.project.name}-src.jar"/>
 	<property name="doc.jar"						value="${ant.project.name}-docs.jar"/>
 	<property name="bin.jar"						value="${ant.project.name}.jar"/>
+	<property name="api.jar"						value="${ant.project.name}-api.jar"/>
 	<property name="dist.zip"					value="${ant.project.name}.zip"/>
 	<property name="manifest.file"			value="${tools.conf.dir}/manifest"/>
 
@@ -163,6 +164,15 @@
 	<!-- DISTRIBUTION TARGETS -->
 	<target name="dist.init">
 		<mkdir dir="${dist.dir}"/>
+	</target>
+	
+	<target name="apijar" depends="init, dist.init, compile"
+				description="Creates a jar containing the org.jSyncManager.API package (and sub-packages)">
+		<jar destfile="${dist.dir}/${api.jar}">
+			<fileset dir="${build.classes.dir}">
+				<include name="**/org/jSyncManager/API/**"/>
+			</fileset>
+		</jar>
 	</target>
 	
 	<target name="srcjar" depends="dist.init"
