@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 3.5 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: JConduitInstallDialog.java,v 3.6 2004/08/03 06:41:07 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
- * @version $Revision: 3.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 06:41:07 $.
+ * @version $Revision: 3.6 $
  */
 
 public final class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
@@ -278,11 +278,12 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
          "Alerter",
          "Deleter",
          "Email",
-         "Installer",
-         "TextDump",
-         "NotepadViewer",
          "FotoReader",
-         "NetInstaller"
+         "Installer",
+         "NetInstaller",
+         "NotepadViewer",
+         "MemoWriter",
+         "TextDump"
       };
       stdjconduits = new java.util.Properties();
         
