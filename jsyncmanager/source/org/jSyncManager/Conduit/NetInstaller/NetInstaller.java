@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetInstaller.java,v 1.1 2004/07/07 05:05:52 yaztromo Exp $
+// $Id: NetInstaller.java,v 1.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NetInstaller;
@@ -47,7 +47,7 @@ import java.awt.*;
   * version of the database available.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.1 $
+  * @version $Revision: 1.2 $
   */
 
 public class NetInstaller extends AbstractInstaller implements ActionListener {
@@ -256,7 +256,6 @@ protected URL getDatabaseListURL() {
       // We now have the URL as a String.  Make it into a URL object and load the data.
       return new URL(loadURL);
    } catch (Exception e) {
-      e.printStackTrace(System.err);
       return null;
    } /* endcatch */
 } // end-method
