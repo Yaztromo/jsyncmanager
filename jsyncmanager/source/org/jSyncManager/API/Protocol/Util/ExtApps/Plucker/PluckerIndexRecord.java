@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerIndexRecord.java,v 1.4 2004/11/05 04:27:13 yaztromo Exp $
+// $Id: PluckerIndexRecord.java,v 1.5 2005/01/02 10:08:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/05 04:27:13 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
+  * @version $Revision: 1.5 $
   */
 
 public class PluckerIndexRecord extends DLPRecord {
@@ -76,7 +76,7 @@ public class PluckerIndexRecord extends DLPRecord {
    private char compressionType;
    
    /** A field to store the reserved record types and IDs.  */
-   private char[] reservedRecordIDs;
+   private char[] reservedRecordIDs = new char[5];
    
 // ==========================================================================
 

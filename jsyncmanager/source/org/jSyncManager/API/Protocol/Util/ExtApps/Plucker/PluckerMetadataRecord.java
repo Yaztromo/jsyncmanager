@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMetadataRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: PluckerMetadataRecord.java,v 1.3 2004/12/15 19:10:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:06 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerMetadataRecord extends PluckerAbstractDataRecord {
@@ -51,7 +51,7 @@ public class PluckerMetadataRecord extends PluckerAbstractDataRecord {
  */
 public PluckerMetadataRecord() {
    super();
-   metadataMap = null;
+   metadataMap = new HashMap();
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -61,7 +61,7 @@ public PluckerMetadataRecord() {
   */
 public PluckerMetadataRecord(PluckerIndexRecord indexRec) {
    super(indexRec);
-   metadataMap = null;
+   metadataMap = new HashMap();
 } // end-constructor
 
 // --------------------------------------------------------------------------
