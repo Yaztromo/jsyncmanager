@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractConduit.java,v 3.0001 2003/10/29 19:39:13 yaztromo Exp $
+// $Id: AbstractConduit.java,v 3.2 2003/11/20 18:16:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -35,8 +35,8 @@ import javax.swing.JPanel;
 
 /** The abstract class representing a jConduit. All jConduits are derived from this class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:13 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:16:38 $.
+  * @version $Revision: 3.2 $
   */
 
 public abstract class AbstractConduit implements Serializable {
@@ -57,6 +57,18 @@ public abstract class AbstractConduit implements Serializable {
 
    /** Used to track wether or not this jConduit has been initialized.     */
    private transient boolean initialized = false;
+
+   /** A useful constant to denote when the parent settings dialogs
+     * Cancel or Close buttons have been pressed.                         */
+   public static final int CANCEL_BUTTON_PRESSED = 0; 
+
+   /** A useful constant to denote when the parent settings dialogs 
+     * OK button has been pressed.                                        */
+   public static final int OK_BUTTON_PRESSED = 1;
+
+   /** A useful constant to denote when the parent settings dialogs
+     * Cancel or Close buttons have been pressed.                         */
+   public static final int HELP_BUTTON_PRESSED = 2; 
 
 // ==========================================================================
 
@@ -234,6 +246,19 @@ public final void initialize() {
   */
 protected void doInitialization() {
    // Default -- do nothing.
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Informs the jConduit of when the jConduit dialogs action buttons were pressed.
+  * By default, this method has a null implementation, but jConduit developers can override
+  * this in order to be informed of when one of the dialog buttons are pressed.
+  * @param action the action that was performed.
+  * @see AbstractConduit#OK_BUTTON_PRESSED
+  * @see AbstractConduit#CANCEL_BUTTON_PRESSED
+  */
+public void jConduitDialogActionPerformed(int action) {
+   // Do nothing
 } // end-method
 
 // ==========================================================================

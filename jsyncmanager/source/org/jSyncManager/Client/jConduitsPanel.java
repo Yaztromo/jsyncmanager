@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
   * This class handles the jConduits panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 public final class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
    private JList jConduitList;
@@ -204,7 +204,7 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
          } /* endif */
          return;
       } /* endif */
-        
+
       if (instDlg!=null) {
          if (ae.getSource()==instDlg.okButton) {
             instDlg.setVisible(false);
@@ -348,7 +348,23 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
         
       // Done!
    } // end-method
-    
+
+// --------------------------------------------------------------------------
+
+/** Iterates through all of the jConduits calling their jConduitDialogActionPerformed methods
+  * with the specified action value.
+  * @param action an integer represneting the action taken in this dialog.
+  */
+
+void sendButtonActionMessage(int action) {
+   Iterator jConduitIterator = pluginSettingsHashMap.values().iterator();
+
+   while (jConduitIterator.hasNext()) {
+      AbstractConduit tempConduit = (AbstractConduit)((PluginSettings)jConduitIterator.next()).getAssociation();
+      tempConduit.jConduitDialogActionPerformed(action);
+   } // end-while
+} // end-method
+
 // ==========================================================================
     
 } // end-class

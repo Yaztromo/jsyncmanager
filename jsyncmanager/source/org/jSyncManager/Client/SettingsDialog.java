@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: SettingsDialog.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,16 +38,22 @@ import java.util.ResourceBundle;
   * Parent dialog window that manages a tabbed pane with
   * UserPreferences, Connection, and jConduit settings panels.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
 public class SettingsDialog extends JDialog {
    private JTabbedPane tabbedPane;
    private HashMap tabs;
-   private JButton ok;
-   private JButton cancel;
-   private JButton help;
+
+   /** The settings dialog Ok button.          */
+   JButton ok;
+
+   /** The settings dialog Cancel button.          */
+   JButton cancel;
+
+   /** The settings dialog Help button.          */
+   JButton help;
     
    private RegistrationData preferences = null;
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
@@ -64,7 +70,19 @@ public class SettingsDialog extends JDialog {
 
    /** A field to store the name label for the preferences tab.               */    
    public static final String PREFERENCES_TAB = rb.getString("preferences_option");
-    
+
+   /** A useful constant to denote when the parent settings dialogs
+     * Cancel or Close buttons have been pressed.                         */
+   public static final int CANCEL_BUTTON_PRESSED = org.jSyncManager.API.Conduit.AbstractConduit.CANCEL_BUTTON_PRESSED; 
+
+   /** A useful constant to denote when the parent settings dialogs 
+     * OK button has been pressed.                                        */
+   public static final int OK_BUTTON_PRESSED = org.jSyncManager.API.Conduit.AbstractConduit.OK_BUTTON_PRESSED;
+
+   /** A useful constant to denote when the parent settings dialogs
+     * Cancel or Close buttons have been pressed.                         */
+   public static final int HELP_BUTTON_PRESSED = org.jSyncManager.API.Conduit.AbstractConduit.HELP_BUTTON_PRESSED; 
+  
 // ==========================================================================
 
    /** Create a new SettingDialog.
@@ -145,6 +163,7 @@ public class SettingsDialog extends JDialog {
       cancel.addActionListener(new ActionListener() {
          public void actionPerformed(ActionEvent e) {
             temp.hide();
+	    jconduits.sendButtonActionMessage(CANCEL_BUTTON_PRESSED);
          }
       });
         
@@ -154,6 +173,7 @@ public class SettingsDialog extends JDialog {
       ok.addActionListener(new ActionListener() {
          public void actionPerformed(ActionEvent e) {
             temp.hide();
+	    jconduits.sendButtonActionMessage(OK_BUTTON_PRESSED);
          }
       });
 
@@ -192,6 +212,7 @@ public class SettingsDialog extends JDialog {
                // Show the Transports TOC
                hs.getHelpBroker().setCurrentView("preferences_toc");
             } /* endif */
+	    jconduits.sendButtonActionMessage(HELP_BUTTON_PRESSED);
          }
       });
       
