@@ -49,7 +49,7 @@ if [ -e $JAVA_HOME%/lib/tools.jar ]; then
   export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/tools.jar
 fi
 
-$JRE_HOME/bin/java.exe -Dbasedir=. -Dant.home=$ANT_HOME org.apache.tools.ant.Main \
+$JRE_HOME/bin/java -Dbasedir=. -Dant.home=$ANT_HOME org.apache.tools.ant.Main \
 -buildfile $BUILDFILE $1 $2 $3 $4 $5 $6 $7 $8 $9 
 
 exit 1
