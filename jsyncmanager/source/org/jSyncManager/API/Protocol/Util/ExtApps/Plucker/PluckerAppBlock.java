@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAppBlock.java,v 1.1 2004/10/29 16:08:31 yaztromo Exp $
+// $Id: PluckerAppBlock.java,v 1.2 2004/11/30 23:20:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A class to represent a Plucker application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 16:08:31 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/30 23:20:49 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerAppBlock extends DLPBlock {
@@ -182,6 +182,7 @@ protected void parseFields() throws ParseException {
    
    primaryIcon = AbstractBitmap.parseData(buffer);
    
+   numBytes = (int)UnsignedByte.unsignedBytes2Char(data[i++], data[i++]) * 2;
    buffer = new byte[numBytes];
    System.arraycopy(data, i, buffer, 0, numBytes);
    i+=numBytes;
