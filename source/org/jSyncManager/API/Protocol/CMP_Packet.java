@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Packet.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: CMP_Packet.java,v 1.5 2003/04/23 00:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,34 +33,94 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_Packet class.
   * This class provides the class representation of a CMP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:49 $.
+  * @version $Revision: 1.5 $
   */
 
 public class CMP_Packet implements Serializable {
-	public static final byte CHANGE_BAUD_RATE = -128;
-	public static final byte ONE_MINUTE_TIMEOUT = 64;
-	public static final byte TWO_MINUTE_TIMEOUT = 32;
+
+   /** A flag to denote a change of baud rate is requested.
+     * All serial dock based HotSyncs start off at 9600bps.  This flag is
+     * passed to signal that a change of baud rate is requested to a different speed.
+     * @see CMP_Packet#baudRate
+     */
+	public static final byte CHANGE_BAUD_RATE = (byte)0x80;
+
+   /** A flag to tell the handheld that it should use a one-minute timeout before assuming
+     * that communications have been lost.
+     */
+	public static final byte ONE_MINUTE_TIMEOUT = (byte)0x40;
+
+   /** A flag to tell the handheld that it should use a two-minute timeout before assuming
+     * that communications have been lost.
+     */
+	public static final byte TWO_MINUTE_TIMEOUT = (byte)0x20;
+
+   /** The CMP packet type value for a wakeup packet.                */
 	public static final byte CMP_WAKEUP = 1;
+
+   /** The CMP packet type value for a initialization packet.        */
 	public static final byte CMP_INIT = 2;
+
+   /** The CMP packet type value for an abort packet.                */
 	public static final byte CMP_ABORT = 3;
+
+   /** The CMP packet type value for a extended CMP packet.          */
 	public static final byte CMP_EXTENDED = 4;
+
+   /** The transactiod ID used for the CMP Wakeup packet.            */
 	public static final byte WAKEUP_TID = -1;
-	public static final byte VERSION_MISMATCH = -128;
+
+   /** An error flag denoting a version mismatch in the 
+     * protocol stacks on either end of the synchronization.         */
+	public static final byte VERSION_MISMATCH = (byte)0x80;
+
+   /** The default speed to use for serial synchronization.  The default is 9600bps.   */
 	public static final int DEFAULT_SPEED = 9600;
+
+   /** A field to contain the packet type value.
+     * @see CMP_Packet#CMP_WAKEUP
+     * @see CMP_Packet#CMP_INIT
+     * @see CMP_Packet#CMP_ABORT
+     * @see CMP_Packet#CMP_EXTENDED
+     */
 	public byte packetType;
+
+   /** A field to contain the packet flags.
+     * @see CMP_Packet#CHANGE_BAUD_RATE
+     * @see CMP_Packet#ONE_MINUTE_TIMEOUT
+     * @see CMP_Packet#TWO_MINUTE_TIMEOUT
+     */     
 	public byte flags;
+
+   /** The major revision of the CMP protocol in use.          */
 	public byte majorVersion;
+
+   /** The minor revision of the CMP protocol in use.          */
 	public byte minorVersion;
-	public int baudRate=9600;
+
+   /** The baud rate to use for serial communication.
+     * The default is 9600bps.
+     */
+	public int baudRate=DEFAULT_SPEED;
 
 // ==========================================================================
 
+/** Constructs a new CMP_Packet using the default settings.
+  */
 CMP_Packet() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
+/** Constructs a new CMP_Packet with the specified packet type, flags, major version,
+  * minor version, and serial baud rate.
+  * @param pktType the CMP packets type.
+  * @param flgs the flags to attach to this packet.
+  * @param majorVer the major protocol version.
+  * @param minorVer the minor protocol version.
+  * @param baud the serial rate to use for serial synchronization.
+  */
 CMP_Packet(byte pktType, byte flgs, byte majorVer, byte minorVer, int baud) {
 	packetType = pktType;
 	flags = flgs;
@@ -71,6 +131,10 @@ CMP_Packet(byte pktType, byte flgs, byte majorVer, byte minorVer, int baud) {
 
 // ==========================================================================
 
+/** Convert an array of bytes containing a valid CMP packet into an instance of CMP_Packet.
+  * @param pkt the byte array containing a CMP packet to convert.
+  * @return the CMP_Packet object containing the data from the byte array.
+  */
 static CMP_Packet bytes2Packet(byte pkt[]) {
 	CMP_Packet cmpPkt = new CMP_Packet();
 	cmpPkt.packetType = pkt[0];
@@ -82,6 +146,10 @@ static CMP_Packet bytes2Packet(byte pkt[]) {
 } // end-static-method
 
 // --------------------------------------------------------------------------
+
+/** Converts this packet to a byte array, suitable for transmission.
+  * @return an array of bytes containing the byte representation of this packet object.
+  */
 
 byte[] packet2Bytes() {
 	byte data[] = new byte[10];
