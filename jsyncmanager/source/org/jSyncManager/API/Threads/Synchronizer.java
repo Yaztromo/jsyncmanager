@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.11 2004/10/08 05:24:30 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.12 2004/11/04 02:08:57 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:30 $.
-  * @version $Revision: 3.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/04 02:08:57 $.
+  * @version $Revision: 3.12 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -172,7 +172,9 @@ private void backupSync() throws NotConnectedException {
       } /* endif */
 
       DLPDatabaseInfo dlpdatabaseinfo = (DLPDatabaseInfo)databaseInfo.elementAt(i);
-      if((!dlpdatabaseinfo.checkDatabaseFlag('\002')) & (!dlpdatabaseinfo.checkDatabaseFlag('\u8000'))) {
+      if(   (!dlpdatabaseinfo.checkDatabaseFlag('\002')) & 
+            (!dlpdatabaseinfo.checkDatabaseFlag('\u8000')) &&
+            !dlpdatabaseinfo.getName().endsWith("_a68k")) {
          setStatus(rb.getString("engine.backup.backingup")+" " + dlpdatabaseinfo.getName());
 
          try {
