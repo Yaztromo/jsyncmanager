@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAppBlock.java,v 1.2 2004/11/30 23:20:49 yaztromo Exp $
+// $Id: PluckerAppBlock.java,v 1.3 2004/12/15 10:35:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A class to represent a Plucker application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/30 23:20:49 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 10:35:30 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerAppBlock extends DLPBlock {
@@ -77,8 +77,8 @@ public PluckerAppBlock(DLPBlock block) throws ParseException {
 protected void generateData() {
    // Calculate the size of the data
    int size = 16;    // The size of the fixed sized fields
-   size+=versionInfoString.length()+(versionInfoString.length()%2==0?0:1);
-   size+=titleString.length()+(titleString.length()%2==0?0:1);
+   size+=versionInfoString.length()+(versionInfoString.length()%2==0?2:1);
+   size+=titleString.length()+(titleString.length()%2==0?2:1);
 
    byte[] primaryIconData = primaryIcon.getData();
    byte[] smallIconData = smallIcon.getData();
@@ -113,7 +113,7 @@ protected void generateData() {
    System.arraycopy(primaryIconData, 0, data, i, primaryIconData.length);
    i+=primaryIconData.length;
 
-   // Add in the small icon information
+   // Add in the small icon information   
    System.arraycopy(smallIconData, 0, data, i, smallIconData.length);
    i+=smallIconData.length;
 
