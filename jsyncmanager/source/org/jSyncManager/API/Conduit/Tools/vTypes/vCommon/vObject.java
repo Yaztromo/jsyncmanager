@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.9 2004/10/16 18:43:32 dingodave Exp $
+// $Id: vObject.java,v 1.10 2004/10/22 05:24:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  *
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/16 18:43:32 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/22 05:24:46 $.
+ * @version $Revision: 1.10 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */
@@ -88,7 +88,26 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       parse(file);
    } //end-constructor
    
-   // ==========================================================================
+   // --------------------------------------------------------------------------
+   
+   /** Creates a new instance of vFoldedLine
+    * @param reader java.io.InputStreamReader
+    */
+   public vObject(java.io.InputStreamReader inputfile) throws java.io.IOException, vParseException {
+      this(new java.io.BufferedReader(inputfile));
+   }   
+   
+   // --------------------------------------------------------------------------
+   
+   /** Creates a new instance of vFoldedLine.
+    * @param reader java.io.BufferedReader
+    */
+   public vObject(java.io.BufferedReader reader) throws java.io.IOException, vParseException {
+      this();
+      parse(new vFoldedFile(reader));
+   }   
+
+// ==========================================================================
    
    protected void parse(vFoldedFile file) throws vParseException {
       String line = null;
@@ -336,6 +355,17 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       this.setRecordID(rec.getCategory());
    } // end-method
    
+// --------------------------------------------------------------------------
+
+/** Generates a data array from a set of object fields.
+  * Subclasses that parse record data should implement this method so they can
+  * reconstruct the data byte array from their object fields so it can be written back
+  * to the handheld.
+  */
+protected void generateData() {
+   super.generateData();
+} // end-method
+
 // --------------------------------------------------------------------------
    
    /**
