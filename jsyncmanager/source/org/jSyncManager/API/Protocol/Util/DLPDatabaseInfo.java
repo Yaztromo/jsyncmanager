@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 3.8 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 3.9 2004/11/14 18:06:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** A class to store information on a handheld database.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 18:06:03 $.
+  * @version $Revision: 3.9 $
   */
 public class DLPDatabaseInfo implements Serializable {
    /** A flag to denote that this database should be excluded from synchronization.    */
@@ -66,7 +66,7 @@ public class DLPDatabaseInfo implements Serializable {
 
 /** DLPDatabaseInfo default constructor.
  */
-DLPDatabaseInfo() {
+public DLPDatabaseInfo() {
    super();
 } // end-constructor
 
@@ -273,7 +273,7 @@ public int getVersion() {
 /** Set the backup time from a DLP_Date object.
  * @param dlp_date DLP_Date object.
  */
-void setBackupTime(DLP_Date dlp_date) {
+public void setBackupTime(DLP_Date dlp_date) {
    backupTime = dlp_date;
 } // end-method
 
@@ -282,7 +282,7 @@ void setBackupTime(DLP_Date dlp_date) {
 /** Set the creation time from a DLP_Date object.
  * @param dlp_date DLP_Date object.
  */
-void setCreationTime(DLP_Date dlp_date) {
+public void setCreationTime(DLP_Date dlp_date) {
    creationTime = dlp_date;
 } // end-method
 
@@ -291,8 +291,19 @@ void setCreationTime(DLP_Date dlp_date) {
 /** Set the creator ID from an int value.
  * @param i int value of new creator ID.
  */
-void setCreator(int i) {
+public void setCreator(int i) {
    creator = i;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Set the creator of this database from a four-chcracter String value.
+  * If the String exceeds 4 characters, only the first four will be used.
+  * @param id the named creator identifier.
+  */
+public void setCreatorID(String id) {
+   byte[] idBytes = id.getBytes();
+   creator = UnsignedByte.unsignedBytes2Int(idBytes[0], idBytes[1], idBytes[2], idBytes[3]);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -300,7 +311,7 @@ void setCreator(int i) {
 /** Set the database flags from a char value.
  * @param c char value of database flags.
  */
-void setDatabaseFlags(char c) {
+public void setDatabaseFlags(char c) {
    databaseFlags = c;
 } // end-method
 
@@ -309,7 +320,7 @@ void setDatabaseFlags(char c) {
 /** Set the database index from a char value.
  * @param c char value of new database index.
  */
-void setDatabaseIndex(char c) {
+public void setDatabaseIndex(char c) {
    databaseIndex = c;
 } // end-method
 
@@ -318,7 +329,7 @@ void setDatabaseIndex(char c) {
 /** Set the misc flags from a byte value.
  * @param flags byte value of misc flags.
  */
-void setMiscFlags(byte flags) {
+public void setMiscFlags(byte flags) {
    miscFlags = flags;
 } // end-method
 
@@ -327,7 +338,7 @@ void setMiscFlags(byte flags) {
 /** Set the modification number from an int value.
  * @param i int value of new modification number.
  */
-void setModificationNumber(int i) {
+public void setModificationNumber(int i) {
    modificationNumber = i;
 } // end-method
 
@@ -336,7 +347,7 @@ void setModificationNumber(int i) {
 /** Set the modification number from an DLP_Date value.
  * @param dlp_date new DLP_Date modification time value.
  */
-void setModificationTime(DLP_Date dlp_date) {
+public void setModificationTime(DLP_Date dlp_date) {
    modificationTime = dlp_date;
 } // end-method
 
@@ -345,7 +356,7 @@ void setModificationTime(DLP_Date dlp_date) {
 /** Set the name of this database.
  * @param s String new name.
  */
-void setName(String s) {
+public void setName(String s) {
    name = s;
 } // end-method
 
@@ -354,8 +365,19 @@ void setName(String s) {
 /** Set the type of this database from an int value.
  * @param i int new type value.
  */
-void setType(int i) {
+public void setType(int i) {
    type = i;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Set the type of this database from a four-chcracter String value.
+  * If the String exceeds 4 characters, only the first four will be used.
+  * @param id the named type identifier.
+  */
+public void setTypeID(String id) {
+   byte[] idBytes = id.getBytes();
+   type = UnsignedByte.unsignedBytes2Int(idBytes[0], idBytes[1], idBytes[2], idBytes[3]);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -363,7 +385,7 @@ void setType(int i) {
 /** Set the version of this database from an int value.
  * @param i int new version value.
  */
-void setVersion(int i) {
+public void setVersion(int i) {
    version = i;
 } // end-method
 
