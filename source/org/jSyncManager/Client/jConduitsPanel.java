@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.13 2003/06/16 04:27:02 dingodave Exp $
+// $Id: jConduitsPanel.java,v 1.14 2003/06/16 07:01:05 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
  * This class handles the jConduits panel.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 04:27:02 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 07:01:05 $.
+ * @version $Revision: 1.14 $
  */
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
     protected JList jConduitList;
@@ -285,6 +285,9 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
                 //demd.setDescriptionText(rb.getString("error.conduitinstaller.alreadyinstalled.desc"));
                 //demd.setDetailsText(rb.getString("error.conduitinstaller.alreadyinstalled.details"));
                 //demd.setVisible(true);
+            } /* endtry */
+            catch (Throwable t) {
+                // If we get here, it's because the jConduit was /not/ found, which is what we want.
 
                 // Install the jConduit
                 preferences.registerConduit(conduit);
@@ -293,9 +296,6 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
                 PluginSettings ps=createPluginSettings(conduit);
                 ps.setAssociation(conduit);
                 if (ps!=null) addPluginSettings(ps);
-            } /* endtry */
-            catch (Throwable t) {
-                // If we get here, it's because the jConduit was /not/ found, which is what we want.
             } /* endcatch */
         } /* endif */
         
