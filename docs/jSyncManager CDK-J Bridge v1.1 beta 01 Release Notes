@@ -1,0 +1,155 @@
+jSyncManager CDK-J Bridge v1.1 beta 01 -- RELEASE NOTES
+=======================================================
+
+Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+Date:  20040723
+
+Welcome to the jSyncManager CDK-J Bridge Release Notes.  This
+document contains important information on this release.  Please be sure
+to read it before attempting to use the files in this release.
+
+
+CONTENTS 
+========
+
+1.0      -- NOTICES 
+   1.1   -- How this Program is Licensed 
+   1.2   -- Contacting Us
+
+2.0      -- USAGE NOTES
+   2.1   -- How to use this library
+   2.2   -- Where to obtain documentation for this library
+   2.3   -- Where to obtain source code for this library 
+   2.4   -- CVS tags for this library
+   2.5   -- Dependencies
+
+
+1.0 -- NOTICES 
+==============
+
+1.1 -- How This Program is Licensed 
+-----------------------------------
+
+These files are released under the LGNU Lesser General Public License,
+version 2.1.  Please be aware of the following notice concerning this
+software:
+
+   The jSyncManager CDK-J Bridge
+   Copyright (C) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+   This library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   This library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with this library; if not, write to the Free Software
+   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+
+For full text of this license, please see:
+
+         http://www.opensource.org/licenses/lgpl-license.php
+
+
+
+1.2 -- Contacting Us 
+--------------------
+
+Questions or comments concerning this program, its contents, or its
+license should be directed to the jSyncManager team.  Here's how you can
+contact us online:
+
+      E-Mail:     info@jsyncmanager.org 
+      Web:        http://www.jsyncmanager.org 
+      IRC:        irc://irc.sourceforge.net/jsyncmanager
+
+
+2.0 -- USAGE NOTES 
+==================
+
+2.1 -- How to use this Library:
+------------------------------
+
+    The jSyncManager CDK-J Bridge classes provide a mechanism in which to run
+cconduits written for PalmSource's Conduit Development Kit for Java (CDK-J) on
+any Java-enabled platfform through the jSyncManager.
+
+    The jSyncManager Development Team strongly ssuggests that new developers
+use the jSyncManager's Object-Oriented jConduit APIs for developing their
+conduit code, however developers who have already written conduits using 
+PalmSource's CDK-J (recently renamed "JSync") and wish to run them on
+non-Windows platforms, or who wish to switch to the jSyncManager may do so
+using this library.
+
+    While a full HOWTO document is forthcoming, here are the basic steps to
+using this library:
+
+    0) Place this library somewhere in your CLASSPATH.  Note that it *must*
+    appear _before_ PalmSource's JARs in order to be able to replace CDK-J
+    classes as necessary.
+    
+    1) Subclass the AbstractCDKJConduit class, and implement its abtract 
+    methods.  The data these methods should return is the data you would 
+    normally place in the Windows Registry for your CDK-J Conduit.  Note that as 
+    the AbstractCDKJConduit is subclasses from the jSyncManager's 
+    AbstractConduit class, it follows the same placement rules (ie:  your 
+    subclass X would need to be placed into the package 
+    "org.jSyncManager.Conduit.X" in order to be discoverable by the 
+    jSyncManager).
+    
+    2) Compile your AbstractCDKJConduit subclass.
+    
+    3) Ensure your CDK-J conduit class is in your CLASSPATH.
+    
+    4) Run the jSyncManager, and install your AbstractCDKJConduit subclass.  
+    This subclass will automatically load your CDK-J conduit as necessary.
+
+    5) Synchronize with the jSyncManager as usual.
+    
+
+2.2 -- Where to obtain documentation for this Library
+-----------------------------------------------------
+
+    Documentation for this library is available through the jSyncManager website.  Please visit us at:
+    
+                    http://www.jsyncmanager.org
+                    
+
+2.3   -- Where to obtain source code for this library
+-----------------------------------------------------
+
+Source Code for this program is available from our project web site at
+http://sf.jsyncmanager.org.  This library's sources are released under
+the LGPL license -- please be sure to familiarize yourself with its 
+requirements before modifying the sources for this program.
+
+
+2.4   -- CVS tags for this library
+----------------------------------
+
+Source code for this program is accessible via the Internet through the
+Concurrent Versions System (CVS).  For information on how to access this
+source repository, please visit:
+
+https://sourceforge.net/cvs/?group_id=63234
+
+This program's sources are tagged as follows:  JSYNCMAN_CDKJ-Bridge_1-1_beta_01
+
+
+2.5   -- Dependencies
+---------------------
+
+    This library requires PalmSource's Conduit Development Kit for Java, or PalmSource's JSync Conduit Development Kit.  You can obtain this library by downloading the PalmSource Conduit Development Kit for Windows, through:
+    
+                    http://wwww.palmos.com
+
+	This library also requires the jSyncManager API v3.2 or later.  You can download this through the jSyncManager website at:
+
+                    http://www.jsyncmanager.org
+                    
