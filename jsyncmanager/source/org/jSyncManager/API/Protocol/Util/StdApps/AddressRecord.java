@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.7 2004/07/26 07:13:56 yaztromo Exp $
+// $Id: AddressRecord.java,v 3.8 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/26 07:13:56 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.8 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -239,9 +239,9 @@ protected synchronized void generateData() {
    
    // Next, add in the two bitmapped fields
    data[i++]=0;
-   data[i++]=(byte)((displayForList << 3) & phoneFieldOrders[4]);
-   data[i++]=(byte)((phoneFieldOrders[3] << 3) & phoneFieldOrders[2]);
-   data[i++]=(byte)((phoneFieldOrders[1] << 3) & phoneFieldOrders[0]);
+   data[i++]=(byte)((displayForList << 4) | (byte)phoneFieldOrders[4]);
+   data[i++]=(byte)((phoneFieldOrders[3] << 4) | (byte)phoneFieldOrders[2]);
+   data[i++]=(byte)((phoneFieldOrders[1] << 4) | (byte)phoneFieldOrders[0]);
 
    i = UnsignedByte.copyIntToByteArray(contentFlags, data, i);
 
