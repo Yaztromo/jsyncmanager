@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.6 2003/04/07 22:56:37 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.7 2003/04/11 02:52:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:37 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/11 02:52:13 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
@@ -102,8 +102,11 @@ public class ConnectionPanel extends AbstractSettingsPanel {
     connection.setOpaque(false);
     connection.setBorder(BorderFactory.createLineBorder(Color.orange));
 
+    // Future extension
     JButton install = new JButton(rb.getString("install"));
     JButton remove = new JButton(rb.getString("remove"));
+    install.setVisible(false);
+    remove.setVisible(false);
 
     panel.add(connection, "1, 1");
     panel.add(install, "4, 1");
