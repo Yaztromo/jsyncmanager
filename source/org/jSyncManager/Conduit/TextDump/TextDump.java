@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.17 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: TextDump.java,v 1.18 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -35,6 +35,7 @@ import java.io.*;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.*;
+import java.util.Properties;
 
 // ==========================================================================
 
@@ -42,10 +43,11 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.17 $
+ * @version $Revision: 1.18 $
  */
 
 public final class TextDump extends AbstractConduit {
+   private transient JPanel ret = null; // ConfigPanel main panel
    private transient JCheckBox toHRF_CB = null;  // CheckBox for human-readable format
    private transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
    private transient JCheckBox toXML_CB = null;  // CheckBox for XML format
@@ -56,9 +58,11 @@ public final class TextDump extends AbstractConduit {
    private transient JCheckBox dirtyOnly_CB = null;    // CheckBox sync only dirty records option
    private transient JCheckBox includeSecret_CB = null;   // CheckBox include secret records
    private transient JCheckBox resetDirty_CB = null;      // CheckBox reset all dirty flags
-    
    private transient JList databaseList = null;  // A JList object to hold the databases for selection
     
+   private transient JTextField dirField = null;   // A JTextField to hold the destination directory for the output files
+   private transient JButton dirChgBtn = null;  // A JButton object to call a directory-selection method
+
    private transient JPanel dumpTypePanel  = null;  // Used to hold the dump type checkboxes
    private transient JPanel listPanel      = null;  // Used to hold the database list
    private transient JPanel optionsPanel   = null;  // Used to hold the sync options
@@ -93,6 +97,8 @@ public final class TextDump extends AbstractConduit {
    private transient MailDBCSV mailcsv = null;
    private transient ExpenseDBCSV expensecsv = null;
 
+   private transient Properties props = null;
+   
    private static final long serialVersionUID = 2124995205542701392L;
 
    /** The name for the dump directory.               */
@@ -294,11 +300,18 @@ public final class TextDump extends AbstractConduit {
      * @return a JPanel containing whatever configuration widgets your jConduit requires.
      */
    protected JPanel constructConfigPanel() {
-      JPanel ret = new JPanel(new GridBagLayout());
+      ret = new JPanel(new GridBagLayout());
       GridBagConstraints constraints = new GridBagConstraints();
 
       JLabel dirLabel = new JLabel(getConduitResourceBundle().getString("textdump.dirlabel"));
-      JTextField dirField = new JTextField(Synchronizer.getHomeDirectory());
+      Properties props = getProperties();
+      if (props.getProperty("textdump.outputdir") == null) {
+         dirField = new JTextField(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME);
+      }
+      else {
+         dirField = new JTextField(props.getProperty("textdump.outputdir"));
+      }
+      dirChgBtn = new JButton(getConduitResourceBundle().getString("textdump.dirchgbutton"));
         
       databaseList = new JList(databases);
       databaseList.setAutoscrolls(true);
@@ -363,15 +376,27 @@ public final class TextDump extends AbstractConduit {
         
       constraints.gridx = 0;
       constraints.gridy = 0;
+      constraints.weightx = 0.7;
+      constraints.fill = GridBagConstraints.BOTH;
       directoryPanel.add(dirLabel, constraints);
       constraints.gridx = 1;
       constraints.gridy = 0;
       constraints.weightx = 1.0;
       directoryPanel.add(dirField, constraints);
+      constraints.gridx = 2;
+      constraints.gridy = 0;
+      constraints.weightx = 0.7;
+      directoryPanel.add(dirChgBtn, constraints);
+      dirChgBtn.addActionListener(new java.awt.event.ActionListener() {
+         public void actionPerformed(java.awt.event.ActionEvent evt) {
+            chgDirBtnActionPerformed(evt);
+         }
+      });
 
       constraints.gridx = 0;
       constraints.gridy = 3;
       constraints.gridwidth = 2;
+      constraints.weightx = 1.0;
       constraints.fill = GridBagConstraints.HORIZONTAL;
       constraints.anchor = GridBagConstraints.NORTHWEST;
       optionsPanel.add(directoryPanel, constraints);
@@ -415,6 +440,30 @@ public final class TextDump extends AbstractConduit {
       return ret;
    } // end-method
     
+// --------------------------------------------------------------------------
+
+   /** Write the specified record in the approperiate manner.
+     * @param record the record to be written.
+     * @param the record in its raw byte format as read from the handheld device.
+     */
+   private void chgDirBtnActionPerformed(java.awt.event.ActionEvent evt) {
+      if (evt.getSource() == dirChgBtn) {
+         JFileChooser filechoice = new JFileChooser(dirField.getText());
+         filechoice.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+         filechoice.setFileHidingEnabled(false);
+         int result = filechoice.showOpenDialog(ret);
+         if (result == JFileChooser.APPROVE_OPTION) {
+            try {
+               getProperties().setProperty("textdump.outputdir", filechoice.getSelectedFile().getCanonicalPath());
+               getProperties().store(new FileOutputStream(new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+"jsyncman_"+DUMP_DIRNAME+".properties")), "TextDump JConduit properties");
+               dirField.setText(filechoice.getSelectedFile().getCanonicalPath());
+            }
+            catch (IOException exc) {
+               JOptionPane.showMessageDialog(null, "Exception thrown while accessing selected file:\n" + exc.getMessage(), "Error accessing output directory", JOptionPane.ERROR_MESSAGE);
+            }
+         }
+      }
+   }
 // --------------------------------------------------------------------------
 
    /** Write the specified record in the approperiate manner.
@@ -634,6 +683,33 @@ public final class TextDump extends AbstractConduit {
       return -1;
    } // end-method
     
+// --------------------------------------------------------------------------
+    
+   /** This method retrieves the Properties file for the TextDump settings
+    * @return props Properties file for the TextDump JConduit
+    */
+   private Properties getProperties() {
+      if (props == null) {
+         props = new Properties();
+         try {
+            props.load(new FileInputStream(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+"jsyncman_"+DUMP_DIRNAME+".properties"));
+         }
+         catch (IOException exc) {
+            props.setProperty("textdump.outputdir", Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME);
+            try {
+               props.store(new FileOutputStream(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+"jsyncman_"+DUMP_DIRNAME+".properties"), "TextDump JConduit properties");
+            }
+            catch (FileNotFoundException exc2) {
+               JOptionPane.showMessageDialog(null, "Directory selected was not found:\n" + exc.getMessage(), "Error accessing output directory", JOptionPane.ERROR_MESSAGE);
+            }
+            catch (IOException exc2) {
+               JOptionPane.showMessageDialog(null, "Error accessing selected directory:\n" + exc.getMessage(), "Error accessing output directory", JOptionPane.ERROR_MESSAGE);
+            }
+         }
+      }
+      
+      return props;
+   }
 // ==========================================================================
     
 } // end-class
