@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 3.4 2003/12/21 18:36:01 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.5 2003/12/23 05:47:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 18:36:01 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/23 05:47:59 $.
+  * @version $Revision: 3.5 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -1185,21 +1185,24 @@ private Argument[] parseArguments(int i, byte data[]) {
       byte byte0 = data[j++];
       byte byte1 = data[j++];
       char c = UnsignedByte.unsignedBytes2Char(byte0, byte1);
-      int l;
+      int l, m;
 
       if((c & LONG_ARGUMENT_FLAG) == LONG_ARGUMENT_FLAG) {
-         l = UnsignedByte.unsignedBytes2Int(data[j++], data[j++], data[j++], data[j++]) + 6;
+         m = UnsignedByte.unsignedBytes2Int(data[j++], data[j++], data[j++], data[j++]);
+         l = m + 6;
       } else {
          if((byte0 & SMALL_ARGUMENT_FLAG) == SMALL_ARGUMENT_FLAG) {
-            l = UnsignedByte.unsignedBytes2Char(data[j++], data[j++]) + 4;
+            m = UnsignedByte.unsignedBytes2Char(data[j++], data[j++]);
+	    l = m + 4;
          } else {
-            l = UnsignedByte.intValue(byte1) + 2;
+            m = UnsignedByte.intValue(byte1);
+	    l = m + 2;
          }
       }
 
-      j = k;
       byte argData[] = new byte[l];
-      System.arraycopy(data, j, argData, 0, l);
+      System.arraycopy(data, k, argData, 0, l);
+      j+=m;
       arg[i1] = parseArgument(argData);
    }
    return arg;
