@@ -17,7 +17,12 @@ if ! test $JRE_HOME; then
  echo "ERROR: JRE_HOME not found in your environment."
  echo "Please, set the JRE_HOME variable in your environment to match the"
  echo "location of the Java Virtual Machine (run-time) you want to use."
- exit 0
+ if [ -e $JAVA_HOME/jre ]; then
+ 	echo "Default being set to $JAVA_HOME/jre"
+	export JRE_HOME=$JAVA_HOME/jre
+ else
+ 	exit 0
+ fi
 fi
 
 if ! test $ANT_HOME; then
