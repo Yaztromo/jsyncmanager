@@ -1,1 +1,1 @@
-**/USBTransport*.java
+**/*USBTransport*.java

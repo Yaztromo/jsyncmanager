@@ -6,7 +6,7 @@
 	<property file="${tools.conf.dir}/build.properties"/>
 	<property file="${tools.conf.dir}/deploy.properties"/>
 	<property file="${tools.conf.dir}/autobuild.properties"/>
-	<property name="src.dir"						value="src"/>
+	<property name="src.dir"						value="source"/>
 	<property name="dist.dir"					value="dist"/>
 	<property name="docs.dir"					value="docs"/>
 	<property name="apidocs.dir"				value="apidocs"/>
@@ -56,6 +56,12 @@
 		</copy>
 	</target>
 	
+	<target name="copy.conf">
+		<copy todir="${build.classes.dir}">
+			<fileset dir="${conf.dir}"/>
+		</copy>
+	</target>
+	
 	
 	<!-- ======================================================================= -->
 	<!-- COMPILATION TARGETS -->
@@ -63,7 +69,7 @@
 	<target name="compile.init" depends="init">
 		<!-- Create the build directory structure used by compile -->
 		<mkdir dir="${build.classes.dir}"/>
-		<antcall target="copy.img"/>
+		<antcall target="copy.conf"/>
 		<available classname="usb.core.USBListener" classpath="${compile.classpath}"
 						property="usb.exists" value="true"/>
 		<available classname="javax.comm.CommPort" classpath="${compile.classpath}"
