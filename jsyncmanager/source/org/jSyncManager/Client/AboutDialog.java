@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AboutDialog.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: AboutDialog.java,v 3.3 2004/10/08 05:24:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Threads.VersionInfo;
 /** The About Dialog.
   * This class contains the data from the jSyncManager About Dialog.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:45 $.
+  * @version $Revision: 3.3 $
   */
 
 public final class AboutDialog extends JDialog {
@@ -61,7 +61,7 @@ public final class AboutDialog extends JDialog {
       textPane.setOpaque(false);
       textPane.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
 
-      String aboutText = "jSyncManager, "+VersionInfo.versionString()+rb.getString("version.info");
+      String aboutText = "jSyncManager, "+VersionInfo.getCurrentVersion().toString()+rb.getString("version.info");
       textPane.setText(aboutText);
 
       this.getContentPane().add(new JLabel(logo));

@@ -20,10 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: VersionInfo.java,v 3.1 2004/10/08 05:24:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
+
+import org.w3c.dom.Element;
 
 // ==========================================================================
 
@@ -33,7 +35,7 @@ package org.jSyncManager.API.Threads;
   * If you do a build from CVS sources, this class will show the revision number of the last
   * official jSyncManager file release.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:17 $.
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:30 $.
   * @version 1.0
   */
 
@@ -56,11 +58,38 @@ public class VersionInfo {
    private static final String RELEASE_TYPE = ALPHA_RELEASE;
    private static final int SUBMINOR = 2;
 
+   /** A field to store the major release version.       */
+   private int majorVersion = MAJOR_VERSION;
+   
+   /** A field to store the minor release version.       */
+   private int minorVersion = MINOR_VERSION;
+   
+   /** A field to store the release type.                */
+   private String releaseType = RELEASE_TYPE;
+   
+   /** A field to store the releases subminor version.   */
+   private int subMinor = SUBMINOR;
+
+   /** A static field to store the version info for the running release.   */
+   private static VersionInfo currentVersion = new VersionInfo();
+
 // ==========================================================================
 
-/** This class cannot be constructed.
+/** The internal constructor for creating the current version info object.
   */
 private VersionInfo() {
+   // noop
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Creates a new version information object based on the supplied DOM element.
+  */
+public VersionInfo(Element domElement) throws NumberFormatException {
+   majorVersion = Integer.parseInt(domElement.getAttribute("major"));
+   minorVersion = Integer.parseInt(domElement.getAttribute("minor"));
+   releaseType = domElement.getAttribute("type");
+   subMinor = Integer.parseInt(domElement.getAttribute("subminor"));
 } // end-constructor
 
 // ==========================================================================
@@ -68,7 +97,7 @@ private VersionInfo() {
 /** Retrieves the major revision for this release.
   * @return the major revision for this release.
   */
-public static final int getMajorVersion() {
+public final int getMajorVersion() {
    return MAJOR_VERSION;
 } // end-method
 
@@ -77,7 +106,7 @@ public static final int getMajorVersion() {
 /** Retrieves the minor revision for this release.
   * @return the minor revision for this release.
   */
-public static final int getMinorVersion() {
+public final int getMinorVersion() {
    return MINOR_VERSION;
 } // end-method
 
@@ -86,7 +115,7 @@ public static final int getMinorVersion() {
 /** Retrieves the release status for this release.
   * @return the release status for this release.
   */
-public static final String getReleaseType() {
+public final String getReleaseType() {
    return RELEASE_TYPE;
 } // end-method
 
@@ -95,7 +124,7 @@ public static final String getReleaseType() {
 /** Retrieves the subversion for this release.
   * @return the subversion for this release.
   */
-public static final int getSubMinor() {
+public final int getSubMinor() {
    return SUBMINOR;
 } // end-method
 
@@ -104,12 +133,21 @@ public static final int getSubMinor() {
 /** Converts this version information to a String.
   * @return this version information to a String.
   */
-public static final String versionString() {
+public final String toString() {
    StringBuffer sb = new StringBuffer(16);
    sb.append('v').append(getMajorVersion()).append('.').append(getMinorVersion()).append(' ');
    sb.append(getReleaseType()).append(' ').append(getSubMinor());
    
    return sb.toString();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the VersionInfo object for the currently running version.
+  * @return the VersionInfo object for the currently running version.
+  */
+public static final VersionInfo getCurrentVersion() {
+   return currentVersion;
 } // end-method
 
 // ==========================================================================

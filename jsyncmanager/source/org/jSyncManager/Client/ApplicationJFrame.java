@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 3.3 2004/09/23 02:25:32 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 3.4 2004/10/08 05:24:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -43,8 +43,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:32 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:45 $.
+  * @version $Revision: 3.4 $
   */
 
 public final class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
@@ -92,7 +92,7 @@ public ApplicationJFrame(RegistrationData preferences) throws Exception {
       restoreDlg = new RestoreDialog(this);
 
       this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-      this.setTitle("jSyncManager "+VersionInfo.versionString());
+      this.setTitle("jSyncManager "+VersionInfo.getCurrentVersion().toString());
       this.setIconImage(icon.getImage());
       this.setJMenuBar(menuBar);
       this.getContentPane().setBackground(java.awt.Color.black);
