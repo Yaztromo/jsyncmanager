@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: SetFontFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class SetFontFunction extends AbstractTextFunction {
-   protected static final byte SET_FONT = (byte)0x11; 	//Set font 	1 	font specifier
+   static final byte FUNCTION_ID = (byte)0x11; 	//Set font 	1 	font specifier
    protected static final int SIZE_SET_FONT =  3;
    
    public static final byte REGULAR_TEXT = 0; 	// Regular text. 	stdFont 	stdFont
@@ -51,17 +51,17 @@ public class SetFontFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public SetFontFunction(byte fontID) {
-   super(SET_FONT);
+   super(FUNCTION_ID);
    this.fontID = fontID;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
 SetFontFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(SET_FONT);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=SET_FONT) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+SET_FONT);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    fontID = buffer[i++];
@@ -81,11 +81,13 @@ public void setFontID(byte fontID) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    fontID = buffer[i++];
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

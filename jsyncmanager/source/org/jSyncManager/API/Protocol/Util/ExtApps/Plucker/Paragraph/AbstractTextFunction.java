@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: AbstractTextFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
   * This is used for modifying how text is displayed, addition of links, and
   * other information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 01:20:27 $.
+  * @version $Revision: 1.1 $
   */
 
 public abstract class AbstractTextFunction {
@@ -60,7 +60,7 @@ public void setFunctionID(byte funcID) {
 
 // --------------------------------------------------------------------------
 
-public abstract void writeAsBytes(byte[] buffer, int offset);
+public abstract int writeAsBytes(byte[] buffer, int offset);
 
 // --------------------------------------------------------------------------
 

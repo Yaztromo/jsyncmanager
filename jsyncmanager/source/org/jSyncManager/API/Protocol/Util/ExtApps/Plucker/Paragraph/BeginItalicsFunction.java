@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: BeginItalicsFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,30 +28,32 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class BeginItalicsFunction extends AbstractTextFunction {
-   protected static final byte BEGIN_ITALICS = (byte)0x40; 	//Italic text begins 	0 	no data
+   static final byte FUNCTION_ID = (byte)0x40; 	//Italic text begins 	0 	no data
    protected static final int SIZE_BEGIN_ITALICS = 2;
 
 // ==========================================================================
 
 public BeginItalicsFunction() {
-   super(BEGIN_ITALICS);
+   super(FUNCTION_ID);
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
 BeginItalicsFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(BEGIN_ITALICS);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=BEGIN_ITALICS) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+BEGIN_ITALICS);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
 } // end-constructor
 
 // ==========================================================================
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

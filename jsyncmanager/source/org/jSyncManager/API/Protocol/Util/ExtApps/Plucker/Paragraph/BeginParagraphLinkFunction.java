@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: BeginParagraphLinkFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class BeginParagraphLinkFunction extends AbstractTextFunction {
-   protected static final byte BEGIN_PARAGRAPH_LINK = (byte)0x0C; 	//Paragraph link begins 	4 	record ID, paragraph offset
+   static final byte FUNCTION_ID = (byte)0x0C; 	//Paragraph link begins 	4 	record ID, paragraph offset
    protected static final byte SIZE_BEGIN_PARAGRAPH_LINK = 6;
    
    protected char recordID;
@@ -39,7 +39,7 @@ public class BeginParagraphLinkFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public BeginParagraphLinkFunction(char recID, char offset) {
-   super(BEGIN_PARAGRAPH_LINK);
+   super(FUNCTION_ID);
    recordID = recID;
    this.offset = offset;
 } // end-constructor
@@ -47,10 +47,10 @@ public BeginParagraphLinkFunction(char recID, char offset) {
 // --------------------------------------------------------------------------
 
 BeginParagraphLinkFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(BEGIN_PARAGRAPH_LINK);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=BEGIN_PARAGRAPH_LINK) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+BEGIN_PARAGRAPH_LINK);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    recordID = UnsignedByte.unsignedBytes2Char(buffer[i++], buffer[i++]);
@@ -83,12 +83,14 @@ public void setParagraphOffset(char offset) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    i = UnsignedByte.copyCharToByteArray(recordID, buffer, i);
    i = UnsignedByte.copyCharToByteArray(this.offset, buffer, i);
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

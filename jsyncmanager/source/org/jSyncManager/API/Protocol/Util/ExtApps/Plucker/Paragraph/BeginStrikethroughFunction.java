@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: BeginStrikethroughFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,30 +28,32 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class BeginStrikethroughFunction extends AbstractTextFunction {
-   protected static final byte BEGIN_STRIKETHROUGH = (byte)0x70; 	//Strike-through text begins 	0 	no data
+   static final byte FUNCTION_ID = (byte)0x70; 	//Strike-through text begins 	0 	no data
    protected static final int SIZE_BEGIN_STRIKETHROUGH = 2;
 
 // ==========================================================================
 
 public BeginStrikethroughFunction() {
-   super(BEGIN_STRIKETHROUGH);
+   super(FUNCTION_ID);
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
 BeginStrikethroughFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(BEGIN_STRIKETHROUGH);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=BEGIN_STRIKETHROUGH) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+BEGIN_STRIKETHROUGH);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
 } // end-constructor
 
 // ==========================================================================
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

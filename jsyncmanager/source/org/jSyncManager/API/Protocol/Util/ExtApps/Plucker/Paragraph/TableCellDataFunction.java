@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: TableCellDataFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class TableCellDataFunction extends AbstractTextFunction {
-   protected static final byte TABLE_CELL_DATA = (byte)0x97; 	//Table cell data 	7 	8-bit alignment, 16-bit image record ID, 8-bit columns, 8-bit rows, 16-bit text length
+   static final byte FUNCTION_ID = (byte)0x97; 	//Table cell data 	7 	8-bit alignment, 16-bit image record ID, 8-bit columns, 8-bit rows, 16-bit text length
    protected static final int SIZE_TABLE_CELL_DATA = 9;
 
    protected byte alignment;
@@ -42,7 +42,7 @@ public class TableCellDataFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public TableCellDataFunction(byte alignment, char imageRecordID, byte columns, byte rows, char textLength) {
-   super(TABLE_CELL_DATA);
+   super(FUNCTION_ID);
    this.alignment = alignment;
    this.imageRecordID = imageRecordID;
    this.columns = columns;
@@ -53,10 +53,10 @@ public TableCellDataFunction(byte alignment, char imageRecordID, byte columns, b
 // --------------------------------------------------------------------------
 
 TableCellDataFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(TABLE_CELL_DATA);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=TABLE_CELL_DATA) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+TABLE_CELL_DATA);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
 
    alignment = buffer[i++];
@@ -128,7 +128,7 @@ public void setColumns(byte columns) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
@@ -139,6 +139,8 @@ public void writeAsBytes(byte[] buffer, int offset) {
    buffer[i++] = columns;
    buffer[i++] = rows;
    i = UnsignedByte.copyCharToByteArray(textLength, buffer, i);
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

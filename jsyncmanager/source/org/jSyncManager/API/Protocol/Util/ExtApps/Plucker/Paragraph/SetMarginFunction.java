@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: SetMarginFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class SetMarginFunction extends AbstractTextFunction {
-   protected static final byte SET_MARGIN = (byte)0x22; 	//Set margin 	2 	left margin, right margin
+   static final byte FUNCTION_ID = (byte)0x22; 	//Set margin 	2 	left margin, right margin
    protected static final int SIZE_SET_MARGIN = 5;
    
    protected byte leftMargin;
@@ -39,7 +39,7 @@ public class SetMarginFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public SetMarginFunction(byte left, byte right) {
-   super(SET_MARGIN);
+   super(FUNCTION_ID);
    leftMargin = left;
    rightMargin = right;
 } // end-constructor
@@ -47,10 +47,10 @@ public SetMarginFunction(byte left, byte right) {
 // --------------------------------------------------------------------------
 
 SetMarginFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(SET_MARGIN);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=SET_MARGIN) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+SET_MARGIN);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    leftMargin = buffer[i++];
@@ -83,12 +83,14 @@ public void setRightMargin(byte right) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    buffer[i++] = leftMargin;
    buffer[i++] = rightMargin;
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

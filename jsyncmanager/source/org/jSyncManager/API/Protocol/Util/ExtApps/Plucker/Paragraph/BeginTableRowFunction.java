@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: BeginTableRowFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,30 +28,32 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class BeginTableRowFunction extends AbstractTextFunction {
-   protected static final byte BEGIN_TABLE_ROW = (byte)0x90; 	//Begin new table row 	0 	 
+   static final byte FUNCTION_ID = (byte)0x90; 	//Begin new table row 	0 	 
    protected static final int SIZE_BEGIN_TABLE_ROW = 2;
 
 // ==========================================================================
 
 public BeginTableRowFunction() {
-   super(BEGIN_TABLE_ROW);
+   super(FUNCTION_ID);
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
 BeginTableRowFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(BEGIN_TABLE_ROW);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=BEGIN_TABLE_ROW) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+BEGIN_TABLE_ROW);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
 } // end-constructor
 
 // ==========================================================================
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

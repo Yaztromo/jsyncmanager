@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: EmbedImageFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class EmbedImageFunction extends AbstractTextFunction {
-   protected static final byte EMBED_IMAGE = (byte)0x1A;  	//Embedded image 	2 	image record ID
+   protected static final byte FUNCTION_ID = (byte)0x1A;  	//Embedded image 	2 	image record ID
    protected static final int SIZE_EMBED_IMAGE = 4;
    
    protected char recordID;
@@ -38,17 +38,17 @@ public class EmbedImageFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public EmbedImageFunction(char recID) {
-   super(EMBED_IMAGE);
+   super(FUNCTION_ID);
    recordID = recID;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
 EmbedImageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(EMBED_IMAGE);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=EMBED_IMAGE) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+EMBED_IMAGE);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    recordID = UnsignedByte.unsignedBytes2Char(buffer[i++], buffer[i++]);
@@ -68,11 +68,13 @@ public void setRecordID(char recID) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    i = UnsignedByte.copyCharToByteArray(recordID, buffer, i);
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

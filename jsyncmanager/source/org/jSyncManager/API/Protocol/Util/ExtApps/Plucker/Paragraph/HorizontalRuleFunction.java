@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: HorizontalRuleFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class HorizontalRuleFunction extends AbstractTextFunction {
-   protected static final byte HORIZONTAL_RULE = (byte)0x33; 	//Horizontal rule 	3 	8-bit height, 8-bit width (pixels), 8-bit width (%, 1-100)
+   static final byte FUNCTION_ID = (byte)0x33; 	//Horizontal rule 	3 	8-bit height, 8-bit width (pixels), 8-bit width (%, 1-100)
    protected static final int SIZE_HORIZONTAL_RULE = 5;
    
    protected byte height;
@@ -40,7 +40,7 @@ public class HorizontalRuleFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public HorizontalRuleFunction(byte height, byte widthInPixels, byte widthInPercent) {
-   super(HORIZONTAL_RULE);
+   super(FUNCTION_ID);
    this.height = height;
    this.widthInPixels = widthInPixels;
    this.widthInPercent = widthInPercent;
@@ -49,10 +49,10 @@ public HorizontalRuleFunction(byte height, byte widthInPixels, byte widthInPerce
 // --------------------------------------------------------------------------
 
 HorizontalRuleFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(HORIZONTAL_RULE);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=HORIZONTAL_RULE) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+HORIZONTAL_RULE);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    height = buffer[i++];
@@ -100,13 +100,15 @@ public void setWidthInPercent(byte w) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    buffer[i++] = height;
    buffer[i++] = widthInPixels;
    buffer[i++] = widthInPercent;
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

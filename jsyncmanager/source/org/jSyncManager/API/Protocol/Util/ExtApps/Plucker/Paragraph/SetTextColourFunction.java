@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: SetTextColourFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -32,7 +32,7 @@ import java.awt.Color;
 // ==========================================================================
 
 public class SetTextColourFunction extends AbstractTextFunction {
-   protected static final byte SET_TEXT_COLOUR = (byte)0x53; 	//Set text color 	3 	8-bit red, 8-bit green, 8-bit blue
+   static final byte FUNCTION_ID = (byte)0x53; 	//Set text color 	3 	8-bit red, 8-bit green, 8-bit blue
    protected static final int SIZE_SET_TEXT_COLOUR = 5;
    
    protected byte red;
@@ -42,7 +42,7 @@ public class SetTextColourFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public SetTextColourFunction(byte r, byte g, byte b) {
-   super(SET_TEXT_COLOUR);
+   super(FUNCTION_ID);
    red = r;
    green = g;
    blue = b;
@@ -51,7 +51,7 @@ public SetTextColourFunction(byte r, byte g, byte b) {
 // --------------------------------------------------------------------------
 
 public SetTextColourFunction(Color c) {
-   super(SET_TEXT_COLOUR);
+   super(FUNCTION_ID);
    red = (byte)c.getRed();
    green = (byte)c.getGreen();
    blue = (byte)c.getBlue();
@@ -60,10 +60,10 @@ public SetTextColourFunction(Color c) {
 // --------------------------------------------------------------------------
 
 SetTextColourFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(SET_TEXT_COLOUR);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=SET_TEXT_COLOUR) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+SET_TEXT_COLOUR);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    red = buffer[i++];
@@ -109,13 +109,15 @@ public void setBlue(byte b) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    buffer[i++] = red;
    buffer[i++] = green;
    buffer[i++] = blue;
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

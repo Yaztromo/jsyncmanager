@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: AdjustCustomFontGlyphPositionFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class AdjustCustomFontGlyphPositionFunction extends AbstractTextFunction {
-   protected static final byte ADJUST_CUSTOM_FONT_GLYPH_POS = (byte)0x8C; 	//Adjust custom font glyph position 	4 	X page position, Y page position
+   static final byte FUNCTION_ID = (byte)0x8C; 	//Adjust custom font glyph position 	4 	X page position, Y page position
    protected static final int SIZE_ADJUST_CUSTOM_FONT_GLYPH_POS = 6;
    
    protected char xPos;
@@ -39,7 +39,7 @@ public class AdjustCustomFontGlyphPositionFunction extends AbstractTextFunction 
 // ==========================================================================
 
 public AdjustCustomFontGlyphPositionFunction(char x, char y) {
-   super(ADJUST_CUSTOM_FONT_GLYPH_POS);
+   super(FUNCTION_ID);
    xPos = x;
    yPos = y;
 } // end-constructor
@@ -47,10 +47,10 @@ public AdjustCustomFontGlyphPositionFunction(char x, char y) {
 // --------------------------------------------------------------------------
 
 AdjustCustomFontGlyphPositionFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(ADJUST_CUSTOM_FONT_GLYPH_POS);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=ADJUST_CUSTOM_FONT_GLYPH_POS) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+ADJUST_CUSTOM_FONT_GLYPH_POS);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    xPos = UnsignedByte.unsignedBytes2Char(buffer[i++], buffer[i++]);
@@ -83,12 +83,14 @@ public void setYPosition(char y) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    i = UnsignedByte.copyCharToByteArray(xPos, buffer, i);
    i = UnsignedByte.copyCharToByteArray(yPos, buffer, i);
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: TextString.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -31,21 +31,21 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 public class TextString extends AbstractTextFunction {
 
-   protected static final byte NULL_FUNCTION_ID = -1;
+   static final byte FUNCTION_ID = -1;
    
    protected String text;
 
 // ==========================================================================
 
 public TextString(String s) {
-   super(NULL_FUNCTION_ID);
+   super(FUNCTION_ID);
    text = s;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
 TextString(byte[] buffer, int offset) {
-   super(NULL_FUNCTION_ID);
+   super(FUNCTION_ID);
 
    int len = StringManipulator.getCharArrayLength(buffer, offset);
    text = new String(buffer, offset, len);
@@ -65,9 +65,11 @@ public void setText(String s) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    byte[] data = text.getBytes();
    System.arraycopy(data, 0, buffer, offset, data.length);
+   
+   return offset+data.length;
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -1,0 +1,235 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published 
+// by the Free Software Foundation; either version 2.1 of the License, or 
+// (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public 
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
+
+import org.jSyncManager.API.Tools.UnsignedByte;
+
+import java.util.*;
+
+// ==========================================================================
+
+/** 
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
+  * @version $Revision: 1.6 $
+  */
+
+// ==========================================================================
+
+public class ParagraphData {
+
+   protected char attributes; // Extra spacing [0 - 7].
+   
+   protected Vector functionVector = new Vector();
+
+// ==========================================================================
+
+public ParagraphData() {
+   // Do nothing
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+public ParagraphData(char size, char attributes, byte[] buffer, byte offset) {
+   int i = offset;
+   this.attributes = attributes;
+   
+   while (i - offset < size) {
+      AbstractTextFunction next = null;
+      if (buffer[i]==0) {
+         // Start of a function -- determine which one and parse
+         i++;
+         try {
+            switch (buffer[i]) {
+               case AdjustCustomFontGlyphPositionFunction.FUNCTION_ID:
+                  next = new AdjustCustomFontGlyphPositionFunction(buffer, i);
+                  break;
+               case BeginCustomFontSpanFunction.FUNCTION_ID:
+                  next = new BeginCustomFontSpanFunction(buffer, i);
+                  break;
+               case BeginItalicsFunction.FUNCTION_ID:
+                  next = new BeginItalicsFunction(buffer, i);
+                  break;
+               case BeginPageLinkFunction.FUNCTION_ID:
+                  next = new BeginPageLinkFunction(buffer, i);
+                  break;
+               case BeginParagraphLinkFunction.FUNCTION_ID:
+                  next = new BeginParagraphLinkFunction(buffer, i);
+                  break;
+               case BeginStrikethroughFunction.FUNCTION_ID:
+                  next = new BeginStrikethroughFunction(buffer, i);
+                  break;
+               case BeginTableRowFunction.FUNCTION_ID:
+                  next = new BeginTableRowFunction(buffer, i);
+                  break;
+               case BeginUnderlineFunction.FUNCTION_ID:
+                  next = new BeginUnderlineFunction(buffer, i);
+                  break;
+               case ChangeFontPageFunction.FUNCTION_ID:
+                  next = new ChangeFontPageFunction(buffer, i);
+                  break;
+               case EmbedImageFunction.FUNCTION_ID:
+                  next = new EmbedImageFunction(buffer, i);
+                  break;
+               case EndCustomFontSpanFunction.FUNCTION_ID:
+                  next = new EndCustomFontSpanFunction(buffer, i);
+                  break;
+               case EndItalicsFunction.FUNCTION_ID:
+                  next = new EndItalicsFunction(buffer, i);
+                  break;
+               case EndLinkFunction.FUNCTION_ID:
+                  next = new EndLinkFunction(buffer, i);
+                  break;
+               case EndStrikethroughFunction.FUNCTION_ID:
+                  next = new EndStrikethroughFunction(buffer, i);
+                  break;
+               case EndUnderlineFunction.FUNCTION_ID:
+                  next = new EndUnderlineFunction(buffer, i);
+                  break;
+               case HorizontalRuleFunction.FUNCTION_ID:
+                  next = new HorizontalRuleFunction(buffer, i);
+                  break;
+               case InsertTableFunction.FUNCTION_ID:
+                  next = new InsertTableFunction(buffer, i);
+                  break;
+               case MultiEmbedImageFunction.FUNCTION_ID:
+                  next = new MultiEmbedImageFunction(buffer, i);
+                  break;
+               case NewLineFunction.FUNCTION_ID:
+                  next = new NewLineFunction(buffer, i);
+                  break;
+               case SetFontFunction.FUNCTION_ID:
+                  next = new SetFontFunction(buffer, i);
+                  break;
+               case SetMarginFunction.FUNCTION_ID:
+                  next = new SetMarginFunction(buffer, i);
+                  break;
+               case SetTextColourFunction.FUNCTION_ID:
+                  next = new SetTextColourFunction(buffer, i);
+                  break;
+               case TableCellDataFunction.FUNCTION_ID:
+                  next = new TableCellDataFunction(buffer, i);
+                  break;
+               case TextAlignmentFunction.FUNCTION_ID:
+                  next = new TextAlignmentFunction(buffer, i);
+                  break;
+               case UnicodeChar16Function.FUNCTION_ID:
+                  next = new UnicodeChar16Function(buffer, i);
+                  break;
+               case UnicodeChar32Function.FUNCTION_ID:
+                  next = new UnicodeChar32Function(buffer, i);
+                  break;
+            } // end-switch
+         } catch (InvalidFunctionException e) {
+            System.err.println("ParagraphData attempted to mis-parse a text function:\n"+e.toString());
+            e.printStackTrace(System.err);
+            continue;
+         } // end-catch
+      } else {
+         // Start of a text block.  Parse away...
+         next = new TextString(buffer, i);
+      } // end-if
+      
+      i+=next.getLength();
+      functionVector.addElement(next);
+   } // end-while
+} // end-method
+
+// ==========================================================================
+
+public int getSize() {
+   int size = 0;
+   for(Enumeration e=functionVector.elements();e.hasMoreElements();) {
+      size+=((AbstractTextFunction)e.nextElement()).getLength();
+   } // end-for
+   
+   return size;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int getExtraSpacing() {
+   return attributes & 0x00000007;
+} // end-method
+ 
+// --------------------------------------------------------------------------
+
+public void setExtraSpacing(int spacing) {
+   attributes = (char)((spacing > 7)?spacing%8:spacing);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public AbstractTextFunction getFunctionByIndex(int i) {
+   return (AbstractTextFunction)functionVector.elementAt(i);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int getFunctionCount() {
+   return functionVector.size();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public Enumeration getElements() {
+   return functionVector.elements();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void addElement(AbstractTextFunction function) {
+   functionVector.addElement(function);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void removeElement(AbstractTextFunction function) {
+   functionVector.removeElement(function);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void removeElementByIndex(int index) {
+   functionVector.removeElementAt(index);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public byte[] convertToBytes() {
+   byte[] ret = new byte[getSize()];
+   int i=0;
+   
+   for(Enumeration e=functionVector.elements();e.hasMoreElements();) {
+      i = ((AbstractTextFunction)e.nextElement()).writeAsBytes(ret, i);
+   } // end-for
+   
+   return ret;
+} // end-method
+
+// ==========================================================================
+
+} // end-method

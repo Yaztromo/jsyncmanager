@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: UnicodeChar16Function.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class UnicodeChar16Function extends AbstractTextFunction {
-   protected static final byte UNICODE_CHAR_16 = (byte)0x83; 	//16-bit Unicode character 	3 	alternate text length, 16-bit unicode character
+   static final byte FUNCTION_ID = (byte)0x83; 	//16-bit Unicode character 	3 	alternate text length, 16-bit unicode character
    protected static final int SIZE_UNICODE_CHAR_16 = 5;
    
    protected byte alternateTextLength;
@@ -39,7 +39,7 @@ public class UnicodeChar16Function extends AbstractTextFunction {
 // ==========================================================================
 
 public UnicodeChar16Function(byte length, char c) {
-   super(UNICODE_CHAR_16);
+   super(FUNCTION_ID);
    alternateTextLength = length;
    character = c;
 } // end-constructor
@@ -47,10 +47,10 @@ public UnicodeChar16Function(byte length, char c) {
 // --------------------------------------------------------------------------
 
 UnicodeChar16Function(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(UNICODE_CHAR_16);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=UNICODE_CHAR_16) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+UNICODE_CHAR_16);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
 
    alternateTextLength = buffer[i++];
@@ -83,12 +83,14 @@ public void setAlternateTextLength(byte len) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    buffer[i++] = alternateTextLength;
    i = UnsignedByte.copyCharToByteArray(character, buffer, i);
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------

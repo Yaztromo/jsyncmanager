@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: MultiEmbedImageFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class MultiEmbedImageFunction extends AbstractTextFunction {
-   protected static final byte MULTI_EMBED_IMAGE = (byte)0x5C; 	//Multiple embedded image 	4 	alternate image record ID, image record ID
+   static final byte FUNCTION_ID = (byte)0x5C; 	//Multiple embedded image 	4 	alternate image record ID, image record ID
    protected static final int SIZE_MULTI_EMBED_IMAGE = 6;
    
    protected char altImageRecordID;
@@ -39,7 +39,7 @@ public class MultiEmbedImageFunction extends AbstractTextFunction {
 // ==========================================================================
 
 public MultiEmbedImageFunction(char altID, char imgID) {
-   super(MULTI_EMBED_IMAGE);
+   super(FUNCTION_ID);
    altImageRecordID = altID;
    imageRecordID = imgID;
 } // end-constructor
@@ -47,10 +47,10 @@ public MultiEmbedImageFunction(char altID, char imgID) {
 // --------------------------------------------------------------------------
 
 MultiEmbedImageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
-   super(MULTI_EMBED_IMAGE);
+   super(FUNCTION_ID);
    int i=offset;
 
-   if (buffer[i]!=MULTI_EMBED_IMAGE) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+MULTI_EMBED_IMAGE);
+   if (buffer[i]!=FUNCTION_ID) throw new InvalidFunctionException("FID: "+buffer[i]+" != "+FUNCTION_ID);
    i++;
    
    altImageRecordID = UnsignedByte.unsignedBytes2Char(buffer[i++], buffer[i++]);
@@ -83,12 +83,14 @@ public void setImageRecordID(char recID) {
 
 // --------------------------------------------------------------------------
 
-public void writeAsBytes(byte[] buffer, int offset) {
+public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
    i = UnsignedByte.copyCharToByteArray(altImageRecordID, buffer, i);
    i = UnsignedByte.copyCharToByteArray(imageRecordID, buffer, i);
+   
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------
