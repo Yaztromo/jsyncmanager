@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/10/28 23:42:32 $
+Date:  $Date: 2004/10/29 16:01:53 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -278,9 +278,10 @@ This release sees some major additions over alpha 02, including:
  
  - Modified the ConduitHandler's getDeviceSerialNumber() method to use the new RPCPacket class.
 
- - Addded rudimentary ability to (somewhat) parse USB/TCP "magic" packets at the start of sync.
+ - Added rudimentary ability to (somewhat) parse USB/TCP "magic" packets at the start of sync.
 
  - Added support for the JavaX.USB API (JSR-080) for USB synchronization.
  
  - Added API.Protocol.Util.ParseException for the parseFields() methods in all of the *Block and *Record classes.
-
+ 
+ - Added some preliminary support for handling Plucker records.
