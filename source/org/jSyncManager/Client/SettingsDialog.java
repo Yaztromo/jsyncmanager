@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.8 2003/05/29 05:32:32 yaztromo Exp $
+// $Id: SettingsDialog.java,v 1.9 2003/06/05 06:31:37 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -31,16 +31,14 @@ import java.awt.*;
 import java.util.HashMap;
 import java.util.ResourceBundle;
 
-//import org.jSyncManager.Client.Layout.TableLayout;
-
 // ==========================================================================
 
 /** The Settings dialog.
  * Parent dialog window that manages a tabbed pane with
  * UserPreferences, Connection, and jConduit settings panels.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:32:32 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/05 06:31:37 $.
+ * @version $Revision: 1.9 $
  */
 
 public class SettingsDialog extends JDialog {
@@ -79,13 +77,6 @@ public class SettingsDialog extends JDialog {
         this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         this.setTitle(rb.getString("settings_option"));
         
-//        int border = 10;
-//        double[][] sizes = {
-//            {border, TableLayout.FILL, border}, // columns
-//            {border, TableLayout.PREFERRED, 5, TableLayout.PREFERRED, border} // rows
-//        };
-//        TableLayout table = new TableLayout(sizes);
-//        this.getContentPane().setLayout(table);
         this.getContentPane().setLayout(new GridBagLayout());
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -103,9 +94,6 @@ public class SettingsDialog extends JDialog {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         this.getContentPane().add(buttonPanel, gridBagConstraints);
-        
-//        this.getContentPane().add(tabbedPane, "1,1");
-//        this.getContentPane().add(buttonPanel, "1,3");
     } // end-constructor
     
     // ==========================================================================
