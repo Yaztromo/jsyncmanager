@@ -20,14 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vName.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
+// $Id: vName.java,v 1.3 2004/08/07 06:01:32 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
 
 import java.io.*;
 import java.util.Vector;
-import org.jdom.*;
 
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 
@@ -37,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/26 21:38:53 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 06:01:32 $.
+ * @version $Revision: 1.3 $
  */
 public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty {
    private String formattedName = null;
@@ -229,6 +228,9 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
    
 // --------------------------------------------------------------------------
 
+   /** Create String containing formatted version of vName for vCard output.
+    * @return Value of formatted vName String
+    */
    public String format() {
       String tmpstr = new String(getName() + ":");
       
