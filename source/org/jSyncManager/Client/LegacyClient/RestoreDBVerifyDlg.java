@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RestoreDBVerifyDlg.java,v 1.1.1.1 2002/11/27 17:28:36 yaztromo Exp $
+// $Id: RestoreDBVerifyDlg.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -29,23 +29,23 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.*;
+import javax.swing.*;
 
 /** A simple dialog to verify a restore procedure from the Default Conduit.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:36 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.2 $
   */
 
-public class RestoreDBVerifyDlg extends Frame implements ActionListener {
-	private Button ivjAllButton = null;
-	private Panel ivjButtonPanel = null;
-	private GridLayout ivjButtonPanelGridLayout = null;
-	private Panel ivjContentsPane = null;
-	private Label ivjdbNameLabel = null;
-	private Button ivjNoButton = null;
-	private Label ivjQuestionLabel = null;
-	private Button ivjRemoveButton = null;
-	private Button ivjYesButton = null;
+public class RestoreDBVerifyDlg extends JFrame implements ActionListener {
+	private JButton ivjAllJButton = null;
+	private JPanel ivjJButtonJPanel = null;
+	private GridLayout ivjJButtonJPanelGridLayout = null;
+	private JLabel ivjdbNameLabel = null;
+	private JButton ivjNoJButton = null;
+	private JLabel ivjQuestionLabel = null;
+	private JButton ivjRemoveJButton = null;
+	private JButton ivjYesJButton = null;
 	private static ResourceBundle resEnglish = (ResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
 	private int resultCode=0;
 /** Creates a new Restore Database Verification Dialog.
@@ -59,14 +59,14 @@ public RestoreDBVerifyDlg() {
   */
 
 public void actionPerformed(ActionEvent actionevent) {
-	if(actionevent.getSource() == getYesButton())	connEtoC1(actionevent);
-	if(actionevent.getSource() == getNoButton())	connEtoC2(actionevent);
-	if(actionevent.getSource() == getAllButton())	connEtoC3(actionevent);
-	if(actionevent.getSource() == getRemoveButton())connEtoC4(actionevent);
-	if(actionevent.getSource() == getYesButton())	connEtoM1(actionevent);
-	if(actionevent.getSource() == getNoButton())	connEtoM2(actionevent);
-	if(actionevent.getSource() == getAllButton())	connEtoM3(actionevent);
-	if(actionevent.getSource() == getRemoveButton())connEtoM4(actionevent);
+	if(actionevent.getSource() == getYesJButton())	connEtoC1(actionevent);
+	if(actionevent.getSource() == getNoJButton())	connEtoC2(actionevent);
+	if(actionevent.getSource() == getAllJButton())	connEtoC3(actionevent);
+	if(actionevent.getSource() == getRemoveJButton())connEtoC4(actionevent);
+	if(actionevent.getSource() == getYesJButton())	connEtoM1(actionevent);
+	if(actionevent.getSource() == getNoJButton())	connEtoM2(actionevent);
+	if(actionevent.getSource() == getAllJButton())	connEtoM3(actionevent);
+	if(actionevent.getSource() == getRemoveJButton())connEtoM4(actionevent);
 }
 private void connEtoC1(ActionEvent actionevent) {
 	try {
@@ -134,33 +134,33 @@ public void dispose() {
 		notifyAll();
 	}
 }
-private Button getAllButton() {
-	if(ivjAllButton == null) {
+private JButton getAllJButton() {
+	if(ivjAllJButton == null) {
 		try {
-			ivjAllButton = new Button();
-			ivjAllButton.setName("AllButton");
-			ivjAllButton.setLabel(resEnglish.getString("restoreDBDlgAllBtn"));
+			ivjAllJButton = new JButton();
+			ivjAllJButton.setName("AllJButton");
+			ivjAllJButton.setText(resEnglish.getString("restoreDBDlgAllBtn"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
-	return ivjAllButton;
+	return ivjAllJButton;
 }
-private Panel getButtonPanel() {
-	if(ivjButtonPanel == null) {
+private JPanel getButtonPanel() {
+	if(ivjJButtonJPanel == null) {
 		try {
-			ivjButtonPanel = new Panel();
-			ivjButtonPanel.setName("ButtonPanel");
-			ivjButtonPanel.setLayout(getButtonPanelGridLayout());
-			getButtonPanel().add(getYesButton(), getYesButton().getName());
-			getButtonPanel().add(getNoButton(), getNoButton().getName());
-			getButtonPanel().add(getAllButton(), getAllButton().getName());
-			getButtonPanel().add(getRemoveButton(), getRemoveButton().getName());
+			ivjJButtonJPanel = new JPanel();
+			ivjJButtonJPanel.setName("JButtonJPanel");
+			ivjJButtonJPanel.setLayout(getButtonPanelGridLayout());
+			getButtonPanel().add(getYesJButton(), getYesJButton().getName());
+			getButtonPanel().add(getNoJButton(), getNoJButton().getName());
+			getButtonPanel().add(getAllJButton(), getAllJButton().getName());
+			getButtonPanel().add(getRemoveJButton(), getRemoveJButton().getName());
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
-	return ivjButtonPanel;
+	return ivjJButtonJPanel;
 }
 private GridLayout getButtonPanelGridLayout() {
 	GridLayout gridlayout = null;
@@ -171,12 +171,11 @@ private GridLayout getButtonPanelGridLayout() {
 	}
 	return gridlayout;
 }
-private Label getdbNameLabel() {
+private JLabel getdbNameLabel() {
 	if(ivjdbNameLabel == null) {
 		try {
-			ivjdbNameLabel = new Label();
+			ivjdbNameLabel = new JLabel();
 			ivjdbNameLabel.setName("dbNameLabel");
-			ivjdbNameLabel.setAlignment(1);
 			ivjdbNameLabel.setText("<dbname>");
 			ivjdbNameLabel.setForeground(Color.red);
 		} catch(Throwable throwable) {
@@ -185,24 +184,24 @@ private Label getdbNameLabel() {
 	}
 	return ivjdbNameLabel;
 }
-private Button getNoButton() {
-	if(ivjNoButton == null) {
+
+private JButton getNoJButton() {
+	if(ivjNoJButton == null) {
 		try {
-			ivjNoButton = new Button();
-			ivjNoButton.setName("NoButton");
-			ivjNoButton.setLabel(resEnglish.getString("restoreDlgNoBtn"));
+			ivjNoJButton = new JButton();
+			ivjNoJButton.setName("NoJButton");
+			ivjNoJButton.setText(resEnglish.getString("restoreDlgNoBtn"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
-	return ivjNoButton;
+	return ivjNoJButton;
 }
-private Label getQuestionLabel() {
+private JLabel getQuestionLabel() {
 	if(ivjQuestionLabel == null) {
 		try {
-			ivjQuestionLabel = new Label();
+			ivjQuestionLabel = new JLabel();
 			ivjQuestionLabel.setName("QuestionLabel");
-			ivjQuestionLabel.setAlignment(1);
 			ivjQuestionLabel.setText(resEnglish.getString("restoreDlgQuery"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
@@ -210,17 +209,17 @@ private Label getQuestionLabel() {
 	}
 	return ivjQuestionLabel;
 }
-private Button getRemoveButton() {
-	if(ivjRemoveButton == null) {
+private JButton getRemoveJButton() {
+	if(ivjRemoveJButton == null) {
 		try {
-			ivjRemoveButton = new Button();
-			ivjRemoveButton.setName("RemoveButton");
-			ivjRemoveButton.setLabel(resEnglish.getString("restoreDBDlgRemoveBtn"));
+			ivjRemoveJButton = new JButton();
+			ivjRemoveJButton.setName("RemoveJButton");
+			ivjRemoveJButton.setText(resEnglish.getString("restoreDBDlgRemoveBtn"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
-	return ivjRemoveButton;
+	return ivjRemoveJButton;
 }
 /** Returns the result code corresponding to the users selection.
  * @return an integer representing the result code.
@@ -229,34 +228,34 @@ private Button getRemoveButton() {
 public int getResultCode() {
 	return resultCode;
 }
-private Button getYesButton() {
-	if(ivjYesButton == null) {
+private JButton getYesJButton() {
+	if(ivjYesJButton == null) {
 		try {
-			ivjYesButton = new Button();
-			ivjYesButton.setName("YesButton");
-			ivjYesButton.setLabel(resEnglish.getString("restoreDBYesBtn"));
+			ivjYesJButton = new JButton();
+			ivjYesJButton.setName("YesJButton");
+			ivjYesJButton.setText(resEnglish.getString("restoreDBYesBtn"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
-	return ivjYesButton;
+	return ivjYesJButton;
 }
 private void handleException(Throwable throwable) {
 }
 private void initConnections() {
-	getYesButton().addActionListener(this);
-	getNoButton().addActionListener(this);
-	getAllButton().addActionListener(this);
-	getRemoveButton().addActionListener(this);
+	getYesJButton().addActionListener(this);
+	getNoJButton().addActionListener(this);
+	getAllJButton().addActionListener(this);
+	getRemoveJButton().addActionListener(this);
 }
 private void initialize() {
 	setName("RestoreDBVerifyDlg");
-	setLayout(new BorderLayout());
+	getContentPane().setLayout(new BorderLayout());
 	setSize(620, 115);
 	setTitle(resEnglish.getString("restoreDlgTitle"));
-	add(getButtonPanel(), "South");
-	add(getQuestionLabel(), "North");
-	add(getdbNameLabel(), "Center");
+	getContentPane().add(getButtonPanel(), "South");
+	getContentPane().add(getQuestionLabel(), "North");
+	getContentPane().add(getdbNameLabel(), "Center");
 	initConnections();
 	Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();
 	setBounds((dimension.width - 620) / 2, (dimension.height - 115) / 2, 620, 115);

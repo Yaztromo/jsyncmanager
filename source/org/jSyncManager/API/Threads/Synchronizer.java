@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.92 2002/12/29 23:37:12 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.93 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/29 23:37:12 $.
-  * @version $Revision: 2.92 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 2.93 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.92 $";
+   protected static final String version = "$Revision: 2.93 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -591,7 +591,7 @@ private void standardSync() throws NotConnectedException {
 		curr=root;
 		prev=null;
 		
-		while (getConduit(i).getPriority()<curr.conduit.getPriority() && curr!=null) {
+		while (getConduit(i)!=null && curr!=null && getConduit(i).getPriority()<curr.conduit.getPriority()) {
 			prev=curr;
 			curr=curr.next;
 		}
