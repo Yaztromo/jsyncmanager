@@ -39,18 +39,8 @@
    <property name="build.compiler.name"   value="modern"/>
    
    <!-- ======================================================================= -->
-   
-   <!-- just setting up the classpath for convenience -->
-   <path id="classpath.id">
-      <fileset dir="${lib.dir}">
-         <include name="**/*.jar"/>
-      </fileset>
-   </path>
-   <property name="compile.classpath" refid="classpath.id"/>
-   
-   <!-- ======================================================================= -->
    <!-- MISCELLANEOUS TARGETS -->
-   <target name="init">
+   <target name="init" depends="chk.lib.dir,chk.lib.dir2">
       <!-- Create the time stamp -->
       <tstamp/>
       <echo message="Using ${ant.version}"/>
@@ -58,6 +48,22 @@
       <mkdir dir="${build.lib.dir}"/>
    </target>
    
+   <target name="chk.lib.dir">
+      <available file="${lib.dir}" property="have.lib.dir"/>
+   </target>
+   
+   <target name="chk.lib.dir2" if="have.lib.dir">
+      <!-- setting up the classpath for convenience -->
+      <echo message="${lib.dir} exists"/>
+      <path id="classpath.id">
+         <fileset dir="${lib.dir}">
+            <include name="**/*.jar"/>
+         </fileset>
+      </path>
+      <!-- <property name="compile.classpath" refid="classpath.id"/> -->
+      <property name="compile.classpath" value=""/>
+   </target>
+
    <target name="copy.resources">
       <copy todir="${build.classes.dir}">
          <fileset dir="${src.dir}">
