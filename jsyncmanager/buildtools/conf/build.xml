@@ -67,6 +67,7 @@
             <include name="**/*.hs"/>
             <include name="**/*.XML"/>
             <include name="**/*.html"/>
+	    <exclude name="**/package.html"/>
          </fileset>
       </copy>
    </target>
