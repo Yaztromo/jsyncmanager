@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.9 2002/11/19 17:48:53 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.10 2002/11/19 18:11:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -40,12 +40,13 @@ import java.io.*;
 import java.lang.reflect.Constructor;
 import java.util.*;
 import javax.swing.*;
+import org.jSyncManager.Threads.Synchronizer;
 
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:53 $.
-  * @version $Revision: 1.9 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:11:08 $.
+  * @version $Revision: 1.10 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -1266,14 +1267,11 @@ private void initConnections() {
 	getDBInfoMenuItem().addActionListener(this);
 }
 private void initialize() {
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
-	String s1 = System.getProperty("file.separator");
-
-	if(s.endsWith(s1)) {
+   String s=Synchronizer.getHomeDirectory();
+	if(s.endsWith(File.separator)) {
 		userPath = s;
 	} else {
-		userPath = s + s1;
+		userPath = s + File.separator;
 	}
 	
 	registry = RegistrationData.loadRegistrationData();

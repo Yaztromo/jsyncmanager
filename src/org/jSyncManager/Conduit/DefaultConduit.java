@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.4 2002/11/15 14:47:44 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.5 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -33,13 +33,14 @@ import java.io.IOException;
 import java.util.Vector;
 import org.jSyncManager.Protocol.NotConnectedException;
 import javax.swing.*;
+import org.jSyncManager.Threads.Synchronizer;
 
 /** The default jConduit.  This jConduit is always used during synchronization.
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.5 $
   */
 
 // ==========================================================================
@@ -99,8 +100,7 @@ public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws No
 	DLPDatabaseSet dlpdatabaseset;
 	Vector vector = conduithandler.getDatabaseInfoList();
 	boolean flag = false;
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
+	String s = Synchronizer.getHomeDirectory();
 	String s1 = System.getProperty("file.separator");
 	String s2;
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DatabaseExtractor.java,v 1.4 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: DatabaseExtractor.java,v 1.5 2002/11/19 17:48:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -28,14 +28,15 @@ package org.jSyncManager.Tools;
 import org.jSyncManager.Protocol.Util.*;
 import java.awt.*;
 import java.io.PrintStream;
+import org.jSyncManager.Threads.Synchronizer;
 
 /** An application class used to extract database sets into PRC and PDB files.
   * This class is usuable by both other applications and in stand-alone
   * mode to extract PRC and PDB files from serialized DLPDatabaseSets.
   * @see org.jSyncManager.Protocol.Util.DLPDatabaseSet
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:55 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DatabaseExtractor {
@@ -49,8 +50,7 @@ public static void doExtraction(Frame frame) {
 	DLPDatabaseSet dlpdatabaseset = null;
 	FileDialog filedialog = new FileDialog(frame);
 	String s1 = System.getProperty("file.separator");
-	String s2 = System.getProperty("jsyncman.home");
-	if(s2 == null) s2 = System.getProperty("user.home");
+	String s2 = Synchronizer.getHomeDirectory();
 	filedialog.setDirectory(s2);
 	filedialog.setVisible(true);
 	if(filedialog.getFile() == null) return;

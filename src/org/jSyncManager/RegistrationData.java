@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 1.5 2002/11/15 14:47:44 yaztromo Exp $
+// $Id: RegistrationData.java,v 1.6 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -33,6 +33,7 @@ import java.util.Vector;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
 import org.jSyncManager.Transport.*;
+import org.jSyncManager.Threads.Synchronizer;
 
 // ==========================================================================
 
@@ -42,8 +43,8 @@ import org.jSyncManager.Transport.*;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.6 $
   */
 
 public final class RegistrationData implements Serializable {
@@ -70,8 +71,7 @@ public RegistrationData() {
 // ==========================================================================
 
 protected void finalize() throws Throwable {
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
+	String s = Synchronizer.getHomeDirectory();
 	String s1 = System.getProperty("file.separator");
 	FileOutputStream fileoutputstream = new FileOutputStream(s + s1 + "jsyncman.prefs");
 	DeflaterOutputStream deflateroutputstream = new DeflaterOutputStream(fileoutputstream);
@@ -188,8 +188,7 @@ public boolean isConfigured() {
 
 public static RegistrationData loadRegistrationData() {
 	RegistrationData registrationdata = null;
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
+	String s = Synchronizer.getHomeDirectory();
 	String s1 = System.getProperty("file.separator");
 	
 	try {
@@ -241,8 +240,7 @@ public void removeConduit(AbstractConduit conduit) {
 
 public void saveSettings() throws Exception {
 	configured=true;
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
+	String s = Synchronizer.getHomeDirectory();
 	String s1 = System.getProperty("file.separator");
 	FileOutputStream fis1 = new FileOutputStream(s + s1 + "jsyncman.prefs");
 	DeflaterOutputStream deflateroutputstream = new DeflaterOutputStream(fis1);

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.9 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.10 2002/11/19 17:48:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 2.9 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:55 $.
+  * @version $Revision: 2.10 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.9 $";
+   protected static final String version = "$Revision: 2.10 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 
@@ -94,6 +94,7 @@ public class Synchronizer implements Runnable, ConduitManager {
 	}
 
 	private ConduitList root;
+   private static String homeDirectory = null;
 
 // ==========================================================================
 
@@ -101,8 +102,7 @@ public class Synchronizer implements Runnable, ConduitManager {
  * Basic class Constructor.  Only accessible by this class and it's subclasses.
  */
 protected Synchronizer() {
-	userPath = System.getProperty("jsyncman.home");
-	if(userPath == null) userPath = System.getProperty("user.home");
+	userPath = Synchronizer.getHomeDirectory();
 } /* end-constructor */
 
 // --------------------------------------------------------------------------
@@ -958,6 +958,36 @@ public static String getVersion() {
    sb.append(' ');
    sb.append(state.substring(state.indexOf(" ")+1, state.lastIndexOf(" ")));
    return sb.toString();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the jSyncManager Home directory.
+  * This method returns the user.home directory.  However, the user may override this using
+  * the jsyncman.home property.
+  * @return the jSyncManager Home directory.
+  */
+
+public static String getHomeDirectory() {
+   if (homeDirectory != null) return homeDirectory;
+
+   StringBuffer sb=new StringBuffer();
+   String jsmhome=System.getProperty("jsyncman.home");
+   if (jsmhome==null) {
+      // user.home should always exist, so we won't bother to check.
+      jsmhome=System.getProperty("user.home");
+   } /* endif */
+   
+   sb.append(jsmhome);
+
+   if (!jsmhome.endsWith(File.separator)) sb.append(File.separator);
+   sb.append(".jsyncmanager");
+
+   homeDirectory=sb.toString();
+   File homeDir=new File(homeDirectory);
+   if (!homeDir.exists()) homeDir.mkdirs();
+
+   return homeDirectory;
 } // end-method
 
 // ==========================================================================

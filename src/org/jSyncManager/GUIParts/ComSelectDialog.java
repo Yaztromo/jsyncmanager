@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.5 2002/11/15 14:47:45 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.6 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -32,14 +32,15 @@ import org.jSyncManager.Transport.*;
 import java.awt.*;
 import java.util.*;
 import java.io.*;
+import org.jSyncManager.Threads.Synchronizer;
 
 // ==========================================================================
 
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.6 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -68,8 +69,7 @@ public ComSelectDialog(Frame owner) throws Exception {
 
    // Query the transport list from the properties file
    StringBuffer sb=new StringBuffer();
-  	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
+  	String s = Synchronizer.getHomeDirectory();
 	String s1 = System.getProperty("file.separator");
 
    sb.append(s);

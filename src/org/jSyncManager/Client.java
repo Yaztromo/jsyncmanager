@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Client.java,v 1.4 2002/11/18 22:29:03 yaztromo Exp $
+// $Id: Client.java,v 1.5 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -28,12 +28,13 @@ package org.jSyncManager;
 import org.jSyncManager.GUIParts.JSyncManagerFrame;
 import java.io.*;
 import java.util.Properties;
+import org.jSyncManager.Threads.Synchronizer;
 
 /**
  * An executable class for launching the jSyncManager end-user client.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/18 22:29:03 $.
- * @version $Revision: 1.4 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+ * @version $Revision: 1.5 $
  */
 
 public class Client {
@@ -45,8 +46,7 @@ public class Client {
 
 public static void main(java.lang.String[] args) {
    // If available, load the properties file for later access.
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
+	String s = Synchronizer.getHomeDirectory();
 	String s1 = System.getProperty("file.separator");
    if (!s.endsWith(s1)) s=s+s1;
    
