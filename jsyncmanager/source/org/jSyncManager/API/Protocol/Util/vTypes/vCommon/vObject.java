@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.1 2004/06/11 18:53:35 dingodave Exp $
+// $Id: vObject.java,v 1.5 2004/07/06 02:04:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  * 
  * @author dingodave
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
- * @version $Revision: 3.0001 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 02:04:16 $.
+ * @version $Revision: 1.5 $
  */
 public class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
@@ -71,102 +71,6 @@ public class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
     * Standard line terminator for .vcs files
     */   
    public static final String CRLF = "\r\n";
-   
-   // Entity Types
-   /**
-    * vCard entity designators.
-    */   
-   public static final int CARDENTITY = 0;
-   /**
-    * vCalendar entity designators.
-    */   
-   public static final int CALENTITY = 1;
-   /**
-    * vEvent entity designators.
-    */   
-   public static final int EVENTENTITY = 2;
-   /**
-    * Todo entity designators.
-    */   
-   public static final int TODOENTITY = 4;
-   
-   // Property types
-   /**
-    * Designator for vName types.
-    */   
-   public static final int NAMETYPE = 0;
-   /**
-    * Designator for vAddress types.
-    */   
-   public static final int ADDRESSTYPE = 1;
-   /**
-    * Designator for vOrg types.
-    */   
-   public static final int ORGTYPE = 2;
-   /**
-    * Designator for vAgent types.
-    */   
-   public static final int AGENTTYPE = 3;
-   /**
-    * Max type index.
-    */   
-   public static final int MAXTYPE = 4;
-   
-   // Property definitions
-   /**
-    * vProperty type designators.
-    */   
-   public static final String propertyTypes[] = {
-      "N",           // Name
-      "ADR",
-      "ORG",
-      "AGENT",
-      "FN",          // Formatted Name
-      "PHOTO",
-      "BDAY",
-      "LABEL",
-      "TEL",
-      "EMAIL",
-      "MAILER",
-      "TZ",
-      "GEO",
-      "TITLE",
-      "ROLE",
-      "LOGO",
-      "NOTE",
-      "REV",
-      "SOUND",
-      "URL",
-      "UID",
-      "VERSION",
-      "KEY",
-      "X-",
-      "PRODID",
-   };
-   
-   // Static type definitions
-   /**
-    * vProperty parameter designators.
-    */   
-   public static final String propertyParameters[] = {
-      "CHARSET", "ENCODING", "LANGUAGE", "VALUE", "TYPE", "ROLE", "X-"
-   };
-   /** Encoding parameter types */
-   public static final String encodingTypes[] = {
-      "7BIT", "8-BIT", "BASE64", "QUOTED-PRINTABLE"
-   };
-   /** Parameter value types */
-   public static final String valueTypes[] = {
-      "INLINE", "URL", "CONTENT-ID", "CID", "X-"
-   };
-   /** Sound Parameter types */
-   public static final String soundTypes[] = {
-      "WAVE", "PCM", "AIFF"
-   };
-   /** Encryption Key Parameter types */
-   public static final String keyTypes[] = {
-      "X509", "PGP"
-   };
    
 // ==========================================================================
     

@@ -17,7 +17,7 @@ import org.jSyncManager.API.Protocol.Util.vTypes.vCard;
  * @author  dingodave
  */
 public class vAgent extends vCardProperty {
-   public final static String type = "AGENT:";
+   public final static String type = "AGENT";
    private vCard agentcard = null;
    
    /** Creates a new instance of vAgent */
@@ -46,14 +46,14 @@ public class vAgent extends vCardProperty {
    }
    
    public String format() {
-      String tmpstr = type + "\n";
+      String tmpstr = type + ":\n";
       tmpstr += getAgentcard().format();
       
       return tmpstr;
    }
    
    public String toString() {
-      String tmpstr = type + "\n";
+      String tmpstr = type + ":\n";
       tmpstr += getAgentcard().toString();
       
       return tmpstr;

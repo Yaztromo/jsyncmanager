@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCardProperty.java,v 1.3 2004/06/17 05:45:20 dingodave Exp $
+// $Id: vCardProperty.java,v 1.1 2004/07/06 01:00:27 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes.vEntity;
@@ -41,23 +41,6 @@ import org.jSyncManager.API.Protocol.Util.vTypes.vCommon.*;
  */
 public class vCardProperty extends vProperty {
    private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
-
-   /** Phone parameter types */
-   public static final String phoneTypes[] = {
-      "PREF", "WORK", "HOME", "VOICE", "FAX", "MSG", "CELL", "PAGER", "BBS", "MODEM", "CAR", "ISDN", "VIDEO"
-   };
-   /** Logo Parameter types */
-   public static final String photoLogoTypes[] = {
-      "GIF", "CGM", "WMF", "BMP", "MET", "PMB", "DIB", "PICT", "TIFF", "PS", "PDF", "JPEG", "MPEG", "MPEG2", "AVI", "QTIME"
-   };
-   /** Address Parameter types */
-   public static final String addressTypes[] = {
-      "DOM", "INTL", "POSTAL", "PARCEL", "HOME", "WORK"
-   };
-   /** Email Parameter types */
-   public static final String emailTypes[] = {
-      "AOL", "AppleLink", "ATTMail", "CIS", "eWorld", "INTERNET", "IBMMail", "MCIMail", "POWERSHARE", "PRODIGY", "TLX", "X400"
-   };
 
 // ==========================================================================
     
