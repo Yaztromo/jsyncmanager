@@ -1,8 +1,27 @@
-/*
- * vOrg.java
- *
- * Created on April 9, 2004, 10:46 AM
- */
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: gpl_java_source_header.txt,v 1.3 2004/07/14 04:31:13 yaztromo Exp $
+// --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity;
 
@@ -12,13 +31,16 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 
 // ==========================================================================
     
-/** The vTodo class for iCalendar.
- *
- * @author  dingodave
- */
+/** vTodo class.
+  * Denotes Todo's for iCalendar class.
+  * @author <David A. Bartmess> &lt;<dingodave@edingo.net>&gt;
+  * <br>Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.3 $
+  */
 public class vTodo extends vObject {
-   public final static String type = "VTODO";
-   
+
+// ==========================================================================
+    
    /** Creates a new instance of vOrg */
    public vTodo() {
       super();

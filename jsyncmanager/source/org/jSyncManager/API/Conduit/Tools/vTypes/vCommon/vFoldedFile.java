@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vFoldedFile.java,v 1.2 2004/08/09 04:52:49 dingodave Exp $
+// $Id: vFoldedFile.java,v 1.3 2004/10/09 16:29:38 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -54,13 +54,19 @@ public class vFoldedFile extends java.util.LinkedList {
    public vFoldedFile(java.io.BufferedReader reader) throws java.io.IOException {
       String line = null;
       try {
-         line = readNextLine(reader);
+         line = readNextLine(reader).trim();
          while (line != null && !line.startsWith("null")) {
             add(line);
             line = readNextLine(reader);
+            if (line != null) {
+               line = line.trim();
+            }
          }
       }
       catch (EOFException exc) {}
+      catch (Exception exc) {
+         exc.printStackTrace(System.err);
+      }
 
       parseFoldedLines();
    }
@@ -147,7 +153,7 @@ public class vFoldedFile extends java.util.LinkedList {
    public String getLine() throws EOFException {
       String tmpstr = null;
       if (getLineno() < this.size()) {
-         tmpstr = (String)this.get(getLineno());
+         tmpstr = ((String)this.get(getLineno())).trim();
       }
       return tmpstr;
    } // end-method

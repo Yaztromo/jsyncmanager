@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.1 2004/06/11 18:53:35 dingodave Exp $
+// $Id: vEvent.java,v 1.1 2004/10/22 05:35:59 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Implements the EVENT type for the vCalendar class, according to 
  *
  * @author  dingodave
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
- * @version $Revision: 3.0001 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/22 05:35:59 $.
+ * @version $Revision: 1.1 $
  */
 public class vEvent extends vObject {
    private static java.util.ResourceBundle vEventResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.iEventResources");
@@ -102,6 +102,20 @@ public class vEvent extends vObject {
          exc.addKey("DURATION");
          throw(exc);
       }
+   }
+
+// --------------------------------------------------------------------------
+
+   /** Creates a new instance of vOrg */
+   public void importRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
+      // TODO
+   }
+
+// --------------------------------------------------------------------------
+
+   /** Creates a new instance of vOrg */
+   public void exportRecord(File output) {
+      // TODO
    }
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObjectSet.java,v 1.6 2004/10/13 00:20:56 dingodave Exp $
+// $Id: vObjectSet.java,v 1.7 2004/10/22 05:24:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -57,10 +57,10 @@ public class vObjectSet extends LinkedList {
 
          while (line != null) {
 //            if (line.startsWith(vObject.BEGIN + ":")) {
-               vObject obj = getVObjectClass(file);
-               if (obj != null) {
-                  this.add(obj);
-               }
+            vObject obj = getVObjectClass(file);
+            if (obj != null) {
+               this.add(obj);
+            }
 //            }
 //            else {
 //               if (line.startsWith(vObject.END + ":")) {
@@ -74,6 +74,7 @@ public class vObjectSet extends LinkedList {
 //               }
 //            }
 
+            file.incrementLineno();
             line = (String)file.getLine();
          }
       }
