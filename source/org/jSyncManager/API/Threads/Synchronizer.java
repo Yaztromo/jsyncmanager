@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 1.1.1.1 2002/11/27 17:28:21 yaztromo Exp $
+// $Id: Synchronizer.java,v 1.2 2002/11/29 23:17:02 lavalamp Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:21 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: lavalamp $ on $Date: 2002/11/29 23:17:02 $.
+  * @version $Revision: 1.2 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 1.1.1.1 $";
+   protected static final String version = "$Revision: 1.2 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 
@@ -95,6 +95,7 @@ public class Synchronizer implements Runnable, ConduitManager {
 
 	private ConduitList root;
    private static String homeDirectory = null;
+   private long startTime=0;
 
 // ==========================================================================
 
@@ -229,6 +230,13 @@ private void backupSync() throws NotConnectedException {
  */
 
 private void endHotSync(boolean state) {
+   long totalTime=System.currentTimeMillis()-startTime;
+   int hours=(int)(totalTime/3600000);
+   int minutes=(int)(totalTime/60000 - hours*60);
+   int seconds=(int)(totalTime/1000 - hours*60 - minutes*60);
+   int millis=(int)(totalTime%1000);
+   postToLog("Sync Time: "+hours+":"+minutes+":"+seconds+"."+millis);
+
 	if(state) {
 		try {
 			jhsHandler.suspend();
@@ -667,6 +675,7 @@ private void startHotSync() {
 			setStatus("Waiting for Wakeup.");
 			palmSyncLogBuffer=new StringBuffer();
 			jhsHandler.connect();
+         startTime=System.currentTimeMillis();
 			
 			postToLog("Synchronization started at: "+new java.util.Date().toString());
 			setStatus("Starting HotSync Session...");
