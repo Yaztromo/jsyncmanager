@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vName.java,v 1.3 2004/08/07 06:01:32 dingodave Exp $
+// $Id: vDate.java,v 1.1 2004/08/14 16:56:16 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,12 +36,13 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 06:01:32 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/14 16:56:16 $.
+ * @version $Revision: 1.1 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
    private boolean timeset = false;
+   private boolean gmt = false;
    
 // ==========================================================================
 
@@ -114,21 +115,23 @@ public class vDate extends vProperty {
          timeset = true;
          pos++;
          getCal().set(getCal().HOUR_OF_DAY, Integer.parseInt(datestr.substring(pos, pos + 2)));
+         pos += 2;
          getCal().set(getCal().MINUTE, Integer.parseInt(datestr.substring(pos, pos + 2)));
-         getCal().set(getCal().SECOND, Integer.parseInt(datestr.substring(pos, pos + 2)));
-         pos += 6;
-         char ch = datestr.charAt(datestr.length()-1);
-//         System.out.println("START DEBUG:");
-//         System.out.println(getCal().getTimeZone().getDisplayName());
-//         System.out.println(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(cal.getTime()));
-//         System.out.println("END DEBUG:");
-         if (datestr.length() > 0 && ch == 'Z') {
-            getCal().setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
-            pos++;
+         pos += 2;
+         if (datestr.length() >= pos+2) {
+            getCal().set(getCal().SECOND, Integer.parseInt(datestr.substring(pos, pos + 2)));
+            pos += 2;
+            char ch = datestr.charAt(datestr.length()-1);
+            if (datestr.length() > pos && ch == 'Z') {
+               getCal().setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
+               setGmt(true);
+               pos++;
+            }
          }
          else {
-            if (ch != 'Z' && ch != ';') {
-               throw(new java.text.ParseException("Invalid Date/Time format", pos));
+            if (datestr.length() > pos && datestr.substring(pos).charAt(0) == 'Z') {
+               pos += 1;
+               setGmt(true);
             }
          }
       }
@@ -151,14 +154,12 @@ public class vDate extends vProperty {
       tmpstr += getCal().get(getCal().DAY_OF_MONTH);
       if (timeset) {
          tmpstr += "T";
-         tmpstr += getCal().get(getCal().HOUR);
-         tmpstr += getCal().get(getCal().MINUTE);
-         tmpstr += getCal().get(getCal().SECOND);
-         if (getCal().getTimeZone().getID().startsWith("GMT")) {
-            tmpstr += "Z";
-         }
-         else {
+         tmpstr += (getCal().get(GregorianCalendar.HOUR_OF_DAY) < 10 ? "0" : "") + getCal().get(GregorianCalendar.HOUR_OF_DAY);
+         tmpstr += (getCal().get(GregorianCalendar.MINUTE) < 10 ? "0" : "") + getCal().get(GregorianCalendar.MINUTE);
+         tmpstr += (getCal().get(GregorianCalendar.SECOND) < 10 ? "0" : "") + getCal().get(GregorianCalendar.SECOND);
+         if (isGmt()) {
             getCal().setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
+            tmpstr += "Z";
          }
       }
       
@@ -173,8 +174,12 @@ public class vDate extends vProperty {
    public String toString() {
       String tmpstr = new String();
 
-      DateFormat fmt = DateFormat.getDateTimeInstance();
+      DateFormat fmt = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.LONG);
       
+      if (this.isGmt()) {
+         fmt.setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
+      }
+
       tmpstr = fmt.format(getCal().getTime());
       
       return tmpstr;
@@ -183,6 +188,10 @@ public class vDate extends vProperty {
 // --------------------------------------------------------------------------
 
    /** Return a String represenation of this class.
+    *
+    * @param datefmt Date format from java.text.DateFormat.
+    * @param timefmt Time format from java.text.DateFormat.
+    * @see java.text.DateFormat#getDateTimeInstance
     * @return String represenation of this instantiation.
     */
    public String toString(int datefmt, int timefmt) {
@@ -190,6 +199,10 @@ public class vDate extends vProperty {
 
       DateFormat fmt = DateFormat.getDateTimeInstance(datefmt, timefmt);
       
+      if (this.isGmt()) {
+         fmt.setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
+      }
+
       tmpstr = fmt.format(getCal().getTime());
       
       return tmpstr;
@@ -206,7 +219,7 @@ public class vDate extends vProperty {
           cal = new GregorianCalendar();
        }
        return cal;
-    }
+    } //end-method
     
 // --------------------------------------------------------------------------
 
@@ -216,7 +229,7 @@ public class vDate extends vProperty {
      */
     public void setCal(java.util.GregorianCalendar cal) {
        this.cal = cal;
-    }
+    } //end-method
     
 // --------------------------------------------------------------------------
 
@@ -226,7 +239,7 @@ public class vDate extends vProperty {
      */
     public boolean isTimeset() {
        return timeset;
-    }
+    } //end-method
     
 // --------------------------------------------------------------------------
 
@@ -236,7 +249,27 @@ public class vDate extends vProperty {
      */
     public void setTimeset(boolean timeset) {
        this.timeset = timeset;
-    }
+    } //end-method
+    
+// --------------------------------------------------------------------------
+
+    /**
+     * Getter for property gmt.
+     * @return Value of property gmt.
+     */
+    public boolean isGmt() {
+       return gmt;
+    } //end-method
+    
+// --------------------------------------------------------------------------
+
+    /**
+     * Setter for property gmt.
+     * @param gmt New value of property gmt.
+     */
+    public void setGmt(boolean gmt) {
+       this.gmt = gmt;
+    } //end-method
     
 // ==========================================================================
     
@@ -245,7 +278,13 @@ public class vDate extends vProperty {
       String tmpstr = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(cal.getTime());
       System.out.println("Current Date/time: " + tmpstr);
       try {
-         vDate vdate = new vDate("20040813T120330Z");
+         vDate vdate = new vDate("20040813T120330");
+         System.out.println("toString(): " + vdate);
+         System.out.println("toString(SHORT, SHORT): " + vdate.toString(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT));
+         System.out.println("toString(LONG, LONG): " + vdate.toString(java.text.DateFormat.LONG, java.text.DateFormat.LONG));
+         System.out.println("format(): " + vdate.format());
+         System.out.println("****GMT****");
+         vdate = new vDate("20040813T090330Z");
          System.out.println("toString(): " + vdate);
          System.out.println("toString(SHORT, SHORT): " + vdate.toString(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT));
          System.out.println("toString(LONG, LONG): " + vdate.toString(java.text.DateFormat.LONG, java.text.DateFormat.LONG));
