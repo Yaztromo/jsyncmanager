@@ -226,7 +226,7 @@
    <target name="docjar" depends="javadoc, dist.init"
             description="Creates a jar containing all documentation">
       <jar destfile="${dist.dir}/${doc.jar}">
-         <fileset dir="${docs.dir}"/>
+         <!-- fileset dir="${docs.dir}"/ -->
          <fileset dir="${build.dir}">
             <include name="**/${apidocs.dir}/**"/>
          </fileset>
@@ -246,7 +246,7 @@
             description="Creates a zip file containing src files, documentation, and compiled binaries">
       <zip destfile="${dist.dir}/${dist.zip}">
          <zipfileset dir="${src.dir}" prefix="${ant.project.name}/src"/>
-         <zipfileset dir="${docs.dir}" prefix="${ant.project.name}/docs"/>
+         <!-- zipfileset dir="${docs.dir}" prefix="${ant.project.name}/docs"/ -->
          <zipfileset dir="${build.apidocs.dir}" prefix="${ant.project.name}/docs/apidocs"/>
          <zipfileset dir="${dist.dir}" prefix="${ant.project.name}/lib">
             <include name="**/${bin.jar}"/>
