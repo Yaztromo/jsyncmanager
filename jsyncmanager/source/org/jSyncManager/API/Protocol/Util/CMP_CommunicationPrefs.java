@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_CommunicationPrefs.java,v 1.1 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: CMP_CommunicationPrefs.java,v 1.2 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** This class provides acces to a CMP Communication Preferences block.
   * CMP Communications Blocks are used by CMP Extended packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 1.2 $
   */
 
 public class CMP_CommunicationPrefs {
@@ -201,6 +201,34 @@ public byte[] object2Bytes() {
    ret[i++] = 0;ret[i++] = 0;ret[i++] = 0;ret[i++] = 0;
 
    return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts this object to a human-readable String.
+  * @return This object as a String.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("   Maximum Packet Size:        "+maximumPacketSize+"\n");
+   sb.append("   Maximum Data Block Size:    "+maximumDataBlockSize+"\n");
+   sb.append("   Maximum Baud Rate:          "+maximumBaudRate+"\n");
+   sb.append("   Hardware Handshake Speed:   "+hardwareHandshakeAboveSpeed+"\n");
+   sb.append("   Flags:                      ");
+   
+   if ((flags & TRANSPORT_SUPPORTS_CRC16) == TRANSPORT_SUPPORTS_CRC16) sb.append("TRANSPORT_SUPPORTS_CRC16 ");
+   if ((flags & ENABLE_CRC16) == ENABLE_CRC16) sb.append("ENABLE_CRC16 ");
+   if ((flags & TRANSPORT_SUPPORTS_SHORT_OFFSETS) == TRANSPORT_SUPPORTS_SHORT_OFFSETS) sb.append("TRANSPORT_SUPPORTS_SHORT_OFFSETS ");
+   if ((flags & ENABLE_SHORT_OFFSETS) == ENABLE_SHORT_OFFSETS) sb.append("ENABLE_SHORT_OFFSETS ");
+   if ((flags & TRANSPORT_SUPPORTS_LONG_OFFSETS) == TRANSPORT_SUPPORTS_LONG_OFFSETS) sb.append("TRANSPORT_SUPPORTS_LONG_OFFSETS ");
+   if ((flags & ENABLE_LONG_OFFSETS) == ENABLE_LONG_OFFSETS) sb.append("ENABLE_LONG_OFFSETS ");
+   sb.append("\n");
+
+   sb.append("   Version:                    ");
+   sb.append(new DLPVersion(version)).toString();
+   sb.append("\n");
+
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

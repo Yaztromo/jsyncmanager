@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Extended_Packet.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: CMP_Extended_Packet.java,v 3.2 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Protocol.Util.*;
 /** CMP_Extended Packet class.
   * This class provides the class representation of a CMP Extended packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 3.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.2 $
   */
 public class CMP_Extended_Packet implements Serializable {
 
@@ -147,6 +147,9 @@ static CMP_Extended_Packet bytes2Packet(byte pkt[]) throws CMPWrongPacketTypeExc
    System.arraycopy(pkt, 10, args, 0, args.length);
    ret.arguments = Argument.parseArguments(argCount, args);
    
+   System.out.println("[CMP Extended] - Received a CMP Extended Packet!");
+   System.out.println(ret.toString());
+   
    return ret;
 } // end-static-method
 
@@ -197,6 +200,58 @@ public int getArgumentCount() {
   */
 public byte[] getArgumentData(int index) {
    return arguments[index].getArgument();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts this packet to a human-readable String.
+  * @return This packet as a String.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("[CMP Extended] -------------------------------------------Start\n");
+   sb.append("Packet Type:        CMP_EXTENDED ");
+   if ((command & RESPONSE_PACKET) == RESPONSE_PACKET) sb.append("(Response)\n");
+   else sb.append("(Request)\n");
+   
+   sb.append("Command:            ");
+   switch (command) {
+      case EXCHANGE_COMM_PREFS:
+      case EXCHANGE_COMM_PREFS|RESPONSE_PACKET:
+                                 sb.append("EXCHANGE_COMM_PREFS\n");break;
+      case HANDSHAKE_COMPLETE:   
+      case HANDSHAKE_COMPLETE|RESPONSE_PACKET:
+                                 sb.append("HANDSHAKE_COMPLETE\n");break;
+      default:                   sb.append("Unknown: "+command+"\n");
+   } // end-switch
+
+   if ((command & RESPONSE_PACKET) == RESPONSE_PACKET && errorCode != NO_ERROR) {
+      sb.append("Error Code:         ");
+      switch(errorCode) {
+         case SYSTEM_ERROR:      sb.append("SYSTEM_ERROR\n");break;
+         case UNKNOWN_COMMAND:   sb.append("UNKNOWN_COMMAND\n");break;
+         case MEMORY_ERROR:      sb.append("MEMORY_ERROR\n");break;
+         case INVALID_PARAMETER: sb.append("INVALID_PARAMETER\n");break;
+         default:                sb.append("Unknown error code: "+errorCode+"\n");
+      } // end-switch
+   } // end-if
+
+   if (arguments != null) {
+      sb.append("Arguments:\n");
+      for(int i=0;i<arguments.length;i++) {
+         if ((command & EXCHANGE_COMM_PREFS) == EXCHANGE_COMM_PREFS) {
+            sb.append((new CMP_CommunicationPrefs(arguments[i].getArgument())).toString());
+         } else {
+            sb.append("Unknown argument type:\n");
+            sb.append(UnsignedByte.toString(arguments[i].getArgument()));
+         } // end-if
+      } // end-for
+      sb.append("\n");
+   } // end-if
+
+   sb.append("[CMP Extended] ---------------------------------------------End\n");
+   
+   return sb.toString();
 } // end-method
 
 // ==========================================================================
