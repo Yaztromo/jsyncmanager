@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Installer.java,v 1.8 2003/07/09 01:54:41 dingodave Exp $
+// $Id: Installer.java,v 1.9 2003/07/15 21:35:34 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
@@ -46,8 +46,8 @@ import javax.swing.filechooser.FileFilter;
  * This jConduit allows the user to install PRC and PDB files from
  * either a local or network filesystem, or via a specified URL.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/07/09 01:54:41 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:35:34 $.
+ * @version $Revision: 1.9 $
  */
 
 public class Installer extends AbstractInstaller implements ActionListener {
@@ -219,12 +219,13 @@ public class Installer extends AbstractInstaller implements ActionListener {
          JFileChooser chooser=new JFileChooser();
          if (dbFileFilter==null) dbFileFilter=new DatabaseFileFilter();
          chooser.setFileFilter(dbFileFilter);
+         chooser.setMultiSelectionEnabled(true);
          int ret_val=chooser.showOpenDialog(getConfigurationPanel());
             
          if (ret_val==JFileChooser.APPROVE_OPTION) {
             // Get the file object selected, and attempt to load it.
-            File selected=chooser.getSelectedFile();
-            addDBFromFile(chooser.getSelectedFile());
+            File[] selected=chooser.getSelectedFiles();
+            for (int i=0;i<selected.length;i++) addDBFromFile(selected[i]);
          } /* endif */
          return;
       } /* endif */
