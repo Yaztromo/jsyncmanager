@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPCardInfo.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DLPCardInfo.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.io.Serializable;
   * typically burned into the memory card itself, instancef of 
   * this class is not writable to the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 public class DLPCardInfo implements Serializable {
    /** A field to store the card number.                                   */
@@ -86,18 +86,20 @@ public DLPCardInfo(byte data[]) throws DLPFunctionCallException {
 		setCardNumber(UnsignedByte.intValue(data[i++]));
       setCardVersion(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
 		System.arraycopy(data, i, temp, 0, 8);
+      i+=8;
 
 		setCreationTime(new DLP_Date(temp));
 		setRomSize(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
 		setRamSize(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
 		setFreeRam(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
-		i = UnsignedByte.intValue(data[i++]);
-		temp = new byte[i];
-		System.arraycopy(data, 26, temp, 0, i);
+		int cardNameSize = UnsignedByte.intValue(data[i++]);
+      int manufacturerNameSize = UnsignedByte.intValue(data[i++]);
+		temp = new byte[cardNameSize];
+		System.arraycopy(data, 26, temp, 0, cardNameSize);
 		
 		setCardName(new String(temp));
-		temp = new byte[UnsignedByte.intValue(data[25])];
-		System.arraycopy(data, 26+i, temp, 0, temp.length);
+		temp = new byte[manufacturerNameSize];
+		System.arraycopy(data, 26+cardNameSize, temp, 0, temp.length);
 		
 		setCardManufacturer(new String(temp));
 	} catch(Exception exception) {

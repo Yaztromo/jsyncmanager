@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.10 2004/09/23 02:25:17 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.11 2004/10/08 05:24:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:17 $.
-  * @version $Revision: 3.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:30 $.
+  * @version $Revision: 3.11 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -793,6 +793,7 @@ private void startHotSync() {
                jhsHandler.openConduit();
                setStatus(rb.getString("engine.sync.getstorageinfo"));
                storInfo = jhsHandler.getStorageInfo((byte)0);
+               //postToLog(storInfo.toString());
             } catch(DLPFunctionCallException dlpfunctioncallexception1) {
                if (dlpfunctioncallexception1.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
                   setStatus(rb.getString("engine.sync.usercancelled"));
