@@ -20,13 +20,12 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Deleter.java,v 1.5 2003/07/15 21:35:34 yaztromo Exp $
+// $Id: Deleter.java,v 1.6 2003/07/17 02:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
 
 import org.jSyncManager.API.Conduit.*;
-import org.jSyncManager.Client.LegacyClient.DeleterSelectionFrame;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Conduit.ConduitHandler;
 import org.jSyncManager.API.Conduit.ConduitHandlerException;
@@ -44,8 +43,8 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:35:34 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:50 $.
+  * @version $Revision: 1.6 $
   */
 
 public class Deleter extends AbstractConduit implements ItemListener {
