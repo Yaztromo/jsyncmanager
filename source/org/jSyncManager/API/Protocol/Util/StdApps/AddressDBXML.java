@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.10 2002/12/21 19:07:20 dingodave Exp $
+// $Id: AddressDBXML.java,v 1.1 2002/12/30 07:37:41 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -200,10 +200,10 @@ public class AddressDBXML extends DLPRecordXML {
                         readElement_addrrecname(nodeElement);
                     }
                     if (nodeElement.getTagName().equals("title")) {
-                        readElement_title(nodeElement);
+                        record.setTitle(readStringElement(nodeElement));
                     }
                     if (nodeElement.getTagName().equals("company")) {
-                        readElement_company(nodeElement);
+                        record.setCompany(readStringElement(nodeElement));
                     }
                     if (nodeElement.getTagName().equals("address")) {
                         readElement_address(nodeElement);
@@ -215,7 +215,7 @@ public class AddressDBXML extends DLPRecordXML {
                         readElement_customfield(nodeElement);
                     }
                     if (nodeElement.getTagName().equals("displayforlist")) {
-                        readElement_displayforlist(nodeElement);
+                        record.setDisplayForList(readIntElement(nodeElement));
                     }
                 }
             }
@@ -231,59 +231,11 @@ public class AddressDBXML extends DLPRecordXML {
             if (node != null && node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
                 org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
                 if (nodeElement.getTagName().equals("surname")) {
-                    readElement_surname(nodeElement);
+                    record.setSurname(readStringElement(element));
                 }
                 if (nodeElement.getTagName().equals("givenname")) {
-                    readElement_givenname(nodeElement);
+                    record.setGivenName(readStringElement(element));
                 }
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named surname. */
-    void readElement_surname(org.w3c.dom.Element element) { // <surname>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setSurname(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named givenname. */
-    void readElement_givenname(org.w3c.dom.Element element) { // <givenname>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setGivenName(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named title. */
-    void readElement_title(org.w3c.dom.Element element) { // <title>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setTitle(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named company. */
-    void readElement_company(org.w3c.dom.Element element) { // <company>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setCompany(((org.w3c.dom.Text)node).getData());
             }
         }
     }
@@ -297,80 +249,20 @@ public class AddressDBXML extends DLPRecordXML {
             if (node != null && node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
                 org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
                 if (nodeElement.getTagName().equals("street")) {
-                    readElement_street(nodeElement);
+                    record.setAddress(readStringElement(nodeElement));
                 }
                 if (nodeElement.getTagName().equals("city")) {
-                    readElement_city(nodeElement);
+                    record.setCity(readStringElement(nodeElement));
                 }
                 if (nodeElement.getTagName().equals("province")) {
-                    readElement_province(nodeElement);
+                    record.setProvince(readStringElement(nodeElement));
                 }
                 if (nodeElement.getTagName().equals("postalCode")) {
-                    readElement_postalCode(nodeElement);
+                    record.setPostalCode(readStringElement(nodeElement));
                 }
                 if (nodeElement.getTagName().equals("country")) {
-                    readElement_country(nodeElement);
+                    record.setCountry(readStringElement(nodeElement));
                 }
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named street. */
-    void readElement_street(org.w3c.dom.Element element) { // <street>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setAddress(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named city. */
-    void readElement_city(org.w3c.dom.Element element) { // <city>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setCity(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named province. */
-    void readElement_province(org.w3c.dom.Element element) { // <province>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setProvince(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named postalCode. */
-    void readElement_postalCode(org.w3c.dom.Element element) { // <postalCode>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setPostalCode(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named country. */
-    void readElement_country(org.w3c.dom.Element element) { // <country>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setCountry(((org.w3c.dom.Text)node).getData());
             }
         }
     }
@@ -384,9 +276,10 @@ public class AddressDBXML extends DLPRecordXML {
             if (node != null && node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
                 org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
                 if (nodeElement.getTagName().equals("phonefieldtitle")) {
-                    readElement_phonefieldtitle(nodeElement);
+                    record.setPhoneFields(readIntArrayElement(element));
                 }
                 if (nodeElement.getTagName().equals("phonefield")) {
+                    record.setPhones(readStringArrayElement(element));
                     readElement_phonefield(nodeElement);
                 }
             }
@@ -396,14 +289,6 @@ public class AddressDBXML extends DLPRecordXML {
     /** Scan through org.w3c.dom.Element named phonefieldtitle. */
     void readElement_phonefieldtitle(org.w3c.dom.Element element) { // <phonefieldtitle>
         // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                int field = Integer.parseInt((String)(((org.w3c.dom.Text)node).getData()));
-                record.setPhoneField(phone_title_ctr++, field);
-            }
-        }
     }
     
     /** Scan through org.w3c.dom.Element named phonefield. */

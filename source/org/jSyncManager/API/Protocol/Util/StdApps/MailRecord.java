@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.5 2002/12/20 06:38:36 dingodave Exp $
+// $Id: MailRecord.java,v 1.6 2002/12/21 19:07:20 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:38:36 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
+  * @version $Revision: 1.6 $
   */
 
 public class MailRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -58,61 +58,10 @@ public MailRecord(DLPRecord record) {
 	this.data=record.getData();
 	parseFields();
 } //end-method
-/**
- * This method was created in VisualAge.
- */
-private void generateData() {
-} //end-method
-/**
- * This method was created in VisualAge.
- * @return byte[]
- */
-public byte[] getData() {
-	generateData();
-	return data;
-} //end-method
-/**
- * This method was created in VisualAge.
- */
-private void parseFields() {
-} //end-method
-
-public StringBuffer getDTD() {
-    return getDTD(0, true);
-}
-public StringBuffer getDTD(int indent, boolean needHeader) {
-	// Not implemented yet
-	return null;
-} //end-method
-
-/** Get XML String to create XML file from fields in class
- * @return XML code String
- */
-public StringBuffer getXML() {
-	StringBuffer xmlstr = new StringBuffer();
-	
-	xmlstr.append(getXML(1));
-	
-	return xmlstr;
-} //end-method
-
-/** Get XML String to create XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return XML code String
- */
-public StringBuffer getXMLHeader() {
-	return getDTD().append("<jSyncManagerMailDB>\n");
-} //end-method
-
-public StringBuffer getXMLTrailer() {
-    return new StringBuffer("</jSyncManagerMailDB>\n");
-} //end-method
 
 // --------------------------------------------------------------------------
 
-public StringBuffer getXML(int indent) {
-	// Not implemented yet
-	return null;
-} //end-method
+private void parseFields() {
+//   memoText = StringManipulator.strip(new String(data));
+} // end-method
 }

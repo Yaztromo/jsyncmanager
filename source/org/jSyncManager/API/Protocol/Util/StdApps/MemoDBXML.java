@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoRecord.java,v 1.10 2002/12/21 19:07:20 dingodave Exp $
+// $Id: MemoDBXML.java,v 1.1 2002/12/30 07:37:41 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -119,21 +119,9 @@ public class MemoDBXML extends DLPRecordXML {
                 org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
                 if (element != null) {
                     if (nodeElement.getTagName().equals("memotext")) {
-                        readElement_memotext(nodeElement);
+                        record.setMemoText(readStringElement(nodeElement));
                     }
                 }
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named memotext. */
-    void readElement_memotext(org.w3c.dom.Element element) { // <memotext>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setMemoText(((org.w3c.dom.Text)node).getData());
             }
         }
     }

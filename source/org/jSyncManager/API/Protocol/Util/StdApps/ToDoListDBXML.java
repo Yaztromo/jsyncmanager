@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.10 2002/12/21 19:07:20 dingodave Exp $
+// $Id: ToDoListDBXML.java,v 1.1 2002/12/30 07:38:39 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -81,7 +81,9 @@ public class ToDoListDBXML extends DLPRecordXML {
         if (record.hasDueDate()) {
             createElem("duedate", tmpelem, record.getDueDate());
         }
-        createElem("description", tmpelem, record.getDescription());
+        if (record.getNote()!=null && record.getNote().length()!=0) {
+            createElem("description", tmpelem, record.getDescription());
+        }
         createElem("priority", tmpelem, record.getPriority());
         if (record.getNote()!=null && record.getNote().length()!=0) {
             createElem("note", tmpelem, record.getNote());

@@ -20,13 +20,14 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.10 2002/12/22 05:34:47 yaztromo Exp $
+// $Id: JSXMLDocument.java,v 1.1 2002/12/30 07:36:49 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.io.*;
 import java.util.Calendar;
+import java.util.Vector;
 import org.w3c.dom.*;
 import org.xml.sax.*;
 /**
@@ -248,9 +249,9 @@ public class JSXMLDocument extends java.lang.Object {
         return tmpelem;
     }
     
-    protected Element createElem(String name, Element toElem, String value) {
+    protected Element createCDataElem(String name, Element toElem, String value) {
         Element tmpelem = getDocument().createElement(name);
-        Text valueElem = getDocument().createTextNode(value);
+        CDATASection valueElem = getDocument().createCDATASection(value);
         if (valueElem != null) {
             tmpelem.appendChild(valueElem);
         }
@@ -259,44 +260,17 @@ public class JSXMLDocument extends java.lang.Object {
         return tmpelem;
     }
     
-    protected Element createElem(String name, Element toElem, boolean value) {
-        return createElem(name, toElem, String.valueOf(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, char value) {
-        return createElem(name, toElem, String.valueOf(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, char value[]) {
-        return createElem(name, toElem, String.valueOf(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, byte value) {
-        return createElem(name, toElem, Byte.toString(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, byte value[]) {
-        return createElem(name, toElem, new String(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, int value) {
-        return createElem(name, toElem, String.valueOf(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, float value) {
-        return createElem(name, toElem, String.valueOf(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, double value) {
-        return createElem(name, toElem, String.valueOf(value));
-    }
-    
-    protected Element createElem(String name, Element toElem, long value) {
-        return createElem(name, toElem, String.valueOf(value));
-    }
-
-    protected Element createElem(String name, Element toElem, StringBuffer value) {
-        return createElem(name, toElem, new String(value));
+    protected Element createCDataElemArray(String name, Element toElem, String value[]) {
+        Element tmpelem = getDocument().createElement(name);
+        for (int i = 0; i < value.length; i++) {
+            CDATASection valueElem = getDocument().createCDATASection(value[i]);
+            if (valueElem != null) {
+                tmpelem.appendChild(valueElem);
+            }
+        }
+        toElem.appendChild(tmpelem);
+        
+        return tmpelem;
     }
     
     public Element createElem(String name, Element elem, Calendar dateentry) {
@@ -312,7 +286,295 @@ public class JSXMLDocument extends java.lang.Object {
         
         return tmpelem;
     }
+
+    protected Element createElem(String name, Element toElem, String value) {
+        Element tmpelem = getDocument().createElement(name);
+        Text valueElem = getDocument().createTextNode(escape(value));
+        if (valueElem != null) {
+            tmpelem.appendChild(valueElem);
+        }
+        toElem.appendChild(tmpelem);
+        
+        return tmpelem;
+    }
     
+    protected Element createElem(String name, Element toElem, boolean value) {
+        return createElem(name, toElem, (value ? "true" : "false"));
+    }
+    
+    protected Element createElem(String name, Element toElem, char value) {
+        return createCDataElem(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, char value[]) {
+        return createCDataElemArray(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, byte value) {
+        return createCDataElem(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, byte value[]) {
+        return createCDataElemArray(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, int value) {
+        return createCDataElem(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, int value[]) {
+        return createCDataElemArray(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, long value) {
+        return createCDataElem(name, toElem, escape(value));
+    }
+
+    protected Element createElem(String name, Element toElem, long value[]) {
+        return createCDataElemArray(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, float value) {
+        return createCDataElem(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, float value[]) {
+        return createCDataElemArray(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, double value) {
+        return createCDataElem(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, double value[]) {
+        return createCDataElemArray(name, toElem, escape(value));
+    }
+    
+    protected Element createElem(String name, Element toElem, StringBuffer value) {
+        return createElem(name, toElem, new String(value));
+    }
+    
+    public String readStringElement(org.w3c.dom.Node node) {
+        return ((org.w3c.dom.Text)node).getData();
+    }
+    
+    public String[] readStringArrayElement(org.w3c.dom.Node node) {
+        org.w3c.dom.NodeList nodes = node.getChildNodes();
+        String tmp[] = new String[nodes.getLength()];
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Text cdata = (org.w3c.dom.Text)nodes.item(i);
+            if (cdata != null && cdata.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                tmp[i] = unescapeString(cdata.getData());
+            }
+            else {
+                throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "String Array representations must be in a Text Node"));
+            }
+        }
+        
+        return tmp;
+    }
+    
+    /** Scan through org.w3c.dom.Element named city. */
+    public boolean readBooleanElement(org.w3c.dom.Node node) { // <city>
+        boolean tmp = false;
+        if (node != null && node.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+            tmp = ((org.w3c.dom.Text)node).getData().equalsIgnoreCase("true");
+        }
+        return tmp;
+    }
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public byte readByteElement(org.w3c.dom.Node node) { // <city>
+        byte tmp;
+        CDATASection cdata = (CDATASection)node.getFirstChild();
+        if (node != null && node.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+            tmp = unescapeByte(cdata.getData());
+        }
+        else {
+            throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Byte representations must be in a CDATA Section Node"));
+        }
+        return tmp;
+    }
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public byte[] readByteArrayElement(org.w3c.dom.Node node) { // <city>
+        org.w3c.dom.NodeList nodes = node.getChildNodes();
+        byte tmp[] = new byte[nodes.getLength()];
+        
+        for (int i = 0; i < nodes.getLength(); i++) {
+            CDATASection cdata = (CDATASection)nodes.item(i);
+            if (cdata != null && cdata.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+                tmp = unescapeByteArray(cdata.getData());
+            }
+            else {
+                throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Byte Array representations must be in a CDATA Section Node"));
+            }
+        }
+        
+        return tmp;
+    }
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public char readCharElement(org.w3c.dom.Node node) { // <city>
+        CDATASection cdata = (CDATASection)node.getFirstChild();
+        char tmp = 0x00;
+        if (node != null && node.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+            tmp = unescapeChar(cdata.getData());
+        }
+        else {
+            throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Character representations must be in a CDATA Section Node"));
+        }
+        return tmp;
+    }
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public char[] readCharArrayElement(org.w3c.dom.Node node) { // <city>
+        org.w3c.dom.NodeList nodes = node.getChildNodes();
+        char tmp[] = new char[nodes.getLength()];
+        for (int i = 0; i < nodes.getLength(); i++) {
+            CDATASection cdata = (CDATASection)nodes.item(i);
+            if (cdata != null && cdata.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+                tmp = unescapeCharArray(cdata.getData());
+            }
+            else {
+                throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Character Array representations must be in a CDATA Section Node"));
+            }
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public int readIntElement(org.w3c.dom.Node node) { // <city>
+        int tmp = 0;
+        CDATASection cdata = (CDATASection)node.getFirstChild();
+        if (node != null && node.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+            tmp = unescapeInt(cdata.getData());
+        }
+        else {
+            throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Integer representations must be in a CDATA Section Node"));
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public int[] readIntArrayElement(org.w3c.dom.Node node) { // <city>
+        org.w3c.dom.NodeList nodes = node.getChildNodes();
+        int tmp[] = new int[nodes.getLength()];
+        for (int i = 0; i < nodes.getLength(); i++) {
+            CDATASection cdata = (CDATASection)nodes.item(i);
+            if (cdata != null && cdata.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+                tmp = unescapeIntArray(cdata.getData());
+            }
+            else {
+                throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Integer Array representations must be in a CDATA Section Node"));
+            }
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public long readLongElement(org.w3c.dom.Node node) { // <city>
+        long tmp = 0;
+        CDATASection cdata = (CDATASection)node.getFirstChild();
+        if (node != null && node.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+            tmp = unescapeLong(cdata.getData());
+        }
+        else {
+            throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Long representations must be in a CDATA Section Node"));
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public long[] readLongArrayElement(org.w3c.dom.Node node) { // <city>
+        org.w3c.dom.NodeList nodes = node.getChildNodes();
+        long tmp[] = new long[nodes.getLength()];
+        for (int i = 0; i < nodes.getLength(); i++) {
+            CDATASection cdata = (CDATASection)nodes.item(i);
+            if (cdata != null && cdata.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+                tmp = unescapeLongArray(cdata.getData());
+            }
+            else {
+                throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Long Array representations must be in a CDATA Section Node"));
+            }
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public float readFloatElement(org.w3c.dom.Node node) { // <city>
+        float tmp = (float)0.0;
+        CDATASection cdata = (CDATASection)node.getFirstChild();
+        if (node != null && node.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+            tmp = unescapeFloat(cdata.getData());
+        }
+        else {
+            throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Float representations must be in a CDATA Section Node"));
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public float[] readFloatArrayElement(org.w3c.dom.Node node) { // <city>
+        org.w3c.dom.NodeList nodes = node.getChildNodes();
+        float tmp[] = new float[nodes.getLength()];
+        for (int i = 0; i < nodes.getLength(); i++) {
+            CDATASection cdata = (CDATASection)nodes.item(i);
+            if (cdata != null && cdata.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+                tmp = unescapeFloatArray(cdata.getData());
+            }
+            else {
+                throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Float Array representations must be in a CDATA Section Node"));
+            }
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public double readDoubleElement(org.w3c.dom.Node node) { // <city>
+        double tmp = (double)0.0;
+        CDATASection cdata = (CDATASection)node.getFirstChild();
+        if (node != null && node.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+            tmp = unescapeDouble(cdata.getData());
+        }
+        else {
+            throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Double representations must be in a CDATA Section Node"));
+        }
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /** Scan through org.w3c.dom.Element named city. */
+    public double[] readDoubleArrayElement(org.w3c.dom.Node node) { // <city>
+        org.w3c.dom.NodeList nodes = node.getChildNodes();
+        double tmp[] = new double[nodes.getLength()];
+        for (int i = 0; i < nodes.getLength(); i++) {
+            CDATASection cdata = (CDATASection)nodes.item(i);
+            if (cdata != null && cdata.getNodeType() == org.w3c.dom.Node.CDATA_SECTION_NODE) {
+                tmp = unescapeDoubleArray(cdata.getData());
+            }
+            else {
+                throw(new org.w3c.dom.DOMException(DOMException.HIERARCHY_REQUEST_ERR, "Double Array representations must be in a CDATA Section Node"));
+            }
+        }
+        return tmp;
+    }
+
     // --------------------------------------------------------------------------
 
     /**
@@ -327,12 +589,62 @@ public class JSXMLDocument extends java.lang.Object {
         for (int i = 0; i < in.length(); i++) {
             char c = in.charAt(i);
 
-            switch (c) {
+            out += escape(c);
+        }
+
+        return out;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input byte.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String escape(byte in) {
+        return "&#0x" + Integer.toString(in, 16) + ";";
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input byte array.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String[] escape(byte in[]) {
+        String tmp[] = new String[in.length];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = escape(in[i]);
+        }
+
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input char.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String escape(char in) {
+        String out = new String();
+
+        if (in < 32 || in > 126) {
+            out += "&#0x" + Integer.toString(in, 16) + ";";
+        }
+        else {
+            switch (in) {
                 case '(':
-                    out += "&#x0028;";
+                    out += "&#0x0028;";
                     break;
                 case ')':
-                    out += "&#x0029;";
+                    out += "&#0x0029;";
                     break;
                 case '<':
                     out += "&lt;";
@@ -347,11 +659,467 @@ public class JSXMLDocument extends java.lang.Object {
                     out += "&quot;";
                     break;
                 default:
-                    out += c;
+                    out += in;
                     break;
             }
         }
 
         return out;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input char array.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String[] escape(char in[]) {
+        String tmp[] = new String[in.length];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = escape(in[i]);
+        }
+
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input integer.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String escape(int in) {
+        return "&#0x" + Integer.toString(in, 16) + ";";
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input integer array.
+     *
+     * @param in
+     * @return String[]
+     */
+    public String[] escape(int in[]) {
+        String tmp[] = new String[in.length];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = "&#0x" + Integer.toString(in[i], 16) + ";";
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input long.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String escape(long in) {
+        return "&#0x" + Long.toString(in, 16) + ";";
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input long array.
+     *
+     * @param in
+     * @return String[]
+     */
+    public String[] escape(long in[]) {
+        String tmp[] = new String[in.length];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = "&#0x" + Long.toString(in[i], 16) + ";";
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input float.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String escape(float in) {
+        return "&#0x" + Float.toString(in) + ";";
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input float array.
+     *
+     * @param in
+     * @return String[]
+     */
+    public String[] escape(float in[]) {
+        String tmp[] = new String[in.length];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = "&#0x" + Float.toString(in[i]) + ";";
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input double.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String escape(double in) {
+        return "&#0x" + Double.toString(in) + ";";
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Escapes any html characters in the input double array.
+     *
+     * @param in
+     * @return String[]
+     */
+    public String[] escape(double in[]) {
+        String tmp[] = new String[in.length];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = "&#0x" + Double.toString(in[i]) + ";";
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    public String unescapeString(String input) {
+        return new String(unescapeCharArray(input));
+    }    
+    
+    public String[] unescapeStringArray(String input[]) {
+        String tmp[] = new String[input.length];
+
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = unescapeString(input[i]);
+        }
+        
+        return tmp;
+}
+
+    /**
+     * Converts the input String to a byte.
+     *
+     * @param in
+     * @return byte
+     */
+    public byte unescapeByte(String input) throws NumberFormatException {
+        if (!input.substring(0, 4).equalsIgnoreCase("&#0x")) {
+            throw (new NumberFormatException("Input to JSXMLDocument.unescapeByte(String) should be in the format \"&#0x<hex>;\""));
+        }
+        return Byte.valueOf(input.substring(4, input.length() - 1), 16).byteValue();
+    }
+
+    /**
+     * Converts the input String to a byte.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public byte[] unescapeByteArray(String input) throws NumberFormatException {
+        byte tmp[];
+        String tmpstr = input.trim();
+        Vector vtmpstr = new Vector(1,1);
+        int lastctr = 0;
+        int ctr = 0;
+        
+        while (lastctr != input.length()) {
+            if (tmpstr.substring(0, 4).equalsIgnoreCase("&#0x")) {
+                int index = tmpstr.indexOf(";");
+                vtmpstr.addElement(new Byte(unescapeByte(tmpstr.substring(0, index + 1))));
+                tmpstr = tmpstr.substring(index + 1);
+                lastctr = index + 1;
+            }
+            else
+            {
+                throw (new NumberFormatException("Input to JSXMLDocument.unescapeByteArray(String) should be in the format [\"&#0x<hex>;\"]*"));
+            }
+        }
+        
+        tmp = new byte[vtmpstr.size()];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = ((Byte)vtmpstr.elementAt(i)).byteValue();
+        }
+        
+        return tmp;
+    }
+
+    /**
+     * Converts the input String to a char type.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public char unescapeChar(String input) {
+        char tmp = (char)0;
+        if (input.substring(0, 4).equalsIgnoreCase("&#0x")) {
+            tmp = (char)Integer.parseInt(input.substring(4, input.length() - 1), 16);
+        }
+        else {
+            tmp = input.charAt(0);
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a byte.
+     *
+     * @param in
+     * @return char[]
+     */
+    public char[] unescapeCharArray(String input) throws NumberFormatException {
+        char tmp[];
+        String tmpstr = input;
+        Vector vtmpstr = new Vector(1,1);
+        int lastctr = 0;
+        int ctr = 0;
+        
+        while (lastctr != tmpstr.length()) {
+            if (tmpstr.substring(0, 4).equalsIgnoreCase("&#0x")) {
+                int index = tmpstr.indexOf(";");
+                vtmpstr.addElement(new Character(unescapeChar(tmpstr.substring(0, index + 1))));
+                tmpstr = tmpstr.substring(index + 1);
+                lastctr = index + 1;
+            }
+            else
+            {
+                vtmpstr.addElement(new Character(tmpstr.charAt(0)));
+                tmpstr = tmpstr.substring(1);
+                lastctr += 1;
+            }
+        }
+        
+        tmp = new char[vtmpstr.size()];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = (char)((Character)vtmpstr.elementAt(i)).charValue();
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a byte.
+     *
+     * @param in
+     * @return int
+     */
+    public int unescapeInt(String input) throws NumberFormatException {
+        if (!input.substring(0, 4).equalsIgnoreCase("&#0x")) {
+            throw (new NumberFormatException("Input to JSXMLDocument.unescapeInt(String) should be in the format \"&#0x<hex>;\""));
+        }
+        return Integer.valueOf(input.substring(4, input.length() - 1), 16).intValue();
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a int array.
+     *
+     * @param in
+     * @return int[]
+     */
+    public int[] unescapeIntArray(String input) throws NumberFormatException {
+        int tmp[];
+        String tmpstr = input.trim();
+        Vector vtmpstr = new Vector(1,1);
+        int lastctr = 0;
+        int ctr = 0;
+        
+        while (lastctr != tmpstr.length()) {
+            if (tmpstr.substring(0, 4).equalsIgnoreCase("&#0x")) {
+                int index = tmpstr.indexOf(";");
+                vtmpstr.addElement(new Integer(unescapeInt(tmpstr.substring(0, index + 1))));
+                tmpstr = tmpstr.substring(index + 1);
+                lastctr = index + 1;
+            }
+            else
+            {
+                throw (new NumberFormatException("Input to JSXMLDocument.unescapeInt(String) should be in the format [\"&#0x<hex>;\"]*"));
+            }
+        }
+        
+        tmp = new int[vtmpstr.size()];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = (int)((Integer)vtmpstr.elementAt(i)).intValue();
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a long.
+     *
+     * @param in
+     * @return long
+     */
+    public long unescapeLong(String input) throws NumberFormatException {
+        if (!input.substring(0, 4).equalsIgnoreCase("&#0x")) {
+            throw (new NumberFormatException("Input to JSXMLDocument.unescapeLong(String) should be in the format \"&#0x<hex>;\""));
+        }
+        return Long.valueOf(input.substring(4, input.length() - 1), 16).longValue();
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a long array.
+     *
+     * @param in
+     * @return long[]
+     */
+    public long[] unescapeLongArray(String input) throws NumberFormatException {
+        long tmp[];
+        String tmpstr = input.trim();
+        Vector vtmpstr = new Vector(1,1);
+        int lastctr = 0;
+        int ctr = 0;
+        
+        while (lastctr != tmpstr.length()) {
+            if (tmpstr.substring(0, 4).equalsIgnoreCase("&#0x")) {
+                int index = tmpstr.indexOf(";");
+                vtmpstr.addElement(new Long(unescapeLong(tmpstr.substring(0, index + 1))));
+                tmpstr = tmpstr.substring(index + 1);
+                lastctr = index + 1;
+            }
+            else
+            {
+                throw (new NumberFormatException("Input to JSXMLDocument.unescapeInt(String) should be in the format [\"&#0x<hex>;\"]*"));
+            }
+        }
+        
+        tmp = new long[vtmpstr.size()];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = (long)((Long)vtmpstr.elementAt(i)).longValue();
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a float.
+     *
+     * @param in
+     * @return float
+     */
+    public float unescapeFloat(String input) throws NumberFormatException {
+        if (!input.substring(0, 4).equalsIgnoreCase("&#0x")) {
+            throw (new NumberFormatException("Input to JSXMLDocument.unescapeFloat(String) should be in the format \"&#0x<hex>;\""));
+        }
+        return Float.valueOf(input.substring(4, input.length() - 1)).floatValue();
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a float array.
+     *
+     * @param in
+     * @return float[]
+     */
+    public float[] unescapeFloatArray(String input) throws NumberFormatException {
+        float tmp[];
+        String tmpstr = input.trim();
+        Vector vtmpstr = new Vector(1,1);
+        int lastctr = 0;
+        int ctr = 0;
+        
+        while (lastctr != tmpstr.length()) {
+            if (tmpstr.substring(0, 4).equalsIgnoreCase("&#0x")) {
+                int index = tmpstr.indexOf(";");
+                vtmpstr.addElement(new Float(unescapeFloat(tmpstr.substring(0, index + 1))));
+                tmpstr = tmpstr.substring(index + 1);
+                lastctr = index + 1;
+            }
+            else
+            {
+                throw (new NumberFormatException("Input to JSXMLDocument.unescapeFloat(String) should be in the format [\"&#0x<hex>;\"]*"));
+            }
+        }
+        
+        tmp = new float[vtmpstr.size()];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = (float)((Float)vtmpstr.elementAt(i)).floatValue();
+        }
+        
+        return tmp;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a double.
+     *
+     * @param in
+     * @return double
+     */
+    public double unescapeDouble(String input) throws NumberFormatException {
+        if (!input.substring(0, 4).equalsIgnoreCase("&#0x")) {
+            throw (new NumberFormatException("Input to JSXMLDocument.unescapeDouble(String) should be in the format \"&#0x<hex>;\""));
+        }
+        return Double.valueOf(input.substring(4, input.length() - 1)).doubleValue();
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Converts the input String to a double array.
+     *
+     * @param in
+     * @return double[]
+     */
+    public double[] unescapeDoubleArray(String input) throws NumberFormatException {
+        double tmp[];
+        String tmpstr = input.trim();
+        Vector vtmpstr = new Vector(1,1);
+        int lastctr = 0;
+        int ctr = 0;
+        
+        while (lastctr != tmpstr.length()) {
+            if (tmpstr.substring(0, 4).equalsIgnoreCase("&#0x")) {
+                int index = tmpstr.indexOf(";");
+                vtmpstr.addElement(new Double(unescapeDouble(tmpstr.substring(0, index + 1))));
+                tmpstr = tmpstr.substring(index + 1);
+                lastctr = index + 1;
+            }
+            else
+            {
+                throw (new NumberFormatException("Input to JSXMLDocument.unescapeDoubleArray(String) should be in the format [\"&#0x<hex>;\"]*"));
+            }
+        }
+        
+        tmp = new double[vtmpstr.size()];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = (double)((Double)vtmpstr.elementAt(i)).doubleValue();
+        }
+        
+        return tmp;
     }
 }

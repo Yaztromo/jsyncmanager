@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.10 2002/12/21 19:07:20 dingodave Exp $
+// $Id: DLPRecordXML.java,v 1.1 2002/12/30 07:29:04 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -84,19 +84,19 @@ public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocume
                 if (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
                     org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
                     if (nodeElement != null && nodeElement.getTagName().equals("recordID")) {
-                        record.setRecordID(Integer.parseInt(((org.w3c.dom.Text)node).getData()));
+                        record.setRecordID(readIntElement(nodeElement));
                     }
                     if (nodeElement != null && nodeElement.getTagName().equals("index")) {
-                        record.setIndex(((org.w3c.dom.Text)node).getData().charAt(0));
+                        record.setIndex(readCharElement(nodeElement));
                     }
                     if (nodeElement != null && nodeElement.getTagName().equals("recordSize")) {
-                        record.setRecordSize(((org.w3c.dom.Text)node).getData().charAt(0));
+                        record.setRecordSize(readCharElement(nodeElement));
                     }
                     if (nodeElement != null && nodeElement.getTagName().equals("attributes")) {
-                        record.setAttributes(Byte.parseByte(((org.w3c.dom.Text)node).getData()));
+                        record.setAttributes(readByteElement(nodeElement));
                     }
                     if (nodeElement != null && nodeElement.getTagName().equals("category")) {
-                        record.setCategory(Byte.parseByte(((org.w3c.dom.Text)node).getData()));
+                        record.setCategory(readByteElement(nodeElement));
                     }
                 }
             }

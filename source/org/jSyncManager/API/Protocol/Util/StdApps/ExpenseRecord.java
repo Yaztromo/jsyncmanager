@@ -20,25 +20,24 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.8 2002/12/20 06:38:36 dingodave Exp $
+// $Id: ExpenseRecord.java,v 1.9 2002/12/21 19:07:20 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
-import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import org.jSyncManager.API.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:38:36 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
+  * @version $Revision: 1.9 $
   */
 
-public class ExpenseRecord extends DLPRecord implements DLP_XMLDTD_Interface {
+public class ExpenseRecord extends DLPRecord {
 	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
 	private Calendar expenseDate;
 	private byte expenseType;
@@ -89,6 +88,7 @@ public class ExpenseRecord extends DLPRecord implements DLP_XMLDTD_Interface {
 	public static final byte TIPS = 25;
 	public static final byte TOLLS = 26;
 	public static final byte TRAIN = 27;
+
 public ExpenseRecord() {
 	expenseDate = new GregorianCalendar();
 	expenseType = 0;
@@ -355,123 +355,4 @@ public String toString() {
 	
 	return buf.toString();
 }
-
-/** Get DTD String to embed in the XML file from fields in class
- * @return DTD code String
- */
-public StringBuffer getDTD() {
-    return getDTD(0, true);
-}
-
-/** Get DTD String to embed in the XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return DTD code String
- */
-public StringBuffer getDTD(int indent, boolean needHeader) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-	//Set up the DTD code embedded in the XML output
-	if (needHeader) {
-		xmlstr.append("<!DOCTYPE jSyncManagerExpenseRecord [\n");
-	}
-	
-	xmlstr.append(getIndent(indent)).append("<!ELEMENT jSyncManagerExpenseRecord");
-	xmlstr.append(" (expensedate, expensetype, paymenttype, currencytype, expenseAmount, ");
-	xmlstr.append("expenseVendor, expenseCity, expenseAttendees, expenseNote)>\n");
-	
-	xmlstr.append(super.getDTD(indent + 1, false));
-	
-    xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT expensedate (month, dayofmonth, year, hour, minute, second, timezone)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ATTLIST expensedate dst (false|true) 'false'>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT month (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT dayofmonth (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT year (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT hour (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT minute (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT second (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT timezone (direction, tzhours, tzminutes)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT direction (plus|minus)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT tzhours (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT tzminutes (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT expensetype (AIRFARE|BREAKFAST|BUS|BUSINESS_MEALS|CAR_RENTAL|DINNER|ENTERTAINMENT|FAX|GAS|GIFTS|HOTEL|INCIDENTALS|LAUNDRY|LIMO|LODGING|LUNCH|MILEAGE|OTHER|PARKING|POSTAGE|SNACK|SUBWAY|SUPPLIES|TAXI|TELEPHONE|TIPS|TOLLS|TRAIN)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT paymenttype (AMEX|CASH|CHEQUE|CREDIT_CARD|MASTERCARD|PREPAID|VISA|UNFILED)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT currencytype (Australia|Austria|Belgium|Brazil|Canada|Denmark|Finland|France|Germany|Hong_Kong|Iceland|Ireland|Italy|Japan|Luxembourg|Mexico|Netherlands|New_Zealand|Norway|Spain|Sweden|Switzerland|United_Kingdom|United_States|None|Unknown)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT expenseamount (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT expensevendor (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT expensecity (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT expenseattendees (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT expensenote (#PCDATA)>\n");
-
-	if (needHeader) {
-		xmlstr.append("]>\n");
-	}
-	
-	return xmlstr;
-}
-
-/** Get XML String to create XML file from fields in class
- * @return XML code String
- */
-public StringBuffer getXML() {
-	return getXML(1);
-}
-
-/** Get XML String to create XML file header
- * @return XML code StringBuffer
- */
-public StringBuffer getXMLHeader() {
-    return getDTD().append("<jSyncManagerExpenseDB>\n");
-}
-
-public StringBuffer getXMLTrailer() {
-    return new StringBuffer("</jSyncManagerExpenseDB>\n");
-}
-// --------------------------------------------------------------------------
-
-public StringBuffer getXML(int indent)
-{
-	StringBuffer xmlstr = new StringBuffer();
-	
-	xmlstr.append(getIndent(indent)).append("<jSyncManagerExpenseRecord>\n");
-	
-	xmlstr.append(super.getXML(indent + 1));
-
-	xmlstr.append(getIndent(indent + 1)).append("<expensedate>\n");
-	xmlstr.append(getDateXML(indent + 2, getExpenseDate())).append("\n");
-	xmlstr.append(getIndent(indent + 1)).append("</expensedate>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<expensetype>" + getExpenseTypeAsString()).append("</expensetype>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<paymenttype>" + getPaymentTypeAsString()).append("</paymenttype>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<currencytype>" + getCurrencyTypeAsString()).append("</currencytype>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<expenseamount>" + getExpenseAmount()).append("</expenseamount>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<expensevendor>" + getExpenseVendor()).append("</expensevendor>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<expensecity>" + getExpenseCity()).append("</expensecity>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<expenseattendees>" + getExpenseAttendees()).append("</expenseattendees>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<expensenote>" + getExpenseNote()).append("</expensenote>\n");
-	xmlstr.append(getIndent(indent)).append("</jSyncManagerExpenseRecord>\n");
-	
-	return xmlstr;
-}
-
-protected StringBuffer getDateXML(int indent, Calendar newdate)
-{
-	StringBuffer tmpstr = new StringBuffer();
-	
-	tmpstr.append(getIndent(indent)).append("<Date dst=");
-	tmpstr.append((newdate.getTimeZone().useDaylightTime() ? "true" : "false"));
-	tmpstr.append(">\n");
-	tmpstr.append(getIndent(indent + 1)).append("<month>" + newdate.get(Calendar.MONTH)).append("</month>\n");
-	tmpstr.append(getIndent(indent + 1)).append("<dayofmonth>" + newdate.get(Calendar.DAY_OF_MONTH)).append("</dayofmonth>\n");
-	tmpstr.append(getIndent(indent + 1)).append("<year>" + newdate.get(Calendar.YEAR)).append("</year>\n");
-	tmpstr.append(getIndent(indent + 1)).append("<hour>" + newdate.get(Calendar.HOUR)).append("</hour>\n");
-	tmpstr.append(getIndent(indent + 1)).append("<minute>" + newdate.get(Calendar.MINUTE)).append("</minute>\n");
-	tmpstr.append(getIndent(indent + 1)).append("<second>" + newdate.get(Calendar.SECOND)).append("</second>\n");
-	tmpstr.append(getIndent(indent + 1)).append("<timezone>\n");
-	tmpstr.append(getIndent(indent + 2) + newdate.getTimeZone().getDisplayName()).append("\n");
-	tmpstr.append(getIndent(indent + 1)).append("</timezone>\n");
-	tmpstr.append(getIndent(indent)).append("</Date>\n");
-
-	return tmpstr;
-}
-
 }
