@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: USBTransport.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -43,8 +43,8 @@ import usb.remote.*;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/14 19:18:12 $.
- * @version $Revision: 1.3 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+ * @version $Revision: 1.4 $
  */
 
 public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener, ActionListener
@@ -131,57 +131,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 			System.err.println(exc);
 		}
 	}
-	/** Completed on garbage removal of the implemented transport. This method should call close() on the
-	 * transport device being implemented.
-	 * @exception TransportException throws any required exception.
-	 *
-	 */
-	public void finalize() throws TransportException
-	{
-		close();
-	}
-	
-	/** Closes the implemented transport. This method should close the transport device being implemented.
-	 * @exception TransportException throws any required exception.
-	 *
-	 */
-	public void close() throws TransportException
-	{
-		System.err.println("Closing USBTransport");
-		flush();
-		try
-		{
-			dis.close();
-			dos.close();
-			connected = false;
-		}
-		catch (java.io.IOException exc)
-		{
-			throw(new TransportException(exc));
-		}
-	}
-	
-	/** Flushes the input buffer of any remaining data.
-	 * @exception thrown when a problem occurs with flushing the stream.
-	 *
-	 */
-	public void flush() throws TransportException
-	{
-		System.err.println("Flushing USBTransport");
-		try
-		{
-			while (dis.available() > 0)
-			{
-				dis.read();
-			}
-			dos.flush();
-		}
-		catch (java.io.IOException exc)
-		{
-			throw(new TransportException(exc));
-		}
-	}
-	
+
 	/** Returns the fully-qualified classname for the resources package to use for this transport.
 	 * Your Transport implementation should return a String containing the name of your ResourceBundle
 	 * class here.
@@ -365,6 +315,57 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 		initialize();
 	}
 	
+	/** Completed on garbage removal of the implemented transport. This method should call close() on the
+	 * transport device being implemented.
+	 * @exception TransportException throws any required exception.
+	 *
+	 */
+	public void finalize() throws TransportException
+	{
+		close();
+	}
+	
+	/** Closes the implemented transport. This method should close the transport device being implemented.
+	 * @exception TransportException throws any required exception.
+	 *
+	 */
+	public void close() throws TransportException
+	{
+		System.err.println("Closing USBTransport");
+		flush();
+		try
+		{
+			dis.close();
+			dos.close();
+			connected = false;
+		}
+		catch (java.io.IOException exc)
+		{
+			throw(new TransportException(exc));
+		}
+	}
+	
+	/** Flushes the input buffer of any remaining data.
+	 * @exception thrown when a problem occurs with flushing the stream.
+	 *
+	 */
+	public void flush() throws TransportException
+	{
+		System.err.println("Flushing USBTransport");
+		try
+		{
+			while (dis.available() > 0)
+			{
+				dis.read();
+			}
+			dos.flush();
+		}
+		catch (java.io.IOException exc)
+		{
+			throw(new TransportException(exc));
+		}
+	}
+	
 	/** Read a single byte from the underlying data stream. This method call should abstract the underlying
 	 * data connection stream to allow the SLP protocol to read a single byte from the stream.
 	 *
@@ -467,6 +468,32 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 			
 			busses = newBusses;
 			hubs = newHubs;
+		}
+	}
+	
+	/** New device added.  */
+	public void deviceAdded(Device dev)
+	{
+		try
+		{
+			open();
+		}
+		catch (TransportException exc)
+		{
+			System.err.println(exc);
+		}
+	}
+	
+	/** Device removed. */
+	public void deviceRemoved(Device dev) throws IOException
+	{
+		try
+		{
+			close();
+		}
+		catch (TransportException exc)
+		{
+			System.err.println(exc);
 		}
 	}
 	
@@ -594,32 +621,6 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	public void setHubs(usb.core.Hub[] hubs)
 	{
 		this.hubs = hubs;
-	}
-	
-	/** New device added.  */
-	public void deviceAdded(Device dev)
-	{
-		try
-		{
-			open();
-		}
-		catch (TransportException exc)
-		{
-			System.err.println(exc);
-		}
-	}
-	
-	/** Device removed. */
-	public void deviceRemoved(Device dev) throws IOException
-	{
-		try
-		{
-			close();
-		}
-		catch (TransportException exc)
-		{
-			System.err.println(exc);
-		}
 	}
 	
 	// --------------------------------------------------------------------------
