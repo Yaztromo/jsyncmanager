@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITester.java,v 1.1 2003/09/03 02:05:27 yaztromo Exp $
+// $Id: CommAPITester.java,v 1.2 2003/09/03 18:00:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,8 +38,8 @@ import javax.comm.*;
   * This class can be run to ensure that the Java Comm API is correctly installed on a users system.
   * This information may prove valuable when a user asks for Comm API related tech support.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/03 02:05:27 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/03 18:00:28 $.
+  * @version $Revision: 1.2 $
   */
 
 public class CommAPITester {
@@ -52,7 +52,15 @@ public class CommAPITester {
    /** The number of times to run the local loopback tests.          */
    public static int LOOPBACK_ITERATIONS = 5;   
 
-// --------------------------------------------------------------------------
+// ==========================================================================
+
+   /** This class cannot be instantiated.
+     */
+   private CommAPITester() {
+      // No-op
+   } // end-constructor
+
+// ==========================================================================
 
    /** Tests to see if the Java Comm API classes are loadable.
      * @return <b>true</b> if we can load the Java Comm API classes, <b>false</b> otherwise.
@@ -272,7 +280,7 @@ public class CommAPITester {
      * It works by computing the Gray Code for the set n-1, and then generates n by 
      * prepending a 0 bit to the front of each result from n-1, followed by prepending a 1 bit
      * to the reflection of n-1 (ie:  n-1 in reverse order).
-     * @see G1
+     * @see CommAPITester#G1
      * @param n the number of bits to generate a Gray Code for.
      * @return an array of int containing the Gray Code for n bits.
      */

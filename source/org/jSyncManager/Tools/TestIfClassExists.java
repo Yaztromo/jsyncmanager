@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: TestIfClassExists.java,v 1.1 2003/08/13 06:20:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -35,11 +35,19 @@ package org.jSyncManager.Tools;
   * of the class to search for.  If the class is present, main will return 0, will return 1 if the class is not found,
   * and will return 2 if no classname is specified.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/13 06:20:47 $.
+  * @version $Revision: 1.1 $
   */
 
 public class TestIfClassExists {
+
+// ==========================================================================
+
+   /** This class cannot be instantiated.
+     */
+   private TestIfClassExists() {
+      // No Op
+   } // end-constructor
 
 // ==========================================================================
 

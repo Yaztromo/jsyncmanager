@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.14 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: TextDump.java,v 1.15 2003/07/15 21:35:34 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,41 +43,40 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.14 $
+ * @version $Revision: 1.15 $
  */
 
 public class TextDump extends AbstractConduit {
-   protected transient JCheckBox toHRF_CB = null;  // CheckBox for human-readable format
-   protected transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
-   protected transient JCheckBox toXML_CB = null;  // CheckBox for XML format
-   protected transient JCheckBox toHex_CB = null;  // CheckBox for hex dump format
-   protected transient JCheckBox clean_CB = null;  // CheckBox for cleanup database option.
-   protected transient JCheckBox showDeleted_CB = null;  // CheckBox show deleted records option
-   protected transient JCheckBox showArchived_CB = null; // CheckBox show archived records option
-   protected transient JCheckBox dirtyOnly_CB = null;    // CheckBox sync only dirty records option
-   protected transient JCheckBox includeSecret_CB = null;   // CheckBox include secret records
-   protected transient JCheckBox resetDirty_CB = null;      // CheckBox reset all dirty flags
+   private transient JCheckBox toHRF_CB = null;  // CheckBox for human-readable format
+   private transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
+   private transient JCheckBox toXML_CB = null;  // CheckBox for XML format
+   private transient JCheckBox toHex_CB = null;  // CheckBox for hex dump format
+   private transient JCheckBox clean_CB = null;  // CheckBox for cleanup database option.
+   private transient JCheckBox showDeleted_CB = null;  // CheckBox show deleted records option
+   private transient JCheckBox showArchived_CB = null; // CheckBox show archived records option
+   private transient JCheckBox dirtyOnly_CB = null;    // CheckBox sync only dirty records option
+   private transient JCheckBox includeSecret_CB = null;   // CheckBox include secret records
+   private transient JCheckBox resetDirty_CB = null;      // CheckBox reset all dirty flags
     
-   protected transient JList databaseList = null;  // A JList object to hold the databases for selection
+   private transient JList databaseList = null;  // A JList object to hold the databases for selection
     
-   protected transient JPanel dumpTypePanel  = null;  // Used to hold the dump type checkboxes
-   protected transient JPanel listPanel      = null;  // Used to hold the database list
-   protected transient JPanel optionsPanel   = null;  // Used to hold the sync options
+   private transient JPanel dumpTypePanel  = null;  // Used to hold the dump type checkboxes
+   private transient JPanel listPanel      = null;  // Used to hold the database list
+   private transient JPanel optionsPanel   = null;  // Used to hold the sync options
     
-   protected transient TitledBorder dumpPanelBorder = null;
-   protected transient TitledBorder listPanelBorder = null;
-   protected transient TitledBorder optionsPanelBorder = null;
+   private transient TitledBorder dumpPanelBorder = null;
+   private transient TitledBorder listPanelBorder = null;
+   private transient TitledBorder optionsPanelBorder = null;
     
-   protected transient FileWriter hrffos = null;
-   protected transient PrintWriter hrfdos = null;
-   protected transient FileWriter csvfos = null;
-   protected transient BufferedWriter csvdos = null;
-   protected transient FileWriter xmlfos = null;
-   protected transient OutputStreamWriter xmldos = null;
-   protected transient FileWriter hexfos = null;
-   protected transient PrintWriter hexdos = null;
-   public static final String DUMP_DIRNAME = "TextDump";
-   protected static String[] databases={"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"};
+   private transient FileWriter hrffos = null;
+   private transient PrintWriter hrfdos = null;
+   private transient FileWriter csvfos = null;
+   private transient BufferedWriter csvdos = null;
+   private transient FileWriter xmlfos = null;
+   private transient OutputStreamWriter xmldos = null;
+   private transient FileWriter hexfos = null;
+   private transient PrintWriter hexdos = null;
+   private static String[] databases={"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"};
     
    private transient boolean xmlheader = true;
    private transient boolean xmltrailer = false;
@@ -96,6 +95,9 @@ public class TextDump extends AbstractConduit {
    private transient ExpenseDBCSV expensecsv = null;
 
    private static final long serialVersionUID = 2124995205542701392L;
+
+   /** The name for the dump directory.               */
+   public static final String DUMP_DIRNAME = "TextDump";
 
 // ==========================================================================
     
@@ -334,9 +336,6 @@ public class TextDump extends AbstractConduit {
         
       dirField.setEditable(false);
         
-      // Not implemented yet -- disable these two options.
-      //toCSV_CB.setEnabled(false);
-        
       // Setup the panel
       constraints.insets = new Insets(0, 0, 0, 0);
       constraints.gridx = 0;
@@ -418,8 +417,12 @@ public class TextDump extends AbstractConduit {
    } // end-method
     
 // --------------------------------------------------------------------------
-    
-   protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
+
+   /** Write the specified record in the approperiate manner.
+     * @param record the record to be written.
+     * @param the record in its raw byte format as read from the handheld device.
+     */
+   private void writeRecord(DLPRecord record, DLPRecord rawRecord) {
       String seperator = "-----------------------------------------------------------------------------\n";
         
       // Don't write the record if it has been deleted or is flagged as archived.
@@ -552,7 +555,7 @@ public class TextDump extends AbstractConduit {
     
 // --------------------------------------------------------------------------
     
-   protected void openStreams(String rootName) throws IOException {
+   private void openStreams(String rootName) throws IOException {
       String s1 = System.getProperty("file.separator");
         
       if (toHRF_CB.isSelected()) {
@@ -578,7 +581,7 @@ public class TextDump extends AbstractConduit {
     
 // --------------------------------------------------------------------------
     
-   protected void openStreams(OutputStreamWriter out) throws FileNotFoundException {
+   private void openStreams(OutputStreamWriter out) throws FileNotFoundException {
       if (toHRF_CB.isSelected()) {
          hrfdos=new PrintWriter(out);
       } /* endif */
@@ -598,7 +601,7 @@ public class TextDump extends AbstractConduit {
     
 // --------------------------------------------------------------------------
     
-   protected void closeStreams() throws IOException {
+   private void closeStreams() throws IOException {
       if (toHRF_CB.isSelected()) {
          hrfdos.close();
          hrfdos=null;

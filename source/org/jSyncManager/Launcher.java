@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.8 2003/09/03 02:05:27 yaztromo Exp $
+// $Id: Launcher.java,v 1.9 2003/09/03 18:24:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -33,24 +33,24 @@ import java.util.ResourceBundle;
   * This class is used to determine what program or interface to start when the jSyncManager is launched.
   * By default, we'll start the Swing GUI client, however this class will accept the following parameters
   * to launch different jSyncManager executable classes:<BR><DL>
-  * <DD>--gui</DD>
-  * <DT>Starts the Swing GUI jSyncManager application.</DT>
-  * <DD>--legacy-gui</DD>
-  * <DT>Starts the legacy GUI, using a combination of AWT and Swing components.</DT>
-  * <DD>--server</DD>
-  * <DT>Starts the MultiPort Server version of the jSyncManager</DT>
-  * <DD>--help</DD>
-  * <DT>Lists the possible targets.</DT>
-  * <DD>--inst-conduits</DD>
-  * <DT>Initializes the specified list of jConduits.</DT>
-  * <DD>--test-class</DD>
-  * <DT>Tests that the specified class exists.</DT>
-  * <DD>--comm-api-test</DD>
-  * <DT>Runs the Java Communications API testsuite.</DT>
+  * <DT>--gui</DT>
+  * <DD>Starts the Swing GUI jSyncManager application.</DD>
+  * <DT>--legacy-gui</DT>
+  * <DD>Starts the legacy GUI, using a combination of AWT and Swing components.</DD>
+  * <DT>--server</DT>
+  * <DD>Starts the MultiPort Server version of the jSyncManager</DD>
+  * <DT>--help</DT>
+  * <DD>Lists the possible targets.</DD>
+  * <DT>--inst-conduits</DT>
+  * <DD>Initializes the specified list of jConduits.</DD>
+  * <DT>--test-class</DT>
+  * <DD>Tests that the specified class exists.</DD>
+  * <DT>--comm-api-test</DT>
+  * <DD>Runs the Java Communications API testsuite.</DD>
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.8 $
+  * @version $Revision: 1.9 $
   */
 
 public class Launcher {
@@ -66,7 +66,7 @@ private Launcher() {
 // ==========================================================================
 
 /** The Launcher entry point.
-  * The first parameter should be one of the possible 
+  * The first parameter should be one of the possible launch parameters.
   */
 public static final void main(String args[]) {
 

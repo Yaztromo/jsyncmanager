@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Deleter.java,v 1.7 2003/07/18 04:34:45 yaztromo Exp $
+// $Id: Deleter.java,v 1.8 2003/08/09 18:36:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -43,8 +43,8 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/18 04:34:45 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/09 18:36:13 $.
+  * @version $Revision: 1.8 $
   */
 
 public class Deleter extends AbstractConduit implements ItemListener {
@@ -56,6 +56,8 @@ public class Deleter extends AbstractConduit implements ItemListener {
 
 // ==========================================================================
 
+   /** Constructs a new instance of the Deleter jConduit.
+     */
    public Deleter() {
    } // end-constructor
 
@@ -79,13 +81,7 @@ public class Deleter extends AbstractConduit implements ItemListener {
 
 // --------------------------------------------------------------------------
 
-   public void setDbList(Object as[]) {
-      dbList = as;
-   } // end-method
-
-// --------------------------------------------------------------------------
-
-   public void setState(boolean flag) {
+   private void setState(boolean flag) {
       useNextSync = flag;
    } // end-method
 
@@ -138,7 +134,6 @@ public class Deleter extends AbstractConduit implements ItemListener {
    /** Constructs the configuration panel for this jConduit.
      * @return a JPanel containing the configuration widgets for the Deleter jConduit.
      */
-
    protected JPanel constructConfigPanel() {
       JPanel ret=new JPanel();
       checkbox=new JCheckBox(getConduitResourceBundle().getString("deleter.onoff.text"));
@@ -153,6 +148,7 @@ public class Deleter extends AbstractConduit implements ItemListener {
 // --------------------------------------------------------------------------
 
    /** ItemListener interface method.
+     * @param e the ItemEvent to be processed.
      */
    public void itemStateChanged(ItemEvent e) {
       if (e.getItemSelectable()==checkbox) {

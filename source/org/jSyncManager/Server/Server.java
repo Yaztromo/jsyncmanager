@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.9 2003/06/18 05:32:16 dingodave Exp $
+// $Id: Server.java,v 1.10 2003/06/26 02:25:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -35,12 +35,16 @@ import java.util.zip.*;
 
 // ==========================================================================
 
-/**
- * Insert the type's description here.
- * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
- * @version $Revision: 1.9 $
- */
+/** jSyncManager MultiPort Server Application class.
+  * This class constitutes the logic for the jSyncManager MultiPort Server.  The MultiPort Server
+  * is used to listen to potentially dozens (or even hundreds or more...) simultaneous instances
+  * of the jSyncManager Synchronization engine.
+  * Use of this application requires the "jsyncmanserver.properties" file.  
+  * See the release notes for details.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:24 $.
+  * @version $Revision: 1.10 $
+  */
 
 public class Server implements SynchronizerListener {
    private Vector conduits=new Vector();
@@ -50,15 +54,10 @@ public class Server implements SynchronizerListener {
    private boolean timeSync=false;
    private Properties props=new Properties();
    private boolean enableNetSync = false;
-   private int netSyncListenerPort = NETSYNC_DEFAULT_PORT;
-   private int NumNetSyncListeners = NETSYNC_DEFAULT_NUMLISTENERS;
-
-   public static final int NETSYNC_DEFAULT_PORT = 22373;
-   public static final int NETSYNC_DEFAULT_NUMLISTENERS = 8;
 
 // --------------------------------------------------------------------------
 
-   class LogPrintStream extends PrintWriter {
+   private class LogPrintStream extends PrintWriter {
       int synchronizerNum;
       
       public LogPrintStream(OutputStream out, int syncNum) {
@@ -82,7 +81,7 @@ public class Server implements SynchronizerListener {
 
 // ..........................................................................
 
-   class ExitThread extends Thread {
+   private class ExitThread extends Thread {
       public void run() {
          try {
             System.err.print("*** Waiting 3 seconds...");
@@ -97,8 +96,7 @@ public class Server implements SynchronizerListener {
 
 // ==========================================================================
 
-   /**
-     * JSyncManagerServer constructor comment.
+   /** Creates a new instance of the jSyncManager MultiPort Server.
      */
    public Server() {
       super();
@@ -206,8 +204,8 @@ public class Server implements SynchronizerListener {
 
 // ==========================================================================
 
-   /**
-     * @param num int
+   /** Configures an instance of the synchronizer engine.
+     * @param num the instance number to configure.
      */
    private void configSynchronizer(int num) {
       // Get the speed value for this synchronizer
@@ -224,8 +222,8 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * @param num int
+   /** Configure a transport for a sync engine instance.
+     * @param num the number of the transport to construct.
      */
    private void configTransport(int num) {
       // First get the transport type
@@ -246,8 +244,8 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * endOfSync method comment.
+   /** Ends a synchronization operation.
+     * @param s the Synchronizer engine that is ending its sync.
      */
    public synchronized void endOfSync(Synchronizer s) {
       // Do any cleanup here.
@@ -255,7 +253,9 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
+   /** Finalizes this instance.
+     * @see java.lang.Object#finalize
+     * @exception Throwable thrown if any exception or error occurs during finalization.
      */
    protected void finalize() throws Throwable {
       // Finalize here - should at least shut down the Synchronizers,
@@ -265,8 +265,8 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * getConduits method comment.
+   /** Gets the jConduits for use with a given synchronization engine instance.
+     * @param s the Synchronizer engine instance to get jConduits for.
      */
    public synchronized Vector getConduits(Synchronizer s) {
       return conduits;
@@ -274,8 +274,10 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * @return org.jSyncManager.Conduit.DefaultConduit
+   /** Gets the instance of the Default jConduit.
+     * The MultiPort server doesn't implement the Default jConduit, so this method returns null.
+     * @param s the synchronizer engine requesting the default jConduit instance.
+     * @return returns null;
      */
    public AbstractConduit getDefaultConduit(Synchronizer s) {
       return null;
@@ -283,8 +285,10 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * getNewUserInfo method comment.
+   /** Requests new user information for a given synchronizer instance.
+     * The MultiPort server doesn't support querying for a user name, so this always returns null.
+     * @param s the synchronization engine instance requesting the new user info.
+     * @return null.
      */
    public synchronized DLPUserInfo getNewUserInfo(Synchronizer s) {
       // This class doesn't provide for adding new users - just return null.
@@ -293,8 +297,10 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * getSyncType method comment.
+   /** Retreives the sync type for use by the specified sync engine.
+     * This method always returns Synchronizer.NORMAL_SYNC.
+     * @param s the synchronization engine instance requesting sync type.
+     * @return Synchronizer.NORMAL_SYNC.
      */
    public int getSyncType(Synchronizer s) {
       // Returns the Normal Sync type.
@@ -303,18 +309,8 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * @return boolean
-     * @param type java.lang.String
-     * @param port java.lang.String
-     */
-   private boolean hasPort(String type, String port) {
-      return true;
-   } // end-method
-
-// --------------------------------------------------------------------------
-
-   /**
+   /** Loads the jConduits from the specified path.
+     * @param path the path containing the "jsyncmanserver.jconduits" file.
      */
    private void loadConduits(String path) {
       try {
@@ -332,9 +328,8 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * Starts the application.
-     * @param args an array of command-line arguments
+   /** Starts the jSyncManager MultiPort Server.
+     * @param args The application recognises no arguments.
      */
    public static void main(java.lang.String[] args) {
       try {
@@ -349,8 +344,9 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * midSync method comment.
+   /** Perform mid-sync tasks for the specified synchronization engine.
+     * The MultiPort server requires no mid-sync tasks.
+     * @param s the synchronizer engine requesting mid-sync processing.
      */
    public synchronized void midSync(Synchronizer s) {
       // Perform mid-sync tasks here.
@@ -359,9 +355,9 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * @param syncNum int
-     * @param x java.lang.String
+   /** Prints a line of text to the sync engine log.
+     * @param syncNum the number of the synchronizer engine requesting log write access.
+     * @param x the message to be written to the log file.
      */
    private void printLineToLog(int syncNum, String x) {
       logStreams[syncNum].printlnToSuper("["+syncNum+"] "+x);
@@ -369,8 +365,10 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * processUser method comment.
+   /** Processes a user for a given synchronization engine.
+     * The MultiPort Server currently does no user-level processing.
+     * @param userInfo the information on the user performing the synchronization.
+     * @param s the synchronization engine making the request to process user information.
      */
    public synchronized void processUser(DLPUserInfo userInfo, Synchronizer s) {
       // Process the sync user here.
@@ -378,8 +376,9 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * startOfSync method comment.
+   /** An entry point to provide synchronization initialization tasks for the given engine.
+     * The MultiPort server does no start-of-sync processing.
+     * @param s the sync engine instance requesting the sart-of-sync processing.
      */
    public synchronized void startOfSync(Synchronizer s) {
       // Provide synchronization startup configuration here.
@@ -388,7 +387,7 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
+   /** Start the MultiPort Server.
      */
    public void startServer() {
       System.err.print("Starting server...");
@@ -403,8 +402,7 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * Informs the server to shutdown all operations.
+   /** Informs the server to shutdown all operations.
      * @param the remote administration password.
      * @return a Boolean object representing the status of the request.
      * <b>true</b> == request accepted, <b>false</b> otherwise.
@@ -428,8 +426,9 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * useTimeSync method comment.
+   /** An entry point for the synchronization engine to request wether or not to synchronize the time.
+     * @param s the synchronization engine making the request.
+     * @return <b>true</b> if time synchronization is enabled, <b>false</b> otherwise.
      */
    public synchronized boolean useTimeSync(Synchronizer s) {
       // Return the time sync setting here.
@@ -438,8 +437,11 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
-   /**
-     * validateUser method comment.
+   /** Validates the specified user information.
+     * The MultiPort server currently provides no user-validation security.
+     * @param userID the ID of the user to process.
+     * @param s the synchronization engine making the request.
+     * @return <b>true</b> if this user is allowed to synchronize, <b>false</b> otherwise.
      */
    public synchronized boolean validateUser(int userID, Synchronizer s) {
       // Security validate the user ID here.
@@ -448,6 +450,10 @@ public class Server implements SynchronizerListener {
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the path used to retreive databases for a restore operation.
+     * The MultiPort Server doesn't support restore operations, thus this method returns null.
+     * @return null.
+     */
    public File getRestoreDatabasePath() {
       // Server doesn't support restore sync.
       return null;

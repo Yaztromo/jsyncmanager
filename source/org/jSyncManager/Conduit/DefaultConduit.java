@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.8 2003/08/09 18:36:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -42,8 +42,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/09 18:36:13 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DefaultConduit extends AbstractConduit {
@@ -51,14 +51,25 @@ public class DefaultConduit extends AbstractConduit {
    private transient JLabel dbNameLabel = new JLabel();
    private transient Object[] restoreDlgMessages = null;
 
+   /** A value to represent the selection of the 'Yes' option.          */
    public static final int YES_OPTION = JOptionPane.YES_OPTION;
+
+   /** A value to represent the selection of the 'No' option.           */
    public static final int NO_OPTION = JOptionPane.NO_OPTION;
+
+   /** A value to represent the selection of the 'Cancel' option.       */
    public static final int CANCEL_OPTION = JOptionPane.CANCEL_OPTION;
+
+   /** A value to represent the selection of the 'Yes to All' option.   */
    public static final int YES_TO_ALL_OPTION = 10;
+
+   /** A value to represent the 'No to All' option.                     */
    public static final int NO_TO_ALL_OPTION = CANCEL_OPTION;
 
 // ==========================================================================
 
+   /** Constructs a new Default jConduit instance.
+     */
    public DefaultConduit() {
       super();
       applyToAllCB = new JCheckBox(getConduitResourceBundle().getString("conduit.default.checkbox"));
