@@ -20,22 +20,23 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.5 2002/11/19 17:55:40 yaztromo Exp $
+// $Id: DateBookRecord.java,v 1.1.1.1 2002/11/27 17:28:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.DLPFunctionCallException;
+import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:40 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:14 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
-public class DateBookRecord extends DLPRecord implements Enumeration {
+public class DateBookRecord extends DLPRecord implements Enumeration,DLP_XMLDTD_Interface {
 	private String note = null;
 	private String description = null;
 	private DateBookRecordEntry firstEntry = null;
@@ -242,5 +243,61 @@ public void setFirstEntry(DateBookRecordEntry newValue) {
  */
 public void setNote(String newValue) {
 	this.note = newValue;
+}
+/** Get DTD String to embed in the XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return DTD code String
+ */
+public String getDTD(int indent, boolean needHeader) {
+	String xmlstr = new String();
+	
+	//Set up the DTD code embedded in the XML output
+	if (needHeader) {
+		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+	}
+	
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += " (jSyncManagerDLPRecord, note, description, jSyncManagerDateBookRecordEntry*)>\n";
+
+	xmlstr += super.getDTD(indent, false);
+	
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT note (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT description (#PCDATA)>\n";
+
+	DateBookRecordEntry entry = (DateBookRecordEntry)getFirstEntry();
+	xmlstr += entry.getDTD(indent + 1, false);
+
+	if (needHeader) {
+		xmlstr += "]>\n";
+	}
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public String getXML(int indent) {
+	String xmlstr = new String();
+	
+	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	
+	xmlstr += super.getXML(indent);
+
+	xmlstr += getIndent(indent + 1) + "<note>" + getNote() + "</note>\n";
+	xmlstr += getIndent(indent + 1) + "<description>" + getDescription() + "</description>\n";
+	
+	while (hasMoreElements())
+	{
+		DateBookRecordEntry entry = (DateBookRecordEntry)getFirstEntry();
+		xmlstr += entry.getXML(indent + 1);
+	}
+	
+	xmlstr += getIndent(indent) + "</jSyncManager" + this.getClass().getName() + ">\n";
+
+	return xmlstr;
 }
 }
