@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransport.java,v 1.5 2002/11/15 15:48:52 dingodave Exp $
+// $Id: USBTransport.java,v 1.6 2002/11/16 16:29:02 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -43,8 +43,8 @@ import usb.remote.*;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/15 15:48:52 $.
- * @version $Revision: 1.5 $
+ * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 16:29:02 $.
+ * @version $Revision: 1.6 $
  */
 
 public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener, ActionListener
@@ -335,8 +335,8 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	{
 		if (isConnected())
 		{
-			flush();
 			System.err.println("Closing USBTransport");
+			flush();
 			try
 			{
 				dis.close();
