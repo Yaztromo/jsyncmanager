@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractConduit.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: AbstractConduit.java,v 1.5 2003/04/23 00:22:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -35,11 +35,14 @@ import javax.swing.JPanel;
 
 /** The abstract class representing a jConduit. All jConduits are derived from this class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:47 $.
+  * @version $Revision: 1.5 $
   */
 
 public abstract class AbstractConduit implements Serializable {
+   /** A field to hold the transient ConduitHandler for this conduit       */
+   private transient ConduitHandler handler = null;
+   
    /** A field to hold a resource bundle for this conduit, if available.   */
    protected transient ResourceBundle resources=null;
 
@@ -205,6 +208,22 @@ public final JPanel getConfigurationPanel() {
   */
 
 protected abstract JPanel constructConfigPanel();
+
+/** Getter for property handler.
+ * @return Value of property handler.
+ *
+ */
+public org.jSyncManager.API.Conduit.ConduitHandler getHandler() {
+   return handler;
+}
+
+/** Setter for property handler.
+ * @param handler New value of property handler.
+ *
+ */
+public void setHandler(org.jSyncManager.API.Conduit.ConduitHandler handler) {
+   this.handler = handler;
+}
 
 // ==========================================================================
 
