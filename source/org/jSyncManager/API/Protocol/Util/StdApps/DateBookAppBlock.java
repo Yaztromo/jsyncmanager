@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 1.7 2003/05/11 05:57:54 dingodave Exp $
+// $Id: DateBookAppBlock.java,v 1.8 2003/05/12 19:05:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
   * This class provides all of the parsing and access routines for the data
   * contained within the application block belonging to the DateBook handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 05:57:54 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/12 19:05:49 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DateBookAppBlock extends DLPBlock {
@@ -129,17 +129,6 @@ public CategoryInfo getCategoryInfo(int i) {
 	} catch(Throwable ex) {
 		return null;
 	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Generate and return the raw data block from the existing fields.
- * @return a byte array containing this objects byte representation, 
-  * suitable for writing back to the handheld.
- */
-public byte[] getData() {
-	generateData();
-	return data;
 } // end-method
 
 // --------------------------------------------------------------------------

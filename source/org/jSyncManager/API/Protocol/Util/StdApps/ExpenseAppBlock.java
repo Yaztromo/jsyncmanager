@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseAppBlock.java,v 1.6 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: ExpenseAppBlock.java,v 1.7 2003/05/11 06:28:41 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** Application information block for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 06:28:41 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ExpenseAppBlock extends DLPBlock {
@@ -217,16 +217,6 @@ public String getCurrencyInfo(byte byte0, int i) {
 	}
 
 	return null;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Generate and return the data block.
- * @return byte[]
- */
-public byte[] getData() {
-	generateData();
-	return data;
 } // end-method
 
 // --------------------------------------------------------------------------

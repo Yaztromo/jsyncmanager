@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 1.6 2003/04/16 04:56:35 yaztromo Exp $
+// $Id: MailAppBlock.java,v 1.7 2003/05/11 06:52:11 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 06:52:11 $.
+  * @version $Revision: 1.7 $
   */
 
 public class MailAppBlock extends DLPBlock {
@@ -138,16 +138,6 @@ protected void generateData() {
    data[i++]=(byte)(signatureOffset & 0x00FF);
 
    // Done!
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Generate and return the data block.
- * @return byte[]
- */
-public byte[] getData() {
-	generateData();
-	return data;
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 1.7 2003/04/23 03:20:24 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 1.8 2003/05/11 16:59:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:24 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 16:59:50 $.
+  * @version $Revision: 1.8 $
   */
 
 public class ToDoListAppBlock extends DLPBlock {
@@ -131,16 +131,6 @@ public CategoryInfo getCategoryInfo(int i) {
 	} catch(Throwable ex) {
 		return null;
 	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Generate and return the data block.
- * @return byte[]
- */
-public byte[] getData() {
-	generateData();
-	return data;
 } // end-method
 
 // --------------------------------------------------------------------------

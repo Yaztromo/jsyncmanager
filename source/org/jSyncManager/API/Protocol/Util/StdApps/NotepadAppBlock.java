@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadAppBlock.java,v 1.2 2003/04/23 03:20:23 yaztromo Exp $
+// $Id: NotepadAppBlock.java,v 1.3 2003/04/23 16:34:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,7 +35,7 @@ import java.util.*;
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 public class NotepadAppBlock extends DLPBlock {
@@ -143,16 +143,6 @@ public CategoryInfo getCategoryInfo(int i) {
 	} catch(Throwable ex) {
 		return null;
 	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Retreives the data array for this application block object.
-  * @return the data array for this application block object.
-  */
-public byte[] getData() {
-	generateData();
-	return data;
 } // end-method
 
 // --------------------------------------------------------------------------
