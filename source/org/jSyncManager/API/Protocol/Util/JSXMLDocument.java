@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.6 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: JSXMLDocument.java,v 1.7 2003/03/08 18:47:21 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import org.jdom.*;
 /** JSXMLDocument class.
  * This class holds a single record of data.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/08 18:47:21 $.
+ * @version $Revision: 1.7 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
@@ -91,4 +91,20 @@ public class JSXMLDocument extends org.jdom.Document {
     public void setDocument(org.jdom.Document document) {
         this.setContent(document.getContent());
     } // end-method
+
+    // --------------------------------------------------------------------------
+    
+    public String getDTD() {
+        return null;
+    }
+    // --------------------------------------------------------------------------
+    
+    public void setDTD(String dtdname) {
+            DocType doctype = new DocType(dtdname);
+            doctype.setInternalSubset(getDTD());
+            this.setDocType(doctype);
+    }
+    
+    // ==========================================================================
+
 } // end-class

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLPRecordXML.java,v 1.4 2003/03/08 18:40:58 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -94,7 +94,7 @@ public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocume
     // --------------------------------------------------------------------------
     
     public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*>\n";
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
         dtd += "\t<!ELEMENT " + RECORDNAME + " (recordID, index, recordSize, attributes, category)>\n";
         dtd += "\t\t<!ELEMENT recordID (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT index (#PCDATA)>\n";

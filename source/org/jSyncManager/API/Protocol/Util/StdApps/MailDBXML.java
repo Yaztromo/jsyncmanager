@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailDBXML.java,v 1.4 2003/02/21 14:09:46 dingodave Exp $
+// $Id: MailDBXML.java,v 1.5 2003/03/08 18:37:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,6 +32,7 @@ import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
 import org.jSyncManager.API.Protocol.Util.JSXMLElement;
+import org.jSyncManager.API.Protocol.Util.JSXMLDate;
 import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
 
 import org.jdom.*;
@@ -55,12 +56,14 @@ public class MailDBXML extends DLPRecordXML {
     /** Create new MailDBScanner with JSXMLDocument. */
     public MailDBXML() {
         super(XMLNAME);
+        super.setDTD(XMLNAME);
     }
     
     // --------------------------------------------------------------------------
     
     /** Create new MailDBScanner with JSXMLDocument. */
     public MailDBXML(MailRecord rec) {
+        this();
         this.record = rec;
     }
     
@@ -68,6 +71,7 @@ public class MailDBXML extends DLPRecordXML {
     
     /** Create new MailDBScanner with JSXMLDocument. */
     public MailDBXML(JSXMLDocument document) {
+        this();
         setDocument(document);
     }
     
@@ -98,8 +102,6 @@ public class MailDBXML extends DLPRecordXML {
  *
  */
     public MailRecord insertRecord(MailRecord rec) throws javax.xml.parsers.ParserConfigurationException,org.xml.sax.SAXException {
-       JSXMLElement elem = (JSXMLElement)this.getRootElement();
-
         this.record = rec;
 
         JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
@@ -107,41 +109,32 @@ public class MailDBXML extends DLPRecordXML {
         // Insert DLPRecord
         super.insertRecord(this.record, tmpelem);
 
-        tmpelem.addContent(new JSXMLElement("maildate", record.getTime()));
-
+        tmpelem.addContent(new JSXMLDate("maildate", record.getTime()));
         tmpelem.addContent(new JSXMLElement("flags", record.getFlags()));
-        
         if (record.getSubject() != null) {
             tmpelem.addContent(new JSXMLElement("subject", record.getSubject()));
         }
-        
         if (record.getFrom() != null) {
             tmpelem.addContent(new JSXMLElement("from", record.getFrom()));
         }
-        
         if (record.getTo() != null) {
             tmpelem.addContent(new JSXMLElement("to", record.getTo()));
         }
-        
         if (record.getCC() != null) {
             tmpelem.addContent(new JSXMLElement("cc", record.getCC()));
         }
-        
         if (record.getBCC() != null) {
             tmpelem.addContent(new JSXMLElement("bcc", record.getBCC()));
         }
-        
         if (record.getReplyTo() != null) {
             tmpelem.addContent(new JSXMLElement("replyto", record.getReplyTo()));
         }
-        
         if (record.getSentTo() != null) {
             tmpelem.addContent(new JSXMLElement("sentto", record.getSentTo()));
         }
-        
         tmpelem.addContent(new JSXMLElement("message", record.getMessageBody()));
 
-        elem.addContent(tmpelem);
+        this.getRootElement().addContent(tmpelem);
         
         return record;
     }
@@ -149,11 +142,11 @@ public class MailDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
         dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
         dtd += "maildate, flags, subject*, from*, to*, cc*, bcc*, replyTo*, sentTo*, message)>\n";
         dtd += super.getDTD();
-        dtd += "\t\t<!ELEMENT maildate (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT maildate (JSXMLDate)>\n";
         dtd += "\t\t<!ELEMENT flags (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT subject (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT from (#PCDATA)>\n";
@@ -163,6 +156,7 @@ public class MailDBXML extends DLPRecordXML {
         dtd += "\t\t<!ELEMENT replyTo (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT sentTo (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT message (#PCDATA)>\n";
+        dtd += new JSXMLDate().getDTD();
         
         return dtd;
     }
@@ -197,7 +191,7 @@ public class MailDBXML extends DLPRecordXML {
             JSXMLElement node = (JSXMLElement)nodes.get(i);
             if (element != null) {
                 if (node.getName().equals("maildate")) {
-                    record.setTime(node.readDateElement());
+                    record.setTime(new JSXMLDate().readElement(node.getChild("JSXMLDate")));
                 }
                 if (node.getName().equals("flags")) {
                     record.setFlags(node.readByteElement());

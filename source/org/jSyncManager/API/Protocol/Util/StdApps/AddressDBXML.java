@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.3 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: AddressDBXML.java,v 1.4 2003/03/08 18:37:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -56,6 +56,7 @@ public class AddressDBXML extends DLPRecordXML {
     /** Create new AddressDBScanner with JSXMLDocument. */
     public AddressDBXML() {
         super(XMLNAME);
+        setDTD(XMLNAME);
     }
     
     // --------------------------------------------------------------------------
@@ -109,11 +110,11 @@ public class AddressDBXML extends DLPRecordXML {
         if (record.checkFlags(AddressRecord.CITY_FLAG)) {
             tmpelem.addContent(new JSXMLElement("city", record.getCity()));
         }
-        if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("postal", record.getPostalCode()));
-        }
         if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
             tmpelem.addContent(new JSXMLElement("province", record.getProvince()));
+        }
+        if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("postalCode", record.getPostalCode()));
         }
         if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
             tmpelem.addContent(new JSXMLElement("country", record.getCountry()));
@@ -161,21 +162,23 @@ public class AddressDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
         dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
         dtd += "surname*, givenname*, title*, company*, address*, city*, ";
-        dtd += "postal*, province*, country*, phone*, phonefield*,";
-        dtd += "customfield*, displayforlist, note)>\n";
+        dtd += "province*, postalCode*, country*, phone*, phoneField*,";
+        dtd += "customfield*, displayforlist, note*)>\n";
         dtd += super.getDTD();
         dtd += "\t\t<!ELEMENT surname (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT givenname (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT title (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT company (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT address (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT city (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT company (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT province (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT postalCode (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT country (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT phone (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT phonefield (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT phoneField (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT customfield (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT displayforlist (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
@@ -239,7 +242,7 @@ public class AddressDBXML extends DLPRecordXML {
                 if (node.getName().equals("phonefieldtitle")) {
                     record.setPhoneFields(node.readIntArrayElement());
                 }
-                if (node.getName().equals("phonefield")) {
+                if (node.getName().equals("phoneField")) {
                     record.setPhones(node.readStringArrayElement());
                 }
                 if (node.getName().equals("customfield")) {

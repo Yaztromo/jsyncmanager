@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseDBXML.java,v 1.2 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: ExpenseDBXML.java,v 1.3 2003/03/08 18:37:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,6 +32,7 @@ import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
 import org.jSyncManager.API.Protocol.Util.JSXMLElement;
+import org.jSyncManager.API.Protocol.Util.JSXMLDate;
 import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
 
 import org.jdom.*;
@@ -54,15 +55,18 @@ public class ExpenseDBXML extends DLPRecordXML {
     /** Create new ExpenseDBScanner with org.w3c.dom.Document. */
     public ExpenseDBXML() {
         super(XMLNAME);
+        super.setDTD(XMLNAME);
     }
     
     /** Create new ExpenseDBScanner with org.w3c.dom.Document. */
     public ExpenseDBXML(ExpenseRecord rec) {
+        this();
         this.record = rec;
     }
     
     /** Create new ExpenseDBScanner with org.w3c.dom.Document. */
     public ExpenseDBXML(org.jdom.Document document) {
+        this();
         setDocument(document);
     }
     
@@ -72,9 +76,20 @@ public class ExpenseDBXML extends DLPRecordXML {
         readDocument(inputfile);
     }
     
-    public ExpenseRecord insertRecord(ExpenseRecord rec) {
-        Element elem = (JSXMLElement)this.getRootElement();
+    public String getDTD() {
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
+        dtd += "currencytype, expensedate, expensetype, paymenttype, ";
+        dtd += "expenseamount, attendees, expensecity, expensenote, expensevendor)>\n";
+        dtd += super.getDTD();
+        dtd += "\t\t<!ELEMENT memotext (#PCDATA)>\n";
+        
+        return dtd;
+    }
 
+    // --------------------------------------------------------------------------
+    
+    public ExpenseRecord insertRecord(ExpenseRecord rec) {
         this.record = rec;
 
         JSXMLElement tmpelem = new JSXMLElement("jSyncManagerExpenseRecord");
@@ -83,7 +98,7 @@ public class ExpenseDBXML extends DLPRecordXML {
         super.insertRecord(this.record, tmpelem);
 
         tmpelem.addContent(new JSXMLElement("currencytype", record.getCurrencyType()));
-        tmpelem.addContent(new JSXMLElement("expensedate", record.getExpenseDate()));
+        tmpelem.addContent(new JSXMLDate("expensedate", record.getExpenseDate()));
         tmpelem.addContent(new JSXMLElement("expensetype", record.getExpenseType()));
         tmpelem.addContent(new JSXMLElement("paymenttype", record.getPaymentType()));
         tmpelem.addContent(new JSXMLElement("expenseamount", record.getExpenseAmountAsFloat()));
@@ -92,6 +107,8 @@ public class ExpenseDBXML extends DLPRecordXML {
         tmpelem.addContent(new JSXMLElement("expensenote", record.getExpenseNote()));
         tmpelem.addContent(new JSXMLElement("expensevendor", record.getExpenseVendor()));
 
+        this.getRootElement().addContent(tmpelem);
+        
         return record;
     }
     
@@ -121,7 +138,7 @@ public class ExpenseDBXML extends DLPRecordXML {
             JSXMLElement node = (JSXMLElement)nodes.get(i);
             if (element != null) {
                 if (node.getName().equals("expensedate")) {
-                    record.setExpenseDate(node.readDateElement());
+                    record.setExpenseDate(new JSXMLDate().readElement(node.getChild("JSXMLDate")));
                 }
                 if (node.getName().equals("expensetype")) {
                     record.setExpenseType(node.readByteElement());

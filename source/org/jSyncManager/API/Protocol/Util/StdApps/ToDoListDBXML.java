@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 1.3 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: ToDoListDBXML.java,v 1.4 2003/03/08 18:37:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -52,6 +52,7 @@ public class ToDoListDBXML extends DLPRecordXML {
     /** Create new ToDoListDBScanner with JSXMLDocument. */
     public ToDoListDBXML() {
         super(XMLNAME);
+        super.setDTD(XMLNAME);
     }
     
     // --------------------------------------------------------------------------
@@ -89,9 +90,9 @@ public class ToDoListDBXML extends DLPRecordXML {
         super.insertRecord(this.record, tmpelem);
 
         if (record.hasDueDate()) {
-            tmpelem.addContent(new JSXMLElement("duedate", record.getDueDate()));
+            tmpelem.addContent(new JSXMLDate("duedate", record.getDueDate()));
         }
-        if (record.getNote()!=null && record.getNote().length()!=0) {
+        if (record.getDescription()!=null && record.getDescription().length()!=0) {
             tmpelem.addContent(new JSXMLElement("description", record.getDescription()));
         }
         tmpelem.addContent(new JSXMLElement("priority", record.getPriority()));
@@ -107,13 +108,14 @@ public class ToDoListDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
-        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", duedate, description, priority, note)>\n";
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", duedate*, description*, priority, note*)>\n";
         dtd += super.getDTD();
-        dtd += "\t\t<!ELEMENT duedate (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT duedate (JSXMLDate)>\n";
         dtd += "\t\t<!ELEMENT description (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT priority (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
+        dtd += new JSXMLDate().getDTD();
         
         return dtd;
     }

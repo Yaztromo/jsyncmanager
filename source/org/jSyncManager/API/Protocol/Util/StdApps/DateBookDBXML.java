@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 1.4 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: DateBookDBXML.java,v 1.5 2003/03/08 18:37:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,6 +32,7 @@ import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
 
 import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
 import org.jSyncManager.API.Protocol.Util.JSXMLElement;
+import org.jSyncManager.API.Protocol.Util.JSXMLDate;
 
 // ==========================================================================
     
@@ -53,6 +54,7 @@ public class DateBookDBXML extends DLPRecordXML {
     /** Create new DateBookDBScanner with JSXMLDocument. */
     public DateBookDBXML() {
         super(XMLNAME);
+        setDTD(XMLNAME);
     }
     
     // --------------------------------------------------------------------------
@@ -109,7 +111,7 @@ public class DateBookDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
         dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
         dtd += "jSyncManagerDateBookRecordEntry*, note*, description*)>\n";
         dtd += super.getDTD();
@@ -117,20 +119,21 @@ public class DateBookDBXML extends DLPRecordXML {
         dtd += "(startTime, endTime, apptflags, alarmUnitType*, alarmAdvance*, ";
         dtd += "repeatType*, repeatEndDate*, repeatFrequency*, repeatOn*, ";
         dtd += "repeatStartOfWeek*, exceptionEntryList*)>\n";
-        dtd += "\t\t\t<!ELEMENT startTime (#PCDATA)>\n";
-        dtd += "\t\t\t<!ELEMENT endTime (#PCDATA)>\n";
+        dtd += "\t\t\t<!ELEMENT startTime (JSXMLDate)>\n";
+        dtd += "\t\t\t<!ELEMENT endTime (JSXMLDate)>\n";
         dtd += "\t\t\t<!ELEMENT apptflags (#PCDATA)>\n";
         dtd += "\t\t\t<!ELEMENT alarmUnitType (#PCDATA)>\n";
         dtd += "\t\t\t<!ELEMENT alarmAdvance (#PCDATA)>\n";
         dtd += "\t\t\t<!ELEMENT repeatType (#PCDATA)>\n";
-        dtd += "\t\t\t<!ELEMENT repeatEndDate (#PCDATA)>\n";
+        dtd += "\t\t\t<!ELEMENT repeatEndDate (JSXMLDate)>\n";
         dtd += "\t\t\t<!ELEMENT repeatFrequency (#PCDATA)>\n";
         dtd += "\t\t\t<!ELEMENT repeatOn (#PCDATA)>\n";
         dtd += "\t\t\t<!ELEMENT repeatStartOfWeek (#PCDATA)>\n";
         dtd += "\t\t\t<!ELEMENT exceptionEntryList (exceptionEntry+)>\n";
-        dtd += "\t\t\t\t<!ELEMENT exceptionEntry (#PCDATA)>\n";
+        dtd += "\t\t\t\t<!ELEMENT exceptionEntry (JSXMLDate)>\n";
         dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
         dtd += "\t\t<!ELEMENT description (#PCDATA)>\n";
+        dtd += new JSXMLDate().getDTD();
         
         return dtd;
     }
@@ -140,8 +143,8 @@ public class DateBookDBXML extends DLPRecordXML {
     public JSXMLElement DBRecordEntry(DateBookRecordEntry rec) {
         // Create datebookrecordentry XML element
         JSXMLElement entryElem = new JSXMLElement("jSyncManagerDateBookRecordEntry");
-        entryElem.addContent(new JSXMLElement("startTime", record.getFirstEntry().getStartTime()));
-        entryElem.addContent(new JSXMLElement("endTime", record.getFirstEntry().getEndTime()));
+        entryElem.addContent(new JSXMLDate("startTime", record.getFirstEntry().getStartTime()));
+        entryElem.addContent(new JSXMLDate("endTime", record.getFirstEntry().getEndTime()));
         entryElem.addContent(new JSXMLElement("apptflags", rec.getApptFlags()));
         if (rec.hasAlarmSet()) {
             entryElem.addContent(new JSXMLElement("alarmUnitType", rec.getAlarmUnitType()));
@@ -149,7 +152,7 @@ public class DateBookDBXML extends DLPRecordXML {
         }
         if (rec.isRepeating()) {
             entryElem.addContent(new JSXMLElement("repeatType", rec.getRepeatType()));
-            entryElem.addContent(new JSXMLElement("repeatEndDate", rec.getRepeatEndDate()));
+            entryElem.addContent(new JSXMLDate("repeatEndDate", rec.getRepeatEndDate()));
             entryElem.addContent(new JSXMLElement("repeatFrequency", rec.getRepeatFrequency()));
             entryElem.addContent(new JSXMLElement("repeatOn", rec.getRepeatOn()));
             entryElem.addContent(new JSXMLElement("repeatStartOfWeek", rec.getRepeatStartOfWeek()));
@@ -157,7 +160,7 @@ public class DateBookDBXML extends DLPRecordXML {
                 JSXMLElement exclist = new JSXMLElement("exceptionEntryList");
                 Calendar entries[] = new Calendar[rec.getExceptionEntryCount()];
                 for (int i = 0; i < entries.length; i++) {
-                    exclist.addContent(new JSXMLElement("exceptionEntry", rec.getExceptionEntry(i)));
+                    exclist.addContent(new JSXMLDate("exceptionEntry", rec.getExceptionEntry(i)));
                 }
                 entryElem.addContent(exclist);
             }
@@ -224,10 +227,10 @@ public class DateBookDBXML extends DLPRecordXML {
             if (node != null) {
                 JSXMLElement nodeElement = (JSXMLElement)node;
                 if (nodeElement.getName().equals("startTime")) {
-                    dbentry.setStartTime(nodeElement.readDateElement());
+                    dbentry.setStartTime(new JSXMLDate().readElement(nodeElement.getChild("JSXMLDate")));
                 }
                 if (nodeElement.getName().equals("endTime")) {
-                    dbentry.setEndTime(nodeElement.readDateElement());
+                    dbentry.setEndTime(new JSXMLDate().readElement(nodeElement.getChild("JSXMLDate")));
                 }
                 if (nodeElement.getName().equals("apptflags")) {
                     dbentry.setApptFlags(nodeElement.readByteElement());
@@ -245,7 +248,7 @@ public class DateBookDBXML extends DLPRecordXML {
                         dbentry.setRepeatType(nodeElement.readByteElement());
                     }
                     if (nodeElement.getName().equals("repeatEndDate")) {
-                        dbentry.setRepeatEndDate(nodeElement.readDateElement());
+                        dbentry.setRepeatEndDate(new JSXMLDate().readElement(nodeElement.getChild("JSXMLDate")));
                     }
                     if (nodeElement.getName().equals("repeatFrequency")) {
                         dbentry.setRepeatFrequency(nodeElement.readByteElement());
@@ -261,7 +264,13 @@ public class DateBookDBXML extends DLPRecordXML {
                     if (nodeElement.getName().equals("exceptionEntryList")) {
                         dbentry.setExceptionList(nodeElement.readBooleanElement());
                     }
-                    dbentry.addExceptionEntry(nodeElement.readDateElement());
+                    if (nodeElement.hasChildren()) {
+                        List exclist = nodeElement.getChildren();
+                        for (int x = 0; x < exclist.size(); x++) {
+                            JSXMLDate tmpdate = (JSXMLDate)exclist.get(x);
+                            dbentry.addExceptionEntry(tmpdate.getDate());
+                        }
+                    }
                 }
             }
         }

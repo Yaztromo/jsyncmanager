@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoDBXML.java,v 1.3 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: MemoDBXML.java,v 1.4 2003/03/08 18:37:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -56,6 +56,7 @@ public class MemoDBXML extends DLPRecordXML {
     /** Create new MemoDBScanner with org.jdom.Document. */
     public MemoDBXML() {
         super(XMLNAME);
+        super.setDTD(XMLNAME);
     }
     
     // --------------------------------------------------------------------------
@@ -95,13 +96,16 @@ public class MemoDBXML extends DLPRecordXML {
         super.insertRecord(this.record, tmpelem);
 
         tmpelem.addContent(new JSXMLElement("memotext", record.getMemoText()));
+
+        this.getRootElement().addContent(tmpelem);
+        
         return record;
     }
     
     // --------------------------------------------------------------------------
     
     public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
         dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", memotext)>\n";
         dtd += super.getDTD();
         dtd += "\t\t<!ELEMENT memotext (#PCDATA)>\n";
