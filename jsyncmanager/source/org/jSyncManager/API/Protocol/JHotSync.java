@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.2 2003/12/21 03:40:09 yaztromo Exp $
+// $Id: JHotSync.java,v 3.3 2003/12/21 15:42:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,8 +35,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 03:40:09 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 15:42:58 $.
+  * @version $Revision: 3.3 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1666,6 +1666,38 @@ public int readFeature(int creator, char featureNum) throws DLPFunctionCallExcep
 
 // --------------------------------------------------------------------------
 
+/** 
+  * @param 
+  * @param 
+  * @param 
+  * @return 
+  */
+public int openVFSFile(char volRef, char openMode, String pathString) throws DLPFunctionCallException, NotConnectedException {
+   byte[][] argument = new byte[1][4+pathString.length()+1];
+   int i=0;
+   argument[0][i++]=(byte)((volRef & 0xFF00) >> 8);
+   argument[0][i++]=(byte)((volRef & 0x00FF));
+   argument[0][i++]=(byte)((openMode & 0xFF00) >> 8);
+   argument[0][i++]=(byte)((openMode & 0x00FF));
+   byte[] temp=pathString.getBytes();
+   System.arraycopy(temp, 0, argument[0], i, temp.length);
+   i+=temp.length;
+   argument[0][i++]=0;
+
+   try {
+      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.VFS_FILE_OPEN, argument);
+      reqPkt.hostSocket = SLP.DLP_SOCKET;
+      reqPkt.serverSocket = SLP.DLP_SOCKET;
+
+      DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(reqPkt);
+
+      i = 0;
+      byte ret[] = respPkt.readArgument(1);
+      return UnsignedByte.unsignedBytes2Int(ret[i++], ret[i++], ret[i++], ret[i++]);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.openVFSFile()", dlperror.getErrorCode());
+   } /* endcatch */
+} // end-method
 
 // ==========================================================================
 
