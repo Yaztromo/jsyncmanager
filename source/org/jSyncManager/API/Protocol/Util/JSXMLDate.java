@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDate.java,v 1.5 2003/04/23 00:22:51 yaztromo Exp $
+// $Id: JSXMLDate.java,v 1.6 2003/05/02 14:43:58 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,7 +36,7 @@ import org.jdom.*;
 
 /** A convenience class for storing and retrieving a Calendar date element.
   * @author David BARTMESS &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 14:43:58 $.
   * @version $Revision: 1.6 $
   */
 
@@ -55,7 +55,7 @@ public JSXMLDate(){
 // --------------------------------------------------------------------------
     
 /** Create new AddressDBScanner with the given name and current date as default.
- * @param String new name for element.
+ * @param name new name for element.
  */
 public JSXMLDate(String name){
     this(name, new java.util.GregorianCalendar());
@@ -63,8 +63,8 @@ public JSXMLDate(String name){
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with given name and Calendar date value. 
- * @param String new name for element.
+/** Create new AddressDBScanner with given name and Calendar date value.
+ * @param name new name for element.
  * @param rec Calendar value for element.
  */
 public JSXMLDate(String name, Calendar rec) {
