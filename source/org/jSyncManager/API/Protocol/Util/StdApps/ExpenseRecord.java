@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.15 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.16 2003/04/23 00:22:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,10 +33,10 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 // ==========================================================================
 
-/** 
+/** Expense Record for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
+  * @version $Revision: 1.16 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -92,7 +92,8 @@ public class ExpenseRecord extends DLPRecord {
 	public static final byte TRAIN = 27;
 
 // ==========================================================================
-
+/** ExpenseRecord default constructor.
+ */
 public ExpenseRecord() {
 	expenseDate = new GregorianCalendar();
 	expenseType = 0;
@@ -107,7 +108,7 @@ public ExpenseRecord() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** ExpenseRecord constructor given the DLPRecord.
  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
  */
 
@@ -123,6 +124,8 @@ public ExpenseRecord(DLPRecord record) {
 
 // ==========================================================================
 
+/** Generate the raw data block from the existing fields.
+ */
 protected synchronized void generateData() {
 	int i = 10 + getExpenseAmount().length() + getExpenseVendor().length() + getExpenseCity().length() + getExpenseAttendees().length() + getExpenseNote().length();
 	data = new byte[i];
@@ -157,13 +160,16 @@ protected synchronized void generateData() {
 
 // --------------------------------------------------------------------------
 
+/** Return the currency type byte data value.
+ * @return byte Data value for the currency type.
+ */
 public byte getCurrencyType() {
 	return currencyType;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the currency type as a String representation.
  * @return java.lang.String
  */
 public String getCurrencyTypeAsString() {
@@ -198,13 +204,18 @@ public String getCurrencyTypeAsString() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the expense amount value.
+ * @return String Expense amount value.
+ */
 public String getExpenseAmount() {
 	return expenseAmount;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the expense amount as a float value.
+ * @return float.
+ */
 public float getExpenseAmountAsFloat() {
 	try {
 		return Float.valueOf(expenseAmount).floatValue();
@@ -215,37 +226,49 @@ public float getExpenseAmountAsFloat() {
 
 // --------------------------------------------------------------------------
 
+/** Get the String representation of the attendees.
+ * @return String.
+ */
 public String getExpenseAttendees() {
 	return expenseAttendees;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the city for this expense record.
+ * @return String.
+ */
 public String getExpenseCity() {
 	return expenseCity;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the date of this expense record as a Calendar type.
+ * @return Calendar.
+ */
 public Calendar getExpenseDate() {
 	return expenseDate;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the note associated with this expense record.
+ * @return String.
+ */
 public String getExpenseNote() {
 	return expenseNote;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the expense type of this expense record.
+ * @return byte.
+ */
 public byte getExpenseType() {
 	return expenseType;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Get the expense type as a String representation.
  * @return java.lang.String
  */
 public String getExpenseTypeAsString() {
@@ -283,20 +306,24 @@ public String getExpenseTypeAsString() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the vendor associated with this expense record as a String value.
+ * @return String.
+ */
 public String getExpenseVendor() {
 	return expenseVendor;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the payment type for this expense reocrd.
+ * @return byte.
+ */
 public byte getPaymentType() {
 	return paymentType;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Get the payment type of this expense record as a String representation.
  * @return java.lang.String
  */
 public String getPaymentTypeAsString() {
@@ -315,6 +342,8 @@ public String getPaymentTypeAsString() {
 
 // --------------------------------------------------------------------------
 
+/** Parse the data fields.
+ */
 protected void parseFields() {
 	int i = 2;
 	expenseDate=DLP_Date.dateType2Calendar(data, 0);
@@ -345,68 +374,89 @@ protected void parseFields() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the currency type for this record as a byte value.
+ * @param byte0 byte value for the currency type.
+ */
 public void setCurrencyType(byte byte0) {
 	currencyType = byte0;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the expense amount from a float value.
+ * @param f float value of expense amount.
+ */
 public void setExpenseAmount(float f) {
 	expenseAmount = Float.toString(f);
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the expense amount from a String value.
+ * @param f String value representation of expense amount.
+ */
 public void setExpenseAmount(String s) {
 	expenseAmount = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the attendees value from a String.
+ * @param s String value of attendees.
+ */
 public void setExpenseAttendees(String s) {
 	expenseAttendees = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the city for this expense record.
+ * @param s String city value.
+ */
 public void setExpenseCity(String s) {
 	expenseCity = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the date for this expense record from a Calendar value.
+ * @param calendar Calendar date value.
+ */
 public void setExpenseDate(Calendar calendar) {
 	expenseDate = calendar;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the note value for this expense record.
+ * @param s String value of the note.
+ */
 public void setExpenseNote(String s) {
 	expenseNote = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the type of this expense record from a byte value.
+ * @param byte0 byte value of the expense type.
+ */
 public void setExpenseType(byte byte0) {
 	expenseType = byte0;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the vendor for this expense record.
+ * @param s String value of vendor.
+ */
 public void setExpenseVendor(String s) {
 	expenseVendor = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the payment type of this expense record from a byte value.
+ * @param byte0 byte value of payment type.
+ */
 public void setPaymentType(byte byte0) {
 	paymentType = byte0;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return a String representation of this expense record.
  * @return java.lang.String
  */
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseAppBlock.java,v 1.5 2003/04/16 04:56:35 yaztromo Exp $
+// $Id: ExpenseAppBlock.java,v 1.6 2003/04/23 00:22:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,16 +30,18 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 // ==========================================================================
 
-/**
+/** Application information block for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
+  * @version $Revision: 1.6 $
   */
 
 public class ExpenseAppBlock extends DLPBlock {
 
 // ==========================================================================
 
+    /** Internal class for currency information.
+     */
 	class CurrencyInfo {
 		String country;
 		String symbol;
@@ -110,7 +112,8 @@ public class ExpenseAppBlock extends DLPBlock {
 	private int numCategories=0;
 
 // ==========================================================================
-
+/** ExpenseAppBlock default constructor.
+ */
 public ExpenseAppBlock() {
 	categories = new CategoryInfo[16];
 	currencies = new CurrencyInfo[4];
@@ -118,7 +121,7 @@ public ExpenseAppBlock() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** ExpenseAppBlock constructor with given DLPBlock.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
  */
 public ExpenseAppBlock(DLPBlock block) {
@@ -129,6 +132,10 @@ public ExpenseAppBlock(DLPBlock block) {
 
 // ==========================================================================
 
+/** Find the category info block given the category ID.
+ * @param i int Requested category ID.
+ * @return int Index of requested category.
+ */
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
@@ -140,6 +147,8 @@ public int findCategoryInfo(int i) {
 
 // --------------------------------------------------------------------------
 
+/** Generate the raw data block from the existing fields.
+ */
 protected void generateData() {
 	data = new byte[392];
 	int j1 = 0;
@@ -176,6 +185,10 @@ protected void generateData() {
 
 // --------------------------------------------------------------------------
 
+/** Get the category info block given the category index.
+ * @param i int index to the desired category info.
+ * @return CategoryInfo
+ */
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
@@ -186,6 +199,11 @@ public CategoryInfo getCategoryInfo(int i) {
 
 // --------------------------------------------------------------------------
 
+/** Return a String representation of the currency info block.
+ * @param byte0 byte data of information type requested.
+ * @param i int index to currency info block.
+ * @return String
+ */
 public String getCurrencyInfo(byte byte0, int i) {
 	switch(byte0) {
 		case 10: /* '\n' */
@@ -203,7 +221,7 @@ public String getCurrencyInfo(byte byte0, int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Generate and return the data block.
  * @return byte[]
  */
 public byte[] getData() {
@@ -213,13 +231,16 @@ public byte[] getData() {
 
 // --------------------------------------------------------------------------
 
+/** Return the last unique ID.
+ * @return byte
+ */
 public byte getLastUniqueID() {
 	return lastUniqueID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the number of categories.
  * @return int
  */
 public int getNumCategories() {
@@ -228,12 +249,17 @@ public int getNumCategories() {
 
 // --------------------------------------------------------------------------
 
+/** Get the sort order for the data records.
+ * @return byte Sort order.
+ */
 public byte getSortOrder() {
 	return sortOrder;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Parse the data fields.
+ */
 protected void parseFields() {
 	int count1 = 0;
 
@@ -263,12 +289,21 @@ protected void parseFields() {
 
 // --------------------------------------------------------------------------
 
+/** Set the category info block, given the index.
+ * @param i int Index of the category info slot.
+ */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the category info field value <code>s</code> for the type 
+ * <code>byte0</code> and index <code>i</code> given.
+ * @param byte0 byte value of the currency field type.
+ * @param i int value of the index for the requested category info block.
+ * @param s String value of the data to set.
+ */
 public void setCurrencyInfo(byte byte0, int i, String s) {
 	switch(byte0) {
 		case 10: /* '\n' */
@@ -287,7 +322,7 @@ public void setCurrencyInfo(byte byte0, int i, String s) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the number of categories.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
@@ -295,7 +330,9 @@ private void setNumCategories(int newValue) {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the sort order of this application block.
+ * @param byte0 byte representation of the sort order.
+ */
 public void setSortOrder(byte byte0) {
 	sortOrder = byte0;
 } // end-method
