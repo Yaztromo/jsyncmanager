@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 1.6 2003/05/02 16:24:19 yaztromo Exp $
+// $Id: DLP_Date.java,v 1.7 2003/05/14 03:51:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/02 16:24:19 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
+  * @version $Revision: 1.7 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -56,6 +56,8 @@ public class DLP_Date implements Serializable {
 
    /** The second this date represents.                     */
    private byte second;
+
+   private static final long serialVersionUID = -8361916771350447244L;
 
 // ==========================================================================
 

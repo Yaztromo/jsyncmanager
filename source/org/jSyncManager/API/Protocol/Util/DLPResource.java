@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPResource.java,v 1.6 2003/05/14 03:51:27 yaztromo Exp $
+// $Id: DLPResource.java,v 1.7 2003/06/04 07:18:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to store a handheld database resource.
   * This class holds a single data resource.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/04 07:18:03 $.
+  * @version $Revision: 1.7 $
   */
 public class DLPResource implements Serializable {
    /** A field to hold the resource type value.                            */
@@ -59,6 +59,8 @@ public class DLPResource implements Serializable {
      * @see org.jSyncManager.API.Protocol.JHotSync#deleteResource
      */
    public static final byte DELETE_ALL = (byte)0x80;
+
+   private static final long serialVersionUID = 7713074292968936350L;
 
 // ==========================================================================
 
