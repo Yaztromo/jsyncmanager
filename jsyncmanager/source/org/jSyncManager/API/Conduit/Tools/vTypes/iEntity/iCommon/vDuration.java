@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDuration.java,v 1.4 2004/10/09 15:32:39 dingodave Exp $
+// $Id: vDuration.java,v 1.5 2004/10/13 00:47:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -30,8 +30,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for iCalendar date/time durations.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:47:15 $.
+ * @version $Revision: 1.5 $
  */
 public class vDuration extends vProperty {
    int years = 0;
@@ -65,7 +65,6 @@ public class vDuration extends vProperty {
    /**
     * Creates a new instance of vProperty
     * @param file a vFoldedFile instance.
-    * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
    public vDuration(vFoldedFile file) throws vParseException {
@@ -78,7 +77,6 @@ public class vDuration extends vProperty {
    /**
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
-    * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
    public void parse(vFoldedFile file) throws vParseException {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDstStdComponent.java,v 1.2 2004/10/09 15:32:39 dingodave Exp $
+// $Id: vDstStdComponent.java,v 1.3 2004/10/13 00:20:56 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * Specifies daylight savings time settings.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:20:56 $.
+ * @version $Revision: 1.3 $
  */
 public class vDstStdComponent extends vObject {
 
@@ -57,7 +57,6 @@ public class vDstStdComponent extends vObject {
    /**
     * Creates a new instance of vProperty
     * @param file a vFoldedFile instance.
-    * @param lineno the line number to start the property from.
     * @throws vParseException in case of String parsing not containing valid content.
     */
    public vDstStdComponent(vFoldedFile file) throws vParseException {

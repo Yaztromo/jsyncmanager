@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.6 2004/10/09 15:32:39 dingodave Exp $
+// $Id: vDate.java,v 1.7 2004/10/13 00:20:56 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:20:56 $.
+ * @version $Revision: 1.7 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -93,7 +93,7 @@ public class vDate extends vProperty {
 
    /**
     * Parses a String for vDate values and parameters.
-    * @param file a vFoldedFile instance.
+    * @param datestr the date string to parse.
     * @throws vParseException in case of String parsing not containing valid content.
     */   
    public void parse(String datestr) throws vParseException {

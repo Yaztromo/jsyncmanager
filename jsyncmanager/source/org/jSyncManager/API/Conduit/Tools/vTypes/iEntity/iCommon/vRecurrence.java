@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vRecurrence.java,v 1.2 2004/10/09 15:32:39 dingodave Exp $
+// $Id: vRecurrence.java,v 1.3 2004/10/13 00:47:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:47:15 $.
+ * @version $Revision: 1.3 $
  */
 public class vRecurrence extends vProperty {
    private static java.util.ResourceBundle vRecurResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vRecurrenceResources");
@@ -68,7 +68,6 @@ public class vRecurrence extends vProperty {
    /**
     * Creates a new instance of vProperty
     * @param file a vFoldedFile instance.
-    * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
    public vRecurrence(vFoldedFile file) throws vParseException {
@@ -81,7 +80,6 @@ public class vRecurrence extends vProperty {
    /**
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
-    * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
    public void parse(vFoldedFile file) throws vParseException {
@@ -125,7 +123,7 @@ public class vRecurrence extends vProperty {
    /** Parses param type from vRecurrence.
     *  If more than one of a "mandatory single" element is found, they are 
     *  concatenated together to make the output conform to the RFC 2445 spec.
-    * @param buffer Stringbuffer from <code>vRecurrence(StringBuffer)</code>.
+    * @param param the param to be parsed.
     * @throws vParseException
     */
    protected void parseParamType(String param) throws vParseException {
