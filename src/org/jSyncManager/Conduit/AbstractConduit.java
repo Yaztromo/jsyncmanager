@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractConduit.java,v 1.3 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: AbstractConduit.java,v 1.4 2002/11/19 17:48:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -36,8 +36,8 @@ import javax.swing.JPanel;
 
 /** The abstract class representing a jConduit. All jConduits are derived from this class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:52 $.
+  * @version $Revision: 1.4 $
   */
 
 public abstract class AbstractConduit implements Serializable {
@@ -185,8 +185,6 @@ public String toString() {
   * every time this method is called if constructConfigPanel returns null, however
   * this behaviour won't impact performance due to the very few instructions added to accomplish
   * this.  We'll save instructions in the long run for jConduits that do provide a configuration panel.
-  * @see AbstractConduit#constructConfigPanel
-  * @see AbstractConduit#configurationPanel
   * @return a JPanel containing whatever configuration widgets your jConduit requires.
   */
 

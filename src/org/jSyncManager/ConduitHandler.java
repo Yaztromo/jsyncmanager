@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.6 2002/11/19 18:11:06 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.7 2002/11/19 18:17:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -38,8 +38,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:11:06 $.
- * @version $Revision: 1.6 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:17:56 $.
+ * @version $Revision: 1.7 $
  */
 
 public final class ConduitHandler {
@@ -783,7 +783,7 @@ public static void setFrameHandle(Frame f) {
   * jSyncManager's synchronization log.  To post just to the log, please use
   * postToLog(String).
   * @param status the status String to be displayed.
-  * @see CanduitHandler#postToLog
+  * @see ConduitHandler#postToLog
   */
 
 public void setStatus(String status) {
