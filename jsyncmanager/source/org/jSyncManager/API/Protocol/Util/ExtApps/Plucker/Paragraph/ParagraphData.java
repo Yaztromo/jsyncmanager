@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ParagraphData.java,v 1.3 2004/12/15 06:36:06 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.4 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 06:36:06 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 07:11:59 $.
+  * @version $Revision: 1.4 $
   */
 
 // ==========================================================================
@@ -109,25 +109,25 @@ public int getFunctionCount() {
 
 // --------------------------------------------------------------------------
 
-public Enumeration getElements() {
+public Enumeration getFunctions() {
    return functionVector.elements();
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void addElement(AbstractTextFunction function) {
+public void addFunction(AbstractTextFunction function) {
    functionVector.addElement(function);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void removeElement(AbstractTextFunction function) {
+public void removeFunction(AbstractTextFunction function) {
    functionVector.removeElement(function);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void removeElementByIndex(int index) {
+public void removeFunctionByIndex(int index) {
    functionVector.removeElementAt(index);
 } // end-method
 
