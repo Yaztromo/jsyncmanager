@@ -20,12 +20,11 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.6 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
 
-import org.jSyncManager.Client.LegacyClient.RestoreDBVerifyDlg;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Conduit.ConduitHandler;
 import org.jSyncManager.API.Conduit.ConduitHandlerException;
@@ -34,7 +33,7 @@ import org.jSyncManager.API.Threads.Synchronizer;
 import org.jSyncManager.API.Conduit.*;
 
 import java.io.*;
-import java.util.Vector;
+import java.util.*;
 import javax.swing.*;
 
 // ==========================================================================
@@ -43,18 +42,32 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DefaultConduit extends AbstractConduit {
-   private RestoreDBVerifyDlg RestoreDlg;
+   private transient JCheckBox applyToAllCB = null;
+   private transient JLabel dbNameLabel = new JLabel();
+   private transient Object[] restoreDlgMessages = null;
+
+   public static final int YES_OPTION = JOptionPane.YES_OPTION;
+   public static final int NO_OPTION = JOptionPane.NO_OPTION;
+   public static final int CANCEL_OPTION = JOptionPane.CANCEL_OPTION;
+   public static final int YES_TO_ALL_OPTION = 10;
+   public static final int NO_TO_ALL_OPTION = CANCEL_OPTION;
 
 // ==========================================================================
 
    public DefaultConduit() {
       super();
-      RestoreDlg = new RestoreDBVerifyDlg();
+      applyToAllCB = new JCheckBox(getConduitResourceBundle().getString("conduit.default.checkbox"));
+      dbNameLabel.setForeground(java.awt.Color.red);
+      restoreDlgMessages = new Object[4];
+      restoreDlgMessages[0] = getConduitResourceBundle().getString("conduit.default.restoredlg.message1");
+      restoreDlgMessages[1] = dbNameLabel;
+      restoreDlgMessages[2] = getConduitResourceBundle().getString("conduit.default.restoredlg.message2");
+      restoreDlgMessages[3] = applyToAllCB;
    } // end-constructor
 
 // ==========================================================================
@@ -75,7 +88,7 @@ public class DefaultConduit extends AbstractConduit {
 // --------------------------------------------------------------------------
 
    private void restoreDatabase(ConduitHandler conduithandler, DLPDatabase dlpdatabase) throws ConduitHandlerException, NotConnectedException {
-      conduithandler.setStatus("Restoring Database: " + dlpdatabase.getDatabaseInfo().getName());
+      conduithandler.setStatus(getConduitResourceBundle().getString("conduit.restore.message.prefix")+" " + dlpdatabase.getDatabaseInfo().getName());
       conduithandler.writeDatabase(dlpdatabase);
    } // end-method
 
@@ -123,18 +136,21 @@ public class DefaultConduit extends AbstractConduit {
                if(!conduithandler.hasDatabase(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName()) || dlpdatabaseset.getDatabase(i).getDatabaseInfo().getModificationNumber() > conduithandler.getDatabaseInfo(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName()).getModificationNumber()) {
                   if(!flag) {
                      conduithandler.startTickles();
-                     RestoreDlg.show(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName());
+                     int choice = showRestoreVerifyDialog(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName());
                      conduithandler.stopTickles();
-                     switch(RestoreDlg.getResultCode()) {
-                     case 1:
+                     switch(choice) {
+                     case YES_OPTION:
                         restoreDatabase(conduithandler, dlpdatabaseset.getDatabase(i));
                         break;
-                     case 3:
+                     case YES_TO_ALL_OPTION:
                         flag = true;
                         restoreDatabase(conduithandler, dlpdatabaseset.getDatabase(i));
                         break;
-                     case 4:
+                     case NO_OPTION:
                         dlpdatabaseset.removeDatabase(i);
+                        break;
+                     case NO_TO_ALL_OPTION:
+                        i = Integer.MAX_VALUE;
                         break;
                      }
                   } else {
@@ -142,13 +158,13 @@ public class DefaultConduit extends AbstractConduit {
                   }
                }
             } catch(ConduitHandlerException ex) {
-               conduithandler.postToLog("Caught ConduitHandler exception: "+ex.toString());
+               conduithandler.postToLog(getConduitResourceBundle().getString("conduit.default.exception.message")+ex.toString());
             }
          }
       } catch (Exception e) {
          StringWriter sw=new StringWriter();
          PrintWriter pw=new PrintWriter(sw, true);
-         conduithandler.postToLog("DefaultConduit> Caught exception at end of 1: "+e.toString());
+         conduithandler.postToLog(getConduitResourceBundle().getString("conduit.default.exception.message")+e.toString());
          e.printStackTrace(pw);
          conduithandler.postToLog(sw.toString());
 
@@ -168,11 +184,11 @@ public class DefaultConduit extends AbstractConduit {
                   if(dlpdatabaseset.hasDatabase(((DLPDatabaseInfo)vector.elementAt(j)).getName())) {
                      dlpdatabaseset.removeDatabase(((DLPDatabaseInfo)vector.elementAt(j)).getName());
                   }
-                  conduithandler.postToLog("Backing up database "+((DLPDatabaseInfo)vector.elementAt(j)).getName());
+                  conduithandler.postToLog(getConduitResourceBundle().getString("conduit.backup.message.prefix")+" "+((DLPDatabaseInfo)vector.elementAt(j)).getName());
                   dlpdatabaseset.addDatabase(conduithandler.readDatabase(((DLPDatabaseInfo)vector.elementAt(j)).getName()));
                }
             } catch(ConduitHandlerException ex) {
-               conduithandler.postToLog("6> Caught ConduitHandler exception: "+ex.toString());
+               conduithandler.postToLog(getConduitResourceBundle().getString("conduit.default.exception.message")+ex.toString());
             }
          }
       }
@@ -180,10 +196,46 @@ public class DefaultConduit extends AbstractConduit {
       try {
          dlpdatabaseset.writeToFile(s + s1 + s2 + ".data");
       } catch(Exception ex)   {
-         conduithandler.postToLog("Write failed: "+ex.toString());
+         conduithandler.postToLog(getConduitResourceBundle().getString("conduit.default.exception.message")+ex.toString());
          return;
       }
    } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Displays the database restore dialog.
+  * This method displays a dialog to the user to allow them to selectively restore missing databases.
+  * This method supports the property <B>jsyncman.defaultconduit.restoreall</B>.  When set to "<b>true</b>",
+  * this method will automatically return YES_TO_ALL_OPTION.  If set to any other value, it will return
+  * NO_TO_ALL_OPTION.  If not set, it will display the dialog to the user as expected.
+  * @param dbName the name of the database to be restored.
+  * @return an integer representing the return code.
+  */
+protected int showRestoreVerifyDialog(String dbName) {
+   if (System.getProperty("jsyncman.defaultconduit.restoreall")!=null) {
+      if (System.getProperty("jsyncman.defaultconduit.restoreall").toLowerCase().equals("true")) {
+         return YES_TO_ALL_OPTION;
+      } else {
+         return NO_TO_ALL_OPTION;
+      } /* endif */
+   } /* endif */
+
+   dbNameLabel.setText(dbName);
+
+   int ret = JOptionPane.showConfirmDialog(  null, restoreDlgMessages, 
+                                             getConduitResourceBundle().getString("conduit.default.restoredlg.title"),
+                                             JOptionPane.YES_NO_CANCEL_OPTION );
+
+   if (applyToAllCB.isSelected()) {
+      if (ret == YES_OPTION) {
+         ret = YES_TO_ALL_OPTION;
+      } else {
+         ret = NO_TO_ALL_OPTION;
+      } /* endif */
+   } /* endif */
+
+   return ret;
+} // end-method
 
 // ==========================================================================
 
