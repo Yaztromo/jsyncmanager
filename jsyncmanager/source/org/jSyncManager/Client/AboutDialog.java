@@ -20,13 +20,14 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AboutDialog.java,v 3.3 2004/10/08 05:24:45 yaztromo Exp $
+// $Id: AboutDialog.java,v 3.4 2004/10/08 05:51:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
 import javax.swing.*;
 import java.awt.Frame;
+import java.awt.BorderLayout;
 import java.util.ResourceBundle;
 
 import org.jSyncManager.API.Threads.VersionInfo;
@@ -36,8 +37,8 @@ import org.jSyncManager.API.Threads.VersionInfo;
 /** The About Dialog.
   * This class contains the data from the jSyncManager About Dialog.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:45 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:51:17 $.
+  * @version $Revision: 3.4 $
   */
 
 public final class AboutDialog extends JDialog {
@@ -59,13 +60,19 @@ public final class AboutDialog extends JDialog {
       JEditorPane textPane = new JEditorPane("text/html", "<html></html>");
       textPane.setEditable(false);
       textPane.setOpaque(false);
-      textPane.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
 
-      String aboutText = "jSyncManager, "+VersionInfo.getCurrentVersion().toString()+rb.getString("version.info");
+      textPane.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+      textPane.setSize(500,500);
+
+      String aboutText = "jSyncManager,"+VersionInfo.getCurrentVersion().toString()+rb.getString("version.info");
       textPane.setText(aboutText);
 
-      this.getContentPane().add(new JLabel(logo));
-      this.getContentPane().add(textPane, java.awt.BorderLayout.SOUTH);
+      this.getContentPane().setLayout(new BorderLayout());
+      this.getContentPane().add(new JLabel(logo),BorderLayout.NORTH);
+
+      this.getContentPane().add(textPane,BorderLayout.SOUTH);
+      this.setResizable(false);
+      this.pack();
 
       this.getContentPane().setBackground(java.awt.Color.white);
       this.setTitle(rb.getString("jsyncman.about"));
