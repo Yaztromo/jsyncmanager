@@ -20,13 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vOrg.java,v 1.3 2004/08/07 05:57:56 dingodave Exp $
+// $Id: vOrg.java,v 1.4 2004/10/09 16:27:21 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
 
 import java.io.IOException;
-import java.text.ParseException;
 import java.util.Vector;
 
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
@@ -45,11 +44,11 @@ public class vOrg extends vProperty {
       super();
    }
    
-   public vOrg(vFoldedFile file) throws ParseException, IOException {
+   public vOrg(vFoldedFile file) throws vParseException, IOException {
 		parse(file);
    }
    
-   public vOrg(vOrg newname) throws ParseException {
+   public vOrg(vOrg newname) throws vParseException {
       org = newname.getOrg();
       setUnits(newname.getUnits());
    }
@@ -58,7 +57,7 @@ public class vOrg extends vProperty {
       setRecord(rec);
    }
 
-   protected void parse(vFoldedFile file) throws ParseException {
+   protected void parse(vFoldedFile file) throws vParseException {
       super.parse(file);
       String parts[] = ((String)getValue()).split(";");
 

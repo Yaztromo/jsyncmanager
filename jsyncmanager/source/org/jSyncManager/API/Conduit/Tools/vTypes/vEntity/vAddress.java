@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vAddress.java,v 1.3 2004/08/07 06:00:27 dingodave Exp $
+// $Id: vAddress.java,v 1.4 2004/10/09 16:27:21 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -43,11 +43,11 @@ public class vAddress extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.
    private String country = null;
    
    /** Creates a new instance of vAddress */
-   public vAddress() throws java.text.ParseException {
+   public vAddress() throws vParseException {
       super();
    }
    
-   public vAddress(vFoldedFile file) throws java.text.ParseException {
+   public vAddress(vFoldedFile file) throws vParseException {
       parse(file);
    }
    
@@ -55,7 +55,7 @@ public class vAddress extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.
       importRecord(rec);
    }
    
-   public vAddress(vAddress newname) throws java.text.ParseException {
+   public vAddress(vAddress newname) throws vParseException {
       poAddress = newname.getPoAddress();
       extAddress = newname.getExtAddress();
       street = newname.getStreet();
@@ -65,7 +65,7 @@ public class vAddress extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.
       country = newname.getCountry();
    }
    
-   protected void parse(vFoldedFile file) throws java.text.ParseException {
+   protected void parse(vFoldedFile file) throws vParseException {
       super.parse(file);
       String parts[] = ((String)getValue()).split(";");
       

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDuration.java,v 1.3 2004/10/08 05:41:46 dingodave Exp $
+// $Id: vDuration.java,v 1.4 2004/10/09 15:32:39 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -30,8 +30,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for iCalendar date/time durations.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
+ * @version $Revision: 1.4 $
  */
 public class vDuration extends vProperty {
    int years = 0;
@@ -55,7 +55,7 @@ public class vDuration extends vProperty {
     * @param str a String instance to be parsed.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vDuration(String str) throws java.text.ParseException {
+   public vDuration(String str) throws vParseException {
       this();
       parse(str);
    }
@@ -68,7 +68,7 @@ public class vDuration extends vProperty {
     * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vDuration(vFoldedFile file) throws java.text.ParseException {
+   public vDuration(vFoldedFile file) throws vParseException {
       this();
       parse(file);
    } // end-constructor
@@ -81,7 +81,7 @@ public class vDuration extends vProperty {
     * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public void parse(vFoldedFile file) throws java.text.ParseException {
+   public void parse(vFoldedFile file) throws vParseException {
       super.parse(file);
       
       String periodstr = (String)getValue();
@@ -94,14 +94,14 @@ public class vDuration extends vProperty {
     * @param str a String instance to be parsed
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   protected vObject parse(String str) throws java.text.ParseException {
+   protected vObject parse(String str) throws vParseException {
       StringBuffer buffer = new StringBuffer();
       int pos = 0;
       boolean isPeriod = false;
       boolean time_val = false;
       
       if (str == null) {
-         throw(new java.text.ParseException("Invalid vDuration format (null string)", 0));
+         throw(new vParseException("Invalid vDuration format (null string)"));
       }
       
       while (pos < str.length() && str.charAt(pos) != ';') {
@@ -121,20 +121,20 @@ public class vDuration extends vProperty {
                         isPeriod = true;
                      }
                      else {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      break;
                   case 'T': {
                      time_val = true;
                      if (buffer.length() > 0 || !isPeriod) {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      buffer = new StringBuffer();
                      break;
                   }
                   case 'Y': {
                      if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      setYears(new String(buffer));
                      buffer = new StringBuffer();
@@ -142,7 +142,7 @@ public class vDuration extends vProperty {
                   }
                   case 'M': {
                      if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      if (time_val) {
                         setMinutes(new String(buffer));
@@ -155,7 +155,7 @@ public class vDuration extends vProperty {
                   }
                   case 'W': {
                      if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      setWeeks(new String(buffer));
                      buffer = new StringBuffer();
@@ -163,7 +163,7 @@ public class vDuration extends vProperty {
                   }
                   case 'D': {
                      if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      setDays(new String(buffer));
                      buffer = new StringBuffer();
@@ -171,7 +171,7 @@ public class vDuration extends vProperty {
                   }
                   case 'H': {
                      if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      setHours(new String(buffer));
                      buffer = new StringBuffer();
@@ -179,19 +179,19 @@ public class vDuration extends vProperty {
                   }
                   case 'S': {
                      if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vDuration format", pos));
+                        throw(new vParseException("Invalid vDuration format"));
                      }
                      setSeconds(new String(buffer));
                      buffer = new StringBuffer();
                      break;
                   }
                   default: {
-                     throw(new java.text.ParseException("Invalid character in parameter string", pos));
+                     throw(new vParseException("Invalid character in parameter string"));
                   }
                }
             }
             catch (NumberFormatException exc) {
-               java.text.ParseException exc2 = new java.text.ParseException("Invalid vDuration format", pos);
+               vParseException exc2 = new vParseException("Invalid vDuration format", pos);
                exc2.initCause(exc);
                throw(exc2);
             }
@@ -543,7 +543,7 @@ public class vDuration extends vProperty {
          System.out.println("format(): " + vperiod.format());
          System.out.println("toString(): " + vperiod.toString());
       }
-      catch (java.text.ParseException exc) {
+      catch (vParseException exc) {
          exc.printStackTrace(System.out);
       }
    }

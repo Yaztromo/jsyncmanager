@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vRecurrence.java,v 1.1 2004/10/08 05:41:46 dingodave Exp $
+// $Id: vRecurrence.java,v 1.2 2004/10/09 15:32:39 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
+ * @version $Revision: 1.2 $
  */
 public class vRecurrence extends vProperty {
    private static java.util.ResourceBundle vRecurResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vRecurrenceResources");
@@ -58,7 +58,7 @@ public class vRecurrence extends vProperty {
     * @param str a String instance to be parsed.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vRecurrence(String str) throws java.text.ParseException {
+   public vRecurrence(String str) throws vParseException {
       this();
       parse(str);
    } // end-constructor
@@ -71,7 +71,7 @@ public class vRecurrence extends vProperty {
     * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vRecurrence(vFoldedFile file) throws java.text.ParseException {
+   public vRecurrence(vFoldedFile file) throws vParseException {
       this();
       parse(file);
    } // end-constructor
@@ -84,7 +84,7 @@ public class vRecurrence extends vProperty {
     * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   public void parse(vFoldedFile file) throws java.text.ParseException {
+   public void parse(vFoldedFile file) throws vParseException {
       super.parse(file);
 
       String periodstr = (String)getValue();
@@ -97,13 +97,13 @@ public class vRecurrence extends vProperty {
     * @param str a String instance to be parsed
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   protected vObject parse(String str) throws java.text.ParseException {
+   protected vObject parse(String str) throws vParseException {
       if (str == null) {
-         throw(new java.text.ParseException("Invalid vRecurrence format (null string)", 0));
+         throw(new vParseException("Invalid vRecurrence format (null string)", 0));
       }
 
       if (!str.startsWith("FREQ=")) {
-         throw(new java.text.ParseException("Invalid vRecurrence format (Does not start with \"FREQ=\")", 0));
+         throw(new vParseException("Invalid vRecurrence format (Does not start with \"FREQ=\")", 0));
       }
       else {
          freq = str.substring(str.indexOf("=") + 1, str.indexOf(";"));
@@ -126,8 +126,9 @@ public class vRecurrence extends vProperty {
     *  If more than one of a "mandatory single" element is found, they are 
     *  concatenated together to make the output conform to the RFC 2445 spec.
     * @param buffer Stringbuffer from <code>vRecurrence(StringBuffer)</code>.
+    * @throws vParseException
     */
-   protected void parseParamType(String param) throws java.text.ParseException {
+   protected void parseParamType(String param) throws vParseException {
       java.util.Set keyset = getResources().getAll("VRECURRENCE.BY").keySet();
       String type = param.substring(0, param.indexOf("=")).trim();
       String paramstr = param.substring(param.indexOf("=") + 1).trim();
@@ -160,7 +161,7 @@ public class vRecurrence extends vProperty {
          }
       }
       catch (java.lang.NumberFormatException exc) {
-         throw(new java.text.ParseException("vRecurrence: Format error", 0));
+         throw(new vParseException("vRecurrence: Format error"));
       }
 
    } // end-method
@@ -173,11 +174,11 @@ public class vRecurrence extends vProperty {
     *  existing more than once, because in the parseParamType() method, it puts
     *  all such duplication into one set of values, eliminating the duplication.
     */
-   protected void checkMandatory() throws ParseException {
+   protected void checkMandatory() throws vParseException {
       super.checkMandatory();
 
       if (getUntil() != null && getCount() != 0) {
-         throw(new ParseException("Bad format: UNTIL and COUNT are mutually exclusive", 0));
+         throw(new vParseException("Bad format: UNTIL and COUNT are mutually exclusive"));
       }
    } // end-method
    
@@ -370,7 +371,7 @@ public class vRecurrence extends vProperty {
          System.out.println("format(): " + vperiod.format());
          System.out.println("toString(): " + vperiod.toString());
       }
-      catch (java.text.ParseException exc) {
+      catch (vParseException exc) {
          exc.printStackTrace(System.out);
       }
     } // end-method

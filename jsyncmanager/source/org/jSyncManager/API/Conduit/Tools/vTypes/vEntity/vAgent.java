@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vAgent.java,v 1.3 2004/08/07 06:00:27 dingodave Exp $
+// $Id: vAgent.java,v 1.4 2004/10/09 16:27:21 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -42,7 +42,7 @@ public class vAgent extends vCard {
       super();
    }
    
-   public vAgent(vFoldedFile file) throws java.text.ParseException {
+   public vAgent(vFoldedFile file) throws vParseException {
       parse(file);
    }
    
@@ -54,7 +54,7 @@ public class vAgent extends vCard {
       return (vCard)this;
    }
    
-   protected void parse(vFoldedFile file) throws java.text.ParseException {
+   protected void parse(vFoldedFile file) throws vParseException {
       try {
          setName(parseName(file.getLine()));
          vCard agentCard = new vCard(file);

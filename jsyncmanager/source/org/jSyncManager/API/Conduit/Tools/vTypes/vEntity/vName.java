@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vName.java,v 1.4 2004/09/26 20:35:07 dingodave Exp $
+// $Id: vName.java,v 1.5 2004/10/09 16:27:21 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/26 20:35:07 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 16:27:21 $.
+ * @version $Revision: 1.5 $
  */
 public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty {
    private String formattedName = null;
@@ -50,19 +50,19 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
 // ==========================================================================
     
    /** Creates a new instance of vName */
-   public vName() throws java.text.ParseException {
+   public vName() throws vParseException {
       super();
    }
    
 // --------------------------------------------------------------------------
 
-   public vName(vFoldedFile file) throws java.text.ParseException, java.io.IOException {
+   public vName(vFoldedFile file) throws vParseException, java.io.IOException {
       parse(file);
    }
    
 // --------------------------------------------------------------------------
 
-   public vName(vName newname) throws java.text.ParseException {
+   public vName(vName newname) throws vParseException {
       surname = newname.getSurname();
       givenName = newname.getGivenName();
       middleName = newname.getMiddleName();
@@ -72,13 +72,13 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
    
 // --------------------------------------------------------------------------
 
-   public vName(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) throws java.text.ParseException {
+   public vName(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) throws vParseException {
       importRecord(rec);
    }
    
 // ==========================================================================
     
-   protected void parse(vFoldedFile file) throws java.text.ParseException {
+   protected void parse(vFoldedFile file) throws vParseException {
       super.parse(file);
       if (getName().equalsIgnoreCase("N")) {
          String parts[] = ((String)getValue()).split(";");
@@ -101,7 +101,7 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
             setFormattedName((String)getValue());
          }
          else {
-            throw(new java.text.ParseException("Invalid NAME vObject format", 0));
+            throw(new vParseException("Invalid NAME vObject format", 0));
          }
       }
    }

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPeriod.java,v 1.3 2004/10/08 05:41:46 dingodave Exp $
+// $Id: vPeriod.java,v 1.4 2004/10/09 15:32:39 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -29,12 +29,13 @@ import java.util.GregorianCalendar;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile;
+import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vParseException;
 
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
+ * @version $Revision: 1.4 $
  */
 public class vPeriod extends vProperty {
    private boolean explicit = false;
@@ -52,7 +53,7 @@ public class vPeriod extends vProperty {
     * @param str a String instance to be parsed.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vPeriod(String str) throws java.text.ParseException {
+   public vPeriod(String str) throws vParseException {
       this();
       parse(str);
    } // end-constructor
@@ -64,7 +65,7 @@ public class vPeriod extends vProperty {
     * @param file a vFoldedFile instance.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vPeriod(vFoldedFile file) throws java.text.ParseException {
+   public vPeriod(vFoldedFile file) throws vParseException {
       this();
       parse(file);
    } // end-constructor
@@ -76,7 +77,7 @@ public class vPeriod extends vProperty {
     * @param file a vFoldedFile instance.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   public void parse(vFoldedFile file) throws java.text.ParseException {
+   public void parse(vFoldedFile file) throws vParseException {
       super.parse(file);
 
       String periodstr = (String)getValue();
@@ -91,14 +92,14 @@ public class vPeriod extends vProperty {
     * @param str a String instance to be parsed
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   protected vObject parse(String str) throws java.text.ParseException {
+   protected vObject parse(String str) throws vParseException {
       StringBuffer buffer = new StringBuffer();
       int pos = 0;
       boolean isPeriod = false;
       boolean time_val = false;
 
       if (str == null) {
-         throw(new java.text.ParseException("Invalid vPeriod format (null string)", 0));
+         throw(new vParseException("Invalid vPeriod format (null string)"));
       }
 
       int startindex = -1;
@@ -290,7 +291,7 @@ public class vPeriod extends vProperty {
          System.out.println("format(): " + tmp.format());
          System.out.println("toString(): " + tmp.toString());
       }
-      catch (java.text.ParseException exc) {
+      catch (vParseException exc) {
          exc.printStackTrace(System.out);
       }
     }
