@@ -595,7 +595,6 @@ private void startHotSync() {
 
 					try {
 						storeInfo=jhsHandler.getStorageInfo((byte)0);
-						postToLog(storeInfo.toString());
 					} catch(DLPFunctionCallException dlpfunctioncallexception3) {
 						setStatus("*** (4.5)Error encountered during sync initialization: " + dlpfunctioncallexception3.toString());
 					}
