@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SerialInterface.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
+// $Id: SerialInterface.java,v 1.2 2003/11/20 17:50:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial;
@@ -37,8 +37,8 @@ import java.io.*;
   * is presented as a set of standard Java InputStream/OutputStreams,
   * making it easily interchangable with entities such as java.net.Socket.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:03:53 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 17:50:58 $.
+  * @version $Revision: 1.2 $
   */
 public class SerialInterface {
    // The following statements define useful static values.
@@ -274,7 +274,7 @@ public class SerialInterface {
 // --------------------------------------------------------------------------
 
    /** Used to set the current serial stop bit size.
-     * @param databits the desired number of stop bits ber transmission byte
+     * @param stopbits the desired number of stop bits ber transmission byte
      * @exception SerialStopBitException thrown if the given stop bit size is invalid.
      */
 	public void setCurrentStopbits(int stopbits) throws SerialStopBitException {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SerialParityException.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
+// $Id: SerialParityException.java,v 1.2 2003/11/20 17:50:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial;
@@ -29,8 +29,8 @@ package org.jSyncManager.JSerial;
 
 /** An exception to be thrown when the serial parity setting is invalid.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:03:53 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 17:50:58 $.
+  * @version $Revision: 1.2 $
   */
 public class SerialParityException extends Exception {
 
@@ -43,7 +43,7 @@ public class SerialParityException extends Exception {
 // --------------------------------------------------------------------------
 
    /** The following constructor builds an exception with a given message.
-     * @param the message to include with this exception.
+     * @param s the message to include with this exception.
      */
    public SerialParityException(String s) { super(s); }
 

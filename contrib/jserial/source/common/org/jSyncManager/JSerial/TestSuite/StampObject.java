@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: StampObject.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial.TestSuite;
@@ -54,7 +54,7 @@ public class StampObject implements Serializable {
    }         
    /** Returns the datestamp as a java.util.Date Object
 	** @see java.util.Date
-	** @returns the java.util.Date object created at object initialization.
+	** @return the java.util.Date object created at object initialization.
 	*/
 
    public java.util.Date getDate() {
@@ -62,14 +62,14 @@ public class StampObject implements Serializable {
    }      
    /** Returns the date/timestamp as a String.
 	** @see java.util.Date
-	** @returns the date and time this object was created as a String.
+	** @return the date and time this object was created as a String.
 	*/
 
    public String getDateString() {
 	  return stamp.toString();
    }      
    /** A method for retrieving the message from this object.
-	** @returns the message contained in this StampObject.
+	** @return the message contained in this StampObject.
 	*/
 
    public String getMessage() {

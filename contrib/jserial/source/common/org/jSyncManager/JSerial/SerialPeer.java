@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SerialPeer.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
+// $Id: SerialPeer.java,v 1.2 2003/11/20 17:50:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial;
@@ -35,8 +35,8 @@ import java.io.IOException;
   * this class - all functionality is available through the org.jSyncManager.JSerialInterface
   * class.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:03:53 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 17:50:58 $.
+  * @version $Revision: 1.2 $
   */
 
 public class SerialPeer {
@@ -114,7 +114,7 @@ public class SerialPeer {
 // --------------------------------------------------------------------------
 
    /** Gets the next available character from the incoming serial stream.
-     * @returns an integer representing a character value from 0 - 255, or -1 if no character is available.
+     * @return an integer representing a character value from 0 - 255, or -1 if no character is available.
      * @exception IOException thrown if an IOException occurs while attempting to read the serial port.
      */
    public native int getChar() throws IOException;
@@ -131,21 +131,21 @@ public class SerialPeer {
 
    /** A static method to return the name of the platform for which a working native code
      * library has been installed.
-     * @returns a String representing the name of the platform.
+     * @return a String representing the name of the platform.
      */
    public static native String getPlatformName();
 
 // --------------------------------------------------------------------------
 
    /** A static method to return the version number of the installed native code implementation.
-     * @returns a strong representing major_version.minor_version.
+     * @return a strong representing major_version.minor_version.
      */
    public static native String getVersion();
 
 // --------------------------------------------------------------------------
 
    /** A method to return the ID value of the current port.
-     * @returns a byte representing the port ID.
+     * @return a byte representing the port ID.
      */
    public byte getPort() {
       return port;
@@ -154,7 +154,7 @@ public class SerialPeer {
 // --------------------------------------------------------------------------
 
    /** A method to get the currently set serial speed.
-     * @returns the current serial speed for the current port.
+     * @return the current serial speed for the current port.
      */
    public int getSpeed() {
       return speed;
@@ -163,7 +163,7 @@ public class SerialPeer {
 // --------------------------------------------------------------------------
 
    /** A method to retreive the current databit setting.
-     * @returns the current data bit size per byte for the current port.
+     * @return the current data bit size per byte for the current port.
      */
    public int getDataBits() {
       return databits;
@@ -172,7 +172,7 @@ public class SerialPeer {
 // --------------------------------------------------------------------------
 
    /** A method to retreive the current parity setting.
-     * @returns the current parity type for the current port.
+     * @return the current parity type for the current port.
      */
    public int getParity() {
       return parity;
@@ -181,7 +181,7 @@ public class SerialPeer {
 // --------------------------------------------------------------------------
 
    /** A method to retreive the current stopbit setting.
-     * @returns the current stop bit size per byte for the current port.
+     * @return the current stop bit size per byte for the current port.
      */
    public int getStopBits() {
       return stopbits;
@@ -206,7 +206,7 @@ public class SerialPeer {
 // --------------------------------------------------------------------------
 
    /** A method to check if the requested port exists on this machine.
-     * @returns wether or not this port is supported - <B>true</B> if the port exists, <B>false</B> otherwise.
+     * @return wether or not this port is supported - <B>true</B> if the port exists, <B>false</B> otherwise.
      */
    public native boolean checkPort(byte port);
 
@@ -253,21 +253,21 @@ public class SerialPeer {
 // --------------------------------------------------------------------------
 
    /** Queries the state of the RTS/CTS handshaking.
-     * @returns <B>true</B> if RTS/CTS is enabled.
+     * @return <B>true</B> if RTS/CTS is enabled.
      */
    public native boolean getRTSCTSState();
 
 // --------------------------------------------------------------------------
 
    /** Queries the state of the DSR/DTR handshaking.
-     * @returns <B>true</B> if DSR/DTR is enabled.
+     * @return <B>true</B> if DSR/DTR is enabled.
      */
    public native boolean getDSRDTRState();
 
 // --------------------------------------------------------------------------
 
    /** Queries the state of the XON/XOFF handshaking.
-     * @returns <B>true</B> if XON/XOFF is enabled.
+     * @return <B>true</B> if XON/XOFF is enabled.
      */
    public native boolean getXONXOFFState();
 
