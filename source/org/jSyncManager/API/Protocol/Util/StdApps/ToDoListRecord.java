@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.6 2002/12/18 14:25:41 dingodave Exp $
+// $Id: ToDoListRecord.java,v 1.7 2002/12/20 06:00:54 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:41 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:54 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ToDoListRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -279,9 +279,7 @@ public StringBuffer getDTD(int indent, boolean needHeader) {
 // --------------------------------------------------------------------------
 
 public StringBuffer getXMLHeader() {
-    StringBuffer xmlstr = getDTD();
-    xmlstr.append("<jSyncManagerToDoListDB>\n");
-    return xmlstr;
+    return getDTD().append("<jSyncManagerToDoListDB>\n");
 }
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.4 2002/12/18 14:25:42 dingodave Exp $
+// $Id: MailRecord.java,v 1.5 2002/12/20 06:38:36 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:38:36 $.
+  * @version $Revision: 1.5 $
   */
 
 public class MailRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -102,12 +102,7 @@ public StringBuffer getXML() {
  * @return XML code String
  */
 public StringBuffer getXMLHeader() {
-	StringBuffer xmlstr = new StringBuffer();
-	
-    xmlstr.append(getDTD());
-    xmlstr.append("<jSyncManagerMailDB>\n");
-	
-	return xmlstr;
+	return getDTD().append("<jSyncManagerMailDB>\n");
 } //end-method
 
 public StringBuffer getXMLTrailer() {

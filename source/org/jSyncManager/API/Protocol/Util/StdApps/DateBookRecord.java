@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.6 2002/12/18 14:25:42 dingodave Exp $
+// $Id: DateBookRecord.java,v 1.7 2002/12/20 06:00:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:53 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration, DLP_XMLDTD_Interface {
@@ -327,11 +327,7 @@ public StringBuffer getXML() {
  * @return XML code String
  */
 public StringBuffer getXMLHeader() {
-	StringBuffer xmlstr = new StringBuffer();
-	
-    xmlstr.append(getDTD(0, true));
-    xmlstr.append("<jSyncManagerDatebookDB>\n");
-	return xmlstr;
+    return getDTD().append("<jSyncManagerDatebookDB>\n");
 } // end-method
 
 // --------------------------------------------------------------------------

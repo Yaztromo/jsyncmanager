@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.8 2002/12/20 06:40:03 dingodave Exp $
+// $Id: AddressRecord.java,v 1.9 2002/12/21 17:34:42 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:40:03 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 17:34:42 $.
+  * @version $Revision: 1.9 $
   */
 
 public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -1095,9 +1095,7 @@ public StringBuffer getXML() {
 // --------------------------------------------------------------------------
 
 public StringBuffer getXMLHeader() {
-    StringBuffer xmlstr = getDTD();
-    xmlstr.append("<jSyncManagerAddressDB>\n");
-    return xmlstr;
+    return getDTD().append("<jSyncManagerAddressDB>\n");
 } //end-method
 
 // --------------------------------------------------------------------------
