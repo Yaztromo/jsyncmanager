@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.4 2003/03/01 06:49:08 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.5 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -29,63 +29,76 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
 import java.io.*;
+import java.util.Vector;
 
 import org.jSyncManager.API.Threads.*;
+import org.jSyncManager.Conduit.DefaultConduit;
+import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Transport.SLPTransportInterface;
+
+// ==========================================================================
 
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.5 $
   */
 
-public class ApplicationJFrame extends JFrame implements WindowListener {
+public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
 
-  private final static String LOGO_ICON = "org/jSyncManager/Client/Resources/Images/logo_small.png";
-  private final static String BACKGROUND_IMAGE = "org/jSyncManager/Client/Resources/Images/background.png";
-  private PrintWriter log = null;
+   private final static String LOGO_ICON = "org/jSyncManager/Client/Resources/Images/logo_small.png";
+   private final static String BACKGROUND_IMAGE = "org/jSyncManager/Client/Resources/Images/background.png";
+   private PrintWriter log = null;
+   private DefaultConduit defConduit = null;
+   private ApplicationJMenuBar menuBar = null;
+   private Synchronizer syncEngine = null;
+   private Thread syncThread = null;
 
-  public ApplicationJFrame(UserPreferences preferences) throws Exception {
-    addWindowListener(this);
+// ==========================================================================
 
-    // This block loads from inside a jar
-    // load the icon
-    java.net.URL iconURL = AboutDialog.class.getClassLoader().getResource(LOGO_ICON);
-    ImageIcon icon = new ImageIcon(iconURL);
+   public ApplicationJFrame(UserPreferences preferences) throws Exception {
+      addWindowListener(this);
 
-    // load the background image
-    java.net.URL backgroundURL = AboutDialog.class.getClassLoader().getResource(BACKGROUND_IMAGE);
-    ImageIcon backgroundImage = new ImageIcon(backgroundURL);
+      // This block loads from inside a jar
+      // load the icon
+      java.net.URL iconURL = AboutDialog.class.getClassLoader().getResource(LOGO_ICON);
+      ImageIcon icon = new ImageIcon(iconURL);
+
+      // load the background image
+      java.net.URL backgroundURL = AboutDialog.class.getClassLoader().getResource(BACKGROUND_IMAGE);
+      ImageIcon backgroundImage = new ImageIcon(backgroundURL);
 
 //    This block loads images locally
 //    ImageIcon backgroundImage = new ImageIcon(this.BACKGROUND_IMAGE);
 //    ImageIcon icon = new ImageIcon(this.LOGO_ICON);
 
-    this.getContentPane().setLayout(new java.awt.BorderLayout());
-    this.getContentPane().add(new JLabel(backgroundImage), BorderLayout.CENTER);
+      this.getContentPane().setLayout(new java.awt.BorderLayout());
+      this.getContentPane().add(new JLabel(backgroundImage), BorderLayout.CENTER);
 
-    // Add the spacer
-    this.getContentPane().add(Box.createVerticalStrut(18), java.awt.BorderLayout.SOUTH);
+      // Add the spacer
+      this.getContentPane().add(Box.createVerticalStrut(18), java.awt.BorderLayout.SOUTH);
 
-    // Frame settings
+      // Frame settings
 //    javax.swing.UIManager.setLookAndFeel(new com.incors.plaf.kunststoff.KunststoffLookAndFeel());
 //    this.setLocationRelativeTo(null); // centers in screen
 
-    ApplicationJMenuBar menuBar = new ApplicationJMenuBar(this);
-    menuBar.setPreferences(preferences);
+      menuBar = new ApplicationJMenuBar(this, preferences);
+      menuBar.setTransportListener(this);
 
-    // Pass this log object to the Synchronization engine once it's setup
-    // to allow the Log TextArea to accept logging messages.
-    log = new PrintWriter(new LogStream(menuBar), true);
+      // Pass this log object to the Synchronization engine once it's setup
+      // to allow the Log TextArea to accept logging messages.
+      log = new PrintWriter(new LogStream(menuBar), true);
 
-    this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    this.setTitle("jSyncManager "+Synchronizer.getVersion());
-    this.setIconImage(icon.getImage());
-    this.setJMenuBar(menuBar);
-    this.getContentPane().setBackground(java.awt.Color.black);
-    this.pack();
+      this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+      this.setTitle("jSyncManager "+Synchronizer.getVersion());
+      this.setIconImage(icon.getImage());
+      this.setJMenuBar(menuBar);
+      this.getContentPane().setBackground(java.awt.Color.black);
+      this.pack();
+} // end-constructor
 
-  }
+// ==========================================================================
 
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.
@@ -93,6 +106,9 @@ public class ApplicationJFrame extends JFrame implements WindowListener {
 
 public void windowActivated(WindowEvent windowevent) {
 }
+
+// --------------------------------------------------------------------------
+
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.
   */
@@ -100,30 +116,45 @@ public void windowActivated(WindowEvent windowevent) {
 public void windowClosed(WindowEvent windowevent) {
    System.exit(0);
 }
+
+// --------------------------------------------------------------------------
+
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.
   */
 
 public void windowClosing(WindowEvent windowevent) {
 }
+
+// --------------------------------------------------------------------------
+
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.
   */
 
 public void windowDeactivated(WindowEvent windowevent) {
 }
+
+// --------------------------------------------------------------------------
+
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.
   */
 
 public void windowDeiconified(WindowEvent windowevent) {
 }
+
+// --------------------------------------------------------------------------
+
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.
   */
 
 public void windowIconified(WindowEvent windowevent) {
 }
+
+// --------------------------------------------------------------------------
+
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.
   */
@@ -131,4 +162,175 @@ public void windowIconified(WindowEvent windowevent) {
 public void windowOpened(WindowEvent windowevent) {
 }
 
-}
+// --------------------------------------------------------------------------
+
+/**
+ * This message is called by the Synchronizer instance specified when it has completed
+ * a synchronization.
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public void endOfSync(Synchronizer s) {
+   // This method should be implemented to do any necessary GUI tasks when the sync ends.
+   // Examples include dismissing the "synchronizing" dialog, re-enabling menu items, etc.
+   menuBar.changeMenuItemVisibility(true);
+   menuBar.resetSyncType();
+} // end-method 
+
+// --------------------------------------------------------------------------
+
+/**
+ * Retrieves a Vector object containing the active instances of the conduits to be synchronized.
+ * Conduits are only used during a standard sync.  This method is not called for a backup or restore sync.
+ * @return a Vector object containing the active instances of the conduits to be synchronized.
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public java.util.Vector getConduits(Synchronizer s) {
+   // This method should return a Vector containing the selected jConduits.
+   return new Vector();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Retrieves the DefaultConduit object to be used at the end of a standard sync.
+ * @return the DefaultConduit object to be used at the end of a standard sync.
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public DefaultConduit getDefaultConduit(Synchronizer s) {
+   if (defConduit==null) defConduit=new DefaultConduit();
+   return defConduit;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Requests new user information from the sync application.
+ * If the Synchronizer engine determines that the handheld contains no user information,
+ * it will request that the application provide the necessary information so it may be written
+ * to the handheld.  For applications that can't handle this (such as remote servers), return null
+ * to inform the Synchronizer that it should reject this user.
+ * @return a DLPUserInfo object describing the new user, or null.
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public DLPUserInfo getNewUserInfo(Synchronizer s) {
+   // This method should display a message to the user, requesting that they enter a user name,
+   // Blocking until they have done so.
+   return null;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Retrieves the type of synchronization to perform.
+ * Valid return values include Synchronizer.NORMAL_SYNC, Synchronizer.BACKUP_SYNC, and Synchronizer.RESTORE_SYNC. 
+ * @return the type of synchronization to perform.
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public int getSyncType(Synchronizer s) {
+   return menuBar.getSyncTypeSelection();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * This message is called by the Synchronizer instance specified when it has reached
+ * the mid-point of a synchronization job.  The mid-point is defined to be after all user, system,
+ * and database info has been read, date and time synchronized (as requested), but before the
+ * main synchronization task has begun.
+ * @param s a reference to the Synchronizer that has reached the mid-point of a sync job.
+ */
+public void midSync(Synchronizer s) {
+   // Do any mid-sync tasks here.  These can include updating the synchronization dialog to show
+   // That we've hit the next stage of the sync process.
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Gives the application a chance to process the user info for the handhelds owner.
+ * Processing of this information is application-specific.  An application
+ * may simply return from this method with no penalty.
+ * @param userInfo the DLPUserInfo object for the currently synchronizing handheld.
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public void processUser(DLPUserInfo userInfo, Synchronizer s) {
+   return;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * This message is called by the Synchronizer instance specified when it has began
+ * a synchronization job.
+ * @param s a reference to the Synchronizer that has started a sync job.
+ */
+public void startOfSync(Synchronizer s) {
+   menuBar.changeMenuItemVisibility(false);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Requests wether or not date and time synchronization should be used at sync time.
+ * Date and Time sync will write the sync hosts current date and time to the handheld.
+ * Note however that some users may not desire this functionality, particularily if their
+ * handheld is in a different timezone than the system they're syncing against.
+ * This method allows the application to provide the user with such a choice.  Note that
+ * the user shouldn't be interrupted at sync time with this question -- it should be something they
+ * are required to set/unset prior to synchronization.
+ * @return <b>true</b> if the date/time should be synchronized, <b>false</b> otherwise.
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public boolean useTimeSync(Synchronizer s) {
+   // This method should be implemented once the time sync option has been 
+   // added to the preferences panel.
+   return false;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Requests user validation from the implementing application.
+ * An application implementing synchronization functionality through the Synchronizer class
+ * has the option of accepting or rejecting users based on their user ID.
+ * Note that it is perfectly acceptable to hard-code this call to return <b>true</b> to allow anyone to sync.
+ * However, hard-coding to always return <b>false</b> will prevent anyone from ever synchronizing.
+ * @return <b>true</b> if the application is willing to allow this user to sync, <b>false</b> otherwise.
+ * @param userID int
+ * @param s a reference to the Synchronizer that has completed a sync job.
+ */
+public boolean validateUser(int userID, Synchronizer s) {
+   return true;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Gets the database set to be used for the restore operation.
+  * If the sync type equals Synchronizer.RESTORE_SYNC, this method will be called at sync time
+  * to retreive the DLPDatabaseSet containing the databases to be restored.
+  * @return the DLPDatabaseSet object containing the databases to be restored.
+  */
+public DLPDatabaseSet getRestoreDatabaseSet() {
+   // This method will need to be implemented to return the database set selected by the 
+   // user for the restore operation.
+   return null;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** This method will be called when the used has changed their transport class.
+  * @param the new Transport instance to be used.
+  */
+
+public void changeTransport(SLPTransportInterface t) {
+   if (syncThread!=null) syncThread.interrupt();
+
+   syncEngine = new Synchronizer(t, this);
+   syncEngine.setLogStream(log);
+   syncThread = new Thread(syncEngine);
+   syncThread.start();
+} // end-method
+
+// ==========================================================================
+
+} // end-class

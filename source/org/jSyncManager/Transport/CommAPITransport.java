@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.11 2003/02/13 07:30:24 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.12 2003/02/21 07:44:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:30:24 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/21 07:44:27 $.
+  * @version $Revision: 1.12 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -62,14 +62,8 @@ public class CommAPITransport extends SerialTransportInterface implements Action
    /** A combo box to hold the serial port speeds.                   */
    protected transient JComboBox speedSelectBox = null;
 
-   /** The initial serial port rate of 9600bps.                      */
-   public static final int INITIAL_SERIAL_SPEED = 9600;
-
    /** The name of the port selected for I/O.                        */
    protected String portName = null;
-
-   /** The desired maximum connection rate selected by the user.     */
-   protected int serialSpeed = INITIAL_SERIAL_SPEED;
 
 // ==========================================================================
 
@@ -217,7 +211,7 @@ public byte readByte() {
   * @exception TransportException thrown when a problem occurs with flushing the stream.
   */
 
-public void setSpeed(int speed) throws TransportException {
+protected void setSpeed(int speed) throws TransportException {
    TransportException ex = null;
    try {
       flush();

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.3 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -34,24 +34,25 @@ import java.util.ResourceBundle;
 /** The User Preferences Panel.
   * This class contains the user preferences panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.3 $
   */
 
-public class UserPreferencesPanel extends JPanel {
+public class UserPreferencesPanel extends JPanel implements ActionListener {
 
   private JTextField dataExportDirectory;
   private UserPreferences preferences;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+  private SettingsDialog parent;
 
-  public UserPreferencesPanel(UserPreferences preferences) {
-
+  public UserPreferencesPanel(UserPreferences preferences, SettingsDialog parent) {
+    super();
     FlowLayout flow = (FlowLayout) this.getLayout();
     flow.setAlignment(flow.LEFT);
 
     this.add(new JLabel(rb.getString("export_dir")));
     this.add(buildDataExportDirectoryField(preferences.getDataExportDirectory()));
-
+    this.parent=parent;
   }
 
   /** Saves changes to the UserPreferences object and calls UserPreferences.saveChanges(). */
@@ -113,5 +114,11 @@ public class UserPreferencesPanel extends JPanel {
     return panel;
 
   }
+
+// --------------------------------------------------------------------------
+
+public void actionPerformed(ActionEvent ae) {
+
+} // end-method
 
 }

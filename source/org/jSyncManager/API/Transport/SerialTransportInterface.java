@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SerialTransportInterface.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
+// $Id: SerialTransportInterface.java,v 1.4 2003/02/13 07:22:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -36,11 +36,18 @@ import java.util.*;
   * an additional method over the standard SLPTransportInterface class.
   * see SLPTransportInterface
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:22:28 $.
+  * @version $Revision: 1.4 $
   */
 
 public abstract class SerialTransportInterface extends SLPTransportInterface {
+   /** The initial serial port rate of 9600bps.                      */
+   public static final int INITIAL_SERIAL_SPEED = 9600;
+
+   /** The desired maximum connection rate selected by the user.     */
+   protected int serialSpeed = INITIAL_SERIAL_SPEED;
+
+// ==========================================================================
 
    public SerialTransportInterface() throws TransportException {
       super();
@@ -56,7 +63,7 @@ public abstract class SerialTransportInterface extends SLPTransportInterface {
   * @exception TransportException any exception the underlying code may throw.
   */
 
-public abstract void setSpeed(int speed) throws TransportException;
+protected abstract void setSpeed(int speed) throws TransportException;
 
 // --------------------------------------------------------------------------
 
@@ -68,6 +75,17 @@ public abstract void setSpeed(int speed) throws TransportException;
   */
 
 public abstract int getPreferredSyncSpeed();
+
+// --------------------------------------------------------------------------
+
+/** This method is called when it's time to switch serial speeds.
+  * @param hiSpeed <b>true</b> if we need to switch to our highest speed, <b>false</b> to switch to the initialization speed.
+  * @exception TransportException any exception the underlying code may throw.
+  */
+  
+public final void switchSpeed(boolean hiSpeed) throws TransportException {
+   setSpeed(hiSpeed?getPreferredSyncSpeed():INITIAL_SERIAL_SPEED);
+} // end-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.95 2003/01/15 08:45:13 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.96 2003/02/04 02:28:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/15 08:45:13 $.
-  * @version $Revision: 2.95 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/04 02:28:33 $.
+  * @version $Revision: 2.96 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.95 $";
+   protected static final String version = "$Revision: 2.96 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -124,8 +124,6 @@ public Synchronizer(SLPTransportInterface transport, SynchronizerListener listen
 	parent=listener;
 
 	jhsHandler=new JHotSync(transport);
-   if (transport instanceof SerialTransportInterface) 
-      jhsHandler.setSpeed(((SerialTransportInterface)transport).getPreferredSyncSpeed());
 } /* end-constructor */
 
 // ==========================================================================
@@ -517,20 +515,6 @@ public void setLogStream(PrintStream stream) {
  */
 public void setLogStream(PrintWriter stream) {
 	logStream=stream;
-} /* end-method */
-
-// --------------------------------------------------------------------------
-
-/**
- * Sets the desired synchronization speed for serial docking station connections.
- * All serial docking stations start syncing at 9600bps.  However, at the start of the sync,
- * the sync speed is negotiated between the host and device, using the lower of the two offered speeds.
- * Setting this value will allow the host to offer the specified speed at the start of the next sync.
- * Note that this speed is ignored for all other connection types.
- * @param speed the desired synchronization speed for serial docking station connections.
- */
-public void setSpeed(int speed) {
-	jhsHandler.setSpeed(speed);
 } /* end-method */
 
 // --------------------------------------------------------------------------

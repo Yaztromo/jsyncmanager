@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractSettingsPanel.java,v 1.1 2003/02/28 04:11:53 yaztromo Exp $
+// $Id: AbstractSettingsPanel.java,v 1.2 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import java.awt.event.*;
 /** The Abstract Settings Panel.
   * This class is the abstract parent of all settings panels.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.2 $
   */
 
 public abstract class AbstractSettingsPanel extends JPanel implements ActionListener {
@@ -97,6 +97,7 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     if (pluginName != this.previousSelectedPlugin) {
       showSelectedPluginSettings(pluginName);
     }
+    handleActionEvent(e);
   }
 
   /** Once a plugin has been selected, show the settings for it. */
@@ -185,4 +186,6 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     return new Dimension(width, height);
   }
 
-}
+public abstract void handleActionEvent(ActionEvent e);
+
+} // end-class

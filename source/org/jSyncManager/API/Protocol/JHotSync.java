@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.5 2003/02/25 23:36:37 yaztromo Exp $
+// $Id: JHotSync.java,v 1.6 2003/02/26 05:12:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/25 23:36:37 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/26 05:12:53 $.
+  * @version $Revision: 1.6 $
   */
 
 public class JHotSync {
@@ -148,12 +148,15 @@ public void connect() throws NotConnectedException {
    } catch(TransportException ex) {
       throw new NotConnectedException("Unable to flush serial buffer.");
    } catch(NullPointerException ex) {}
-	
+
+   if (transport instanceof SerialTransportInterface) {
+      cmpDlpHandler.setSpeed(((SerialTransportInterface)transport).getPreferredSyncSpeed());
+   } /* endif */
 	cmpDlpHandler.connect();
 
 	try {
       if (transport instanceof SerialTransportInterface) {
-         ((SerialTransportInterface)transport).setSpeed(getSpeed());
+         ((SerialTransportInterface)transport).switchSpeed(true);
       } /* endif */
 	} catch(TransportException exception) {
 		throw new NotConnectedException("Unable to change speed to " + getSpeed() + " because:\n" + exception.toString());
@@ -892,16 +895,6 @@ public void resetSystem() throws DLPFunctionCallException, NotConnectedException
 
 // --------------------------------------------------------------------------
 
-/**
- * This method was created in VisualAge.
- * @param speed int
- */
-public void setSpeed(int speed) {
-	cmpDlpHandler.setSpeed(speed);
-}
-
-// --------------------------------------------------------------------------
-
 public void setTime(Calendar calendar) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = null;
 
@@ -987,7 +980,7 @@ public void suspend() throws NotConnectedException {
 	
 	try {
       if (transport instanceof SerialTransportInterface) {
-         ((SerialTransportInterface)transport).setSpeed(9600);
+         ((SerialTransportInterface)transport).switchSpeed(false);
       } /* endif */
 	} catch(TransportException ex) {
 		System.out.println("[JHS]  > Unable to reset speed for suspend!");

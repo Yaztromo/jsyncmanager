@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.3 2003/03/01 06:49:08 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The Log Frame.
   * This class contains the frame for the sync log.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.4 $
   */
 
 public class LogJFrame extends JFrame {
@@ -167,7 +167,7 @@ public class LogJFrame extends JFrame {
   }
 
 public void appendText(String s) {
-   textArea.append(s);
+   textArea.append(s+"\n");
 } // end-method
 
 }

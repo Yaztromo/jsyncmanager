@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.3 2003/03/01 02:59:11 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -29,6 +29,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.*;
 import java.io.*;
+import java.awt.event.*;
 
 import org.jSyncManager.Client.Layout.TableLayout;
 import org.jSyncManager.API.Threads.Synchronizer;
@@ -36,21 +37,27 @@ import org.jSyncManager.Transport.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 
+// ==========================================================================
+
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.4 $
   */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
-
   private JComboBox connection;
   private SLPTransportInterface[] transports;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
   private ResourceBundle resources=(ResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
+  private SLPTransportInterface transport = null;
+  private TransportChangedListener transListener = null;
+  private SettingsDialog parent;
 
-  public ConnectionPanel(UserPreferences preferences) {
+// ==========================================================================
+
+  public ConnectionPanel(UserPreferences preferences, SettingsDialog parent) {
     super(preferences);
     try {
       populatePanel();
@@ -60,11 +67,16 @@ public class ConnectionPanel extends AbstractSettingsPanel {
        e.printStackTrace(System.err);
        System.exit(33);
     } /* endcatch */
+    this.parent=parent;
   }
+
+// ==========================================================================
 
   protected Object getSelectedPlugin() {
     return connection.getSelectedItem();
   }
+
+// --------------------------------------------------------------------------
 
   protected void addPluginSettings(PluginSettings settings) {
     String name = settings.getName();
@@ -73,8 +85,9 @@ public class ConnectionPanel extends AbstractSettingsPanel {
     this.connection.addActionListener(this);
   }
 
-  protected JPanel buildPluginSelectionPanel() {
+// --------------------------------------------------------------------------
 
+  protected JPanel buildPluginSelectionPanel() {
     JPanel panel = new JPanel();
     int border = 10;
     double[][] sizes = {
@@ -97,8 +110,9 @@ public class ConnectionPanel extends AbstractSettingsPanel {
 
     panel.setBackground(Color.white);
     return panel;
-
   }
+
+// --------------------------------------------------------------------------
 
 protected void populatePanel() throws Exception {
    // Query the transport list from the properties file
@@ -191,5 +205,37 @@ protected void populatePanel() throws Exception {
       addPluginSettings(ps);      
    } /* endfor */
 } // end-method
+
+// --------------------------------------------------------------------------
+
+void setTransportListener(TransportChangedListener listener) {
+   transListener=listener;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private SLPTransportInterface getSelectedTransport() {
+   return transports[connection.getSelectedIndex()];
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void handleActionEvent(ActionEvent ae) {
+   if (parent!=null && ae.getSource()==parent.ok) {
+      if (transport!=getSelectedTransport()) {
+         transport=getSelectedTransport();
+         try {
+            transport.initialize();
+         } /* endtry */
+         catch (Exception e) {
+            System.err.println(e.toString());
+            e.printStackTrace(System.err);
+         } /* endcatch */
+         transListener.changeTransport(transport);
+      } /* endif */
+   } /* endif */
+} // end-method
+
+// ==========================================================================
 
 } // end-class

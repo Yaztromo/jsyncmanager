@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.3 2003/03/01 02:59:12 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -31,12 +31,13 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.event.*;
 
 /** The jConduits Panel.
   * This class handles the jConduits panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.4 $
   */
 
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener {
@@ -46,19 +47,20 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
   protected HashMap isJConduitActive;
   protected ArrayList jConduitNames;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+  private SettingsDialog parent;
 
-  public jConduitsPanel(UserPreferences preferences) {
+  public jConduitsPanel(UserPreferences preferences, SettingsDialog parent) {
 
     super(preferences);
 
+    this.parent=parent;
     isJConduitActive = new HashMap();
     jConduitNames = new ArrayList();
 
-    ConnectionPanel panel = new ConnectionPanel(preferences);
+    //ConnectionPanel panel = new ConnectionPanel(preferences);
     //this.addPluginSettings(panel.buildDockPanel());
     //this.addPluginSettings(panel.buildModemPanel());
     //this.addPluginSettings(panel.buildUSBPanel());
-
   }
 
   protected Object getSelectedPlugin() {
@@ -137,36 +139,9 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
     this.showSelectedPluginSettings(name);
   }
 
-}
+public void handleActionEvent(ActionEvent ae) {
 
-class CustomTableModel extends DefaultTableModel {
+} // end-method
 
-  private ArrayList jConduitNames;
-  private HashMap isJConduitActive;
-
-  public CustomTableModel(ArrayList jConduitNames, HashMap isJConduitActive) {
-    System.out.println("Inside = " + jConduitNames.size());
-    this.jConduitNames = jConduitNames;
-    this.isJConduitActive = isJConduitActive;
-  }
-
-  public int getColumnCount() { return 2; }
-  public int getRowCount() {
-    if (jConduitNames == null)
-      return 0;
-    else
-      return jConduitNames.size();
-  }
-  public Object getValueAt(int row, int col) {
-    if (col == 0) {
-      return new Boolean(true);
-    }
-    else if (col == 1) {
-      return jConduitNames.get(row);
-    }
-    else {
-      return null;
-    }
-  }
 }
 
