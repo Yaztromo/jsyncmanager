@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.14 2003/05/02 17:59:01 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.15 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Iterator;
 import java.util.Calendar;
 import java.util.Vector;
+import java.net.URL;
 import org.jdom.*;
 
 // ==========================================================================
@@ -41,8 +42,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:59:01 $.
- * @version $Revision: 1.14 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+ * @version $Revision: 1.15 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
@@ -75,6 +76,30 @@ public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOExcept
    readDocument(inputfile);
 } // end-constructor
     
+// --------------------------------------------------------------------------
+    
+/** Scan through org.jdom.Document document.
+ * @param url URL object to parse document from.
+ * @exception JDOMException
+ * @exception IOException
+ */
+public JSXMLDocument(URL url) throws JDOMException, IOException {
+   this();
+   readDocument(url);
+} // end-constructor
+    
+// --------------------------------------------------------------------------
+    
+/** Scan through org.jdom.Document document.
+ * @param url URL object to parse document from.
+ * @exception JDOMException
+ * @exception IOException
+ */
+public JSXMLDocument(URL url, boolean validate) throws JDOMException, IOException {
+   this();
+   readDocument(url, validate);
+} // end-constructor
+    
 // ==========================================================================
 
 /** Read document from InputStreadReader and parse.
@@ -83,9 +108,44 @@ public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOExcept
  * @exception IOException
  */
 public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-   org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(true);
+   readDocument(inputfile, true);
+} // end-method
+    
+// --------------------------------------------------------------------------
+    
+/** Read document from InputStreadReader and parse.
+ * @param inputfile InputStreamReader to parse document from.
+ * @exception JDOMException
+ * @exception IOException
+ */
+public void readDocument(InputStreamReader inputfile, boolean validate) throws org.jdom.JDOMException, IOException {
+   org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(validate);
    Document doc = sax.build(inputfile);
    this.setContent(doc.getContent());
+} // end-method
+    
+// --------------------------------------------------------------------------
+    
+/** Read document from InputStreadReader and parse.
+ * @param inputfile InputStreamReader to parse document from.
+ * @exception JDOMException
+ * @exception IOException
+ */
+public void readDocument(URL url) throws org.jdom.JDOMException, IOException {
+   readDocument(url, true);
+} // end-method
+    
+// --------------------------------------------------------------------------
+    
+/** Read document from InputStreadReader and parse.
+ * @param inputfile InputStreamReader to parse document from.
+ * @exception JDOMException
+ * @exception IOException
+ */
+public void readDocument(URL url, boolean validate) throws org.jdom.JDOMException, IOException {
+   org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(validate);
+   Document doc = sax.build(url);
+//   this.setContent(doc.getContent());
 } // end-method
     
 // --------------------------------------------------------------------------
