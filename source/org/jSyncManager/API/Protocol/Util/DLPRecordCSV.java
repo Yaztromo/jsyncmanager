@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.9 2003/05/07 05:11:30 yaztromo Exp $
+// $Id: DLPRecordCSV.java,v 1.10 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -33,7 +33,7 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 // ==========================================================================
 
 /**
- * A container for the XML representation of the DLPRecord.
+ * A container for the CSV representation of the DLPRecord.
  *
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see DLPRecord
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:11:30 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+ * @version $Revision: 1.10 $
  */
 public class DLPRecordCSV extends JSCSVDocument {
     private transient DLPRecord record = null;
@@ -67,14 +67,14 @@ public class DLPRecordCSV extends JSCSVDocument {
 
 // ==========================================================================
 
-/** Create new DLPRecordXML with default name. */
+/** Create new DLPRecordCSV with default name. */
 public DLPRecordCSV()  {
    super();
 } // end-constructor
     
 // --------------------------------------------------------------------------
 
-/** Create new DLPRecordXML from given DLPRecord.
+/** Create new DLPRecordCSV from given DLPRecord.
  * @param rec DLPRecord to be parsed into element.
  */
 public DLPRecordCSV(DLPRecord rec)  {
@@ -84,7 +84,7 @@ public DLPRecordCSV(DLPRecord rec)  {
     
 // --------------------------------------------------------------------------
 
-/** Create new DLPRecordXML from given java.io.File input.
+/** Create new DLPRecordCSV from given java.io.File input.
  * @param document java.io.File object to be parsed into element.
  * @exception java.io.IOException
  */
@@ -94,7 +94,7 @@ public DLPRecordCSV(File document) throws java.io.IOException {
 
 // --------------------------------------------------------------------------
 
-/** Create new DLPRecordXML from given InputStreamReader stream input.
+/** Create new DLPRecordCSV from given InputStreamReader stream input.
  * @param inputfile InputStreamReader stream to be parsed into element.
  * @exception java.io.IOException
  */
