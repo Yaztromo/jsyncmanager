@@ -606,10 +606,8 @@ private void startHotSync() {
 						jhsHandler.openConduit();
 						dbList = jhsHandler.getDatabaseList((byte)(DLPDatabase.RAM_BASED_DB_FLAG | DLPDatabase.ROM_BASED_DB_FLAG | (dlpVersion>=1.2?DLPDatabase.READ_MULTI_FLAG:0)), (byte)0, (char)j);
 						do {
-							postToLog("Getting DB #"+(j+i));
 							dbInfoTemp=(DLPDatabaseInfo)dbList.nextElement();
 							databaseInfo.addElement(dbInfoTemp);
-							postToLog("Got database: "+dbInfoTemp.getName());
 							i++;
 						} while (i<dbList.getActualCount());
 						j=dbList.getLastIndex()+1;

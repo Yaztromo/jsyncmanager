@@ -17,6 +17,7 @@ public class DLPDatabaseListGroup implements Enumeration {
 	public static final byte MORE_DATABASES = -128;
 	private int nextPtr;
 	private DLPDatabaseInfo dbInfo[];
+
 public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
 	lastIndex = 0;
 	flags = 0;
@@ -29,60 +30,76 @@ public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
 		setLastIndex((char)(UnsignedByte.intValue(groupData[i++]) * 256 + UnsignedByte.intValue(groupData[i++])));
 		setFlags(groupData[i++]);
 		setActualCount(groupData[i++]);
-		
-		dbInfo = new DLPDatabaseInfo[UnsignedByte.intValue(getActualCount())];
+  		dbInfo = new DLPDatabaseInfo[UnsignedByte.intValue(getActualCount())];
 
 		for(int j = 0; j < dbInfo.length; j++) {
-			byte nextDB[] = new byte[UnsignedByte.intValue(groupData[i])];
-			int k;
-			//for(k = 0; k < 44; k++) nextDB[k] = groupData[i++];
+			int k, size, startIndex;
+         byte nextDB[];
+
+         size=UnsignedByte.intValue(groupData[i]);
+			nextDB = new byte[size];
+         startIndex=i;
 			System.arraycopy(groupData, i, nextDB, 0, 44);
 			i+=44;k=44;
 
 			for(; groupData[i] != 0; nextDB[k++] = groupData[i++]);
-			while (i<groupData.length && groupData[i]==0) i++;
+			//while (i<groupData.length && groupData[i]==0) i++;
+         i=startIndex+size;
 			dbInfo[j] = new DLPDatabaseInfo(nextDB);
 		}
 	} catch(Throwable throwable) {
 		throw new DLPFunctionCallException("DLPDatabaseListGroup caught exception: " + throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
 }
+
 public static DLPDatabaseListGroup bytes2DBList(byte abyte0[]) throws DLPFunctionCallException {
 	return new DLPDatabaseListGroup(abyte0);
 }
+
 public boolean checkFlag(byte byte0) {
 	return (flags & byte0) != 0;
 }
+
 public byte getActualCount() {
 	return actualCount;
 }
+
 public DLPDatabaseInfo getElement(int i) {
 	return dbInfo[i];
 }
+
  public byte getFlags() {
 	return flags;
 }
+
 public char getLastIndex() {
 	return lastIndex;
 }
+
 public boolean hasMoreElements() {
 	return flags == -128;
 }
+
 public Object nextElement() {
 	return dbInfo[nextPtr++];
 }
+
 private void setActualCount(byte byte0) {
 	actualCount = byte0;
 }
+
 private void setFlags(byte byte0) {
 	flags = byte0;
 }
+
 private void setLastIndex(char c) {
 	lastIndex = c;
 }
+
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	for(int i = 0; i < dbInfo.length; i++) stringbuffer.append(dbInfo[i].toString());
 	return stringbuffer.toString();
 }
+
 }
