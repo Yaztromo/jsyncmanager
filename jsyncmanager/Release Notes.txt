@@ -3,7 +3,7 @@ The jSyncManager Core Application Set v3.2 ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/09/28 20:36:49 $
+Date:  $Date: 2004/09/29 04:33:09 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -171,22 +171,30 @@ jSyncManager icon may also be dragged and dropped to a more convenient location 
 This release of the jSyncManager Core Application Set includes the 
 following jConduits:
 
-   Alerter	-- informs you of when new versions of the jSyncManager
-		   are available for download.
+   Alerter     -- informs you of when new versions of the jSyncManager
+                  are available for download.
 
-   Deleter	-- Allows you to interactively delete handheld databases.
+   Deleter     -- Allows you to interactively delete handheld databases.
 
-   Email	-- Allows you to send and receive e-mail via POP/SMTP
+   Email       -- Allows you to send and receive e-mail via POP/SMTP
+   
+   FotoReader  -- Allows you to download images from the Photos 
+                  database to a directory as JPEG files.
 
    Installer	-- Allows you to install PRC/PDB files to the handheld.
 
-   NotepadViewer
-		-- Allows you to view bitmap images created in Notepad.
+   MemoWriter  -- Allows you to write text files to the Memo database.
 
-   TextDump
-		-- Allows you to dump any of the standard PalmOS 
-		   databases to human-readable TXT, CSV, XML, or 
-		   human-readable HEX files.
+   NetInstaller
+               -- Allows you to install PRC/PDB files from over a network,
+                  from a list of URLs.
+
+   NotepadViewer
+               -- Allows you to view bitmap images created in Notepad.
+
+   TextDump    -- Allows you to dump any of the standard PalmOS 
+                  databases to human-readable TXT, CSV, XML, or 
+                  human-readable HEX files.
 
 To install a jConduit, select Settings --> jConduits --> Install, and 
 select the jConduit you want to install.
