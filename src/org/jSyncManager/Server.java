@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: Server.java,v 1.6 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager;
@@ -40,8 +40,8 @@ import java.rmi.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 23:14:33 $.
- * @version $Revision: 1.5 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+ * @version $Revision: 1.6 $
  */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
@@ -203,21 +203,11 @@ private void configSynchronizer(int num) {
 private void configTransport(int num) {
 	// First get the transport type
 	String type=props.getProperty("jsyncman.server.type."+num).trim().toLowerCase();
-	if(type==null || (!type.equals("dock") & !type.equals("modem"))) {
-		System.out.println("*** Invalid port type specified in property \"jsyncman.server.type."+num+"\": "+type);
-		System.out.println("Valid types include DOCK and MODEM");
-		System.exit(4);
-	}
 		
 	// Initialize the transport
 	try {
-		if(type.equals("dock")) {
-			transports[num]=new CommAPITransport();
-		} else {
-			transports[num]=new ModemTransport();
-		}
+      transports[num]=(SLPTransportInterface)Class.forName("jSyncManager.Transport."+type).newInstance();
       transports[num].initialize(props, num);
-
 	} catch (Exception e) {
 		System.err.println("*** Caught exception initializing transport "+num+".");
 		System.err.println("The server encountered an exception while attempting to create a Transport.");
