@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMailtoRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerMailtoRecord.java,v 1.1 2004/11/04 06:08:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/04 06:08:10 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerMailtoRecord extends PluckerAbstractDataRecord {
@@ -312,6 +312,16 @@ public void setBody(String val) {
 public String getBody() {
    return body;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the record type identifier for this record.
+  * @param compressed set to <B>true</B> if this record is compressed, <B>false</B> otherwise.
+  * @return the record ID for this record.
+  */
+protected byte getRecordType(boolean compressed) {
+   return PluckerAbstractDataRecord.DATATYPE_MAILTO;
+} // end-if
 
 // ==========================================================================
 

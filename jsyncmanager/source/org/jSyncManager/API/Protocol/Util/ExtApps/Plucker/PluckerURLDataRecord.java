@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerURLDataRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerURLDataRecord.java,v 1.1 2004/11/18 19:22:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/18 19:22:29 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerURLDataRecord extends PluckerAbstractDataRecord {
@@ -80,15 +80,6 @@ public PluckerURLDataRecord(DLPRecord record, PluckerIndexRecord indexRec) throw
   * @return the data block for the subclass's data.
   */
 protected byte[] generateDataBlock() {
-   return null;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Causes the sub-class to generate its header.
-  * @return the header block for the subclass.
-  */
-protected byte[] generateHeaderBlock() {
    // Calculate the size of the return array
    int size=0;
    
@@ -111,6 +102,15 @@ protected byte[] generateHeaderBlock() {
    } // end-for
 
    return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Causes the sub-class to generate its header.
+  * @return the header block for the subclass.
+  */
+protected byte[] generateHeaderBlock() {
+   return null;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -198,6 +198,28 @@ public int addEntry(String s) {
    urls[numEntries++]=s;
    return numEntries-1;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Tests to see if this record type can be compressed.
+  * This implementation always returns <B>true</B>.
+  * @return <B>true</B> if this type is permitted to be compressed, <B>false</B> otherwise.
+  */
+
+protected boolean supportsCompression() {
+   return true;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the record type identifier for this record.
+  * @param compressed set to <B>true</B> if this record is compressed, <B>false</B> otherwise.
+  * @return the record ID for this record.
+  */
+protected byte getRecordType(boolean compressed) {
+   if (compressed) return PluckerAbstractDataRecord.DATATYPE_LINKS;
+   else return PluckerAbstractDataRecord.DATATYPE_LINKS_COMPRESSED;
+} // end-if
 
 // ==========================================================================
 

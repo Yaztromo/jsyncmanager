@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerURLHandlerRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerURLHandlerRecord.java,v 1.1 2004/11/18 19:22:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/18 19:22:29 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerURLHandlerRecord extends PluckerAbstractDataRecord {
@@ -187,6 +187,16 @@ public int appendPair(char offset, char id) {
 public int getEntryCount() {
    return numEntries;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the record type identifier for this record.
+  * @param compressed set to <B>true</B> if this record is compressed, <B>false</B> otherwise.
+  * @return the record ID for this record.
+  */
+protected byte getRecordType(boolean compressed) {
+   return PluckerAbstractDataRecord.DATATYPE_LINK_INDEX;
+} // end-if
 
 // ==========================================================================
 

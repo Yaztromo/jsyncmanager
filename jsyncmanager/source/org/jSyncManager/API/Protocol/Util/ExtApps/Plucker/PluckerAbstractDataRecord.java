@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.4 2004/11/03 10:13:11 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.5 2004/11/04 06:08:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -69,8 +69,8 @@ import java.util.zip.*;
 /** An abstract parent class for all Plucker data record types.
   * This abstract class contains all of the code common to Plucker Data records.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/03 10:13:11 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/04 06:08:10 $.
+  * @version $Revision: 1.5 $
   */
 
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
@@ -95,11 +95,11 @@ public abstract class PluckerAbstractDataRecord extends DLPRecord {
    
    public static final int PACKET_HEADER_SIZE = 8;
 
-   /** A field to store the unique ID for this record.      */
+   /** A field to store the unique ID for this record.            */
    private char uniqueID;
    
    /** A field to store the number of paragraphs in this record.  */
-   private char numParagraphs;
+   private char numParagraphs = 0;
    
    /** A field to store the decompressed size of the data.        */
    //private char decompressedDataSize;
@@ -107,7 +107,7 @@ public abstract class PluckerAbstractDataRecord extends DLPRecord {
    /** A field to store the type of record represented.           */
    private byte recordType;
    
-   /** A field to store the flags for this record.         */
+   /** A field to store the flags for this record.                */
    private byte flags;
    
    /** A field to store a handle to the Index Record for the database containing this record.   */
@@ -168,36 +168,40 @@ protected final synchronized void generateData() {
       uncompressedSize = temp.length;
    
       // Compress the data if necessary
-      switch (indexRecord.getCompressionType()) {
-         case PluckerIndexRecord.ZLIB_COMPRESSED:  temp = PluckerAbstractDataRecord.zlibCompress(temp);
-                                                   break;
-                                                
-         case PluckerIndexRecord.DOC_COMPRESSION:   temp = PluckerAbstractDataRecord.docCompress(temp);
-                                                   break;
-                                                
-         case PluckerIndexRecord.NO_COMPRESSION:   //Do nothing
-                                                   break;
-                                                
-         default:                                  throw new RuntimeException("Unknown compression type: "+indexRecord.getCompressionType());
-      } // end-switch
+      if (supportsCompression()) {
+         switch (indexRecord.getCompressionType()) {
+            case PluckerIndexRecord.ZLIB_COMPRESSED:  temp = PluckerAbstractDataRecord.zlibCompress(temp);
+                                                      break;
+                                                   
+            case PluckerIndexRecord.DOC_COMPRESSION:   temp = PluckerAbstractDataRecord.docCompress(temp);
+                                                      break;
+                                                   
+            case PluckerIndexRecord.NO_COMPRESSION:   //Do nothing
+                                                      break;
+                                                   
+            default:                                  throw new RuntimeException("Unknown compression type: "+indexRecord.getCompressionType());
+         } // end-switch
+      } // end-if
 
       // Store the compressed size.
       compressedSize = temp.length;
       needNull = (compressedSize%2) == 1;
    } // end-if
       
-   data = new byte[PACKET_HEADER_SIZE+header.length+compressedSize+(needNull?1:0)];
+   data = new byte[PACKET_HEADER_SIZE+(header==null?0:header.length)+compressedSize+(needNull?1:0)];
    int i=0;
    
    i = UnsignedByte.copyCharToByteArray(uniqueID, data, i);
    i = UnsignedByte.copyCharToByteArray(numParagraphs, data, i);
    i = UnsignedByte.copyCharToByteArray((char)uncompressedSize, data, i);
-   data[i++] = recordType;
+   data[i++] = getRecordType(indexRecord.getCompressionType()!=PluckerIndexRecord.NO_COMPRESSION);
    data[i++] = flags;
 
    // Copy in the header
-   System.arraycopy(header, 0, data, i, header.length);
-   i+=header.length;
+   if (header!=null) {
+      System.arraycopy(header, 0, data, i, header.length);
+      i+=header.length;
+   } // end-if
    
    // Copy in the data, if any.
    if (temp!=null) System.arraycopy(temp, 0, data, i, temp.length);
@@ -338,6 +342,25 @@ public void setIndexRecord(PluckerIndexRecord indexRec) {
 public PluckerIndexRecord getIndexRecord() {
    return indexRecord;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Tests to see if this record type can be compressed.
+  * The default implementation simply returns <B>false</B>.
+  * @return <B>true</B> if this type is permitted to be compressed, <B>false</B> otherwise.
+  */
+
+protected boolean supportsCompression() {
+   return false;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the record type identifier for this record.
+  * @param compressed set to <B>true</B> if this record is compressed, <B>false</B> otherwise.
+  * @return the record ID for this record.
+  */
+protected abstract byte getRecordType(boolean compressed);
 
 // --------------------------------------------------------------------------
 
