@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.5 2004/08/03 05:00:05 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.6 2004/08/03 05:13:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:00:05 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:13:22 $.
+  * @version $Revision: 3.6 $
   */
 
 public final class UnsignedByte {
@@ -132,11 +132,28 @@ public static int unsignedBytes2Int(byte b1, byte b2, byte b3, byte b4) {
   */
 
 public static String toString(byte[] b, int length) {
-   int i=0, j;
+   return toString(b, 0, length);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns an array of bytes as a human-readable String.
+  * This method will return a String, containing 16 hex digits per row, followed by 
+  * their ASCII representation if an alpha-numeric or punctuation character, or a period ('.')
+  * if a non-printable character.
+  * @param b an array of bytes.
+  * @param startPos the index in the array to start from.
+  * @param length the number of bytes to dump.
+  * @return a String containing the array of bytes as a human-readable String.
+  */
+
+public static String toString(byte[] b, int startPos, int length) {
+   int i=startPos, j;
    int startOfLine=0;
+   int endPos = startPos+length;
    StringBuffer sb=new StringBuffer();
 
-   while (i<length && i<b.length) {
+   while (i<endPos && i<b.length) {
       sb.append(toString(b[i]));
       sb.append(' ');
 

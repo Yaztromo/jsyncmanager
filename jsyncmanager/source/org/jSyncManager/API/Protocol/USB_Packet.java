@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB_Packet.java,v 3.3 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: USB_Packet.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** USB_Packet class.
   * This class holds a USB packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 3.3 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.4 $
   */
 
 public class USB_Packet implements Serializable {
@@ -167,6 +167,45 @@ public byte[] packet2Bytes() {
 	if(data != null) System.arraycopy(data, 0, pktdata, 6, data.length);
 	return pktdata;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts this object to a human-readable String.
+  * @return this object to a human-readable String.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("[USB] < ---------------------------------------------------------------------\n");
+   sb.append("  Packet Type:             ");
+   switch (packetType) {
+      case DATA:     sb.append("DATA\n");
+                     break;
+      case ACK:      sb.append("ACK\n");
+                     break;
+      case NACK:     sb.append("NACK\n");
+                     break;
+      case TICKLE:   sb.append("TICKLE\n");
+                     break;
+      case ABORT:    sb.append("ABORT\n");
+                     break;
+      default:       sb.append("Unknown packet type!\n");
+   } // end-switch
+   
+   sb.append("  Transaction ID:          ");
+   sb.append(transactionID);
+   sb.append("\n");
+   
+   sb.append("  Packet Size:             ");
+   sb.append(packetSize);
+   sb.append("\n");
+
+  sb.append("  Packet Data:\n");
+  sb.append(UnsignedByte.toString(data));
+  
+   return sb.toString();
+} // end-method
+
+
 
 // ==========================================================================
 

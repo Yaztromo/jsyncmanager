@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.3 2004/08/16 03:10:31 yaztromo Exp $
+// $Id: USB.java,v 3.4 2004/08/20 04:37:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,7 +35,7 @@ import org.jSyncManager.API.Transport.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.3 $
+  * @version $Revision: 3.4 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -118,12 +118,9 @@ public GenericPacket readPacket() throws NotConnectedException {
    pkt.data=data;
 
    // We can ignore the source and destination sockets
-   GenericPacket gPkt=new GenericPacket(pkt.data, (byte)0, (byte)0);
+   GenericPacket gPkt=new GenericPacket(pkt.data, SLP.DLP_SOCKET, SLP.DLP_SOCKET);
 
-   if (debugMode) {
-      System.err.println("[USB] < ---------------------------------------------------------------------");
-      System.err.println(UnsignedByte.toString(gPkt.data, gPkt.data.length));
-   } /* endif */
+   if (debugMode) System.err.println(pkt.toString());
 
    return gPkt;
 } // end-method
