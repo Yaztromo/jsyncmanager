@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerImageRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerImageRecord.java,v 1.1 2004/11/28 04:10:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:10:51 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerImageRecord extends PluckerAbstractDataRecord {
@@ -150,7 +150,7 @@ public AbstractBitmap getBitmap() {
 public void setBitmap(AbstractBitmap img) {
    bitmap = img;
 } // end-method
-
+ 
 // ==========================================================================
 
 } // end-class
