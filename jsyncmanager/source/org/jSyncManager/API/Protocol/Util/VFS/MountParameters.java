@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MountParameters.java,v 1.1 2004/08/05 15:50:13 yaztromo Exp $
+// $Id: MountParameters.java,v 1.2 2004/08/05 15:52:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.VFS;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
   * use the SlotMountParameters class instead.
   * @see SlotMountParameters
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:13 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:52:45 $.
+  * @version $Revision: 1.2 $
   */
 
 public class MountParameters {
@@ -54,7 +54,11 @@ public class MountParameters {
    
    /** A mount class constant for the POSE/emulator libraries ("pose"). */
    public static int EMULATOR_DRIVER = 'p'<<24 | 'o'<<16 | 's' << 8 | 'e';
-   
+
+   /** A volume reference constant for use when formatting a new (never formatted) volume.
+     */
+   public static char INVALID_VOLUME_REFERENCE = (char)0;
+
 // ==========================================================================
 
 /** Constructs a new mount parameters object from the specified array of bytes.

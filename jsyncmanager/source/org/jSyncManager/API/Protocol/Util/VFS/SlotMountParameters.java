@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: FileReference.java,v 1.5 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: SlotMountParameters.java,v 1.1 2004/08/05 15:50:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.VFS;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** VFS Slot Volume Mount Parameters class.
   * This class represents the mount parameters for a VFS Slot card volume.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:13 $.
+  * @version $Revision: 1.1 $
   */
 
 public class SlotMountParameters extends MountParameters {
@@ -42,6 +42,11 @@ public class SlotMountParameters extends MountParameters {
    
    /** Holds the slot reference number to use.                    */
    private char slotReferenceNumber;
+
+   /** A constant to force the device to lookup the correct slot library reference
+     * number itself.
+     */
+   public static char FIND_SLOT_LIB_REFERENCE = (char)0;
    
 // ==========================================================================
 
