@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBCSV.java,v 1.10 2003/04/29 03:59:17 dingodave Exp $
+// $Id: AddressDBCSV.java,v 1.11 2003/05/02 17:41:52 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:52 $.
+ * @version $Revision: 1.11 $
  */
 public class AddressDBCSV extends DLPRecordCSV {
     /** Name of the CSV record type. */
@@ -114,14 +114,15 @@ public class AddressDBCSV extends DLPRecordCSV {
     
     // ==========================================================================
     
-    /** Create new AddressDBScanner. */
+    /** Create new default, empty AddressDBCSV
+     */
     public AddressDBCSV()  {
         super();
     } // end-constructor
     
     // --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with AddressRecord given.
+    /** Create new AddressDBCSV with AddressRecord given.
      * @param rec AddressRecord
      */
     public AddressDBCSV(AddressRecord rec)  {
@@ -130,7 +131,7 @@ public class AddressDBCSV extends DLPRecordCSV {
     
     // --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner from File.
+    /** Create new AddressDBCSV from File.
      * @param document CSV Document file
      * @throws IOException IOException thrown
      */
@@ -140,7 +141,7 @@ public class AddressDBCSV extends DLPRecordCSV {
     
     // --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with InputStreamReader stream input.
+    /** Create new AddressDBCSV with InputStreamReader stream input.
      * @param inputfile InputStreamReader input
      * @throws IOException IOException thrown
      */
@@ -169,7 +170,7 @@ public class AddressDBCSV extends DLPRecordCSV {
     
     // --------------------------------------------------------------------------
     
-    /** Insert titles
+    /** Insert title row into document
      * @param rec AddressRecord
      * @return Number of columns in titles
      */

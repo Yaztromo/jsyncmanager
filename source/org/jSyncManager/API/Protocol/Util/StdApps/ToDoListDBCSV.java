@@ -6,21 +6,21 @@
 // --------------------------------------------------------------------------
 //
 // This library is free software; you can redistribute it and/or modify it
-// under the terms of the GNU Lesser General Public License as published 
-// by the Free Software Foundation; either version 2.1 of the License, or 
+// under the terms of the GNU Lesser General Public License as published
+// by the Free Software Foundation; either version 2.1 of the License, or
 // (at your option) any later version.
 //
 // This library is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of 
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 // Lesser General Public License for more details.
 //
-// You should have received a copy of the GNU Lesser General Public 
+// You should have received a copy of the GNU Lesser General Public
 // License along with this library; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBCSV.java,v 1.3 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: ToDoListDBCSV.java,v 1.4 2003/04/23 00:22:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,119 +32,149 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
 // ==========================================================================
 
-/**
- * This is a scanner of the ToDoListDB CSV tree.
- *
+/** This is a synchronization JConduit for a CSV document from the ToDoListDB database.
+ * <p>
+ * Each "cell" in the record will be a double-quoted String, escaped if necessary.
+ * <p>
+ * The output CSV document will be headed by a row containing the data type indicators,
+ * and possibly a title name row.
  * @see org.jSyncManager.API.Protocol.Util.JSCSVCell
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
- *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:52 $.
+ * @version $Revision: 1.11 $
  */
 public class ToDoListDBCSV extends DLPRecordCSV {
-   /** org.w3c.dom.Document document */
-   public static String XMLNAME = "jSyncManagerToDoListDB";
-   public transient ToDoListRecord record = null;
-
-   private final static int typelist[] = {
-      JSCSVCell.STRING,
-      JSCSVCell.DATE,
-      JSCSVCell.STRING,
-      JSCSVCell.BYTE
-   };
+    /** org.w3c.dom.Document document */
+    public static String XMLNAME = "jSyncManagerToDoListDB";
+    public transient ToDoListRecord record = null;
     
-   private static String titles[] = {
-      "description",
-      "duedate",
-      "note",
-      "priority"
-   };
-
-// ==========================================================================
+    /** Type list for a row for this database record type */
+    private final static int typelist[] = {
+        JSCSVCell.STRING,
+        JSCSVCell.DATE,
+        JSCSVCell.STRING,
+        JSCSVCell.BYTE
+    };
     
-/** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-public ToDoListDBCSV()  {
-   super();
-} // end-constructor
-
-// --------------------------------------------------------------------------
+    /** Title list for a row for this database record type */
+    private static String titles[] = {
+        "description",
+        "duedate",
+        "note",
+        "priority"
+    };
     
-/** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-public ToDoListDBCSV(ToDoListRecord rec)  {
-   this.record = rec;
-} // end-constructor
-
-// --------------------------------------------------------------------------
+    // ==========================================================================
     
-/** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-public ToDoListDBCSV(File document) throws java.io.IOException {
-   super(document);
-} // end-constructor
-
-// --------------------------------------------------------------------------
+    /** Create new default, empty ToDoListDBCSV
+     */
+    public ToDoListDBCSV()  {
+        super();
+    } // end-constructor
     
-/** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-public ToDoListDBCSV(InputStreamReader inputfile) throws java.io.IOException {
-   super(inputfile);
-   readDocument(inputfile);
-} // end-constructor
-
-// ==========================================================================
+    // --------------------------------------------------------------------------
     
-public int insertTypes(ToDoListRecord rec) {
-   record = rec;
-   int col = 0;
-
-    col = super.insertTypes(this.record);
+    /** Create new MailDBCSV with given MailRecord.
+     * @param rec MailRecord to be parsed into MailDBCSV instance.
+     */
+    public ToDoListDBCSV(ToDoListRecord rec)  {
+        this.record = rec;
+    } // end-constructor
+    
+    // --------------------------------------------------------------------------
+    
+    /** Create new ToDoListDBCSV from File.
+     * @param document CSV Document file
+     * @throws IOException IOException thrown
+     */
+    public ToDoListDBCSV(File document) throws java.io.IOException {
+        super(document);
+    } // end-constructor
+    
+    // --------------------------------------------------------------------------
+    
+    /** Create new ToDoListDBCSV with InputStreamReader stream input.
+     * @param inputfile InputStreamReader input
+     * @throws IOException IOException thrown
+     */
+    public ToDoListDBCSV(InputStreamReader inputfile) throws java.io.IOException {
+        super(inputfile);
+        readDocument(inputfile);
+    } // end-constructor
+    
+    // ==========================================================================
+    
+    /** Insert column types from input ToDoListRecord for CSV conversion and output.
+     * @param rec ToDoListRecord input
+     * @return Number of columns in record
+     */
+    public int insertTypes(ToDoListRecord rec) {
+        record = rec;
+        int col = 0;
         
-    for (int i = 0; i < typelist.length; i++) {
-       setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
-    }
-    return col;
-} // end-method
-
-// --------------------------------------------------------------------------
+        col = super.insertTypes(this.record);
+        
+        for (int i = 0; i < typelist.length; i++) {
+            setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
+        }
+        return col;
+    } // end-method
     
-public int insertTitles(ToDoListRecord rec) {
-   record = rec;
-   int col = 0;
-        
-   col = super.insertTitles(this.record);
-
-   for (int i = 0; i < titles.length; i++) {
-      setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
-   }
-        
-   return col;
-} // end-method
-
-// --------------------------------------------------------------------------
+    // --------------------------------------------------------------------------
     
-public void insertRecord(ToDoListRecord rec) {
-   this.record = rec;
-   int col = 0;
-
-   insertTitles(record);
-   insertTypes(record);
+    /** Insert title row into document
+     * @param rec ToDoListRecord
+     * @return Number of columns in titles
+     */
+    public int insertTitles(ToDoListRecord rec) {
+        record = rec;
+        int col = 0;
         
-   int row = getDocument().size();
+        col = super.insertTitles(this.record);
         
-   // Insert DLPRecord
-   col = super.insertRecord(this.record);
+        for (int i = 0; i < titles.length; i++) {
+            setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
+        }
         
-   setElementAt(new JSCSVCell(record.getDescription()), row, col++);
-   setElementAt(new JSCSVCell((java.util.GregorianCalendar)record.getDueDate()), row, col++);
-   setElementAt(new JSCSVCell(record.getNote()), row, col++);
-   setElementAt(new JSCSVCell(record.getPriority()), row, col++);
-} // end-method
-
-// --------------------------------------------------------------------------
+        return col;
+    } // end-method
     
-/** Scan through JSCSVDocument document. */
-public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
-   super.readDocument(inputfile);
-} // end-method
-
-// ==========================================================================
-
+    // --------------------------------------------------------------------------
+    
+    /** Insert record into CSV row
+     * @param rec ToDoListRecord
+     */
+    public void insertRecord(ToDoListRecord rec) {
+        this.record = rec;
+        int col = 0;
+        
+        insertTitles(record);
+        insertTypes(record);
+        
+        int row = getDocument().size();
+        
+        // Insert DLPRecord
+        col = super.insertRecord(this.record);
+        
+        setElementAt(new JSCSVCell(record.getDescription()), row, col++);
+        setElementAt(new JSCSVCell((java.util.GregorianCalendar)record.getDueDate()), row, col++);
+        setElementAt(new JSCSVCell(record.getNote()), row, col++);
+        setElementAt(new JSCSVCell(record.getPriority()), row, col++);
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    /** Read the InputStreadReader input and parse the contents into a JSCSVDocument document.
+     * @param inputfile InputStreamReader
+     * @throws IOException IOException
+     */
+    public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
+        super.readDocument(inputfile);
+    } // end-method
+    
+    // ==========================================================================
+    
 } // end-class
 

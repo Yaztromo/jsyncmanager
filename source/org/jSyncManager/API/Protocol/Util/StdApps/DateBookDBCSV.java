@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBCSV.java,v 1.9 2003/04/29 03:59:17 dingodave Exp $
+// $Id: DateBookDBCSV.java,v 1.10 2003/05/02 17:41:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -50,8 +50,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:53 $.
+ * @version $Revision: 1.10 $
  */
 public class DateBookDBCSV extends DLPRecordCSV {
     /** Name of CSV record type. */
@@ -95,7 +95,8 @@ public class DateBookDBCSV extends DLPRecordCSV {
     
     // ==========================================================================
     
-    /** Create new default, empty DateBookDBCSV */
+    /** Create new default, empty DateBookDBCSV
+     */
     public DateBookDBCSV()  {
         super();
     } // end-constructor
