@@ -1,2 +1,0 @@
-**/CommAPITransport*.java
-**/ModemTransport*.java

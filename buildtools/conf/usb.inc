@@ -1,1 +1,0 @@
-**/*USBTransport*.java
