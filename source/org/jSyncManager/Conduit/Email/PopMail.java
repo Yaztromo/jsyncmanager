@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PopMail.java,v 1.7 2003/04/23 16:34:46 yaztromo Exp $
+// $Id: PopMail.java,v 1.8 2003/04/23 17:28:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -69,13 +69,13 @@ public class PopMail extends Email_Base {
             pop3.fetch();
         }
         catch (NoSuchProviderException exc) {
-            exc.printStackTrace(System.out);
+            exc.printStackTrace(System.err);
         }
         catch (MessagingException exc) {
-            exc.printStackTrace(System.out);
+            exc.printStackTrace(System.err);
         }
         catch (IOException exc) {
-            exc.printStackTrace(System.out);
+            exc.printStackTrace(System.err);
         }
     }
     
@@ -83,7 +83,7 @@ public class PopMail extends Email_Base {
         Message[] messages = null;
         store.connect(getHost(), getPort(), getUserid(), getPwd());
 
-        System.out.println("Fetching from " + getHost());
+        System.err.println("Fetching from " + getHost());
         // Open the default folder
         Folder folder = store.getDefaultFolder();
         if (folder == null)
@@ -97,7 +97,7 @@ public class PopMail extends Email_Base {
         folder.open(Folder.READ_WRITE);
         int totalMessages = folder.getMessageCount();
         if (totalMessages == 0) {
-            System.out.println("No messages found in inbox");
+            System.err.println("No messages found in inbox");
             folder.close(false);
             store.close();
             return getEmails();
@@ -127,7 +127,7 @@ public class PopMail extends Email_Base {
         Object genContent = message.getContent();
 
         mailrec.setSubject(message.getSubject());
-        System.out.println("Recv: " + message.getSubject());
+        System.err.println("Recv: " + message.getSubject());
         mailrec.setFrom(((Address)message.getFrom()[0]).toString());
         
         Address sentTo[] = message.getRecipients(Message.RecipientType.TO);
@@ -167,17 +167,17 @@ public class PopMail extends Email_Base {
        
        if (genContent instanceof Multipart) {
            Multipart contents = (Multipart) genContent;
-            System.out.println("Multipart Email: " + contents.getCount() + " Parts");
+            System.err.println("Multipart Email: " + contents.getCount() + " Parts");
             
             // Find body text (actual written message)
             for (int i = 0; i < contents.getCount(); i++) {
-                System.out.println("Content Type: " + contents.getBodyPart(i).getContentType());
+                System.err.println("Content Type: " + contents.getBodyPart(i).getContentType());
                 if (contents.getBodyPart(i).getContentType().indexOf("text/plain") >= 0) {
                     Enumeration enum = message.getAllHeaders();
                     while (enum.hasMoreElements()) {
-                        System.out.println(((Header)enum.nextElement()).getName() + ": " + ((Header)enum.nextElement()).getValue());
+                        System.err.println(((Header)enum.nextElement()).getName() + ": " + ((Header)enum.nextElement()).getValue());
                     }
-                    System.out.println("Body: " + contents.getBodyPart(i).getDataHandler().getContent());
+                    System.err.println("Body: " + contents.getBodyPart(i).getDataHandler().getContent());
                     mailrec.setMessageBody((String)contents.getBodyPart(i).getDataHandler().getContent());
                 }
                 else {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.6 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: Email.java,v 1.7 2003/05/02 19:24:43 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,8 +45,8 @@ import javax.mail.internet.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br> Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.6 $
+ * <br> Last modified by: $Author: dingodave $.
+ * @version $Revision: 1.7 $
  */
 
 public class Email extends AbstractConduit {
@@ -358,7 +358,7 @@ public class Email extends AbstractConduit {
                 getConfig().load(new java.io.FileInputStream(name));
             }
             catch (FileNotFoundException exc) {
-                System.out.println("No Connection Properties file found:\n\t" + name + "\n");
+                System.err.println("No Connection Properties file found:\n\t" + name + "\n");
                 return new Vector(1,1);
             }
 
@@ -393,7 +393,7 @@ public class Email extends AbstractConduit {
                     addEmail_connection(smtp);
                 }
                 else {
-                    System.out.println("Invalid connection type in properties file");
+                    System.err.println("Invalid connection type in properties file");
                 }
             }
         }
@@ -583,8 +583,8 @@ public class Email extends AbstractConduit {
         }
         catch (ClassNotFoundException exc) {
             conduitHdlr.postToLog("Email.readMap(): " + exc.getMessage());
-            System.out.println("Email.readMap(): Class Not Found:\n");
-            exc.printStackTrace(System.out);
+            System.err.println("Email.readMap(): Class Not Found:\n");
+            exc.printStackTrace(System.err);
         }
     }
     
@@ -602,7 +602,7 @@ public class Email extends AbstractConduit {
             output.writeObject(map);
         }
         catch (FileNotFoundException exc) {
-            System.out.println(exc.getMessage());
+            System.err.println(exc.getMessage());
         }
     }
     

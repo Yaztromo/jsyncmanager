@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.6 2003/06/13 06:48:08 dingodave Exp $
+// $Id: ConnectionsPanel.java,v 1.7 2003/06/16 04:27:02 dingodave Exp $
 // --------------------------------------------------------------------------
 
 /*
@@ -338,10 +338,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
                 outputfile = writeEmailProperties();
             }
             catch (FileNotFoundException exc) {
-                System.out.println("Unable to open file: " + outputfile + "\n" + exc.toString());
+                System.err.println("Unable to open file: " + outputfile + "\n" + exc.toString());
             }
             catch (IOException exc) {
-                System.out.println("Unable to write to file: " + outputfile + "\n" + exc.toString());
+                System.err.println("Unable to write to file: " + outputfile + "\n" + exc.toString());
             }
         }
         getConnList().setSelectedIndex(tmp);
@@ -393,10 +393,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
             outputfile = writeEmailProperties();
         }
         catch (FileNotFoundException exc) {
-            System.out.println("Unable to open file: " + outputfile + "\n" + exc.toString());
+            System.err.println("Unable to open file: " + outputfile + "\n" + exc.toString());
         }
         catch (IOException exc) {
-            System.out.println("Unable to write to file: " + outputfile + "\n" + exc.toString());
+            System.err.println("Unable to write to file: " + outputfile + "\n" + exc.toString());
         }
         
     }
@@ -431,10 +431,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
             outputfile = writeEmailProperties();
         }
         catch (FileNotFoundException exc) {
-            System.out.println("Unable to open file: " + outputfile + "\n" + exc.toString());
+            System.err.println("Unable to open file: " + outputfile + "\n" + exc.toString());
         }
         catch (IOException exc) {
-            System.out.println("Unable to write to file: " + outputfile + "\n" + exc.toString());
+            System.err.println("Unable to write to file: " + outputfile + "\n" + exc.toString());
         }
         
     }
@@ -833,10 +833,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
             props.load(new java.io.FileInputStream(filename));
         }
         catch (FileNotFoundException exc) {
-            System.out.println("ConnectionsPanel: No Connection Properties file found:\n\t" + filename + "\n" + exc.getMessage());
+            System.err.println("ConnectionsPanel: No Connection Properties file found:\n\t" + filename + "\n" + exc.getMessage());
         }
         catch (IOException exc) {
-            System.out.println("ConnectionsPanel: File not written:\n\t" + filename + "\n" + exc.getMessage());
+            System.err.println("ConnectionsPanel: File not written:\n\t" + filename + "\n" + exc.getMessage());
         }
         
         int count = 0;
@@ -860,11 +860,11 @@ public class ConnectionsPanel extends javax.swing.JPanel {
                     props.getProperty("from." + i)));
                 }
                 catch (NoSuchProviderException exc) {
-                    System.out.println("No Such Provider. Please ensure your ACTIVATION.JAR file is installed properly:\n" + exc.getMessage());
+                    System.err.println("No Such Provider. Please ensure your ACTIVATION.JAR file is installed properly:\n" + exc.getMessage());
                     continue;
                 }
                 catch (MessagingException exc) {
-                    System.out.println("Messaging Error: \n" + exc.getMessage());
+                    System.err.println("Messaging Error: \n" + exc.getMessage());
                     continue;
                 }
                 
@@ -882,18 +882,18 @@ public class ConnectionsPanel extends javax.swing.JPanel {
                     props.getProperty("from." + i)));
                 }
                 catch (NoSuchProviderException exc) {
-                    System.out.println("No Such Provider. Please ensure your ACTIVATION.JAR file is installed properly: \n" + exc.getMessage());
+                    System.err.println("No Such Provider. Please ensure your ACTIVATION.JAR file is installed properly: \n" + exc.getMessage());
                     continue;
                 }
                 catch (MessagingException exc) {
-                    System.out.println("Messaging error: \n" + exc.getMessage());
+                    System.err.println("Messaging error: \n" + exc.getMessage());
                     continue;
                 }
                 
                 tmpvec.add(smtp);
             }
             else {
-                System.out.println("Invalid connection type in properties file");
+                System.err.println("Invalid connection type in properties file");
             }
         }
         
