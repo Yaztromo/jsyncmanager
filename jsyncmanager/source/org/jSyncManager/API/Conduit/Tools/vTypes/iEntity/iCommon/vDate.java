@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.1 2004/08/14 16:56:16 dingodave Exp $
+// $Id: vDate.java,v 1.2 2004/09/03 05:29:49 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/14 16:56:16 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 05:29:49 $.
+ * @version $Revision: 1.2 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -130,6 +130,7 @@ public class vDate extends vProperty {
          }
          else {
             if (datestr.length() > pos && datestr.substring(pos).charAt(0) == 'Z') {
+               getCal().set(getCal().SECOND, 0);
                pos += 1;
                setGmt(true);
             }
@@ -229,6 +230,14 @@ public class vDate extends vProperty {
      */
     public void setCal(java.util.GregorianCalendar cal) {
        this.cal = cal;
+       if (cal.get(GregorianCalendar.HOUR) > 0 ||
+           cal.get(GregorianCalendar.MINUTE) > 0 ||
+           cal.get(GregorianCalendar.SECOND) > 0) {
+              this.setTimeset(true);
+       }
+       if (cal.getTimeZone().getID().toUpperCase().equals("GMT")) {
+          this.setGmt(true);
+       }
     } //end-method
     
 // --------------------------------------------------------------------------
