@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Client.java,v 1.9 2003/07/15 21:14:29 yaztromo Exp $
+// $Id: Client.java,v 1.10 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,8 +30,8 @@ package org.jSyncManager.Client;
 /** The jSyncManager Swing GUI entry point.
   * This class launched the Swing GUI client.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:14:29 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
+  * @version $Revision: 1.10 $
   */
 
 public final class Client {

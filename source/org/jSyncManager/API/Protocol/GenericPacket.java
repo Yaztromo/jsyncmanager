@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: GenericPacket.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: GenericPacket.java,v 1.5 2003/04/23 00:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Protocol;
   * This class represents a generic packet structure.  It is used for
   * passing packets between protocol layers for encoding and decoding.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:49 $.
+  * @version $Revision: 1.5 $
   */
 
 public class GenericPacket implements java.io.Serializable {

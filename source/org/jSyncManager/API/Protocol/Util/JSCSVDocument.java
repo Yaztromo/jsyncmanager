@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.14 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: JSCSVDocument.java,v 1.15 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -40,8 +40,8 @@ import java.util.Vector;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
- * @version $Revision: 1.14 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:28 $.
+ * @version $Revision: 1.15 $
  */
 public class JSCSVDocument extends java.lang.Object {
     private Vector document = null;

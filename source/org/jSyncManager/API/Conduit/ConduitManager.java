@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitManager.java,v 1.7 2003/09/13 19:08:27 yaztromo Exp $
+// $Id: ConduitManager.java,v 1.8 2003/09/14 18:03:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.*;
  * a mechanism for the ConduitHandler to ruquest this information from the
  * underlying synchronization application.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:27 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/14 18:03:01 $.
+ * @version $Revision: 1.8 $
  */
 
 public interface ConduitManager {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.13 2003/09/15 12:05:07 dingodave Exp $
+// $Id: ConnectionsPanel.java,v 1.14 2003/09/23 02:45:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -35,8 +35,8 @@ import java.util.*;
 /** The GUI configuration panel class for the Email jConduit.
   * This class provides the panel for configuring the Email jConduit.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/23 02:45:30 $.
+  * @version $Revision: 1.14 $
   */
 public class ConnectionsPanel extends javax.swing.JPanel {
    private javax.swing.JTextField txtHost;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 1.10 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: DLPRecordXML.java,v 1.11 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+ * @version $Revision: 1.11 $
  */
 public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocument {
    /** JSXMLElement document */

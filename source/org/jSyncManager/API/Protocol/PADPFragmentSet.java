@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADPFragmentSet.java,v 1.7 2003/09/10 08:23:19 yaztromo Exp $
+// $Id: PADPFragmentSet.java,v 1.8 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
   * This class provides the functionality to fragment and defragment
   * PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:28 $.
+  * @version $Revision: 1.8 $
   */
 
 public class PADPFragmentSet implements Serializable {

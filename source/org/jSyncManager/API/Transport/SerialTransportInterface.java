@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SerialTransportInterface.java,v 1.6 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: SerialTransportInterface.java,v 1.7 2003/04/23 00:22:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -36,8 +36,8 @@ import java.util.*;
   * an additional method over the standard SLPTransportInterface class.
   * see SLPTransportInterface
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:53 $.
+  * @version $Revision: 1.7 $
   */
 
 public abstract class SerialTransportInterface extends SLPTransportInterface {

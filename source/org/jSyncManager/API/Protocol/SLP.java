@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.12 2003/09/04 19:27:20 yaztromo Exp $
+// $Id: SLP.java,v 1.13 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
+  * @version $Revision: 1.13 $
   */
 
 public class SLP {

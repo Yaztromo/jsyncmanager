@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 1.7 2003/05/11 05:57:54 dingodave Exp $
+// $Id: AddressAppBlock.java,v 1.8 2003/05/13 00:00:07 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 /** AddAppBlock record abstraction/parser class.
   * This class reprenests a Palm Address Application database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 05:57:54 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 00:00:07 $.
+  * @version $Revision: 1.8 $
   */
 
 public class AddressAppBlock extends DLPBlock {

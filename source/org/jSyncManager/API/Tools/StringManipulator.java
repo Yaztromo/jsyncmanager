@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StringManipulator.java,v 1.5 2003/04/22 20:49:30 yaztromo Exp $
+// $Id: StringManipulator.java,v 1.6 2003/05/13 06:19:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Tools;
   * A class to provide string manipulation routines.
   * This class only provides static methods, and thus cannot be initialized.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/22 20:49:30 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 06:19:42 $.
+  * @version $Revision: 1.6 $
   */
 
 public final class StringManipulator {

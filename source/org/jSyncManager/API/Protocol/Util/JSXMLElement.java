@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLElement.java,v 1.4 2003/05/02 14:43:57 dingodave Exp $
+// $Id: JSXMLElement.java,v 1.5 2003/05/02 16:30:21 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.util.*;
  * is used for all types of elements in the XML tree,
  * including CDATA.
  * @author David BARTMESS &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 14:43:57 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:21 $.
+ * @version $Revision: 1.5 $
  */
 
 public class JSXMLElement extends org.jdom.Element {

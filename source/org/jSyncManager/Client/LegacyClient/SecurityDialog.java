@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SecurityDialog.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: SecurityDialog.java,v 1.5 2003/06/26 02:28:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -32,8 +32,8 @@ import java.awt.List;
 
 /** A simple dialog to allow a user to manage security issues.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:28:43 $.
+  * @version $Revision: 1.5 $
   * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
   * It is provided here as completely unsupported code, so please use at your own risk!
   */

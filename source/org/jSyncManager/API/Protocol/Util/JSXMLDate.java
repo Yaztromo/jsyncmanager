@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDate.java,v 1.6 2003/05/02 14:43:58 dingodave Exp $
+// $Id: JSXMLDate.java,v 1.7 2003/05/02 14:45:37 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import org.jdom.*;
 
 /** A convenience class for storing and retrieving a Calendar date element.
   * @author David BARTMESS &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 14:43:58 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 14:45:37 $.
+  * @version $Revision: 1.7 $
   */
 
 public class JSXMLDate extends org.jSyncManager.API.Protocol.Util.JSXMLElement {

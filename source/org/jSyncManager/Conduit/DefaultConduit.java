@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.10 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.11 2003/09/12 21:12:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -40,8 +40,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/12 21:12:17 $.
+  * @version $Revision: 1.11 $
   */
 
 public class DefaultConduit extends AbstractConduit {

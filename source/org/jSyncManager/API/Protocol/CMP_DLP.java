@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 1.10 2003/09/10 08:23:19 yaztromo Exp $
+// $Id: CMP_DLP.java,v 1.11 2003/09/13 19:08:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:27 $.
+  * @version $Revision: 1.11 $
   */
 
 public class CMP_DLP {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 1.7 2003/09/04 19:27:20 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 1.8 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.8 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */

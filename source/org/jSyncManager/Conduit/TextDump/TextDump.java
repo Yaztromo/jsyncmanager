@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.18 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: TextDump.java,v 1.19 2003/10/03 07:48:08 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import java.util.Properties;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.18 $
+ * @author Last modified by: $Author: dingodave $.
+ * @version $Revision: 1.19 $
  */
 
 public final class TextDump extends AbstractConduit {

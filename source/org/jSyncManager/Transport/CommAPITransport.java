@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.19 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.20 2003/09/13 19:08:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
-  * @version $Revision: 1.19 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:29 $.
+  * @version $Revision: 1.20 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.12 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: DLPRecordCSV.java,v 1.13 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
- * @version $Revision: 1.12 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:28 $.
+ * @version $Revision: 1.13 $
  */
 public class DLPRecordCSV extends JSCSVDocument {
     private transient DLPRecord record = null;

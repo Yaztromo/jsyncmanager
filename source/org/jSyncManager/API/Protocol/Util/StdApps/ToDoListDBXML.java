@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 1.11 2003/05/08 04:34:22 yaztromo Exp $
+// $Id: ToDoListDBXML.java,v 1.12 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -42,8 +42,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+ * @version $Revision: 1.12 $
  */
 public class ToDoListDBXML extends DLPRecordXML {
     public static String XMLNAME = "jSyncManagerToDoListDB";

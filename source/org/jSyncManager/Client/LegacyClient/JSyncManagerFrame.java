@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.10 2003/06/18 05:32:16 dingodave Exp $
+// $Id: JSyncManagerFrame.java,v 1.11 2003/06/26 02:28:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:28:43 $.
+  * @version $Revision: 1.11 $
   * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
   * It is provided here as completely unsupported code, so please use at your own risk!
   */

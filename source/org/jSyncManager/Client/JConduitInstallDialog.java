@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.11 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: JConduitInstallDialog.java,v 1.12 2003/09/12 07:25:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/12 07:25:06 $.
+ * @version $Revision: 1.12 $
  */
 
 public final class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPStorageInfo.java,v 1.7 2003/09/04 19:27:20 yaztromo Exp $
+// $Id: DLPStorageInfo.java,v 1.8 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** The DLP Storage Information class.
   * This class holds information on the available system storage.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:28 $.
+  * @version $Revision: 1.8 $
   */
 public class DLPStorageInfo implements Serializable {
    /** A field to store the number of cards present on the system.         */

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpMail.java,v 1.9 2003/09/15 12:05:09 dingodave Exp $
+// $Id: SmtpMail.java,v 1.10 2003/09/23 02:45:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 
 /** Class to implement sending of email via SMTP.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/23 02:45:31 $.
+  * @version $Revision: 1.10 $
   */
 public class SmtpMail extends Email_Base {
    private static Session session = null;

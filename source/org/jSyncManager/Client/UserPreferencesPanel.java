@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.14 2003/09/11 23:24:59 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.15 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,8 +35,8 @@ import java.util.ResourceBundle;
 /** The User Preferences Panel.
   * This class contains the user preferences panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/11 23:24:59 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:28 $.
+  * @version $Revision: 1.15 $
   */
 
 public final class UserPreferencesPanel extends JPanel implements ActionListener {

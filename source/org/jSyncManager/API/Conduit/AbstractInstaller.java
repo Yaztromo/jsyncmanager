@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractInstaller.java,v 1.5 2003/09/10 08:23:19 yaztromo Exp $
+// $Id: AbstractInstaller.java,v 1.6 2003/09/13 19:08:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -33,7 +33,7 @@ import org.jSyncManager.API.Protocol.NotConnectedException;
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.5 $
+  * @version $Revision: 1.6 $
   */
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email_Base.java,v 1.17 2003/09/15 12:05:08 dingodave Exp $
+// $Id: Email_Base.java,v 1.18 2003/09/23 02:45:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
   * @see org.jSyncManager.Conduit.Email.SmtpMail
   * @see org.jSyncManager.Conduit.Email.PopMail
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/09/15 12:05:08 $
-  * @version $Revision: 1.17 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/23 02:45:31 $
+  * @version $Revision: 1.18 $
   */
 public class Email_Base extends MailRecord implements java.io.Serializable {
    private transient java.lang.String name = null;

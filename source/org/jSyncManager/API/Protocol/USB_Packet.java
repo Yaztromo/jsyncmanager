@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB_Packet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: USB_Packet.java,v 1.6 2003/04/24 05:12:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** USB_Packet class.
   * This class holds a USB packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
-  * @version $Revision: 1.5 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/24 05:12:24 $.
+  * @version $Revision: 1.6 $
   */
 
 public class USB_Packet implements Serializable {

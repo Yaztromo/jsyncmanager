@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpAuthenticator.java,v 1.5 2003/09/15 12:05:09 dingodave Exp $
+// $Id: SmtpAuthenticator.java,v 1.6 2003/09/23 02:45:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -29,8 +29,8 @@ package org.jSyncManager.Conduit.Email;
 
 /** A class to authenticate the SMTP user.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/23 02:45:31 $.
+  * @version $Revision: 1.6 $
   */
 public class SmtpAuthenticator extends javax.mail.Authenticator {
    private String user = null;

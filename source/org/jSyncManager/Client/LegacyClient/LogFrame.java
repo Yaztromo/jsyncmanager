@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogFrame.java,v 1.5 2003/06/18 05:32:16 dingodave Exp $
+// $Id: LogFrame.java,v 1.6 2003/06/26 02:28:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -30,8 +30,8 @@ import java.util.ResourceBundle;
 /**
   * A frame for displaying and handling the logging of status and debugging information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:28:43 $.
+  * @version $Revision: 1.6 $
   * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
   * It is provided here as completely unsupported code, so please use at your own risk!
   */

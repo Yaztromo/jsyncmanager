@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ImagePanel.java,v 1.4 2003/09/10 00:18:15 yaztromo Exp $
+// $Id: ImagePanel.java,v 1.5 2003/09/13 19:08:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -34,7 +34,7 @@ import javax.swing.*;
 /** This class provides a Panel which can paint an Image object inside itself.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
 
 class ImagePanel extends JPanel {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPBlock.java,v 1.8 2003/07/15 21:27:10 yaztromo Exp $
+// $Id: DLPBlock.java,v 1.9 2003/07/21 20:41:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
   * This class stores a data block.  This is typically used in 
   * Palm databases to store the application block and the sort block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/21 20:41:19 $.
+  * @version $Revision: 1.9 $
   */
 
 public class DLPBlock implements Serializable {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransportInterface.java,v 1.5 2003/08/03 22:59:51 yaztromo Exp $
+// $Id: USBTransportInterface.java,v 1.6 2003/08/12 06:32:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -33,8 +33,8 @@ package org.jSyncManager.API.Transport;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $ on $Date: 2003/08/03 22:59:51 $.
- * @version $Revision: 1.5 $
+ * @author Last modified by: $Author: yaztromo $ on $Date: 2003/08/12 06:32:31 $.
+ * @version $Revision: 1.6 $
  */
 
 public abstract class USBTransportInterface extends SLPTransportInterface {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadAppBlock.java,v 1.5 2003/05/14 03:24:24 yaztromo Exp $
+// $Id: NotepadAppBlock.java,v 1.6 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,7 +35,7 @@ import java.util.*;
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by $Author: yaztromo $.
-  * @version $Revision: 1.5 $
+  * @version $Revision: 1.6 $
   */
 
 public class NotepadAppBlock extends DLPBlock {

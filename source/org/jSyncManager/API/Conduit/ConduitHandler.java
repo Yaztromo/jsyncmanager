@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.16 2003/09/10 08:23:19 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.17 2003/09/13 19:08:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
- * @version $Revision: 1.16 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:27 $.
+ * @version $Revision: 1.17 $
  */
 
 public final class ConduitHandler {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 1.4 2003/04/23 03:20:18 yaztromo Exp $
+// $Id: USB.java,v 1.5 2003/06/18 05:32:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Transport.*;
   * This class handles the sending and receiving of USB packets to and from the connected
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @author Last modified by: $Author: dingodave $.
+  * @version $Revision: 1.5 $
   */
 
 public class USB implements CMPDLPTransferInterface {

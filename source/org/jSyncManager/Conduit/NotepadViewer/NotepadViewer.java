@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewer.java,v 1.10 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: NotepadViewer.java,v 1.11 2003/09/13 19:08:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -42,7 +42,7 @@ import java.awt.image.*;
   * in a standard graphic format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.10 $
+  * @version $Revision: 1.11 $
   */
 
 public final class NotepadViewer extends AbstractConduit {

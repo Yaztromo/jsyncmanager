@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPAppPreference.java,v 1.8 2003/05/02 03:28:41 yaztromo Exp $
+// $Id: DLPAppPreference.java,v 1.9 2003/05/14 03:51:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 /** A class to hold a handheld application preference.
   * This class stores application preference data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/02 03:28:41 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
+  * @version $Revision: 1.9 $
   */
   
 public class DLPAppPreference {

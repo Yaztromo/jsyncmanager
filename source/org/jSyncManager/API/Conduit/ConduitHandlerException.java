@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandlerException.java,v 1.5 2003/04/23 00:22:48 yaztromo Exp $
+// $Id: ConduitHandlerException.java,v 1.6 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
  * methods encounters a problem or failure.  The exeception which
  * causes the ConduitHandlerException is passed with this exception.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:48 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
+ * @version $Revision: 1.6 $
  */
 
 public class ConduitHandlerException extends Exception {

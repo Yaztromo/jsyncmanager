@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ImageSetPanel.java,v 1.8 2003/09/10 00:18:15 yaztromo Exp $
+// $Id: ImageSetPanel.java,v 1.9 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 
@@ -34,8 +34,8 @@ import javax.swing.*;
 /** The ImageSet Panel class.
   * This class is used to hold a set of images for display.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 00:18:15 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.9 $
   */
 public class ImageSetPanel extends javax.swing.JPanel {
    private JButton startSyncButton = null;
