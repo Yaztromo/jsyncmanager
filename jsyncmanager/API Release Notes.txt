@@ -1,9 +1,9 @@
-The jSyncManager API v3. ALPHA 02 -- RELEASE NOTES
+The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 ==================================================
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/03 10:21:06 $
+Date:  $Date: 2004/11/08 17:08:34 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -186,7 +186,7 @@ source repository, please visit:
 
          https://sourceforge.net/cvs/?group_id=63234
 
-This library's sources are tagged as follows:   JSYNCMAN_API_3-2_alpha_02
+This library's sources are tagged as follows:   JSYNCMAN_API_3-2_alpha_03
 
 
 2.6 -- Dependencies
