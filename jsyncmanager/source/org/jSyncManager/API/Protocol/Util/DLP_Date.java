@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: DLP_Date.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -58,6 +58,8 @@ public class DLP_Date implements Serializable {
    private byte second;
 
    private static final long serialVersionUID = -8361916771350447244L;
+
+   public static final long JAN1_1904_MS_FROM_EPOCH = -2082826800000L;
 
 // ==========================================================================
 
@@ -179,19 +181,15 @@ public Calendar convertToCalendar() {
   * @return the  number of seconds since Jan 1st, 1904 @ 0000.
   */
 public int convertToSeconds() {
-   long l;
+   long currentTime;
+   Calendar calendar;
 
-   try {
-      Calendar calendar = convertToCalendar();
-      long l1 = calendar.getTime().getTime();
-      long l3 = new GregorianCalendar(1904, 0, 1, 0, 0, 0).getTime().getTime();
-      return (int)(l1 - l3);
-   } catch(Exception ex) {
-      l = new GregorianCalendar().getTime().getTime();
-   }
+   if (year==0) return 0;
 
-   long l2 = new GregorianCalendar(1904, 0, 1, 0, 0, 0).getTime().getTime();
-   return (int)(l - l2);
+   calendar = convertToCalendar();
+   currentTime = calendar.getTime().getTime();
+
+   return (int)(((double)(currentTime - JAN1_1904_MS_FROM_EPOCH))/1000.0d);
 } // end-method
 
 // --------------------------------------------------------------------------
