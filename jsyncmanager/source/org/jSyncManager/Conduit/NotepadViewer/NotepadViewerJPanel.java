@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewerJPanel.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: NotepadViewerJPanel.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -34,10 +34,10 @@ import org.jSyncManager.API.Protocol.Util.StdApps.NotepadRecord;
 
 // ==========================================================================
 
-/** 
+/** This class provides the configuration GUI for the NotepadViewer jConduit.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.0001 $
+  * @version $Revision: 3.2 $
   */
 final class NotepadViewerJPanel extends JPanel implements ActionListener {
    private ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Conduit.Resources.Text.NotepadViewerConduitResources");

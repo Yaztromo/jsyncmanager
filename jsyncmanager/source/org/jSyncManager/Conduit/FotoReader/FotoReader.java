@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: FotoReader.java,v 1.1 2003/12/23 05:47:59 yaztromo Exp $
+// $Id: FotoReader.java,v 1.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.FotoReader;
@@ -35,11 +35,13 @@ import java.io.*;
 
 // ==========================================================================
 
-/** 
-  *
+/** A jConduit for reading and saving images taken by the handhelds camera.
+  * This jConduit works with the Photo app built into some handhelds such as
+  * the Zire 71.  It will read each photograph present, decode it, and then save it to
+  * local storage for viewing and/or manipulation in the users favorite program.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/23 05:47:59 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 1.2 $
   */
 
 public class FotoReader extends AbstractConduit {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Installer.java,v 3.2 2004/07/07 05:05:52 yaztromo Exp $
+// $Id: Installer.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
@@ -42,8 +42,8 @@ import javax.swing.filechooser.FileFilter;
  * This jConduit allows the user to install PRC and PDB files from
  * either a local or network filesystem, or via a specified URL.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/07 05:05:52 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+ * @version $Revision: 3.3 $
  */
 
 public final class Installer extends AbstractInstaller implements ActionListener {
@@ -323,6 +323,7 @@ public final class Installer extends AbstractInstaller implements ActionListener
      */
    protected void clearDatabaseList() {
       dbList.removeAllElements();
+      dlm.clear();
    } // end-method
     
 // --------------------------------------------------------------------------
