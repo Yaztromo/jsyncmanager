@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.5 2003/01/06 04:15:19 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.6 2003/01/08 21:32:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -41,8 +41,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 04:15:19 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/08 21:32:24 $.
+  * @version $Revision: 1.6 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -114,7 +114,7 @@ public ComSelectDialog(Frame owner) throws Exception {
    do {
       last=props.getProperty("jsyncman.transport."+i);
       if (last==null) break;
-      values.add(last);
+      values.addElement(last);
       i++;
    } while (true); /* enddo */
 
@@ -130,7 +130,7 @@ public ComSelectDialog(Frame owner) throws Exception {
    for (int j=0;j<i;j++) {
       try {
          c=Class.forName("org.jSyncManager.Transport."+values.elementAt(j));
-         v1.add(c.newInstance());
+         v1.addElement(c.newInstance());
       } /* endtry */
       catch (Throwable t) {
          // Argh.  The user has a transport in their properties file that doesn't actually exist.
@@ -185,7 +185,7 @@ public void actionPerformed(ActionEvent e) {
    if ((JButton)e.getSource()==closeButton) {
       try {
          getSelectedTransport().initialize();
-         hide();
+         setVisible(false);
       } /* endtry */
       catch (Throwable t) {
          DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(resources.getString("comselect.transportiniterrortitle"));

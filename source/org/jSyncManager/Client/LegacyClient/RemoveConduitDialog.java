@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RemoveConduitDialog.java,v 1.1.1.1 2002/11/27 17:28:36 yaztromo Exp $
+// $Id: RemoveConduitDialog.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A simple dialog to allow the user to select a jConduit for removal.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:36 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.2 $
   */
 
 public class RemoveConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -253,14 +253,13 @@ public void setConduitVector(java.util.Vector vector) {
 	conduits=vector;
 }
 /** Displays the dialog.
- * This method overrides show() in java.awt.Component.
  */
 
-public void show() {
+public void showMe() {
 	if(conduits.size() == 0) return;
 	getConduitChoice().removeAll();
 	for(int i = 0; i < conduits.size(); i++) getConduitChoice().addItem(((AbstractConduit)conduits.elementAt(i)).getConduitName());
-	super.show();
+	super.setVisible(true);
 }
 /** Method to handle events for the WindowListener interface. 
   * @param windowevent java.awt.event.WindowEvent.

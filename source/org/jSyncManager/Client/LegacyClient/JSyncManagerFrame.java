@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.2 2002/12/29 23:37:12 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/29 23:37:12 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.3 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -197,7 +197,7 @@ public void actionPerformed(ActionEvent actionevent) {
 	if(actionevent.getSource() == getExtractDatabasesMenuItem()) {
 		if(dbsd==null) dbsd=new DBSetSelectDialog(this);
 		dbsd.setLabelRes("dbLoader_Expand");
-		dbsd.show();
+		dbsd.showMe();
 		return;
 	}
 
@@ -285,7 +285,7 @@ private void connEtoM10(ActionEvent actionevent) {
 }
 private void connEtoM11(ActionEvent actionevent) {
 	try {
-		getRemoveConduit().show();
+		getRemoveConduit().showMe();
 	} catch(Throwable throwable) {
 		handleException(throwable);
 	}
@@ -344,7 +344,7 @@ private void connEtoM8(ItemEvent itemevent) {
 	if(!getRestoreMenuItem().getState()) return;
 	getRestoreMenuItem().setState(false);
 	if(dbsd2==null) dbsd2=new DBSetSelectDialog(this);
-	dbsd2.show();
+	dbsd2.showMe();
 }
 private void connEtoM9(ItemEvent itemevent) {
 	try {

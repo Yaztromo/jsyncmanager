@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.1 2003/01/08 21:15:39 yaztromo Exp $
+// $Id: TextDump.java,v 1.2 2003/01/08 23:14:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.1 $
+ * @version $Revision: 1.2 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -245,7 +245,7 @@ public class TextDump extends AbstractConduit {
             pw.close();
             sw.close();
         } /* endtry */
-        catch (IOException e) {
+        catch (Exception e) {
             // Ignore.
         } /* endcatch */
     } // end-method

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.2 2002/12/17 07:55:02 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -41,8 +41,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/17 07:55:02 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.3 $
   */
 
 // ==========================================================================
@@ -154,11 +154,12 @@ public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws No
 		conduithandler.postToLog("DefaultConduit> Caught exception at end of 1: "+e.toString());
       e.printStackTrace(pw);
       conduithandler.postToLog(sw.toString());
+
       try {
          pw.close();
          sw.close();
       } /* endtry */
-      catch (IOException e1) {
+      catch (Exception e1) {
          // Do nothing
       } /* endcatch */
 	}

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.6 2003/01/08 21:32:26 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.7 2003/01/09 22:30:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/08 21:32:26 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/09 22:30:41 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -180,7 +180,7 @@ private static Vector getPortNames() {
 	}
 	
 	while(enumeration.hasMoreElements()) {
-		v.add(((CommPortIdentifier)enumeration.nextElement()).getName());
+		v.addElement(((CommPortIdentifier)enumeration.nextElement()).getName());
 	}
 
 	return v;
@@ -311,10 +311,10 @@ protected JPanel constructConfigPanel() {
    initStringField = new JTextField(DEFAULT_INIT_STRING);
 
    Vector v=new Vector();
-   v.add("9600");
-   v.add("19200");
-   v.add("57600");
-   v.add("115200");
+   v.addElement("9600");
+   v.addElement("19200");
+   v.addElement("57600");
+   v.addElement("115200");
 
    comSelectBox = new JComboBox(getPortNames());
    speedSelectBox = new JComboBox(v);

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
+// $Id: Installer.java,v 1.1 2003/01/08 21:15:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
@@ -44,8 +44,8 @@ import javax.swing.filechooser.FileFilter;
   * This jConduit allows the user to install PRC and PDB files from
   * either a local or network filesystem, or via a specified URL.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/08 21:15:39 $.
+  * @version $Revision: 1.1 $
   */
 
 // ==========================================================================
@@ -75,7 +75,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
       } // end-method
 
       public String getDescription() {
-         return getConduitResourceBundle().getString("installer.chooser.description");
+         return getChooserDescription();
       } // end-method
    } // end-class
 
@@ -214,7 +214,7 @@ public void actionPerformed(ActionEvent e) {
 
    if (source==addFromURL) {
       // Bring up the add from URL input dialog.
-      getLoadFromURLDialog().show();
+      getLoadFromURLDialog().setVisible(true);
       return;
    } /* endif */
 
@@ -238,14 +238,14 @@ public void actionPerformed(ActionEvent e) {
          // We get here if the entry field has no text, if the URL is invalid, or if any errors occur.
       } finally {
          // Hide the dialog
-         getLoadFromURLDialog().hide();
+         getLoadFromURLDialog().setVisible(false);
       } /* endcatch */
       return;
    } /* endif */
 
    if (source==urlCancelButton) {
       // User hit "Ok" on the URL selection dialog.
-      getLoadFromURLDialog().hide();
+      getLoadFromURLDialog().setVisible(false);
       return;
    } /* endif */
 
@@ -361,6 +361,18 @@ protected DLPDatabase[] getDatabaseList() {
       dbArray[i]=(DLPDatabase)dbList.elementAt(i);
    } /* endfor */
    return dbArray;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Gets the description for the file chooser dialog.
+  * This is here to satisfy those compiling under Java 1.1, as the previous
+  * direct retreival of this in the inner class confused the 1.1 Java compiler.
+  * @return the title to use for the file chooser dialog.
+  */
+
+private String getChooserDescription() {
+   return getConduitResourceBundle().getString("installer.chooser.description");
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.6 2003/01/08 21:32:24 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.7 2003/01/09 22:30:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/08 21:32:24 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/09 22:30:38 $.
+  * @version $Revision: 1.7 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -268,10 +268,10 @@ protected JPanel constructConfigPanel() {
    JLabel comSpeedLabel = new JLabel(resBundle.getString("transport.commapi.speedlabel"));
 
    Vector v=new Vector();
-   v.add("9600");
-   v.add("19200");
-   v.add("57600");
-   v.add("115200");
+   v.addElement("9600");
+   v.addElement("19200");
+   v.addElement("57600");
+   v.addElement("115200");
 
    comSelectBox = new JComboBox(getPortNames());
    speedSelectBox = new JComboBox(v);
