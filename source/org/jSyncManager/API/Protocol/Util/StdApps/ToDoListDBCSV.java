@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBCSV.java,v 1.5 2003/05/02 18:32:46 dingodave Exp $
+// $Id: ToDoListDBCSV.java,v 1.6 2003/05/08 04:34:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -42,12 +42,12 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:46 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
+ * @version $Revision: 1.6 $
  */
 public class ToDoListDBCSV extends DLPRecordCSV {
     /** org.w3c.dom.Document document */
-    public static String XMLNAME = "jSyncManagerToDoListDB";
+    public static String CSVNAME = "jSyncManagerToDoListDB";
     public transient ToDoListRecord record = null;
     
     /** Type list for a row for this database record type */
