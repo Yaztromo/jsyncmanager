@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: OS2USBTransport.java,v 1.1 2003/10/31 05:26:25 yaztromo Exp $
+// $Id: OS2USBTransport.java,v 1.2 2003/11/11 12:01:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -36,8 +36,8 @@ import java.awt.GridLayout;
 /** OS/2 USB Transport.
   * This class provides the transport code for OS/2 USB port access.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:26:25 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/11 12:01:30 $.
+  * @version $Revision: 1.2 $
   */
 
 public final class OS2USBTransport extends USBTransportInterface implements OS2USBListenerInterface {
@@ -144,6 +144,18 @@ public byte readByte() {
 
 public void writeBytes(byte data[]) {
    if (!isConnected()) return;
+   System.out.println("OS2USB> Attempting to write "+data.length+" bytes...");
+
+   synchronized(this) {
+      try {
+         System.out.println("OS2USB> Waiting for 0.256 seconds...");
+         wait(512);
+         System.out.println("OS2USB> Wait complete.");
+      } /* endtry */
+      catch (InterruptedException e) {
+         // Blah
+      } /* endcatch */
+   } // end-synchronized
    usbHandler.writeBytes(data);
 } // end-method
 
@@ -266,8 +278,9 @@ public void usbDeviceAdded(int vendorID, int product) {
          if (isKnownPDA(vendorID, product)) {
             System.out.println("USBTrans> Found a known device!!!");
             usbHandler.open(vendorID, product);
-            BufferedInputStream bis = new BufferedInputStream(usbHandler.getInputStream());
-            dis = new DataInputStream(bis);
+            //BufferedInputStream bis = new BufferedInputStream(usbHandler.getInputStream());
+            //dis = new DataInputStream(bis);
+            dis = new DataInputStream(usbHandler.getInputStream());
 
             // Notify the readByte method to wake up.
             synchronized(this) {

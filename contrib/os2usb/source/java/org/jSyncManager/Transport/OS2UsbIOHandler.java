@@ -46,7 +46,9 @@ class OS2UsbIOHandler {
 
    private class UsbInputStream extends InputStream {
       public int read() {
-         return readByte();
+         int b = readByte();
+         System.out.println("UsbInputStream> Read byte "+b);
+         return b;
       }
    };
 

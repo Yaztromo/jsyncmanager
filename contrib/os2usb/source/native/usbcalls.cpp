@@ -795,7 +795,8 @@ APIRET APIENTRY UsbBulkWrite( USBHANDLE Handle,
       break;
 
     // Adjust count and source pointer
-    ulNumBytes -= ulDataLen;
+    if (ulDataLen<ulNumBytes)  ulNumBytes -= ulDataLen;
+    else ulNumBytes=0;
     pData      += ulDataLen;
   } while (ulNumBytes>0);
 

@@ -2,7 +2,7 @@
 // The jSyncManager Project -- Source File.
 // Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
-// $Id: jsync_usb_native.c,v 1.2 2003/11/11 12:01:30 yaztromo Exp $
+// $Id: jsync_usb_native.c,v 1.3 2003/11/12 06:18:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 #define INCL_DOSERRORS
@@ -212,10 +212,10 @@ DeviceListPtr getUnflaggedFromList(void) {
 
    while (curr!=NULL) {
       if ((*curr).flag==FALSE) {
-         printf("USBJNI> Found removed device: %x, %x\n", (*curr).vendorID, (*curr).deviceID);
+         //printf("USBJNI> Found removed device: %x, %x\n", (*curr).vendorID, (*curr).deviceID);
          return curr;
       } else {
-         printf("USBJNI> Found un-removed device: %x, %x\n", (*curr).vendorID, (*curr).deviceID);
+         //printf("USBJNI> Found un-removed device: %x, %x\n", (*curr).vendorID, (*curr).deviceID);
       }
       curr = (*curr).next;
    } /* endwhile */
@@ -236,7 +236,7 @@ void alertListenersToAddition(USHORT vendorID, USHORT deviceID, EventThreadParam
    printf("USBJNI> Alerting Java to the attachment of device with VID = %x, DID = %x\n", vendorID, deviceID);
 
    if (vmPtr == NULL) printf("USBJNI> VM ptr is null!!!\n");
-   else printf("USBJNI> VM ptr is not null.\n");
+   //else printf("USBJNI> VM ptr is not null.\n");
 
    rc = (*vmPtr)->AttachCurrentThread(vmPtr, (void**)&env, NULL);
    if (rc!=0) {
@@ -244,7 +244,7 @@ void alertListenersToAddition(USHORT vendorID, USHORT deviceID, EventThreadParam
       return;
    } /* endif */
 
-   printf("USBJNI> Attached current thread!\n");
+   //printf("USBJNI> Attached current thread!\n");
 
    cls = (*env)->FindClass(env, "org/jSyncManager/Transport/OS2UsbIOHandler");
    if (cls==0) {
@@ -258,13 +258,13 @@ void alertListenersToAddition(USHORT vendorID, USHORT deviceID, EventThreadParam
       return;
    } /* endif */
 
-   printf("USBJNI> Got method ID!\n");
+   //printf("USBJNI> Got method ID!\n");
 
-   printf("USBJNI> Calling method...\n");
+   //printf("USBJNI> Calling method...\n");
 
    (*env)->CallVoidMethod(env, (*params).obj, methodID, (jint)vendorID, (jint)deviceID);
 
-   printf("done!\n");
+   //printf("done!\n");
 
 } // end-function
 
@@ -288,7 +288,7 @@ void alertListenersToRemoval(USHORT vendorID, USHORT deviceID, EventThreadParams
       return;
    } /* endif */
 
-   printf("USBJNI> Attached current thread!\n");
+   //printf("USBJNI> Attached current thread!\n");
 
    cls = (*env)->FindClass(env, "org/jSyncManager/Transport/OS2UsbIOHandler");
    if (cls==0) {
@@ -302,13 +302,13 @@ void alertListenersToRemoval(USHORT vendorID, USHORT deviceID, EventThreadParams
       return;
    } /* endif */
 
-   printf("USBJNI> Got method ID!\n");
+   //printf("USBJNI> Got method ID!\n");
 
-   printf("USBJNI> Calling method...\n");
+   //printf("USBJNI> Calling method...\n");
 
    (*env)->CallVoidMethod(env, (*params).obj, methodID, (jint)vendorID, (jint)deviceID);
 
-   printf("done!\n");
+   //printf("done!\n");
 
 } // end-function
 
@@ -498,7 +498,7 @@ JNIEXPORT jint JNICALL Java_org_jSyncManager_Transport_OS2UsbIOHandler_readByte
    ret = inputBuffer[nextByteInBuffer++];
    --bytesInBuffer;
 
-   printf("USBJNI> Read byte: %x\n", ret);
+   //printf("USBJNI> Read byte: %x\n", ret);
    
    return (jint)ret;
 } // end-function
@@ -514,26 +514,28 @@ JNIEXPORT void JNICALL Java_org_jSyncManager_Transport_OS2UsbIOHandler_writeByte
   (JNIEnv *env, jobject obj, jbyteArray data, jint usbHandle) {
    USBHANDLE hnd = (USBHANDLE)usbHandle;
    APIRET rc;
-   jsize numBytes = (*env)->GetArrayLength(env, data);
-   jbyte* dataBytes = (*env)->GetByteArrayElements(env, data, NULL);
    UCHAR* writableBytes;
    UINT numBytes2;
+   UINT USB_BUF_SIZE = 4096;
+   jsize numBytes = (*env)->GetArrayLength(env, data);
+   jbyte* dataBytes = (*env)->GetByteArrayElements(env, data, NULL);
 
    printf("USBJNI> Attempting to write %d bytes...\n", numBytes);
 
-   //if (numBytes%64==0) numBytes2=numBytes;
-   //else numBytes2=(((numBytes/64)+1)*64);
+   if (numBytes==0) return;
 
-   numBytes2 = 4096;
+   if (numBytes%64==0) numBytes2=numBytes;
+   else numBytes2=((numBytes/64)+1)*64;
 
-   writableBytes=malloc(numBytes2);
-   memset(writableBytes, 0, numBytes2);
+   writableBytes=malloc(USB_BUF_SIZE);
+   memset(writableBytes, 0, USB_BUF_SIZE);
    memcpy(writableBytes, dataBytes, numBytes);
 
    rc = UsbBulkWrite(hnd, 0x02, 0x00, numBytes2, writableBytes, 0);
    if (rc!=0) printf("USBJNI> Bulk write failed with RC = %d\n", rc);
 
    (*env)->ReleaseByteArrayElements(env, data, dataBytes, JNI_ABORT);
+   free(writableBytes);
 } // end-function
 
 // --------------------------------------------------------------------------
