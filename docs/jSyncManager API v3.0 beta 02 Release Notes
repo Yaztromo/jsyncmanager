@@ -177,6 +177,14 @@ some which are optional depending on what type of code you're developing.
          -- http://jusb.sourceforge.net
          -- Required for access to USB based handheld docks.
 
+      - Java Mail API
+         -- http://java.sun.com/products/javamail/
+         -- Required for the Email jConduit.
+
+      - JavaBeans Activation Framework (JAF)
+         -- http://java.sun.com/beans/glasgow/jaf.html
+         -- Required for the Email jConduit.
+
 
 A.0 -- APPENDICES
 =================
