@@ -20,12 +20,11 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.16 2003/03/21 17:11:13 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.17 2003/03/21 17:19:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
-import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Tools.*;
 
@@ -33,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:11:13 $.
-  * @version $Revision: 1.16 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:19:00 $.
+  * @version $Revision: 1.17 $
   */
 
 public class AddressRecord extends DLPRecord {
@@ -86,13 +85,13 @@ public class AddressRecord extends DLPRecord {
 	public static final int SURNAME_FLAG	=	0x00000001;
 
 	// Phone field label entry values
-	public static final int WORK_LABEL		=	0;
-	public static final int HOME_LABEL		=	1;
+	public static final int WORK_LABEL	=	0;
+	public static final int HOME_LABEL	=	1;
 	public static final int FAX_LABEL		=	2;
-	public static final int OTHER_LABEL		=	3;
-	public static final int EMAIL_LABEL		=	4;
+	public static final int OTHER_LABEL	=	3;
+	public static final int EMAIL_LABEL	=	4;
 	public static final int MAIN_LABEL		=	5;
-	public static final int PAGER_LABEL		=	6;
+	public static final int PAGER_LABEL	=	6;
 	public static final int MOBILE_LABEL	=	7;
 
 // ==========================================================================
@@ -131,6 +130,22 @@ public boolean checkFlags(int flags) {
 	return (contentFlags&flags) > 0;
 } //end-method
 
+/**
+ * sets or resets the given flags in contentFlags depending on value. 
+ * If value == true, all flags are set to 1 (true) in contentFlags, otherwise 
+ * they are are set to 0 (false).
+ *    
+ * @param flags the flags which should be set / reset
+ * @param value true -> set, false -> reset.
+ */
+public void setFlags(int flags, boolean value) {
+	if (value) { 
+		contentFlags |= flags;
+	} else {
+		contentFlags &= ~flags;
+	}
+}
+
 // --------------------------------------------------------------------------
 
 protected synchronized void generateData() {
@@ -163,10 +178,9 @@ protected synchronized void generateData() {
 	
 	// Next, add in the two bitmapped fields
 	data[i++]=0;
-	data[i++]=0;
-	data[i++]=(byte)(displayForList*0x0100+phoneFieldOrders[4]);
-	data[i++]=(byte)(phoneFieldOrders[3]*0x0100+phoneFieldOrders[2]);
-	data[i++]=(byte)(phoneFieldOrders[1]*0x0100+phoneFieldOrders[0]);
+	data[i++]=(byte)(displayForList*0x010+phoneFieldOrders[4]);
+	data[i++]=(byte)(phoneFieldOrders[3]*0x010+phoneFieldOrders[2]);
+	data[i++]=(byte)(phoneFieldOrders[1]*0x010+phoneFieldOrders[0]);
 
 	data[i++]=(byte)((contentFlags&0xFF000000)/0x01000000);
 	data[i++]=(byte)((contentFlags&0x00FF0000)/0x00010000);
@@ -403,7 +417,7 @@ public int[] getPhoneFields() {
  * @param i int
  */
 public int getPhoneField(int i) {
-	return phoneFieldOrders[i%5];
+	return phoneFieldOrders[i%MAX_PHONES];
 } //end-method
 
 // --------------------------------------------------------------------------
@@ -415,9 +429,9 @@ public int getPhoneField(int i) {
  */
 public String getPhoneFieldTitle(int fieldID) {
 	switch(fieldID % MAX_PHONELABELS) {
-		case 0:		return resJSyncManResources.getString("Work_Phone"); //$NON-NLS-1$
+		case 0:	return resJSyncManResources.getString("Work_Phone"); //$NON-NLS-1$
 		case 1: 	return resJSyncManResources.getString("Home_Phone"); //$NON-NLS-1$
-		case 2:		return resJSyncManResources.getString("Fax"); //$NON-NLS-1$
+		case 2:	return resJSyncManResources.getString("Fax"); //$NON-NLS-1$
 		case 3: 	return resJSyncManResources.getString("Other"); //$NON-NLS-1$
 		case 4: 	return resJSyncManResources.getString("E-Mail"); //$NON-NLS-1$
 		case 5: 	return resJSyncManResources.getString("Main_Phone"); //$NON-NLS-1$
@@ -747,8 +761,7 @@ protected void parseFields() {
  * @param newValue java.lang.String
  */
 public void setAddress(String newValue) {
-	if (!checkFlags(ADDRESS_FLAG) & newValue!=null) contentFlags|=ADDRESS_FLAG;
-	if (newValue==null & checkFlags(ADDRESS_FLAG)) contentFlags^=ADDRESS_FLAG;
+	setFlags(ADDRESS_FLAG, newValue!=null);
 	this.address = newValue;
 } //end-method
 
@@ -759,8 +772,7 @@ public void setAddress(String newValue) {
  * @param newValue java.lang.String
  */
 public void setCity(String newValue) {
-	if (!checkFlags(CITY_FLAG) & newValue!=null) contentFlags|=CITY_FLAG;
-	if (newValue==null & checkFlags(CITY_FLAG)) contentFlags^=CITY_FLAG;
+	setFlags(CITY_FLAG, newValue!=null);
 	this.city = newValue;
 } //end-method
 
@@ -771,8 +783,7 @@ public void setCity(String newValue) {
  * @param newValue java.lang.String
  */
 public void setCompany(String newValue) {
-	if (!checkFlags(COMPANY_FLAG) & newValue!=null) contentFlags|=COMPANY_FLAG;
-	if (newValue==null & checkFlags(COMPANY_FLAG)) contentFlags^=COMPANY_FLAG;
+	setFlags(COMPANY_FLAG, newValue!=null);
 	this.company = newValue;
 } //end-method
 
@@ -783,8 +794,7 @@ public void setCompany(String newValue) {
  * @param newValue java.lang.String
  */
 public void setCountry(String newValue) {
-	if (!checkFlags(COUNTRY_FLAG) & newValue!=null) contentFlags|=COUNTRY_FLAG;
-	if (newValue==null & checkFlags(COUNTRY_FLAG)) contentFlags^=COUNTRY_FLAG;
+	setFlags(COUNTRY_FLAG, newValue!=null);
 	this.country = newValue;
 } //end-method
 
@@ -793,6 +803,7 @@ public void setCountry(String newValue) {
 /**
  * This method was created in VisualAge.
  * @param newValue java.lang.String[]
+ * TODO: set flags
  */
 public void setCustomFields(java.lang.String newValue[]) {
     customFields = newValue;
@@ -804,23 +815,22 @@ public void setCustomFields(java.lang.String newValue[]) {
  * This method was created getCustomFin VisualAge.
  * @param newValue java.lang.String[]
  */
-public void setCustomField(java.lang.String newValue, int i) {
+public void setCustomField(java.lang.String newValue, int num) {
+	if (num < 0 || num > MAX_CUSTOMFIELDS) return;
 	int FLAG;
 
-	switch (i) {
-		case 1:		FLAG=CUSTOM1_FLAG;
+	switch (num) {
+		case 0:		FLAG=CUSTOM1_FLAG;
 					break;
-		case 2:		FLAG=CUSTOM2_FLAG;
+		case 1:		FLAG=CUSTOM2_FLAG;
 					break;
-		case 3:		FLAG=CUSTOM3_FLAG;
+		case 2:		FLAG=CUSTOM3_FLAG;
 					break;
-		default:	FLAG=CUSTOM4_FLAG;
+		default:		FLAG=CUSTOM4_FLAG;
 	}
 				
-	
-	if (!checkFlags(FLAG) & newValue!=null) contentFlags|=FLAG;
-	if (newValue==null & checkFlags(FLAG)) contentFlags^=FLAG;
-	this.customFields[(i-1) % MAX_CUSTOMFIELDS] = newValue;
+	setFlags(FLAG, newValue!=null);
+	this.customFields[num % MAX_CUSTOMFIELDS] = newValue;
 } //end-method
 
 // --------------------------------------------------------------------------
@@ -840,8 +850,7 @@ public void setDisplayForList(int newValue) {
  * @param newValue java.lang.String
  */
 public void setGivenName(String newValue) {
-	if (!checkFlags(GIVENNAME_FLAG) & newValue!=null) contentFlags|=GIVENNAME_FLAG;
-	if (newValue==null & checkFlags(GIVENNAME_FLAG)) contentFlags^=GIVENNAME_FLAG;
+	setFlags(GIVENNAME_FLAG, newValue!=null);
 	this.givenName = newValue;
 } //end-method
 
@@ -852,8 +861,7 @@ public void setGivenName(String newValue) {
  * @param newValue java.lang.String
  */
 public void setNote(String newValue) {
-	if (!checkFlags(NOTE_FLAG) & newValue!=null) contentFlags|=NOTE_FLAG;
-	if (newValue==null & checkFlags(NOTE_FLAG)) contentFlags^=NOTE_FLAG;
+	setFlags(NOTE_FLAG, newValue!=null);
 	this.note = newValue;
 } //end-method
 
@@ -870,29 +878,27 @@ public void setPhoneFields(int tmpOrders[]) {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
- * @param num int
- * @param type int
+ * sets the type of a phone
+ * @param num which phone entry
+ * @param newValue the new type for the given phone entry 
+ * @deprecated use setPhoneType (changed parameter sequence matching  
+ * setPhone to avoid confusion)
  */
 public void setPhoneField(int num, int newValue) {
-	if (num<0 | num > 5) return;
-	int FLAG;
+	if (num < 0 || num > MAX_PHONES) return;
+	phoneFieldOrders[num % MAX_PHONES]=newValue;
+}
 
-	switch (num) {
-		case 1:		FLAG=PHONE1_FLAG;
-					break;
-		case 2:		FLAG=PHONE2_FLAG;
-					break;
-		case 3:		FLAG=PHONE3_FLAG;
-					break;
-		case 4:		FLAG=PHONE4_FLAG;
-					break;
-		default:	FLAG=PHONE5_FLAG;
-	}
-				
-	
-	if (!checkFlags(FLAG)) contentFlags|=FLAG;
-	phoneFieldOrders[num%5]=newValue;
+//--------------------------------------------------------------------------
+
+/**
+ * sets the type of a phone
+ * @param newValue the new type for the given phone entry 
+ * @param num which phone entry
+ */
+public void setPhoneType(int newValue, int num) {
+	if (num < 0 || num > MAX_PHONES) return;
+	phoneFieldOrders[num % MAX_PHONES]=newValue;
 }
 
 // --------------------------------------------------------------------------
@@ -900,6 +906,7 @@ public void setPhoneField(int num, int newValue) {
 /**
  * This method was created in VisualAge.
  * @param newValue java.lang.String[]
+ * TODO: set flags
  */
 public void setPhones(java.lang.String newValue[]) {
     this.phones = newValue;
@@ -911,8 +918,24 @@ public void setPhones(java.lang.String newValue[]) {
  * This method was created in VisualAge.
  * @param newValue java.lang.String[]
  */
-public void setPhone(java.lang.String newValue, int i) {
-	this.phones[i] = newValue;
+public void setPhone(java.lang.String newValue, int num) {
+    if (num<0 || num > MAX_PHONES) return;
+    int FLAG;
+
+    switch (num) {
+        case 0:     FLAG=PHONE1_FLAG;
+                    break;
+        case 1:     FLAG=PHONE2_FLAG;
+                    break;
+        case 2:     FLAG=PHONE3_FLAG;
+                    break;
+        case 3:     FLAG=PHONE4_FLAG;
+                    break;
+        default:    FLAG=PHONE5_FLAG;
+    }
+
+	setFlags(FLAG, newValue!=null);
+	this.phones[num % MAX_PHONES] = newValue;
 } //end-method
 
 // --------------------------------------------------------------------------
@@ -922,8 +945,7 @@ public void setPhone(java.lang.String newValue, int i) {
  * @param newValue java.lang.String
  */
 public void setPostalCode(String newValue) {
-	if (!checkFlags(POSTALCODE_FLAG) & newValue!=null) contentFlags|=POSTALCODE_FLAG;
-	if (newValue==null & checkFlags(POSTALCODE_FLAG)) contentFlags^=POSTALCODE_FLAG;
+	setFlags(POSTALCODE_FLAG, newValue!=null);
 	this.postalCode = newValue;
 } //end-method
 
@@ -934,8 +956,7 @@ public void setPostalCode(String newValue) {
  * @param newValue java.lang.String
  */
 public void setProvince(String newValue) {
-	if (!checkFlags(PROVINCE_FLAG) & newValue!=null) contentFlags|=PROVINCE_FLAG;
-	if (newValue==null & checkFlags(PROVINCE_FLAG)) contentFlags^=PROVINCE_FLAG;
+	setFlags(PROVINCE_FLAG, newValue!=null);
 	this.province = newValue;
 } //end-method
 
@@ -946,9 +967,7 @@ public void setProvince(String newValue) {
  * @param newValue java.lang.String
  */
 public void setState(String newValue) {
-	if (!checkFlags(PROVINCE_FLAG) & newValue!=null) contentFlags|=PROVINCE_FLAG;
-	if (newValue==null & checkFlags(PROVINCE_FLAG)) contentFlags^=PROVINCE_FLAG;
-	this.province = newValue;
+	setProvince(newValue);
 } //end-method
 
 // --------------------------------------------------------------------------
@@ -958,8 +977,7 @@ public void setState(String newValue) {
  * @param newValue java.lang.String
  */
 public void setSurname(String newValue) {
-	if (!checkFlags(SURNAME_FLAG) & newValue!=null) contentFlags|=SURNAME_FLAG;
-	if (newValue==null & checkFlags(SURNAME_FLAG)) contentFlags^=SURNAME_FLAG;
+	setFlags(SURNAME_FLAG, newValue!=null);
 	this.surname = newValue;
 } //end-method
 
@@ -970,8 +988,7 @@ public void setSurname(String newValue) {
  * @param newValue java.lang.String
  */
 public void setTitle(String newValue) {
-	if (!checkFlags(TITLE_FLAG) & newValue!=null) contentFlags|=TITLE_FLAG;
-	if (newValue==null & checkFlags(TITLE_FLAG)) contentFlags^=TITLE_FLAG;
+	setFlags(TITLE_FLAG, newValue!=null);
 	this.title = newValue;
 } //end-method
 
@@ -1037,7 +1054,7 @@ public String toString(AddressAppBlock appBlock) {
 			String temp=getPhoneFieldTitle(getPhoneField(i));
 			buf.append(temp+":");//$NON-NLS-1$
 			for (int j=temp.length();j<25;j++) buf.append(" ");//$NON-NLS-1$
-			buf.append(temp+getPhones(i)+"\n");//$NON-NLS-1$
+			buf.append(getPhones(i)+"\n");//$NON-NLS-1$
 		}
 	}
 	
