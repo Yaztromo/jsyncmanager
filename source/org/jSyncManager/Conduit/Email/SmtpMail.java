@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpMail.java,v 1.7 2003/07/08 23:11:59 dingodave Exp $
+// $Id: SmtpMail.java,v 1.8 2003/09/12 21:12:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -36,17 +36,29 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 
 // ==========================================================================
 
+/**
+ * Class to implement sending of email via SMTP.
+ */
 public class SmtpMail extends Email_Base {
    private static Session session = null;
    private static Transport transport = null;
 
 // ==========================================================================
 
+   /**
+    * Creates a new instance of SmtpMail.
+    */   
    public SmtpMail() {
    } // end-constructor
 
 // --------------------------------------------------------------------------
 
+   /**
+    * Creates a new instance of SmtpMail.
+    * @param base Email Base object.
+    * @throws NoSuchProviderException No such protocol provider.
+    * @throws MessagingException Messaging system exception.
+    */   
    public SmtpMail(Email_Base base) throws NoSuchProviderException, MessagingException {
       super(base);
       setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
@@ -56,6 +68,15 @@ public class SmtpMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Creates a new instance of SmtpMail with given DLPRecord type, and Email Base
+    * type.
+    * @param record MailRecord type.
+    * @param base Email base object.
+    * @throws NoSuchProviderException Unknown provider class.
+    * @throws MessagingException Email Messaging exception.
+    * @throws IOException IO Exception thrown when reading stream.
+    */   
    public SmtpMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException, IOException {
       super(record, base);
       setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
@@ -65,6 +86,17 @@ public class SmtpMail extends Email_Base {
     
 // ==========================================================================
 
+   /**
+    * Creates a Mime type message.
+    * @param smtp_host SMTP Host to connect to.
+    * @param from IP Address and/or email URL for source account.
+    * @param to IP Address and/or email URL for destination account.
+    * @param subject Subject line of email.
+    * @throws IOException Thrown when reading stream.
+    * @throws AddressException Thrown when URL email address is incorrect.
+    * @throws MessagingException Throw when a messaging error occurs.
+    * @return Returns MimeMessage type.
+    */   
    protected MimeMessage prepareHeader(String smtp_host, String from, String to, String subject) throws IOException, AddressException, MessagingException {
       MimeMessage msg = new MimeMessage(getSession());
         
@@ -82,6 +114,13 @@ public class SmtpMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Send email message through ConduitHandler
+    * @param handler Conduit Handler handle.
+    * @throws IOException Thrown if error in input stream.
+    * @throws AddressException URL Address not usable.
+    * @throws MessagingException Thrown if error occurs in messaging subsystem.
+    */   
    public void sendMail(ConduitHandler handler) throws IOException, AddressException, MessagingException {
       postToLog(handler, "Sending: [" + getSubject() + "]");
       MimeMessage msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
@@ -96,6 +135,14 @@ public class SmtpMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Sends a message with attachments.
+    * @param attach Vector of attachments in MimeBodyPart format.
+    * @param handler Conduit handler.
+    * @throws IOException Thrown in case of stream I/O error.
+    * @throws AddressException Thrown if URL Address is invalid.
+    * @throws MessagingException Thrown in case of Messaging error.
+    */   
    public void sendMailWithAttachments(Vector attach, ConduitHandler handler) throws IOException, AddressException, MessagingException {
       Message msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
 
@@ -129,6 +176,11 @@ public class SmtpMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Main (test) function.
+    * @param args No arguments necessary.
+    * @throws Exception Thrown exceptions from test case.
+    */   
    public static void main(String args[]) throws Exception {
       // create some properties and get the default Session
       MimeMessage message = new MimeMessage(session);
@@ -160,6 +212,11 @@ public class SmtpMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Compare to another SmtpMail object. Returns 1 if equal, 0 if not.
+    * @param obj SmtpMail object to compare this object against.
+    * @return 1 if equal to given object, 0 if not equal.
+    */   
    public boolean equals(SmtpMail obj) {
       if (obj instanceof SmtpMail &&
           this.getHost().equalsIgnoreCase(obj.getHost()) &&

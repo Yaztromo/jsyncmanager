@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PopMail.java,v 1.11 2003/07/08 23:11:59 dingodave Exp $
+// $Id: PopMail.java,v 1.12 2003/09/12 21:12:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -49,12 +49,24 @@ public class PopMail extends Email_Base {
 
 // ==========================================================================
 
+   /**
+    * Default constructor.
+    * @throws NoSuchProviderException Invalid or missing provider.
+    * @throws MessagingException Exception in messaging input/output.
+    */   
    public PopMail() throws NoSuchProviderException, MessagingException {
       setSession(Session.getDefaultInstance(getProps()));
    } // end-constructor
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Construct new PopMail object with given MailRecord and Email_Base types.
+    * @param record MailRecord of new PopMail object.
+    * @param base Email_Base of new PopMail instance.
+    * @throws NoSuchProviderException Invalid or missing provider.
+    * @throws MessagingException Exception in messaging.
+    */   
    public PopMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException {
       super(record, base);
       setStore(getSession().getStore("pop3"));
@@ -62,6 +74,12 @@ public class PopMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Construct new PopMail instance from given Email_Base type.
+    * @param base Email_Base type for base parameters and info.
+    * @throws NoSuchProviderException Invalid or missing provider.
+    * @throws MessagingException Exception in messaging.
+    */   
    public PopMail(Email_Base base) throws NoSuchProviderException, MessagingException {
       super(base);
       setStore(getSession().getStore("pop3"));
@@ -69,6 +87,14 @@ public class PopMail extends Email_Base {
     
 // ==========================================================================
 
+   /**
+    * Test scenario.
+    * Requires mail.jar, activation.jar.
+    * Usage: java -cp .;mail.jar;activation.jar PopMail <Hostname> <Port> <userid>
+    * <user password>
+    * @param args Parameters to PopMail instance:
+    * Hostname / Port / userid / user password.
+    */   
    public static void main(String args[]) {
       try {
          PopMail pop3 = new PopMail();
@@ -88,6 +114,14 @@ public class PopMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Fetch all currently pending messages.
+    * @param handler Conduit Handler for logging purposes.
+    * @throws NoSuchProviderException Invalid or missing provider.
+    * @throws MessagingException Exception in messaging.
+    * @throws IOException I/O exception in stream.
+    * @return Vector of Email_Base types for messages.
+    */   
    public Vector fetch(ConduitHandler handler) throws NoSuchProviderException, MessagingException, IOException {
       Message[] messages = null;
       store.connect(getHost(), getPort(), getUserid(), getPwd());
@@ -200,6 +234,11 @@ public class PopMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Check whether this PopMail instance is equal to the given instance.
+    * @param obj PopMail object to compare this to.
+    * @return True if equal to given PopMail object, false if not.
+    */   
    public boolean equals(PopMail obj) {
       boolean retValue = false;
         
@@ -237,9 +276,11 @@ public class PopMail extends Email_Base {
 
 // --------------------------------------------------------------------------
 
-   /** Getter for property store.
-     * @return Value of property store.
-     */
+   /**
+    * Getter for property store.
+    * @return Value of property store.
+    * @throws NoSuchProviderException Invalid or missing provider.
+    */
    public javax.mail.Store getStore() throws NoSuchProviderException {
       if (store == null) {
          setStore();
@@ -249,9 +290,11 @@ public class PopMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
-   /** Setter for property store.
-     * Gets store from session.
-     */
+   /**
+    * Setter for property store.
+    * Gets store from session.
+    * @throws NoSuchProviderException Invalid or missing provider.
+    */
    public void setStore() throws NoSuchProviderException {
       setStore(getSession().getStore("pop3"));
    } // end-method

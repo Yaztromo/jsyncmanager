@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.11 2003/07/15 21:14:29 yaztromo Exp $
+// $Id: ConnectionsPanel.java,v 1.12 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -76,6 +76,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Create new ConnectionsPanel with Vector of EmailBase types.
+    * @param connections Vector of EmailBase types for inclusion into connections list.
+    */   
    public ConnectionsPanel(Vector connections) {
       this();
       setConns(connections);
@@ -972,6 +976,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * Checks whether this is a Pop3Mail object.
+    * @return 1 if this is a Pop3Mail object, 0 if not.
+    */   
    public boolean isPop3() {
       boolean ret = false;
       if (getRbPop3().isSelected()) {
@@ -983,8 +991,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /** Getter for property conns, with SMTP set.
-     */
+   /**
+    * Getter for property conns, with SMTP set.
+    * @return SmtpMail connection, or null if none exists.
+    */
    public SmtpMail getSMTPConn() {
       SmtpMail smtp = null;
       int size = ((javax.swing.DefaultListModel)getConnList().getModel()).size();
@@ -1000,9 +1010,12 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /** Writer for property email_connections properties.
-     * @return the name of the file we saved to.
-     */
+   /**
+    * Writer for property email_connections properties.
+    * @return the name of the file we saved to.
+    * @throws FileNotFoundException if the properties file cannot be found or written.
+    * @throws IOException in case of I/O exception in the stream output.
+    */
    public String writeEmailProperties() throws FileNotFoundException, IOException {
       int count = getConns().size();
       String filename = org.jSyncManager.API.Threads.Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + ResourceBundle.getBundle(getResourceBundleName()).getString("properties.file");
@@ -1049,6 +1062,10 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
+   /**
+    * main test function.
+    * @param args No arguments necessary.
+    */   
    public static void main(String args[]) {
       javax.swing.JFrame frame = new javax.swing.JFrame("Test");
       frame.getContentPane().add(new ConnectionsPanel());
