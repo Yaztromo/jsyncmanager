@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: CommAPITransport.java,v 3.4 2004/08/03 02:35:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:11 $.
+  * @version $Revision: 3.4 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -64,6 +64,9 @@ public class CommAPITransport extends SerialTransportInterface implements Action
 
    /** The name of the port selected for I/O.                        */
    protected String portName = null;
+   
+   /** A flag to denote whether or not we should flush the transport during speed change. */
+   protected transient boolean noflush = false;
 
 // ==========================================================================
 
@@ -215,8 +218,9 @@ public byte readByte() {
 
 protected void setSpeed(int speed) throws TransportException {
    TransportException ex = null;
+
    try {
-      flush();
+      if (!noflush) flush();
    } /* endtry */
    catch (TransportException e) {
       // The flush caused an IO exception.  This shouldn't be fatal, but we'll rethrow it after
@@ -349,6 +353,9 @@ public void actionPerformed(ActionEvent e) {
   */
 
 public synchronized void initialize() throws TransportException {
+   String noFlushProp = System.getProperty("jsyncman.noflush");
+   if (noFlushProp !=null) noflush = noFlushProp.toLowerCase().equals("true");
+
    if (portName==null) {
       // If the port name isn't set, tell the implementing application that 
       // it should request the user to setup the transport.
