@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.5 2002/12/15 19:36:01 dingodave Exp $
+// $Id: DLPRecord.java,v 1.6 2002/12/17 07:11:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:36:01 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/17 07:11:21 $.
+  * @version $Revision: 1.6 $
   */
   
 public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
@@ -229,25 +229,25 @@ public String toString() {
  * getXML(), then no, if called from another class, yes
  * @return DTD code String
  */
-public String getDTD(int indent, boolean needHeader) {
-   String xmlstr = new String();
+public StringBuffer getDTD(int indent, boolean needHeader) {
+   StringBuffer xmlstr = new StringBuffer();
    
    //Set up the DTD code embedded in the XML output
    if (needHeader) {
-      xmlstr = "<!DOCTYPE jSyncManagerDLPRecord [\n";
+      xmlstr.append("<!DOCTYPE jSyncManagerDLPRecord [\n");
    }
    
-   xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerDLPRecord";
-   xmlstr += " (recordID, index, recordSize, attributes, category)>\n";
+   xmlstr.append(getIndent(indent)).append("<!ELEMENT jSyncManagerDLPRecord");
+   xmlstr.append(" (recordID, index, recordSize, attributes, category)>\n");
    
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT recordID (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT index (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT recordSize (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT attributes (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT category (#PCDATA)>\n";
+   xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT recordID (#PCDATA)>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT index (#PCDATA)>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT recordSize (#PCDATA)>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT attributes (#PCDATA)>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT category (#PCDATA)>\n");
    
    if (needHeader) {
-      xmlstr += "]>\n";
+      xmlstr.append("]>\n");
    }
    
    return xmlstr;
@@ -260,11 +260,22 @@ public String getDTD(int indent, boolean needHeader) {
  * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
-public String getXML() {
-   String xmlstr = new String();
+public StringBuffer getXMLTrailer() {
+    return new StringBuffer();
+} // end-method
+    
+// --------------------------------------------------------------------------
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public StringBuffer getXML() {
+   StringBuffer xmlstr = new StringBuffer();
    
-   xmlstr += getDTD(0, true);
-   xmlstr += getXML(0);
+   xmlstr.append(getDTD(0, true));
+   xmlstr.append(getXML(0));
    
    return xmlstr;
 } // end-method
@@ -277,32 +288,99 @@ public String getXML() {
  * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
-public String getXML(int indent) {
-   String xmlstr = new String();
+public StringBuffer getXML(int indent) {
+   StringBuffer xmlstr = new StringBuffer();
    
-   xmlstr += getIndent(indent) + "<jSyncManagerDLPRecord>\n";
-   xmlstr += getIndent(indent + 1) + "<recordID>" + getRecordID() + "</recordID>\n";
-   xmlstr += getIndent(indent + 1) + "<index>" + ((int)getIndex()) + "</index>\n";
-   xmlstr += getIndent(indent + 1) + "<recordSize>" + ((int)getRecordSize()) + "</recordSize>\n";
-   xmlstr += getIndent(indent + 1) + "<attributes>" + getAttributes() + "</attributes>\n";
-   xmlstr += getIndent(indent + 1) + "<category>" + getCategory() + "</category>\n";
-   xmlstr += getIndent(indent) + "</jSyncManagerDLPRecord>\n";
+   xmlstr.append(getIndent(indent)).append("<jSyncManagerDLPRecord>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<recordID>" + getRecordID()).append("</recordID>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<index>" + ((int)getIndex())).append("</index>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<recordSize>" + ((int)getRecordSize())).append("</recordSize>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<attributes>" + getAttributes()).append("</attributes>\n");
+   xmlstr.append(getIndent(indent + 1)).append("<category>" + getCategory()).append("</category>\n");
+   xmlstr.append(getIndent(indent)).append("</jSyncManagerDLPRecord>\n");
    
    return xmlstr;
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public StringBuffer getXML(boolean headerNeeded) {
+	StringBuffer xmlstr = new StringBuffer();
+	
+/*    if (headerNeeded)
+    {
+        xmlstr += getDTD(0, true);
+        xmlstr += "<jSyncManagerAddressDB>\n";
+    } */
+	xmlstr.append(getXML(1));
+/*    if (headerNeeded)
+    {
+        xmlstr += "</jSyncManagerAddressDB>\n";
+    } */
+	
+	return xmlstr;
+} //end-method
 
 // --------------------------------------------------------------------------
 
-protected static String getIndent(int newlevel) {
-   String tmpstr = new String();
+protected static StringBuffer getIndent(int newlevel) {
+   StringBuffer tmpstr = new StringBuffer();
 
    for (int ind = 0; ind < newlevel; ind++) {
-      tmpstr += "\t";
+      tmpstr.append("\t");
    }
 
    return tmpstr;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Escapes any html characters in the input string.
+ *
+ * @param in
+ * @return
+ */
+public static String escape(String in) {
+    StringBuffer out = new StringBuffer();
+
+    for (int i = 0; i < in.length(); i++) {
+        char c = in.charAt(i);
+
+        switch (c) {
+            case '(':
+                out.append("&#x0028;");
+                break;
+            case ')':
+                out.append("&#x0029;");
+                break;
+            case '<':
+                out.append("&lt;");
+                break;
+            case '>':
+                out.append("&gt;");
+                break;
+            case '&':
+                out.append("&amp;");
+                break;
+            case '"':
+                out.append("&quot;");
+                break;
+            default:
+                out.append(c);
+                break;
+        }
+    }
+
+    return out.toString();
+}
+
+// --------------------------------------------------------------------------
 
 // ==========================================================================
 
