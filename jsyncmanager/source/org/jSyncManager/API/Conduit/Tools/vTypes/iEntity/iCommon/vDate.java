@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.3 2004/09/03 23:31:06 dingodave Exp $
+// $Id: vDate.java,v 1.4 2004/09/26 20:23:04 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 23:31:06 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/26 20:23:04 $.
+ * @version $Revision: 1.4 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -118,7 +118,7 @@ public class vDate extends vProperty {
          pos += 2;
          getCal().set(getCal().MINUTE, Integer.parseInt(datestr.substring(pos, pos + 2)));
          pos += 2;
-         if (datestr.length() >= pos+2) {
+         if (datestr.length() > pos+1) {
             getCal().set(getCal().SECOND, Integer.parseInt(datestr.substring(pos, pos + 2)));
             pos += 2;
             char ch = datestr.charAt(datestr.length()-1);
@@ -151,8 +151,8 @@ public class vDate extends vProperty {
       }
       
       tmpstr += getCal().get(getCal().YEAR);
-      tmpstr += (getCal().get(getCal().MONTH) + 1);
-      tmpstr += getCal().get(getCal().DAY_OF_MONTH);
+      tmpstr += ((getCal().get(getCal().MONTH) + 1) < 10 ? "0" : "") + (getCal().get(getCal().MONTH) + 1);
+      tmpstr += (getCal().get(getCal().DAY_OF_MONTH) < 10 ? "0" : "") + getCal().get(getCal().DAY_OF_MONTH);
       if (timeset) {
          tmpstr += "T";
          tmpstr += (getCal().get(GregorianCalendar.HOUR_OF_DAY) < 10 ? "0" : "") + getCal().get(GregorianCalendar.HOUR_OF_DAY);

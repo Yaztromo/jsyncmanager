@@ -20,32 +20,30 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPeriod.java,v 1.1 2004/08/14 16:56:08 dingodave Exp $
+// $Id: vDuration.java,v 1.2 2004/09/03 23:24:00 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
-import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
+import java.util.GregorianCalendar;
+import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject;
+import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty;
+import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile;
 
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/14 16:56:08 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 23:24:00 $.
+ * @version $Revision: 1.2 $
  */
 public class vPeriod extends vProperty {
-   int years = 0;
-   int months = 0;
-   int weeks = 0;
-   int days = 0;
-   int hours = 0;
-   int minutes = 0;
-   int seconds = 0;
+   private boolean explicit = false;
    
-// ==========================================================================
-
-   /** Creates a new instance of vProperty
-    */
+   private vDuration duration = null;
+   private vDate startDate = null;
+   private vDate endDate = null;
+   
+   /** Creates a new instance of vDuration */
    public vPeriod() {
       super();
    } // end-constructor
@@ -57,7 +55,7 @@ public class vPeriod extends vProperty {
    public vPeriod(String str) throws java.text.ParseException {
       this();
       parse(str);
-   }
+   } // end-constructor
    
 // --------------------------------------------------------------------------
     
@@ -71,7 +69,7 @@ public class vPeriod extends vProperty {
       this();
       parse(file, lineno.intValue());
    } // end-constructor
-
+   
 // ==========================================================================
 
    /**
@@ -85,11 +83,13 @@ public class vPeriod extends vProperty {
 
       String periodstr = (String)getValue();
       parse(periodstr);
-   }
+   } //end-method
    
 // --------------------------------------------------------------------------
     
-   /** Parse a String instance into a vPeriod format
+   /** Parse a String instance into a vPeriod format.
+    *  The format can either be an explicit start/end datetime pair, or an implicit
+    *  start datetime/duration pair.
     * @param str a String instance to be parsed
     * @throws ParseException in case of String parsing not containing valid content.
     */
@@ -102,335 +102,31 @@ public class vPeriod extends vProperty {
       if (str == null) {
          throw(new java.text.ParseException("Invalid vPeriod format (null string)", 0));
       }
-      
-      while (pos < str.length() && str.charAt(pos) != ';') {
-         char tmpch = (char)(str.charAt(pos));
 
-         if (Character.isDigit(tmpch) && isPeriod) {
-            buffer.append(tmpch);
-         }
-         else {
-            try {
-               switch (tmpch) {
-                  case 'P':
-                     if (!isPeriod) {
-                        isPeriod = true;
-                     }
-                     else {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     break;
-                  case 'T':
-                  {
-                     time_val = true;
-                     if (buffer.length() > 0 || !isPeriod) {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     buffer = new StringBuffer();
-                     break;
-                  }
-                  case 'Y':
-                  {
-                     if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     setYears(new String(buffer));
-                     buffer = new StringBuffer();
-                     break;
-                  }
-                  case 'M':
-                  {
-                     if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     if (time_val) {
-                        setMinutes(new String(buffer));
-                     }
-                     else {
-                        setMonths(new String(buffer));
-                     }
-                     buffer = new StringBuffer();
-                     break;
-                  }
-                  case 'W':
-                  {
-                     if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     setWeeks(new String(buffer));
-                     buffer = new StringBuffer();
-                     break;
-                  }
-                  case 'D':
-                  {
-                     if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     setDays(new String(buffer));
-                     buffer = new StringBuffer();
-                     break;
-                  }
-                  case 'H':
-                  {
-                     if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     setHours(new String(buffer));
-                     buffer = new StringBuffer();
-                     break;
-                  }
-                  case 'S':
-                  {
-                     if (!isPeriod) {
-                        throw(new java.text.ParseException("Invalid vPeriod format", pos));
-                     }
-                     setSeconds(new String(buffer));
-                     buffer = new StringBuffer();
-                     break;
-                  }
-                  default:
-                  {
-                     throw(new java.text.ParseException("Invalid character in parameter string", pos));
-                  }
-               }
-            }
-            catch (NumberFormatException exc) {
-               java.text.ParseException exc2 = new java.text.ParseException("Invalid vPeriod format", pos);
-               exc2.initCause(exc);
-               throw(exc2);
-            }
-         }
-         pos++;
+      int startindex = -1;
+      if (str.indexOf("/") > -1) {
+         startindex = str.indexOf("/");
+         String startstr = str.substring(0, startindex);
+         setStartDate(new vDate(startstr));
+      }
+      
+      char indicator = str.charAt(startindex + 1);
+      if (indicator == '-' || indicator == '+') {
+         indicator = str.charAt(startindex + 2);
+      }
+      setExplicit(indicator != 'P' ? true : false);
+      String endstr = str.substring(startindex + 1);
+
+      if (isExplicit()) {
+         setEndDate(new vDate(endstr));
+      }
+      else {
+         setDuration(new vDuration(endstr));
       }
       
       return this;
-   }
+   } //end-method
 
-// --------------------------------------------------------------------------
-    
-   /** Checks length of numeric value for validation.
-    * @param buffer Stringbuffer from <code>vPeriod(StringBuffer)</code>.
-    */
-   private int checkBuffer(String buffer) throws java.lang.NumberFormatException {
-      int result = -1;
-      
-      if (buffer.length() > 0 && Integer.parseInt(buffer) > 0) {
-         result = Integer.parseInt(buffer);
-      }
-      
-      return result;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property days.
-    * @return Value of property days.
-    */
-   public int getDays() {
-      return days;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property days.
-    * @param days New value of property days.
-    */
-   public void setDays(int days) {
-      this.days = days;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property days.
-    * @param days New String value of property days.
-    */
-   public void setDays(String days) {
-      this.days = checkBuffer(days);
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property hours.
-    * @return Value of property hours.
-    */
-   public int getHours() {
-      return hours;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property hours.
-    * @param hours New value of property hours.
-    */
-   public void setHours(int hours) {
-      this.hours = hours;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property hours.
-    * @param hours New String value of property hours.
-    */
-   public void setHours(String hours) {
-      this.hours = checkBuffer(hours);
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property minutes.
-    * @return Value of property minutes.
-    */
-   public int getMinutes() {
-      return minutes;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property minutes.
-    * @param minutes New value of property minutes.
-    */
-   public void setMinutes(int minutes) {
-      this.minutes = minutes;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property minutes.
-    * @param minutes New String value of property minutes.
-    */
-   public void setMinutes(String minutes) {
-      this.minutes = checkBuffer(minutes);
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property months.
-    * @return Value of property months.
-    */
-   public int getMonths() {
-      return months;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property months.
-    * @param months New value of property months.
-    */
-   public void setMonths(int months) {
-      this.months = months;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property months.
-    * @param months New String value of property months.
-    */
-   public void setMonths(String months) {
-      this.months = checkBuffer(months);
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property seconds.
-    * @return Value of property seconds.
-    */
-   public int getSeconds() {
-      return seconds;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property seconds.
-    * @param seconds New value of property seconds.
-    */
-   public void setSeconds(int seconds) {
-      this.seconds = seconds;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property seconds.
-    * @param seconds New String value of property seconds.
-    */
-   public void setSeconds(String seconds) {
-      this.seconds = checkBuffer(seconds);
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property weeks.
-    * @return Value of property weeks.
-    */
-   public int getWeeks() {
-      return weeks;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property weeks.
-    * @param weeks New value of property weeks.
-    */
-   public void setWeeks(int weeks) {
-      this.weeks = weeks;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property weeks.
-    * @param weeks New String value of property weeks.
-    */
-   public void setWeeks(String weeks) {
-      this.weeks = checkBuffer(weeks);
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property years.
-    * @return Value of property years.
-    */
-   public int getYears() {
-      return years;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property years.
-    * @param years New value of property years.
-    */
-   public void setYears(int years) {
-      this.years = years;
-   }
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Setter for property years.
-    * @param years New String value of property years.
-    */
-   public void setYears(String years) {
-      this.years = checkBuffer(years);
-   }
-   
 // --------------------------------------------------------------------------
 
    /** Create String containing formatted version of vvDate for iCalendar output.
@@ -443,35 +139,10 @@ public class vPeriod extends vProperty {
          tmpstr = super.format();
       }
       
-      tmpstr += "P";
-      
-      boolean time_val = false;
-      if (years > 0) {
-         tmpstr += getYears() + "Y";
-      }
-      if (months > 0) {
-         tmpstr += getMonths() + "M";
-      }
-      if (weeks > 0) {
-         tmpstr += getWeeks() + "W";
-      }
-      if (days > 0) {
-         tmpstr += getDays() + "D";
-      }
-      if (hours > 0) {
-         tmpstr += (time_val ? "" : "T") + getHours() + "H";
-         time_val = true;
-      }
-      if (minutes > 0) {
-         tmpstr += (time_val ? "" : "T") + getMinutes() + "M";
-         time_val = true;
-      }
-      if (seconds > 0) {
-         tmpstr += (time_val ? "" : "T") + getSeconds() + "S";
-         time_val = true;
-      }
-      
-      return tmpstr.trim();
+      tmpstr += getStartDate().format();
+      tmpstr += "/";
+      tmpstr += (isExplicit() ? getEndDate().format() : getDuration().format());
+      return tmpstr;
    }
    
 // --------------------------------------------------------------------------
@@ -481,60 +152,149 @@ public class vPeriod extends vProperty {
     */
    public String toString() {
       String tmpstr = new String();
-      boolean time_val = false;
-      
-      if (years > 0) {
-         tmpstr += getYears() + " Years ";
-      }
-      if (months > 0) {
-         tmpstr += getMonths() + " Months ";
-      }
-      if (weeks > 0) {
-         tmpstr += getWeeks() + " Weeks ";
-      }
-      if (days > 0) {
-         tmpstr += getDays() + " Days ";
-      }
-      if (hours > 0) {
-         if (time_val) {
-            tmpstr += getHours() + " Hours ";
-         }
-         time_val = true;
-      }
-      if (minutes > 0) {
-         if (time_val) {
-            tmpstr += getMinutes() + " Minutes ";
-         }
-         time_val = true;
-      }
-      if (seconds > 0) {
-         if (time_val) {
-            tmpstr += getSeconds() + " Seconds";
-         }
-         time_val = true;
-      }
-      
-      return tmpstr.trim();
+      tmpstr += "Start DateTime: " + getStartDate().toString();
+      tmpstr += " / ";
+      tmpstr += (isExplicit() ? "End DateTime: " + getEndDate().toString() : 
+                                "Duration: " + getDuration().toString());
+      return tmpstr;
    }
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Getter for property duration.
+    * @return Value of property duration.
+    */
+   public org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon.vDuration getDuration() {
+      return duration;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Setter for property duration.
+    * @param duration New value of property duration.
+    */
+   public void setDuration(org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon.vDuration duration) {
+      this.duration = duration;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Getter for property explicit.
+    * @return Value of property explicit.
+    */
+   public boolean isExplicit() {
+      return explicit;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Setter for property explicit.
+    * @param explicit New value of property explicit.
+    */
+   public void setExplicit(boolean explicit) {
+      this.explicit = explicit;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Getter for property startDate.
+    * @return Value of property startDate.
+    */
+   public org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon.vDate getStartDate() {
+      return startDate;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Setter for property startDate.
+    * @param startDate New value of property startDate.
+    */
+   public void setStartDate(org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon.vDate startDate) {
+      this.startDate = startDate;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Getter for property endDate.
+    * @return Value of property endDate.
+    */
+   public org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon.vDate getEndDate() {
+      if (endDate == null) {
+         endDate = convertToExplicit().getEndDate();
+      }
+      return endDate;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Setter for property endDate.
+    * @param endDate New value of property endDate.
+    */
+   public void setEndDate(org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon.vDate endDate) {
+      this.endDate = endDate;
+   } //end-method
+   
+// --------------------------------------------------------------------------
 
+   /** Convert start date plus duration into explicit end date.
+    * @return Value of start date plus the duration in vDuration format.
+    */
+   public vPeriod convertToExplicit() {
+      GregorianCalendar cal = (GregorianCalendar)getStartDate().getCal().clone();
+      vPeriod newdur = this;
+      int multiplier = (getDuration().isBefore() ? -1 : 1);
+      
+      if (!this.isExplicit()) {
+         cal.add(GregorianCalendar.YEAR, getDuration().getYears() * multiplier);
+         cal.add(GregorianCalendar.MONTH, getDuration().getMonths() * multiplier);
+         cal.add(GregorianCalendar.DAY_OF_MONTH, getDuration().getDays() * multiplier);
+         cal.add(GregorianCalendar.HOUR_OF_DAY, getDuration().getHours() * multiplier);
+         cal.add(GregorianCalendar.MINUTE, getDuration().getMinutes() * multiplier);
+         cal.add(GregorianCalendar.SECOND, getDuration().getSeconds() * multiplier);
+
+         vDate tmpdate = new vDate();
+         tmpdate.setCal(cal);
+         newdur = new vPeriod();
+         newdur.setStartDate(this.getStartDate());
+         newdur.setEndDate(tmpdate);
+         newdur.setExplicit(true);
+      }
+      
+      return newdur;
+   } //end-method
+   
 // ==========================================================================
 
     public static void main(String args[]) {
       try {
-         vPeriod vperiod = new vPeriod("P4Y08M13DT12H03M30S");
+         vPeriod vperiod = new vPeriod("20040831T1230Z/P4Y08M13DT12H03M30S");
+         System.out.println("****Implicit****");
          System.out.println("vPeriod: " + vperiod);
          System.out.println("format(): " + vperiod.format());
          System.out.println("toString(): " + vperiod.toString());
-         vperiod = new vPeriod("P4Y08M13D");
+         vperiod = new vPeriod("20040831T1230/20040930T1230");
+         System.out.println("****Explicit****");
          System.out.println("vPeriod: " + vperiod);
          System.out.println("format(): " + vperiod.format());
          System.out.println("toString(): " + vperiod.toString());
+         System.out.println("****Convert to Explicit****");
+         vperiod = new vPeriod("20040831T1230Z/P4Y08M13DT12H03M30S");
+         System.out.println("vPeriod: " + vperiod);
+         vPeriod tmp = vperiod.convertToExplicit();
+         System.out.println("format(): " + tmp.format());
+         System.out.println("toString(): " + tmp.toString());
       }
       catch (java.text.ParseException exc) {
          exc.printStackTrace(System.out);
       }
     }
-    
-// ==========================================================================
     
 }
