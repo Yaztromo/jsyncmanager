@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObjectSet.java,v 1.5 2004/10/09 16:29:38 dingodave Exp $
+// $Id: vObjectSet.java,v 1.6 2004/10/13 00:20:56 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -56,26 +56,23 @@ public class vObjectSet extends LinkedList {
          String line = (String)file.getLine();
 
          while (line != null) {
-            if (line.startsWith(vObject.BEGIN + ":")) {
-   //            System.err.println(lineno + ": " + line);
+//            if (line.startsWith(vObject.BEGIN + ":")) {
                vObject obj = getVObjectClass(file);
                if (obj != null) {
                   this.add(obj);
                }
-            }
-            else {
-               if (line.startsWith(vObject.END + ":")) {
-   //               System.err.println(lineno + line);
-//                  throw new vParseException("Invalid END line outside of vObject in vObjectSet", 0);
-                  break;
-               }
-               else {
-                  if (line.length() > 0) {
-   //                  System.err.println(lineno + line);
-                     throw new vParseException("Invalid line outside of vObject in vObjectSet", 3);
-                  }
-               }
-            }
+//            }
+//            else {
+//               if (line.startsWith(vObject.END + ":")) {
+//                  file.incrementLineno();
+//                  break;
+//               }
+//               else {
+//                  if (line.length() > 0) {
+//                     throw new vParseException("Invalid line outside of vObject in vObjectSet", 3);
+//                  }
+//               }
+//            }
 
             line = (String)file.getLine();
          }
@@ -116,7 +113,7 @@ public class vObjectSet extends LinkedList {
          throw(new vParseException("Invalid object: Illegal Access (" + tmpstr + ":\n" + exc.getMessage(), 3));
       }
       catch (java.lang.reflect.InvocationTargetException exc) {
-         throw(new vParseException(3));
+         throw(new vParseException(exc.getTargetException()));
       }
       catch (EOFException exc) {
          // Do nothing

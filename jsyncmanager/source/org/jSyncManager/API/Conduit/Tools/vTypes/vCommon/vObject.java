@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.8 2004/10/13 00:20:56 dingodave Exp $
+// $Id: vObject.java,v 1.9 2004/10/16 18:43:32 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  *
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:20:56 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/16 18:43:32 $.
+ * @version $Revision: 1.9 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */
@@ -100,8 +100,15 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          while (line != null) {
             if (line.startsWith(BEGIN)) {
                if (isStarted()) {
-                  vProperty tmpobj = new vProperty(file);
-                  file.incrementLineno();
+//                  setName(line.substring(line.indexOf(":") + 1));
+                  vObject tmpobj = getVObjectClass(file);
+                  if (tmpobj == null) {
+                     getProperties().add(new vProperty(file));
+                     file.incrementLineno();
+                  }
+                  else {
+                     getProperties().add(tmpobj);
+                  }
                }
                else {
                   setStarted(true);
@@ -111,6 +118,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
             }
             else {
                if (line.startsWith(END)) {
+                  setStarted(false);
                   file.incrementLineno();
                   break;
                }
@@ -122,6 +130,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
                   }
                   else {
                      getProperties().add(tmpobj);
+                     file.incrementLineno();
                   }
                }
             }
@@ -147,7 +156,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          
          String tmpname = parseName(file.getLine());
          if (tmpname != null) {
-            tmpstr = this.getResources().get("VOBJECT.", tmpname.toUpperCase());
+            tmpstr = this.getResources().get("VOBJECT", tmpname.toUpperCase());
             if (tmpstr != null) {
                obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
             }
@@ -169,7 +178,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          throw(new vParseException("Invalid object: Illegal Access (" + tmpstr + "):\n" + exc.getMessage()));
       }
       catch (java.lang.reflect.InvocationTargetException exc) {
-         throw(new vParseException("Invalid invocation of " + tmpstr + "):\n"));
+         throw(new vParseException(exc.getCause() != null ? exc.getCause() : exc));
       }
       
       return obj;
@@ -205,7 +214,12 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
                }
             }
             else {
-               tmpname = line.substring(0, line.indexOf(":"));
+               if (line.substring(0, line.indexOf(":")).equals("BEGIN")) {
+                  tmpname = line.substring(line.indexOf(":") + 1);
+               }
+               else {
+                  tmpname = line.substring(0, line.indexOf(":"));
+               }
             }
          }
          else {
@@ -234,6 +248,16 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
 
    public void checkSingleEntry(String entry) throws vParseException {
       if (getProperties().getProperties(entry).size() > 1) {
+         Iterator iter = getProperties().getProperties(entry).iterator();
+         while (iter.hasNext()) {
+            vObject prop = (vObject)iter.next();
+            if (prop instanceof vProperty) {
+               System.out.println("DEBUG: vProperty: " + ((vProperty)prop).getName() + "=" + ((vProperty)prop).getValue());
+            }
+            else if (prop instanceof vObject) {
+               System.out.println("DEBUG: vObject: " + prop.toString());
+            }
+         }
          vParseException exc = new vParseException(entry, 0);
          throw exc;
       }
@@ -246,8 +270,13 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       
       java.util.Enumeration iter = getProperties().elements();
       while (iter.hasMoreElements()) {
-         vProperty tmpobj = (vProperty)iter.nextElement();
-         tmpstr += tmpobj.format() + CRLF;
+         vObject tmpobj = (vObject)iter.nextElement();
+         if (tmpobj instanceof vProperty) {
+            tmpstr += ((vProperty)tmpobj).format() + CRLF;
+         }
+         else if (tmpobj instanceof vObject) {
+            tmpstr += tmpobj.format() + CRLF;
+         }
       }
       tmpstr += END + ":" + getName().toUpperCase();
       
@@ -287,7 +316,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
             }
             tmpstr += CRLF;
             for (int i = 0; i < tmpvec.getProperties().size(); i++) {
-               tmpstr += ((vObject)tmpvec.getProperties().elementAt(i)).toString();
+               tmpstr += ((vObject)tmpvec.getProperties().elementAt(i)).toString() + CRLF;
             }
          }
       }

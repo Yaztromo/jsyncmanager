@@ -20,10 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPropertyList.java,v 1.1 2004/10/16 18:32:59 dingodave Exp $
+// $Id: vPropertyList.java,v 1.2 2004/10/16 18:43:32 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
+
+import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject;
+import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty;
 
 /**
  *
@@ -55,10 +58,8 @@ public class vPropertyList extends java.util.Vector {
    
    public boolean add(vObject prop) {
       boolean result = true;
-      if (prop.isSingleInstance()) {
-         if (this.contains(prop)) {
-            result = false;
-         }
+      if (prop.isSingleInstance() && this.contains(prop)) {
+         result = false;
       }
       else {
          result = super.add(prop);
@@ -86,11 +87,12 @@ public class vPropertyList extends java.util.Vector {
     * @return vProperty Property with associated key name or null if no such Property exists.
     */
    public vObject getProperty(String key) {
-      vProperty prop = null;
+      vObject prop = null;
       
       for (int i = 0; i < size(); i++) {
-         if (((vProperty)elementAt(i)).getName().equals(key)) {
-            prop = (vProperty)elementAt(i);
+         vObject obj = (vObject)elementAt(i);
+         if (obj.getName().equals(key)) {
+            prop = obj;
             break;
          }
       }
@@ -102,7 +104,8 @@ public class vPropertyList extends java.util.Vector {
       vPropertyList list = new vPropertyList();
       
       for (int i = 0; i < size(); i++) {
-         if (((vProperty)elementAt(i)).getName().equals(key)) {
+         vObject obj = (vObject)elementAt(i);
+         if (obj.getName().equals(key)) {
             list.add((vProperty)elementAt(i));
          }
       }
