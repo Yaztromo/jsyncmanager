@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetInstaller.java,v 1.6 2005/03/07 03:45:55 yaztromo Exp $
+// $Id: NetInstaller.java,v 1.7 2005/03/09 05:17:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NetInstaller;
@@ -47,7 +47,7 @@ import java.awt.*;
   * version of the database available.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.6 $
+  * @version $Revision: 1.7 $
   */
 
 public class NetInstaller extends AbstractInstaller implements ActionListener {
@@ -117,7 +117,7 @@ protected DLPDatabase[] getDatabaseList(ConduitHandler handler, DLPUserInfo user
 
 // --------------------------------------------------------------------------
 
-/** Determines wether or not this database should be installed.
+/** Determines whether or not this database should be installed.
   * This method will check to see if the database is already installed, and if so,
   * wether or not the database the be installed is newer than that present on the handheld.
   * If it's newer (or not present), we install it, otherwise we skip it.
@@ -131,7 +131,10 @@ protected boolean isDatabaseInstallAllowed(DLPDatabase db, ConduitHandler handle
    try {
       // Compare the existing and to-be-installed database versions.
       DLPDatabaseInfo dbInfo = handler.getDatabaseInfo(db.getDatabaseInfo().getName());
-      return dbInfo.getVersion() < db.getDatabaseInfo().getVersion();
+      Calendar oldDBCreationTime = dbInfo.getCreationTime().convertToCalendar();
+      Calendar newDBCreationTime = db.getDatabaseInfo().getCreationTime().convertToCalendar();
+
+      return newDBCreationTime.after(oldDBCreationTime) || dbInfo.getVersion() < db.getDatabaseInfo().getVersion();
    } catch (ConduitHandlerException che) {
       // The database didn't exist at the start of sync, so we can return true
       return true;
