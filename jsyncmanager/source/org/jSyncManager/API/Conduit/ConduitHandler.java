@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.11 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.12 2004/08/05 15:50:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -40,8 +40,8 @@ import java.util.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
- * @version $Revision: 3.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:12 $.
+ * @version $Revision: 3.12 $
  */
 
 public final class ConduitHandler {
@@ -1839,6 +1839,22 @@ public void setVFSFileDate(FileReference file, char dateType, Calendar newValue)
 public void formatVFSVolume(MountParameters mountParams) throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.formatVFSVolume((char)0, (byte)0, mountParams);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Determines wether or not the given file reference's pointer is at the End Of File (EOF).
+  * @param file the file reference of the file to query.
+  * @return <B>true</B> if we're at the end-of-file, <B>false</B> otherwise.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public boolean isVFSFileAtEOF(FileReference file) throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.isVFSFileAtEOF(file);
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
    } // end-catch

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 3.8 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.9 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.9 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -515,6 +515,131 @@ public class DLP_Packet implements Serializable {
 
    /** An error code signifying that an invalid argument size was detected (21).    */
    public static final char ERR_INVALID_ARG_SIZE = 21;
+
+// ..........................................................................
+
+   // Error codes for the Expansion Manager Subsystem
+   /** The base error class for all Expansion manager errors.                       */
+   public static final char EXPANSION_ERROR_CLASS = 0x2900;
+
+   /** An error code to signify that the specified operation is not supported.      */
+   public static final char ERR_EXPANSION_UNSUPPORTED_OPERATION = EXPANSION_ERROR_CLASS +1;
+
+   /** An error code to signify that there is not enough power to fulfill the requested operation.
+     */
+   public static final char ERR_EXPANSION_INSUFFICIENT_POWER = EXPANSION_ERROR_CLASS +2;
+
+   /** An error code to signify that a card is not present.                         */
+   public static final char ERR_EXPANSION_CARD_NOT_PRESENT = EXPANSION_ERROR_CLASS +3;
+   
+   /** An error code to signify that an invalid slot reference number was passed.   */
+   public static final char ERR_EXPANSION_INVALID_SLOT_REFERENCE_NUMBER = EXPANSION_ERROR_CLASS +4;
+   
+   /** An error code to signify that a slot reference number has been deallocated.  */
+   public static final char ERR_EXPANSION_SLOT_DEALLOCATED = EXPANSION_ERROR_CLASS +5;
+   
+   /** An error code to signify that the card doesn't support read/write.           */
+   public static final char ERR_EXPANSION_NO_SECTOR_IO = EXPANSION_ERROR_CLASS +6;
+
+   /** An error code to signify that the card is read only.                         */
+   public static final char ERR_EXPANSION_CARD_READ_ONLY = EXPANSION_ERROR_CLASS +7;
+   
+   /** An error code to signify that the card has a bad sector.                     */
+   public static final char ERR_EXPANSION_CARD_BAD_SECTOR = EXPANSION_ERROR_CLASS +8;
+   
+   /** An error code to signify that the specified sector is protected.             */
+   public static final char ERR_EXPANSION_PROTECTED_SECTOR = EXPANSION_ERROR_CLASS +9;
+
+   /** An error code to signify that the slot driver library hasn't been opened.    */
+   public static final char ERR_EXPANSION_NOT_OPEN = EXPANSION_ERROR_CLASS +10;
+   
+   /** An error code to signify that the slot driver library is still open.         */
+   public static final char ERR_EXPANSION_STILL_OPEN = EXPANSION_ERROR_CLASS +11;
+   
+   /** An error code to signify that the specified call isn't implemented.          */
+   public static final char ERR_EXPANSION_CALL_NOT_IMPLEMENTED = EXPANSION_ERROR_CLASS +12;
+
+   /** An error code to signify that the resulting enumeration is empty.            */
+   public static final char ERR_EXPANSION_EMPTY_ENUMERATION = EXPANSION_ERROR_CLASS +13;
+
+   /** An error code to signify that an incompatible API version was encountered.   */
+   public static final char ERR_EXPANSION_INCOMPATIBLE_API_VERSION = EXPANSION_ERROR_CLASS +14;
+
+// ..........................................................................
+
+   // Error codes for the VFS Manager subsystem.
+   
+   /** The base error class for all VFS errors.                                     */
+   public static final char VFS_ERROR_CLASS = 0x2A00;
+   
+   /** An error code to reflect a buffer overflow.
+     * The jSyncManager doesn't use this error code, as we don't accept buffers for our function inputs.
+     * This error code is here for the sake of completeness.
+     */
+   public static final char ERR_VFS_BUFFER_OVERFLOW = VFS_ERROR_CLASS +1;
+   
+   /** An error code to signify a generic VFS file error.                           */
+   public static final char ERR_VFS_FILE_GENERIC = VFS_ERROR_CLASS +2;
+   
+   /** An error code to signify that a bad file reference was passed.               */
+   public static final char ERR_VFS_BAD_FILE_REFERENCE = VFS_ERROR_CLASS +3;
+   
+   /** An error code to signify that a file to be deleted was still open.           */
+   public static final char ERR_VFS_FILE_STILL_OPEN = VFS_ERROR_CLASS +4;
+   
+   /** An error code to signify that a file is read-only.                           */
+   public static final char ERR_VFS_PERMISSION_DENIED = VFS_ERROR_CLASS +5;
+   
+   /** An error code to signify that a file of the specified name already exists.   */
+   public static final char ERR_VFS_FILE_ALREADY_EXISTS = VFS_ERROR_CLASS +6;
+   
+   /** An error code to signify that the file pointer is at end-of-file (EOF).      */
+   public static final char ERR_VFS_END_OF_FILE = VFS_ERROR_CLASS +7;
+
+   /** An error code to signify that the specified file was not found.              */
+   public static final char ERR_VFS_FILE_NOT_FOUND = VFS_ERROR_CLASS +8;
+   
+   /** An error code to signify that a bad volume reference was passed.             */
+   public static final char ERR_VFS_BAD_VOLUME_REFERENCE = VFS_ERROR_CLASS +9;
+   
+   /** An error code to signify that the specified volume if still mounted.
+     * This exception is thrown by the VFS_FORMAT_VOLUME DLP function.
+     */
+   public static final char ERR_VFS_VOLUME_STILL_MOUNTED = VFS_ERROR_CLASS +10;
+
+   /** An error code to signify that no filesystem supports the requested operation.*/
+   public static final char ERR_VFS_NO_FILE_SYSTEM = VFS_ERROR_CLASS +11;
+
+   /** An error code to signify that bad data was passed into a function.           */
+   public static final char ERR_VFS_BAD_DATA = VFS_ERROR_CLASS +12;
+
+   /** An error code to signify that the speciffied directory is not empty.         */
+   public static final char ERR_VFS_DIRECTORY_NOT_EMPTY = VFS_ERROR_CLASS +13;
+
+   /** An error code to signify that an invalid name was passed.                    */
+   public static final char ERR_VFS_BAD_NAME = VFS_ERROR_CLASS +14;
+
+   /** An error code to signify that the specified volume is full.                  */
+   public static final char ERR_VFS_VOLUME_FULL = VFS_ERROR_CLASS +15;
+
+   /** An error code to signify that the specified call is not implemented.         */
+   public static final char ERR_VFS_CALL_NOT_IMPLEMENTED = VFS_ERROR_CLASS +16;
+
+   /** An error code to signify that the data specified a non-directory entry in a
+     * directory function.
+     */
+   public static final char ERR_VFS_NOT_A_DIRECTORY = VFS_ERROR_CLASS +17;
+
+   /** An error code to signify that the data secified is a directory in a non-directory function.
+     */
+   public static final char ERR_VFS_IS_NOT_A_FILE = VFS_ERROR_CLASS +18;
+
+   /** An error code to signify that the specified directory was not found.         */
+   public static final char ERR_VFS_DIRECTORY_NOT_FOUND = VFS_ERROR_CLASS +19;
+
+   /** An error code to signify that a name was automatically shortened to fit into the filesystems standard.
+     */
+   public static final char ERR_VFS_NAME_SHORTENED = VFS_ERROR_CLASS +20;
 
 // --------------------------------------------------------------------------
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.12 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: JHotSync.java,v 3.13 2004/08/05 15:50:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:12 $.
+  * @version $Revision: 3.13 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1507,7 +1507,7 @@ public void writeSortBlock(byte dbID, byte data[]) throws DLPFunctionCallExcepti
 
 // --------------------------------------------------------------------------
 
-/** Processen a Remote Procedure Call request.
+/** Process a Remote Procedure Call request.
   * @param data the RPC request to transmit.
   * @return the result of the RPC request.
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
@@ -2481,6 +2481,34 @@ public void setVFSVolumeLabel(char volRef, String newLabel) throws DLPFunctionCa
       cmpDlpHandler.getDLPPacket(dlp_packet);
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setVFSVolumeLabel()", dlperror.getErrorCode());
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Determines wether or not the given file reference's pointer is at the End Of File (EOF).
+  * @param file the file reference of the file to query.
+  * @return <B>true</B> if we're at the end-of-file, <B>false</B> otherwise.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public boolean isVFSFileAtEOF(FileReference file) throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][4];
+   file.putToByteArray(pktData[0]);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_EOF, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      cmpDlpHandler.getDLPPacket(dlp_packet);
+      // If an exception isn't thrown, we're not at EOF.
+      return false;
+   } catch(DLPError dlperror) {
+      // If an ERR_VFS_END_OF_FILE exception is thrown, we are at EOF.
+      if (dlperror.getErrorCode() == DLP_Packet.ERR_VFS_END_OF_FILE) return true;
+      // Otherwise, we've encountered some other error that needs to be rethrown.
+      else throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.isVFSFileAtEOF()", dlperror.getErrorCode());
    }
 } // end-method
 
