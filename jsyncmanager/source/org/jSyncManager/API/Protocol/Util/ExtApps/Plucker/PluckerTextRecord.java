@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTextRecord.java,v 1.5 2004/12/16 03:21:01 yaztromo Exp $
+// $Id: PluckerTextRecord.java,v 1.6 2005/01/02 10:08:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/16 03:21:01 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
+  * @version $Revision: 1.6 $
   */
 
 public class PluckerTextRecord extends PluckerAbstractDataRecord {
@@ -104,7 +104,10 @@ protected byte[] generateDataBlock() {
   */
 protected byte[] generateHeaderBlock() {
    // Calculate the size of the return array
-   int size = paragraphs.size()*4;  
+   int size = paragraphs.size()*4;
+   
+   setNumParagraphs((char)paragraphs.size());
+   
    byte[] ret = new byte[size];
    int i=0;
 

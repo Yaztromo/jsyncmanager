@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractMetadataSubrecord.java,v 1.4 2004/12/15 19:10:44 yaztromo Exp $
+// $Id: AbstractMetadataSubrecord.java,v 1.5 2005/01/02 10:08:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -34,8 +34,8 @@ import java.util.*;
 /** The Abstract Metadata Sub-record class.
   * This class is the abstract parent for all metadata subrecords.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:44 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:29 $.
+  * @version $Revision: 1.5 $
   */  
 
 public abstract class AbstractMetadataSubrecord {
@@ -268,7 +268,7 @@ public String toString() {
       default:                            sb.append("UNKNOWN\n");
    } // end-switch
 
-   sb.append("Length:               ").append(getDataLength());
+   sb.append("Length:               ").append((int)getDataLength()).append('\n');
    
    return sb.toString();   
 } // end-method

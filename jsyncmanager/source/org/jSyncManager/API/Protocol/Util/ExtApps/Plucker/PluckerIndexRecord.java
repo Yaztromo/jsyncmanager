@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerIndexRecord.java,v 1.5 2005/01/02 10:08:37 yaztromo Exp $
+// $Id: PluckerIndexRecord.java,v 1.6 2005/01/05 22:19:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/05 22:19:18 $.
+  * @version $Revision: 1.6 $
   */
 
 public class PluckerIndexRecord extends DLPRecord {
@@ -180,7 +180,7 @@ public String toString() {
    for(int i=0;i<reservedRecordIDs.length;i++) {
       sb.append("  ").append(typeNames[i]).append(" = ");
       if (reservedRecordIDs[i]==0) sb.append("Not specified.\n");
-      else sb.append(reservedRecordIDs[i]).append('\n');
+      else sb.append((int)reservedRecordIDs[i]).append('\n');
    } // end-for
    
    return sb.toString();

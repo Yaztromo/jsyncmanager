@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDatabase.java,v 1.2 2004/12/16 03:21:01 yaztromo Exp $
+// $Id: PluckerDatabase.java,v 1.3 2005/01/02 10:08:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
 
 import org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata.*;
+import org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.UnsignedByte;
@@ -41,11 +42,16 @@ import org.w3c.dom.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/16 03:21:01 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerDatabase extends DLPDatabase {
+
+   private PluckerURLDataRecord urlData = null;
+   private PluckerURLHandlerRecord urlHandler = null;
+   private PluckerExternalBookmarkRecord extBookmarks = null;
+   private PluckerIndexRecord index = null;
 
 // ==========================================================================
 
@@ -228,46 +234,12 @@ private static PluckerAbstractDataRecord parseRecord(DLPRecord rec, PluckerIndex
 // --------------------------------------------------------------------------
 
 public static void main(String args[]) throws Exception {
-   if (args==null || args.length==0) {
-      System.err.println("Syntax: <plucker PDB filename>");
-      System.exit(1);
-   } // end-method
-   
-   String filename = args[0];
-   
-   System.out.print("*** Importing database.....................");
+   String[] cats = { "Test" };
+   byte[] iconData = new byte[16*16];
+   AbstractBitmap icon = new AbstractBitmap(iconData);
 
-   DLPDatabase originalDB = null;
-   try {
-      originalDB = DLPDatabase.importFromFile(filename);
-   } catch (Exception e) {
-      System.out.println("failed!");
-      e.printStackTrace(System.err);
-      System.exit(1);
-   } // end-catch
-   System.out.println("passed! (Contains "+originalDB.getElements()+" records)");
-
-   System.out.print("*** Parsing Database.......................");
-   
-   PluckerDatabase pluckerDB = null;
-   try {
-      pluckerDB = new PluckerDatabase(originalDB);
-   } catch (Exception e) {
-      System.out.println("failed!");
-      e.printStackTrace(System.err);
-      System.exit(1);
-   } // end-catch
-   System.out.println("passed! (Contains "+pluckerDB.getElements()+" records)");
-
-   System.out.print("*** Writing Plucker Database to file.......");
-
-   try {
-      pluckerDB.exportDatabase("/Users/yaztromo/temp");
-   } catch (Throwable t) {
-      System.out.println("failed!");
-      t.printStackTrace(System.err);
-   } // end-catch
-   System.out.println("passed!");
+   PluckerDatabase pdb = new PluckerDatabase(new URL("http://sjs.sourceforge.net"), 0, "TestDoc", "1.0", icon, icon, cats);
+   pdb.exportDatabase("TestDoc.pdb");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -291,14 +263,36 @@ public static void main(String args[]) throws Exception {
   */
 protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock, String[] defaultCategories, char compressionType) throws Exception {
    // Put together all of the record objects we're going to need.
-   PluckerIndexRecord index = new PluckerIndexRecord();
+   index = new PluckerIndexRecord();
    PluckerMetadataRecord metadata = new PluckerMetadataRecord();
    PluckerDefaultCategoryRecord categories = new PluckerDefaultCategoryRecord();
-   PluckerURLHandlerRecord urlHandler = new PluckerURLHandlerRecord();
-   PluckerURLDataRecord urlData = new PluckerURLDataRecord();
-   PluckerExternalBookmarkRecord extBookmarks = new PluckerExternalBookmarkRecord();
+   urlHandler = new PluckerURLHandlerRecord();
+   urlData = new PluckerURLDataRecord();
+   extBookmarks = new PluckerExternalBookmarkRecord();
+   
+   DLPDatabaseInfo dbInfo = new DLPDatabaseInfo();
+   
    char nextRecordID = 0;
    int currDepth = 0;
+   char id = 2;
+
+// ..........................................................................
+
+   // Set the database info block
+   dbInfo.setBackupTime(new DLP_Date());
+   dbInfo.setCreationTime(new DLP_Date());
+   dbInfo.setModificationTime(new DLP_Date());
+
+   dbInfo.setCreatorID("Plkr");      // "Plkr"
+   dbInfo.setTypeID("Data");         // "Data"
+   dbInfo.setModificationNumber(0);
+   dbInfo.setVersion(1);
+   dbInfo.setName(appBlock.getTitle());
+   dbInfo.setDatabaseFlags(DLPDatabase.BACKUP_FLAG);
+   dbInfo.setDatabaseIndex(DLPDatabaseInfo.UNKNOWN_DB_INDEX);
+   dbInfo.setMiscFlags(DLPDatabaseInfo.RAM_BASED);
+
+   setDatabaseInfo(dbInfo);
 
 // ..........................................................................
 
@@ -310,11 +304,11 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    // Init the index record
    index.setIndex((char)0);
    index.setCompressionType(compressionType);
-   index.setReservedRecordID(PluckerIndexRecord.DEFAULT_CATEGORY_RESERVED_TYPE, (char)1);
-   index.setReservedRecordID(PluckerIndexRecord.METADATA_RESERVED_TYPE, (char)2);
-   index.setReservedRecordID(PluckerIndexRecord.URL_HANDLING_RESERVED_TYPE, (char)3);
-   index.setReservedRecordID(PluckerIndexRecord.EXTERNAL_BOOKMARKS_RESERVED_TYPE, (char)4);
-   index.setReservedRecordID(PluckerIndexRecord.HOME_RESERVED_TYPE, (char)5);
+   index.setReservedRecordID(PluckerIndexRecord.DEFAULT_CATEGORY_RESERVED_TYPE, (char)2);
+   index.setReservedRecordID(PluckerIndexRecord.METADATA_RESERVED_TYPE, (char)3);
+   index.setReservedRecordID(PluckerIndexRecord.URL_HANDLING_RESERVED_TYPE, (char)4);
+   index.setReservedRecordID(PluckerIndexRecord.EXTERNAL_BOOKMARKS_RESERVED_TYPE, (char)5);
+   index.setReservedRecordID(PluckerIndexRecord.HOME_RESERVED_TYPE, (char)6);
 
    addElement(index);
 
@@ -324,6 +318,7 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    categories.setIndex((char)1);
    categories.setDefaultCategories(defaultCategories);
    categories.setIndexRecord(index);
+   categories.setUniqueID(id++);
    addElement(categories);
 
 // ..........................................................................
@@ -338,6 +333,7 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    TitleSubrecord title = new TitleSubrecord();
    
    metadata.setIndexRecord(index);
+   metadata.setUniqueID(id++);
    addElement(metadata);
 
 // ..........................................................................
@@ -346,14 +342,16 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    urlHandler.setIndex((char)3);
 
    urlHandler.setIndexRecord(index);
+   urlHandler.setUniqueID(id++);
    addElement(urlHandler);
 
 // ..........................................................................
-   
+
    // Init the external bookmarks record
    extBookmarks.setIndex((char)4);
 
    extBookmarks.setIndexRecord(index);
+   extBookmarks.setUniqueID(id++);
    addElement(extBookmarks);
 
 // ..........................................................................
@@ -364,19 +362,40 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
 // ..........................................................................
 
    // Set-up our root plucker document
-   PluckerTextRecord homeRoot = new PluckerTextRecord();
+   PluckerTextRecord homeRoot = new PluckerTextRecord(index);
    homeRoot.setIndex((char)5);
-   homeRoot.setIndexRecord(index);
+   homeRoot.setUniqueID(id++);
    addElement(homeRoot);
 
+// ..........................................................................
+
+   parseXHTMLData(home, homeRoot, nextRecordID, id, depth);
+
+   System.out.println(extBookmarks.toString());
+
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void parseXHTMLData(URL home, PluckerTextRecord homeRoot, int index, int id, int depth) throws Exception {
+   int paragraphNum = 0;
    
    // Parse the HTML and init the data records.
-   Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(home.openStream());
-   
+   DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+   dbf.setValidating(false);
+   Document doc = dbf.newDocumentBuilder().parse(home.openStream());
+
+/*
    // Get the document title
    NodeList titleNodes = doc.getElementsByTagName("TITLE");
-   title.setTitle(titleNodes.item(0).getNodeValue());
+   if (titleNodes.item(0).getNodeValue()!=null) {
+      title.setTitle(titleNodes.item(0).getNodeValue());
+   } else {
+      title.setTitle("Document");
+   } // end-if
+   
    metadata.addSubRecord(title);
+*/
 
    // Get the body and start parsing
    NodeList body = doc.getElementsByTagName("BODY");
@@ -384,10 +403,384 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    
    for(int i=0;i<bodyContents.getLength();i++) {
       Node n = bodyContents.item(i);
-      
-      
+      n.normalize();
+      ParagraphData pd = new ParagraphData();
+      homeRoot.addParagraph(pd);
+      handleNode(n, pd, index, id, depth, paragraphNum++, home);
    } // end-for
+} // end-method
 
+// --------------------------------------------------------------------------
+
+protected String dumpNode(Node n) {
+   StringBuffer sb = new StringBuffer();
+   sb.append("NODE NAME:        ").append(n.getNodeName()).append('\n');
+   sb.append("VALUE:            ").append(n.getNodeValue()).append('\n');
+   NodeList nl = n.getChildNodes();
+   
+   for(int i=0;i<nl.getLength();i++) {
+      sb.append(dumpNode(nl.item(i)));
+   } // end-for
+   
+   return sb.toString();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleText(Node n, ParagraphData pd) {
+   String s = n.getNodeValue();
+   if (s == null || s.equals("\n") || s.equals("\r") || s.equals("\n\r") || s.equals("\r\n")) return;
+   pd.addFunction(new TextString(n.getNodeValue()));
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleH1(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_1_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleH2(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_2_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleH3(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_3_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleH4(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_4_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleH5(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_5_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleH6(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_6_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleTT(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.FIXED_WIDTH_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleSmall(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.SMALL_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleSub(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.SUBSCRIPT_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleSup(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.SUPERSCRIPT_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleRegular(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.REGULAR_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleEndLink(Node n, ParagraphData pd) {
+   EndLinkFunction ret = new EndLinkFunction();
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleA(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url) throws Exception {
+   // Find out if this is an internal or external link
+   boolean paragraphLink = false;
+   int myID = id;
+
+   // Parse apart the HTML data
+   NamedNodeMap attribs = n.getAttributes();
+   Node hrefNode;
+   hrefNode = attribs.getNamedItem("HREF");
+   if(hrefNode == null) hrefNode = attribs.getNamedItem("href");
+
+   String addrStr = hrefNode.getNodeValue();
+   URL addr;
+   
+   try {
+      addr = new URL(addrStr);
+   } catch (MalformedURLException e) {
+      // Try to build the full URL
+      if (url.getPort()==-1) {
+         addr = new URL(url.getProtocol(), url.getHost(), url.getFile().concat(addrStr));
+      }  else {
+         addr = new URL(url.getProtocol(), url.getHost(), url.getPort(), url.getFile().concat(addrStr));
+      } // end-if
+   } // end-catch
+
+   // Is this a paragraph link, or a regular link?
+   paragraphLink = addr.getRef() == null && addr.getProtocol().equals("http");
+
+   if (depth == 0) {
+      // Add this as an external bookmark
+      System.out.println("*** Adding external bookmark with data \""+hrefNode.getNodeValue()+"\", id = "+id+", paraNum = "+paragraphNum);
+      myID = extBookmarks.addBookmark(hrefNode.getNodeValue(), (char)id, (char)paragraphNum); // para#
+   } else {
+      // Parse this URL
+      // Set-up our root plucker document
+      PluckerTextRecord homeRoot = new PluckerTextRecord(this.index);
+      homeRoot.setIndex((char)(index+1));
+      homeRoot.setUniqueID((char)(id+1));
+      addElement(homeRoot);
+
+      parseXHTMLData(addr, homeRoot, index+1, id+1, depth-1);
+   } // end-method
+
+   if (paragraphLink) {
+      pd.addFunction(new BeginPageLinkFunction((char)myID));
+   } else {
+      char paragraph = 0;
+      pd.addFunction(new BeginParagraphLinkFunction((char)myID, (char)paragraph));
+   } // end-if
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleImg(Node n, ParagraphData pd) {
+   char recID = 0;
+   EmbedImageFunction ret = new EmbedImageFunction(recID);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleHR(Node n, ParagraphData pd) {
+   pd.addFunction(new HorizontalRuleFunction((byte)2, (byte)0, (byte)100));
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleBR(Node n, ParagraphData pd) {
+   pd.addFunction(new NewLineFunction());
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleI(Node n, ParagraphData pd) {
+   pd.addFunction(new BeginItalicsFunction());
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleU(Node n, ParagraphData pd) {
+   pd.addFunction(new BeginUnderlineFunction());
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleS(Node n, ParagraphData pd) {
+   pd.addFunction(new BeginStrikethroughFunction());
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleTable(Node n, ParagraphData pd) {
+   char recID = 0;
+   pd.addFunction(new InsertTableFunction(recID));
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleTR(Node n, ParagraphData pd) {
+   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleTD(Node n, ParagraphData pd) {
+   byte alignment = 0;
+   char imageRecordID = 0; 
+   byte columns = 0;
+   byte rows = 0;
+   char textLength = 0;
+
+   pd.addFunction(new TableCellDataFunction(alignment, imageRecordID, columns, rows, textLength));
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url) throws Exception {
+   if (n.getNodeName().toUpperCase().equals("H1")) { 
+      handleH1(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("H2")) { 
+      handleH2(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("H3")) { 
+      handleH3(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("H4")) { 
+      handleH4(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("H5")) { 
+      handleH5(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("H6")) { 
+      handleH6(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("TT") || n.getNodeName().toUpperCase().equals("CODE") || n.getNodeName().toUpperCase().equals("PRE")) { 
+      handleTT(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("SMALL")) { 
+      handleS(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("SUP")) { 
+      handleSup(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("SUB")) { 
+      handleSub(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("A")) {
+      handleA(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleEndLink(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("IMG")) {
+      //handleImg(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("HR")) {
+      handleHR(n, pd);
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("BR")) {
+      handleBR(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("I")) {
+      handleI(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      pd.addFunction(new EndItalicsFunction());
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("U")) {
+      handleU(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      pd.addFunction(new EndUnderlineFunction());
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("S") || n.getNodeName().toUpperCase().equals("STRIKE")) {
+      handleS(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      pd.addFunction(new EndStrikethroughFunction());
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("TABLE")) {
+      handleTable(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("TR")) {
+      handleTR(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("TD")) {
+      handleTD(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("P")) {
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      return;
+   } // end-if
+
+   if (n.getNodeName().equals("#text")) handleText(n, pd);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleSubNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url) throws Exception {
+   NodeList nl = n.getChildNodes();
+   for(int i=0;i<nl.getLength();i++) handleNode(nl.item(i), pd, index, id, depth, paragraphNum, url);
 } // end-method
 
 // ==========================================================================

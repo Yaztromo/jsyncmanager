@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TitleSubrecord.java,v 1.1 2004/11/27 03:25:00 yaztromo Exp $
+// $Id: TitleSubrecord.java,v 1.2 2005/01/02 10:08:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -29,8 +29,8 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
 
 /** A class to hold the Plucker metadata title sub-record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:25:00 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:29 $.
+  * @version $Revision: 1.2 $
   */  
 public class TitleSubrecord extends AbstractMetadataSubrecord {
 
@@ -42,7 +42,7 @@ public class TitleSubrecord extends AbstractMetadataSubrecord {
 /** The default constructor.
   */
 public TitleSubrecord() {
-   // Do nothing
+   typeCode = AbstractMetadataSubrecord.TITLE_SUBTYPE;
 } // end-method
 
 // ==========================================================================

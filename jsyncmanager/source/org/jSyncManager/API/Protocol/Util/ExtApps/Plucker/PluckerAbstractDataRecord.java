@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.8 2005/01/02 10:08:37 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.9 2005/01/06 04:02:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -71,8 +71,8 @@ import java.util.zip.*;
   * <B>NOTE:</B> Portions of this class are taken from the JPluck project (http://jpluck.sf.net),
   * and are licensed under the BSD license.  See source for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/06 04:02:56 $.
+  * @version $Revision: 1.9 $
   */
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
  
@@ -296,6 +296,15 @@ public void setUniqueID(char id) {
   */
 public char getNumParagraphs() {
    return numParagraphs;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the number of paragraphs for this record.
+  * @param num the number of paragraphs for this record.
+  */
+protected void setNumParagraphs(char num) {
+   numParagraphs = num;
 } // end-method
 
 // --------------------------------------------------------------------------

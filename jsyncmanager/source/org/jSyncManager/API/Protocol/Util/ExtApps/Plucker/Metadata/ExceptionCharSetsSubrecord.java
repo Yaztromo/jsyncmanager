@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExceptionCharSetsSubrecord.java,v 1.2 2004/12/15 19:10:45 yaztromo Exp $
+// $Id: ExceptionCharSetsSubrecord.java,v 1.3 2005/01/02 10:08:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A class to hold the Plucker metadata exception character set sub-record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:45 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:29 $.
+  * @version $Revision: 1.3 $
   */  
 public class ExceptionCharSetsSubrecord extends AbstractMetadataSubrecord {
 
@@ -46,7 +46,7 @@ public class ExceptionCharSetsSubrecord extends AbstractMetadataSubrecord {
 /** The default constructor.
   */
 public ExceptionCharSetsSubrecord() {
-   // Do nothing
+   typeCode = AbstractMetadataSubrecord.EXCEPTION_CHARSETS_SUBTYPE;
 } // end-method
 
 // ==========================================================================

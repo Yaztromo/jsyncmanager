@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextString.java,v 1.4 2004/12/15 08:11:41 yaztromo Exp $
+// $Id: TextString.java,v 1.5 2004/12/16 03:21:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -39,7 +39,7 @@ public class TextString extends AbstractTextFunction {
 
 public TextString(String s) {
    super(FUNCTION_ID);
-   text = s;
+   text = s.replace('\n', ' ').replace('\r', ' ');
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -60,7 +60,7 @@ public String getText() {
 // --------------------------------------------------------------------------
 
 public void setText(String s) {
-   text = s;
+   text = s.replace('\n', ' ').replace('\r', ' ');
 } // end-method
 
 // --------------------------------------------------------------------------
