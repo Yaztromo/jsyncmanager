@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SetFontFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
+// $Id: SetFontFunction.java,v 1.4 2004/12/15 08:11:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -85,7 +85,7 @@ public int writeAsBytes(byte[] buffer, int offset) {
    int i=offset;
    buffer[i++] = 0;
    buffer[i++] = functionCode;
-   fontID = buffer[i++];
+   buffer[i++] = fontID;
    
    return i;
 } // end-method

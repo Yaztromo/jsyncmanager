@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerExternalBookmarkRecord.java,v 1.2 2005/01/02 10:08:37 yaztromo Exp $
+// $Id: PluckerExternalBookmarkRecord.java,v 1.3 2005/01/10 20:29:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/10 20:29:27 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerExternalBookmarkRecord extends PluckerAbstractDataRecord {
@@ -126,10 +126,10 @@ protected byte[] generateHeaderBlock() {
    byte[] ret = new byte[size];
 
    int j=bookmarks.size()*4;  // Figure out how big the data table is
-   int i=0, k=j;
+   int i=0, k=size-j;
    
    i = UnsignedByte.copyCharToByteArray((char)bookmarks.size(), ret, i);
-   i = UnsignedByte.copyCharToByteArray((char)(size-j), ret, i);
+   i = UnsignedByte.copyCharToByteArray((char)(k+PluckerAbstractDataRecord.PACKET_HEADER_SIZE), ret, i);
 
    for(Enumeration e = bookmarks.elements();e.hasMoreElements();) {
       ExternalBookmark eb = (ExternalBookmark)e.nextElement();
@@ -197,8 +197,9 @@ protected void parseFields() throws ParseException {
 public String toString() {
    StringBuffer sb = new StringBuffer();
 
-   for(Enumeration e = bookmarks.elements();e.hasMoreElements();) {
-      sb.append(e.nextElement().toString());
+   for(int i=0;i<bookmarks.size();i++) {
+      sb.append("Index #").append(i).append('\n');
+      sb.append(bookmarks.elementAt(i).toString());
    } // end-for
    
    return sb.toString();
