@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 3.5 2004/08/05 15:50:13 yaztromo Exp $
+// $Id: DLP_Date.java,v 3.6 2004/08/09 04:54:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:13 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:54:00 $.
+  * @version $Revision: 3.6 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -266,6 +266,17 @@ public static DLP_Date emptyDate() {
    d.second = 0;
    return d;
 } // end-static-method
+
+// --------------------------------------------------------------------------
+
+/** Converts a calendar object to a long representing seconds since January 1st, 1904 @ 00:00.
+  * @param calendar a java.util.Calendar instance containing the time you want to convert.
+  * @return a long representing seconds since January 1st, 1904 @ 00:00.
+  */
+public static long calendar2Seconds(Calendar calendar) {
+   long currentTime = calendar.getTime().getTime();
+   return (long)((currentTime - JAN1_1904_MS_FROM_EPOCH)/1000L);
+} // end-method
 
 // ==========================================================================
 
