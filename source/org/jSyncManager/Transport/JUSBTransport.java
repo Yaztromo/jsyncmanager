@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 1.1 2002/11/23 21:35:39 yaztromo Exp $
+// $Id: JUSBTransport.java,v 1.1.1.1 2002/11/27 17:28:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -39,6 +39,9 @@ import usb.util.*;
 import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 import org.jSyncManager.API.Transport.*;
 
+import org.jSyncManager.API.Protocol.USB_Packet;
+import org.jSyncManager.API.Tools.UnsignedByte;
+
 // ==========================================================================
 
 /**
@@ -47,8 +50,8 @@ import org.jSyncManager.API.Transport.*;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/23 21:35:39 $.
- * @version $Revision: 1.1 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:48 $.
+ * @version $Revision: 1.1.1.1 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener, ActionListener
@@ -64,11 +67,12 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 	
 	private transient DataInputStream dis = null;
 	private transient DataOutputStream dos = null;
-	private transient DataInputStream dis16 = null;
-	private transient DataOutputStream dos16 = null;
 	
 	/** A button for the user to press when they want settings to take effect. */
 	protected transient JButton okButton = null;
+
+   private transient byte transactionID=(byte)0;
+   private transient boolean initialized = false;
 	
 // ==========================================================================
 
@@ -134,6 +138,7 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 		try
 		{
 			JUSBTransport usb = new JUSBTransport();
+         usb.initialize();
 		}
 		catch (TransportException exc)
 		{
@@ -201,6 +206,7 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 	 *
 	 */
 	public void initialize() throws TransportException {
+      if (initialized) return;
 		System.err.println("\nBeginning JUSBTransport.initialize()");
 
 		try {
@@ -208,7 +214,7 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 				throw new RuntimeException("transport.usb.usbunavailable");
 			}
 			host.addUSBListener(this);
-		
+         initialized=true;		
 		} catch (Throwable e) {
 			throw (new TransportException(e));
 		}
@@ -286,20 +292,16 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 	 * @exception TransportException throws any required exception.
 	 *
 	 */
-	public void close() throws TransportException
-	{
-		if (isConnected())
-		{
+	public void close() throws TransportException {
+		if (isConnected()) {
 			System.err.println("Closing JUSBTransport");
 			flush();
-			try
-			{
+			try {
 				dis.close();
 				dos.close();
+            dis = null; dos = null;
 				connected = false;
-			}
-			catch (java.io.IOException exc)
-			{
+			} catch (java.io.IOException exc) {
 				throw(new TransportException(exc));
 			}
 		}
@@ -311,18 +313,14 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 	 * @exception thrown when a problem occurs with flushing the stream.
 	 *
 	 */
-	public void flush() throws TransportException
-	{
-		try
-		{
-			while (dis.available() > 0)
-			{
+   public void flush() throws TransportException {
+      if (!isConnected()) return;
+		try {
+			while (dis.available() > 0) {
 				dis.read();
 			}
 			dos.flush();
-		}
-		catch (java.io.IOException exc)
-		{
+		} catch (java.io.IOException exc) {
 			throw(new TransportException(exc));
 		}
 	}
@@ -349,12 +347,9 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
       System.err.println("[USB] > readByte > Awakened!");
    } /* endif */
 
-		try
-		{
+		try {
 			return dis.readByte();
-		}
-		catch(IOException exc)
-		{
+		} catch(IOException exc) {
          System.err.println("USB > readByte > "+exc);
 			return 0;
 		}
@@ -367,14 +362,12 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 	 * @param data the bytes to be written to the underlying stream.
 	 *
 	 */
-	public void writeBytes(byte[] data)
-	{
-		try
-		{
-			dos.write(data, 0, data.length);
-		}
-		catch (IOException exc)
-		{
+   public void writeBytes(byte[] data) {
+		try {
+			dos.write(data);
+         dos.flush();
+		} catch (IOException exc) {
+         System.err.println("[USBTransport] - Failed to write data bytes!");
 		}
 	}
 	
@@ -481,43 +474,20 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
                      System.err.println(" Max Packet Size: " + end_tmp.getMaxPacketSize());
                   }
 
-
-                  if (end_tmp.getType().equalsIgnoreCase("bulk") && end_tmp.getMaxPacketSize()==16) {
-                     if (end_tmp.isInput()) {
-                        if (dis == null) {
-                           BufferedInputStream bis16=new BufferedInputStream(end_tmp.getInputStream(), 64);
-                           dis16 = new DataInputStream(bis16);
-                           System.err.println("16 bit Socket input streams created\n");
-                        }
-                     } else {
-                        if (dos == null) {
-                           BufferedOutputStream bos16=new BufferedOutputStream(end_tmp.getOutputStream(), 64);
-                           dos16 = new DataOutputStream(bos16);
-                           System.err.println("16 bitSocket output streams created\n");
-                        }
-                     }
-                  }
-
                   if (end_tmp.getType().equalsIgnoreCase("bulk") && end_tmp.getMaxPacketSize()==64) {
                      if (end_tmp.isInput()) {
-                        if (dis == null) {
-                           BufferedInputStream bis=new BufferedInputStream(end_tmp.getInputStream(), 64);
-                           dis = new DataInputStream(bis);
-                           System.err.println("Socket input streams created\n");
-                           //TxHandshake();
-                        }
+                        BufferedInputStream bis=new BufferedInputStream(end_tmp.getInputStream(), 64);
+                        dis = new DataInputStream(bis);
+                        System.err.println("Socket input streams created\n");
                      } else {
-                        if (dos == null) {
-                           BufferedOutputStream bos=new BufferedOutputStream(end_tmp.getOutputStream(), 64);
-                           dos = new DataOutputStream(bos);
-                           System.err.println("Socket output streams created\n");
-                           RxHandshake();
-                        }
+                        BufferedOutputStream bos=new BufferedOutputStream(end_tmp.getOutputStream(), 64);
+                        dos = new DataOutputStream(bos);
+                        System.err.println("Socket output streams created\n");
                      }
-                     //end_tmp.clearHalt();
                   }
                }
 
+               // Notify the readByte method to wake up.
                synchronized(this) {
                   notifyAll();
                } // end-synchronized
@@ -533,8 +503,7 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 // --------------------------------------------------------------------------
 
 	/** Device removed. */
-	public void deviceRemoved(Device dev) throws IOException
-	{
+	public void deviceRemoved(Device dev) throws IOException {
 //		try
 //		{
 //			if (isConnected())
@@ -751,141 +720,6 @@ public class JUSBTransport extends USBTransportInterface implements USBListener,
 			}
 		}
 	}
-
-// --------------------------------------------------------------------------
-	
-/**
- * Fully read the amount of requested data from an input stream
- */
-void readFully( InputStream is, byte[] data, int offset, int length ) throws IOException {
-    System.err.println("[USB] > readFully > Reading "+length+" bytes...");
-    for( int i=0; i<length; ) {
-        int bytesRead = is.read( data, offset+i, length-i );
-         System.err.println("[USB] > readFully > offset = "+(offset)+", bytesRead = "+(bytesRead));
-         System.err.println("[USB] > readFully > offset+i = "+(offset+i)+", offset+bytesRead = "+(offset+bytesRead));
-         for (int j=offset+i;j<i+bytesRead;j++) {
-            System.out.print(org.jSyncManager.API.Tools.UnsignedByte.toString(data[j]));
-            System.out.print(" ");
-         } /* endfor */
-            System.out.print("\n");
-        System.err.println("[USB] > readFully > Read "+ bytesRead +" bytes.");
-        if( bytesRead < 0 ) {
-            System.err.println("[USB] > readFully > Unexpected EOF...");
-            throw new EOFException( "Unexpected EOF" );
-        }
-        i += bytesRead;
-    }
-}
-
-// --------------------------------------------------------------------------
-	
-/**
- * USB Receive Handshake
- */
-void RxHandshake() throws IOException {
-   System.err.println("[USB] > RxHandshake > Starting handshake...");
-    byte[] msg1 = {
-        (byte)0x12,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x24,(byte)0xff,(byte)0xff,(byte)0xff,(byte)0xff,
-        (byte)0x3c,(byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0xc0,(byte)0xa8,(byte)0xa5,(byte)0x1f,(byte)0x04,(byte)0x27,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00
-    };
-
-    byte[] msg2 = {
-        (byte)0x13,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x20,(byte)0xff,(byte)0xff,(byte)0xff,(byte)0xff,
-        (byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x01,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00 };
-
-    byte[] buffer = new byte[200];
-
-    System.err.println("[USB] > RxHandshake > Reading 22 bytes...");
-    // Dump 22 Bytes
-    readFully( dis, buffer, 0, 28 );
-   // Identify "headerless packet"
-   //if( (byte)0x90 != buffer[0] ) {
-   //  readFully( dis, buffer, 0, 6 );
-   //  readFully( dis, buffer, 0, 22 );
-   //}
-
-    System.err.println("[USB] > RxHandshake > Writing msg1...");
-    dos.write( msg1 );
-    dos.flush();
-
-    System.err.println("[USB] > RxHandshake > Reading 50 bytes...");
-    // Dump 50 Bytes
-    readFully( dis, buffer, 0, 50 );
-
-    dos.write( msg2 );
-    dos.flush();
-
-    System.err.println("[USB] > RxHandshake > Writing 8 bytes...");
-    // Dump 8 Bytes
-    readFully( dis, buffer, 0, 8 );
-
-}
-
-// --------------------------------------------------------------------------
-	
-/**
- * USB Transmit Handshake
- */
-void TxHandshake() throws IOException {
-   System.err.println("[USB] > TxHandshake > Starting handshake...");
-    byte[] msg1 = {
-        (byte)0x90,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x08,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00 };
-
-    byte[] msg2 = {
-        (byte)0x92,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x24,(byte)0xff,(byte)0xff,(byte)0xff,(byte)0xff,
-        (byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x3c,(byte)0x40,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0xc0,(byte)0xa8,(byte)0xa5,(byte)0x1e,(byte)0x04,(byte)0x01,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00
-    };
-
-    byte[] msg3  = {
-        (byte)0x93,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-        (byte)0x00,(byte)0x00
-    };
-
-    byte[] buffer = new byte[200];
-
-    System.err.println("[USB] > TxHandshake > Writing 22 bytes...");
-    dos16.write( msg1 );
-    dos16.flush();
-
-    System.err.println("[USB] > TxHandshake > Reading 50 bytes...");
-    // Dump 50 Bytes
-    readFully( dis, buffer, 0, 50 );
-
-    System.err.println("[USB] > TxHandshake > Writing "+msg2.length+" bytes...");
-    dos16.write( msg2 );
-    dos16.flush();
-
-    System.err.println("[USB] > TxHandshake > Reading 46 bytes...");
-    // Dump 46 Bytes
-    readFully( dis, buffer, 0, 46 );
-
-    System.err.println("[USB] > TxHandshake > Writing "+msg3.length+" bytes...");
-    dos16.write( msg3 );
-    dos16.flush();
-}
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: CMP_DLP.java,v 1.1.1.1 2002/11/27 17:27:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,17 +28,22 @@ package org.jSyncManager.API.Protocol;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.PrintStream;
 
+// ==========================================================================
+
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:27:54 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class CMP_DLP {
-	protected PADP padpHandler=null;
+	protected CMPDLPTransferInterface padpHandler=null;
 	protected boolean connected=false;
 	protected int speed = 9600;
+
+// ==========================================================================
+
 /**
  * Insert the method's description here.
  * Creation date: (09/04/00 4:55:37 PM)
@@ -46,29 +51,56 @@ public class CMP_DLP {
 
 protected CMP_DLP() {
 	// Do nothing
-}
-public CMP_DLP(PADP padp) {
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+public CMP_DLP(CMPDLPTransferInterface padp) {
 	padpHandler = padp;
 	padpHandler.connect();
-}
-public void connect() throws NotConnectedException {
-	byte speedFlag = 0;
-	GenericPacket genericpacket = padpHandler.readPacket();
-	if(determinePacketType(genericpacket)) return;
-	if(speed!=9600) speedFlag = -128;
+} // end-constructor
 
-	try {
-		padpHandler.transmitPacket(new CMP_Packet((byte)2, speedFlag, (byte)0, (byte)0, speed).packet2Bytes(), (byte)3, (byte)3);
-	} catch(PADP_PacketTooBigException ex) {} 
+// ==========================================================================
+
+public void connect() throws NotConnectedException {
+   byte speedFlag = 0;
+
+   if (padpHandler instanceof PADP) {
+      GenericPacket genericpacket = padpHandler.readPacket();
+      if(determinePacketType(genericpacket)) return;
+      if(speed!=9600) speedFlag = -128;
+
+      try {
+         padpHandler.transmitPacket(new CMP_Packet((byte)2, speedFlag, (byte)0, (byte)0, speed).packet2Bytes(), (byte)3, (byte)3);
+      } catch(PADP_PacketTooBigException ex) {} 
+   } /* endif */
+
+   if (padpHandler instanceof USB) {
+      try {
+         rxHandshake();
+      } /* endtry */
+      catch (Exception e) {
+         System.out.println("[CMP-DLP] - Caught Exception "+e);
+      } /* endcatch */
+   } /* endif */
 	
 	connected = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected boolean determinePacketType(GenericPacket genericpacket) {
 	return genericpacket.data[0] >= 16;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void disconnect() {
 	disconnect((char)0);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void disconnect(char c) {
 	byte data[][] = new byte[1][2];
 	data[0][0] = (byte)(c / 256);
@@ -87,7 +119,10 @@ public void disconnect(char c) {
 
 	padpHandler.disconnect();
 	connected = false;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLP_Packet getDLPPacket(DLP_Packet dlp_packet) throws NotConnectedException, DLPError {
 	if(!connected) throw new NotConnectedException("Not connected.");
 
@@ -111,7 +146,7 @@ public DLP_Packet getDLPPacket(DLP_Packet dlp_packet) throws NotConnectedExcepti
 	}
 
 	if((genericpacket.data[0] < 16) & (genericpacket.data[0] >= 0)) {
-		System.out.println("## First byte is less than 0x10: " + UnsignedByte.toString(genericpacket.data[0]));
+		System.out.println("[CMP] - First byte is less than 0x10: " + UnsignedByte.toString(genericpacket.data[0]));
 		return null;
 	}
 	
@@ -122,24 +157,36 @@ public DLP_Packet getDLPPacket(DLP_Packet dlp_packet) throws NotConnectedExcepti
 	} else {
 		return pkt;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @return int
  */
 public int getSpeed() {
 	return speed;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean isConnected() {
 	return connected;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @param newValue int
  */
 public void setSpeed(int newValue) {
 	this.speed = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void suspend() throws NotConnectedException {
 	byte data[][] = {{0, 0}};
 
@@ -153,6 +200,53 @@ public void suspend() throws NotConnectedException {
 	} catch(DLPError ex) {}
 	
 	connected = false;
-	padpHandler.suspendPADP();
-}
-}
+	padpHandler.suspendConnection();
+} // end-method
+
+// --------------------------------------------------------------------------
+	
+/**
+ * USB Receive Handshake
+ */
+protected void rxHandshake() throws Exception {
+   byte[] msg1 = {
+      (byte)0x12,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x24,(byte)0xff,(byte)0xff,(byte)0xff,(byte)0xff,
+      (byte)0x3c,(byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0xc0,(byte)0xa8,(byte)0xa5,(byte)0x1f,(byte)0x04,(byte)0x27,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00
+   };
+
+   byte[] msg2 = {
+      (byte)0x13,(byte)0x01,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x20,(byte)0xff,(byte)0xff,(byte)0xff,(byte)0xff,
+      (byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x01,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
+      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00 };
+
+   GenericPacket pkt;
+
+   // Dump 22 Bytes
+   pkt=padpHandler.readPacket();
+
+   padpHandler.transmitPacket(msg1, (byte)0, (byte)0);
+   
+   // Dump 50 Bytes
+   pkt=padpHandler.readPacket();
+
+   padpHandler.transmitPacket(msg2, (byte)0, (byte)0);
+
+   // Dump 8 Bytes
+   pkt=padpHandler.readPacket();
+} // end-method
+
+// ==========================================================================
+
+} // end-class

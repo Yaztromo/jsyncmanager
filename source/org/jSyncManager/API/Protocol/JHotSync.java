@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.8 2002/11/19 17:55:38 yaztromo Exp $
+// $Id: JHotSync.java,v 1.1.1.1 2002/11/27 17:28:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,11 +32,13 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.util.Calendar;
 
+// ==========================================================================
+
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:38 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:00 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class JHotSync {
@@ -45,21 +47,35 @@ public class JHotSync {
 	CMP_DLP cmpDlpHandler = null;
 	SLPTransportInterface transport = null;
 	final static DLPVersion DLP_VERSION = new DLPVersion(1,3);
+   USB usbHandler=null;
+
+// ==========================================================================
 
 public JHotSync(CMP_DLP cmp_dlp) {
 	cmpDlpHandler = cmp_dlp;
 }
+
+// ==========================================================================
+
 public JHotSync(SLPTransportInterface slptransportinterface) {
-	slpHandler = new SLP(slptransportinterface);
-	slpHandler.setDebugOutputStream(System.out);
-	
-	padpHandler = new PADP(slpHandler);
-	cmpDlpHandler = new CMP_DLP(padpHandler);
 	transport = slptransportinterface;
 
-	//padpHandler.enableDebugMode();
-	//slpHandler.enableDebugMode();
-}
+   if (slptransportinterface instanceof SerialTransportInterface) {
+	  slpHandler = new SLP(slptransportinterface);
+	  slpHandler.setDebugOutputStream(System.out);
+	
+	  padpHandler = new PADP(slpHandler);
+	  cmpDlpHandler = new CMP_DLP(padpHandler);
+   } /* endif */
+
+   if (slptransportinterface instanceof USBTransportInterface) {
+      usbHandler=new USB((USBTransportInterface)slptransportinterface);
+      cmpDlpHandler = new CMP_DLP(usbHandler);
+   } /* endif */
+} // end-constructor
+
+// ==========================================================================
+
 public void addSyncLogEntry(String s) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[] = s.getBytes();
 	byte abyte1[][] = new byte[1][abyte0.length + 1];
@@ -77,6 +93,9 @@ public void addSyncLogEntry(String s) throws DLPFunctionCallException, NotConnec
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.cleanupDatabase()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void cleanupDatabase(byte byte0) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = new byte[1][1];
 	abyte0[0][0] = byte0;
@@ -90,6 +109,9 @@ public void cleanupDatabase(byte byte0) throws DLPFunctionCallException, NotConn
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.cleanupDatabase()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void closeAllDatabases() throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CLOSE_DATABASE, null, 33);
 	dlp_packet.hostSocket = 3;
@@ -101,6 +123,9 @@ public void closeAllDatabases() throws DLPFunctionCallException, NotConnectedExc
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.closeAllDatabases()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void closeDatabase(byte byte0) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = new byte[1][1];
 	abyte0[0][0] = byte0;
@@ -114,12 +139,15 @@ public void closeDatabase(byte byte0) throws DLPFunctionCallException, NotConnec
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.closeDatabase()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void connect() throws NotConnectedException {
-	try {
-		transport.flush();
-	} catch(TransportException ex) {
-		throw new NotConnectedException("Unable to flush serial buffer.");
-	} catch(NullPointerException ex) {}
+   try {
+      transport.flush();
+   } catch(TransportException ex) {
+      throw new NotConnectedException("Unable to flush serial buffer.");
+   } catch(NullPointerException ex) {}
 	
 	cmpDlpHandler.connect();
 
@@ -131,6 +159,9 @@ public void connect() throws NotConnectedException {
 		throw new NotConnectedException("Unable to change speed to " + getSpeed() + " because:\n" + exception.toString());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public byte createDatabase(byte byte0, int i, int j, String s, char c, char c1) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][15 + s.length()];
@@ -167,6 +198,9 @@ public byte createDatabase(byte byte0, int i, int j, String s, char c, char c1) 
 	abyte0 = dlp_packet1.readArgument(1);
 	return abyte0[0];
 }
+
+// --------------------------------------------------------------------------
+
 public byte createDatabase(byte byte0, String s, String s1, String s2, char c, char c1) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][15 + s2.length()];
@@ -200,6 +234,9 @@ public byte createDatabase(byte byte0, String s, String s1, String s2, char c, c
 	abyte0 = dlp_packet1.readArgument(1);
 	return abyte0[0];
 }
+
+// --------------------------------------------------------------------------
+
 public void deleteDatabase(byte byte0, String s) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[] = s.getBytes();
 	byte abyte1[][] = new byte[1][2 + s.length() + 1];
@@ -219,6 +256,9 @@ public void deleteDatabase(byte byte0, String s) throws DLPFunctionCallException
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.deleteDatabase()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void deleteRecord(byte byte0, byte byte1, int i) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = new byte[1][6];
 	int j = 0;
@@ -238,6 +278,9 @@ public void deleteRecord(byte byte0, byte byte1, int i) throws DLPFunctionCallEx
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.deleteRecord()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void deleteResource(byte dbID, byte flags, int type, char resourceID) throws DLPFunctionCallException, NotConnectedException {
 	byte adbID[][] = new byte[1][8];
 	int j = 0;
@@ -259,12 +302,21 @@ public void deleteResource(byte dbID, byte flags, int type, char resourceID) thr
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.deleteResource()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void disconnect() throws NotConnectedException {
 	cmpDlpHandler.disconnect();
 }
+
+// --------------------------------------------------------------------------
+
 public void disconnect(char c) throws NotConnectedException {
 	cmpDlpHandler.disconnect(c);
 }
+
+// --------------------------------------------------------------------------
+
 public DLPBlock getApplicationBlock(byte byte0, int i, int j) throws DLPFunctionCallException, NotConnectedException {
 	Object obj = null;
 	byte abyte1[][] = new byte[1][6];
@@ -287,9 +339,15 @@ public DLPBlock getApplicationBlock(byte byte0, int i, int j) throws DLPFunction
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getApplicationBlock()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public CMP_DLP getCmpDlpHandler() {
 	return cmpDlpHandler;
 }
+
+// --------------------------------------------------------------------------
+
 /** Gets the list of information on the databases stored on the remote Palm Computing Platform device. 
   * @param searchFlags the search flags to use for reading the database info (ie: DLPDatabase.RAM_BASED and DLPDatabase.ROM_BASED) 
   * @param cardNumber  the card number to read database information objects from. 
@@ -319,6 +377,9 @@ public DLPDatabaseListGroup getDatabaseList(byte searchFlags, byte cardNumber, c
 	}
 	return new DLPDatabaseListGroup(dlp_packet1.readArgument(1));
 }
+
+// --------------------------------------------------------------------------
+
 public int getOpenDatabaseInfo(byte dbID) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][1];
@@ -335,12 +396,21 @@ public int getOpenDatabaseInfo(byte dbID) throws DLPFunctionCallException, NotCo
 	byte adbID[] = dlp_packet1.readArgument(1);
 	return UnsignedByte.unsignedBytes2Char(adbID[0], adbID[1]);
 }
+
+// --------------------------------------------------------------------------
+
 public PADP getPADPHandler() {
 	return padpHandler;
 }
+
+// --------------------------------------------------------------------------
+
 public SLP getSLPHandler() {
 	return slpHandler;
 }
+
+// --------------------------------------------------------------------------
+
 public DLPBlock getSortBlock(byte byte0, int i, int j) throws DLPFunctionCallException, NotConnectedException {
 	Object obj = null;
 	byte abyte1[][] = new byte[1][6];
@@ -363,13 +433,20 @@ public DLPBlock getSortBlock(byte byte0, int i, int j) throws DLPFunctionCallExc
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getApplicationBlock()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @return int
  */
+
 public int getSpeed() {
 	return cmpDlpHandler.getSpeed();
 }
+
+// --------------------------------------------------------------------------
+
 public DLPStorageInfo getStorageInfo(byte card) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet respPkt = null;
 	byte pktData[][] = new byte[1][2];
@@ -388,6 +465,9 @@ public DLPStorageInfo getStorageInfo(byte card) throws DLPFunctionCallException,
 	DLPStorageInfo dlpstorageinfo = new DLPStorageInfo(respPkt.readArgument(1), respPkt.readArgument(2));
 	return dlpstorageinfo;
 }
+
+// --------------------------------------------------------------------------
+
 public DLPSystemInfo getSystemInfo() throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet respPkt = null;
 	byte pktData[][] = new byte[1][4];
@@ -405,6 +485,9 @@ public DLPSystemInfo getSystemInfo() throws DLPFunctionCallException, NotConnect
 	respPkt.readArgument(1);
 	return new DLPSystemInfo(respPkt.readArgument(1), respPkt.readArgument(2));
 }
+
+
+// --------------------------------------------------------------------------
 
 public Calendar getTime() throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
@@ -425,6 +508,9 @@ public Calendar getTime() throws DLPFunctionCallException, NotConnectedException
 		throw new DLPFunctionCallException(invaliddlpdateexception.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public DLPUserInfo getUserInfo() throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_USER_INFO, null);
@@ -438,9 +524,15 @@ public DLPUserInfo getUserInfo() throws DLPFunctionCallException, NotConnectedEx
 	}
 	return new DLPUserInfo(dlp_packet1.readArgument(1));
 }
+
+// --------------------------------------------------------------------------
+
 public boolean isConnected() {
 	return cmpDlpHandler.isConnected();
 }
+
+// --------------------------------------------------------------------------
+
 public void moveCategory(byte byte0, byte byte1, byte byte2) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = new byte[1][4];
 	abyte0[0][0] = byte0;
@@ -457,6 +549,9 @@ public void moveCategory(byte byte0, byte byte1, byte byte2) throws DLPFunctionC
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.moveCategory()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void openConduit() throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.OPEN_CONDUIT, null);
 	dlp_packet.hostSocket = 3;
@@ -468,6 +563,9 @@ public void openConduit() throws DLPFunctionCallException, NotConnectedException
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.openConduit()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public byte openDatabase(byte byte0, byte byte1, String s) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][3 + s.length()];
@@ -491,6 +589,9 @@ public byte openDatabase(byte byte0, byte byte1, String s) throws DLPFunctionCal
 	abyte0 = dlp_packet1.readArgument(1);
 	return abyte0[0];
 }
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @return DLPAppPreference
@@ -527,6 +628,9 @@ public DLPAppPreference readAppPreference(int creatorID, char prefID, char size,
 	byte abyte0[] = dlp_packet1.readArgument(1);
 	return new DLPAppPreference(abyte0);
 }
+
+// --------------------------------------------------------------------------
+
 public DLPRecord readNextModifiedRecord(byte dbID) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet pkt = null;
 	byte data[][] = new byte[1][1];
@@ -543,6 +647,9 @@ public DLPRecord readNextModifiedRecord(byte dbID) throws DLPFunctionCallExcepti
 	byte data2[] = pkt.readArgument(1);
 	return new DLPRecord(data2);
 }
+
+// --------------------------------------------------------------------------
+
 public DLPRecord readNextModifiedRecordInCategory(byte dbID, byte category) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][2];
@@ -562,6 +669,9 @@ public DLPRecord readNextModifiedRecordInCategory(byte dbID, byte category) thro
 	byte abyte0[] = dlp_packet1.readArgument(1);
 	return new DLPRecord(abyte0);
 }
+
+// --------------------------------------------------------------------------
+
 public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][2];
@@ -581,6 +691,9 @@ public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws DLPFu
 	byte abyte0[] = dlp_packet1.readArgument(1);
 	return new DLPRecord(abyte0);
 }
+
+// --------------------------------------------------------------------------
+
 public DLPRecord readRecord(byte byte0, char c, char c1, char c2) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][8];
@@ -606,6 +719,9 @@ public DLPRecord readRecord(byte byte0, char c, char c1, char c2) throws DLPFunc
 	byte abyte0[] = dlp_packet1.readArgument(1);
 	return new DLPRecord(abyte0);
 }
+
+// --------------------------------------------------------------------------
+
 public DLPRecord readRecord(byte byte0, int i, char c, char c1) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][10];
@@ -633,6 +749,9 @@ public DLPRecord readRecord(byte byte0, int i, char c, char c1) throws DLPFuncti
 	byte abyte0[] = dlp_packet1.readArgument(1);
 	return new DLPRecord(abyte0);
 }
+
+// --------------------------------------------------------------------------
+
 public int[] readRecordIDList(byte byte0, byte byte1, char c, char c1) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][6];
@@ -663,6 +782,9 @@ public int[] readRecordIDList(byte byte0, byte byte1, char c, char c1) throws DL
 		throw new DLPFunctionCallException("*** Caught exception " + throwable.toString() + " in JHotSync.readRecordIDList()", DLPFunctionCallException.NO_DLP_ERROR);
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public DLPResource readResource(byte byte0, char c, char c1, char c2) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][8];
@@ -688,6 +810,9 @@ public DLPResource readResource(byte byte0, char c, char c1, char c2) throws DLP
 	byte abyte0[] = dlp_packet1.readArgument(1);
 	return new DLPResource(abyte0);
 }
+
+// --------------------------------------------------------------------------
+
 public DLPResource readResource(byte byte0, int i, char c, char c1, char c2) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte1[][] = new byte[1][12];
@@ -717,6 +842,9 @@ public DLPResource readResource(byte byte0, int i, char c, char c1, char c2) thr
 	byte abyte0[] = dlp_packet1.readArgument(1);
 	return new DLPResource(abyte0);
 }
+
+// --------------------------------------------------------------------------
+
 public void resetRecordIndex(byte byte0) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = new byte[1][1];
 	abyte0[0][0] = byte0;
@@ -730,6 +858,9 @@ public void resetRecordIndex(byte byte0) throws DLPFunctionCallException, NotCon
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.readRecord()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void resetSyncFlags(byte byte0) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = new byte[1][1];
 	abyte0[0][0] = byte0;
@@ -743,6 +874,9 @@ public void resetSyncFlags(byte byte0) throws DLPFunctionCallException, NotConne
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.cleanupDatabase()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void resetSystem() throws DLPFunctionCallException, NotConnectedException {
 	System.out.println("*** resetSystem() called.");
 	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.RESET_SYSTEM, null);
@@ -755,6 +889,9 @@ public void resetSystem() throws DLPFunctionCallException, NotConnectedException
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.resetSystem()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @param speed int
@@ -762,6 +899,9 @@ public void resetSystem() throws DLPFunctionCallException, NotConnectedException
 public void setSpeed(int speed) {
 	cmpDlpHandler.setSpeed(speed);
 }
+
+// --------------------------------------------------------------------------
+
 public void setTime(Calendar calendar) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[][] = null;
 
@@ -783,17 +923,32 @@ public void setTime(Calendar calendar) throws DLPFunctionCallException, NotConne
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setTime()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @param t org.jSyncManager.API.Transport.SLPTransportInterface
  */
 public void setTransport(SLPTransportInterface t) {
-	transport=t;
-	padpHandler.disconnect();
-	slpHandler = new SLP(t);
-	padpHandler = new PADP(slpHandler);
-	cmpDlpHandler = new CMP_DLP(padpHandler);
+	transport = t;
+
+   if (t instanceof SerialTransportInterface) {
+	  slpHandler = new SLP(t);
+	  slpHandler.setDebugOutputStream(System.out);
+	
+	  padpHandler = new PADP(slpHandler);
+	  cmpDlpHandler = new CMP_DLP(padpHandler);
+   } /* endif */
+
+   if (t instanceof USBTransportInterface) {
+      usbHandler=new USB((USBTransportInterface)t);
+      cmpDlpHandler = new CMP_DLP(usbHandler);
+   } /* endif */
 }
+
+// --------------------------------------------------------------------------
+
 public void setUserInfo(DLPUserInfo dlpuserinfo) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[] = dlpuserinfo.object2Bytes();
 	byte abyte1[][] = new byte[1][abyte0.length];
@@ -808,12 +963,21 @@ public void setUserInfo(DLPUserInfo dlpuserinfo) throws DLPFunctionCallException
 		throw new DLPFunctionCallException("Error in setUserInfo: " + dlperror.getErrorCode(), dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void startTickles() {
 	if (padpHandler!=null) padpHandler.startTickles();
 }
+
+// --------------------------------------------------------------------------
+
 public void stopTickles() {
 	if (padpHandler!=null) padpHandler.stopTickles();
 }
+
+// --------------------------------------------------------------------------
+
 public void suspend() throws NotConnectedException {
 	cmpDlpHandler.suspend();
 
@@ -829,6 +993,9 @@ public void suspend() throws NotConnectedException {
 		System.out.println("[JHS]  > Unable to reset speed for suspend!");
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws DLPFunctionCallException, NotConnectedException {
 	byte temp[] = appBlock.getData();
 	int i = temp.length;
@@ -851,6 +1018,9 @@ public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws DLPFuncti
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeApplicationBlock()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void writeApplicationBlock(byte byte0, byte abyte0[]) throws DLPFunctionCallException, NotConnectedException {
 	int i = abyte0.length;
 	byte abyte1[][] = new byte[1][i + 4];
@@ -872,6 +1042,9 @@ public void writeApplicationBlock(byte byte0, byte abyte0[]) throws DLPFunctionC
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeApplicationBlock()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @param creatorID int
@@ -910,6 +1083,9 @@ public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPre
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeAppPreference()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public int writeRecord(byte byte0, byte byte1, int i, byte byte2, byte byte3, byte abyte0[]) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	byte abyte2[][] = new byte[1][abyte0.length + 8];
@@ -939,6 +1115,9 @@ public int writeRecord(byte byte0, byte byte1, int i, byte byte2, byte byte3, by
 	byte abyte1[] = dlp_packet1.readArgument(1);
 	return UnsignedByte.unsignedBytes2Int(abyte1[j++], abyte1[j++], abyte1[j++], abyte1[j++]);
 }
+
+// --------------------------------------------------------------------------
+
 public int writeRecord(byte dbID, byte flags, DLPRecord record) throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet tempPacket = null;
 	byte recData[] = record.getData();
@@ -970,6 +1149,9 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws DLPFuncti
 	byte adbID[] = tempPacket.readArgument(1);
 	return UnsignedByte.unsignedBytes2Int(adbID[i++], adbID[i++], adbID[i++], adbID[i++]);
 }
+
+// --------------------------------------------------------------------------
+
 public void writeResource(byte byte0, int i, char c, byte abyte0[]) throws DLPFunctionCallException, NotConnectedException {
 	int j = abyte0.length;
 	byte abyte1[][] = new byte[1][j + 10];
@@ -997,6 +1179,9 @@ public void writeResource(byte byte0, int i, char c, byte abyte0[]) throws DLPFu
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeResource()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void writeResource(byte byte0, DLPResource dlpresource) throws DLPFunctionCallException, NotConnectedException {
 	byte abyte0[] = dlpresource.getData();
 	int i = dlpresource.getResourceType();
@@ -1027,6 +1212,9 @@ public void writeResource(byte byte0, DLPResource dlpresource) throws DLPFunctio
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeResource()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws DLPFunctionCallException, NotConnectedException {
 	byte blockData[] = sortBlock.getData();
 	int i = blockData.length;
@@ -1049,6 +1237,9 @@ public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws DLPFunctionCall
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeSortBlock()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
 public void writeSortBlock(byte byte0, byte abyte0[]) throws DLPFunctionCallException, NotConnectedException {
 	int i = abyte0.length;
 	byte abyte1[][] = new byte[1][i + 4];
@@ -1070,4 +1261,7 @@ public void writeSortBlock(byte byte0, byte abyte0[]) throws DLPFunctionCallExce
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getApplicationBlock()", dlperror.getErrorCode());
 	}
 }
-}
+
+// ==========================================================================
+
+} // end-class

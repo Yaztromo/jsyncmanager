@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.5 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: PADP.java,v 1.1.1.1 2002/11/27 17:28:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -31,11 +31,11 @@ import java.io.PrintStream;
 /** PADP class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:02 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
-public class PADP extends Thread implements PacketTimerInterface {
+public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
 	private final int queueLength = 4;
 	private SLP slpHandler;
 	private volatile PacketTimer ackTimer;
@@ -366,7 +366,7 @@ protected synchronized void selfDisconnect() {
 	if(interPktTimer!=null && interPktTimer.isAlive()) interPktTimer.interrupt();
 	if(debugMode) out.println("[PADP] - Disconnecting from SLP layer...");
 	slpHandler.disconnect();
-	suspendPADP();
+	suspendConnection();
 	notifyAll();
 }
 
@@ -460,7 +460,7 @@ public synchronized void stopTickles() {
 	}
 }
 
-public synchronized void suspendPADP() {
+public synchronized void suspendConnection() {
 	connectState=1;
 	transID = -1;
 	ackTimer = null;
@@ -473,7 +473,7 @@ public synchronized void timerExpired(PacketTimer packettimer) {
 		if(debugMode) out.println("[PADP] - ACK Timer timed-out.  Retries=" + (retries + 1));
 
 		if(retries == 10) {
-			suspendPADP();
+			suspendConnection();
 		} else {
 			retries++;
 			if(debugMode) out.println("[PADP] - Resending last packet...");
@@ -492,7 +492,7 @@ public synchronized void timerExpired(PacketTimer packettimer) {
 
 	if(interPktTimer != null && packettimer == interPktTimer) {
 		if(debugMode) out.println("[PADP] - Inter-packet timer timed out.  Suspending...");
-		suspendPADP();
+		suspendConnection();
 	}
 
 	if(tickleTimer != null && packettimer == tickleTimer) {

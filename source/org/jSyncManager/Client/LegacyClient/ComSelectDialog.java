@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.8 2002/11/19 22:11:00 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.1.1.1 2002/11/27 17:28:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 22:11:00 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:26 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -87,7 +87,7 @@ public ComSelectDialog(Frame owner) throws Exception {
       dos.writeBytes("# jSyncManager Transport Properties File\n");
       dos.writeBytes("jsyncman.transport.0=CommAPITransport\n");
       dos.writeBytes("jsyncman.transport.1=ModemTransport\n");
-      dos.writeBytes("jsyncman.transport.2=USBTransport\n");
+      dos.writeBytes("jsyncman.transport.2=JUSBTransport\n");
       dos.close();
       fos.close();
    } /* endif */

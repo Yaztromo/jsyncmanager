@@ -1,0 +1,76 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.API.Protocol;
+
+// ==========================================================================
+
+/**
+ * CMP-DLP protocol transfer interface.
+ * This interface needs to be implemented by any protocol that sits underneath the CMP-DLP layer.
+ * @author Brad BARCLAY &gt;bbarclay@jsyncmanager.org&lt;
+ * @author Last modified by: $Author$.
+ * @version $Revision$
+ */
+
+public interface CMPDLPTransferInterface {
+
+// ==========================================================================
+
+/** Method to be called to initialize the connection.
+  */
+public void connect();
+
+// --------------------------------------------------------------------------
+
+/** Reads a packet from the underlying communication subsystem.
+  * @return A GenericPacket object containing the read data.
+  */
+public GenericPacket readPacket() throws NotConnectedException;
+
+// --------------------------------------------------------------------------
+
+/** Transmits a packet to the underlying communication subsystem.
+  * @param data the data to transmit.
+  * @param srcSocket the socket that was the source of this data (may be ignored).
+  * @param destSocket the socket that is the intended destination of this data (may be ignored).
+  */
+public void transmitPacket(byte[] date, byte srcSocket, byte destSocket) throws NotConnectedException, PADP_PacketTooBigException;
+
+// --------------------------------------------------------------------------
+
+/** Disconnects the connection to the underlying communication subsystem.
+  */
+public void disconnect();
+
+// --------------------------------------------------------------------------
+
+/** Suspends access to the underlying communication subsystem.
+  */
+public void suspendConnection();
+
+// ==========================================================================
+
+} // end-interface

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB_Packet.java,v 1.1 2002/11/23 21:35:39 yaztromo Exp $
+// $Id: USB_Packet.java,v 1.1.1.1 2002/11/27 17:28:05 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** USB_Packet class.
   * This class holds a USB packet.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/23 21:35:39 $.
-  * @version $Revision: 1.1 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:05 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class USB_Packet implements Serializable {
@@ -60,7 +60,7 @@ private USB_Packet() {
 
 // --------------------------------------------------------------------------
 
-USB_Packet(byte type, byte transID, byte[] data) {
+public USB_Packet(byte type, byte transID, byte[] data) {
    packetType=type;
    transactionID=transID;
    this.data=data;
@@ -69,7 +69,7 @@ USB_Packet(byte type, byte transID, byte[] data) {
 
 // ==========================================================================
 
-static USB_Packet bytes2Packet(byte pkt[]) {
+public static USB_Packet bytes2Packet(byte pkt[]) {
 	USB_Packet usb_packet = new USB_Packet();
 	int i = 0;
 	usb_packet.packetType = pkt[i++];
@@ -85,7 +85,20 @@ static USB_Packet bytes2Packet(byte pkt[]) {
 
 // --------------------------------------------------------------------------
 
-byte[] packet2Bytes() {
+public static USB_Packet bytes2Packet(byte headerPkt[], byte dataPkt[]) {
+	USB_Packet usb_packet = new USB_Packet();
+	int i = 0;
+	usb_packet.packetType = headerPkt[i++];
+	usb_packet.transactionID = headerPkt[i++];
+	usb_packet.packetSize = UnsignedByte.unsignedBytes2Int(headerPkt[i++], headerPkt[i++], headerPkt[i++], headerPkt[i++]);
+	if(dataPkt==null || dataPkt.length == 0) return usb_packet;
+	usb_packet.data = dataPkt;
+	return usb_packet;
+} // end-static-method
+
+// --------------------------------------------------------------------------
+
+public byte[] packet2Bytes() {
 	byte pktdata[];
 
 	if(data != null) pktdata = new byte[6 + data.length];

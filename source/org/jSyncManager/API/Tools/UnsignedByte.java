@@ -20,16 +20,18 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 1.4 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: UnsignedByte.java,v 1.1.1.1 2002/11/27 17:28:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
 
+// ==========================================================================
+
 /** A simple class for manipulating standard Java signed bytes as if 
   * they were Unsigned bytes.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:22 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class UnsignedByte {
@@ -38,8 +40,17 @@ public class UnsignedByte {
   * cannot be instantiated.
   */
 
+// ==========================================================================
+
+/** The class cannot be constructed.
+  */
+
 private UnsignedByte() {
-}
+   // This class connot be constructed.
+} // end-constructor
+
+// ==========================================================================
+
 /** Increments the given byte by one.
   * Note that if b = 255 unsigned (-1 signed), incrementing it by one
   * will return zero.
@@ -51,6 +62,9 @@ public static byte increment(byte b) {
 	if(b == 127) return -128;
 	else return ++b;
 }
+
+// --------------------------------------------------------------------------
+
 /** Returns the value of the specified byte in unsigned form as an integer.
   * @param b the byte the unsign and return as an int.
   * @return unsigned b represened as an integer.
@@ -60,6 +74,9 @@ public static int intValue(byte b) {
 	if(b >= 0) return b;
 	else return 256 + b;
 }
+
+// --------------------------------------------------------------------------
+
 /** Returns the string representation of the specified byte
   * in unsigned form as a two-digit hex value.
   * @param b the byte to represent as a hex string
@@ -78,6 +95,9 @@ public static String toString(byte b) {
 
 	return new String("" + c + "" + c1);
 }
+
+// --------------------------------------------------------------------------
+
 /** Converts two bytes into a single char value.
   * @param b1 the first (high order) byte.
   * @param b2 the second (low-order) byte.
@@ -87,7 +107,10 @@ public static String toString(byte b) {
 public static char unsignedBytes2Char(byte b1, byte b2) {
 	return (char)(intValue(b1) * 256 + intValue(b2));
 }
-/** Converts two bytes into a single int value.
+
+// --------------------------------------------------------------------------
+
+/** Converts four bytes into a single int value.
   * @param b1 the first (high order) byte.
   * @param b2 the second byte.
   * @param b3 the third byte.
@@ -98,4 +121,73 @@ public static char unsignedBytes2Char(byte b1, byte b2) {
 public static int unsignedBytes2Int(byte b1, byte b2, byte b3, byte b4) {
 	return intValue(b1) * 0x1000000 + intValue(b2) * 0x10000 + intValue(b3) * 256 + intValue(b4);
 }
-}
+
+// --------------------------------------------------------------------------
+
+/** Returns an array of bytes as a human-readable String.
+  * This method will return a String, containing 16 hex digits per row, followed by 
+  * their ASCII representation if an alpha-numeric or punctuation character, or a period ('.')
+  * if a non-printable character.
+  * @param b an array of bytes.
+  * @return a String containing the array of bytes as a human-readable String.
+  */
+
+public static String toString(byte[] b, int length) {
+   int i=0, j;
+   int startOfLine=0;
+   String nextByte;
+   StringBuffer sb=new StringBuffer();
+
+   while (i<length) {
+      sb.append(toString(b[i]));
+      sb.append(' ');
+
+      // If this byte mod 8 == 0, we add a seperator character
+      if ((i+1)%8==0 && i!=0) sb.append("| ");
+
+      // If this byte mod 16 == 0, we've reached the EOL.  Print out the last 16 bytes
+      if ((i+1)%16==0 && i!=0) {
+         for (j=startOfLine;j<startOfLine+16;j++) {
+            if (b[j] >= 0x20 && b[j] <0x7F) {
+               sb.append((char)b[j]);
+            } else {
+               sb.append('.');
+            } /* endif */
+         } /* endfor */
+         startOfLine+=16;
+         sb.append('\n');
+      } /* endif */
+      i++;           // Increment to next character
+   } /* endwhile */
+
+   // Chances are good that when we get here, the last line will have contained less than
+   // 16 bytes.  Thus, we should dump the ASCII for them again here.
+   int bytesInLine = b.length%16;
+   int charsInLine = bytesInLine*3;    // "XX "
+   if (bytesInLine<8) charsInLine+=2;  // Add 2 if we've also printed the "| " for this line.   
+
+   if (charsInLine!=0) {
+      // First, space us out to the 50th character position
+      for (j=0;j<48-charsInLine;j++) {
+         sb.append(' ');
+      } /* endfor */
+
+      sb.append("| ");
+
+      for (j=startOfLine;j<length;j++) {
+         if (b[j] >= 0x20 && b[j] <0x7F) {
+            sb.append((char)b[j]);
+         } else {
+            sb.append('.');
+         } /* endif */
+      } /* endfor */
+      sb.append('\n');
+   } /* endif */
+
+   return sb.toString();   
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+
