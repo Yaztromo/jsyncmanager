@@ -1,0 +1,159 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.Client;
+
+/**
+ * <p>Title: </p>
+ * <p>Description: </p>
+ * <p>Copyright: Copyright (c) 2003</p>
+ * <p>Company: </p>
+ * @author unascribed
+ * @version 1.0
+ */
+
+import javax.swing.*;
+import java.io.IOException;
+import java.io.File;
+import java.io.FileWriter;
+import java.awt.Dimension;
+import java.awt.Color;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class LogJFrame extends JFrame {
+
+  private JEditorPane textArea;
+  private UserPreferences preferences;
+
+  public LogJFrame(JFrame parent, UserPreferences preferences) {
+
+    this.preferences = preferences;
+
+    textArea = new JEditorPane("text/html", "");
+    textArea.setEditable(true);
+    JScrollPane scrollPane = new JScrollPane(textArea);
+    scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+    this.setBackground(Color.white);
+    scrollPane.setBackground(Color.white);
+
+    this.getContentPane().add(scrollPane);
+
+    setSizeTo95PercentOfParent(parent);
+    this.setJMenuBar(this.buildJMenuBar());
+    this.setIconImage(parent.getIconImage());
+    this.setTitle("Sync Log");
+//    this.setLocationRelativeTo(parent);
+
+  }
+
+  private void setSizeTo95PercentOfParent(JFrame parent) {
+    Dimension parentSize = parent.getSize();
+    int width = (int)(parentSize.width *.95);
+    int height = (int)(parentSize.height * .95);
+    Dimension childSize = new Dimension(width, height);
+    this.setSize(childSize );
+  }
+
+  public void setText(String text) {
+    textArea.setText(text);
+  }
+
+  public String getText() {
+    return textArea.getText();
+  }
+
+  private JMenuBar buildJMenuBar() {
+
+    JMenuBar menuBar = new JMenuBar();
+
+    JMenu file = new JMenu("File");
+    JMenu edit = new JMenu("Edit");
+
+    AbstractAction exitAction = new AbstractAction() {
+      public void actionPerformed(ActionEvent e) {
+        dispose();
+      }
+    };
+
+    AbstractAction copyAction = new AbstractAction() {
+      public void actionPerformed(ActionEvent e) {
+        textArea.copy();
+      }
+    };
+
+    AbstractAction saveAction = new AbstractAction() {
+      public void actionPerformed(ActionEvent e) {
+        save();
+      }
+    };
+
+    exitAction.putValue(AbstractAction.NAME, "Exit");
+    saveAction.putValue(AbstractAction.NAME, "Save...");
+    copyAction.putValue(AbstractAction.NAME, "Copy");
+
+    menuBar.add(file);
+    menuBar.add(edit);
+
+    file.add(exitAction);
+    file.add(saveAction);
+    edit.add(copyAction);
+
+    menuBar.setBackground(java.awt.Color.black);
+    file.setBackground(java.awt.Color.black);
+    edit.setBackground(java.awt.Color.black);
+    file.setForeground(java.awt.Color.white);
+    edit.setForeground(java.awt.Color.white);
+
+    return menuBar;
+  }
+
+  protected void save() {
+
+    JFileChooser chooser = new JFileChooser(preferences.getLogExportFile());
+    chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+    int returnValue = chooser.showSaveDialog(this);
+
+    if (returnValue == chooser.APPROVE_OPTION) {
+      try {
+
+        // Save the log file to disk
+        File file = chooser.getSelectedFile();
+        FileWriter out = new FileWriter(file);
+        out.write(this.getText());
+        out.flush();
+
+        // Save the new log output file
+        preferences.setLogExportFile(file);
+        preferences.saveChanges();
+
+      }
+      catch (IOException e) {
+        JOptionPane.showMessageDialog(this, "Unable to save log file: " + e.getMessage(), "Error Saving", JOptionPane.ERROR_MESSAGE);
+      }
+    }
+
+  }
+}

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.1 2003/02/21 06:34:18 yaztromo Exp $
+// $Id: Launcher.java,v 1.2 2003/02/21 07:44:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -44,7 +44,7 @@ import java.util.ResourceBundle;
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.1 $
+  * @version $Revision: 1.2 $
   */
 
 public class Launcher {
@@ -98,8 +98,7 @@ public static final void main(String args[]) {
 
    // Default -- run the Swing GUI
 
-   // ***CHANGEME -- when the Swing GUI is checked in, run it instead of this default.
-   org.jSyncManager.Client.LegacyMain.main(getParams(args));
+   org.jSyncManager.Client.Client.main(getParams(args));
 
 } // end-method
 

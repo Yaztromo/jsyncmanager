@@ -1,0 +1,84 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.Client;
+
+/**
+ * <p>Title: </p>
+ * <p>Description: </p>
+ * <p>Copyright: Copyright (c) 2003</p>
+ * <p>Company: </p>
+ * @author unascribed
+ * @version 1.0
+ */
+
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+import java.io.*;
+
+public class ApplicationJFrame extends JFrame {
+
+  private final static String LOGO_ICON = "org/jSyncManager/Client/Resources/Images/logo_small.png";
+  private final static String BACKGROUND_IMAGE = "org/jSyncManager/Client/Resources/Images/background.png";
+
+  public ApplicationJFrame(UserPreferences preferences) throws Exception {
+
+    // This block loads from inside a jar
+    // load the icon
+    java.net.URL iconURL = AboutDialog.class.getClassLoader().getResource(LOGO_ICON);
+    ImageIcon icon = new ImageIcon(iconURL);
+
+    // load the background image
+    java.net.URL backgroundURL = AboutDialog.class.getClassLoader().getResource(BACKGROUND_IMAGE);
+    ImageIcon backgroundImage = new ImageIcon(backgroundURL);
+
+//    This block loads images locally
+//    ImageIcon backgroundImage = new ImageIcon(this.BACKGROUND_IMAGE);
+//    ImageIcon icon = new ImageIcon(this.LOGO_ICON);
+
+    this.getContentPane().setLayout(new java.awt.BorderLayout());
+    this.getContentPane().add(new JLabel(backgroundImage), BorderLayout.CENTER);
+
+    // Add the spacer
+    this.getContentPane().add(Box.createVerticalStrut(18), java.awt.BorderLayout.SOUTH);
+
+    // Frame settings
+//    javax.swing.UIManager.setLookAndFeel(new com.incors.plaf.kunststoff.KunststoffLookAndFeel());
+//    this.setLocationRelativeTo(null); // centers in screen
+
+    ApplicationJMenuBar menuBar = new ApplicationJMenuBar(this);
+    menuBar.setPreferences(preferences);
+
+    this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    this.setTitle("jSyncManager 3.0");
+    this.setIconImage(icon.getImage());
+    this.setJMenuBar(menuBar);
+    this.getContentPane().setBackground(java.awt.Color.black);
+    this.pack();
+
+  }
+
+}
