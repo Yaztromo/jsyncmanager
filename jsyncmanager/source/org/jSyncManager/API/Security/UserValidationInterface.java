@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: UserValidationInterface.java,v 1.1 2004/09/23 02:25:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Security;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
   * This interface exists to permit plug-in classes which can process handheld
   * user information, and decide wether or not to permit them to synchronize.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:03 $.
+  * @version $Revision: 1.1 $
   */
 
 public interface UserValidationInterface {
