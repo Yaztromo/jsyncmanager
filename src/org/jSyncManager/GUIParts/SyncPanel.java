@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SyncPanel.java,v 1.4 2002/11/15 14:47:45 yaztromo Exp $
+// $Id: SyncPanel.java,v 1.5 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -35,8 +35,8 @@ import java.util.ListResourceBundle;
 
 /** The main jSyncManager synchronization window.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.5 $
   */
 
 public class SyncPanel extends Panel {
@@ -93,7 +93,16 @@ private ImageCanvas getConnDimCanvas() {
 		try {
 			ivjConnDimCanvas = new ImageCanvas();
 			ivjConnDimCanvas.setName("ConnDimCanvas");
-			syncStartDim = Toolkit.getDefaultToolkit().getImage(getClass().getResource("start-dim.gif"));
+
+         try {
+            java.net.URL resURL=getClass().getResource("start-dim.gif");
+			   if (resURL==null) return ivjConnDimCanvas;
+            syncStartDim = Toolkit.getDefaultToolkit().getImage(resURL);
+         } /* endtry */
+         catch (Throwable t) {
+            // Do nothing
+         } /* endcatch */
+
 			mt.addImage(syncStartDim, 0);
 			mt.waitForAll();
 			ivjConnDimCanvas.setImage(syncStartDim);
@@ -123,11 +132,13 @@ private ImageCanvas getConnNormalCanvas() {
 		try {
 			ivjConnNormalCanvas = new ImageCanvas();
 			ivjConnNormalCanvas.setName("ConnNormalCanvas");
-			syncStartNormal = Toolkit.getDefaultToolkit().getImage(getClass().getResource("start.gif"));
+         java.net.URL resURL=getClass().getResource("start.gif");
+         if (resURL==null) return ivjConnNormalCanvas;
+			syncStartNormal = Toolkit.getDefaultToolkit().getImage(resURL);
 			mt.addImage(syncStartNormal, 0);
 			ivjConnNormalCanvas.setImage(syncStartNormal);
 		} catch(Throwable throwable) {
-			handleException(throwable);
+			// Do nothing
 		}
 	}
 	return ivjConnNormalCanvas;
@@ -137,11 +148,13 @@ private ImageCanvas getDoneDimCanvas() {
 		try {
 			ivjDoneDimCanvas = new ImageCanvas();
 			ivjDoneDimCanvas.setName("DoneDimCanvas");
-			syncDoneDim = Toolkit.getDefaultToolkit().getImage(getClass().getResource("done-dim.gif"));
+         java.net.URL resURL=getClass().getResource("done-dim.gif");
+         if (resURL==null) return ivjDoneDimCanvas;
+			syncDoneDim = Toolkit.getDefaultToolkit().getImage(resURL);
 			mt.addImage(syncDoneDim, 0);
 			ivjDoneDimCanvas.setImage(syncDoneDim);
 		} catch(Throwable throwable) {
-			handleException(throwable);
+			// Do nothing
 		}
 	}
 	return ivjDoneDimCanvas;
@@ -166,11 +179,13 @@ private ImageCanvas getDoneNormalCanvas() {
 		try {
 			ivjDoneNormalCanvas = new ImageCanvas();
 			ivjDoneNormalCanvas.setName("DoneNormalCanvas");
-			syncDoneNormal = Toolkit.getDefaultToolkit().getImage(getClass().getResource("done.gif"));
+         java.net.URL resURL=getClass().getResource("done.gif");
+         if (resURL==null) return ivjDoneNormalCanvas;
+			syncDoneNormal = Toolkit.getDefaultToolkit().getImage(resURL);
 			mt.addImage(syncDoneNormal, 0);
 			ivjDoneNormalCanvas.setImage(syncDoneNormal);
 		} catch(Throwable throwable) {
-			handleException(throwable);
+			// Do nothing
 		}
 	}
 	return ivjDoneNormalCanvas;
@@ -368,11 +383,13 @@ private ImageCanvas getSyncDimCanvas() {
 		try {
 			ivjSyncDimCanvas = new ImageCanvas();
 			ivjSyncDimCanvas.setName("SyncDimCanvas");
-			syncSyncDim = Toolkit.getDefaultToolkit().getImage(getClass().getResource("sync-dim.gif"));
+         java.net.URL resURL=getClass().getResource("sync-dim.gif");
+         if (resURL==null) return ivjSyncDimCanvas;
+			syncSyncDim = Toolkit.getDefaultToolkit().getImage(resURL);
 			mt.addImage(syncSyncDim, 0);
 			ivjSyncDimCanvas.setImage(syncSyncDim);
 		} catch(Throwable throwable) {
-			handleException(throwable);
+			// Do nothing
 		}
 	}
 	return ivjSyncDimCanvas;
@@ -398,11 +415,13 @@ private ImageCanvas getSyncNormalCanvas() {
 		{
 			ivjSyncNormalCanvas = new ImageCanvas();
 			ivjSyncNormalCanvas.setName("SyncNormalCanvas");
-			syncSyncNormal = Toolkit.getDefaultToolkit().getImage(getClass().getResource("sync.gif"));
+         java.net.URL resURL=getClass().getResource("sync.gif");
+         if (resURL==null) return ivjSyncNormalCanvas;
+			syncSyncNormal = Toolkit.getDefaultToolkit().getImage(resURL);
 			mt.addImage(syncSyncNormal, 0);
 			ivjSyncNormalCanvas.setImage(syncSyncNormal);
 		} catch(Throwable throwable) {
-			handleException(throwable);
+			// Do nothing
 		}
 	}
 	return ivjSyncNormalCanvas;

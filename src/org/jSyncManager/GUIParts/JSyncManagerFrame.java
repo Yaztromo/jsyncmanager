@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.10 2002/11/19 18:11:08 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.11 2002/11/19 21:52:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -45,8 +45,8 @@ import org.jSyncManager.Threads.Synchronizer;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:11:08 $.
-  * @version $Revision: 1.10 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 21:52:28 $.
+  * @version $Revision: 1.11 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -1284,9 +1284,13 @@ private void initialize() {
 	add(getMainPanel(), "Center");
 	initConnections();
 
-	try {
-		setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("icon1.gif")));
-	} catch(Throwable ex) {}
+   try {
+      java.net.URL resURL = getClass().getResource("icon1.gif");
+      if (resURL!=null) {
+         Image img=Toolkit.getDefaultToolkit().getImage(resURL);
+         setIconImage(img);
+      } /* endif */
+   } catch(Throwable ex) {}
 	
 	if(registry.getWindowPosition() != null) {
 		setBounds(registry.getWindowPosition());
