@@ -1,1 +1,2 @@
-**/SerialTransport*.java
+**/CommAPITransport*.java
+**/ModemTransport*.java
