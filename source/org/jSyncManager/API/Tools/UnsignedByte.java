@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 1.2 2002/12/10 06:22:04 yaztromo Exp $
+// $Id: UnsignedByte.java,v 1.3 2002/12/17 07:11:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -30,8 +30,8 @@ package org.jSyncManager.API.Tools;
 /** A simple class for manipulating standard Java signed bytes as if 
   * they were Unsigned bytes.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/10 06:22:04 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/17 07:11:21 $.
+  * @version $Revision: 1.3 $
   */
 
 public class UnsignedByte {

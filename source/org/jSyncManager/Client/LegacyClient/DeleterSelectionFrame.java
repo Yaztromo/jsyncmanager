@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterSelectionFrame.java,v 1.6 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: DeleterSelectionFrame.java,v 1.1.1.1 2002/11/27 17:28:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -32,8 +32,8 @@ import java.util.ResourceBundle;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:29 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class DeleterSelectionFrame extends Dialog implements ActionListener, WindowListener {

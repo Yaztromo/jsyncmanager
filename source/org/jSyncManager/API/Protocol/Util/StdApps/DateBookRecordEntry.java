@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.10 2003/01/02 06:53:19 dingodave Exp $
+// $Id: DateBookRecordEntry.java,v 1.11 2003/01/02 14:14:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2003/01/02 06:53:19 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
+  * @version $Revision: 1.11 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {

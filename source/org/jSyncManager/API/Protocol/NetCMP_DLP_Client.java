@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetCMP_DLP_Client.java,v 1.1.1.1 2002/11/27 17:28:00 yaztromo Exp $
+// $Id: NetCMP_DLP_Client.java,v 1.2 2002/12/10 07:54:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import java.io.*;
   * This class provides CMP_DLP functionality to the client side of a
   * network synchronization routine.  
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:00 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/10 07:54:14 $.
+  * @version $Revision: 1.2 $
   */
 
 public class NetCMP_DLP_Client extends CMP_DLP {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SynchronizerListener.java,v 1.1.1.1 2002/11/27 17:28:21 yaztromo Exp $
+// $Id: SynchronizerListener.java,v 1.2 2002/12/29 23:37:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Protocol.Util.*;
   * Note that every call provides as a parameter the Synchronizer that generated the call.
   * Applications that implement multiple Synchronizers should use this to differentiate between them.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:21 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/29 23:37:12 $.
+  * @version $Revision: 1.2 $
   */
 
 public interface SynchronizerListener {

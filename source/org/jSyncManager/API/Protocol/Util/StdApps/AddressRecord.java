@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.12 2002/12/30 07:50:55 dingodave Exp $
+// $Id: AddressRecord.java,v 1.13 2003/01/02 14:14:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/30 07:50:55 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
+  * @version $Revision: 1.13 $
   */
 
 public class AddressRecord extends DLPRecord {

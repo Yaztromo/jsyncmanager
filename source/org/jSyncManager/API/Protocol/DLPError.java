@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPError.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: DLPError.java,v 1.1.1.1 2002/11/27 17:27:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Protocol;
   * function is not available, or when it cannot complete due to an error.
   * see the DLP_Packet class for a list of error codes.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:27:55 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class DLPError extends Exception {

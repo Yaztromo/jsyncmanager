@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.11 2003/01/02 06:53:19 dingodave Exp $
+// $Id: DateBookRecord.java,v 1.12 2003/01/02 14:14:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2003/01/02 06:53:19 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
+  * @version $Revision: 1.12 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {

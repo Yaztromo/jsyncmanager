@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoRecord.java,v 1.9 2002/12/30 07:50:55 dingodave Exp $
+// $Id: MemoRecord.java,v 1.10 2003/01/02 14:14:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/30 07:50:55 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
+  * @version $Revision: 1.10 $
   */
 
 public class MemoRecord extends DLPRecord {

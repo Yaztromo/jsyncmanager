@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.9 2002/12/21 19:07:20 dingodave Exp $
+// $Id: ExpenseRecord.java,v 1.10 2003/01/02 06:53:19 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 06:53:19 $.
+  * @version $Revision: 1.10 $
   */
 
 public class ExpenseRecord extends DLPRecord {

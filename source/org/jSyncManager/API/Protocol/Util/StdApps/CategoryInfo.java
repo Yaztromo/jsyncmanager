@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 1.5 2002/12/20 06:00:53 dingodave Exp $
+// $Id: CategoryInfo.java,v 1.6 2003/01/02 14:14:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:53 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
+  * @version $Revision: 1.6 $
   */
 
 public class CategoryInfo {

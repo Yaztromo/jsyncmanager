@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 1.7 2002/11/19 21:52:28 yaztromo Exp $
+// $Id: RegistrationData.java,v 1.1.1.1 2002/11/27 17:28:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitNotFoundException;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 21:52:28 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:24 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public final class RegistrationData implements Serializable {

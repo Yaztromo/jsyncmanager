@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.7 2003/01/02 06:53:19 dingodave Exp $
+// $Id: MailRecord.java,v 1.8 2003/01/02 14:14:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2003/01/02 06:53:19 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
+  * @version $Revision: 1.8 $
   */
 
 public class MailRecord extends DLPRecord {

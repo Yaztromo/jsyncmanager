@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: GetURLDialog.java,v 1.6 2002/11/19 18:17:57 yaztromo Exp $
+// $Id: GetURLDialog.java,v 1.1.1.1 2002/11/27 17:28:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -32,8 +32,8 @@ import java.util.*;
 
 /** A simple dialog to accept URL input from the user.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:17:57 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:30 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class GetURLDialog extends Dialog implements ActionListener, WindowListener {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.3 2003/01/03 14:17:29 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import org.xml.sax.*;
 /** JSXMLDocument class.
   * This class holds a single record of data.
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/03 14:17:29 $.
+  * @version $Revision: 1.3 $
   */
   
 public class JSXMLDocument extends java.lang.Object {

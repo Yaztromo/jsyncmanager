@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.1.1.1 2002/11/27 17:28:49 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.2 2002/12/22 05:34:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:49 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/22 05:34:47 $.
+  * @version $Revision: 1.2 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {

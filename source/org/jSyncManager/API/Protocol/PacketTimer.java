@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PacketTimer.java,v 1.5 2002/11/19 17:48:55 yaztromo Exp $
+// $Id: PacketTimer.java,v 1.1.1.1 2002/11/27 17:28:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
   * Additional classes wishing to use this timer should implement
   * the PacketTimerInterface.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:55 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:01 $.
+  * @version $Revision: 1.1.1.1 $
   * @see PacketTimerInterface
   */
 

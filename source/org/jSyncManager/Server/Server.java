@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.1.1.1 2002/11/27 17:28:44 yaztromo Exp $
+// $Id: Server.java,v 1.2 2002/12/29 23:37:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -41,8 +41,8 @@ import java.rmi.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:44 $.
- * @version $Revision: 1.1.1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/29 23:37:12 $.
+ * @version $Revision: 1.2 $
  */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DatabaseExtractor.java,v 1.6 2002/11/19 21:52:28 yaztromo Exp $
+// $Id: DatabaseExtractor.java,v 1.1.1.1 2002/11/27 17:28:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
   * mode to extract PRC and PDB files from serialized DLPDatabaseSets.
   * @see org.jSyncManager.API.Protocol.Util.DLPDatabaseSet
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 21:52:28 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:21 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class DatabaseExtractor {

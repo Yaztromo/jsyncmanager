@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogFrame.java,v 1.7 2002/11/19 18:17:57 yaztromo Exp $
+// $Id: LogFrame.java,v 1.1.1.1 2002/11/27 17:28:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -30,8 +30,8 @@ import java.util.ResourceBundle;
 /**
   * A frame for displaying and handling the logging of status and debugging information.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:17:57 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:35 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class LogFrame extends java.awt.Frame implements java.awt.datatransfer.ClipboardOwner, java.awt.event.ActionListener, java.awt.event.WindowListener {

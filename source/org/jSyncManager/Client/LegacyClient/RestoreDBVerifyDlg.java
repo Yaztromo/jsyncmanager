@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RestoreDBVerifyDlg.java,v 1.7 2002/11/19 18:11:08 yaztromo Exp $
+// $Id: RestoreDBVerifyDlg.java,v 1.1.1.1 2002/11/27 17:28:36 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -32,8 +32,8 @@ import java.util.*;
 
 /** A simple dialog to verify a restore procedure from the Default Conduit.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:11:08 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:36 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class RestoreDBVerifyDlg extends Frame implements ActionListener {

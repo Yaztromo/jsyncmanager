@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DatabaseNotFoundException.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: DatabaseNotFoundException.java,v 1.1.1.1 2002/11/27 17:27:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -28,8 +28,8 @@ package org.jSyncManager.API.Conduit;
 /** The DatabaseNotFoundException.
  * This exception is generated when a jConduit tries to access a database which does not exist.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:27:54 $.
+ * @version $Revision: 1.1.1.1 $
  */
 
 public class DatabaseNotFoundException extends Exception {

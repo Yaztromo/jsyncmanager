@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPBlock.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: DLPBlock.java,v 1.1.1.1 2002/11/27 17:28:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import java.io.Serializable;
 /** DLPBlock class.
   * This class stores a data block.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:06 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class DLPBlock implements Serializable {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.1.1.1 2002/11/27 17:28:02 yaztromo Exp $
+// $Id: PADP.java,v 1.2 2002/12/10 06:22:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -31,8 +31,8 @@ import java.io.PrintStream;
 /** PADP class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:02 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/10 06:22:04 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {

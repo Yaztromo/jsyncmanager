@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DatabaseViewer.java,v 1.5 2002/11/19 17:48:52 yaztromo Exp $
+// $Id: DatabaseViewer.java,v 1.1.1.1 2002/11/27 17:28:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A dialog for displaying information about PalmPilot Databases. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:52 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:26 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class DatabaseViewer extends Dialog implements ActionListener, ItemListener, WindowListener {

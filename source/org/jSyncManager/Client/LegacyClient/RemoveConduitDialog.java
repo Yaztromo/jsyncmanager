@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RemoveConduitDialog.java,v 1.6 2002/11/19 18:17:58 yaztromo Exp $
+// $Id: RemoveConduitDialog.java,v 1.1.1.1 2002/11/27 17:28:36 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A simple dialog to allow the user to select a jConduit for removal.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:17:58 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:36 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class RemoveConduitDialog extends Dialog implements ActionListener, WindowListener {

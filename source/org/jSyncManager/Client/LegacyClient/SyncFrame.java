@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SyncFrame.java,v 1.5 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: SyncFrame.java,v 1.1.1.1 2002/11/27 17:28:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -34,8 +34,8 @@ import java.util.ResourceBundle;
 
 /** The main jSyncManager synchronization window.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:38 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class SyncFrame extends Dialog implements ActionListener {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.2 2002/12/10 06:22:04 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.3 2002/12/22 04:57:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/10 06:22:04 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/22 04:57:43 $.
+  * @version $Revision: 1.3 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {

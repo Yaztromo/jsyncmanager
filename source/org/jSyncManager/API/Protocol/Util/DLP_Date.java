@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 1.4 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: DLP_Date.java,v 1.1.1.1 2002/11/27 17:28:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import java.util.*;
 /** DLP_Date class.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:11 $.
+  * @version $Revision: 1.1.1.1 $
   */
   
 public class DLP_Date implements Serializable {

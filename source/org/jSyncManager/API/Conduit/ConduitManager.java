@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitManager.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: ConduitManager.java,v 1.1.1.1 2002/11/27 17:27:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Protocol.Util.*;
  * a mechanism for the ConduitHandler to ruquest this information from the
  * underlying synchronization application.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:27:54 $.
+ * @version $Revision: 1.1.1.1 $
  */
 
 public interface ConduitManager {

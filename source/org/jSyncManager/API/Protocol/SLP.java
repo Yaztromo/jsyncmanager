@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.9 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: SLP.java,v 1.1.1.1 2002/11/27 17:28:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -34,8 +34,8 @@ import java.io.PrintStream;
 /** SLP class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:04 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class SLP {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseListGroup.java,v 1.5 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: DLPDatabaseListGroup.java,v 1.1.1.1 2002/11/27 17:28:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import java.util.Enumeration;
 /** DLPDatabaseList Group class.
   * This class holds information on a group of databases.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:08 $.
+  * @version $Revision: 1.1.1.1 $
   */
   
 public class DLPDatabaseListGroup implements Enumeration {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.1.1.1 2002/11/27 17:28:41 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.2 2002/12/17 07:55:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -41,8 +41,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:41 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/17 07:55:02 $.
+  * @version $Revision: 1.2 $
   */
 
 // ==========================================================================
