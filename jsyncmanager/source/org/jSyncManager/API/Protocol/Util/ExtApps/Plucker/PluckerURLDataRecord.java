@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerURLDataRecord.java,v 1.1 2004/11/18 19:22:29 yaztromo Exp $
+// $Id: PluckerURLDataRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/18 19:22:29 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerURLDataRecord extends PluckerAbstractDataRecord {
@@ -122,16 +122,30 @@ protected void parseFields() throws ParseException {
    // Parse the header first
    int decompressedDataSize = parseHeaderFields();
 
+   byte[] workingData = data;
+   // If the data is compressed, decompress it.
+   if (getRecordType()==PluckerAbstractDataRecord.DATATYPE_LINKS_COMPRESSED) {
+      // The record data is compressed.  Decompress it first.
+      byte[] temp = new byte[data.length - PluckerAbstractDataRecord.PACKET_HEADER_SIZE];
+      System.arraycopy(data, PluckerAbstractDataRecord.PACKET_HEADER_SIZE, temp, 0, temp.length);
+      
+      try {
+         workingData = PluckerAbstractDataRecord.zlibDecompress(temp, decompressedDataSize);
+      } catch (java.util.zip.DataFormatException e) {
+         throw new ParseException(e.toString());
+      } // end-catch
+   } // end-if
+
    // Start parsing this object.
    urls = new String[200];
    int i=0, j=0;
    
-   while(i<data.length) {
-      if (data[i]==(byte)0) urls[j++]=null;
+   while(i<workingData.length) {
+      if (workingData[i]==(byte)0) urls[j++]=null;
       else {
-         int len = StringManipulator.getCharArrayLength(data, i);
+         int len = StringManipulator.getCharArrayLength(workingData, i);
          byte[] temp = new byte[len];
-         System.arraycopy(data, i, temp, 0, len);
+         System.arraycopy(workingData, i, temp, 0, len);
          i+=len;
          urls[j++]=new String(temp);
       } // end-if

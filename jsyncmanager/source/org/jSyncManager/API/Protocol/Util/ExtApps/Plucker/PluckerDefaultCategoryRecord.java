@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDefaultCategoryRecord.java,v 1.1 2004/11/06 04:46:35 yaztromo Exp $
+// $Id: PluckerDefaultCategoryRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/06 04:46:35 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerDefaultCategoryRecord extends PluckerAbstractDataRecord {
@@ -119,7 +119,7 @@ protected void parseFields() throws ParseException {
 
    // Start parsing this object.
    defaultCategories.removeAllElements();
-   int k = 0;
+   int k = PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
    
    while(k<data.length) {
       int size = StringManipulator.getCharArrayLength(data, k);

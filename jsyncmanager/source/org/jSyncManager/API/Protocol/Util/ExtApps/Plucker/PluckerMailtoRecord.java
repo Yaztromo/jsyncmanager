@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMailtoRecord.java,v 1.1 2004/11/04 06:08:10 yaztromo Exp $
+// $Id: PluckerMailtoRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/04 06:08:10 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerMailtoRecord extends PluckerAbstractDataRecord {
@@ -202,7 +202,7 @@ protected void parseFields() throws ParseException {
 
    // Start parsing this object.
    int nextPtr = 0;
-   int nextOffset = 0;
+   int nextOffset = PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
    
    for(int i=0;i<4;i++) {
       // Grab the offset

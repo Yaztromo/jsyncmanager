@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractBitmap.java,v 1.2 2004/11/28 04:00:08 yaztromo Exp $
+// $Id: AbstractBitmap.java,v 1.3 2004/11/28 04:11:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools.PalmDataTypes;
@@ -38,8 +38,8 @@ import java.awt.image.*;
   * of compression.  Implementation of all of these different types is planned for a future release.
   * For now, you can load an existing PalmOS-format bitmap and store it in this object for convenience.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:00:08 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:11:39 $.
+  * @version $Revision: 1.3 $
   */
 
 public abstract class AbstractBitmap {
@@ -67,7 +67,7 @@ public byte[] getData() {
 // --------------------------------------------------------------------------
 
 public static AbstractBitmap parseData(byte[] data) {
-   return new AbstractBitmap(data);
+   return null;
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMetadataRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerMetadataRecord.java,v 1.1 2004/11/27 03:54:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:54:49 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerMetadataRecord extends PluckerAbstractDataRecord {
@@ -119,7 +119,10 @@ protected void parseFields() throws ParseException {
    int decompressedDataSize = parseHeaderFields();
 
    // Start parsing this object.
-   metadataMap = AbstractMetadataSubrecord.parseSubRecordsAsMap(data);
+   byte[] temp = new byte[data.length-PluckerAbstractDataRecord.PACKET_HEADER_SIZE];
+   System.arraycopy(data, PluckerAbstractDataRecord.PACKET_HEADER_SIZE, temp, 0, temp.length);
+   
+   metadataMap = AbstractMetadataSubrecord.parseSubRecordsAsMap(temp);
 } // end-method
 
 // --------------------------------------------------------------------------

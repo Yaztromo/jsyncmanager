@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerImageRecord.java,v 1.1 2004/11/28 04:10:51 yaztromo Exp $
+// $Id: PluckerImageRecord.java,v 1.2 2004/11/28 04:12:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:10:51 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:12:30 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerImageRecord extends PluckerAbstractDataRecord {
@@ -98,8 +98,22 @@ protected void parseFields() throws ParseException {
    // Parse the header first
    int decompressedDataSize = parseHeaderFields();
 
+   byte[] workingData = data;
+   // If the data is compressed, decompress it.
+   if (getRecordType()==PluckerAbstractDataRecord.DATATYPE_TBMP_COMPRESSED) {
+      // The record data is compressed.  Decompress it first.
+      byte[] temp = new byte[data.length - PluckerAbstractDataRecord.PACKET_HEADER_SIZE];
+      System.arraycopy(data, PluckerAbstractDataRecord.PACKET_HEADER_SIZE, temp, 0, temp.length);
+      
+      try {
+         workingData = PluckerAbstractDataRecord.zlibDecompress(temp, decompressedDataSize);
+      } catch (java.util.zip.DataFormatException e) {
+         throw new ParseException(e.toString());
+      } // end-catch
+   } // end-if
+
    // Start parsing this object.
-   bitmap = AbstractBitmap.parseData();
+   bitmap = AbstractBitmap.parseData(workingData);
 } // end-method
 
 // --------------------------------------------------------------------------

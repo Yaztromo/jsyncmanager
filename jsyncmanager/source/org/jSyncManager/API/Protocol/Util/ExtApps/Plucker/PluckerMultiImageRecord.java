@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerMultiImageRecord.java,v 1.1 2004/11/23 06:19:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 06:19:21 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerMultiImageRecord extends PluckerAbstractDataRecord {
@@ -120,7 +120,8 @@ protected void parseFields() throws ParseException {
    int decompressedDataSize = parseHeaderFields();
 
    // Start parsing this object.
-   int i=0;
+   int i=PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
+
    columns = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
    rows = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
 

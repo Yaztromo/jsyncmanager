@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerURLHandlerRecord.java,v 1.1 2004/11/18 19:22:29 yaztromo Exp $
+// $Id: PluckerURLHandlerRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/18 19:22:29 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerURLHandlerRecord extends PluckerAbstractDataRecord {
@@ -112,10 +112,10 @@ protected void parseFields() throws ParseException {
    int decompressedDataSize = parseHeaderFields();
 
    // Start parsing this object.
-   numEntries = data.length/4;
+   numEntries = (data.length-PluckerAbstractDataRecord.PACKET_HEADER_SIZE)/4;
 
    recordData = new char[200][2];
-   int i=0;
+   int i=PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
    
    for(int j=0;j<numEntries;j++) {
       recordData[j][0] = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
