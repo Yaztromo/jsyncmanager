@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.9 2003/06/18 05:32:15 dingodave Exp $
+// $Id: PADP.java,v 1.10 2003/07/03 19:39:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,12 +33,12 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:15 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/03 19:39:35 $.
+  * @version $Revision: 1.10 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
-   private final int queueLength = 3;
+   private static int queueLength = 3;
 
    /** The underlying SLP handler for all packet I/O.                      */
    private SLP slpHandler;
@@ -136,6 +136,18 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
 
 // ==========================================================================
 
+   static {
+      try {
+         queueLength = Integer.parseInt(System.getProperty("jsyncman.queuelength"));
+         System.out.println("[PADP] - Queue length now "+queueLength);
+      } /* endtry */
+      catch (NumberFormatException e) {
+         queueLength=3;
+      } /* endcatch */
+   } // end-static
+
+// ==========================================================================
+
 /** Creates a new instance of the PADP handler.
   * @param slp the underlying SLP packet handler.
   */
@@ -163,7 +175,7 @@ public void connect() {
    if(connectState>=STATE_SUSPENDED) return;
    if(debugMode) out.println("[PADP] - Connecting to SLP layer.");
    inputQueue = new PADPFragmentSet();
-   readyPackets = new GenericPacket[4];
+   readyPackets = new GenericPacket[queueLength];
    readyQueueStart = 0;
    readyQueueEnd = 0;
    slpHandler.connect();
@@ -195,7 +207,7 @@ public synchronized void disconnect() {
 
 /** Enable packet debug mode.                                              */
 public void enableDebugMode() {
-   out.println("[PADP] > PADP Debugging Mode enabled.  Build 2002-10-31-0558");
+   out.println("[PADP] > PADP Debugging Mode enabled.  Build 2003-07-08-1444");
    debugMode = true;
 } // end-method
 

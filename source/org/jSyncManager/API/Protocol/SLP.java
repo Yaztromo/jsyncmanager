@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.8 2003/06/18 05:32:15 dingodave Exp $
+// $Id: SLP.java,v 1.9 2003/07/03 19:39:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:15 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/03 19:39:35 $.
+  * @version $Revision: 1.9 $
   */
 
 public class SLP {
@@ -238,7 +238,7 @@ public class SLP {
 
 	// Object Variables
    /** The default I/O queue length.                                       */
-	private final int queueLength = 3;
+	private static int queueLength = 3;
 
    /** The transport to use for all SLP data I/O.                          */
 	private SLPTransportInterface transport;
@@ -285,6 +285,17 @@ public class SLP {
      * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/System.html#out">java.lang.System.err</A>
      */
 	private PrintStream out = System.err;
+
+// ==========================================================================
+
+   static {
+      try {
+         queueLength = Integer.parseInt(System.getProperty("jsyncman.queuelength"));
+      } /* endtry */
+      catch (NumberFormatException e) {
+         queueLength=3;
+      } /* endcatch */
+   } // end-static
 
 // ==========================================================================
 
@@ -380,7 +391,7 @@ public synchronized void disconnect() {
 /** Enables debug mode, providing packet output to the set PrintStream.
   */
 public synchronized void enableDebugMode() {
-	out.println("[SLP]  > SLP Debugging Mode enabled.  Build 2002-10-31-0536");
+	out.println("[SLP]  > SLP Debugging Mode enabled.  Build 2003-07-08-1444");
 	debugMode = true;
 } // end-method
 
