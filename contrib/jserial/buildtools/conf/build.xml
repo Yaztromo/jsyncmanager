@@ -17,6 +17,7 @@
    <property name="doc.jar"               value="${ant.project.name}-docs.jar"/>
    <property name="bin.jar"                  value="${ant.project.name}.jar"/>
    <property name="manifest.file"         value="${tools.conf.dir}/manifest.jserial"/>
+   <property name="dist.zip"               value="${ant.project.name}.zip"/>
 
    <!-- ======================================================================= -->
    
