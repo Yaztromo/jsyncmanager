@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCard.java,v 1.4 2004/08/10 10:00:49 yaztromo Exp $
+// $Id: vCard.java,v 1.5 2004/10/13 00:20:56 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 10:00:49 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:20:56 $.
+ * @version $Revision: 1.5 $
  */
 public class vCard extends vObject {
    /**
@@ -98,7 +98,7 @@ public class vCard extends vObject {
       vProperty tmp = null;
       String tmpnote = new String();
       
-      if ((tmp = (vName)getProperty("N")) != null) {
+      if ((tmp = (vName)(getProperties().getProperty("N"))) != null) {
          vName tmpname = (vName)tmp;
          if (tmpname.getSurname() != null) {
             rec.setSurname(tmpname.getSurname());
@@ -112,10 +112,10 @@ public class vCard extends vObject {
             }
          }
       }
-      if ((tmp = (vAddress)getProperty("ADR")) != null) {
+      if ((tmp = (vAddress)getProperties().getProperty("ADR")) != null) {
          vAddress tmpaddr = (vAddress)tmp;
       }
-      if ((tmp = (vOrg)getProperty("ORG")) != null) {
+      if ((tmp = (vOrg)getProperties().getProperty("ORG")) != null) {
          vOrg tmporg = (vOrg)tmp;
          if (tmporg.getOrg() != null) {
             rec.setCompany(tmporg.getOrg());
@@ -135,42 +135,10 @@ public class vCard extends vObject {
 // --------------------------------------------------------------------------
     
    /**
-    * Getter for property properties.
-    * @return vProperty value of property.
-    * @param key String key checked against resource list of type names for vCard
-    */
-   public vObject getProperty(String key) {
-      vObject tmp = null;
-      
-      for (int i = 0; i < properties.size(); i++) {
-         vObject tmpprop = ((vProperty)getProperties().elementAt(i));
-         if (tmpprop.getName().equals(key) || tmpprop.getName().equals(getName()+ "." + key)) {
-            tmp = (vObject)getProperties().elementAt(i);
-         }
-      }
-      return tmp;
-   } // end-method
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Getter for property properties.
-    * @return Value of property properties.
-    */
-   public PropertyList getProperties() {
-      if (properties == null) {
-         properties = new PropertyList();
-      }
-      return properties;
-   } // end-method
-   
-// --------------------------------------------------------------------------
-    
-   /**
     * Setter for property properties.
     * @param properties New value of property properties.
     */
-   public void setProperties(PropertyList properties) {
+   public void setProperties(vPropertyList properties) {
       this.properties = properties;
    } // end-method
    
@@ -181,10 +149,10 @@ public class vCard extends vObject {
     * @param rec New value of property record.
     */
    public AddressRecord getRecord(AddressRecord rec) {
-      rec = ((vName)getProperty("N")).getRecord(rec);
-      rec = ((vAddress)getProperty("ADR")).getRecord(rec);
-      rec = ((vOrg)getProperty("ORG")).getRecord(rec);
-      rec = ((vAgent)getProperty("AGENT")).getRecord(rec);
+      rec = ((vName)getProperties().getProperty("N")).getRecord(rec);
+      rec = ((vAddress)getProperties().getProperty("ADR")).getRecord(rec);
+      rec = ((vOrg)getProperties().getProperty("ORG")).getRecord(rec);
+      rec = ((vAgent)getProperties().getProperty("AGENT")).getRecord(rec);
       return rec;
    }
    
@@ -196,9 +164,9 @@ public class vCard extends vObject {
     */
    public void importRecord(AddressRecord rec) {
       this.record = rec;
-      ((vName)getProperty("N")).importRecord(rec);
-      ((vAddress)getProperty("ADR")).importRecord(rec);
-      ((vOrg)getProperty("ORG")).importRecord(rec);
+      ((vName)getProperties().getProperty("N")).importRecord(rec);
+      ((vAddress)getProperties().getProperty("ADR")).importRecord(rec);
+      ((vOrg)getProperties().getProperty("ORG")).importRecord(rec);
    }
    
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.7 2004/10/09 17:00:07 dingodave Exp $
+// $Id: vObject.java,v 1.8 2004/10/13 00:20:56 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  *
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 17:00:07 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:20:56 $.
+ * @version $Revision: 1.8 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */
@@ -64,7 +64,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
    private boolean singleInstance = false;
    
-   protected PropertyList properties = null;
+   protected vPropertyList properties = null;
    
    private String group = null;
    
@@ -333,9 +333,9 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
     * Getter for property properties.
     * @return Value of property properties.
     */
-   public PropertyList getProperties() {
+   public vPropertyList getProperties() {
       if (properties == null) {
-         properties = new PropertyList();
+         properties = new vPropertyList();
       }
       return properties;
    } // end-method
@@ -348,7 +348,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
     *
     * @throws PropertyVetoException if some vetoable listeners reject the new value
     */
-   public void setProperties(org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.PropertyList properties) {
+   public void setProperties(org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPropertyList properties) {
       this.properties = properties;
    } // end-method
    

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPropertyList.java,v 1.4 2004/10/13 00:20:56 dingodave Exp $
+// $Id: vPropertyList.java,v 1.1 2004/10/16 18:32:59 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -85,7 +85,7 @@ public class vPropertyList extends java.util.Vector {
     * @param key String key value to be searched for.
     * @return vProperty Property with associated key name or null if no such Property exists.
     */
-   public vProperty getProperty(String key) {
+   public vObject getProperty(String key) {
       vProperty prop = null;
       
       for (int i = 0; i < size(); i++) {

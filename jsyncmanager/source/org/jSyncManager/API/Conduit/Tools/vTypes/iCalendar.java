@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: iCalendar.java,v 1.1 2004/10/13 05:48:23 dingodave Exp $
+// $Id: iCalendar.java,v 1.2 2004/10/16 15:18:24 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 05:48:23 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/16 15:18:24 $.
+ * @version $Revision: 1.2 $
  */
 public class iCalendar extends vObject {
    private static java.util.ResourceBundle iCalendarResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.iCalendarResources");
@@ -82,50 +82,11 @@ public class iCalendar extends vObject {
     
 // ==========================================================================
     
-   protected void parse(vFoldedFile file) throws vParseException {
-//      String line = null;
-//      vObject tmpprop = null;
-      
-      super.parse(file);
-      
-//      while (line != null) {
-//         if (line.length() == 0) {
-//             lineno++;
-//             line = file.getLine(lineno);
-//            continue;
-//         }
-//         if (!isStarted()) {
-//            continue;
-//         }
-//         if (line.trim().equalsIgnoreCase(END)) {
-//            setStarted(false);
-//            break;
-//         }
-//         
-//         if (line.trim().startsWith(BEGIN + ":VEVENT")) {
-//            tmpprop = new iEvent(file, lineno);
-//         }
-//         else if (line.trim().startsWith(BEGIN + ":VTODO")) {
-//            tmpprop = new iTodo(file, lineno);
-//         }
-//         else if (line.trim().startsWith(BEGIN + ":VJOURNAL")) {
-//            tmpprop = new iJournal(file, lineno);
-//         }
-//         else if (line.trim().startsWith(BEGIN + ":VFREEBUSY")) {
-//            tmpprop = new iFreeBusy(file, lineno);
-//         }
-//         else if (line.trim().startsWith(BEGIN + ":VTIMEZONE")) {
-//            tmpprop = new iTimezone(file, lineno);
-//         }
-//         else {
-//            tmpprop = new vProperty(reader);
-//         }
-//         
-//         getProperties().addElement(tmpprop);
-//      }
-      
-      checkMandatory();
-   } // end-method
+//   protected void parse(vFoldedFile file) throws vParseException {
+//      super.parse(file);
+//      
+//      checkMandatory();
+//   } // end-method
    
 // --------------------------------------------------------------------------
     
@@ -161,9 +122,9 @@ public class iCalendar extends vObject {
     * Getter for property properties.
     * @return Value of property properties.
     */
-   public PropertyList getProperties() {
+   public vPropertyList getProperties() {
       if (properties == null) {
-         properties = new PropertyList();
+         properties = new vPropertyList();
       }
       return properties;
    } // end-method
@@ -174,7 +135,7 @@ public class iCalendar extends vObject {
     * Setter for property properties.
     * @param properties New value of property properties.
     */
-   public void setProperties(PropertyList properties) {
+   public void setProperties(vPropertyList properties) {
       this.properties = properties;
    } // end-method
    
