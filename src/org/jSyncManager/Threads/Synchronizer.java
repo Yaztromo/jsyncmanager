@@ -9,17 +9,37 @@ import jSyncManager.Transport.*;
 import java.util.*;
 import java.io.*;
 
+// ==========================================================================
+
 /**
  * This class encapsulates the jSyncManagers synchronization engine as
  * a seperate Runnable class, allowing it to be incorporated into multithreaded
  * applications which listen to multiple synchronization ports at once.
- * Creation date: (04/03/00 12:48:00 AM)
  * @author: Brad BARCLAY &lt;bbarclay@acm.org&gt;
  */
 
 public class Synchronizer implements Runnable, ConduitManager {
-	public static final String version = "1.2 r01";
+
+   /** Denotes the "Normal" jConduit sync type.    */
+	public static final int NORMAL_SYNC = 0;
+   /** Denotes the Backup sync type.    */
+	public static final int BACKUP_SYNC = 1;
+   /** Denotes the Restore sync type.    */
+	public static final int RESTORE_SYNC = 2;
+   /** This class variable holds the version of this Synchronizer Engine.     */
+	public static final String version = "1.2 r02";
+   /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
+
+   /** This variable hold the reference to the PrintWriter to be used for writing status messages. */
+	public PrintWriter statusStream = null;
+   /** This variable hold the reference to the PrintWriter to be used for writing log messages. */
+	public PrintWriter logStream = null;
+
+   /** This variable hold the run state of the sync engine. 
+     * <b>true</b> denotes that the engine is running, <b>false</b> denotes that it is no longer running. */
+	public volatile boolean running=true;
+
 	private SynchronizerListener parent = null;
 	private JHotSync jhsHandler = null;
 	private SLPTransportInterface transport;
@@ -32,13 +52,6 @@ public class Synchronizer implements Runnable, ConduitManager {
 	private String restoreName;
 	private boolean initializing = false;
 	private StringBuffer palmSyncLogBuffer = null;
-	public PrintWriter statusStream = null;
-	public PrintWriter logStream = null;
-	public volatile boolean running=true;
-
-	public static final int NORMAL_SYNC = 0;
-	public static final int BACKUP_SYNC = 1;
-	public static final int RESTORE_SYNC = 2;
 
 	class ConduitList {
 		Conduit conduit=null;
@@ -50,40 +63,57 @@ public class Synchronizer implements Runnable, ConduitManager {
 	}
 
 	private ConduitList root;
+
+// ==========================================================================
+
 /**
- * Insert the method's description here.
- * Creation date: (09/04/00 11:46:48 PM)
+ * Basic class Constructor.  Only accessible by this class and it's subclasses.
  */
 protected Synchronizer() {
 	userPath = System.getProperty("jsyncman.home");
 	if(userPath == null) userPath = System.getProperty("user.home");
-}
+} /* end-constructor */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 1:24:35 AM)
- * @param transport com.ibm.jSyncManager.Transport.SLPTransportInterface
- * @param conduits java.util.Vector
- * @param synctime boolean
+ * Creates a new instance of the Synchronization engine.
+ * The Synchronization engine requires callbacks to the implementing application.  The implementing
+ * application must thus implement the SynchronizerListener interface to provide these callbacks.
+ * @see jSyncManager.Threads.SynchronizerListener
+ * @param transport an instance of the Transport to use.
+ * @param syncSpeed the synchronization speed to use (for dock and modem sync).
+ * @param listener a handle to the class that implements SynchronizationListener.
  */
 public Synchronizer(SLPTransportInterface transport, int syncSpeed, SynchronizerListener listener) {
-	userPath = System.getProperty("jsyncman.home");
-	if(userPath == null) userPath = System.getProperty("user.home");
+   this();
 	
 	this.transport=transport;
 	parent=listener;
 
 	jhsHandler=new JHotSync(transport);
 	jhsHandler.setSpeed(syncSpeed);
-}
+} /* end-constructor */
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
- * @param text java.lang.String
+ * Appends a string of text to the handhelds synchronization log.
+ * @param text the text to append to the handhelds sync log.
  */
 public synchronized void appendToPalmSyncLog(String text) {
 	if (palmSyncLogBuffer==null) palmSyncLogBuffer=new StringBuffer();
 	palmSyncLogBuffer.append(text);
 	palmSyncLogBuffer.append("\n");
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
+/** Runs the backup synchronization procedure.
+  * This method is called by startHotSync when the SynchronizationListener's 
+  * getSyncType method returns BACKUP_SYNC.
+  */
+
 private void backupSync() throws NotConnectedException {
 	int l = databaseInfo.size();
 	byte byte0 = 0;
@@ -91,6 +121,14 @@ private void backupSync() throws NotConnectedException {
 	setStatus("Starting PalmPilot Backup...");
 
 	for(int i = 0; i < l; i++) {
+
+      if (Thread.currentThread().isInterrupted()) {
+         // Some thread has interrupted us -- so we end here.
+         setStatus("Synchronization canceled by thread interruption.");
+         running=false;
+         break;
+      } /* endif */
+
 		DLPDatabaseInfo dlpdatabaseinfo = (DLPDatabaseInfo)databaseInfo.elementAt(i);
 		if((!dlpdatabaseinfo.checkDatabaseFlag('\002')) & (!dlpdatabaseinfo.checkDatabaseFlag('\u8000'))) {
 			setStatus("Backing up " + dlpdatabaseinfo.getName());
@@ -145,9 +183,17 @@ private void backupSync() throws NotConnectedException {
 	} catch(IOException ioexception) {
 		setStatus("Exception during write of backup file: " + ioexception.toString());
 	} 
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * Signals the end of the synchronization process.
+ * This method will be called internally for a variety of reasons:
+ * <OL><LI> the handheld signals that the user has selected its "cancel" button to end the sync,
+ * <LI> the sync engine determines that the connection has been lost, or
+ * <LI> the thread has been interrupted. </OL>
+ * @param state <b>true</b> if this was called when the connection is still established, <b>false</b> otherwise.
  */
 
 private void endHotSync(boolean state) {
@@ -159,42 +205,61 @@ private void endHotSync(boolean state) {
 	
 	postToLog("===================================");
 	if (parent!=null) parent.endOfSync(this);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
  * Code to perform when this object is garbage collected.
- * 
- * Any exception thrown by a finalize method causes the finalization to
- * halt. But otherwise, it is ignored.
+ * When finalized, the communications system is also properly closed down.
  */
-protected void finalize() throws Throwable {
-	// Insert code to finalize the receiver here.
-	// This implementation simply forwards the message to super.  You may replace or supplement this.
 
+protected void finalize() throws Throwable {
 	jhsHandler.disconnect();
-	//transport.close();	
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 1:20:43 AM)
- * @return com.ibm.jSyncManager.Conduit.Conduit
- * @param i int
+ * Called internally to get the conduit with the specified index.
+ * @return the Conduit object with the specified index, or null if the index doesn't exist.
+ * @param i the index value for the Conduit object to be retrieved.
  */
 
 private Conduit getConduit(int i) {
 	return (Conduit)parent.getConduits(this).elementAt(i);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 1:21:23 AM)
- * @return int
+ * Called internally to determine how many conduits are to be called.
+ * @return the number of Conduits to be called during the sync.
  */
 
 private int getConduitCount() {
 	return parent.getConduits(this).size();
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
+/**
+ * Retrieves a vector containing all the database info objects collected by this Synchronizer.
+ * @return a vector containing all of the DLPDatabaseInfo objects collected by the Synchronizer.
+ */
+
 public synchronized Vector getDBInfo() {
 	return databaseInfo;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the database info for the named database.
+  * @param s the name of the database to retreive the info object for.
+  * @return the DLPDatabaseInfo object for the requested database.
+  * @exception throws a DatabaseNotFoundException if the database named doesn't exist.
+  */
+
 public synchronized DLPDatabaseInfo getDBInfo(String s) throws DatabaseNotFoundException {
 	for(int i = 0; i < databaseInfo.size(); i++) {
 		if(((DLPDatabaseInfo)databaseInfo.elementAt(i)).getName().equals(s)) {
@@ -202,38 +267,62 @@ public synchronized DLPDatabaseInfo getDBInfo(String s) throws DatabaseNotFoundE
 		}
 	}
 	throw new DatabaseNotFoundException("Database not found: " + s);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return com.ibm.jSyncManager.Protocol.Util.DLPVersion
+ * Returns the DLP version for the synchronizing device.
+ * @return the DLPVersion object for the synchronizing device.
  */
+
 public synchronized DLPVersion getDLPVersion() {
 	return sysInfo.getDlpVersion();
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return boolean
+ * Returns wether or not popups are allowed by jConduits.
+ * This is hard-coded to disallow popups.  This should either be changed or removed in a future release.
+ * @return <b>true</b> if popups should be allowed, <b>false</b> otherwise.
  */
 public synchronized boolean getPopupState() {
 	return false;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return com.ibm.jSyncManager.Protocol.Util.DLPStorageInfo
+ * Retrieves the storage info for the synchronizing device.
+ * @return The DLPStorageInfo for the synchronizing device.
  */
 public synchronized DLPStorageInfo getStorageInfo() {
 	return storInfo;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return com.ibm.jSyncManager.Protocol.Util.DLPSystemInfo
+ * Retrieves the system info for the synchronizing device.
+ * @return The DLPSystemInfo for the synchronizing device.
  */
 public synchronized DLPSystemInfo getSystemInfo() {
 	return sysInfo;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
+/**
+ * Retrieves the user info for the synchronizing device.
+ * @return The DLPUserInfo for the synchronizing device.
+ */
 public synchronized DLPUserInfo getUserInfo() {
 	return userInfo;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
  * This method is used to determine if this jSyncManager instance
  * is listening to a serial port with a cradle, or a serial port with
@@ -243,10 +332,13 @@ public synchronized DLPUserInfo getUserInfo() {
 
 public synchronized boolean isModemListener() {
 	return (transport instanceof ModemTransport);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @param s java.lang.String
+ * This method is called to post text information to the log stream.
+ * @param s the text to post to the log stream.
  */
 
 public synchronized void postToLog(String s) {
@@ -254,7 +346,15 @@ public synchronized void postToLog(String s) {
 		logStream.println(s);
 		logStream.flush();
 	}
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
+/** Runs the restore synchronization procedure.
+  * This method is called by startHotSync when the SynchronizationListener's 
+  * getSyncType method returns RESTORE_SYNC.
+  */
+
 private void restoreSync() throws NotConnectedException {
 	boolean flag = false;
 	DLPDatabaseSet dlpdatabaseset = new DLPDatabaseSet();
@@ -271,6 +371,13 @@ private void restoreSync() throws NotConnectedException {
 	setStatus("Starting PalmPilot Restore...");
 
 	for(int i = 0; i < dlpdatabaseset.databaseCount(); i++) {
+
+      if (Thread.currentThread().isInterrupted()) {
+         // Some thread has interrupted us -- so we end here.
+         running=false;
+         return;
+      } /* endif */
+
 		DLPDatabase dlpdatabase = dlpdatabaseset.getDatabase(i);
 		DLPDatabaseInfo dlpdatabaseinfo = dlpdatabase.getDatabaseInfo();
 		byte byte0;
@@ -334,43 +441,62 @@ private void restoreSync() throws NotConnectedException {
 			}
 		}
 	}
-
 	setStatus("Restore complete!");
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * run method comment.
+ * Used by java.lang.Thread to start executing the Synchronization engine.
+ * This class implements Runnable, and is intended to be put inside a new Thread object.
+ * To start the sync engine, call you Thread objects "start()" method.
  */
+
 public void run() {
 	startHotSync();
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 3:00:10 AM)
- * @param stream java.io.PrintStream
+ * Sets the PrintSteam object that all logging information should be posted to.
+ * @param stream the PrintSteam object that all logging information should be posted to.
  */
 public void setLogStream(PrintStream stream) {
 	logStream=new PrintWriter(stream);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 3:00:10 AM)
- * @param stream java.io.PrintStream
+ * Sets the PrintWriter object that all logging information should be posted to.
+ * @param stream the PrintWriter object that all logging information should be posted to.
  */
 public void setLogStream(PrintWriter stream) {
 	logStream=stream;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 2:26:31 AM)
- * @param speed int
+ * Sets the desired synchronization speed for serial docking station connections.
+ * All serial docking stations start syncing at 9600bps.  However, at the start of the sync,
+ * the sync speed is negotiated between the host and device, using the lower of the two offered speeds.
+ * Setting this value will allow the host to offer the specified speed at the start of the next sync.
+ * Note that this speed is ignored for all other connection types.
+ * @param speed the desired synchronization speed for serial docking station connections.
  */
 public void setSpeed(int speed) {
 	jhsHandler.setSpeed(speed);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 12:57:46 AM)
- * @param s java.lang.String
+ * Writes a line of text to the status stream.
+ * Note that text sent via this method to the status stream will also automatically be 
+ * posted to the logging stream as well.
+ * @param s the text to post to the status stream.
  */
 public synchronized void setStatus(String s) {
 	if(statusStream!=null) {
@@ -378,24 +504,35 @@ public synchronized void setStatus(String s) {
 		statusStream.flush();
 	}
 	postToLog(s);
-}
-/**
- * Insert the method's description here.
- * Creation date: (04/03/00 12:56:43 AM)
- * @param stream java.io.PrintStream
- */
+} /* end-method */
 
+// --------------------------------------------------------------------------
+
+/**
+ * Sets the PrintSteam object that all sync status information should be posted to.
+ * @param stream the PrintSteam object that all sync status information should be posted to.
+ */
 public synchronized void setStatusStream(java.io.PrintStream stream) {
 	statusStream=new PrintWriter(stream);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 12:56:43 AM)
- * @param stream java.io.PrintStream
+ * Sets the PrintWriter object that all sync status information should be posted to.
+ * @param stream the PrintWriter object that all sync status information should be posted to.
  */
 public synchronized void setStatusStream(java.io.PrintWriter stream) {
 	statusStream=stream;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
+/** Runs the standard (jConduit) synchronization procedure.
+  * This method is called by startHotSync when the SynchronizationListener's 
+  * getSyncType method returns NORMAL_SYNC.
+  */
+
 private void standardSync() throws NotConnectedException {
 	int i;
 	ConduitHandler conduithandler = new ConduitHandler(this, jhsHandler);
@@ -440,6 +577,13 @@ private void standardSync() throws NotConnectedException {
 	setStatus("Starting Synchronization...");
 
 	while (curr!=null) {
+
+      if (Thread.currentThread().isInterrupted()) {
+         // Some thread has interrupted us -- so we end here.
+         running=false;
+         break;
+      } /* endif */
+
 		setStatus("Calling Conduit " + curr.conduit.toString() + "...");
 		try {
 			jhsHandler.openConduit();
@@ -450,6 +594,12 @@ private void standardSync() throws NotConnectedException {
 			curr=curr.next;
 		}
 	}
+
+   if (Thread.currentThread().isInterrupted()) {
+      // Some thread has interrupted us -- so we end here.
+      running=false;
+      return;
+   } /* endif */
 
 	try {
 		jhsHandler.openConduit();
@@ -463,10 +613,18 @@ private void standardSync() throws NotConnectedException {
 	
 	setStatus("Finalizing Sync...");
 	return;
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
+/** Starts the synchronization engine.
+ */
+
 private void startHotSync() {
 	boolean flag;
 	running=true;
+
+   // .......................................................................
 
 	do {
 		flag = true;
@@ -481,6 +639,16 @@ private void startHotSync() {
 			postToLog("Synchronization started at: "+new java.util.Date().toString());
 			setStatus("Starting HotSync Session...");
 			if(parent!=null) parent.startOfSync(this);
+
+         if (Thread.currentThread().isInterrupted()) {
+            // Some thread has interrupted us -- so we end here.
+            setStatus("Synchronization canceled by thread interruption.");
+            endHotSync(true);
+            running=false;
+            break;
+         } /* endif */
+
+   // .......................................................................
 
 			try {
 				// Get the user info
@@ -509,7 +677,17 @@ private void startHotSync() {
 					}
 					jhsHandler.stopTickles();
 				}
-			}
+			} 
+
+         if (Thread.currentThread().isInterrupted()) {
+            // Some thread has interrupted us -- so we end here.
+            setStatus("Synchronization canceled by thread interruption.");
+            endHotSync(true);
+            running=false;
+            break;
+         } /* endif */
+
+   // .......................................................................
 
 			if(!parent.validateUser(userInfo.getUserID(), this)) {
 				// jSyncManager Security Check
@@ -524,9 +702,19 @@ private void startHotSync() {
 					} else {
 						setStatus("*** (1)Error encountered during sync initialization: " + exception.toString());
 					}
-				}
+				} 
 				flag = false;
 			}
+
+         if (Thread.currentThread().isInterrupted()) {
+            // Some thread has interrupted us -- so we end here.
+            setStatus("Synchronization canceled by thread interruption.");
+            endHotSync(true);
+            running=false;
+            break;
+         } /* endif */
+
+   // .......................................................................
 
 			if(flag) {
 				try {
@@ -543,7 +731,10 @@ private void startHotSync() {
 					} else {
 						setStatus("*** (2)Error encountered during sync initialization: " + dlpfunctioncallexception.toString());
 					}
-				}
+				} 
+
+   // .......................................................................
+
 				try {
 					// Get the Storage Info
 					jhsHandler.openConduit();
@@ -551,14 +742,16 @@ private void startHotSync() {
 					storInfo = jhsHandler.getStorageInfo((byte)0);
 				} catch(DLPFunctionCallException dlpfunctioncallexception1) {
 					if (dlpfunctioncallexception1.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-						setStatus("Synchronization canceled by user.");
+						setStatus("Synchronization cancelled by user.");
 						endHotSync(true);
 						continue;						
 					} else {
 						setStatus("*** (3)Error encountered during sync initialization: " + dlpfunctioncallexception1.toString());
 					}
-				}
-				
+				}  
+
+   // .......................................................................
+
 				if(parent.useTimeSync(this) && (sysInfo.getCompatibilityVersion().getVersion()<3.1f
 					||sysInfo.getCompatibilityVersion().getVersion()>3.99f) ) {
 					// Synchronize the date/time
@@ -574,9 +767,19 @@ private void startHotSync() {
 						} else {
 							setStatus("*** (4)Error encountered during sync initialization: " + dlpfunctioncallexception2.toString());
 						}
-					}
+					} 
 				}
 				
+            if (Thread.currentThread().isInterrupted()) {
+               // Some thread has interrupted us -- so we end here.
+               setStatus("Synchronization canceled by thread interruption.");
+               endHotSync(true);
+               running=false;
+               break;
+            } /* endif */
+
+   // .......................................................................
+
 				try {
 					// Retrieve the database Info.
 					setStatus("Retrieving Database Info...");
@@ -593,12 +796,16 @@ private void startHotSync() {
 						dlpVersion=1.0f;
 					}
 
+   // .......................................................................
+
 					try {
 						storeInfo=jhsHandler.getStorageInfo((byte)0);
 					} catch(DLPFunctionCallException dlpfunctioncallexception3) {
 						setStatus("*** (4.5)Error encountered during sync initialization: " + dlpfunctioncallexception3.toString());
 					}
 					
+   // .......................................................................
+
 					int i=0, j=0;
 					do {
 						i=0;
@@ -610,9 +817,15 @@ private void startHotSync() {
 							i++;
 						} while (i<dbList.getActualCount());
 						j=dbList.getLastIndex()+1;
+
+                  if (Thread.currentThread().isInterrupted()) {
+                     // Some thread has interrupted us -- so we end here.
+                     setStatus("Synchronization canceled by thread interruption.");
+                     endHotSync(true);
+                     running=false;
+                     break;
+                  } /* endif */
 					} while (dbList.hasMoreElements());
-					
-					//postToLog(databaseInfo.toString());
 				} catch(DLPFunctionCallException dlpfunctioncallexception3) {
 					if (dlpfunctioncallexception3.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
 						setStatus("Synchronization canceled by user.");
@@ -621,7 +834,17 @@ private void startHotSync() {
 					} else {
 						setStatus("*** (5)Error encountered during sync initialization: " + dlpfunctioncallexception3.toString());
 					}
-				}
+				} 
+
+   // .......................................................................
+
+            if (Thread.currentThread().isInterrupted()) {
+               // Some thread has interrupted us -- so we end here.
+               setStatus("Synchronization canceled by thread interruption.");
+               endHotSync(true);
+               running=false;
+               break;
+            } /* endif */
 
 				try {
 					jhsHandler.openConduit();
@@ -633,7 +856,9 @@ private void startHotSync() {
 					} else {
 						setStatus("*** (6)Error encountered during sync initialization: " + dlpE2.toString());
 					}
-				}
+				} 
+
+   // .......................................................................
 
 				if(parent!=null) parent.midSync(this);
 				if(parent!=null && parent.getSyncType(this)==BACKUP_SYNC) {
@@ -646,6 +871,8 @@ private void startHotSync() {
 					}
 				}
 				
+   // .......................................................................
+
 				try {
 					appendToPalmSyncLog("jSyncManager Sync complete at " + new GregorianCalendar().getTime().toString());
 					jhsHandler.addSyncLogEntry(palmSyncLogBuffer.toString());
@@ -655,6 +882,16 @@ private void startHotSync() {
 				setStatus("HotSync Successful!");
 			}
 			endHotSync(true);
+
+         if (Thread.currentThread().isInterrupted()) {
+            // Some thread has interrupted us -- so we end here.
+            running=false;
+            break;
+         } /* endif */
+
+   // .......................................................................
+
+
 		} catch(NotConnectedException ex) {
 			setStatus("*** Connection to Palm lost.  Aborting.");
 			endHotSync(false);
@@ -663,14 +900,23 @@ private void startHotSync() {
 			setStatus("Fatal sync exception caught: \n"+t.toString()+"\nAborting sync.");
 			endHotSync(false);
 			continue;
-		}
+		} 
 	} while(running);
-}
+} /* end-method */
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (04/03/00 2:32:34 AM)
+ * Requests a stop to the synchronization engine.
+ * Note that calling this method merely flags the synchronization engine to force it
+ * to stop <u>after</u> the end of the next synchronization.
+ * For a more immediate (but still controlled) end to the sync engine, interrupt it's thread.
  */
 public synchronized void stopSync() {
 	running=false;
-}
-}
+} /* end-method */
+
+// ==========================================================================
+
+} /* end-class */
+
