@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.10 2002/12/21 19:07:20 dingodave Exp $
+// $Id: AddressRecord.java,v 1.11 2002/12/30 07:38:03 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
-  * @version $Revision: 1.10 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/30 07:38:03 $.
+  * @version $Revision: 1.11 $
   */
 
 public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -1065,156 +1065,6 @@ public String toString(AddressAppBlock appBlock) {
 	if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");//$NON-NLS-2$//$NON-NLS-1$
 	
 	return buf.toString();
-} //end-method
-
-// --------------------------------------------------------------------------
-
-/** Get DTD String to embed in the XML file from fields in class
- *
- * @return DTD code String
- */
-public StringBuffer getDTD() {
-	return getDTD(0, true);
-} //end-method
-
-// --------------------------------------------------------------------------
-
-/** Get DTD String to embed in the XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return DTD code String
- */
-public StringBuffer getDTD(int indent, boolean needHeader) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-	//Set up the DTD code embedded in the XML output
-	if (needHeader) {
-        xmlstr.append("<?xml version='1.0' encoding='ISO-8859-1'?>\n");
-		xmlstr.append("<!DOCTYPE jSyncManagerAddressDB [\n");
-	}
-
-	xmlstr.append(getIndent(indent)).append("<!ELEMENT jSyncManagerAddressDB (jSyncManagerAddressRecord*)>\n");
-	
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT jSyncManagerAddressRecord");
-	xmlstr.append(" (jSyncManagerDLPRecord, name, title, company, address, phonefieldtitle*, phone*, customfield*,displayforlist)>\n");
-
-	xmlstr.append(super.getDTD(indent + 1, false));
-
-    xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT name (surname, givenname)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT surname (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT givenname (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT title (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT company (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT address (street, city, province, postalCode, country)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT street (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT city (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT province (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT postalCode (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT country (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT phone (phonefieldtitle, phonefield)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT phonefieldtitle (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 3)).append("<!ELEMENT phonefield (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT customfield (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT note (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ELEMENT displayforlist (#PCDATA)>\n");
-	if (needHeader) {
-		xmlstr.append("]>\n");
-	}
-	
-	return xmlstr;
-} //end-method
-
-// --------------------------------------------------------------------------
-
-/** Get XML String to create XML file from fields in class
- * @return XML code String
- */
-public StringBuffer getXML() {
-    return getXML(1);
-} //end-method
-
-// --------------------------------------------------------------------------
-
-public StringBuffer getXMLHeader() {
-    return getDTD().append("<jSyncManagerAddressDB>\n");
-} //end-method
-
-// --------------------------------------------------------------------------
-
-public StringBuffer getXMLTrailer() {
-    return new StringBuffer("</jSyncManagerAddressDB>\n");
-} //end-method
-
-// --------------------------------------------------------------------------
-
-/** Get XML String to create XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return XML code String
- */
-public StringBuffer getXML(int indent) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-	if (getRecordSize() <= 1)
-	{
-		return xmlstr;
-	}
-	xmlstr.append(getIndent(indent)).append("<jSyncManagerAddressRecord>\n");
-	
-	xmlstr.append(super.getXML(indent + 1));
-
-	if (getSurname() != null || getGivenName() != null) {
-		xmlstr.append(getIndent(indent + 1)).append("<name>\n");
-		if (getSurname() != null) {
-			xmlstr.append(getIndent(indent + 2)).append("<surname>").append(escape(getSurname())).append("</surname>\n");
-		}
-		if (getGivenName() != null) {
-			xmlstr.append(getIndent(indent + 2)).append("<givenname>").append(escape(getGivenName())).append("</givenname>\n");
-		}
-		xmlstr.append(getIndent(indent + 1)).append("</name>\n");
-	}
-	if (getTitle() != null)
-		xmlstr.append(getIndent(indent + 1)).append("<title>").append(escape(getTitle())).append("</title>\n");
-	if (getCompany() != null)
-		xmlstr.append(getIndent(indent + 1)).append("<company>").append(escape(getCompany())).append("</company>\n");
-	if (getAddress() != null || getCity() != null || getProvince() != null || 
-		getPostalCode() != null || getCountry() != null)
-	{
-		xmlstr.append(getIndent(indent + 1)).append("<address>\n");
-		if (getAddress() != null)
-			xmlstr.append(getIndent(indent + 2)).append("<street>").append(escape(getAddress())).append("</street>\n");
-		if (getCity() != null)
-			xmlstr.append(getIndent(indent + 2)).append("<city>").append(escape(getCity())).append("</city>\n");
-		if (getProvince() != null)
-			xmlstr.append(getIndent(indent + 2)).append("<province>").append(escape(getProvince())).append("</province>\n");
-		if (getPostalCode() != null)
-			xmlstr.append(getIndent(indent + 2)).append("<postalcode>").append(escape(getPostalCode())).append("</postalcode>\n");
-		if (getCountry() != null)
-			xmlstr.append(getIndent(indent + 2)).append("<country>").append(escape(getCountry())).append("</country>\n");
-		xmlstr.append(getIndent(indent + 1)).append("</address>\n");
-	}
-	if (getPhones().length > 0)
-	{
-		for(int i=0;i<MAX_PHONES;i++) {
-			if(getPhones(i) != null) {
-				xmlstr.append(getIndent(indent + 1)).append("<phone>\n");
-				xmlstr.append(getIndent(indent + 2)).append("<phonefieldtitle>").append(escape(getPhoneFieldTitle(i))).append("</phonefieldtitle>\n");
-				xmlstr.append(getIndent(indent + 2)).append("<phonefield>").append(escape(getPhones(i))).append("</phonefield>\n");
-				xmlstr.append(getIndent(indent + 1)).append("</phone>\n");
-			}
-		}
-	}
-	for (int i = 0; i < MAX_CUSTOMFIELDS; i++) {
-		if (getCustomField(i) != null)
-			xmlstr.append(getIndent(indent + 1)).append("<customfield>").append(escape(getCustomField(i))).append("</customfield>\n");
-	}
-    if (getNote() != null && getNote().length() > 0) {
-        xmlstr.append(getIndent(indent + 1)).append("<note>").append(escape(getNote())).append("</note>\n");
-    }
-	xmlstr.append(getIndent(indent + 1)).append("<displayforlist>").append(getDisplayForList()).append("</displayforlist>\n");
-	
-	xmlstr.append(getIndent(indent)).append("</jSyncManagerAddressRecord>\n");
-	return xmlstr;
 } //end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.8 2002/12/21 19:07:20 dingodave Exp $
+// $Id: DateBookRecord.java,v 1.9 2002/12/22 04:57:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/22 04:57:43 $.
+  * @version $Revision: 1.9 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration, DLP_XMLDTD_Interface {
@@ -353,103 +353,6 @@ public void setFirstEntry(DateBookRecordEntry newValue) {
  */
 public void setNote(String newValue) {
 	this.note = newValue;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Get DTD String to embed in the XML file from fields in class
- * @return DTD code String
- */
-public StringBuffer getDTD() {
-    return getDTD(0,  true);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Get DTD String to embed in the XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return DTD code String
- */
-public StringBuffer getDTD(int indent, boolean needHeader) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-	//Set up the DTD code embedded in the XML output
-	if (needHeader) {
-		xmlstr.append("<!DOCTYPE jSyncManagerDatebookDB[\n");
-	}
-	
-	xmlstr.append(getIndent(indent)).append("<!ELEMENT jSyncManagerDatebookRecord");
-	xmlstr.append(" (jSyncManagerDLPRecord, note, description, jSyncManagerDateBookRecordEntry*)>\n");
-
-	xmlstr.append(super.getDTD(indent, false));
-	
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT note (#PCDATA)>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT description (#PCDATA)>\n");
-
-	DateBookRecordEntry entry = (DateBookRecordEntry)getFirstEntry();
-	if (entry != null)
-	{
-		xmlstr.append(entry.getDTD(indent + 1, false));
-	}
-
-	if (needHeader) {
-		xmlstr.append("]>\n");
-	}
-	
-	return xmlstr;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Get XML String to create XML file from fields in class
- * @return XML code String
- */
-public StringBuffer getXML() {
-	return getXML(true);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Get XML String to create XML file from fields in class
- * @return XML code String
- */
-public StringBuffer getXMLHeader() {
-    return getDTD().append("<jSyncManagerDatebookDB>\n");
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public StringBuffer getXMLTrailer() {
-    return new StringBuffer("</jSyncManagerDatebookDB>\n");
-}
-
-// --------------------------------------------------------------------------
-
-/** Get XML String to create XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return XML code String
- */
-public StringBuffer getXML(int indent) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-	xmlstr.append(getIndent(indent)).append("<jSyncManagerDatebookRecord>\n");
-	
-	xmlstr.append(super.getXML(indent));
-
-	xmlstr.append(getIndent(indent + 1)).append("<note>").append(getNote()).append("</note>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<description>").append(getDescription()).append("</description>\n");
-	
-	while (hasMoreElements())
-	{
-		DateBookRecordEntry entry = (DateBookRecordEntry)getFirstEntry();
-		xmlstr.append(entry.getXML(indent + 1));
-	}
-	
-	xmlstr.append(getIndent(indent)).append("</jSyncManagerDatebookRecord>\n");
-
-	return xmlstr;
 } // end-method
 
 // --------------------------------------------------------------------------
