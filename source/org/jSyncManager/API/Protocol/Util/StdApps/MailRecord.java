@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.12 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: MailRecord.java,v 1.13 2003/02/21 05:58:29 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:31 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/02/21 05:58:29 $.
+  * @version $Revision: 1.13 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -103,6 +103,16 @@ public MailRecord(DLPRecord record) {
 
 // ==========================================================================
 
+
+public void setRecord(MailRecord record) {
+	this.recordID=record.getRecordID();
+	this.index=record.getIndex();
+	this.recordSize=record.getRecordSize();
+	this.attributes=record.getAttributes();
+	this.category=record.getCategory();
+	this.data=record.getData();
+	parseFields();
+}
 /**
   */
 private void parseFields() {
