@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.7 2002/12/18 14:37:59 dingodave Exp $
+// $Id: DateBookRecordEntry.java,v 1.8 2002/12/20 06:00:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:37:59 $.
-  * @version $Revision: 1.7 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:53 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable, DLP_XMLDTD_Interface {
@@ -787,6 +787,28 @@ public String toString() {
 }
 
  // end-method
+
+// --------------------------------------------------------------------------
+
+public static byte[] getDateBytesFromCalendar(Calendar c) {
+   byte[] ret = new byte[4];
+   int i=0;
+
+   // Add in the time
+   ret[i++]=(byte)c.get(Calendar.HOUR);
+   ret[i++]=(byte)c.get(Calendar.MINUTE);
+
+   // Calculate and add in the date
+   char date='\0';
+   date|=(char)(c.get(Calendar.YEAR)<<YEAR_ROTATE);
+   date|=(char)(c.get(Calendar.MONTH)<<MONTH_ROTATE);
+   date|=(char)(c.get(Calendar.DAY_OF_MONTH)<<DAY_ROTATE);
+
+   ret[i++]=(byte)((date&0xFF00)>>8);
+   ret[i++]=(byte)(date&0x00FF);
+
+   return ret;
+} // end-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.1.1.1 2002/11/27 17:28:26 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.2 2002/12/10 06:22:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:26 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/10 06:22:04 $.
+  * @version $Revision: 1.2 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -82,14 +82,14 @@ public ComSelectDialog(Frame owner) throws Exception {
    File transFile=new File(sb.toString());
    if (!transFile.exists()) {
       // Transports file doesn't exist.  Create a basic one.
-      FileOutputStream fos=new FileOutputStream(transFile);
-      DataOutputStream dos=new DataOutputStream(fos);
-      dos.writeBytes("# jSyncManager Transport Properties File\n");
-      dos.writeBytes("jsyncman.transport.0=CommAPITransport\n");
-      dos.writeBytes("jsyncman.transport.1=ModemTransport\n");
-      dos.writeBytes("jsyncman.transport.2=JUSBTransport\n");
-      dos.close();
-      fos.close();
+      FileWriter fw=new FileWriter(transFile);
+      PrintWriter pw=new PrintWriter(fw);
+      pw.println("# jSyncManager Transport Properties File\n");
+      pw.println("jsyncman.transport.0=CommAPITransport\n");
+      pw.println("jsyncman.transport.1=ModemTransport\n");
+      pw.println("jsyncman.transport.2=JUSBTransport\n");
+      pw.flush();fw.flush();
+      pw.close();fw.close();
    } /* endif */
 
    FileInputStream fis;

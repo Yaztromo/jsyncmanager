@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.7 2002/12/20 06:00:53 dingodave Exp $
+// $Id: DateBookRecord.java,v 1.8 2002/12/21 19:07:20 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:53 $.
-  * @version $Revision: 1.7 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration, DLP_XMLDTD_Interface {
@@ -77,8 +77,96 @@ public DateBookRecord(DLPRecord record) {
 /**
  * 
  */
-private void generateData() {
+private synchronized void generateData() {
+   // First, check to see if there is anything to parse.
+   if (firstEntry==null) return;
 
+   int i=0, j=0;
+
+   // Figure out how many bytes our output array needs to hold this record
+   int size=8;                      // Initialize with the size for the basig time/date/flag info
+   if (firstEntry.hasAlarmSet()) size+=2;  // Add in bytes for alarm information
+   if (firstEntry.isRepeating()) size+=8;  // Add in bytes for repeating record info
+   if (firstEntry.hasExceptionList()) {
+      size+=2;                            // Add two bytes for the exception counter
+      size+=2*firstEntry.getExceptionEntryCount();  // Add another two bytes for each exception
+   } /* endif */
+
+   if (description!=null) size+=description.length()+1;  // Add in the description length (plus terminating null)
+   if (note!=null) size+=note.length()+1;                // Add in the note length (plus terminating null)
+
+   // Create our new data array.
+   data=new byte[size];   
+
+   // Add in the time and date info
+   byte[] starttime=DateBookRecordEntry.getDateBytesFromCalendar(firstEntry.getStartTime());
+   byte[] endtime=DateBookRecordEntry.getDateBytesFromCalendar(firstEntry.getEndTime());
+
+   data[i++]=starttime[0]; // Start time
+   data[i++]=starttime[1]; 
+   data[i++]=endtime[0];   // End time
+   data[i++]=endtime[1];
+   data[i++]=starttime[2]; // Record Date
+   data[i++]=starttime[3];
+
+   // Add in the flags
+   data[i++]=firstEntry.getApptFlags();
+
+   // Add in an alignment byte
+   data[i++]=(byte)0;
+
+   // Add in the alarm info, if it's present
+   if (firstEntry.hasAlarmSet()) {
+      data[i++]=firstEntry.getAlarmAdvance();
+      data[i++]=firstEntry.getAlarmUnitType();
+   } /* endif */
+
+   // Add in the repeating record info, if it's present
+   if (firstEntry.isRepeating()) {
+      data[i++]=firstEntry.getRepeatType();
+      byte[] repeatEndDate=DateBookRecordEntry.getDateBytesFromCalendar(firstEntry.getRepeatEndDate());
+      data[i++]=repeatEndDate[2];
+      data[i++]=repeatEndDate[3];
+      data[i++]=firstEntry.getRepeatFrequency();      
+      data[i++]=firstEntry.getRepeatOn();
+      data[i++]=firstEntry.getRepeatStartOfWeek();
+      data[i++]=(byte)0;
+   } /* endif */
+
+   // Add in the exception info, if it's present
+   if (firstEntry.hasExceptionList()) {
+      int count=firstEntry.getExceptionEntryCount();
+      data[i++]=(byte)((count&0xFF00)>>8);
+      data[i++]=(byte)(count&0x00FF);
+
+      Calendar nextEntry;
+      for (j=0;j<count;j++) {
+         nextEntry=firstEntry.getExceptionEntry(j);
+         byte[] exc=DateBookRecordEntry.getDateBytesFromCalendar(nextEntry);
+         data[i++]=exc[2];
+         data[i++]=exc[3];
+      } /* endfor */
+   } /* endif */
+
+   // Add in the description, if it's present
+   if (description!=null && description.length()>0) {
+      byte[] desc=description.getBytes();
+      for (j=0;j<desc.length;j++) {
+         data[i++]=desc[j];
+      } /* endfor */
+      data[i++]=(byte)0;
+   } /* endif */
+
+   // Add in the note, if it's present
+   if (note!=null && note.length()>0) {
+      byte[] desc=note.getBytes();
+      for (j=0;j<desc.length;j++) {
+         data[i++]=desc[j];
+      } /* endfor */
+      data[i++]=(byte)0;
+   } /* endif */
+
+   // Done!
 } // end-method
 
 // --------------------------------------------------------------------------
