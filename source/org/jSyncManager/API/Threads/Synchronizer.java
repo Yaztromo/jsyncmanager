@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 1.2 2002/11/29 23:17:02 lavalamp Exp $
+// $Id: Synchronizer.java,v 1.3 2002/12/10 20:30:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: lavalamp $ on $Date: 2002/11/29 23:17:02 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/10 20:30:59 $.
+  * @version $Revision: 1.3 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 1.2 $";
+   protected static final String version = "$Revision: 1.3 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 
