@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 1.4 2003/03/08 18:40:58 dingodave Exp $
+// $Id: DLPRecordXML.java,v 1.5 2003/03/08 22:16:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -70,7 +70,7 @@ public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocume
     // --------------------------------------------------------------------------
     
     /** Create new AddressDBScanner with JSXMLElement. */
-    public DLPRecordXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public DLPRecordXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
         readDocument(inputfile);
     } // end-constructor
@@ -108,7 +108,7 @@ public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocume
     // --------------------------------------------------------------------------
     
     /** Scan through JSXMLElement document. */
-    public void readDocument(JSXMLElement elem) {
+    public void readDocument(JSXMLElement elem) throws IOException{
         if ((elem != null) && elem.getName().equals(RECORDNAME)) {
             List nodes = elem.getChildren();
             for (int i = 0; i < nodes.size(); i++) {
