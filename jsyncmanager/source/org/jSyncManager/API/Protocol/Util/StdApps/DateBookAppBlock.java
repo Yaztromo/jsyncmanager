@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: DateBookAppBlock.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,20 +34,11 @@ import org.jSyncManager.API.Tools.StringManipulator;
   * This class provides all of the parsing and access routines for the data
   * contained within the application block belonging to the DateBook handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
-public class DateBookAppBlock extends DLPBlock {
-   /** An array to hold category information.                              */
-	private CategoryInfo categories[];
-
-   /** The last unique ID in use.                                          */
-	private byte lastUniqueID;
-
-   /** The number of categories in this database.                          */
-	private int numCategories = 0;
-
+public class DateBookAppBlock extends AbstractAppBlock {
    /** The day that the user considers the start of the week.              */
 	private byte startOfWeek;
 
@@ -66,27 +57,10 @@ public DateBookAppBlock() {
  * @param block an application block from the Datebook database.
  */
 public DateBookAppBlock(DLPBlock block) {
-	this.data=block.getData();
-	this.blockSize=block.getBlockSize();
-	parseFields();
+   super(block);
 } // end-constructor
 
 // ==========================================================================
-
-/** Find the category info block, given the category ID.
- * @param i int category ID
- * @return int Index of the category info block.
- */
-public int findCategoryInfo(int i) {
-	for(int j = 0; j < 16; j++) {
-		if(categories[j].getCategoryID() == i) {
-			return j;
-		}
-	}
-	return 0;
-} // end-method
-
-// --------------------------------------------------------------------------
 
 /** Generate the raw data block from the existing fields.
  */
@@ -115,38 +89,6 @@ protected void generateData() {
 	data[l++] = 0;
 	data[l++] = 0;
 	data[l++] = startOfWeek;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Get the category info block given the category index.
- * @param i int index to the desired category info.
- * @return the CategoryInfo object containing the requested category information.
- */
-public CategoryInfo getCategoryInfo(int i) {
-	try {
-		return categories[i];
-	} catch(Throwable ex) {
-		return null;
-	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Return the last unique ID.
- * @return the last unique ID.
- */
-public byte getLastUniqueID() {
-	return lastUniqueID;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Return the number of categories.
- * @return the number of categories.
- */
-public int getNumCategories() {
-	return numCategories;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -183,25 +125,6 @@ protected void parseFields() {
 	lastUniqueID = data[counter++];
 	counter += 3;
 	startOfWeek = data[counter++];
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Set the category info block, given the index.
-  * @param categoryinfo the CategoryInfo object to set.
-  * @param i Index in which to insert of the category info.
-  */
-public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
-	categories[i] = categoryinfo;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Set the number of categories.
- * @param newValue the number of categories.
- */
-private void setNumCategories(int newValue) {
-	this.numCategories = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------

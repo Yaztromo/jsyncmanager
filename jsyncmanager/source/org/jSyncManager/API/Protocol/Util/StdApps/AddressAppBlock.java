@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,11 +33,11 @@ import org.jSyncManager.API.Tools.*;
 /** AddAppBlock record abstraction/parser class.
   * This class reprenests a Palm Address Application database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
-public class AddressAppBlock extends DLPBlock {
+public class AddressAppBlock extends AbstractAppBlock {
    // Country codes
 
    /** Country code for Australia.                                      */
@@ -165,13 +165,10 @@ public class AddressAppBlock extends DLPBlock {
    /** The total number of possible field labels.                       */
    public static final int NUM_FIELD_LABELS= 22;
 
-   private CategoryInfo[] categories = new CategoryInfo[16];
    private int modifiedFieldLabelBitmap = 0;
    private java.lang.String[] fieldLabels = new String[NUM_FIELD_LABELS];
    private byte countryCode = 0;
    private boolean viewByCompany = false;
-   private byte lastUniqueID = 0;
-   private int numCategories = 0;
 
 // ==========================================================================
 
@@ -190,9 +187,7 @@ public AddressAppBlock() {
  * @param block the DLPBlock object containing the Address databases app block.
  */
 public AddressAppBlock(DLPBlock block) {
-   this.data=block.getData();
-   this.blockSize=block.getBlockSize();
-   parseFields();
+   super(block);
 } // end-constructor
 
 // ==========================================================================
@@ -290,16 +285,6 @@ protected void generateData()    {
 
 // --------------------------------------------------------------------------
 
-/** Return the CategoryInfo block for the selected category index.
-  * @param i the index of the category info to retreive.
-  * @return the CategoryInfo block for the selected category index.
-  */
-public CategoryInfo getCategoryInfo(int i) {
-   return categories[i%16];
-} // end-method
-
-// --------------------------------------------------------------------------
-
 /** Return the country code for this object.
   * @return the country code for this object.
   */
@@ -325,24 +310,6 @@ public String getFieldLabel(int i) {
   */
 public String getFieldLabelByBitmap(int i) {
    return fieldLabels[convertBitmapToOffset(i)%NUM_FIELD_LABELS];
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Return the last unique record ID.
-  * @return the last unique record ID.
-  */
-public byte getLastUniqueID() {
-   return lastUniqueID;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Return the number of categories.
-  * @return the number of categories.
-  */
-public int getNumCategories() {
-   return numCategories;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -427,16 +394,6 @@ protected void parseFields()    {
 
 // --------------------------------------------------------------------------
 
-/** Set the category info block, given the bitmap to the category.
- * @param info the CategoryInfo object to set.
- * @param i the index to write the category info to.
- */
-public void setCategoryInfo(CategoryInfo info, int i) {
-   categories[i%16]=info;
-} // end-method
-
-// --------------------------------------------------------------------------
-
 /** Set the country code.
  * @param newValue the new country code to use.
  */
@@ -452,24 +409,6 @@ public void setCountryCode(byte newValue) {
  */
 public void setFieldLabel(String label, int i) {
    fieldLabels[(i+1)%NUM_FIELD_LABELS]=label;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Set the last unique ID value.
- * @param newValue the last unique ID value.
- */
-public void setLastUniqueID(byte newValue) {
-   this.lastUniqueID = newValue;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Set the number of categories.
-  * @param newValue the number of categories.
-  */
-private void setNumCategories(int newValue) {
-   this.numCategories = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: MailAppBlock.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,18 +32,15 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
-public class MailAppBlock extends DLPBlock {
-	private CategoryInfo[] categories = new CategoryInfo[16];
-   private byte lastUniqueID = (byte)0;
+public class MailAppBlock extends AbstractAppBlock {
    private char dirtyAppInfo = 0;
    private byte sortOrder = 0;
    private long unsentMessage = 0L;
    private char signatureOffset = '\0';
-   private int  numCategories = 0;
 
    /** Specifies that this database is sorted by date.                  */
    public static final byte SORT_BY_DATE     = (byte)0;
@@ -72,9 +69,7 @@ public MailAppBlock() {
   * @param block the DLPBlock object to create this object from.
   */
 public MailAppBlock(DLPBlock block) {
-	this.data=block.getData();
-	this.blockSize=block.getBlockSize();
-	parseFields();
+   super(block);
 } // end-constructor
 
 // ==========================================================================
@@ -202,60 +197,6 @@ protected void parseFields() {
    signatureOffset = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
 
    // Done!
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Return the number of categories.
-  * @return the number of categories.
-  */
-public int getNumCategories() {
-   return numCategories;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Get the sort order for the data records.
-  * @return the sort order for the data records.
-  */
-public byte getSortOrder() {
-   return sortOrder;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Set the sort order of this application block.
-  * @param order byte representation of the sort order.
-  */
-public void setSortOrder(byte order) {
-   sortOrder = order;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Get the last unique ID.
-  * @return the last unique ID.
-  */
-public byte getLastUniqueID() {
-   return lastUniqueID;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Set the last unique ID value.
-  * @param b byte value of last unique ID.
-  */
-public void setLastUniqueID(byte b) {
-   lastUniqueID=b;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Return an array of the category info blocks.
-  * @return an array of the category info blocks.
-  */
-public CategoryInfo[] getCategories() {
-   return categories;
 } // end-method
 
 // --------------------------------------------------------------------------
