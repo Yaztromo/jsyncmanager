@@ -45,6 +45,9 @@ Content-Type: text/plain
 Name: org/jSyncManager/Conduit/Resources/Text/InstallerConduitResources.properties
 Content-Type: text/plain
 
+Name: org/jSyncManager/Conduit/Resources/Text/AlerterConduitResources.properties
+Content-Type: text/plain
+
 Name: org/jSyncManager/Transport/Resources/Text/CommAPITransportResources.properties
 Content-Type: text/plain
 
