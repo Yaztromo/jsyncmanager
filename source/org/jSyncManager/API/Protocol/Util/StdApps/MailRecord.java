@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.11 2003/01/14 08:17:36 yaztromo Exp $
+// $Id: MailRecord.java,v 1.12 2003/02/13 07:24:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/14 08:17:36 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:31 $.
+  * @version $Revision: 1.12 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -321,6 +321,18 @@ public String getMessageBody() {
 
 // --------------------------------------------------------------------------
 
+public byte getFlags() {
+   return flags;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setTime(Calendar s) {
+   messageTime = s;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setSubject(String s) {
    subject = s;
 } // end-method
@@ -365,6 +377,12 @@ public void setSentTo(String s) {
 
 public void setMessageBody(String s) {
    body = s;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setFlags(byte newflags) {
+   flags = newflags;
 } // end-method
 
 // --------------------------------------------------------------------------
