@@ -1,0 +1,318 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published
+// by the Free Software Foundation; either version 2.1 of the License, or
+// (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: vProperty.java,v 1.9 2004/07/06 10:22:52 dingodave Exp $
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.text.ParseException;
+import java.util.*;
+
+import org.jSyncManager.API.Protocol.Util.DLPRecord;
+
+/** Common ancestor for vProperty types.
+ *
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecord.
+ *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 10:22:52 $.
+ * @version $Revision: 1.9 $
+ */
+public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
+   private String name = null;
+   private java.lang.Object value = null;
+   private Hashtable params = null;
+   
+// ==========================================================================
+    
+   /** Creates a new instance of vProperty
+    */
+   public vProperty() {
+      super();
+   } // end-constructor
+   
+// --------------------------------------------------------------------------
+    
+   /** Creates a new instance of vProperty
+    * @param name String value of name
+    * @param value Object value
+    */
+   public vProperty(String name, Object value) {
+      this();
+      this.name = name;
+      this.value = value;
+   } // end-constructor
+
+// --------------------------------------------------------------------------
+    
+   /**
+    * Creates a new instance of vProperty
+    * @param reader BufferedReader input to be parsed into vProperty type
+    * @throws ParseException in case of String parsing not containing valid content.
+    */
+   public vProperty(vFoldedFile file, Integer lineno) throws java.text.ParseException {
+      this();
+      parse(file, lineno.intValue());
+   } // end-constructor
+
+// --------------------------------------------------------------------------
+    
+   /**
+    * Parses a String for property values and parameters.
+    * @param newline String value of line to be parsed.
+    * @throws ParseException in case of String parsing not containing valid content.
+    */   
+   protected void parse(vFoldedFile file, int tmplineno) throws java.text.ParseException {
+      String tmpline = file.getLine(tmplineno);
+
+      setName(parseName(tmpline));
+      if (tmpline.indexOf(";") >= 0 && tmpline.indexOf(";") < tmpline.indexOf(":")) {
+         tmpline = tmpline.substring(tmpline.indexOf(";") + 1);
+         parseParams(tmpline.substring(0, tmpline.indexOf(":")));
+         setValue(tmpline.substring(tmpline.indexOf(":") + 1));
+      }
+      else {
+         setValue(tmpline.substring(tmpline.indexOf(":") + 1));
+      }
+      this.setLineno(tmplineno + 1);
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   private void parseParams(String paramstr) {
+      if (paramstr != null) {
+         String paramstrs[] = paramstr.split(";");
+         
+         for (int i = 0; i < paramstrs.length; i++) {
+            if (paramstrs[i].indexOf("=") >= 0) {
+               String paramName = paramstrs[i].substring(0, paramstrs[i].indexOf("="));
+               String paramValue = paramstrs[i].substring(paramstrs[i].indexOf("=") + 1);
+               getParams().put(paramName, paramValue);
+            }
+            else {
+               getParams().put(paramstrs[i], "");
+            }
+         }
+      }
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Formats the object in .vcs format, according to the RFC 2445.
+    * @specification http://www.ietf.org/rfc/rfc2445.txt
+    * @return RFC2445 specification-formatted String.
+    */   
+   public String format() {
+      String tmpstr = new String();
+
+      tmpstr += getName();
+      java.util.Iterator iter = getParams().entrySet().iterator();
+      while (iter.hasNext()) {
+         java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
+         tmpstr += ";" + entry.getKey();
+         if (entry.getValue() != null && ((String)entry.getValue()).length() > 0) {
+            tmpstr += "=" + entry.getValue();
+         }
+      }
+      tmpstr += ":" + getValue().toString();
+      
+      // According to RFC2445, lines should not be more than 75 "octets" long
+      if (tmpstr.length() > 75) {
+         String newstr = tmpstr;
+         tmpstr = new String();
+         while (newstr.length() > 75) {
+            if (tmpstr.length() > 0) {
+               tmpstr += System.getProperty("line.separator") + " ";
+            }
+            tmpstr += newstr.substring(0,75);
+            newstr = newstr.substring(newstr.length() > 75 ? 75 : newstr.length());
+         }
+         tmpstr += System.getProperty("line.separator") + " " + newstr;
+      }
+      return tmpstr;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Returns a string containing the information in the object.
+    * @return String value of vProperty class.
+    */   
+   public String toString() {
+      String tmpstr = new String();
+      boolean params = false;
+
+      tmpstr += getName();
+      java.util.Iterator iter = getParams().entrySet().iterator();
+      if (iter.hasNext()) {
+         tmpstr += "(";
+         params = true;
+      }
+      while (iter.hasNext()) {
+         java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
+         tmpstr += entry.getKey();
+         if (entry.getValue() != null && ((String)entry.getValue()).length() > 0) {
+            tmpstr += "=" + (String)entry.getValue();
+         }
+         if (iter.hasNext()) {
+            tmpstr += ",";
+         }
+      }
+      if (params) {
+         tmpstr += ")";
+      }
+      tmpstr += ":" + getValue().toString();
+      
+      return tmpstr;
+   } //end-method
+
+// --------------------------------------------------------------------------
+    
+   /** Equality method for Property instance.
+    * Equal only if name == obj.getName().
+    * @param o Object - Must be Property instance.
+    * @return boolean true if equal, false if not.
+    */
+   public boolean equals(Object o) {
+      return (o instanceof vProperty && ((vProperty)o).getName().equals(getName()));
+   }
+
+// Get and Set methods
+// --------------------------------------------------------------------------
+   
+   /**
+    * Getter for property name.
+    * @return Value of property name.
+    */
+   public java.lang.String getName() {
+      return name;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /**
+    * Setter for property name.
+    * @param name New value of property name.
+    */
+   public void setName(java.lang.String name) {
+      this.name = name;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Getter for property value.
+    * @return Value of property value.
+    *
+    */
+   public java.lang.Object getValue() {
+      return value;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Setter for property value.
+    * @param value New value of property value.
+    *
+    */
+   public void setValue(java.lang.Object value) {
+      this.value = value;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Getter for property params.
+    * @return Value of property params.
+    *
+    */
+   public Hashtable getParams() {
+      if (this.params == null) {
+         this.params = new java.util.Hashtable();
+      }
+      return this.params;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Keyed Getter for property params.
+    * @param key Key value of reqested property from HashMap params.
+    * @return Indexed value of property param[index].
+    *
+    */
+   public java.lang.String getParam(String key) {
+      String tmpstr = null;
+      tmpstr = (String)getParams().get(key);
+      
+      return tmpstr;
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Add new value to property params.
+    * @param param New value to add to property params.
+    */
+   public void addParam(java.lang.String param) {
+      getParams().put(param.substring(0, param.indexOf("=") - 1),
+      param.substring(param.indexOf("=") + 1));
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Add new value to property params.
+    * @param key New key for param value.
+    * @param param New value to add to property params.
+    */
+   public void addParam(java.lang.String key, java.lang.String param) {
+      getParams().put(key, param);
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Setter for property params.
+    * @param params HashMap of property params.
+    */
+   public void setParams(Hashtable params) {
+      java.util.Iterator iter = getParams().entrySet().iterator();
+      while (iter.hasNext()) {
+         java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
+         getParams().put(entry.getKey(), entry.getValue());
+      }
+   } //end-method
+   
+// --------------------------------------------------------------------------
+    
+   /** Setter for property params.
+    * @param params String array of property params.
+    */
+   public void setParams(java.lang.String[] params) {
+      for (int i = 0; i < params.length; i++) {
+         getParams().put(params[i].substring(0, params[i].indexOf("=") - 1),
+         params[i].substring(params[i].indexOf("=") + 1));
+      }
+   } //end-method
+   
+// ==========================================================================
+    
+}
