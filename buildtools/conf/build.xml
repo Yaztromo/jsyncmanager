@@ -65,7 +65,13 @@
 	</target>
 	
 	<!-- TODO: complete the following compile targets as and when more info is gathered -->
-	<target name="compile.all" depends="compile, javadoc"/>
+	<target name="compile.all" depends="compile, javadoc">
+		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
+					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
+					includes="**/CDKJBridge/*.java" classpath="${compile.classpath}">
+			<src path="${src.dir}"/>
+		</javac>
+	</target>
 	<target name="compile.serial" depends="compile"/>
 	<target name="compile.usb" depends="compile"/>
 	<target name="compile.old-serial" depends="compile"/>
