@@ -65,10 +65,14 @@
 	</target>
 	
 	<!-- TODO: complete the following compile targets as and when more info is gathered -->
+	<!-- Should really put the CDKJBridge and JSerialTransport into another target 
+			and add to dependency -->
 	<target name="compile.all" depends="compile, javadoc">
 		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
 					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
-					includes="**/CDKJBridge/*.java" classpath="${compile.classpath}">
+					classpath="${compile.classpath}">
+			<include name="**/CDKJBridge/*.java"/>
+			<include name="**/JSerialTransport.java"/>
 			<src path="${src.dir}"/>
 		</javac>
 	</target>
@@ -83,15 +87,13 @@
 		<javadoc	destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
 						author="true" version="true" access="public" use="true"
 						splitindex="true" nodeprecatedlist="true" windowtitle="jSyncManager API">
-			<fileset dir="${src.dir}">
-				<include name="**/*.java"/>
-				<exclude name="**/CDKJBridge.java"/>
-				<exclude name="**/JSerialTransport.java"/>
-			</fileset>
-			<package name="jSyncManager.*"/>
+			<packageset dir="${src.dir}" defaultexcludes="yes">
+				<exclude name="jSyncManager/Conduit/CDKJBridge/*"/>
+				<exclude name="jSyncManager/Transport/JSerialTransport*"/>
+			</packageset>
 			<doctitle><![CDATA[<h1>jSyncManager API Documentation</h1>]]></doctitle>
 			<header>jSyncManager</header>
-			<bottom><![CDATA[<i>Copyright &#169; 2002 SourceForget.net. All Rights Reserved.</i>]]></bottom>
+			<bottom><![CDATA[<i>Copyright &#169; 2002 SourceForge.net. All Rights Reserved.</i>]]></bottom>
 		</javadoc>
 	</target>
 	
