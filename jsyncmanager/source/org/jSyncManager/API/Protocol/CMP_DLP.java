@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.6 2004/08/03 03:26:48 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.7 2004/08/10 23:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 03:26:48 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 23:27:10 $.
+  * @version $Revision: 3.7 $
   */
 
 public class CMP_DLP {
@@ -350,6 +350,47 @@ public void writeRawPacket(byte[] data, byte srcSocket, byte destSocket) throws 
 	} catch(PADP_PacketTooBigException ex) {
 		System.out.println("## Packet too big.");
 		throw new NotConnectedException();
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retreives a DLP packet from the underlying protocol in the stack.
+  * This method doesn't require a request to be sent.  It's intended for use with the
+  * VFS File Write method in order to get the response after all the data has been written.
+  * @return the DLP_Packet containing the response from the remote end.
+  * @exception NotConnectedException thrown if the connection is lost during 
+  * request/responce processing, or if this method was called prior to a connection 
+  * being initialized via connect().
+  * @exception DLPError if the request resulted in an error on the remote end, a DLPError is thrown.
+  */
+
+DLP_Packet getDLPPacket() throws NotConnectedException, DLPError {
+	if(!connected) throw new NotConnectedException("Not connected.");
+
+	GenericPacket genericpacket = padpHandler.readPacket();
+
+	if(genericpacket == null) {
+		System.out.println("[CMP]  > Received a null packet!");
+		throw new DLPError(null);
+	}
+
+	if(genericpacket.data == null) {
+		System.out.println("[CMP]  > Received a packet with null data!");
+		throw new DLPError(null);
+	}
+
+	if((genericpacket.data[0] < 16) && (genericpacket.data[0] >= 0)) {
+		System.out.println("[CMP] - First byte is less than 0x10: " + UnsignedByte.toString(genericpacket.data[0]));
+		return null;
+	}
+	
+	DLP_Packet pkt = DLP_Packet.bytes2Packet(genericpacket.data);
+
+	if(pkt.getErrorCode() != 0) {
+			throw new DLPError(pkt);
+	} else {
+		return pkt;
 	}
 } // end-method
 
