@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.5 2002/11/19 17:55:40 yaztromo Exp $
+// $Id: MailRecord.java,v 1.1.1.1 2002/11/27 17:28:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -28,14 +28,15 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:40 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:17 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
-public class MailRecord extends DLPRecord {
+public class MailRecord extends DLPRecord implements DLP_XMLDTD_Interface {
 
 /**
  * This method was created in VisualAge.
@@ -74,5 +75,14 @@ public byte[] getData() {
  * This method was created in VisualAge.
  */
 private void parseFields() {
+}
+public String getDTD(int indent, boolean needHeader) {
+	// Not implemented yet
+	return null;
+}
+
+public String getXML(int indent) {
+	// Not implemented yet
+	return null;
 }
 }
