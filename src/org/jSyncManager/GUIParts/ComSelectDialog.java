@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.6 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.7 2002/11/19 21:52:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -39,8 +39,8 @@ import org.jSyncManager.Threads.Synchronizer;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 21:52:28 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -78,10 +78,22 @@ public ComSelectDialog(Frame owner) throws Exception {
 	} 
 
    sb.append("jsyncman_transports.properties");
+   File transFile=new File(sb.toString());
+   if (!transFile.exists()) {
+      // Transports file doesn't exist.  Create a basic one.
+      FileOutputStream fos=new FileOutputStream(transFile);
+      DataOutputStream dos=new DataOutputStream(fos);
+      dos.writeBytes("# jSyncManager Transport Properties File\n");
+      dos.writeBytes("jsyncman.transport.0=CommAPITransport\n");
+      dos.writeBytes("jsyncman.transport.1=ModemTransport\n");
+      dos.writeBytes("jsyncman.transport.2=USBTransport\n");
+      dos.close();
+      fos.close();
+   } /* endif */
 
    FileInputStream fis;
    try {
-      fis=new FileInputStream(sb.toString());
+      fis=new FileInputStream(transFile);
    } /* endtry */
    catch (FileNotFoundException e) {
       // Properties file not found!
