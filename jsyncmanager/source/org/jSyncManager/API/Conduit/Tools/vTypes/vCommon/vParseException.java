@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vParseException.java,v 1.3 2004/10/16 04:20:55 dingodave Exp $
+// $Id: vParseException.java,v 1.4 2004/10/22 05:24:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vResource;
  * Accepts keys for use in localized output messages.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/16 04:20:55 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/22 05:24:46 $.
+ * @version $Revision: 1.4 $
  */
 public class vParseException extends java.lang.Exception {
    private static vResource vObjectResources = new vResource();
@@ -81,7 +81,7 @@ public class vParseException extends java.lang.Exception {
    
    /**
     * Constructs an instance of <code>vParseException</code> with the specified <code>Exception</code>.
-    * @param exc A Throwable class thrown.
+    * @param cause The cause of the exception being thrown.
     */
    public vParseException(Throwable cause) {
       super(cause.getMessage());
