@@ -44,7 +44,7 @@ import org.jSyncManager.API.Protocol.Util.vTypes.vEntity.*;
  * @version $Revision: 1.3 $
  */
 public class vCard extends vObject {
-   private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
+
    /**
     * Recordname type identifier for PDA database record.
     */   
@@ -57,13 +57,6 @@ public class vCard extends vObject {
    public AddressRecord record = null;
     
 // ==========================================================================
-    
-   /**
-    * CR-LF sequence from vCard specification
-    */   
-   public static final String CRLF = "\r\n";
-   
-// --------------------------------------------------------------------------
     
    /**
     * Creates a new default instance of vCard
@@ -81,7 +74,7 @@ public class vCard extends vObject {
     * @throws IOException IOException from BufferedReader input
     */   
    public vCard(BufferedReader reader) throws ParseException, IOException {
-      parseEntity(reader);
+      parse(reader);
    } // end-constructor
    
 // --------------------------------------------------------------------------
@@ -99,20 +92,20 @@ public class vCard extends vObject {
     
 // --------------------------------------------------------------------------
     
-   private void parseEntity(BufferedReader reader) throws ParseException, IOException {
+   protected void parse(BufferedReader reader) throws ParseException, IOException {
       String line = null;
       vProperty tmpprop = null;
       
       super.parse(reader);
       
-      while ((line = reader.readLine()) != null) {
+      while ((line = reader.readLine()) != null && isStarted()) {
          if (line.length() == 0) {
             continue;
          }
          if (!isStarted()) {
             continue;
          }
-         if (line.trim().equalsIgnoreCase(END)) {
+         if (line.trim().startsWith(END)) {
             setStarted(false);
             break;
          }
@@ -188,7 +181,7 @@ public class vCard extends vObject {
          if (tmporg.getUnits() != null && tmporg.getUnits().size() > 0) {
             for (int i = 0; i < tmporg.getUnits().size(); i++) {
                if (tmpnote.length() > 0) {
-                  tmpnote += "\n";
+                  tmpnote += CRLF;
                }
                tmpnote += "Org. Unit: " + (String)tmporg.getUnits().elementAt(i);
             }
@@ -246,11 +239,11 @@ public class vCard extends vObject {
     * @return vCard formatted String representation
     */   
    public String format() {
-      String tmpstr = BEGIN + ":" + CRLF;
+      String tmpstr = BEGIN + ":" + vObjectName.toUpperCase() + CRLF;
       
       tmpstr += super.format();
       
-      tmpstr += END;
+      tmpstr += END + ":" + vObjectName.toUpperCase();
       return tmpstr;
    } // end-method
    
@@ -267,14 +260,14 @@ public class vCard extends vObject {
       while (iter.hasNext()) {
          java.lang.Object tmpobj = iter.next();
          if (tmpobj instanceof vProperty) {
-            tmpstr += ((vProperty)tmpobj).toString() + "\n";
+            tmpstr += ((vProperty)tmpobj).toString() + CRLF;
          }
          else {
             if (tmpobj instanceof vPropertyGroup) {
                vPropertyGroup tmpvec = (vPropertyGroup)tmpobj;
-               tmpstr += tmpvec.getName() + "\n";
+               tmpstr += tmpvec.getName() + CRLF;
                for (int i = 0; i < tmpvec.size(); i++) {
-                  tmpstr += ((vCardProperty)tmpvec.elementAt(i)).toString() + "\n";
+                  tmpstr += ((vCardProperty)tmpvec.elementAt(i)).toString() + CRLF;
                }
             }
          }
@@ -319,8 +312,8 @@ public class vCard extends vObject {
             BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(argv[0]));
             while (reader.ready()) {
                vCard card = new vCard(reader);
-               java.lang.System.out.println("FORMATTED:\n" + card.format() + "\n");
-               java.lang.System.out.println("toString():\n" + card.toString());
+               java.lang.System.out.println("FORMATTED:" + CRLF + card.format() + CRLF);
+               java.lang.System.out.println("toString():" + CRLF + card.toString());
             }
          }
          catch (java.text.ParseException exc) {
