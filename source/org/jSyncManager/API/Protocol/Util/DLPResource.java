@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPResource.java,v 1.5 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: DLPResource.java,v 1.6 2003/05/14 03:51:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to store a handheld database resource.
   * This class holds a single data resource.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
+  * @version $Revision: 1.6 $
   */
 public class DLPResource implements Serializable {
    /** A field to hold the resource type value.                            */
@@ -73,17 +73,19 @@ DLPResource() {
   * @param data a byte array from the handheld representing a resource.
   * @exception DLPFunctionCallException thrown if there are any parsing errors.
   */
-public DLPResource(byte data[]) throws DLPFunctionCallException {
+public DLPResource(byte inData[]) throws DLPFunctionCallException {
    int i = 0;
 
    try {
-      setResourceType(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
-      setResourceID(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
-      setIndex(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
-      setResourceSize(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
+      setResourceType(UnsignedByte.unsignedBytes2Int(inData[i++], inData[i++], inData[i++], inData[i++]));
+      setResourceID(UnsignedByte.unsignedBytes2Char(inData[i++], inData[i++]));
+      setIndex(UnsignedByte.unsignedBytes2Char(inData[i++], inData[i++]));
+      setResourceSize(UnsignedByte.unsignedBytes2Char(inData[i++], inData[i++]));
       data = new byte[getResourceSize()];
-      System.arraycopy(data, i, data, 0, data.length);
+      System.arraycopy(inData, i, data, 0, inData.length-i);
    } catch(Throwable throwable) {
+      throwable.printStackTrace(System.err);
+      System.err.println("=======================================================================");
       throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
    }
 } // end-constructor
