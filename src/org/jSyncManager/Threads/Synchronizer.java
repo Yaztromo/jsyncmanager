@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: Synchronizer.java,v 1.6 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Threads;
@@ -27,8 +27,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.6 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -40,9 +40,13 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-	public static final String version = "1.2 r02";
+   protected static final String version = "$Revision: 3.0 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
+
+   /** This class variable holds the state of this Synchronizer engine.       */
+   protected static final String state = "$State: Exp $";
+
 
    /** This variable hold the reference to the PrintWriter to be used for writing status messages. */
 	public PrintWriter statusStream = null;
@@ -928,6 +932,18 @@ private void startHotSync() {
 public synchronized void stopSync() {
 	running=false;
 } /* end-method */
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the version of this Synchronizer implementation.
+  * @return String the version of this Synchronizers implementation.
+  */
+public static String getVersion() {
+   StringBuffer sb=new StringBuffer(version.substring(version.indexOf(" ")+1, version.lastIndexOf(" ")));
+   sb.append(' ');
+   sb.append(state.substring(state.indexOf(" ")+1, state.lastIndexOf(" ")));
+   return sb.toString();
+} // end-method
 
 // ==========================================================================
 
