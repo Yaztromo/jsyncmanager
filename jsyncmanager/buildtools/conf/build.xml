@@ -280,6 +280,8 @@
          <zipfileset dir="${build.apidocs.dir}" prefix="${ant.project.name}/docs/apidocs"/>
          <zipfileset dir="${dist.dir}" prefix="${ant.project.name}/lib">
             <include name="**/${bin.jar}"/>
+            <include name="**/${api.jar}"/>
+            <include name="**/${jconduit.jar}"/>
          </zipfileset>
       </zip>
    </target>
