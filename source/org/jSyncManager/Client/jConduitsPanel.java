@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.14 2003/06/16 07:01:05 dingodave Exp $
+// $Id: jConduitsPanel.java,v 1.15 2003/06/16 08:12:12 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
  * This class handles the jConduits panel.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 07:01:05 $.
- * @version $Revision: 1.14 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 08:12:12 $.
+ * @version $Revision: 1.15 $
  */
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
     protected JList jConduitList;
@@ -285,6 +285,48 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
                 //demd.setDescriptionText(rb.getString("error.conduitinstaller.alreadyinstalled.desc"));
                 //demd.setDetailsText(rb.getString("error.conduitinstaller.alreadyinstalled.details"));
                 //demd.setVisible(true);
+            } /* endtry */
+            catch (Throwable t) {
+                // If we get here, it's because the jConduit was /not/ found, which is what we want.
+
+                // Install the jConduit
+                preferences.registerConduit(conduit);
+
+                // Add the jConduit info to the panel
+                PluginSettings ps=createPluginSettings(conduit);
+                ps.setAssociation(conduit);
+                if (ps!=null) addPluginSettings(ps);
+            } /* endcatch */
+        } /* endif */
+        
+        // Done!
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    private void installConduit(AbstractConduit conduit) {
+        DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(instDlg, rb.getString("error.conduitinstaller.title"));
+
+        if (conduit==null) {
+            // Handle Conduit Not Found error here
+            demd.setErrorText(rb.getString("error.conduitinstaller.notfound.error"));
+            demd.setDescriptionText(rb.getString("error.conduitinstaller.notfound.desc"));
+            demd.setDetailsText(rb.getString("error.conduitinstaller.notfound.desc"));
+            demd.setVisible(true);
+            return;
+        } /* endif */
+        
+        if(!(conduit instanceof AbstractConduit)) {
+            // Error!
+            // Not a Conduit error.
+            demd.setErrorText(rb.getString("error.conduitinstaller.notaconduit.error"));
+            demd.setDescriptionText(rb.getString("error.conduitinstaller.notaconduit.desc"));
+            demd.setDetailsText(rb.getString("error.conduitinstaller.notaconduit.details"));
+            demd.setVisible(true);
+        } else {
+            // Make sure this jConduit isn't already installed.
+            try {
+                preferences.getConduit(conduit.getConduitName());
             } /* endtry */
             catch (Throwable t) {
                 // If we get here, it's because the jConduit was /not/ found, which is what we want.

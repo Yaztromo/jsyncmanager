@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.2 2003/06/16 04:27:02 dingodave Exp $
+// $Id: JConduitInstallDialog.java,v 1.3 2003/06/16 07:01:05 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,18 +30,21 @@ import java.awt.event.*;
 import javax.swing.*;
 import java.util.ResourceBundle;
 
+import org.jSyncManager.API.Conduit.AbstractConduit;
+import org.jSyncManager.API.Threads.Synchronizer;
+
 // ==========================================================================
 
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 04:27:02 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 07:01:05 $.
+ * @version $Revision: 1.3 $
  */
 
 public class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
     private static java.util.Properties stdjconduits = null;
-    private JRadioButton conduitbuttons[] = null;
+    private JConduitRadioButton conduitbuttons[] = null;
     private java.util.Map conduitmap = null;
     
     private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
@@ -53,6 +56,14 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
     
     private String selected = null;
     
+    class JConduitRadioButton extends JRadioButton {
+       AbstractConduit conduit = null;
+       JConduitRadioButton(AbstractConduit conduit) {
+          super(conduit.getConduitName());
+          this.conduit=conduit;
+       } // end-inner-constructor
+    } // end-inner-class
+
     // ==========================================================================
     
     /** Construct a new JConduitInstallDialog using the specified owner Frame.
@@ -89,14 +100,24 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
         
         int row = 0;
         try {
-            conduitbuttons = new JRadioButton[stdjconduits.size()];
+            conduitbuttons = new JConduitRadioButton[stdjconduits.size()];
             conduitmap = new java.util.HashMap();
             for (int i = 0; i < stdjconduits.size(); i++, row++) {
                 String name = stdjconduits.getProperty(new String("JCONDUIT." + i));
-                conduitbuttons[i] = new JRadioButton(name);
-                bg.add(conduitbuttons[i]);
-                conduitmap.put(conduitbuttons[i], name);
-                conduitbuttons[i].addActionListener(this);
+
+                try {
+                  // Attempt to load the jConduit
+                  Class cls = Class.forName("org.jSyncManager.Conduit." +name+"."+name);
+                  AbstractConduit conduit = (AbstractConduit)cls.newInstance();
+                  conduitbuttons[i] = new JConduitRadioButton(conduit);
+                  bg.add(conduitbuttons[i]);
+                  conduitmap.put(conduitbuttons[i], name);
+                  conduitbuttons[i].addActionListener(this);
+                } /* endtry */
+                catch (Throwable t) {
+                   System.err.println(t);
+                   continue;
+                } /* endcatch */
 
                 constraints.gridx = 0;
                 constraints.gridy = row;
@@ -207,13 +228,13 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
     protected void getJConduitResources() {
         try {
             stdjconduits = new java.util.Properties();
-            java.io.FileInputStream in = new java.io.FileInputStream(System.getProperty("user.home") + System.getProperty("file.separator") + ".jsyncmanager/jsyncman_known_jconduits.properties");
+            java.io.FileInputStream in = new java.io.FileInputStream(Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + "jsyncman_known_jconduits.properties");
             stdjconduits.load(in);
             in.close();
             
             for (int i = 0; i < stdjconduits.size(); i++) {
                 String name = stdjconduits.getProperty(new String("JCONDUIT." + i));
-                if (!checkConduit(name))
+                if (!checkConduit("org.jSyncManager.Conduit."+name+"."+name))
                 {
                     stdjconduits.remove(conduitbuttons[i]);
                 }
@@ -240,11 +261,12 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
     
     protected void createStdJConduitResources() {
         String proptext[] = {
-            "org.jSyncManager.Conduit.Alerter.Alerter", 
-            "org.jSyncManager.Conduit.Deleter.Deleter", 
-            "org.jSyncManager.Conduit.Email.Email", 
-            "org.jSyncManager.Conduit.Installer.Installer", 
-            "org.jSyncManager.Conduit.TextDump.TextDump"
+            "Alerter", 
+            "Deleter", 
+            "Email", 
+            "Installer", 
+            "TextDump",
+            "NotepadViewer"
         };
         stdjconduits = new java.util.Properties();
         
@@ -310,35 +332,34 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
      * @return Value of property selected.
      *
      */
-    public java.lang.String getSelected() {
-        // 
+    public AbstractConduit getSelected() {
         java.util.Iterator keyset = conduitmap.keySet().iterator();
 
+        AbstractConduit ret = null;
         while (keyset.hasNext()) {
             JRadioButton tmpbtn = (JRadioButton)keyset.next();
             if (tmpbtn.isSelected()) {
                 if (tmpbtn == newentry && !entryField.getText().equals(rb.getString("conduit.dlg.enternewconduit"))) {
-                    selected = entryField.getText();
+                    String name = entryField.getText();
+                    try {
+                       // Attempt to load the jConduit
+                       Class cls = Class.forName("org.jSyncManager.Conduit." +name+"."+name);
+                       ret = (AbstractConduit)cls.newInstance();
+                    } /* endtry */
+                    catch (Throwable t) {
+                       t.printStackTrace(System.err);
+                       return null;
+                    } /* endcatch */
                 }
                 else {
-                    selected = (String)conduitmap.get(tmpbtn);
+                    ret = ((JConduitRadioButton)tmpbtn).conduit;
                 }
                 break;
             }
         }
-        return selected;
+        return ret;
     }
     
-    // --------------------------------------------------------------------------
-    
-    /** Setter for property selected.
-     * @param selected New value of property selected.
-     *
-     */
-    public void setSelected(java.lang.String selected) {
-        this.selected = selected;
-    }
-
     // --------------------------------------------------------------------------
     
     /** Getter for property newentry.
