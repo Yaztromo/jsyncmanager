@@ -17,8 +17,10 @@
 	<property name="build.classes.dir"		value="${build.dir}/classes"/>
 	<property name="build.lib.dir"			value="${build.dir}/lib"/>
 	<property name="build.apidocs.dir"		value="${build.dir}/${apidocs.dir}"/>
-	<property name="src.jar"						value="${dist.dir}/${ant.project.name}-src.jar"/>
-	<property name="doc.jar"						value="${dist.dir}/${ant.project.name}-docs.jar"/>
+	<property name="src.jar"						value="${ant.project.name}-src.jar"/>
+	<property name="doc.jar"						value="${ant.project.name}-docs.jar"/>
+	<property name="bin.jar"						value="${ant.project.name}-bin.jar"/>
+	<property name="dist.zip"					value="${ant.project.name}.zip"/>
 
 	<!-- ======================================================================= -->
 	
@@ -46,15 +48,6 @@
 		<echo message="Using ${ant.version}"/>
 		<mkdir dir="${build.dir}"/>
 		<mkdir dir="${build.lib.dir}"/>
-		<available file="${build.classes.dir}" type="dir" property="has.compiled" value="true"/>
-	</target>
-	
-	<target name="compile.init" depends="init">
-		<!-- Create the build directory structure used by compile -->
-		<mkdir dir="${build.classes.dir}"/>
-		<antcall target="copy.img"/>
-		<available file="${lib.dir}/jusb.jar" type="file" property="usb.exists" value="true"/>
-		<available file="${lib.dir}/comm.jar" type="file" property="comm.exists" value="true"/>
 	</target>
 	
 	<target name="copy.img">
@@ -67,19 +60,33 @@
 	<!-- ======================================================================= -->
 	<!-- COMPILATION TARGETS -->
 	<!-- TODO: complete the following compile targets as and when more info is gathered -->
-	<target name="compile.all" depends="compile, compile.usb, compile.serial, compile.old-serial, javadoc"/>
+	<target name="compile.init" depends="init">
+		<!-- Create the build directory structure used by compile -->
+		<mkdir dir="${build.classes.dir}"/>
+		<antcall target="copy.img"/>
+		<available classname="usb.core.USBListener" classpath="${compile.classpath}"
+						property="usb.exists" value="true"/>
+		<available classname="javax.comm.CommPort" classpath="${compile.classpath}"
+						property="comm.exists" value="true"/>
+	</target>
 	
-	<target name="compile" depends="compile.init" if="comm.exists"
-				description="Compiles all the general source files">
-		<javac	destdir="${build.classes.dir}" debug="${javac.debug}" 
+	<target name="compile" depends="compile.init, compile.core, compile.usb, compile.serial"
+				description="Compiles all the source files"/>
+	
+	<target name="compile.core" depends="compile.init" description="Compiles the core classes">
+		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
 					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
 					classpath="${compile.classpath}">
 			<src path="${src.dir}"/>
+			<patternset id="core.classes">
+				<excludesfile name="${tools.conf.dir}/usb.inc"/>
+				<excludesfile name="${tools.conf.dir}/serial.inc"/>
+			</patternset>
 		</javac>
 	</target>
 	
 	<target name="compile.usb" depends="compile.init" if="usb.exists"
-				description="Compiles all the USB Transport related source files">
+				description="Compiles only the USB Transport related source files">
 		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
 					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
 					classpath="${compile.classpath}"
@@ -88,20 +95,12 @@
 		</javac>
 	</target>
 	
-	<target name="compile.serial" depends="compile.init"
-				description="Compiles all the Serial Transport related source files">
+	<target name="compile.serial" depends="compile.init" if="comm.exists"
+				description="Compiles only the Serial Transport related source files">
 		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
 					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
 					classpath="${compile.classpath}"
 					includesfile="${tools.conf.dir}/serial.inc">
-			<src path="${src.dir}"/>
-		</javac>
-	</target>
-	
-	<target name="compile.old-serial" depends="compile.init">
-		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
-					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
-					classpath="${compile.classpath}">
 			<src path="${src.dir}"/>
 		</javac>
 	</target>
@@ -113,7 +112,8 @@
 		<mkdir dir="${build.apidocs.dir}"/>
 		<javadoc	destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
 						author="true" version="true" access="public" use="true"
-						splitindex="true" nodeprecatedlist="true" windowtitle="jSyncManager API">
+						splitindex="true" nodeprecatedlist="true" windowtitle="jSyncManager API"
+						failonerror="true">
 			<packageset dir="${src.dir}" defaultexcludes="yes"/>
 			<doctitle><![CDATA[<h1>jSyncManager API Documentation</h1>]]></doctitle>
 			<header>jSyncManager</header>
@@ -128,12 +128,17 @@
 		<mkdir dir="${dist.dir}"/>
 	</target>
 	
-	<target name="srcjar" depends="init, dist.init" if="has.compiled" description="">
-		<jar destfile="${src.jar}" basedir="${build.classes.dir}"/>
+	<target name="srcjar" depends="dist.init"
+				description="Creates a jar containing the src files">
+		<jar destfile="${dist.dir}/${src.jar}">
+			<fileset dir="${src.dir}"/>
+			<fileset dir="${img.dir}"/>
+		</jar>
 	</target>
 	
-	<target name="docjar" depends="javadoc, dist.init" description="">
-		<jar destfile="${doc.jar}">
+	<target name="docjar" depends="javadoc, dist.init"
+				description="Creates a jar containing all documentation">
+		<jar destfile="${dist.dir}/${doc.jar}">
 			<fileset dir="${docs.dir}"/>
 			<fileset dir="${build.dir}">
 				<include name="**/${apidocs.dir}/**"/>
@@ -141,12 +146,27 @@
 		</jar>
 	</target>
 	
-	<target name="dist" depends="srcjar, docjar" description=""/>
+	<target name="binjar" depends="init, dist.init, compile"
+				description="Creates a jar containing all compiled classes">
+		<jar destfile="${dist.dir}/${bin.jar}" basedir="${build.classes.dir}"/>
+	</target>
 	
+	<target name="dist" depends="dist.init, javadoc, binjar"
+				description="Creates a zip file containing src files, documentation, and compiled binaries">
+		<zip destfile="${dist.dir}/${dist.zip}">
+			<zipfileset dir="${src.dir}" prefix="${ant.project.name}/src"/>
+			<zipfileset dir="${docs.dir}" prefix="${ant.project.name}/docs"/>
+			<zipfileset dir="${build.apidocs.dir}" prefix="${ant.project.name}/docs/apidocs"/>
+			<zipfileset dir="${dist.dir}" prefix="${ant.project.name}/lib">
+				<include name="**/${bin.jar}"/>
+			</zipfileset>
+		</zip>
+	</target>
+
 	
 	<!-- ======================================================================= -->
 	<!-- AUTOBUILD TARGETS -->
-	<target name="dailybuild.init" description="Set some basic date and/or time based properties">
+	<target name="daily.init" description="Initializes the auto-build process">
 		<tstamp>
 			<format property="datestamp" pattern="yyyy-MM-dd"/>
 		</tstamp>
@@ -156,35 +176,44 @@
 		<mkdir dir="${target.root.dir}"/>
 	</target>
 	
-	<target name="dailybuild.init.log">
+	<target name="daily.init.log" depends="daily.init">
 		<echo file="${target.root.dir}/autobuild.log" message="Build Results"/>
 	</target>
 	
-	<target name="daily.compile" depends="dailybuild.init, dailybuild.init.log, GetSourceFilesFromCVS"
-				description="Auto-build">
+	<target name="daily.compile" depends="daily.init, daily.init.log, GetSourceFilesFromCVS"
+				description="Obtains latest src from CVS and compiles">
 		<antcall target="compile">
 			<param name="basedir" value="${target.root.dir}/${ant.project.name}"/>
 		</antcall>
 		<touch file="${target.root.dir}/compile.passed"/>
 	</target>
 	
-	<target name="daily.javadoc" depends="dailybuild.init">
+	<target name="daily.javadoc" depends="daily.init"
+				description="Generates Javadocs for the latest src">
 		<antcall target="javadoc">
 			<param name="basedir" value="${target.root.dir}/${ant.project.name}"/>
 		</antcall>
 		<touch file="${target.root.dir}/javadoc.passed"/>
 	</target>
 	
-	<target name="GetSourceFilesFromCVS" depends="dailybuild.init"
-				description="Fetch the source files for the build from CVS">
+	<target name="daily.dist" depends="daily.init"
+				description="Generates a distributable zip file from the latest src">
+		<antcall target="dist">
+			<param name="dist.dir" value="${target.root.dir}"/>
+			<param name="basedir" value="${target.root.dir}/${ant.project.name}"/>
+			<param name="dist.zip" value="${ant.project.name}-${datestamp}.zip"/>
+		</antcall>
+	</target>
+	
+	<target name="GetSourceFilesFromCVS" depends="daily.init">
 		<cvs cvsRoot="${cvsroot}"
 				package="${ant.project.name}"
 				dest="${target.root.dir}"
 				quiet="true" />
 	</target>
 
-	<target name="report.results" depends="dailybuild.init"
-				description="Send the build results summary as email">
+	<target name="report.results" depends="daily.init"
+				description="Sends an email with the auto-build results">
 		<available file="${target.root.dir}/compile.passed" property="compile.msg" value="Compile PASSED"/>
 		<available file="${target.root.dir}/javadoc.passed" property="javadoc.msg" value="Javadoc Generation PASSED"/>
 		<echo file="${target.root.dir}/autobuild.log" append="true">
@@ -197,7 +226,8 @@ ${javadoc.msg}
 					from="${build.mail.sender}"
 					subject="${ant.project.name} build results for ${datestamp}"
 					mailhost="${build.mail.mailhost}"
-					messagefile="${target.root.dir}/autobuild.log"/>
+					messagefile="${target.root.dir}/autobuild.log"
+					files="${target.root.dir}/compile.log, ${target.root.dir}/javadoc.log"/>
 	</target>
 	
 	
