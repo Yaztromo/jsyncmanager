@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Created-By: Brad BARCLAY <bbarclay@jsyncmanager.org>
+Implementation-Version: $Revision$
+Specification-Title: The jSerial API.
+Specification-Version: 1.0
+Extension-Name: org.jSyncManager.JSerial
+Implementation-Vendor-Id: org.jsyncmanager
+Implementation-Vendor: The jSyncManager Project.
+Specification-Vendor: The jSyncManager Project.
+Sealed: false
+
+Name: org/jSyncManager/Transport/Resources/Text/JSerialTransportResources.properties
+Content-Type: text/plain
+
