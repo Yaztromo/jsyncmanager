@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.5 2003/03/03 06:15:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:21 $.
+  * @version $Revision: 1.5 $
   */
 
 public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
@@ -278,6 +278,12 @@ void changeMenuItemVisibility(boolean state) {
   */
 void resetSyncType() {
    synchronize.setSelected(true);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+boolean isDateTimeSyncEnabled() {
+   return settingsDialog.isDateTimeSyncEnabled();
 } // end-method
 
 // --------------------------------------------------------------------------

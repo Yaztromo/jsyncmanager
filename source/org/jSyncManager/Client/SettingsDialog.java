@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.3 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: SettingsDialog.java,v 1.4 2003/03/03 06:15:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -39,8 +39,8 @@ import org.jSyncManager.Client.Layout.TableLayout;
   * Parent dialog window that manages a tabbed pane with 
   * UserPreferences, Connection, and jConduit settings panels.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:22 $.
+  * @version $Revision: 1.4 $
   */
 
 public class SettingsDialog extends JDialog {
@@ -160,6 +160,12 @@ private JPanel buildButtonPanel() {
 
 void setTransportListener(TransportChangedListener listener) {
    connections.setTransportListener(listener);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+boolean isDateTimeSyncEnabled() {
+   return preferencesPanel.isDateTimeSyncEnabled();
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.3 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.4 2003/03/03 06:15:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -28,14 +28,14 @@ package org.jSyncManager.Client;
 import javax.swing.*;
 import java.awt.event.*;
 import java.io.File;
-import java.awt.FlowLayout;
+import java.awt.*;
 import java.util.ResourceBundle;
 
 /** The User Preferences Panel.
   * This class contains the user preferences panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:22 $.
+  * @version $Revision: 1.4 $
   */
 
 public class UserPreferencesPanel extends JPanel implements ActionListener {
@@ -44,14 +44,22 @@ public class UserPreferencesPanel extends JPanel implements ActionListener {
   private UserPreferences preferences;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
   private SettingsDialog parent;
+  private JCheckBox useDateTimeSync = null;
 
   public UserPreferencesPanel(UserPreferences preferences, SettingsDialog parent) {
     super();
-    FlowLayout flow = (FlowLayout) this.getLayout();
+    JPanel exportPanel = new JPanel();
+    FlowLayout flow = (FlowLayout) exportPanel.getLayout();
     flow.setAlignment(flow.LEFT);
+    setLayout(new GridLayout(0, 1));
+    useDateTimeSync = new JCheckBox(rb.getString("use_date_time_sync"));
 
-    this.add(new JLabel(rb.getString("export_dir")));
-    this.add(buildDataExportDirectoryField(preferences.getDataExportDirectory()));
+    exportPanel.add(new JLabel(rb.getString("export_dir")));
+    exportPanel.add(buildDataExportDirectoryField(preferences.getDataExportDirectory()));
+
+    add(useDateTimeSync);
+    add(exportPanel);
+
     this.parent=parent;
   }
 
@@ -121,4 +129,12 @@ public void actionPerformed(ActionEvent ae) {
 
 } // end-method
 
-}
+// --------------------------------------------------------------------------
+
+boolean isDateTimeSyncEnabled() {
+   return useDateTimeSync.isSelected();
+} // end-method
+
+// ==========================================================================
+
+} // end-class

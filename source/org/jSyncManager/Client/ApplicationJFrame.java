@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.5 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.6 2003/03/03 06:15:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Transport.SLPTransportInterface;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:21 $.
+  * @version $Revision: 1.6 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
@@ -284,7 +284,7 @@ public void startOfSync(Synchronizer s) {
 public boolean useTimeSync(Synchronizer s) {
    // This method should be implemented once the time sync option has been 
    // added to the preferences panel.
-   return false;
+   return menuBar.isDateTimeSyncEnabled();
 } // end-method
 
 // --------------------------------------------------------------------------
