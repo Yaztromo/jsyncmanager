@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.12 2004/08/20 04:43:04 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.13 2004/08/20 08:11:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 04:43:04 $.
-  * @version $Revision: 3.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 08:11:47 $.
+  * @version $Revision: 3.13 $
   */
 
 public class CMP_DLP {
@@ -352,10 +352,27 @@ public byte[] readRawPacket() throws NotConnectedException {
   * being initialized via connect().
   */
 public void writeRawPacket(byte[] data, byte srcSocket, byte destSocket) throws NotConnectedException {
+   final int S64K = 65536;
    try {
-      padpHandler.transmitPacket(data, srcSocket, destSocket);
+      if (padpHandler instanceof USB || data.length<S64K) padpHandler.transmitPacket(data, srcSocket, destSocket);
+      else {
+         int ptr = 0;
+         byte[] temp=new byte[S64K];
+         while(ptr+S64K < data.length) {
+            System.arraycopy(data, ptr, temp, 0, S64K);
+            padpHandler.transmitPacket(temp, srcSocket, destSocket);
+            ptr+=S64K;
+         } // end-while
+         
+         if (ptr <= data.length) {
+            // Take care of the remaining data
+            temp = new byte[data.length-ptr];
+            System.arraycopy(data, ptr, temp, ptr, temp.length);
+            padpHandler.transmitPacket(temp, srcSocket, destSocket);
+         } /* endif */
+      } /* endif */
 	} catch(PADP_PacketTooBigException ex) {
-		System.out.println("## Packet too big.");
+		System.err.println("[CMP_DLP] Packet too big.");
 		throw new NotConnectedException();
 	}
 } // end-method
