@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: $
+// $Id: JavaLGPLTemplate.java,v 1.1 2003/06/26 06:38:44 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package <PACKAGE NAME>;
@@ -30,35 +30,37 @@ import <IMPORT CLASS>;
 // ==========================================================================
 
 /** <CLASS SUBJECT LINE>.
- * <CLASS DETAILED DESCRIPTION>.
- * @author <AUTHOR NAME> &lt;<AUTHOR EMAIL>&gt;
- * <br>Last modified by: $Author:  $.
- * @version $Revision:  $
- */
+  * <CLASS DETAILED DESCRIPTION>.
+  * @author <AUTHOR NAME> &lt;<AUTHOR EMAIL>&gt;
+  * <br>Last modified by: $Author: dingodave $.
+  * @version $Revision: 1.1 $
+  */
 
 public class <CLASS NAME> [extends <EXTENDED CLASS NAME>] [implements <INTERFACE CLASS NAME(S)>] {
 
    <CLASS VARIABLE LIST>
    
+// ==========================================================================
+
    /** <CONSTRUCTOR SUBJECT LINE>
-    *  <CONSTRUCTOR DETAILS>
-    */
+     *  <CONSTRUCTOR DETAILS>
+     */
    public <CLASS NAME>() {
    } //end-constructor
    
 // ==========================================================================
 
    /** <METHOD SUBJECT LINE>
-    *  <METHOD DETAILS>
-    */
+     *  <METHOD DETAILS>
+     */
    public <METHOD NAME>() {
    } //end-method
    
 // --------------------------------------------------------------------------
    
    /** <METHOD SUBJECT LINE>
-    *  <METHOD DETAILS>
-    */
+     *  <METHOD DETAILS>
+     */
    public <METHOD NAME>() {
    } //end-method
    
