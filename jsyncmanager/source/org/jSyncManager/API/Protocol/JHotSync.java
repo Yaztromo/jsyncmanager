@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.14 2004/08/09 04:33:43 yaztromo Exp $
+// $Id: JHotSync.java,v 3.15 2004/08/09 04:53:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -30,14 +30,15 @@ import org.jSyncManager.API.Protocol.Util.VFS.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.util.Calendar;
+import java.io.*;
 
 // ==========================================================================
 
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:33:43 $.
-  * @version $Revision: 3.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:53:52 $.
+  * @version $Revision: 3.15 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1823,7 +1824,7 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
 
-public int[] getSlotEnumeration() throws DLPFunctionCallException, NotConnectedException {
+public char[] getSlotEnumeration() throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.EXPANSION_SLOT_ENUMERATE, null, DLP_Packet.DLP_FIRST_ARG_ID+1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -1834,8 +1835,8 @@ public int[] getSlotEnumeration() throws DLPFunctionCallException, NotConnectedE
       byte[] arg = respPkt.readArgument(1);
       int i=0;
       int numCards = UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, arg[i++], arg[i++]);
-      int[] cardEnum = new int[numCards];
-      for(int j=0;j<numCards;j++) cardEnum[j] = UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, arg[i++], arg[i++]);
+      char[] cardEnum = new char[numCards];
+      for(int j=0;j<numCards;j++) cardEnum[j] = UnsignedByte.unsignedBytes2Char(arg[i++], arg[i++]);
       return cardEnum;
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getSlotEnumeration()", dlperror.getErrorCode());
@@ -1845,14 +1846,14 @@ public int[] getSlotEnumeration() throws DLPFunctionCallException, NotConnectedE
 // --------------------------------------------------------------------------
 
 /** Tests to see whether a card is present in the specified expansion slot.
-  * @param cardRef the expansion slot reference to test.
+  * @param slotRef the expansion slot reference to test.
   * @return <B>true</B> if a card is present, <B>false</B> otherwise.
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
-public boolean isExpansionCardPresent(char cardRef) throws DLPFunctionCallException, NotConnectedException {
+public boolean isExpansionCardPresent(char slotRef) throws DLPFunctionCallException, NotConnectedException {
    byte pktData[][] = new byte[1][2];
-   UnsignedByte.copyCharToByteArray(cardRef, pktData[0], 0);
+   UnsignedByte.copyCharToByteArray(slotRef, pktData[0], 0);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.EXPANSION_CARD_PRESENT, pktData);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
@@ -1871,14 +1872,14 @@ public boolean isExpansionCardPresent(char cardRef) throws DLPFunctionCallExcept
 // --------------------------------------------------------------------------
 
 /** Reads the expansion card information for the given slot ID.
-  * @param cardRef the expansion slot reference to test.
+  * @param slotRef the expansion slot reference to test.
   * @return the expansion card information for the given slot ID.
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
-public DLPExpansionCardInfo getExpansionCardInfo(char cardRef) throws DLPFunctionCallException, NotConnectedException {
+public DLPExpansionCardInfo getExpansionCardInfo(char slotRef) throws DLPFunctionCallException, NotConnectedException {
    byte pktData[][] = new byte[1][2];
-   UnsignedByte.copyCharToByteArray(cardRef, pktData[0], 0);
+   UnsignedByte.copyCharToByteArray(slotRef, pktData[0], 0);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.EXPANSION_CARD_INFO, pktData);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
@@ -2451,9 +2452,9 @@ public String getVFSVolumeLabel(char volRef) throws DLPFunctionCallException, No
    try {
       DLP_Packet pkt = cmpDlpHandler.getDLPPacket(dlp_packet);
       byte[] arg = pkt.readArgument(1);
-      return new String(arg);
+      return new String(arg).trim();
    } catch(DLPError dlperror) {
-      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSDefaultDirectory()", dlperror.getErrorCode());
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSVolumeLabel()", dlperror.getErrorCode());
    }   
 } // end-method
 
@@ -2510,6 +2511,86 @@ public boolean isVFSFileAtEOF(FileReference file) throws DLPFunctionCallExceptio
       // Otherwise, we've encountered some other error that needs to be rethrown.
       else throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.isVFSFileAtEOF()", dlperror.getErrorCode());
    }
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the specified number of bytes from a VFS file.
+  * @param file the file reference to read from.
+  * @param numBytes the number of bytes to be read.
+  * @return an array of bytes containing the read data.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public byte[] readVFSFile(FileReference file, int numBytes)  throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][8];
+   file.putToByteArray(pktData[0]);
+   UnsignedByte.copyIntToByteArray(numBytes, pktData[0], 4);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_READ, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt=cmpDlpHandler.getDLPPacket(dlp_packet);
+      byte[] arg = pkt.readArgument(1);
+      int size = UnsignedByte.unsignedBytes2Int(arg[0], arg[1], arg[2], arg[3]);
+
+      byte[] ret = new byte[size];
+      int next = 0;
+      
+      while (next<size) {
+         // Try to read the next packet
+         byte[] temp = cmpDlpHandler.readRawPacket();
+         System.arraycopy(temp, 0, ret, next, temp.length);
+         next+=temp.length;
+      } // end-while
+      
+      return ret;
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.readVFSFile()", dlperror.getErrorCode());
+   }   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the specified number of bytes from a VFS file, and outputs it to a stream.
+  * This method is less memory intensive than readVFSFile for large files.
+  * @param file the file reference to read from.
+  * @param numBytes the number of bytes to be read.
+  * @param out the OutputStream object to write the data to.
+  * @return the number of bytes written to the stream.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public int readVFSFileToStream(FileReference file, int numBytes, OutputStream out)  throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][8];
+   file.putToByteArray(pktData[0]);
+   UnsignedByte.copyIntToByteArray(numBytes, pktData[0], 4);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_READ, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt=cmpDlpHandler.getDLPPacket(dlp_packet);
+      byte[] arg = pkt.readArgument(1);
+      int size = UnsignedByte.unsignedBytes2Int(arg[0], arg[1], arg[2], arg[3]);
+
+      int next = 0;
+      
+      while (next<size) {
+         // Try to read the next packet
+         byte[] temp = cmpDlpHandler.readRawPacket();
+         out.write(temp);
+         next+=temp.length;
+      } // end-while
+      return next;
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.readVFSFile()", dlperror.getErrorCode());
+   } catch (IOException e) {
+      throw new DLPFunctionCallException("*** Caught IO Exception "+e.toString(), 0);
+   } // end-catch
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 3.4 2004/08/10 14:18:23 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 3.5 2004/08/10 14:26:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 14:18:23 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 14:26:12 $.
+  * @version $Revision: 3.5 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */
@@ -505,7 +505,7 @@ private static byte[] encodeLongPasswordV1(byte[] passwd) {
 // --------------------------------------------------------------------------
 
 /** Encodes a pasword using the pre-OS4 encoding mechanism.
-  * @param passswd the password to be encoded.
+  * @param passwd the password to be encoded.
   * @return an arrray of bytes containing the encoded password.
   */
 public static byte[] encodePasswordV1(String passwd) {

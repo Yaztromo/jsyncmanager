@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.6 2004/08/03 05:02:16 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.7 2004/08/03 07:03:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:02:16 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 07:03:41 $.
+  * @version $Revision: 3.7 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -53,7 +53,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
    public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 3.6 $";
+   protected static final String version = "$Revision: 3.7 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -659,6 +659,7 @@ private void standardSync() throws NotConnectedException {
       }
    } catch(Throwable throwable) {
       setStatus(rb.getString("engine.defaultconduit.exception")+" " + throwable.toString());
+      throwable.printStackTrace(System.err);
    }
    
    setStatus(rb.getString("engine.sync.finalizing"));

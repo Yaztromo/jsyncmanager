@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DLPExpansionCardInfo.java,v 1.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** A class to contain the information on an expansion card.
   * Expansion card information is available through a set of strings.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 1.1 $
   */
 public class DLPExpansionCardInfo {
 
@@ -70,7 +70,7 @@ public DLPExpansionCardInfo(byte[] pkt) {
          temp[j++] = pkt[i++];
       } // end-while
       i++;
-      infoStrings[k]=new String(temp);
+      infoStrings[k]=new String(temp).trim();
    } // end-method
 } // end-constructor
 
@@ -101,6 +101,26 @@ public int getStringCount() {
 public String getString(int index) {
    if (index>getStringCount()) return null;
    else return infoStrings[index];
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts this object to a human-readable String.
+  * @return  this object to a human-readable String.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("Flags:          ");
+   
+   if ((capabilityFlags & HAS_STORAGE) == HAS_STORAGE) sb.append("HAS_STORAGE ");
+   if ((capabilityFlags & READ_ONLY) == READ_ONLY) sb.append("READ_ONLY ");
+   if ((capabilityFlags & SUPPORTS_DUMB_SERIAL) == SUPPORTS_DUMB_SERIAL) sb.append("SUPPORTS_DUMB_SERIAL ");
+   sb.append("\n");
+   
+   sb.append("Info Strings:\n");
+   for(int i=0;i<infoStrings.length;i++) sb.append(infoStrings[i]+"\n");
+   
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 3.9 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.10 2004/08/09 04:33:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:33:43 $.
+  * @version $Revision: 3.10 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -86,6 +86,21 @@ public class DLP_Packet implements Serializable {
       DLPHeader() {
          args = null;
       } // end-inner-constructor
+      
+      /** Converts this header to a String.
+        * @return This object as a String.
+        */
+      public String toString() {
+         StringBuffer sb = new StringBuffer();
+         sb.append("[DLPHeader] ----------------------------------------------------------------\n");
+         sb.append("  Function ID:              "+functionID+"\n");
+         sb.append("  Argument Count:           "+argCount+"\n");
+         sb.append("  Arguments:\n\n");
+         for (int i=0;i<args.length;i++) sb.append(args[i].toString());
+
+         return sb.toString();
+      } // end-inner-method
+      
    } // end-inner-class
    // --- DLP Header Abstract Class ends
 
@@ -170,6 +185,15 @@ public class DLP_Packet implements Serializable {
             }
          }
          return ret;
+      } // end-inner-method
+      
+      /** Converts this object to a human-readable String.
+        * @return this object to a human-readable String.
+        */
+      public String toString() {
+         StringBuffer sb = new StringBuffer(super.toString());
+         sb.append("  Error Code:               "+(int)errorCode+"\n");
+         return sb.toString();
       } // end-inner-method
    } // end-inner-class
    // --- DLP Response Header Class ends
@@ -917,7 +941,7 @@ byte[] readArgument(int i) {
   * suitable for tracing and debugging protocol issues.
   */
 public String toString() {
-   return UnsignedByte.toString(packet2Bytes());
+   return packet.toString();
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: Argument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -182,10 +182,10 @@ public static Argument[] parseArguments(int i, byte data[]) {
       } else {
          if((byte0 & SMALL_ARGUMENT_FLAG) == SMALL_ARGUMENT_FLAG) {
             m = UnsignedByte.unsignedBytes2Char(data[j++], data[j++]);
-	    l = m + 4;
+            l = m + 4;
          } else {
             m = UnsignedByte.intValue(byte1);
-	    l = m + 2;
+            l = m + 2;
          }
       }
 

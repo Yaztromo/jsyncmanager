@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.5 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.6 2004/08/03 03:26:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 03:26:48 $.
+  * @version $Revision: 3.6 $
   */
 
 public class CMP_DLP {
@@ -319,6 +319,38 @@ protected void rxHandshake() throws Exception {
 
    // Dump 8 Bytes
    pkt=padpHandler.readPacket();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retreives a raw packet from the underlying protocol in the stack.
+  * @return the GenericPacket containing the data from the remote end.
+  * @exception NotConnectedException thrown if the connection is lost during 
+  * request/responce processing, or if this method was called prior to a connection 
+  * being initialized via connect().
+  */
+
+public byte[] readRawPacket() throws NotConnectedException {
+	return padpHandler.readPacket().data;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Write a raw packet to the underlying protocol in the stack.
+  * @param data the byte array to be written to the handheld.
+  * @param srcSocket the source socket (usually 3).
+  * @param destSocket the destination socket (usually 3).
+  * @exception NotConnectedException thrown if the connection is lost during 
+  * request/responce processing, or if this method was called prior to a connection 
+  * being initialized via connect().
+  */
+public void writeRawPacket(byte[] data, byte srcSocket, byte destSocket) throws NotConnectedException {
+   try {
+      padpHandler.transmitPacket(data, srcSocket, destSocket);
+	} catch(PADP_PacketTooBigException ex) {
+		System.out.println("## Packet too big.");
+		throw new NotConnectedException();
+	}
 } // end-method
 
 // ==========================================================================

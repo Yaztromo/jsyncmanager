@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.13 2004/08/09 04:33:53 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.14 2004/08/09 04:54:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -31,6 +31,7 @@ import org.jSyncManager.API.Protocol.Util.VFS.*;
 
 import java.awt.Frame;
 import java.util.*;
+import java.io.*;
 
 // ==========================================================================
 
@@ -40,8 +41,8 @@ import java.util.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:33:53 $.
- * @version $Revision: 3.13 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:54:40 $.
+ * @version $Revision: 3.14 $
  */
 
 public final class ConduitHandler {
@@ -1462,7 +1463,7 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, Str
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
-public int[] getExpansionSlotEnumeration() throws ConduitHandlerException, NotConnectedException {
+public char[] getExpansionSlotEnumeration() throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.getSlotEnumeration();
 	} catch(DLPFunctionCallException e) {
@@ -1855,6 +1856,41 @@ public void formatVFSVolume(MountParameters mountParams) throws ConduitHandlerEx
 public boolean isVFSFileAtEOF(FileReference file) throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.isVFSFileAtEOF(file);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the specified number of bytes from a VFS file.
+  * @param file the file reference to read from.
+  * @param numBytes the number of bytes to be read.
+  * @return an array of bytes containing the read data.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public byte[] readVFSFile(FileReference file, int numBytes)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.readVFSFile(file, numBytes);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the specified number of bytes from a VFS file, and outputs it to a stream.
+  * This method is less memory intensive than readVFSFile for large files.
+  * @param file the file reference to read from.
+  * @param numBytes the number of bytes to be read.
+  * @param out the OutputStream object to write the data to.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public int readVFSFileToStream(FileReference file, int numBytes, OutputStream out)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.readVFSFileToStream(file, numBytes, out);
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
    } // end-catch

@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotConnectedException.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: ShortArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
 
 import java.io.Serializable;
+import org.jSyncManager.API.Tools.UnsignedByte;
 
 // ==========================================================================
 
@@ -60,6 +61,20 @@ abstract class ShortArgument extends Argument implements Serializable {
       if(inData.length == 0) return;
       argumentID = inData[0];
    } // end-constructor
+
+// --------------------------------------------------------------------------
+
+   /** Convert this object to a human-readable String.
+     * @return this object to a human-readable String.
+     */
+   public String toString() {
+      StringBuffer sb = new StringBuffer();
+      sb.append("Argument ID:              "+argumentID+"\n");
+      sb.append("Data:\n");
+      sb.append(UnsignedByte.toString(data));
+      sb.append("\n");
+      return sb.toString();
+   } // end-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LongArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: LongArgument.java,v 3.2 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -105,6 +105,23 @@ class LongArgument extends Argument implements Serializable {
    byte[] getArgument() {
       if(data == null) return null;
       else return data;
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Convert this object to a human-readable String.
+     * @return this object to a human-readable String.
+     */
+   public String toString() {
+      StringBuffer sb = new StringBuffer();
+      sb.append("[LongArgument] --------------------------------------------------------------\n");
+      sb.append("Argument Type:             LONG ARGUMENT\n");
+      sb.append("Argument ID:              "+argumentID+"\n");
+      sb.append("Argument Size:            "+argumentSize+"\n");
+      sb.append("Data:\n");
+      sb.append(UnsignedByte.toString(data));
+      sb.append("\n");
+      return sb.toString();
    } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmallArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: SmallArgument.java,v 3.2 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -34,9 +34,6 @@ import java.io.Serializable;
   * This argument type is for arguments that are at most 65 536 bytes in length.
   */
 class SmallArgument extends ShortArgument implements Serializable {
-   /** An unused alignment byte.                                        */
-   byte unused=0;
-
    /** The size of the argument.                                        */
    char argumentSize;
 
@@ -105,6 +102,20 @@ class SmallArgument extends ShortArgument implements Serializable {
    byte[] getArgument() {
       if(data == null) return null;
       else return data;
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Convert this object to a human-readable String.
+     * @return this object to a human-readable String.
+     */
+   public String toString() {
+      StringBuffer sb = new StringBuffer();
+      sb.append("[SmallArgument] -------------------------------------------------------------\n");
+      sb.append("Argument Size:            "+argumentSize+"\n");
+      sb.append(super.toString());
+
+      return sb.toString();
    } // end-method
 
 // ==========================================================================
