@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.2 2002/12/12 12:54:09 dingodave Exp $
+// $Id: AddressRecord.java,v 1.3 2002/12/15 19:07:17 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:09 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:07:17 $.
+  * @version $Revision: 1.3 $
   */
 
 public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -910,31 +910,45 @@ public String getDTD(int indent, boolean needHeader) {
 	if (needHeader) {
 		xmlstr = "<!DOCTYPE jSyncManagerAddressRecord [\n";
 	}
+
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerAddressDB (jSyncManagerAddressRecord*)>\n";
 	
-	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerjSyncManagerAddressRecord";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT jSyncManagerjSyncManagerAddressRecord";
 	xmlstr += " (jSyncManagerDLPRecord, name, title, company, address, phonefieldtitle*, phone*, customfield*,displayforlist)>\n";
 
-	xmlstr += super.getDTD(indent, false);
+	xmlstr += super.getDTD(indent + 1, false);
 
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT name (surname, givenname)>\n";
-	xmlstr += getIndent(indent + 2) + "<!ELEMENT surname (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 2) + "<!ELEMENT givenname (#PCDATA)>\n";
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT title (#PCDATA)>\n";
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT company (#PCDATA)>\n";
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT address (street, city, province, postalCode, country)>\n";
-	xmlstr += getIndent(indent + 2) + "<!ELEMENT street (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 2) + "<!ELEMENT city (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 1) + "<!ELEMENT province (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 1) + "<!ELEMENT postalCode (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 1) + "<!ELEMENT country (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 2) + "<!ELEMENT name (surname, givenname)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT surname (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT givenname (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 2) + "<!ELEMENT title (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 2) + "<!ELEMENT company (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 2) + "<!ELEMENT address (street, city, province, postalCode, country)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT street (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT city (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT province (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT postalCode (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT country (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT phone (phonefieldtitle, phonefield)>\n";
 	xmlstr += getIndent(indent + 3) + "<!ELEMENT phonefieldtitle (#PCDATA)>\n";
-	xmlstr += getIndent(indent + 3) + "<!ELEMENT phone (#PCDATA)>\n";
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT customfield (#PCDATA)>\n";
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT note (#PCDATA)>\n";
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT displayforlist (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT phonefield (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 2) + "<!ELEMENT customfield (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 2) + "<!ELEMENT note (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 2) + "<!ELEMENT displayforlist (#PCDATA)>\n";
 	if (needHeader) {
 		xmlstr += "]>\n";
 	}
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @return XML code String
+ */
+public String getXML() {
+	String xmlstr = new String();
+	
+	xmlstr += getXML(true);
 	
 	return xmlstr;
 }
@@ -944,11 +958,19 @@ public String getDTD(int indent, boolean needHeader) {
  * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
-public String getXML() {
+public String getXML(boolean headerNeeded) {
 	String xmlstr = new String();
 	
-//	xmlstr += getDTD(0, true);
-	xmlstr += getXML(0);
+    if (headerNeeded)
+    {
+        xmlstr += getDTD(0, true);
+        xmlstr += "<jSyncManagerAddressDB>\n";
+    }
+	xmlstr += getXML(1);
+    if (headerNeeded)
+    {
+        xmlstr += "</jSyncManagerAddressDB>\n";
+    }
 	
 	return xmlstr;
 }
@@ -999,10 +1021,15 @@ public String getXML(int indent) {
 			xmlstr += getIndent(indent + 2) + "<country>" + getCountry() + "</country>\n";
 		xmlstr += getIndent(indent + 1) + "</address>\n";
 	}
-	for(int i=0;i<MAX_PHONES;i++) {
-		if(getPhones(i)!=null) {
-			xmlstr += getIndent(indent + 1) + "<phonefieldtitle>" + getPhoneFieldTitle(i) + "</phonefieldtitle>\n";
-			xmlstr += getIndent(indent + 1) + "<phone>" + getPhones(i) + "</phone>\n";
+	if (getPhones().length > 0)
+	{
+		for(int i=0;i<MAX_PHONES;i++) {
+			if(getPhones(i)!=null) {
+				xmlstr += getIndent(indent + 1) + "<phone>\n";
+				xmlstr += getIndent(indent + 2) + "<phonefieldtitle>" + getPhoneFieldTitle(i) + "</phonefieldtitle>\n";
+				xmlstr += getIndent(indent + 2) + "<phonefield>" + getPhones(i) + "</phone>\n";
+				xmlstr += getIndent(indent + 1) + "</phone>\n";
+			}
 		}
 	}
 	for (int i = 0; i < MAX_CUSTOMFIELDS; i++) {

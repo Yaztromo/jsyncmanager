@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.1.1.1 2002/11/27 17:28:17 yaztromo Exp $
+// $Id: MailRecord.java,v 1.2 2002/12/15 19:16:28 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:17 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:16:28 $.
+  * @version $Revision: 1.2 $
   */
 
 public class MailRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -79,6 +79,39 @@ private void parseFields() {
 public String getDTD(int indent, boolean needHeader) {
 	// Not implemented yet
 	return null;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @return XML code String
+ */
+public String getXML() {
+	String xmlstr = new String();
+	
+	xmlstr += getXML(true);
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public String getXML(boolean headerNeeded) {
+	String xmlstr = new String();
+	
+    if (headerNeeded)
+    {
+        xmlstr += getDTD(0, true);
+        xmlstr += "<jSyncManagerMailDB>\n";
+    }
+	xmlstr += getXML(1);
+    if (headerNeeded)
+    {
+        xmlstr += "</jSyncManagerMailDB>\n";
+    }
+	
+	return xmlstr;
 }
 
 public String getXML(int indent) {
