@@ -20,323 +20,243 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
+// $Id: AddressDBXML.java,v 1.3 2003/02/13 07:24:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import java.io.*;
+import java.util.List;
 import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
-import org.w3c.dom.*;
+import org.jSyncManager.API.Protocol.Util.JSXMLElement;
+import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
+import org.jdom.*;
 
+// ==========================================================================
+    
 /**
- * This is a scanner of the AddressDB DOM tree.
+ * This is a scanner of the AddressDB JDOM tree.
  *
- * @see org.w3c.dom.Document
- * @see org.w3c.dom.Element
- * @see org.w3c.dom.NamedNodeMap
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
  *
  */
 public class AddressDBXML extends DLPRecordXML {
-    /** org.w3c.dom.Document document */
     public static String XMLNAME = "jSyncManagerAddressDB";
+    public static String RECORDNAME = "jSyncManagerAddressRecord";
     AddressRecord record = null;
     private static int phone_title_ctr = 0;
     private static int phone_ctr = 0;
     private static int custom_ctr = 0;
     
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBXML() throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
-        super();
-        DOMImplementation domimpl = getBuilder().getDOMImplementation();
-        DocumentType doctype = domimpl.createDocumentType(XMLNAME, XMLNAME+".dtd", null);
-        setDocument(domimpl.createDocument(null, XMLNAME, doctype));
+    // ==========================================================================
+    
+    /** Create new AddressDBScanner with JSXMLDocument. */
+    public AddressDBXML() {
+        super(XMLNAME);
     }
     
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBXML(AddressRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new AddressDBScanner with JSXMLDocument. */
+    public AddressDBXML(AddressRecord rec) {
+        this();
         this.record = rec;
     }
     
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBXML(org.w3c.dom.Document document) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new AddressDBScanner with JSXMLDocument. */
+    public AddressDBXML(JSXMLDocument document) {
         setDocument(document);
     }
     
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBXML(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new AddressDBScanner with JSXMLDocument. */
+    public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
         super(inputfile);
         readDocument(inputfile);
     }
     
+    // ==========================================================================
+    
     public AddressRecord insertRecord(AddressRecord rec) {
-        Element elem = getDocument().getDocumentElement();
-        Element tmpelem = null;
-
         this.record = rec;
 
-        tmpelem = createElem("jSyncManagerAddressRecord", elem);
+        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
         
         // Insert DLPRecord
         super.insertRecord(this.record, tmpelem);
         
-        if (record.checkFlags(AddressRecord.ADDRESS_FLAG)) {
-            createElem("address", tmpelem, record.getAddress());
-        }
-        if (record.checkFlags(AddressRecord.CITY_FLAG)) {
-            createElem("city", tmpelem, record.getCity());
-        }
-        if (record.checkFlags(AddressRecord.COMPANY_FLAG)) {
-            createElem("company", tmpelem, record.getCompany());
-        }
-        if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
-            createElem("country", tmpelem, record.getCountry());
-        }
-
-        if (record.checkFlags(AddressRecord.CUSTOM1_FLAG)) {
-            createElem("customfield", tmpelem, record.getCustomField(0));
-        }
-
-        if (record.checkFlags(AddressRecord.CUSTOM2_FLAG)) {
-            createElem("customfield", tmpelem, record.getCustomField(1));
-        }
-
-        if (record.checkFlags(AddressRecord.CUSTOM3_FLAG)) {
-            createElem("customfield", tmpelem, record.getCustomField(2));
-        }
-
-        if (record.checkFlags(AddressRecord.CUSTOM4_FLAG)) {
-            createElem("customfield", tmpelem, record.getCustomField(3));
-        }
-
-        createElem("displayforlist", tmpelem, record.getDisplayForList());
-
-        if (record.checkFlags(AddressRecord.GIVENNAME_FLAG)) {
-            createElem("givenname", tmpelem, record.getGivenName());
-        }
-
-        if (record.checkFlags(AddressRecord.NOTE_FLAG)) {
-            createElem("note", tmpelem, record.getNote());
-        }
-
-        if (record.checkFlags(AddressRecord.PHONE1_FLAG)) {
-            createElem("phone", tmpelem, record.getPhones(0));
-        }
-        
-        if (record.checkFlags(AddressRecord.PHONE2_FLAG)) {
-            createElem("phone", tmpelem, record.getPhones(1));
-        }
-        
-        if (record.checkFlags(AddressRecord.PHONE3_FLAG)) {
-            createElem("phone", tmpelem, record.getPhones(2));
-        }
-        
-        if (record.checkFlags(AddressRecord.PHONE4_FLAG)) {
-            createElem("phone", tmpelem, record.getPhones(3));
-        }
-        
-        if (record.checkFlags(AddressRecord.PHONE5_FLAG)) {
-            createElem("phone", tmpelem, record.getPhones(4));
-        }
-        
-        for (int i = 0; i < AddressRecord.MAX_PHONES; i++) {
-            createElem("phoneField", tmpelem, record.getPhoneField(i));
-        }
-
-        if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
-            createElem("postal", tmpelem, record.getPostalCode());
-        }
-        if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
-            createElem("province", tmpelem, record.getProvince());
-        }
         if (record.checkFlags(AddressRecord.SURNAME_FLAG)) {
-            createElem("surname", tmpelem, record.getSurname());
+            tmpelem.addContent(new JSXMLElement("surname", record.getSurname()));
+        }
+        if (record.checkFlags(AddressRecord.GIVENNAME_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("givenname", record.getGivenName()));
         }
         if (record.checkFlags(AddressRecord.TITLE_FLAG)) {
-            createElem("title", tmpelem, record.getTitle());
+            tmpelem.addContent(new JSXMLElement("title", record.getTitle()));
         }
+        if (record.checkFlags(AddressRecord.COMPANY_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("company", record.getCompany()));
+        }
+        if (record.checkFlags(AddressRecord.ADDRESS_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("address", record.getAddress()));
+        }
+        if (record.checkFlags(AddressRecord.CITY_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("city", record.getCity()));
+        }
+        if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("postal", record.getPostalCode()));
+        }
+        if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("province", record.getProvince()));
+        }
+        if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("country", record.getCountry()));
+        }
+        if (record.checkFlags(AddressRecord.PHONE1_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(0)));
+        }
+        if (record.checkFlags(AddressRecord.PHONE2_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(1)));
+        }
+        if (record.checkFlags(AddressRecord.PHONE3_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(2)));
+        }
+        if (record.checkFlags(AddressRecord.PHONE4_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(3)));
+        }
+        if (record.checkFlags(AddressRecord.PHONE5_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(4)));
+        }
+        for (int i = 0; i < AddressRecord.MAX_PHONES; i++) {
+            tmpelem.addContent(new JSXMLElement("phoneField", record.getPhoneField(i)));
+        }
+        if (record.checkFlags(AddressRecord.CUSTOM1_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(0)));
+        }
+        if (record.checkFlags(AddressRecord.CUSTOM2_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(1)));
+        }
+        if (record.checkFlags(AddressRecord.CUSTOM3_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(2)));
+        }
+        if (record.checkFlags(AddressRecord.CUSTOM4_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(3)));
+        }
+        tmpelem.addContent(new JSXMLElement("displayforlist", record.getDisplayForList()));
+        if (record.checkFlags(AddressRecord.NOTE_FLAG)) {
+            tmpelem.addContent(new JSXMLElement("note", record.getNote()));
+        }
+        
+        this.getRootElement().addContent(tmpelem);
+        
         return record;
     }
     
-    /** Scan through org.w3c.dom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
-        super.readDocument(inputfile);
-        org.w3c.dom.Element element = getDocument().getDocumentElement();
-        if ((element != null) && element.getTagName().equals("jSyncManagerAddressDB")) {
-            readElement_jSyncManagerAddressDB(element);
-        }
-    }
+    // --------------------------------------------------------------------------
     
-    /** Scan through org.w3c.dom.Element named jSyncManagerAddressDB. */
-    void readElement_jSyncManagerAddressDB(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerAddressDB>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (nodeElement.getTagName().equals("jSyncManagerDLPRecord")) {
-                    super.readElement(nodeElement);
+    public String getDTD() {
+        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
+        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
+        dtd += "surname*, givenname*, title*, company*, address*, city*, ";
+        dtd += "postal*, province*, country*, phone*, phonefield*,";
+        dtd += "customfield*, displayforlist, note)>\n";
+        dtd += super.getDTD();
+        dtd += "\t\t<!ELEMENT surname (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT givenname (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT title (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT address (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT city (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT company (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT country (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT phone (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT phonefield (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT customfield (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT displayforlist (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
+        
+        return dtd;
+    }
+
+    // --------------------------------------------------------------------------
+    
+    /** Scan through JSXMLDocument document. */
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
+        readDocument(inputfile);
+        JSXMLElement element = (JSXMLElement)this.getRootElement();
+        if ((element != null) && element.getName().equals(XMLNAME)) {
+            List nodes = element.getChildren();
+            for (int i = 0; i < nodes.size(); i++) {
+                JSXMLElement node = (JSXMLElement)nodes.get(i);
+                if (node.getName().equals(super.RECORDNAME)) {
+                    super.readDocument(node);
                 }
-                if (nodeElement.getTagName().equals("jSyncManagerAddressRecord")) {
-                    readElement_jSyncManagerAddressRecord(nodeElement);
+                if (node.getName().equals(RECORDNAME)) {
+                    readJSXMLElement_jSyncManagerAddressRecord(node);
                 }
             }
         }
     }
     
-    /** Scan through org.w3c.dom.Element named jSyncManagerAddressRecord. */
-    void readElement_jSyncManagerAddressRecord(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerAddressRecord>
+    // --------------------------------------------------------------------------
+    
+    /** Scan through JSXMLElement named jSyncManagerAddressRecord. */
+    void readJSXMLElement_jSyncManagerAddressRecord(JSXMLElement element) { // <jSyncManagerAddressRecord>
         // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if  (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (element != null) {
-                    if (nodeElement.getTagName().equals("addrrecname")) {
-                        readElement_addrrecname(nodeElement);
-                    }
-                    if (nodeElement.getTagName().equals("title")) {
-                        record.setTitle(readStringElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("company")) {
-                        record.setCompany(readStringElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("address")) {
-                        readElement_address(nodeElement);
-                    }
-                    if (nodeElement.getTagName().equals("phone")) {
-                        readElement_phone(nodeElement);
-                    }
-                    if (nodeElement.getTagName().equals("customfield")) {
-                        readElement_customfield(nodeElement);
-                    }
-                    if (nodeElement.getTagName().equals("displayforlist")) {
-                        record.setDisplayForList(readIntElement(nodeElement));
-                    }
+        List nodes = element.getChildren();
+        for (int i = 0; i < nodes.size(); i++) {
+            JSXMLElement node = (JSXMLElement)nodes.get(i);
+            if (element != null) {
+                if (node.getName().equals("surname")) {
+                    record.setSurname(node.getText());
+                }
+                if (node.getName().equals("givenname")) {
+                    record.setGivenName(node.getText());
+                }
+                if (node.getName().equals("company")) {
+                    record.setCompany(node.getText());
+                }
+                if (node.getName().equals("address")) {
+                    record.setAddress(node.getText());
+                }
+                if (node.getName().equals("city")) {
+                    record.setCity(node.getText());
+                }
+                if (node.getName().equals("province")) {
+                    record.setProvince(node.getText());
+                }
+                if (node.getName().equals("postalCode")) {
+                    record.setPostalCode(node.getText());
+                }
+                if (node.getName().equals("country")) {
+                    record.setCountry(node.getText());
+                }
+                if (node.getName().equals("phonefieldtitle")) {
+                    record.setPhoneFields(node.readIntArrayElement());
+                }
+                if (node.getName().equals("phonefield")) {
+                    record.setPhones(node.readStringArrayElement());
+                }
+                if (node.getName().equals("customfield")) {
+                    record.setCustomFields(node.readStringArrayElement());
+                }
+                if (node.getName().equals("displayforlist")) {
+                    record.setDisplayForList(node.readIntElement());
+                }
+                if (node.getName().equals("note")) {
+                    record.setNote(node.getText());
+                }
+                if (node.getName().equals("title")) {
+                    record.setTitle(node.getText());
                 }
             }
         }
     }
-    
-    /** Scan through org.w3c.dom.Element named addrrecname. */
-    void readElement_addrrecname(org.w3c.dom.Element element) { // <addrrecname>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (nodeElement.getTagName().equals("surname")) {
-                    record.setSurname(readStringElement(element));
-                }
-                if (nodeElement.getTagName().equals("givenname")) {
-                    record.setGivenName(readStringElement(element));
-                }
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named address. */
-    void readElement_address(org.w3c.dom.Element element) { // <address>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (nodeElement.getTagName().equals("street")) {
-                    record.setAddress(readStringElement(nodeElement));
-                }
-                if (nodeElement.getTagName().equals("city")) {
-                    record.setCity(readStringElement(nodeElement));
-                }
-                if (nodeElement.getTagName().equals("province")) {
-                    record.setProvince(readStringElement(nodeElement));
-                }
-                if (nodeElement.getTagName().equals("postalCode")) {
-                    record.setPostalCode(readStringElement(nodeElement));
-                }
-                if (nodeElement.getTagName().equals("country")) {
-                    record.setCountry(readStringElement(nodeElement));
-                }
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named phone. */
-    void readElement_phone(org.w3c.dom.Element element) { // <phone>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (nodeElement.getTagName().equals("phonefieldtitle")) {
-                    record.setPhoneFields(readIntArrayElement(element));
-                }
-                if (nodeElement.getTagName().equals("phonefield")) {
-                    record.setPhones(readStringArrayElement(element));
-                    readElement_phonefield(nodeElement);
-                }
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named phonefieldtitle. */
-    void readElement_phonefieldtitle(org.w3c.dom.Element element) { // <phonefieldtitle>
-        // element.getValue();
-    }
-    
-    /** Scan through org.w3c.dom.Element named phonefield. */
-    void readElement_phonefield(org.w3c.dom.Element element) { // <phonefield>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setPhone((String)(((org.w3c.dom.Text)node).getData()), phone_ctr++);
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named customfield. */
-    void readElement_customfield(org.w3c.dom.Element element) { // <customfield>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setCustomField((String)((org.w3c.dom.Text)node).getData(), custom_ctr++);
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named addressnote. */
-    void readElement_addressnote(org.w3c.dom.Element element) { // <addressnote>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setNote((String)((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named displayforlist. */
-    void readElement_displayforlist(org.w3c.dom.Element element) { // <displayforlist>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                int display = Integer.parseInt((String)((org.w3c.dom.Text)node).getData());
-                record.setDisplayForList(display);
-            }
-        }
-    }
+
+    // ==========================================================================
 }

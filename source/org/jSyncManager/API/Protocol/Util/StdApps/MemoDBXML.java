@@ -20,109 +20,114 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoDBXML.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
+// $Id: MemoDBXML.java,v 1.3 2003/02/13 07:24:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import java.io.*;
-import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
+import java.util.List;
 
-import org.w3c.dom.*;
+import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
+import org.jSyncManager.API.Protocol.Util.StdApps.*;
+
+import org.jSyncManager.API.Protocol.Util.JSXMLElement;
+import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
+
+import org.jdom.*;
+
+// ==========================================================================
 
 /**
- * This is a scanner of the MemoDB DOM tree.
+ * This is a scanner of the MemoDB JDOM tree.
  *
- * @see org.w3c.dom.Document
- * @see org.w3c.dom.Element
- * @see org.w3c.dom.NamedNodeMap
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
  *
  */
 public class MemoDBXML extends DLPRecordXML {
-    /** org.w3c.dom.Document document */
+    /** org.jdom.Document document */
     public static String XMLNAME = "jSyncManagerMemoDB";
+    public static String RECORDNAME = "jSyncManagerMemoRecord";
     MemoRecord record = null;
     
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-    public MemoDBXML() throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
-        super();
-        DOMImplementation domimpl = getBuilder().getDOMImplementation();
-        DocumentType doctype = domimpl.createDocumentType(XMLNAME, XMLNAME+".dtd", null);
-        setDocument(domimpl.createDocument(null, XMLNAME, doctype));
+    // ==========================================================================
+    
+    /** Create new MemoDBScanner with org.jdom.Document. */
+    public MemoDBXML() {
+        super(XMLNAME);
     }
     
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-    public MemoDBXML(MemoRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new MemoDBScanner with org.jdom.Document. */
+    public MemoDBXML(MemoRecord rec) {
+        this();
         this.record = rec;
     }
     
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-    public MemoDBXML(org.w3c.dom.Document document) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new MemoDBScanner with org.jdom.Document. */
+    public MemoDBXML(org.jdom.Document document) {
+        this();
         setDocument(document);
     }
     
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-    public MemoDBXML(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new MemoDBScanner with org.jdom.Document. */
+    public MemoDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
         super(inputfile);
         readDocument(inputfile);
     }
+
+    // ==========================================================================
     
     public MemoRecord insertRecord(MemoRecord rec) {
-        Element elem = getDocument().getDocumentElement();
-        Element tmpelem = null;
+        JSXMLElement elem = (JSXMLElement)this.getRootElement();
 
         this.record = rec;
 
-        tmpelem = createElem("jSyncManagerMemoRecord", elem);
+        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
         
         // Insert DLPRecord
         super.insertRecord(this.record, tmpelem);
 
-        createElem("memotext", tmpelem, record.getMemoText());
+        tmpelem.addContent(new JSXMLElement("memotext", record.getMemoText()));
         return record;
     }
     
-    /** Scan through org.w3c.dom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
+    // --------------------------------------------------------------------------
+    
+    public String getDTD() {
+        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
+        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", memotext)>\n";
+        dtd += super.getDTD();
+        dtd += "\t\t<!ELEMENT memotext (#PCDATA)>\n";
+        
+        return dtd;
+    }
+
+    // --------------------------------------------------------------------------
+    
+    /** Scan through org.jdom.Document document. */
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
         super.readDocument(inputfile);
-        org.w3c.dom.Element element = getDocument().getDocumentElement();
-        if ((element != null) && element.getTagName().equals("jSyncManagerMemoDB")) {
-            readElement_jSyncManagerMemoDB(element);
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named jSyncManagerMemoDB. */
-    void readElement_jSyncManagerMemoDB(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerMemoDB>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (nodeElement.getTagName().equals("jSyncManagerDLPRecord")) {
-                    super.readElement(nodeElement);
+        JSXMLElement element = (JSXMLElement)this.getRootElement();
+        if ((element != null) && element.getName().equals(XMLNAME)) {
+            List nodes = element.getChildren();
+            for (int i = 0; i < nodes.size(); i++) {
+                JSXMLElement node = (JSXMLElement)nodes.get(i);
+                if (node.getName().equals(super.RECORDNAME)) {
+                    super.readDocument(node);
                 }
-                if (nodeElement.getTagName().equals("jSyncManagerMemoRecord")) {
-                    readElement_jSyncManagerMemoRecord(nodeElement);
+                if (node.getName().equals(RECORDNAME)) {
+                    record.setMemoText(node.getText());
                 }
             }
         }
     }
-    
-    /** Scan through org.w3c.dom.Element named jSyncManagerMemoRecord. */
-    void readElement_jSyncManagerMemoRecord(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerMemoRecord>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if  (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (element != null) {
-                    if (nodeElement.getTagName().equals("memotext")) {
-                        record.setMemoText(readStringElement(nodeElement));
-                    }
-                }
-            }
-        }
-    }
+
+    // ==========================================================================
 }

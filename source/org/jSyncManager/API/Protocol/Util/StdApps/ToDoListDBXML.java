@@ -20,162 +20,148 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
+// $Id: ToDoListDBXML.java,v 1.3 2003/02/13 07:24:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import java.io.*;
+import java.util.List;
 import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
 
-import org.w3c.dom.*;
+import org.jSyncManager.API.Protocol.Util.*;
 
+import org.jdom.*;
+
+// ==========================================================================
+    
 /**
- * This is a scanner of the ToDoListDB DOM tree.
+ * This is a scanner of the ToDoListDB JDOM tree.
  *
- * @see org.w3c.dom.Document
- * @see org.w3c.dom.Element
- * @see org.w3c.dom.NamedNodeMap
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
  *
  */
 public class ToDoListDBXML extends DLPRecordXML {
-    /** org.w3c.dom.Document document */
     public static String XMLNAME = "jSyncManagerToDoListDB";
+    public static String RECORDNAME = "jSyncManagerToDoListRecord";
     ToDoListRecord record = null;
     
-    /** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-    public ToDoListDBXML() throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
-        super();
-        DOMImplementation domimpl = getBuilder().getDOMImplementation();
-        DocumentType doctype = domimpl.createDocumentType(XMLNAME, XMLNAME+".dtd", null);
-        setDocument(domimpl.createDocument(null, XMLNAME, doctype));
+    // ==========================================================================
+    
+    /** Create new ToDoListDBScanner with JSXMLDocument. */
+    public ToDoListDBXML() {
+        super(XMLNAME);
     }
     
-    /** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-    public ToDoListDBXML(ToDoListRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new ToDoListDBScanner with JSXMLDocument. */
+    public ToDoListDBXML(ToDoListRecord rec) {
+        this();
         this.record = rec;
     }
     
-    /** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-    public ToDoListDBXML(org.w3c.dom.Document document) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new ToDoListDBScanner with JSXMLDocument. */
+    public ToDoListDBXML(JSXMLDocument document) {
+        this();
         setDocument(document);
     }
     
-    /** Create new ToDoListDBScanner with org.w3c.dom.Document. */
-    public ToDoListDBXML(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
+    // --------------------------------------------------------------------------
+    
+    /** Create new ToDoListDBScanner with JSXMLDocument. */
+    public ToDoListDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
         super(inputfile);
         readDocument(inputfile);
     }
     
+    // ==========================================================================
+    
     public ToDoListRecord insertRecord(ToDoListRecord rec) {
-        Element elem = getDocument().getDocumentElement();
-        Element tmpelem = null;
-
         this.record = rec;
 
-        tmpelem = createElem("jSyncManagerToDoListRecord", elem);
+        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
         
         // Insert DLPRecord
         super.insertRecord(this.record, tmpelem);
 
         if (record.hasDueDate()) {
-            createElem("duedate", tmpelem, record.getDueDate());
+            tmpelem.addContent(new JSXMLElement("duedate", record.getDueDate()));
         }
         if (record.getNote()!=null && record.getNote().length()!=0) {
-            createElem("description", tmpelem, record.getDescription());
+            tmpelem.addContent(new JSXMLElement("description", record.getDescription()));
         }
-        createElem("priority", tmpelem, record.getPriority());
+        tmpelem.addContent(new JSXMLElement("priority", record.getPriority()));
         if (record.getNote()!=null && record.getNote().length()!=0) {
-            createElem("note", tmpelem, record.getNote());
+            tmpelem.addContent(new JSXMLElement("note", record.getNote()));
         }
+        
+        this.getRootElement().addContent(tmpelem);
+        
         return record;
     }
     
-    /** Scan through org.w3c.dom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
-        super.readDocument(inputfile);
-        org.w3c.dom.Element element = getDocument().getDocumentElement();
-        if ((element != null) && element.getTagName().equals("jSyncManagerToDoListDB")) {
-            readElement_jSyncManagerToDoListDB(element);
-        }
-    }
+    // --------------------------------------------------------------------------
     
-    /** Scan through org.w3c.dom.Element named jSyncManagerToDoListDB. */
-    void readElement_jSyncManagerToDoListDB(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerToDoListDB>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (nodeElement.getTagName().equals("jSyncManagerDLPRecord")) {
-                    super.readElement(nodeElement);
-                }
-                if (nodeElement.getTagName().equals("jSyncManagerToDoListRecord")) {
-                    readElement_jSyncManagerToDoListRecord(nodeElement);
-                }
-            }
-        }
+    public String getDTD() {
+        String dtd = "<!ELEMENT " + XMLNAME + "(" + RECORDNAME + "*>\n";
+        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", duedate, description, priority, note)>\n";
+        dtd += super.getDTD();
+        dtd += "\t\t<!ELEMENT duedate (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT description (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT priority (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
+        
+        return dtd;
     }
+
+    // --------------------------------------------------------------------------
     
-    /** Scan through org.w3c.dom.Element named jSyncManagerToDoListRecord. */
-    void readElement_jSyncManagerToDoListRecord(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerToDoListRecord>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if  (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (element != null) {
-                    if (nodeElement.getTagName().equals("descriptione")) {
-                        readElement_description(nodeElement);
-                    }
-                    if (nodeElement.getTagName().equals("priority")) {
-                        readElement_priority(nodeElement);
-                    }
-                    if (nodeElement.getTagName().equals("note")) {
-                        readElement_note(nodeElement);
-                    }
+    /** Scan through JSXMLDocument document. */
+    public void readDocument(InputStreamReader inputfile) {
+        readDocument(inputfile);
+        JSXMLElement element = (JSXMLElement)this.getRootElement();
+        if ((element != null) && element.getName().equals(XMLNAME)) {
+            List nodes = element.getChildren();
+            for (int i = 0; i < nodes.size(); i++) {
+                JSXMLElement node = (JSXMLElement)nodes.get(i);
+                if (node.getName().equals(super.RECORDNAME)) {
+                    super.readDocument(node);
+                }
+                if (node.getName().equals(RECORDNAME)) {
+                    readJSXMLElement_jSyncManagerToDoListRecord(node);
                 }
             }
         }
     }
     
-    /** Scan through org.w3c.dom.Element named description. */
-    void readElement_description(org.w3c.dom.Element element) { // <description>
+    // --------------------------------------------------------------------------
+    
+    /** Scan through JSXMLElement named jSyncManagerToDoListRecord. */
+    void readJSXMLElement_jSyncManagerToDoListRecord(JSXMLElement element) { // <jSyncManagerToDoListRecord>
         // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setDescription(((org.w3c.dom.Text)node).getData());
+        List nodes = element.getChildren();
+        for (int i = 0; i < nodes.size(); i++) {
+            JSXMLElement node = (JSXMLElement)nodes.get(i);
+            if (element != null) {
+                if (node.getName().equals("duedate")) {
+                    record.setDueDate(node.readDateElement());
+                }
+                if (node.getName().equals("description")) {
+                    record.setDescription(node.getText());
+                }
+                if (node.getName().equals("priority")) {
+                    record.setPriority(node.readCharElement());
+                }
+                if (node.getName().equals("note")) {
+                    record.setNote(node.getText());
+                }
             }
         }
     }
-    
-    /** Scan through org.w3c.dom.Element named priority. */
-    void readElement_priority(org.w3c.dom.Element element) { // <priority>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                byte text[] = ((org.w3c.dom.Text)node).getData().getBytes();
-                record.setPriority((char)text[0]);
-            }
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named note. */
-    void readElement_note(org.w3c.dom.Element element) { // <note>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
-                record.setNote(((org.w3c.dom.Text)node).getData());
-            }
-        }
-    }
-    
+
+    // ==========================================================================
 }

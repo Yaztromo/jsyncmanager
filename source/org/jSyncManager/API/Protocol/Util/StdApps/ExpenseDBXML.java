@@ -20,24 +20,27 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseDBXML.java,v 1.1 2003/01/02 06:51:33 dingodave Exp $
+// $Id: ExpenseDBXML.java,v 1.2 2003/02/13 07:24:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import java.io.*;
+import java.util.List;
+
 import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
-import org.jSyncManager.API.Protocol.Util.JSXMLDate;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
-import org.w3c.dom.*;
+import org.jSyncManager.API.Protocol.Util.JSXMLElement;
+import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
+
+import org.jdom.*;
 
 /**
- * This is a scanner of the ExpenseDB DOM tree.
+ * This is a scanner of the ExpenseDB JDOM tree.
  *
- * @see org.w3c.dom.Document
- * @see org.w3c.dom.Element
- * @see org.w3c.dom.NamedNodeMap
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
  *
  */
 public class ExpenseDBXML extends DLPRecordXML {
@@ -49,118 +52,100 @@ public class ExpenseDBXML extends DLPRecordXML {
     private static int custom_ctr = 0;
     
     /** Create new ExpenseDBScanner with org.w3c.dom.Document. */
-    public ExpenseDBXML() throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
-        super();
-        DOMImplementation domimpl = getBuilder().getDOMImplementation();
-        DocumentType doctype = domimpl.createDocumentType(XMLNAME, XMLNAME+".dtd", null);
-        setDocument(domimpl.createDocument(null, XMLNAME, doctype));
+    public ExpenseDBXML() {
+        super(XMLNAME);
     }
     
     /** Create new ExpenseDBScanner with org.w3c.dom.Document. */
-    public ExpenseDBXML(ExpenseRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    public ExpenseDBXML(ExpenseRecord rec) {
         this.record = rec;
     }
     
     /** Create new ExpenseDBScanner with org.w3c.dom.Document. */
-    public ExpenseDBXML(org.w3c.dom.Document document) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+    public ExpenseDBXML(org.jdom.Document document) {
         setDocument(document);
     }
     
     /** Create new ExpenseDBScanner with org.w3c.dom.Document. */
-    public ExpenseDBXML(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
+    public ExpenseDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
         super(inputfile);
         readDocument(inputfile);
     }
     
     public ExpenseRecord insertRecord(ExpenseRecord rec) {
-        Element elem = getDocument().getDocumentElement();
-        Element tmpelem = null;
+        Element elem = (JSXMLElement)this.getRootElement();
 
         this.record = rec;
 
-        tmpelem = createElem("jSyncManagerExpenseRecord", elem);
+        JSXMLElement tmpelem = new JSXMLElement("jSyncManagerExpenseRecord");
         
         // Insert DLPRecord
         super.insertRecord(this.record, tmpelem);
 
-        createElem("currencytype", tmpelem, record.getCurrencyType());
-        createElem("expensedate", tmpelem, record.getExpenseDate());
-        createElem("expensetype", tmpelem, record.getExpenseType());
-        createElem("paymenttype", tmpelem, record.getPaymentType());
-        createElem("expenseamount", tmpelem, record.getExpenseAmountAsFloat());
-        createElem("attendees", tmpelem, record.getExpenseAttendees());
-        createElem("expensecity", tmpelem, record.getExpenseCity());
-        createElem("expensenote", tmpelem, record.getExpenseNote());
-        createElem("expensevendor", tmpelem, record.getExpenseVendor());
+        tmpelem.addContent(new JSXMLElement("currencytype", record.getCurrencyType()));
+        tmpelem.addContent(new JSXMLElement("expensedate", record.getExpenseDate()));
+        tmpelem.addContent(new JSXMLElement("expensetype", record.getExpenseType()));
+        tmpelem.addContent(new JSXMLElement("paymenttype", record.getPaymentType()));
+        tmpelem.addContent(new JSXMLElement("expenseamount", record.getExpenseAmountAsFloat()));
+        tmpelem.addContent(new JSXMLElement("attendees", record.getExpenseAttendees()));
+        tmpelem.addContent(new JSXMLElement("expensecity", record.getExpenseCity()));
+        tmpelem.addContent(new JSXMLElement("expensenote", record.getExpenseNote()));
+        tmpelem.addContent(new JSXMLElement("expensevendor", record.getExpenseVendor()));
 
         return record;
     }
     
     /** Scan through org.w3c.dom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
         super.readDocument(inputfile);
-        org.w3c.dom.Element element = getDocument().getDocumentElement();
-        if ((element != null) && element.getTagName().equals("jSyncManagerExpenseDB")) {
-            readElement_jSyncManagerExpenseDB(element);
-        }
-    }
-    
-    /** Scan through org.w3c.dom.Element named jSyncManagerExpenseDB. */
-    void readElement_jSyncManagerExpenseDB(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerExpenseDB>
-        // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (nodeElement.getTagName().equals("jSyncManagerDLPRecord")) {
-                    super.readElement(nodeElement);
+        JSXMLElement element = (JSXMLElement)this.getRootElement();
+        if ((element != null) && element.getName().equals("jSyncManagerExpenseDB")) {
+            List nodes = element.getChildren();
+            for (int i = 0; i < nodes.size(); i++) {
+                JSXMLElement node = (JSXMLElement)nodes.get(i);
+                if (node.getName().equals("jSyncManagerDLPRecord")) {
+                    super.readDocument(node);
                 }
-                if (nodeElement.getTagName().equals("jSyncManagerExpenseRecord")) {
-                    readElement_jSyncManagerExpenseRecord(nodeElement);
+                if (node.getName().equals("jSyncManagerExpenseRecord")) {
+                    readElement_jSyncManagerExpenseRecord(node);
                 }
             }
         }
     }
     
-    /** Scan through org.w3c.dom.Element named jSyncManagerExpenseRecord. */
-    void readElement_jSyncManagerExpenseRecord(org.w3c.dom.Element element) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException { // <jSyncManagerExpenseRecord>
+    /** Scan through JSXMLElement named jSyncManagerExpenseRecord. */
+    void readElement_jSyncManagerExpenseRecord(JSXMLElement element) { // <jSyncManagerExpenseRecord>
         // element.getValue();
-        org.w3c.dom.NodeList nodes = element.getChildNodes();
-        for (int i = 0; i < nodes.getLength(); i++) {
-            org.w3c.dom.Node node = nodes.item(i);
-            if  (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-                org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-                if (element != null) {
-                    if (nodeElement.getTagName().equals("expensedate")) {
-                        JSXMLDate datexml = new JSXMLDate();
-                        datexml.readElement(nodeElement);
-                        record.setExpenseDate(datexml.getDate());
-                    }
-                    if (nodeElement.getTagName().equals("expensetype")) {
-                        record.setExpenseType(readByteElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("currencytype")) {
-                        record.setCurrencyType(readByteElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("paymenttype")) {
-                        record.setPaymentType(readByteElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("expenseamount")) {
-                        record.setExpenseAmount(readFloatElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("attendees")) {
-                        record.setExpenseAttendees(readStringElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("expensecity")) {
-                        record.setExpenseCity(readStringElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("expensenote")) {
-                        record.setExpenseNote(readStringElement(nodeElement));
-                    }
-                    if (nodeElement.getTagName().equals("expensevendor")) {
-                        record.setExpenseVendor(readStringElement(nodeElement));
-                    }
+        List nodes = element.getChildren();
+        for (int i = 0; i < nodes.size(); i++) {
+            JSXMLElement node = (JSXMLElement)nodes.get(i);
+            if (element != null) {
+                if (node.getName().equals("expensedate")) {
+                    record.setExpenseDate(node.readDateElement());
+                }
+                if (node.getName().equals("expensetype")) {
+                    record.setExpenseType(node.readByteElement());
+                }
+                if (node.getName().equals("currencytype")) {
+                    record.setCurrencyType(node.readByteElement());
+                }
+                if (node.getName().equals("paymenttype")) {
+                    record.setPaymentType(node.readByteElement());
+                }
+                if (node.getName().equals("expenseamount")) {
+                    record.setExpenseAmount(node.readFloatElement());
+                }
+                if (node.getName().equals("attendees")) {
+                    record.setExpenseAttendees(node.getText());
+                }
+                if (node.getName().equals("expensecity")) {
+                    record.setExpenseCity(node.getText());
+                }
+                if (node.getName().equals("expensenote")) {
+                    record.setExpenseNote(node.getText());
+                }
+                if (node.getName().equals("expensevendor")) {
+                    record.setExpenseVendor(node.getText());
                 }
             }
         }
