@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPeriod.java,v 1.4 2004/07/06 02:11:46 dingodave Exp $
+// $Id: vPeriod.java,v 1.1 2004/08/14 16:56:08 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -30,10 +30,10 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 02:11:46 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/14 16:56:08 $.
+ * @version $Revision: 1.1 $
  */
-class vPeriod extends vProperty {
+public class vPeriod extends vProperty {
    int years = 0;
    int months = 0;
    int weeks = 0;
@@ -55,7 +55,7 @@ class vPeriod extends vProperty {
     * @throws ParseException in case of String parsing not containing valid content.
     */
    public vPeriod(String str) throws java.text.ParseException {
-      super();
+      this();
       parse(str);
    }
    
