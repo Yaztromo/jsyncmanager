@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.3 2002/11/10 22:50:48 yaztromo Exp $
+// $Id: USBTransport.java,v 1.1 2002/11/12 21:32:05 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -14,47 +14,49 @@ package jSyncManager.Transport;
 import java.io.*;
 import java.util.*;
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
 
 import usb.core.*;
 import usb.devices.*;
 import usb.remote.*;
-import usb.util.USBSocket;
 
 // ==========================================================================
 
 /**
-  * USBTransportInterface.java
-  * USB Transport Class.
-  * This class provides a bridge between the Java USB API
-  * and the SLP Protocol class. 
-  * @author David Bartmess &lt;dingodave@edingo.net&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
-  * @version $Revision: 1.3 $
-  */
+ * USBTransportInterface.java
+ * USB Transport Class.
+ * This class provides a bridge between the Java USB API
+ * and the SLP Protocol class.
+ * @author David Bartmess &lt;dingodave@edingo.net&gt;
+ * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/12 21:32:05 $.
+ * @version $Revision: 1.1 $
+ */
 
-public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener
+public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener, ActionListener
 {
 	private static final int HANDSPRING_VENDOR_ID = 0x082d;
 	private static final int PALM_VENDOR_ID = 0x0830;
 	
-	private Host		host = null;
-	private Bus			busses [];
-	private Hub			hubs [];
-		
-	private Device		dev = null;
-	private usb.core.Configuration conf = null;
+	private transient Host		host = null;
+	private transient Bus			busses [];
+	private transient Hub			hubs [];
 	
-	private InputStream dis = null;
-	private OutputStream dos = null;
+	private transient Device		dev = null;
+	private transient usb.core.Configuration conf = null;
 	
-	private boolean debug =  false;
-	private boolean connected = false;
+	private transient DataInputStream dis = null;
+	private transient DataOutputStream dos = null;
+	
+	private transient boolean connected = false;
+	
+	/** A button for the user to press when they want settings to take effect. */
+	protected transient JButton okButton = null;
 	
 	/** Creates a new instance of USBTransportInterface */
 	public USBTransport() throws TransportException
 	{
 		super();
-		initialize();
 	}
 	
 	public void showInfo()
@@ -71,10 +73,10 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 					System.err.println("\tVendor ID: " + dev.getDeviceDescriptor().getVendorId());
 					System.err.println("\tDevice ID: " + dev.getDeviceDescriptor().getDeviceId());
 					System.err.println("\tDevice Subclass: " + dev.getDeviceDescriptor().getDeviceSubClass());
-
+					
 					System.err.println("Address: " + dev.getAddress());
 					System.err.println("Hub Port Num: " + dev.getHubPortNum());
-
+					
 					usb.core.Configuration tmpconf = getConf();
 					int numInterfaces = tmpconf.getNumInterfaces();
 					System.err.println("Num Interfaces: " + numInterfaces);
@@ -116,7 +118,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 			System.err.println(exc);
 		}
 	}
-	/** Completed on garbage removal of the implemented transport. This method should call close() on the 
+	/** Completed on garbage removal of the implemented transport. This method should call close() on the
 	 * transport device being implemented.
 	 * @exception TransportException throws any required exception.
 	 *
@@ -144,18 +146,6 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 		}
 	}
 	
-	/** Constructs this transports configuration panel.
-	 * This method will be called the first time a transports configuration panel is requested.
-	 * It is up to the specific transport implementation to handle its own configuration via
-	 * a configuration JPanel.  This JPanel may contain whatever controls you require.
-	 * @return a javax.swing.JPanel containing the transports settings panel.
-	 *
-	 */
-	protected JPanel constructConfigPanel()
-	{
-		return null;
-	}
-	
 	/** Flushes the input buffer of any remaining data.
 	 * @exception thrown when a problem occurs with flushing the stream.
 	 *
@@ -164,10 +154,10 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	{
 		try
 		{
-			  while (dis.available() > 0)
-			  {
-				  dis.read();
-			  }
+			while (dis.available() > 0)
+			{
+				dis.read();
+			}
 			dos.flush();
 		}
 		catch (java.io.IOException exc)
@@ -256,7 +246,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 							System.err.println("Num Interfaces: " + numInterfaces);
 							int numEnds= conf.getInterface(0, 0).getNumEndpoints();
 							System.err.println("Num Endpoints: " + numEnds);
-
+							
 							// Endpoints 2 & 3 are the correct ones to use!
 							for (int endno = 2; endno < numEnds; endno++)
 							{
@@ -286,20 +276,20 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 				for (int i = 2; i < conf.getInterface(0,0).getNumEndpoints(); i++)
 				{
 					Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(2);
-					if (!"bulk".equals (end_tmp.getType ()))
+					if (!"bulk".equals(end_tmp.getType()))
 					{
 						throw(new TransportException(new IOException("Endpoint(" + i + ") is not a bulk-capable endpoint"), TransportException.TRANSPORT_NOT_INITIALIZED));
 					}
-					if (end_tmp.isInput ())
+					if (end_tmp.isInput())
 					{
-						dis = end_tmp.getInputStream ();
+						dis = new DataInputStream(end_tmp.getInputStream());
 					}
 					else
 					{
-						dos = end_tmp.getOutputStream ();
+						dos = new DataOutputStream(end_tmp.getOutputStream());
 					}
 				}
-
+				
 				connected = true;
 				System.err.println("Socket and in/out-put streams created");
 			}
@@ -349,6 +339,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void open() throws TransportException
 	{
+		initialize();
 	}
 	
 	/** Read a single byte from the underlying data stream. This method call should abstract the underlying
@@ -357,7 +348,14 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public byte readByte()
 	{
-		return -1;
+		try
+		{
+			return dis.readByte();
+		}
+		catch(IOException exc)
+		{
+			return 0;
+		}
 	}
 	
 	/** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
@@ -367,6 +365,13 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void writeBytes(byte[] data)
 	{
+		try
+		{
+			dos.write(data, 0, data.length);
+		}
+		catch (IOException exc)
+		{
+		}
 	}
 	
 	private Hub getBusOf(Device dev) throws IOException
@@ -482,7 +487,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 * @return Value of property dis.
 	 *
 	 */
-	public java.io.InputStream getDis()
+	public java.io.DataInputStream getDis()
 	{
 		return dis;
 	}
@@ -491,7 +496,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 * @param dis New value of property dis.
 	 *
 	 */
-	public void setDis(java.io.InputStream dis)
+	public void setDis(java.io.DataInputStream dis)
 	{
 		this.dis = dis;
 	}
@@ -500,7 +505,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 * @return Value of property dos.
 	 *
 	 */
-	public java.io.OutputStream getDos()
+	public java.io.DataOutputStream getDos()
 	{
 		return dos;
 	}
@@ -509,7 +514,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 * @param dos New value of property dos.
 	 *
 	 */
-	public void setDos(java.io.OutputStream dos)
+	public void setDos(java.io.DataOutputStream dos)
 	{
 		this.dos = dos;
 	}
@@ -550,24 +555,6 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 		this.dev = dev;
 	}
 	
-	/** Getter for property debug.
-	 * @return Value of property debug.
-	 *
-	 */
-	public boolean isDebug()
-	{
-		return debug;
-	}
-	
-	/** Setter for property debug.
-	 * @param debug New value of property debug.
-	 *
-	 */
-	public void setDebug(boolean debug)
-	{
-		this.debug = debug;
-	}
-	
 	/** Getter for property hubs.
 	 * @return Value of property hubs.
 	 *
@@ -585,15 +572,64 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	{
 		this.hubs = hubs;
 	}
-
-    /** New device added.  */
-    public void deviceAdded (Device dev) throws IOException
-	{
-	}
-
-    /** Device removed. */
-    public void deviceRemoved (Device dev) throws IOException
+	
+	/** New device added.  */
+	public void deviceAdded(Device dev) throws IOException
 	{
 	}
 	
+	/** Device removed. */
+	public void deviceRemoved(Device dev) throws IOException
+	{
+	}
+	
+	// --------------------------------------------------------------------------
+	
+	/** Constructs this transports configuration panel.
+	 * @return a javax.swing.JPanel containing the transports settings panel.
+	 */
+	
+	protected JPanel constructConfigPanel()
+	{
+		JPanel ret=new JPanel();
+		
+		// Settings for this panel:   - None
+		JLabel usbLabel = new JLabel(resBundle.getString("transport.usb.usblabel"));
+		okButton = new JButton(resBundle.getString("transport.usb.okbutton"));
+		
+		okButton.addActionListener(this);
+		
+		// Layout the components into the JPanel
+		ret.setLayout(new GridLayout(2, 1));
+		ret.add(usbLabel);
+		
+		return ret;
+	} // end-method
+	
+	// --------------------------------------------------------------------------
+	
+	/** Method that is called whenever an action is performed.
+	 * @param the action that was performed.
+	 */
+	
+	public void actionPerformed(ActionEvent e)
+	{
+		if (e.getSource() instanceof JButton)
+		{
+			JButton btn = (JButton)e.getSource();
+
+			if (btn == okButton)
+			{
+				try
+				{
+					initialize();
+				}
+				catch (TransportException ex)
+				{
+					// Display a dialog warning the user of the error.
+					jSyncManager.GUIParts.DetailedErrorMessageDialog errdlg = new jSyncManager.GUIParts.DetailedErrorMessageDialog("Transport Exception");
+				}
+			}
+		}
+	}
 }
