@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.6 2003/04/23 16:34:45 yaztromo Exp $
+// $Id: DLPRecordCSV.java,v 1.7 2003/05/02 17:37:58 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,16 +36,15 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * A container for the XML representation of the DLPRecord.
  *
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
- * @see org.jSyncManager.API.Protocol.Util.JSCSVElement
- * @see org.jSyncManager.API.Protocol.Util.DLPRecord
+ * @see DLPRecord
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/Document.html">org.w3c.dom.Document</A>
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:37:58 $.
+ * @version $Revision: 1.7 $
  */
-public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocument {
+public class DLPRecordCSV extends JSCSVDocument {
     private transient DLPRecord record = null;
 
     /** Array of DLPRecord types for columns */
@@ -65,7 +64,6 @@ public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocume
         "DLPRecord_Attributes", 
         "DLPRecord_Category"
     };
-    
 
 // ==========================================================================
 

@@ -20,14 +20,8 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.5 2003/04/03 06:43:28 dingodave Exp $
+// $Id: Email.java,v 1.6 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
-/*
- * Email.java
- *
- * Created on March 9, 2003, 9:08 AM
- */
-
 package org.jSyncManager.Conduit.Email;
 
 import org.jSyncManager.API.Conduit.*;
@@ -45,13 +39,14 @@ import java.util.*;
 
 import javax.mail.*;
 import javax.mail.internet.*;
+
 // ==========================================================================
 
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.5 $
+ * <br> Last modified by: $Author: yaztromo $.
+ * @version $Revision: 1.6 $
  */
 
 public class Email extends AbstractConduit {
@@ -67,23 +62,20 @@ public class Email extends AbstractConduit {
     
     protected transient Vector emailConns = null;  // Vector of ALL email connections in database
     protected transient Vector vEmails = null;  // Vector of ALL emails in database
-//    protected transient Vector email_connections = null;
     
     protected transient byte outbox = -1;   // outbox category id
     protected transient byte inbox = -1;    // inbox category id
     protected transient byte sent = -1; // sent category id
     
+// ==========================================================================
+
     /** Creates a new instance of Email */
     public Email() throws javax.mail.MessagingException, javax.mail.NoSuchProviderException, IOException {
         super();
-/*        try {
-            ((ConnectionsPanel)constructConfigPanel()).setConnsFromProperties(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+PROP_FILENAME);
-        }
-        catch (FileNotFoundException exc) {
-            System.out.println("******\nError opening File:\n"+ exc.toString() + "\n*******");
-        } */
     }
     
+// ==========================================================================
+
     protected JPanel constructConfigPanel() {
         if (configPanel == null) {
             configPanel = new ConnectionsPanel();
@@ -92,10 +84,14 @@ public class Email extends AbstractConduit {
         return configPanel;
     }
     
+// --------------------------------------------------------------------------
+
     protected String getResourceBundleName() {
         return "org.jSyncManager.Conduit.Resources.Text.EmailConduitResources";
     }
     
+// --------------------------------------------------------------------------
+
     /** This method is called when this jConduit is given the opportunity to synchronize.
      * @param conduitHandler he handle to the active ConduitHandler to use for synchronization.
      * @exception NotConnectedException thrown if the connection to the Palm is lost.
@@ -118,11 +114,9 @@ public class Email extends AbstractConduit {
         }
 
         conduitHdlr = conduitHandler;
+
         // Attempt to open Connection properties file. If it fails, 
         // return immediately after closing down, because no email can be sent or retrieved
-        
-        //(new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator"))).mkdirs();
-
         try {
             getConfig().load(new FileInputStream(propname));
         }
@@ -323,6 +317,8 @@ public class Email extends AbstractConduit {
         } /* endcatch */
     } // end-method
 
+// --------------------------------------------------------------------------
+
     protected void fetch(ConduitHandler handler) throws javax.mail.NoSuchProviderException, MessagingException, IOException {
         Vector tmpvec = new Vector(1,1);
         for (int i = 0; i < getEmailConns().size(); i++) {
@@ -405,6 +401,8 @@ public class Email extends AbstractConduit {
         return getEmailConns();
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property email_connections.
      * @param email_connections New value of property email_connections.
      *
@@ -412,6 +410,8 @@ public class Email extends AbstractConduit {
     public void setEmail_connections(java.util.Vector email_connections) {
         setEmailConns(email_connections);
     }
+
+// --------------------------------------------------------------------------
 
     /** Setter for property email_connections.
      * @param email_connections New value of property email_connections.
@@ -421,6 +421,8 @@ public class Email extends AbstractConduit {
         getEmailConns().addElement(email);
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property inbox.
      * @return Value of property inbox.
      *
@@ -429,6 +431,8 @@ public class Email extends AbstractConduit {
         return inbox;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property inbox.
      * @param inbox New value of property inbox.
      *
@@ -437,6 +441,8 @@ public class Email extends AbstractConduit {
         this.inbox = inbox;
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property outbox.
      * @return Value of property outbox.
      *
@@ -445,6 +451,8 @@ public class Email extends AbstractConduit {
         return outbox;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property outbox.
      * @param outbox New value of property outbox.
      *
@@ -453,6 +461,8 @@ public class Email extends AbstractConduit {
         this.outbox = outbox;
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property sent.
      * @return Value of property sent.
      *
@@ -461,6 +471,8 @@ public class Email extends AbstractConduit {
         return sent;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property sent.
      * @param sent New value of property sent.
      *
@@ -469,6 +481,8 @@ public class Email extends AbstractConduit {
         this.sent = sent;
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property configPanel.
      * @return Value of property configPanel.
      *
@@ -477,6 +491,8 @@ public class Email extends AbstractConduit {
         return configPanel;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property configPanel.
      * @param configPanel New value of property configPanel.
      *
@@ -485,6 +501,8 @@ public class Email extends AbstractConduit {
         this.configPanel = configPanel;
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property emailConns.
      * @return Value of property emailConns.
      *
@@ -496,6 +514,8 @@ public class Email extends AbstractConduit {
         return emailConns;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property emailConns.
      * @param emailConns New value of property emailConns.
      *
@@ -504,6 +524,8 @@ public class Email extends AbstractConduit {
         this.emailConns = emailConns;
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property config.
      * @return Value of property config.
      *
@@ -515,6 +537,8 @@ public class Email extends AbstractConduit {
         return config;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property config.
      * @param config New value of property config.
      *
@@ -523,6 +547,8 @@ public class Email extends AbstractConduit {
         this.config = config;
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property vEmails.
      * @return Value of property vEmails.
      *
@@ -534,6 +560,8 @@ public class Email extends AbstractConduit {
         return vEmails;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property vEmails.
      * @param vEmails New value of property vEmails.
      *
@@ -541,6 +569,8 @@ public class Email extends AbstractConduit {
     public void setVEmails(java.util.Vector vEmails) {
         this.vEmails = vEmails;
     }
+
+// --------------------------------------------------------------------------
 
     public void readMap() throws java.io.IOException {
         String name = Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME+System.getProperty("file.separator")+"Inbox.ndx";
@@ -558,6 +588,8 @@ public class Email extends AbstractConduit {
         }
     }
     
+// --------------------------------------------------------------------------
+
     public void writeMap() throws java.io.IOException {
         String filepath = Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME+System.getProperty("file.separator");
         String filename = "Inbox.ndx";
@@ -574,10 +606,14 @@ public class Email extends AbstractConduit {
         }
     }
     
+// --------------------------------------------------------------------------
+
     public boolean exists(String msgid) {
         return getMap().containsValue(msgid);
     }
     
+// --------------------------------------------------------------------------
+
     /** Getter for property map.
      * @return Value of property map.
      *
@@ -589,6 +625,8 @@ public class Email extends AbstractConduit {
         return map;
     }
     
+// --------------------------------------------------------------------------
+
     /** Setter for property map.
      * @param map New value of property map.
      *
@@ -597,4 +635,6 @@ public class Email extends AbstractConduit {
         this.map = map;
     }
     
+// ==========================================================================
+
 }
