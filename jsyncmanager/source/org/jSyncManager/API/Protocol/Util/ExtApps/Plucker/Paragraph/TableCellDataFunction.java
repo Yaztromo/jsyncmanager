@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TableCellDataFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
+// $Id: TableCellDataFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -147,6 +147,19 @@ public int writeAsBytes(byte[] buffer, int offset) {
 
 public int getLength() {
    return SIZE_TABLE_CELL_DATA;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("[TABLECELL alignment = ").append(alignment).append(", ");
+   sb.append("imageID = ").append((int)imageRecordID).append(", ");
+   sb.append("columns = ").append(columns).append(", ");
+   sb.append("rows = ").append(rows).append(", ");
+   sb.append("len = ").append((int)textLength).append("/]");
+   
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

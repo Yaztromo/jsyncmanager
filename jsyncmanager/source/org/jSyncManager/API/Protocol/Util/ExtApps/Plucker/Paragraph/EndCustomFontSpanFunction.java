@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: EndCustomFontSpanFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
+// $Id: EndCustomFontSpanFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -62,6 +62,12 @@ public int writeAsBytes(byte[] buffer, int offset) {
 
 public int getLength() {
    return SIZE_END_CUSTOM_FONT_SPAN;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   return "[/FONTSPAN]";
 } // end-method
 
 // ==========================================================================

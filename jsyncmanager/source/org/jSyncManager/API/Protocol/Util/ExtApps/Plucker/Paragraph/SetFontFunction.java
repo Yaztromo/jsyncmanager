@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SetFontFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
+// $Id: SetFontFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -94,6 +94,57 @@ public int writeAsBytes(byte[] buffer, int offset) {
 
 public int getLength() {
    return SIZE_SET_FONT;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("[FONT style = ");
+   
+   switch (fontID) {
+      case REGULAR_TEXT:
+         sb.append("Plain Text");
+         break;
+      case HEADER_1_TEXT:
+         sb.append("Header 1");
+         break;
+      case HEADER_2_TEXT:
+         sb.append("Header 2");
+         break;
+      case HEADER_3_TEXT:
+         sb.append("Header 3"); 
+         break;
+      case HEADER_4_TEXT:
+         sb.append("Header 4");
+         break;
+      case HEADER_5_TEXT:
+         sb.append("Header 5");
+         break;
+      case HEADER_6_TEXT:
+         sb.append("Header 6");
+         break;
+      case BOLD_TEXT:
+         sb.append("Bold");
+         break;
+      case FIXED_WIDTH_TEXT:
+         sb.append("Fixed Width");
+         break;
+      case SMALL_TEXT:
+         sb.append("Small");
+         break;
+      case SUBSCRIPT_TEXT:
+         sb.append("Subscript");
+         break;
+      case SUPERSCRIPT_TEXT:
+         sb.append("Superscript");
+         break;
+      default:
+         sb.append("Unknown: "+fontID);
+   } // end-switch
+
+   sb.append("/]");
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ParagraphData.java,v 1.2 2004/12/15 03:36:10 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.3 2004/12/15 06:36:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 03:36:10 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 06:36:06 $.
+  * @version $Revision: 1.3 $
   */
 
 // ==========================================================================
@@ -250,6 +250,18 @@ public int parseParagraphData(byte[] buffer, int offset) {
    } // end-while
    
    return i;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   for(Enumeration e = functionVector.elements();e.hasMoreElements();) {
+      sb.append(e.nextElement().toString());
+   } // end-for
+   sb.append("\n\n");
+   
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

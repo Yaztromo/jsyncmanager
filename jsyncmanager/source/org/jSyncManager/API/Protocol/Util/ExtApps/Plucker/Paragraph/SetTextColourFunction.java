@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SetTextColourFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
+// $Id: SetTextColourFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -138,6 +138,12 @@ public void setColour(Color c) {
    red = (byte)c.getRed();
    green = (byte)c.getGreen();
    blue = (byte)c.getBlue();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   return "[COLOUR red = "+red+", green = "+green+", blue="+blue+"/]";
 } // end-method
 
 // ==========================================================================

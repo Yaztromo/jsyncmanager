@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextAlignmentFunction.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
+// $Id: TextAlignmentFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -86,6 +86,24 @@ public int writeAsBytes(byte[] buffer, int offset) {
 
 public int getLength() {
    return SIZE_TEXT_ALIGNMENT;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("[ALIGNMENT type =");
+   
+   switch (alignment) {
+      case LEFT_ALIGNMENT:    sb.append("left aligned");break;
+      case RIGHT_ALIGNMENT:   sb.append("right aligned");break;
+      case CENTER_ALIGNMENT:  sb.append("centered");break;
+      case JUSTIFY:           sb.append("justified");break;
+      default:                sb.append("unknown: ").append(alignment);
+   } // end-switch
+   
+   sb.append("/]");
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnicodeChar16Function.java,v 1.1 2004/12/15 01:20:27 yaztromo Exp $
+// $Id: UnicodeChar16Function.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -97,6 +97,12 @@ public int writeAsBytes(byte[] buffer, int offset) {
 
 public int getLength() {
    return SIZE_UNICODE_CHAR_16;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   return ""+character;
 } // end-method
 
 // ==========================================================================
