@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.10 2004/10/22 05:24:46 dingodave Exp $
+// $Id: vObject.java,v 1.11 2004/11/14 18:54:01 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  *
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/22 05:24:46 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/11/14 18:54:01 $.
+ * @version $Revision: 1.11 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */
@@ -91,7 +91,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    // --------------------------------------------------------------------------
    
    /** Creates a new instance of vFoldedLine
-    * @param reader java.io.InputStreamReader
+    * @param inputfile java.io.InputStreamReader
     */
    public vObject(java.io.InputStreamReader inputfile) throws java.io.IOException, vParseException {
       this(new java.io.BufferedReader(inputfile));
