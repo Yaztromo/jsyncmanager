@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.8 2003/01/13 06:04:58 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.9 2003/01/15 08:46:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/13 06:04:58 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/15 08:46:24 $.
+  * @version $Revision: 1.9 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -175,7 +175,8 @@ private static Vector getPortNames() throws NoClassDefFoundError {
 	enumeration = CommPortIdentifier.getPortIdentifiers();
 	
 	while(enumeration.hasMoreElements()) {
-		v.addElement(((CommPortIdentifier)enumeration.nextElement()).getName());
+      CommPortIdentifier cpi=(CommPortIdentifier)enumeration.nextElement();
+		if (cpi.getPortType()==CommPortIdentifier.PORT_SERIAL) v.addElement(cpi.getName());
 	}
 
 	return v;
