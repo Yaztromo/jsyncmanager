@@ -18,6 +18,8 @@ public class JHotSync {
 	PADP padpHandler = null;
 	CMP_DLP cmpDlpHandler = null;
 	SLPTransportInterface transport = null;
+	final static DLPVersion DLP_VERSION = new DLPVersion(1,3);
+
 public JHotSync(CMP_DLP cmp_dlp) {
 	cmpDlpHandler = cmp_dlp;
 }
@@ -359,19 +361,23 @@ public DLPStorageInfo getStorageInfo(byte card) throws DLPFunctionCallException,
 	return dlpstorageinfo;
 }
 public DLPSystemInfo getSystemInfo() throws DLPFunctionCallException, NotConnectedException {
-	DLP_Packet dlp_packet1 = null;
-	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_SYSTEM_INFO, null);
+	DLP_Packet respPkt = null;
+	byte pktData[][] = new byte[1][4];
+   pktData[0]=DLP_VERSION.versionAsBytes();
+
+	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_SYSTEM_INFO, pktData);
 	dlp_packet.hostSocket = 3;
 	dlp_packet.serverSocket = 3;
 
 	try {
-		dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
+		respPkt = cmpDlpHandler.getDLPPacket(dlp_packet);
 	} catch(DLPError dlperror) {
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getSystemInfo()", dlperror.getErrorCode());
 	}
-	dlp_packet1.readArgument(1);
-	return new DLPSystemInfo(dlp_packet1.readArgument(1), dlp_packet1.readArgument(2));
+	respPkt.readArgument(1);
+	return new DLPSystemInfo(respPkt.readArgument(1), respPkt.readArgument(2));
 }
+
 public Calendar getTime() throws DLPFunctionCallException, NotConnectedException {
 	DLP_Packet dlp_packet1 = null;
 	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.GET_TIME, null);

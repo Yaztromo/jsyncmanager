@@ -650,6 +650,25 @@ private void startHotSync() {
 
    // .......................................................................
 
+			if(flag) {
+				try {
+					// Get the System Info
+					//jhsHandler.openConduit();
+					setStatus("Retrieving System Info.");
+					sysInfo = jhsHandler.getSystemInfo();
+					//postToLog(sysInfo.toString());
+				} catch(DLPFunctionCallException dlpfunctioncallexception) {
+					if (dlpfunctioncallexception.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
+						setStatus("Synchronization canceled by user.");
+						endHotSync(true);
+						continue;
+					} else {
+						setStatus("*** (2)Error encountered during sync initialization: " + dlpfunctioncallexception.toString());
+					}
+				} 
+
+   // .......................................................................
+
 			try {
 				// Get the user info
 				jhsHandler.openConduit();
@@ -713,25 +732,6 @@ private void startHotSync() {
             running=false;
             break;
          } /* endif */
-
-   // .......................................................................
-
-			if(flag) {
-				try {
-					// Get the System Info
-					jhsHandler.openConduit();
-					setStatus("Retrieving System Info.");
-					sysInfo = jhsHandler.getSystemInfo();
-					//postToLog(sysInfo.toString());
-				} catch(DLPFunctionCallException dlpfunctioncallexception) {
-					if (dlpfunctioncallexception.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-						setStatus("Synchronization canceled by user.");
-						endHotSync(true);
-						continue;
-					} else {
-						setStatus("*** (2)Error encountered during sync initialization: " + dlpfunctioncallexception.toString());
-					}
-				} 
 
    // .......................................................................
 
