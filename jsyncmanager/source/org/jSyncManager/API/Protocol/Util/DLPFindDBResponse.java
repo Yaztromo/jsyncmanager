@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPFindDBResponse.java,v 3.1 2003/12/21 21:48:09 yaztromo Exp $
+// $Id: DLPFindDBResponse.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
   * @see org.jSyncManager.API.Protocol.JHotSync#findDatabaseByOpenHandle
   * @see org.jSyncManager.API.Protocol.JHotSync#findDatabaseByCreator
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 21:48:09 $.
-  * @version $Revision: 3.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 public class DLPFindDBResponse {
    /** A flag denoting that the searcher requests the retreival of attribute information.    */
@@ -90,11 +90,12 @@ public DLPFindDBResponse(byte[] basicArgument, byte[] sizeArgument) throws DLPFu
    dbLocalID = UnsignedByte.unsignedBytes2Int(basicArgument[i++], basicArgument[i++], basicArgument[i++], basicArgument[i++]);
    dbOpenReference = UnsignedByte.unsignedBytes2Int(basicArgument[i++], basicArgument[i++], basicArgument[i++], basicArgument[i++]);
 
-   byte[] temp=new byte[basicArgument.length - i +1];
+   byte[] temp=new byte[basicArgument.length - i];
    System.arraycopy(basicArgument, i, temp, 0, temp.length);
 
    databaseInfo = new DLPDatabaseInfo(temp);
-   
+
+   i = 0;
    if (sizeArgument!=null && sizeArgument.length!=0) {
       numRecords = UnsignedByte.unsignedBytes2Int(sizeArgument[i++], sizeArgument[i++], sizeArgument[i++], sizeArgument[i++]);
       totalBytes = UnsignedByte.unsignedBytes2Int(sizeArgument[i++], sizeArgument[i++], sizeArgument[i++], sizeArgument[i++]);
@@ -195,6 +196,26 @@ public int getMaximumRecordSize() {
    return maximumRecordSize;
 } // end-method
 
+// --------------------------------------------------------------------------
+
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("Card number:             ").append(cardNumber).append('\n');
+   sb.append("Local ID:                ").append(dbLocalID).append('\n');
+   sb.append("DB Open Reference:       ").append(dbOpenReference).append('\n');
+
+   if (numRecords!=-1) sb.append("Number of Records:       ").append(numRecords).append('\n');
+   if (totalBytes!=-1) sb.append("Total bytes:             ").append(totalBytes).append('\n');
+   if (usedBytes!=-1) sb.append("Used bytes:              ").append(usedBytes).append('\n');
+   if (appBlockSize!=-1) sb.append("App Block Size:          ").append(appBlockSize).append('\n');
+   if (sortBlockSize!=-1) sb.append("Sort Block Size:         ").append(sortBlockSize).append('\n');
+   if (maximumRecordSize!=-1) sb.append("Maximum record size:     ").append(maximumRecordSize).append('\n');
+   
+   sb.append("DLP Database Info:\n").append(databaseInfo).append("\n\n");
+   
+   return sb.toString();
+} // end-method
+   
 // ==========================================================================
 
 } // end-class

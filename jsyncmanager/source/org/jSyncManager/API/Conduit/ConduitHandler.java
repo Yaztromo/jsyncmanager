@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.24 2004/11/14 19:34:14 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.25 2004/11/23 01:19:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 19:34:14 $.
- * @version $Revision: 3.24 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 01:19:04 $.
+ * @version $Revision: 3.25 $
  */
 
 public final class ConduitHandler {
@@ -1409,6 +1409,9 @@ public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVe
 // --------------------------------------------------------------------------
 
 /** Finds the specified database by name.
+  * Note that you should generally pass in at least the flag DLPFindDBResponse.GET_ATTRIBUTES_FLAG
+  * in order to get information on the database.  Otherwise you'lll get null if the database
+  * exists, and a ConduitHandlerException with a DLP_Packet.ERR_NOT_FOUND code if it isn't.
   * @param flags the search flags to use.
   * @param cardNumber the card number to search on.
   * @param dbName the name of the database to find.

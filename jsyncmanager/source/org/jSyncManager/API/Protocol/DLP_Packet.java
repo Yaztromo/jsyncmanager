@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 3.10 2004/08/09 04:33:43 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.11 2004/08/10 23:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:33:43 $.
-  * @version $Revision: 3.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 23:27:10 $.
+  * @version $Revision: 3.11 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -96,7 +96,11 @@ public class DLP_Packet implements Serializable {
          sb.append("  Function ID:              "+functionID+"\n");
          sb.append("  Argument Count:           "+argCount+"\n");
          sb.append("  Arguments:\n\n");
-         for (int i=0;i<args.length;i++) sb.append(args[i].toString());
+         if (args==null) sb.append("No arguments (args array is null).\n");
+         else for (int i=0;i<args.length;i++) {
+            if (args[i]==null) sb.append("Argument "+i+" is null.\n");
+            else sb.append(args[i].toString());
+         } // end-for
 
          return sb.toString();
       } // end-inner-method
