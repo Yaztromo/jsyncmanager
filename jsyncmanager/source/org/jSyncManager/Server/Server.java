@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.2 2003/11/20 18:16:38 yaztromo Exp $
+// $Id: Server.java,v 3.3 2004/05/07 02:50:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -29,6 +29,8 @@ import org.jSyncManager.API.Conduit.*;
 import org.jSyncManager.API.Threads.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.*;
+import org.jSyncManager.Transport.*;
+import java.net.*;
 import java.util.*;
 import java.io.*;
 import java.util.zip.*;
@@ -42,17 +44,21 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:16:38 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/07 02:50:08 $.
+  * @version $Revision: 3.3 $
   */
 
 public class Server implements SynchronizerListener {
    private Vector conduits=new Vector();
    private Thread threads[];
+   private Hashtable socketThreads;
+   private Vector freeSocketThreads;
    private Synchronizer synchronizers[];
    private SLPTransportInterface transports[];
    private boolean timeSync=false;
    private Properties props=new Properties();
+   private ServerSocket tcpConnListener;
+   private int tcpMaxConnections = -1;    // -1 == unlimited connections
 
 // --------------------------------------------------------------------------
 
@@ -93,6 +99,37 @@ public class Server implements SynchronizerListener {
       }
    }
 
+// ..........................................................................
+
+   private class SocketThread extends Thread {
+      public void run() {
+         while(true) {
+            try {
+               Socket s = tcpConnListener.accept();
+               handleIncomingSocketReq(s);
+            } catch (IOException e) {
+               // Do nothing
+            } /* endcatch */
+         } /* endwhile */
+      } /* endmethod */
+   } /* end-inner-class */
+
+// ..........................................................................
+
+   private class SocketSyncObject {
+      Thread syncThread;
+      Synchronizer syncEngine;
+      ServerTCPSocketTransport transport;
+      LogPrintStream log;
+      
+      SocketSyncObject(Thread t, Synchronizer s, ServerTCPSocketTransport trans, LogPrintStream lps) {
+         syncThread = t;
+         syncEngine = s;
+         transport = trans;
+         log = lps;
+      } // end-constructor
+   } // end-class
+
 // ==========================================================================
 
    /** Creates a new instance of the jSyncManager MultiPort Server.
@@ -132,7 +169,7 @@ public class Server implements SynchronizerListener {
          System.err.println("*** Unable to load the properties file!");
          System.err.println("The properties file has been found, but cannot be opened or parsed.");
          System.err.println("Please check that the file is not locked and in use by another process,");
-         System.err.println("and that it is correctly formatted.");
+         System.err.println("that it is correctly formatted, and that you have the correct read permissions.");
          System.exit(2);
       }
 
@@ -140,11 +177,8 @@ public class Server implements SynchronizerListener {
 
       try {
          numListeners=Integer.parseInt(props.getProperty("jsyncman.server.numListeners").trim());
-         if (numListeners<1) throw new NumberFormatException();
       } catch (NumberFormatException e) {
-         System.err.println("*** Property jsyncman.server.numListeners must be a positive integer value!");
-         System.err.println("Please edit your jsyncmanserver.properties file to correct this fault.");
-         System.exit(3);
+         numListeners=0;
       }
 
       // ..........................................................................
@@ -197,6 +231,39 @@ public class Server implements SynchronizerListener {
    
       // ..........................................................................
 
+      // Configure the TCP/IP sync server settings, if enabled
+      String tcpEnable=props.getProperty("jsyncman.server.networkSync.enable").trim();
+      if(tcpEnable.toUpperCase().equals("TRUE")) {
+         String tcpMaxConnsString = props.getProperty("jsyncman.server.networkSync.maxSockets").trim();
+         try {
+            tcpMaxConnections = Integer.parseInt(tcpMaxConnsString);
+         } catch (NumberFormatException e) {
+            // If the number is unparsable, assume unlimited connections.
+            tcpMaxConnections = -1;
+         } /* endcatch */
+
+         String tcpAdapterAddress = props.getProperty("jsyncman.server.networkSync.adapterAddress").trim();
+         InetAddress addr;
+         try {
+            addr = InetAddress.getByName(tcpAdapterAddress);
+         } catch (UnknownHostException e) {
+            // Assume connections are allowed on any port
+            System.err.println("*** TCP Sync Engine will permit connections on any/all adapters.");
+            addr = null;
+         }
+         
+         socketThreads = new Hashtable();
+         freeSocketThreads = new Vector();
+         
+         initTCPSync(addr);
+      } else if (numListeners==0) {
+         System.err.println("*** No listeners defined.  Exiting...");
+         System.exit(3);
+      } /* endif */
+   
+      // ..........................................................................
+
+
       // Load the jConduits file
       loadConduits(userHome+File.separator);
    } // end-constructor
@@ -239,6 +306,15 @@ public class Server implements SynchronizerListener {
      */
    public synchronized void endOfSync(Synchronizer s) {
       // Do any cleanup here.
+      
+      // If the Synchronizer is a Server TCP socket synchronizer, ensure it shuts down here.
+      SocketSyncObject sso = (SocketSyncObject)socketThreads.get(s);
+      
+      if (sso != null) {
+         freeSocketThreads.addElement(sso);
+         s.stopSync();
+         sso.syncThread.interrupt();         
+      }
    } // end-method
 
 // --------------------------------------------------------------------------
@@ -355,7 +431,8 @@ public class Server implements SynchronizerListener {
      * @param x the message to be written to the log file.
      */
    private void printLineToLog(int syncNum, String x) {
-      logStreams[syncNum].printlnToSuper("["+syncNum+"] "+x);
+      if (syncNum == -1) System.out.println("[TCP] "+x);
+      else logStreams[syncNum].printlnToSuper("["+syncNum+"] "+x);
    } // end-method
 
 // --------------------------------------------------------------------------
@@ -453,6 +530,57 @@ public class Server implements SynchronizerListener {
       return null;
    } // end-method
 
+// --------------------------------------------------------------------------
+
+   /** Initializes the TCP/IP synchronization subsystem.
+     * @param adapterAddress the address of the adapter to bind incoming connections to.
+     */
+     
+   private void initTCPSync(InetAddress adapterAddress) {
+      try {
+         tcpConnListener = new ServerSocket(TCPSocketTransport.LISTENER_PORT, 0, adapterAddress);
+         SocketThread st = new SocketThread();
+         st.start();
+      } catch (Exception e) {
+         System.err.println("*** Caught exception while initializing TCP sync support:\n"+e.toString());
+      }
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Handles an incoming socket request.
+     * @param sock the incoming connection socket.
+     */
+   private void handleIncomingSocketReq(Socket sock) {
+      if (freeSocketThreads.size() == 0) {
+         ServerTCPSocketTransport st = null;
+         try {
+            st = new ServerTCPSocketTransport();
+         } catch (TransportException e) {
+            System.err.println("*** Caught an exception initializing the socket:\n"+e.toString());
+            return;
+         } /* endcatch */
+         st.setSocket(sock);
+      
+         Synchronizer sync = new Synchronizer(st, this);
+      
+         LogPrintStream lps = new LogPrintStream(System.err, -1);
+         sync.setLogStream(lps);
+      
+         Thread t = new Thread(sync);
+      
+         SocketSyncObject sso = new SocketSyncObject(t, sync, st, lps);
+         socketThreads.put(sync, sso);
+      
+         t.start();
+      } else {
+         SocketSyncObject sso = (SocketSyncObject)freeSocketThreads.elementAt(0);
+         sso.transport.setSocket(sock);
+         freeSocketThreads.removeElementAt(0);
+         sso.syncThread.start();
+      } /* endif */
+   } // end-method
+   
 // ==========================================================================
 
 } // end-class
