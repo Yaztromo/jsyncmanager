@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 3.2 2003/12/21 16:46:51 dingodave Exp $
+// $Id: vCard.java,v 1.1 2004/06/11 18:48:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Protocol.Util.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/21 16:46:51 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/06/11 18:48:15 $.
+ * @version $Revision: 1.1 $
  */
 public class vCard extends vObject {
    private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
@@ -333,7 +333,7 @@ public class vCard extends vObject {
    
    /**
     * Setter for property record.
-    * @param record New value of property record.
+    * @param rec New value of property record.
     */
    public void setRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
       this.record = rec;
