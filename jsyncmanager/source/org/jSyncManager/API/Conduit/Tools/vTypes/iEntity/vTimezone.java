@@ -20,7 +20,7 @@
 //Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 //--------------------------------------------------------------------------
-//$Id: vTimezone.java,v 1.1 2004/10/13 00:45:26 dingodave Exp $
+//$Id: vTimezone.java,v 1.2 2004/10/13 03:16:41 yaztromo Exp $
 //--------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:45:26 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:16:41 $.
+ * @version $Revision: 1.2 $
  */
 public class vTimezone extends vObject {
 
@@ -52,6 +52,8 @@ public class vTimezone extends vObject {
     
     /** Creates a new instance of vOrg from file input.
      * @param file vFoldedFile input.
+     * @throws vParseException
+     * @throws IOException
      */
    public vTimezone(vFoldedFile file) throws vParseException, IOException {
       this();
