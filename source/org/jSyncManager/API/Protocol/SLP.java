@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.7 2003/05/01 23:53:59 yaztromo Exp $
+// $Id: SLP.java,v 1.8 2003/06/18 05:32:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 23:53:59 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:15 $.
+  * @version $Revision: 1.8 $
   */
 
 public class SLP {
@@ -237,8 +237,8 @@ public class SLP {
 	public static boolean ENABLE_PKT_DUMP = false;
 
 	// Object Variables
-   /** The default I/O queue length.  This is set to 4.                    */
-	private final int queueLength = 4;
+   /** The default I/O queue length.                                       */
+	private final int queueLength = 3;
 
    /** The transport to use for all SLP data I/O.                          */
 	private SLPTransportInterface transport;
@@ -464,8 +464,8 @@ protected void handleTestPacket(SLP_Packet pkt) {
   */
 protected int incInputQueueEnd() throws SLP_QueueOverrunException {
 	int i = inputQueueEnd;
-	if((inputQueueEnd + 1) % 4 == inputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Input Queue end pointer over start pointer!");
-	inputQueueEnd = (inputQueueEnd + 1) % 4;
+	if((inputQueueEnd + 1) % queueLength == inputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Input Queue end pointer over start pointer!");
+	inputQueueEnd = (inputQueueEnd + 1) % queueLength;
 	if(debugMode) out.println("[SLP]  - Incrementing Input Queue End Ptr from " + i + " to " + inputQueueEnd);
 	return i;
 } // end-method
@@ -483,7 +483,7 @@ protected int incInputQueueEnd() throws SLP_QueueOverrunException {
 protected int incInputQueueStart() throws SLP_QueueOverrunException {
 	int i = inputQueueStart;
 	if(inputQueueStart == inputQueueEnd) throw new SLP_QueueOverrunException("Attempt to move start pointer beyond end pointer!");
-	inputQueueStart = (inputQueueStart + 1) % 4;
+	inputQueueStart = (inputQueueStart + 1) % queueLength;
 	if(debugMode) out.println("[SLP]  - Incrementing Receive Start Ptr from " + i + " to " + inputQueueStart);
 	return i;
 } // end-method
@@ -500,8 +500,8 @@ protected int incInputQueueStart() throws SLP_QueueOverrunException {
   */
 protected int incOutputQueueEnd() throws SLP_QueueOverrunException {
 	int i = outputQueueEnd;
-	if((outputQueueEnd + 1) % 4 == outputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Output Queue end pointer over start pointer!");
-	outputQueueEnd = (outputQueueEnd + 1) % 4; 
+	if((outputQueueEnd + 1) % queueLength == outputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Output Queue end pointer over start pointer!");
+	outputQueueEnd = (outputQueueEnd + 1) % queueLength; 
 	if(debugMode) out.println("[SLP]  - Incrementing Output Queue End Ptr from " + i + " to " + outputQueueEnd);
 	return i;
 } // end-method
@@ -519,7 +519,7 @@ protected int incOutputQueueEnd() throws SLP_QueueOverrunException {
 protected int incOutputQueueStart() throws SLP_QueueOverrunException {
 	int i = outputQueueStart;
 	if(outputQueueStart == outputQueueEnd) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Output Queue start pointer beyond end pointer!");
-	outputQueueStart = (outputQueueStart + 1) % 4;
+	outputQueueStart = (outputQueueStart + 1) % queueLength;
 	if(debugMode) out.println("[SLP]  - Incrementing Output Queue Start Ptr from " + i + " to " + outputQueueStart);
 	return i;
 } // end-method

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.8 2003/05/01 23:53:59 yaztromo Exp $
+// $Id: PADP.java,v 1.9 2003/06/18 05:32:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,12 +33,12 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 23:53:59 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:15 $.
+  * @version $Revision: 1.9 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
-   private final int queueLength = 4;
+   private final int queueLength = 3;
 
    /** The underlying SLP handler for all packet I/O.                      */
    private SLP slpHandler;
@@ -99,7 +99,7 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
    private volatile PADPFragmentSet inputQueue = new PADPFragmentSet();
 
    /** A queue to hold packets that have been received                     */
-   private volatile GenericPacket readyPackets[] = new GenericPacket[4];
+   private volatile GenericPacket readyPackets[] = new GenericPacket[queueLength];
 
    /** A pointer to the start of the packet input queue.                   */
    private volatile int readyQueueStart=0;
@@ -334,10 +334,10 @@ protected void handleTickle(PADP_Packet pkt) {
   */
 protected int incReadyQueueEnd() throws PADP_QueueOverrunException {
    int i = readyQueueEnd;
-   if((readyQueueEnd + 1) % 4 == readyQueueStart) {
+   if((readyQueueEnd + 1) % queueLength == readyQueueStart) {
       throw new PADP_QueueOverrunException("Attempt to move Ready Queue end pointer over start pointer!");
    } else {
-      readyQueueEnd = (readyQueueEnd + 1) % 4;
+      readyQueueEnd = (readyQueueEnd + 1) % queueLength;
       return i;
    }
 } // end-method
@@ -357,7 +357,7 @@ protected int incReadyQueueStart() throws PADP_QueueOverrunException {
    if(readyQueueStart == readyQueueEnd) {
       throw new PADP_QueueOverrunException("Attempt to move Ready Queue start pointer beyond end pointer!");
    } else {
-      readyQueueStart = (readyQueueStart + 1) % 4;
+      readyQueueStart = (readyQueueStart + 1) % queueLength;
       return i;
    }
 } // end-method
