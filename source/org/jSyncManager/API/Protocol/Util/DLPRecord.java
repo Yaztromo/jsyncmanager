@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.6 2002/12/17 07:11:21 yaztromo Exp $
+// $Id: DLPRecord.java,v 1.7 2002/12/18 14:38:54 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,11 +34,13 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/17 07:11:21 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:38:54 $.
+  * @version $Revision: 1.7 $
   */
   
 public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
+   protected byte inputData[];
+    
    protected int  recordID = (byte)0;
    protected char index = (byte)0;
    protected char recordSize = (byte)0;
@@ -255,6 +257,17 @@ public StringBuffer getDTD(int indent, boolean needHeader) {
 
 // --------------------------------------------------------------------------
 
+/** Get XML String to create XML Closing statement
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public StringBuffer getXMLHeader() {
+    return new StringBuffer();
+} // end-method
+    
+// --------------------------------------------------------------------------
+
 /** Get XML String to create XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
  * getXML(), then no, if called from another class, yes
@@ -310,20 +323,7 @@ public StringBuffer getXML(int indent) {
  * @return XML code String
  */
 public StringBuffer getXML(boolean headerNeeded) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-/*    if (headerNeeded)
-    {
-        xmlstr += getDTD(0, true);
-        xmlstr += "<jSyncManagerAddressDB>\n";
-    } */
-	xmlstr.append(getXML(1));
-/*    if (headerNeeded)
-    {
-        xmlstr += "</jSyncManagerAddressDB>\n";
-    } */
-	
-	return xmlstr;
+	return getXML(1);
 } //end-method
 
 // --------------------------------------------------------------------------
@@ -378,6 +378,10 @@ public static String escape(String in) {
     }
 
     return out.toString();
+}
+
+public StringBuffer getDTD() {
+    return new StringBuffer();
 }
 
 // --------------------------------------------------------------------------

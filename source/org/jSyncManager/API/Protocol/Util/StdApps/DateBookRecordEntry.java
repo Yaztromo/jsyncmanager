@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.6 2002/12/18 14:25:42 dingodave Exp $
+// $Id: DateBookRecordEntry.java,v 1.7 2002/12/18 14:37:59 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:37:59 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable, DLP_XMLDTD_Interface {
@@ -519,6 +519,15 @@ public void setAlarmAdvance(byte alarmAdvance) {
 // --------------------------------------------------------------------------
 
 /** Get DTD String to embed in the XML file from fields in class
+ * @return DTD code String
+ */
+public StringBuffer getDTD() {
+    return getDTD(0, true);
+} //end-method
+
+// --------------------------------------------------------------------------
+
+/** Get DTD String to embed in the XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
  * getXML(), then no, if called from another class, yes
  * @return DTD code String
@@ -590,6 +599,14 @@ protected StringBuffer getDateXML(int indent, Calendar newdate)
 
    return tmpstr;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+public StringBuffer getXMLHeader() {
+    StringBuffer xmlstr = getDTD();
+    xmlstr.append("<jSyncManagerDateBookRecordEntry>\n");
+    return xmlstr;
+}
 
 // --------------------------------------------------------------------------
 
@@ -767,7 +784,9 @@ public String toString() {
    sb.append('\n');   
 
    return sb.toString();
-} // end-method
+}
+
+ // end-method
 
 // ==========================================================================
 

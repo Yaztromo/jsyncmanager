@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.5 2002/12/18 12:14:10 yaztromo Exp $
+// $Id: DateBookRecord.java,v 1.6 2002/12/18 14:25:42 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/18 12:14:10 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
+  * @version $Revision: 1.6 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration, DLP_XMLDTD_Interface {
@@ -270,6 +270,15 @@ public void setNote(String newValue) {
 // --------------------------------------------------------------------------
 
 /** Get DTD String to embed in the XML file from fields in class
+ * @return DTD code String
+ */
+public StringBuffer getDTD() {
+    return getDTD(0,  true);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Get DTD String to embed in the XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
  * getXML(), then no, if called from another class, yes
  * @return DTD code String
@@ -315,20 +324,21 @@ public StringBuffer getXML() {
 // --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
-public StringBuffer getXML(boolean headerNeeded) {
+public StringBuffer getXMLHeader() {
 	StringBuffer xmlstr = new StringBuffer();
 	
-    if (headerNeeded) {
-        xmlstr.append(getDTD(0, true));
-        xmlstr.append("<jSyncManagerDatebookDB>\n");
-    }
-	xmlstr.append(getXML(1));
+    xmlstr.append(getDTD(0, true));
+    xmlstr.append("<jSyncManagerDatebookDB>\n");
 	return xmlstr;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+public StringBuffer getXMLTrailer() {
+    return new StringBuffer("</jSyncManagerDatebookDB>\n");
+}
 
 // --------------------------------------------------------------------------
 
@@ -357,12 +367,6 @@ public StringBuffer getXML(int indent) {
 
 	return xmlstr;
 } // end-method
-
-// --------------------------------------------------------------------------
-
-public StringBuffer getXMLTrailer() {
-    return new StringBuffer("</jSyncManagerDatebookDB>\n");
-}
 
 // --------------------------------------------------------------------------
 

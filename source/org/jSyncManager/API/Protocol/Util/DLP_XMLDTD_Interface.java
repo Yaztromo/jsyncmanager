@@ -14,5 +14,7 @@ public interface DLP_XMLDTD_Interface {
 	
 	StringBuffer getDTD(int indent, boolean needHeader);
 	StringBuffer getXML(int indent);
+    StringBuffer getDTD();
+    StringBuffer getXMLHeader();
     StringBuffer getXMLTrailer();
 }

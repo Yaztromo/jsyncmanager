@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 1.3 2002/12/15 19:05:08 dingodave Exp $
+// $Id: CategoryInfo.java,v 1.4 2002/12/18 14:25:42 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -29,8 +29,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:05:08 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
+  * @version $Revision: 1.4 $
   */
 
 public class CategoryInfo implements DLP_XMLDTD_Interface {
@@ -61,6 +61,13 @@ public void setCategoryName(String s) {
 }
 void setModifiedFlag(boolean flag) {
 	modifiedFlag = flag;
+}
+
+/** Get DTD String to embed in the XML file from fields in class
+ * @return DTD code String
+ */
+public StringBuffer getDTD() {
+    return getDTD(0, true);
 }
 
 /** Get DTD String to embed in the XML file from fields in class
@@ -107,6 +114,12 @@ public StringBuffer getXML(int indent) {
 	xmlstr.append(getIndent(indent + 1)).append("<modifiedflag>").append(getModifiedFlag()).append("</modifiedflag>\n");
 	
 	return xmlstr;
+}
+
+public StringBuffer getXMLHeader() {
+    StringBuffer xmlstr = getDTD();
+    xmlstr.append("<jSyncManagerCategoryInfo>\n");
+    return xmlstr;
 }
 
 public StringBuffer getXMLTrailer() {
