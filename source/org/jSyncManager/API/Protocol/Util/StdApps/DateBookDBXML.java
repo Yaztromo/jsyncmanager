@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 1.1 2002/12/30 07:37:41 dingodave Exp $
+// $Id: DateBookDBXML.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -244,8 +244,8 @@ public class DateBookDBXML extends DLPRecordXML {
                     }
                 }
                 if (dbentry.hasExceptionList()) {
-                    if (nodeElement.getTagName().equals("repeatStartOfWeek")) {
-                        dbentry.setRepeatStartOfWeek(readByteElement(nodeElement));
+                    if (nodeElement.getTagName().equals("exceptionEntryList")) {
+                        dbentry.setExceptionList(readBooleanElement(nodeElement));
                     }
                     readElement_EntryDate(nodeElement);
                     dbentry.addExceptionEntry(dateelem.getDate());
