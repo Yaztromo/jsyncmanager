@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 1.7 2003/01/15 08:46:24 yaztromo Exp $
+// $Id: JUSBTransport.java,v 1.8 2003/01/22 10:38:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -50,8 +50,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/15 08:46:24 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/22 10:38:45 $.
+ * @version $Revision: 1.8 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener {

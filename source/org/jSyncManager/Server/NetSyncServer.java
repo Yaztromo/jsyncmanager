@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetSyncServer.java,v 1.1.1.1 2002/11/27 17:28:43 yaztromo Exp $
+// $Id: NetSyncServer.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -30,9 +30,9 @@ import java.net.*;
 
 /**
  * Insert the type's description here.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:43 $.
- * @version $Revision: 1.1.1.1 $
+ * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+ * @version $Revision: 1.2 $
  */
 
 public class NetSyncServer extends Thread {
