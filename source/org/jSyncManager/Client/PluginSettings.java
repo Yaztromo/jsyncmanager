@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluginSettings.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: PluginSettings.java,v 1.5 2003/05/29 05:32:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,8 +32,8 @@ import javax.swing.*;
 /** Plugin Settings Panel.
  * Encapsulates all of the settings information for a plugin.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:32:32 $.
+ * @version $Revision: 1.5 $
  */
 
 public class PluginSettings {
@@ -125,8 +125,7 @@ public class PluginSettings {
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = currentRow;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        gridBagConstraints.weightx = 0.5;
 
         label.setBorder(BorderFactory.createEtchedBorder(java.awt.Color.orange, java.awt.Color.black));
         fieldsPanel.add(label, gridBagConstraints);
@@ -136,7 +135,6 @@ public class PluginSettings {
         gridBagConstraints.gridy = currentRow;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
 
         field.setBorder(BorderFactory.createEtchedBorder(java.awt.Color.orange, java.awt.Color.black));
         fieldsPanel.add(field, gridBagConstraints);

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.10 2003/05/29 05:32:32 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.11 2003/06/05 06:31:37 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -31,7 +31,6 @@ import java.util.*;
 import java.io.*;
 import java.awt.event.*;
 
-import org.jSyncManager.Client.Layout.TableLayout;
 import org.jSyncManager.API.Threads.Synchronizer;
 import org.jSyncManager.Transport.*;
 import org.jSyncManager.API.Transport.*;
@@ -42,8 +41,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /** The Connection Panel.
  * This class handles the Connections (Transports) panel.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:32:32 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/05 06:31:37 $.
+ * @version $Revision: 1.11 $
  */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
@@ -91,13 +90,6 @@ public class ConnectionPanel extends AbstractSettingsPanel {
     protected JPanel buildPluginSelectionPanel() {
         java.awt.GridBagConstraints gridBagConstraints;
         JPanel panel = new JPanel();
-//        int border = 10;
-//        double[][] sizes = {
-//            {border, TableLayout.PREFERRED, border, TableLayout.FILL, TableLayout.PREFERRED, 5, TableLayout.PREFERRED, border}, // columns
-//            {border, TableLayout.PREFERRED, border} // rows
-//        };
-//        TableLayout table = new TableLayout(sizes);
-//        panel.setLayout(table);
         panel.setLayout(new GridBagLayout());
         
         connection = new JComboBox();
@@ -131,10 +123,6 @@ public class ConnectionPanel extends AbstractSettingsPanel {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         panel.add(remove, gridBagConstraints);
-        
-//        panel.add(connection, "1, 1");
-//        panel.add(install, "4, 1");
-//        panel.add(remove, "6, 1");
         
         panel.setBackground(Color.white);
         return panel;

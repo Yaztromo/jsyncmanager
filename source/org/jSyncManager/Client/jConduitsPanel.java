@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.10 2003/05/29 05:32:32 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.11 2003/06/05 00:59:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,7 +30,6 @@ import java.util.ResourceBundle;
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.event.*;
 
 import org.jSyncManager.API.Conduit.AbstractConduit;
@@ -41,11 +40,10 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
  * This class handles the jConduits panel.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:32:32 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/05 00:59:03 $.
+ * @version $Revision: 1.11 $
  */
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener {
-   //  protected JTable jConduitJTable;
    protected JList jConduitList;
    protected HashMap isJConduitActive;
    protected ArrayList jConduitNames;
@@ -94,7 +92,6 @@ protected void addPluginSettings(PluginSettings settings) {
    this.pluginSettingsHashMap.put(name, settings);
    this.jConduitNames.add(name);
    this.isJConduitActive.put(name, new Boolean(true));
-   //this.jConduitList.setListData(this.jConduitNames.toArray());
    listModel.addElement(name);
 } // end-method
 
@@ -164,7 +161,6 @@ public void handleActionEvent(ActionEvent ae) {
       AbstractConduit c=(AbstractConduit)((PluginSettings)pluginSettingsHashMap.get(jConduitName)).getAssociation();
             
       // Remove it from the JList
-      //((DefaultListModel)jConduitList.getModel()).removeElement(jConduitName);
       listModel.removeElement(jConduitName);
             
       // Remove it from the HashMap

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.9 2003/06/05 06:31:37 dingodave Exp $
+// $Id: SettingsDialog.java,v 1.10 2003/06/05 07:20:13 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,8 +37,8 @@ import java.util.ResourceBundle;
  * Parent dialog window that manages a tabbed pane with
  * UserPreferences, Connection, and jConduit settings panels.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/05 06:31:37 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/05 07:20:13 $.
+ * @version $Revision: 1.10 $
  */
 
 public class SettingsDialog extends JDialog {
@@ -66,6 +66,7 @@ public class SettingsDialog extends JDialog {
         super(owner);
         java.awt.GridBagConstraints gridBagConstraints;
 
+        this.getContentPane().setLayout(new GridBagLayout());
         this.preferences = preferences;
         
         tabs = new HashMap();
@@ -76,15 +77,14 @@ public class SettingsDialog extends JDialog {
         this.setModal(true);
         this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         this.setTitle(rb.getString("settings_option"));
-        
-        this.getContentPane().setLayout(new GridBagLayout());
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
         this.getContentPane().add(tabbedPane, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -92,7 +92,7 @@ public class SettingsDialog extends JDialog {
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
         this.getContentPane().add(buttonPanel, gridBagConstraints);
     } // end-constructor
     
@@ -113,9 +113,9 @@ public class SettingsDialog extends JDialog {
         // Add code here to select the proper connection and jconduit based on the user's preferences
         /*************************************************************************************/
         
-        tabs.put(CONNECTIONS_TAB, new JScrollPane(connections));
-        tabs.put(JCONDUITS_TAB, new JScrollPane(jconduits));
-        tabs.put(PREFERENCES_TAB, new JScrollPane(preferencesPanel));
+        tabs.put(CONNECTIONS_TAB, connections);
+        tabs.put(JCONDUITS_TAB, jconduits);
+        tabs.put(PREFERENCES_TAB, preferencesPanel);
         
         JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.addTab(CONNECTIONS_TAB, (JComponent)tabs.get(CONNECTIONS_TAB));
@@ -150,29 +150,27 @@ public class SettingsDialog extends JDialog {
         });
         
         JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new GridBagLayout());
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
+        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
         buttonPanel.add(ok, gridBagConstraints);
         
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
+        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
         buttonPanel.add(cancel, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        buttonPanel.add(help);
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
+        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
+        buttonPanel.add(help, gridBagConstraints);
         buttonPanel.setOpaque(false);
         
         return buttonPanel;
