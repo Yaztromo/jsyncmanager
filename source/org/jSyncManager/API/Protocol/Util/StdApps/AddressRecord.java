@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.1.1.1 2002/11/27 17:28:14 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.2 2002/12/12 12:54:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:14 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:09 $.
+  * @version $Revision: 1.2 $
   */
 
 public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -433,6 +433,12 @@ private void parseFields() {
 
 	// The first 4 bytes define the phone entries order list
 	i+=1;						// Skip the first byte
+	
+	if (data.length <= 1)
+	{
+		return;
+	}
+	
 	displayForList=(byte)((data[i]&0xF0)/0x10);
 
 	phoneFieldOrders[4]=data[i++]&0x0F;
@@ -902,10 +908,10 @@ public String getDTD(int indent, boolean needHeader) {
 	
 	//Set up the DTD code embedded in the XML output
 	if (needHeader) {
-		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+		xmlstr = "<!DOCTYPE jSyncManagerAddressRecord [\n";
 	}
 	
-	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerjSyncManagerAddressRecord";
 	xmlstr += " (jSyncManagerDLPRecord, name, title, company, address, phonefieldtitle*, phone*, customfield*,displayforlist)>\n";
 
 	xmlstr += super.getDTD(indent, false);
@@ -938,12 +944,30 @@ public String getDTD(int indent, boolean needHeader) {
  * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
+public String getXML() {
+	String xmlstr = new String();
+	
+//	xmlstr += getDTD(0, true);
+	xmlstr += getXML(0);
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
 public String getXML(int indent) {
 	String xmlstr = new String();
 	
-	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	if (getRecordSize() <= 1)
+	{
+		return xmlstr;
+	}
+	xmlstr += getIndent(indent) + "<jSyncManagerAddressRecord>\n";
 	
-	xmlstr += super.getXML(indent);
+	xmlstr += super.getXML(indent + 1);
 
 	if (getSurname() != null || getGivenName() != null) {
 		xmlstr += getIndent(indent + 1) + "<name>\n";
@@ -970,9 +994,9 @@ public String getXML(int indent) {
 		if (getProvince() != null)
 			xmlstr += getIndent(indent + 2) + "<province>" + getProvince() + "</province>\n";
 		if (getPostalCode() != null)
-			xmlstr += getIndent(indent + 1) + "<postalcode>" + getPostalCode() + "</postalcode>\n";
+			xmlstr += getIndent(indent + 2) + "<postalcode>" + getPostalCode() + "</postalcode>\n";
 		if (getCountry() != null)
-			xmlstr += getIndent(indent + 1) + "<country>" + getCountry() + "</country>\n";
+			xmlstr += getIndent(indent + 2) + "<country>" + getCountry() + "</country>\n";
 		xmlstr += getIndent(indent + 1) + "</address>\n";
 	}
 	for(int i=0;i<MAX_PHONES;i++) {
@@ -988,6 +1012,7 @@ public String getXML(int indent) {
 	xmlstr += getIndent(indent + 1) + "<note>" + getNote() + "</note>\n";
 	xmlstr += getIndent(indent + 1) + "<displayforlist>" + getDisplayForList() + "</displayforlist>\n";
 	
+	xmlstr += getIndent(indent) + "</jSyncManagerAddressRecord>\n";
 	return xmlstr;
 }
 }
