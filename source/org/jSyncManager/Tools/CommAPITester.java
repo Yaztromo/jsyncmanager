@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: CommAPITester.java,v 1.1 2003/09/03 02:05:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,12 +38,19 @@ import javax.comm.*;
   * This class can be run to ensure that the Java Comm API is correctly installed on a users system.
   * This information may prove valuable when a user asks for Comm API related tech support.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/03 02:05:27 $.
+  * @version $Revision: 1.1 $
   */
 
 public class CommAPITester {
-   static int[] G1={0, 1};
+   /** An array containing the Gray Code Gn for n=1.                 */
+   public static final int[] G1={0, 1};
+
+   /** The name of the log file to write throwable information to.   */
+   public static String LOG_FILE_NAME = "jsyncman_commapitest_exception.log";
+
+   /** The number of times to run the local loopback tests.          */
+   public static int LOOPBACK_ITERATIONS = 5;   
 
 // --------------------------------------------------------------------------
 
@@ -65,6 +72,9 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Retreives a list of port names reported by the Java Comm API.
+     * @return a Vector object containing Strings representing the names of known ports on this system.
+     */
    static Vector getPortNames() {
       Vector v = new Vector();
       Enumeration enumeration = null;
@@ -81,6 +91,11 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Tests to see if the port list is empty.
+     * If the Java Comm API initializes but reports no ports, there may be a system configuration 
+     * problem.
+     * @return <b>true</b> if the port list is empty, <b>false</b> otherwise.
+     */
    static boolean isPortListEmpty() {
       Vector v=getPortNames();
       if (v.size()==0) {
@@ -92,6 +107,12 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Tests to see if the specified port name exists on the system.
+     * This is a case-sensitive test to check and see wether or not the
+     * user-provided port names exists on this system.
+     * @param portName the name of the port to verify.
+     * @return <b>true</b> if this port exists according to the Java Comm API, <b>false</b> otherwise.
+     */
    static boolean testIfPortExists(String portName) {
       Vector v=getPortNames();
 
@@ -104,6 +125,11 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Creates a serial port object based on the specified port name and serial speed.
+     * @param portName the name of the port to bind to.
+     * @param serialSpeed the speed to initialize the port to.
+     * @return a SerialPort object of the initialized port, or null if the port can't be initialized.
+     */
    static SerialPort createSerialPort(String portName, int serialSpeed) {
       CommPortIdentifier port=null;
       SerialPort ret=null;
@@ -122,6 +148,13 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Run the linear ascending byte test against the supplied serial port.
+     * The linear ascending bytes test repeatedly tests the port by sending it bytes 
+     * of sucessively increasing values of k, where k(0)=0, and k(n)=k(n-1)+1.
+     * After each byte is written, a byte is read to check and see that it matches the transmitted byte.
+     * @param s the SerialPort object to test against.
+     * @return <b>true</b> if the test passes, <b>false</b> otherwise.
+     */
    static boolean testLinearAscendingBytes(SerialPort s) {
       InputStream in;
       OutputStream out;
@@ -135,9 +168,11 @@ public class CommAPITester {
       } /* endcatch */
 
       try {
-         for (int i=0;i<256;i++) {
-            out.write(i);
-            if (i!=in.read()) return false;
+         for (int j=0;j<LOOPBACK_ITERATIONS;j++) {
+            for (int i=0;i<256;i++) {
+               out.write(i);
+               if (i!=in.read()) return false;
+            } /* endfor */
          } /* endfor */
          return true;
       } /* endtry */
@@ -149,6 +184,13 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Run the linear descending byte test against the supplied serial port.
+     * The linear descending bytes test repeatedly tests the port by sending it bytes 
+     * of sucessively decreasing values of k, where k(0)=255, and k(n)=k(n-1)-1.
+     * After each byte is written, a byte is read to check and see that it matches the transmitted byte.
+     * @param s the SerialPort object to test against.
+     * @return <b>true</b> if the test passes, <b>false</b> otherwise.
+     */
    static boolean testLinearDescendingBytes(SerialPort s) {
       InputStream in;
       OutputStream out;
@@ -162,9 +204,11 @@ public class CommAPITester {
       } /* endcatch */
 
       try {
-         for (int i=255;i>=0;--i) {
-            out.write(i);
-            if (i!=in.read()) return false;
+         for (int j=0;j<LOOPBACK_ITERATIONS;j++) {
+            for (int i=255;i>=0;--i) {
+               out.write(i);
+               if (i!=in.read()) return false;
+            } /* endfor */
          } /* endfor */
          return true;
       } /* endtry */
@@ -176,6 +220,14 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Run the butterfly byte test against the supplied serial port.
+     * The linear ascending bytes test repeatedly tests the port by sending it bytes 
+     * of sucessively increasing values of k, where k(0)=0, and k(n)=k(n-1)+1, interleaved
+     * by sucessively decreasing values of m, where m(1)=255, and m(n)=m(n-1)-1.
+     * After each byte is written, a byte is read to check and see that it matches the transmitted byte.
+     * @param s the SerialPort object to test against.
+     * @return <b>true</b> if the test passes, <b>false</b> otherwise.
+     */
    static boolean testButterflyBytes(SerialPort s) {
       InputStream in;
       OutputStream out;
@@ -188,28 +240,42 @@ public class CommAPITester {
          return false;
       } /* endcatch */
 
-      int low=127;
-      int high=128;
+      int low;
+      int high;
 
       try {
-         while (high<256) {
-            out.write(low);
-            if (low!=in.read()) return false;
-            out.write(high);
-            if (high!=in.read()) return false;
-            --low;
-            high++;
-         } /* endwhile */
+         for (int j=0;j<LOOPBACK_ITERATIONS;j++) {
+            high=255;
+            low=0;
+            while (low<256) {
+               out.write(low);
+               if (low!=in.read()) return false;
+               out.write(high);
+               if (high!=in.read()) return false;
+               low++;
+               --high;
+            } /* endwhile */
+         } /* endfor */
          return true;
       } /* endtry */
       catch (Throwable t) {
          t.printStackTrace(getExceptionWriter());
+         t.printStackTrace(System.err);
          return false;
       } /* endcatch */
    } // end-static-method
 
 // --------------------------------------------------------------------------
 
+   /** Generates the Gray Code for a byte set comprising of n bits.
+     * This method works recursively to generate a Gray Code for an n-bit set.
+     * It works by computing the Gray Code for the set n-1, and then generates n by 
+     * prepending a 0 bit to the front of each result from n-1, followed by prepending a 1 bit
+     * to the reflection of n-1 (ie:  n-1 in reverse order).
+     * @see G1
+     * @param n the number of bits to generate a Gray Code for.
+     * @return an array of int containing the Gray Code for n bits.
+     */
    static int[] generateGrayCode(int n) {
       if (n==1) return G1;
       int[] Gprev=generateGrayCode(n-1);
@@ -226,6 +292,14 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Run the Gray Code byte test against the supplied serial port.
+     * The Gray Code byte test will test I/O using all 256 possible bytes in Gray Code order.
+     * The Gray Code defines that each subsequent byte differs from the previous byte by
+     * only a single bit.
+     * After each byte is written, a byte is read to check and see that it matches the transmitted byte.
+     * @param s the SerialPort object to test against.
+     * @return <b>true</b> if the test passes, <b>false</b> otherwise.
+     */
    static boolean testGrayCodeBytes(SerialPort s) {
       int[] data=generateGrayCode(8);
 
@@ -241,9 +315,11 @@ public class CommAPITester {
       } /* endcatch */
 
       try {
-         for (int i=0;i<256;i++) {
-            out.write(data[i]);
-            if (data[i]!=in.read()) return false;
+         for (int j=0;j<LOOPBACK_ITERATIONS;j++) {
+            for (int i=0;i<256;i++) {
+               out.write(data[i]);
+               if (data[i]!=in.read()) return false;
+            } /* endfor */
          } /* endfor */
          return true;
       } /* endtry */
@@ -255,6 +331,15 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Tests a basic handheld synchronization.
+     * This test will initialize the jSyncManager Serial Protocol Stack, and will
+     * perform a very basic synchroniation that consists of a handshake, connection,
+     * followed immediately by a disconnection.  No actual data is read or written,
+     * this is simply a connectivity test.
+     * @param portName the name of the serial port to bind the protocol stack to.
+     * @param serialSpeed the serial speed to use for synchronization.
+     * @return <b>true</b> if the test passes, <b>false</b> otherwise.
+     */
    static boolean testBasicSync(String portName, int serialSpeed) {
       Properties p=new Properties();
       p.setProperty("jsyncman.server.port.0", portName);
@@ -277,9 +362,13 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
+   /** Creates a PrintWriter for use in dumping a throwable stack trace to the log file.
+     * @see LOG_FILE_NAME
+     * @return a PrintWriter instance that will write to the specified log file.
+     */
    private static PrintWriter getExceptionWriter() {
       try {
-         FileWriter fw=new FileWriter("jsyncman_commapitest_exception.log");
+         FileWriter fw=new FileWriter(LOG_FILE_NAME);
          return new PrintWriter(fw);
       } /* endtry */
       catch (Exception e) {
@@ -291,7 +380,20 @@ public class CommAPITester {
 
 // --------------------------------------------------------------------------
 
-
+   /** Runs the console version of the Comm API Port Tests.
+     * This executable method supports the following exit codes:
+     * <UL>
+     * <LI> 0 - Tests completed successfully.
+     * <LI> 1 - Java Comm API classes could not be found.
+     * <LI> 2 - No serial ports detected.
+     * <LI> 3 - User-specified serial port not found.
+     * <LI> 4 - Error initializing the specified serial port.
+     * <LI> 5 - One or more local loopback tests have failed.
+     * <LI> 6 - Handheld failed to synchronize.
+     * <LI> 99 - A user input error has occurred.
+     * </UL> 
+     * @param args this executable method ignores all input parameters.
+     */
    public static final void main(String args[]) {
       System.out.println("\njSyncManager Java Comm API Test Tool.");
       System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
