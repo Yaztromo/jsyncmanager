@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vOrg.java,v 1.2 2004/07/26 23:30:41 yaztromo Exp $
+// $Id: vOrg.java,v 1.3 2004/08/07 05:57:56 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -45,9 +45,8 @@ public class vOrg extends vProperty {
       super();
    }
    
-   public vOrg(vFoldedFile file, Integer tmplineno) throws ParseException, IOException {
-		setLineno(tmplineno.intValue());
-      parse(file, getLineno());
+   public vOrg(vFoldedFile file) throws ParseException, IOException {
+		parse(file);
    }
    
    public vOrg(vOrg newname) throws ParseException {
@@ -59,8 +58,8 @@ public class vOrg extends vProperty {
       setRecord(rec);
    }
 
-   protected void parse(vFoldedFile file, int tmplineno) throws ParseException {
-      super.parse(file, tmplineno);
+   protected void parse(vFoldedFile file) throws ParseException {
+      super.parse(file);
       String parts[] = ((String)getValue()).split(";");
 
       org = parts[0];

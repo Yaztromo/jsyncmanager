@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vFoldedFile.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vFoldedFile.java,v 1.2 2004/08/09 04:52:49 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -37,6 +37,7 @@ import java.util.*;
  * @author  dingodave
  */
 public class vFoldedFile extends java.util.LinkedList {
+   int lineno = 0;
    
 // ==========================================================================
    
@@ -54,7 +55,7 @@ public class vFoldedFile extends java.util.LinkedList {
       String line = null;
       try {
          line = readNextLine(reader);
-         while (line != null) {
+         while (line != null && !line.startsWith("null")) {
             add(line);
             line = readNextLine(reader);
          }
@@ -143,8 +144,41 @@ public class vFoldedFile extends java.util.LinkedList {
    
 // --------------------------------------------------------------------------
    
-   public String getLine(int lineno) {
-      return (String)this.get(lineno);
+   public String getLine() throws EOFException {
+      String tmpstr = null;
+      if (getLineno() < this.size()) {
+         tmpstr = (String)this.get(getLineno());
+      }
+      return tmpstr;
+   } // end-method
+   
+// --------------------------------------------------------------------------
+   /**
+    * Getter for property lineno.
+    * @return Value of property lineno.
+    */
+   public int getLineno() {
+      return lineno;
+   } // end-method
+   
+// --------------------------------------------------------------------------
+   /**
+    * Setter for property lineno.
+    * @param lineno New value of property lineno.
+    */
+   public void setLineno(int lineno) {
+      this.lineno = lineno;
+   } // end-method
+   
+// --------------------------------------------------------------------------
+   /**
+    * Increment property lineno by one (1).
+    */
+   public void incrementLineno() throws EOFException {
+      this.lineno = lineno + 1;
+      if (getLineno() > this.size()) {
+         throw(new java.io.EOFException());
+      }
    } // end-method
    
 // ==========================================================================
@@ -163,8 +197,7 @@ public class vFoldedFile extends java.util.LinkedList {
       catch (IOException exc) {
          exc.printStackTrace(System.err);
       }
-   } // end-method
+   }
    
 // ==========================================================================
-
 }

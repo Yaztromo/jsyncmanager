@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: PropertyList.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -79,5 +79,34 @@ public class PropertyList extends java.util.Vector {
       }
       
       return result;
+   }
+   
+   /** Gets first property in list with <code>String key</code>.
+    * @param key String key value to be searched for.
+    * @return vProperty Property with associated key name.
+    */
+   public vProperty getProperty(String key) {
+      vProperty prop = null;
+      
+      for (int i = 0; i < size(); i++) {
+         if (((vProperty)elementAt(i)).getName().equals(key)) {
+            prop = (vProperty)elementAt(i);
+            break;
+         }
+      }
+      
+      return prop;
+   }
+   
+   public PropertyList getProperties(String key) {
+      PropertyList list = new PropertyList();
+      
+      for (int i = 0; i < size(); i++) {
+         if (((vProperty)elementAt(i)).getName().equals(key)) {
+            list.add((vProperty)elementAt(i));
+         }
+      }
+      
+      return list;
    }
 }

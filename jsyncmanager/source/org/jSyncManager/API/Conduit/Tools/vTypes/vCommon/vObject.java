@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.4 2004/08/09 04:52:49 dingodave Exp $
+// $Id: vObject.java,v 1.5 2004/09/03 03:52:51 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  *
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/09 04:52:49 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 03:52:51 $.
+ * @version $Revision: 1.5 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */
@@ -66,8 +66,6 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
    protected PropertyList properties = null;
    
-   private int lineno = -1;
-   
    private String group = null;
    
    // ==========================================================================
@@ -85,93 +83,93 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
    // --------------------------------------------------------------------------
    
-   public vObject(vFoldedFile file, Integer tmplineno) throws ParseException, IOException {
+   public vObject(vFoldedFile file) throws ParseException, IOException {
       this();
-      setLineno(tmplineno.intValue());
-      parse(file, getLineno());
+      parse(file);
    } //end-constructor
    
    // ==========================================================================
    
-   protected void parse(vFoldedFile file, int tmplineno) throws ParseException {
+   protected void parse(vFoldedFile file) throws ParseException {
       String line = null;
       Vector objlines = null;
-      
-      setLineno(tmplineno);
-      line = (String)file.get(getLineno());
-      
-      while (this.lineno < file.size()) {
-         if (line.startsWith(BEGIN)) {
-            if (isStarted()) {
-               vProperty tmpobj = new vProperty(file, new Integer(getLineno()));
-               break;
-            }
-            else {
-               setStarted(true);
-               setName(line.substring(line.indexOf(":") + 1));
-               setLineno(getLineno() + 1);
-            }
-         }
-         else {
-            if (line.startsWith(END)) {
-               setLineno(getLineno() + 1);
-               break;
-            }
-            else {
-               vObject tmpobj = getVObjectClass(file, lineno);
-               if (tmpobj == null) {
-                  getProperties().add(new vProperty(file, new Integer(lineno)));
-                  setLineno(lineno + 1);
+
+      try {
+         line = (String)file.getLine();
+
+         while (line != null) {
+            if (line.startsWith(BEGIN)) {
+               if (isStarted()) {
+                  vProperty tmpobj = new vProperty(file);
+                  file.incrementLineno();
                }
                else {
-                  getProperties().add(tmpobj);
-                  setLineno(tmpobj.getLineno());
+                  setStarted(true);
+                  setName(line.substring(line.indexOf(":") + 1));
+                  file.incrementLineno();
                }
             }
+            else {
+               if (line.startsWith(END)) {
+                  file.incrementLineno();
+                  break;
+               }
+               else {
+                  vObject tmpobj = getVObjectClass(file);
+                  if (tmpobj == null) {
+                     getProperties().add(new vProperty(file));
+                     file.incrementLineno();
+                  }
+                  else {
+                     getProperties().add(tmpobj);
+                  }
+               }
+            }
+
+            line = file.getLine();
          }
-         
-         line = (String)file.get(getLineno());
       }
-      if (!checkMandatory()) {
-         throw(new ParseException("Mandatory properties not found", 0));
+      catch (java.io.EOFException exc) {
+         //Do nothing
       }
-      if (!checkExclusive()) {
-         throw(new ParseException("Mutually exclusive properties found", 0));
-      }
+      checkMandatory();
    } // end-method
    
    // --------------------------------------------------------------------------
    
-   public vObject getVObjectClass(vFoldedFile file, int lineno) throws java.text.ParseException {
+   public vObject getVObjectClass(vFoldedFile file) throws java.text.ParseException {
       vObject obj = null;
       String tmpstr = null;
       
       try {
-         Class params[] = {Class.forName("org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile"), Class.forName("java.lang.Integer")};
-         Object paramobjs[] = {file, new Integer(lineno)};
+         Class params[] = {Class.forName("org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile")};
+         Object paramobjs[] = {file};
          
-         String tmpname = parseName(file.getLine(lineno));
+         String tmpname = parseName(file.getLine());
          if (tmpname != null) {
-            tmpstr = this.resources.get(tmpname.toUpperCase(), "VOBJECT." + tmpname.toUpperCase());
+            tmpstr = this.getResources().get("VOBJECT.", tmpname.toUpperCase());
             if (tmpstr != null) {
                obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
             }
          }
       }
+      catch (java.io.EOFException exc) {
+         // do nothing
+      }
       catch (java.lang.ClassNotFoundException exc) {
          throw(new java.text.ParseException("Invalid object:\nNo such class found (" + tmpstr + "):\n" + exc.getMessage(), 0));
       }
       catch (java.lang.NoSuchMethodException exc) {
-         throw(new java.text.ParseException("Invalid object:\nNo such constructor found (" + exc.getMessage(), 0));
+         throw(new java.text.ParseException("Invalid object:\nNo such constructor found (" + exc.getMessage() + ")", 0));
       }
       catch (java.lang.InstantiationException exc) {
-         throw(new java.text.ParseException("Invalid object: Instantiation Exception (" + tmpstr + ":\n" + exc.getMessage(), 0));
+         throw(new java.text.ParseException("Invalid object: Instantiation Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
       }
       catch (java.lang.IllegalAccessException exc) {
-         throw(new java.text.ParseException("Invalid object: Illegal Access (" + tmpstr + ":\n" + exc.getMessage(), 0));
+         throw(new java.text.ParseException("Invalid object: Illegal Access (" + tmpstr + "):\n" + exc.getMessage(), 0));
       }
       catch (java.lang.reflect.InvocationTargetException exc) {
-         throw(new java.text.ParseException("Invalid invocation of " + tmpstr, 0));
+         throw(new java.text.ParseException("Invalid invocation of " + tmpstr + "):\n", 0));
       }
       
       return obj;
@@ -220,141 +218,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
    // --------------------------------------------------------------------------
    
-   protected boolean checkMandatory() {
-      boolean result = true;
-      
-      HashMap res = getResources().getAll(getName().toUpperCase() + ".MANDATORY");
-      if  (res != null && res.size() > 0) {
-         Iterator iter = res.entrySet().iterator();
-         while (iter.hasNext()) {
-            Map.Entry entry = (Map.Entry)iter.next();
-            String tmpname = (String)entry.getValue();
-            boolean found = false;
-            
-            for (int i = 0; !found && i < this.getProperties().size(); i++) {
-               vObject tmpobj = (vObject)getProperties().elementAt(i);
-               // If comma-separated, at least ONE of the list must be present, but more than one
-               // of the list MAY be present
-               if (tmpname.indexOf(",") != -1) {
-                  String names[] = tmpname.split(",");
-                  for (int nameindex = 0; !found && nameindex < names.length; nameindex++) {
-                     found = names[nameindex].equals(tmpobj.getName());
-                  }
-               }
-               else {
-                  if (tmpname.indexOf("|") != -1) {
-                     // If "pipe"-separated, ONLY ONE of the list may be present.
-                     String names[] = tmpname.split("|");
-                     if (!found && names.length > 1) {
-                        boolean found2 = false;
-                        for (int nameindex = 0; nameindex < names.length; nameindex++) {
-                           if (names[nameindex].equals(tmpobj.getName())) {
-                              // If already found, this is an error...
-                              if (found2) {
-                                 found = false;
-                                 break;
-                              }
-                              else {
-                                 found = true;
-                              }
-                           }
-                        }
-                     }
-                  }
-                  else {
-                     if (tmpname.equals(tmpobj.getName())) {
-                        found = true;
-                     }
-                  }
-               }
-            }
-            if (!found) {
-               result = false;
-               break;
-            }
-         }
-      }
-      
-      return result;
-   }
-   
-   // --------------------------------------------------------------------------
-   
-   protected boolean checkInclusiveMandatory() {
-      boolean result = false;
-      
-      HashMap res = getResources().getAll(getName().toUpperCase() + ".MANDATORY");
-      if  (res != null && res.size() > 0) {
-         Iterator iter = res.entrySet().iterator();
-         while (iter.hasNext()) {
-            Map.Entry entry = (Map.Entry)iter.next();
-            String tmpname = (String)res.get((String)entry.getValue());
-            boolean found = false;
-            for (int i = 0; !found && i < this.getProperties().size(); i++) {
-               vObject tmpobj = ((vObject)getProperties().elementAt(i));
-               found = tmpobj.getName().equals(tmpname);
-
-               // If plus-separated, if at least ONE of the list is found, then ALL 
-               // elements must be found.
-               if (found && tmpname.indexOf("+") != -1) {
-                  // If "pipe"-separated, ONLY ONE of the list may be present.
-                  String names[] = tmpname.split("+");
-                  if (names.length > 1) {
-                     boolean found2 = false;
-                     for (int nameindex = 0; nameindex < names.length; nameindex++) {
-                        if (names[nameindex].equals(tmpobj.getName())) {
-                           found2 = true;
-                           break;
-                        }
-                     }
-                     if (!found2) {
-                        result = false;
-                        break;
-                     }
-                  }
-               }
-            }
-         }
-      }
-      
-      return result;
-   }
-   
-   // --------------------------------------------------------------------------
-   
-   protected boolean checkExclusive() {
-      boolean result = false;
-      
-      HashMap res = getResources().getAll(getName().toUpperCase() + ".EXCLUSIVE");
-      if  (res != null && res.size() > 0) {
-         Iterator iter = res.entrySet().iterator();
-         while (iter.hasNext()) {
-            Map.Entry entry = (Map.Entry)iter.next();
-            String tmpname = (String)res.get((String)entry.getValue());
-            boolean found = false;
-            
-            for (int i = 0; !found && i < this.getProperties().size(); i++) {
-               found = ((vObject)getProperties().elementAt(i)).getName().equals(tmpname);
-            }
-            if (found) {
-               // if an exclusive property has not been found (result == false)
-               // set result == true and keep scanning
-               if (!result) {
-                  result = true;
-               }
-               // If an exclusive property has already been found, this is an error
-               else {
-                  result = false;
-                  break;
-               }
-            }
-         }
-      }
-      else {
-         result = true;
-      }
-      
-      return result;
+   protected void checkMandatory() throws ParseException {
    }
    
    // --------------------------------------------------------------------------
@@ -364,8 +228,8 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       
       java.util.Enumeration iter = getProperties().elements();
       while (iter.hasMoreElements()) {
-         java.lang.Object tmpobj = iter.nextElement();
-         tmpstr += ((vObject)tmpobj).format() + CRLF;
+         vProperty tmpobj = (vProperty)iter.nextElement();
+         tmpstr += tmpobj.format() + CRLF;
       }
       tmpstr += END + ":" + getName().toUpperCase();
       
@@ -380,6 +244,9 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
     */
    public String toString() {
       String tmpstr = new String();
+      
+      tmpstr += getName();
+      tmpstr += CRLF;
       
       java.util.Enumeration iter = getProperties().elements();
       while (iter.hasMoreElements()) {
@@ -449,6 +316,9 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
     * @return Value of property properties.
     */
    public PropertyList getProperties() {
+      if (properties == null) {
+         properties = new PropertyList();
+      }
       return properties;
    } // end-method
    
@@ -520,27 +390,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       this.resources = resources;
    } // end-method
    
-   // --------------------------------------------------------------------------
-   
-   /**
-    * Getter for property lineno.
-    * @return Value of property lineno.
-    */
-   public int getLineno() {
-      return lineno;
-   } // end-method
-   
-   // --------------------------------------------------------------------------
-   
-   /**
-    * Setter for property lineno.
-    * @param lineno New value of property lineno.
-    */
-   protected void setLineno(int lineno) {
-      this.lineno = lineno;
-   }
-   
-   /**
+  /**
     * Getter for property group.
     * @return Value of property group.
     */

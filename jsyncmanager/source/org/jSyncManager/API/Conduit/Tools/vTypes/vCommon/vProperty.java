@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.5 2004/08/10 09:59:57 yaztromo Exp $
+// $Id: vProperty.java,v 1.6 2004/08/11 22:08:59 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -37,8 +37,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 09:59:57 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/11 22:08:59 $.
+ * @version $Revision: 1.6 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -73,9 +73,9 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vProperty(vFoldedFile file, Integer lineno) throws java.text.ParseException {
+   public vProperty(vFoldedFile file) throws java.text.ParseException {
       this();
-      parse(file, lineno.intValue());
+      parse(file);
    } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -86,32 +86,73 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   protected void parse(vFoldedFile file, int tmplineno) throws java.text.ParseException {
-      String tmpline = file.getLine(tmplineno);
+   protected void parse(vFoldedFile file) throws java.text.ParseException {
+      try {
+         String tmpline = file.getLine();
 
-      setName(parseName(tmpline));
-      if (tmpline.indexOf(";") >= 0 && tmpline.indexOf(";") < tmpline.indexOf(":")) {
-         tmpline = tmpline.substring(tmpline.indexOf(";") + 1);
-         parseParams(tmpline.substring(0, tmpline.indexOf(":")));
-         setValue(tmpline.substring(tmpline.indexOf(":") + 1));
+         setName(parseName(tmpline));
+         if (tmpline.indexOf(";") >= 0 && tmpline.indexOf(";") < tmpline.indexOf(":")) {
+            tmpline = tmpline.substring(tmpline.indexOf(";") + 1);
+            setValue(tmpline.substring(tmpline.indexOf(":") + 1));
+            parseParams(tmpline.substring(0, tmpline.indexOf(":")));
+         }
+         else {
+            setValue(tmpline.substring(tmpline.indexOf(":") + 1));
+         }
       }
-      else {
-         setValue(tmpline.substring(tmpline.indexOf(":") + 1));
+      catch (java.io.EOFException exc) {
+         // do nothing
       }
-      this.setLineno(tmplineno + 1);
    } //end-method
    
 // --------------------------------------------------------------------------
     
-   private void parseParams(String paramstr) {
+   private void parseParams(String paramstr) throws ParseException {
       if (paramstr != null) {
          String paramstrs[] = paramstr.split(";");
          
          for (int i = 0; i < paramstrs.length; i++) {
-            if (paramstrs[i].indexOf("=") >= 0) {
-               String paramName = paramstrs[i].substring(0, paramstrs[i].indexOf("="));
-               String paramValue = paramstrs[i].substring(paramstrs[i].indexOf("=") + 1);
-               getParams().put(paramName, paramValue);
+            String paramtmp = paramstrs[i];
+            if (paramtmp.indexOf("=") >= 0) {
+               String paramName = paramtmp.substring(0, paramtmp.indexOf("="));
+               String paramValue = paramtmp.substring(paramtmp.indexOf("=") + 1);
+               if (paramName.equals("VALUE")) {
+                  String tmpstr = this.getResources().get("VOBJECT", paramValue.toUpperCase());
+                  if (tmpstr != null) {
+                     if ((paramValue.toUpperCase().equals("DATE") ||
+                        paramValue.toUpperCase().equals("DATE-TIME") ||
+                        paramValue.toUpperCase().equals("PERIOD")) &&
+                        ((String)getValue()).indexOf(",") >= 0) {
+                           tmpstr = this.getResources().get("VOBJECT", "DATESET");
+                     }
+                     try {
+                        Class tmpclass = Class.forName("java.lang.String");
+                        Class params[] = {tmpclass};
+                        Object paramobjs[] = {(String)this.getValue()};
+                        java.lang.reflect.Constructor construct = Class.forName(tmpstr).getConstructor(params);
+                        vObject obj = (vObject)construct.newInstance(paramobjs);
+                        setValue(obj);
+                     }
+                     catch (ClassNotFoundException exc) {
+                        throw(new ParseException("Invalid parameter: Class Not Found Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                     }
+                     catch (java.lang.NoSuchMethodException exc) {
+                        throw(new ParseException("Invalid parameter: No Such Method Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                     }
+                     catch (java.lang.InstantiationException exc) {
+                        throw(new java.text.ParseException("Invalid parameter: Instantiation Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                     }
+                     catch (java.lang.IllegalAccessException exc) {
+                        throw(new java.text.ParseException("Invalid parameter: Illegal Access (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                     }
+                     catch (java.lang.reflect.InvocationTargetException exc) {
+                        throw(new java.text.ParseException("Invalid parameter invocation of " + tmpstr, 0));
+                     }
+                  }
+               }
+               else {
+                  getParams().put(paramName, paramValue);
+               }
             }
             else {
                getParams().put(paramstrs[i], "");
@@ -136,10 +177,17 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
          java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
          tmpstr.append(";");tmpstr.append(entry.getKey());
          if (entry.getValue() != null && ((String)entry.getValue()).length() > 0) {
-            tmpstr.append("=");tmpstr.append(entry.getValue());
+            tmpstr.append("=");
+            tmpstr.append(entry.getValue());
          }
       }
-      tmpstr.append(":");tmpstr.append(getValue().toString());
+      tmpstr.append(":");
+      if (getValue() instanceof java.lang.String) {
+         tmpstr.append(getValue());
+      }
+      else {
+         tmpstr.append(((vObject)getValue()).format());
+      }
       
       // According to RFC2445, lines should not be more than 75 "octets" long
       int count = 0;
@@ -164,11 +212,9 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
       String tmpstr = new String();
       boolean params = false;
 
-      if (getResources().get("NAME." + getName().toUpperCase()) == null) {
+//      if (getResources().get("NAME." + getName().toUpperCase()) == null) {
+      if (getName() != null) {
          tmpstr += getName();
-      }
-      else {
-         tmpstr += getResources().get("NAME." + getName().toUpperCase());
       }
       if (getGroup() != null) {
          tmpstr += " (Group: " + getGroup() + ")";

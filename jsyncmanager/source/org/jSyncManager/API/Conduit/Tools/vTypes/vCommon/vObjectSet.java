@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObjectSet.java,v 1.3 2004/08/07 05:59:25 dingodave Exp $
+// $Id: vObjectSet.java,v 1.4 2004/08/09 04:52:49 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -46,56 +46,55 @@ public class vObjectSet extends LinkedList {
    /** Creates a new instance of vObjectSet */
    public vObjectSet(String filepath) throws java.text.ParseException, IOException {
       vFoldedFile file = new vFoldedFile(filepath);
-      int lineno = 0;
-      parse(file, lineno);
+      parse(file);
    }
    
 // ==========================================================================
    
-   protected void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
-      String line = (String)file.get(lineno);
-      
-      line = (String)file.get(lineno);
-      while (lineno < file.size() && line != null) {
-         if (line.startsWith(vObject.BEGIN + ":")) {
-//            System.err.println(lineno + ": " + line);
-            vObject obj = getVObjectClass(file, lineno);
-            lineno = obj.getLineno();
-            this.add(obj);
-         }
-         else {
-            if (line.startsWith(vObject.END + ":")) {
-//               System.err.println(lineno + line);
-               throw new java.text.ParseException("Invalid END line outside of vObject in vObjectSet", 0);
+   protected void parse(vFoldedFile file) throws java.text.ParseException {
+      try {
+         String line = (String)file.getLine();
+
+         while (line != null) {
+            if (line.startsWith(vObject.BEGIN + ":")) {
+   //            System.err.println(lineno + ": " + line);
+               vObject obj = getVObjectClass(file);
+               this.add(obj);
             }
             else {
-               if (line.length() > 0) {
-//                  System.err.println(lineno + line);
-                  throw new java.text.ParseException("Invalid line outside of vObject in vObjectSet", 0);
+               if (line.startsWith(vObject.END + ":")) {
+   //               System.err.println(lineno + line);
+//                  throw new java.text.ParseException("Invalid END line outside of vObject in vObjectSet", 0);
+                  break;
+               }
+               else {
+                  if (line.length() > 0) {
+   //                  System.err.println(lineno + line);
+                     throw new java.text.ParseException("Invalid line outside of vObject in vObjectSet", 0);
+                  }
                }
             }
+
+            line = (String)file.getLine();
          }
-         
-         if (lineno < file.size() - 1) {
-            line = (String)file.get(lineno);
-         }
-         else {
-            break;
-         }
+      }
+      catch (EOFException exc) {
+         //Do nothing
       }
    }
     
 // --------------------------------------------------------------------------
    
-   public vObject getVObjectClass(vFoldedFile file, int lineno) throws java.text.ParseException {
+   public vObject getVObjectClass(vFoldedFile file) throws java.text.ParseException {
       vObject obj = null;
       String tmpstr = null;
       
       try {
-         Class params[] = {Class.forName("org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile"), Class.forName("java.lang.Integer")};
-         Object paramobjs[] = {file, new Integer(lineno)};
+         Class params[] = {Class.forName("org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile")};
+         Object paramobjs[] = {file};
 
-         String tmpname = parseVObjectName(file.getLine(lineno));
+         String line = file.getLine();
+         String tmpname = parseVObjectName(line);
          tmpstr = resources.get(tmpname, "VOBJECT." + tmpname.toUpperCase());
          if (tmpstr != null) {
             obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
@@ -116,6 +115,9 @@ public class vObjectSet extends LinkedList {
       }
       catch (java.lang.reflect.InvocationTargetException exc) {
          throw(new java.text.ParseException("Invalid invocation of " + tmpstr + ": " + exc.getTargetException().getMessage(), 0));
+      }
+      catch (EOFException exc) {
+         // Do nothing
       }
       
       return obj;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vName.java,v 1.3 2004/08/07 06:01:32 dingodave Exp $
+// $Id: vName.java,v 1.4 2004/09/26 20:35:07 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 06:01:32 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/26 20:35:07 $.
+ * @version $Revision: 1.4 $
  */
 public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty {
    private String formattedName = null;
@@ -56,8 +56,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
    
 // --------------------------------------------------------------------------
 
-   public vName(vFoldedFile file, Integer lineno) throws java.text.ParseException, java.io.IOException {
-      parse(file, lineno.intValue());
+   public vName(vFoldedFile file) throws java.text.ParseException, java.io.IOException {
+      parse(file);
    }
    
 // --------------------------------------------------------------------------
@@ -78,8 +78,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
    
 // ==========================================================================
     
-   protected void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
-      super.parse(file, lineno);
+   protected void parse(vFoldedFile file) throws java.text.ParseException {
+      super.parse(file);
       if (getName().equalsIgnoreCase("N")) {
          String parts[] = ((String)getValue()).split(";");
 

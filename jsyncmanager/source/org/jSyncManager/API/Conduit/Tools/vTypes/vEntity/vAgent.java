@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vAgent.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
+// $Id: vAgent.java,v 1.3 2004/08/07 06:00:27 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -42,9 +42,8 @@ public class vAgent extends vCard {
       super();
    }
    
-   public vAgent(vFoldedFile file, Integer lineno) throws java.text.ParseException {
-      setLineno(lineno.intValue());
-      parse(file, lineno.intValue());
+   public vAgent(vFoldedFile file) throws java.text.ParseException {
+      parse(file);
    }
    
    /** Getter for property agentcard.
@@ -55,12 +54,13 @@ public class vAgent extends vCard {
       return (vCard)this;
    }
    
-   protected void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
-      setName(parseName(file.getLine(lineno)));
-      setLineno(getLineno() + 1);
-      vCard agentCard = new vCard(file, new Integer(getLineno()));
-      getProperties().add(agentCard);
-      setLineno(agentCard.getLineno());
+   protected void parse(vFoldedFile file) throws java.text.ParseException {
+      try {
+         setName(parseName(file.getLine()));
+         vCard agentCard = new vCard(file);
+         getProperties().add(agentCard);
+      }
+      catch (EOFException exc) {}
    }
    
    public String format() {
