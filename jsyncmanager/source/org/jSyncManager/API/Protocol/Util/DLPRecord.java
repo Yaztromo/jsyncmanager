@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 3.3 2004/07/26 07:13:56 yaztromo Exp $
+// $Id: DLPRecord.java,v 3.4 2004/10/29 15:55:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to hold a handheld record of information.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/26 07:13:56 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:55:02 $.
+  * @version $Revision: 3.4 $
   */
 public class DLPRecord implements Serializable {
    /** A byte array to hold the input data array.                       */
@@ -91,7 +91,10 @@ public class DLPRecord implements Serializable {
    /** A flag to denote that this record is flagged for archival.       */
    public static final byte ARCHIVED = 8;
 
-   /** A flag to denote that this record includes data.                 */
+   /** A flag to denote that this record includes data.
+     * This flag is included for compatibility with old handhelds.
+     * Typically you won't need to set this if your record includes data.
+     */
    public static final byte DATA_INCLUDED = (byte)0x80;
 
    private static final long serialVersionUID = -4282181958516884584L;

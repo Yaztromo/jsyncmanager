@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerIndexRecord.java,v 1.2 2004/10/30 23:24:00 yaztromo Exp $
+// $Id: PluckerIndexRecord.java,v 1.3 2004/11/03 10:13:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/30 23:24:00 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/03 10:13:10 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerIndexRecord extends DLPRecord {
@@ -224,11 +224,11 @@ public char getReservedRecordID(char type) {
 
 /** Sets the reserved record ID for the specified type identifier.
   * @param type the record ID type.
-  * @see HOME_RESERVED_TYPE
-  * @see EXTERNAL_BOOKMARKS_RESERVED_TYPE
-  * @see URL_HANDLING_RESERVED_TYPE
-  * @see DEFAULT_CATEGORY_RESERVED_TYPE
-  * @see METADATA_RESERVED_TYPE
+  * @see PluckerIndexRecord#HOME_RESERVED_TYPE
+  * @see PluckerIndexRecord#EXTERNAL_BOOKMARKS_RESERVED_TYPE
+  * @see PluckerIndexRecord#URL_HANDLING_RESERVED_TYPE
+  * @see PluckerIndexRecord#DEFAULT_CATEGORY_RESERVED_TYPE
+  * @see PluckerIndexRecord#METADATA_RESERVED_TYPE
   * @param id the record ID to associate with the specified type.
   */
 public void setReservedRecordID(char type, char id) {
