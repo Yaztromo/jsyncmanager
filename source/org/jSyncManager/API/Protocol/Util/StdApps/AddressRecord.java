@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.9 2002/12/21 17:34:42 dingodave Exp $
+// $Id: AddressRecord.java,v 1.10 2002/12/21 19:07:20 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 17:34:42 $.
-  * @version $Revision: 1.9 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
+  * @version $Revision: 1.10 $
   */
 
 public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -403,6 +403,17 @@ public String getNote() {
  * @return int
  * @param i int
  */
+public int[] getPhoneFields() {
+	return phoneFieldOrders;
+} //end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * This method was created in VisualAge.
+ * @return int
+ * @param i int
+ */
 public int getPhoneField(int i) {
 	return phoneFieldOrders[i%5];
 } //end-method
@@ -508,7 +519,7 @@ private void parseFields() {
 	// The first 4 bytes define the phone entries order list
 	i+=1;						// Skip the first byte
 	
-	if (data.length <= 1)
+	if (data == null || data.length <= 1)
 	{
 		return;
 	}
@@ -795,7 +806,17 @@ public void setCountry(String newValue) {
  * This method was created in VisualAge.
  * @param newValue java.lang.String[]
  */
-public void setCustomFields(java.lang.String newValue, int i) {
+public void setCustomFields(java.lang.String newValue[]) {
+    customFields = newValue;
+}
+
+// --------------------------------------------------------------------------
+
+/**
+ * This method was created getCustomFin VisualAge.
+ * @param newValue java.lang.String[]
+ */
+public void setCustomField(java.lang.String newValue, int i) {
 	int FLAG;
 
 	switch (i) {
@@ -852,6 +873,16 @@ public void setNote(String newValue) {
 
 /**
  * This method was created in VisualAge.
+ * @param num int[]
+ */
+public void setPhoneFields(int tmpOrders[]) {
+    phoneFieldOrders = tmpOrders;
+}
+
+// --------------------------------------------------------------------------
+
+/**
+ * This method was created in VisualAge.
  * @param num int
  * @param type int
  */
@@ -882,7 +913,17 @@ public void setPhoneField(int num, int newValue) {
  * This method was created in VisualAge.
  * @param newValue java.lang.String[]
  */
-public void setPhones(java.lang.String newValue, int i) {
+public void setPhones(java.lang.String newValue[]) {
+    this.phones = newValue;
+}
+
+// --------------------------------------------------------------------------
+
+/**
+ * This method was created in VisualAge.
+ * @param newValue java.lang.String[]
+ */
+public void setPhone(java.lang.String newValue, int i) {
 	this.phones[i] = newValue;
 } //end-method
 

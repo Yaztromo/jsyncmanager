@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.9 2002/12/21 17:32:52 dingodave Exp $
+// $Id: DLPRecord.java,v 1.10 2002/12/22 05:34:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 17:32:52 $.
-  * @version $Revision: 1.9 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/22 05:34:47 $.
+  * @version $Revision: 1.10 $
   */
   
 public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
@@ -62,6 +62,19 @@ public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
 /** Empty constructor.  This is useful for creating a new record entry.
   */
 public DLPRecord() {
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+/** Create a new DLPRecord object from another DLPRecord type.
+  */
+public DLPRecord(DLPRecord dlp) {
+    setRecordID(dlp.getRecordID());
+    setIndex(dlp.getIndex());
+    setRecordSize(dlp.getRecordSize());
+    setAttributes(dlp.getAttributes());
+    setCategory(dlp.getCategory());
+    setData(dlp.getData());
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -163,25 +176,25 @@ private void parseFields() {
 
 // --------------------------------------------------------------------------
 
-void setAttributes(byte flags) {
+public void setAttributes(byte flags) {
    attributes = flags;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setCategory(byte categoryID) {
+public void setCategory(byte categoryID) {
    category = categoryID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
 void setData(byte inputData[]) {
-   data = inputData;
+   System.arraycopy(inputData, 0, data, 0, inputData.length);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setIndex(char c) {
+public void setIndex(char c) {
    index = c;
 } // end-method
 
@@ -193,7 +206,7 @@ public void setRecordID(int i) {
 
 // --------------------------------------------------------------------------
 
-void setRecordSize(char c) {
+public void setRecordSize(char c) {
    recordSize = c;
 } // end-method
 
