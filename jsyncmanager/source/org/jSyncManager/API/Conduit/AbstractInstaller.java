@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractInstaller.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: AbstractInstaller.java,v 3.4 2005/02/18 15:18:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -33,7 +33,7 @@ import org.jSyncManager.API.Protocol.NotConnectedException;
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.3 $
+  * @version $Revision: 3.4 $
   */
 
 // ==========================================================================
@@ -55,12 +55,13 @@ public AbstractInstaller() {
   * Your implementation should provide an array of DLPDatabase objects when this method
   * is called.  It will be used by this classes startSync method to install databases to
   * the handheld.
+  * @param handler the ConduitHandler object for this sync (so you can check handheld data if necessary)
   * @param userInfo the DLPUserInfo object for the currently synchronizing user.
   * @return an array of DLPDatabase objects.
   * @see org.jSyncManager.API.Protocol.Util.DLPDatabase
   */
 
-protected abstract DLPDatabase[] getDatabaseList(DLPUserInfo userInfo);
+protected abstract DLPDatabase[] getDatabaseList(ConduitHandler handler, DLPUserInfo userInfo);
 
 // --------------------------------------------------------------------------
 
@@ -128,7 +129,7 @@ protected abstract void exceptionInstallingDatabase(DLPDatabase db, ConduitHandl
   */
 
 public final void startSync(ConduitHandler cHandler, DLPUserInfo user) throws NotConnectedException {
-   DLPDatabase[] dbList=getDatabaseList(user);
+   DLPDatabase[] dbList=getDatabaseList(cHandler, user);
 
    if (dbList == null) return;
    

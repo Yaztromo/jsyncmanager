@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.18 2004/12/03 02:20:14 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.19 2004/12/03 02:55:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/03 02:20:14 $.
-  * @version $Revision: 3.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/03 02:55:30 $.
+  * @version $Revision: 3.19 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -643,6 +643,10 @@ private void standardSync() throws NotConnectedException {
          curr.conduit.startSync(conduithandler, getUserInfo());
       } catch(DLPFunctionCallException ex) {
          setStatus(rb.getString("engine.sync.syncerror")+" " + curr.conduit.toString() + "!");
+         postToLog(ex.toString());
+      } catch (RuntimeException rte) {
+         setStatus(rb.getString("engine.sync.syncerror")+" " + curr.conduit.toString() + "!");
+         postToLog(rte.toString());
       } finally {
          curr=curr.next;
       }
