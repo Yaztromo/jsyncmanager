@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 1.3 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: DetailedErrorMessageDialog.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas &lt;occupant@iandallas.com&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
-  * @version $Revision: 1.3 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
@@ -44,7 +44,7 @@ public class DetailedErrorMessageDialog extends JDialog {
   private String errorName       = resources.getString("detailederror.error");         // "Error: ";
   private String showDetailsName = resources.getString("detailederror.showdetails");   // "Details >";
   private String hideDetailsName = resources.getString("detairederror.hidedetails");   // "< Details";
-  private String okName          = resources.getString("ok_button");           // "OK";
+  private String okName          = resources.getString("ok_button");                   // "OK";
 
 
   private JLabel errorLabel;
@@ -64,11 +64,9 @@ public class DetailedErrorMessageDialog extends JDialog {
   */
 
   public DetailedErrorMessageDialog() {
-    this.createFields();
-    this.createPanels();
-    //this.setSize(350,300);
-    this.pack();
-    this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+    createFields();
+    createPanels();
+    setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
   } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -82,26 +80,26 @@ public class DetailedErrorMessageDialog extends JDialog {
 
   private void createFields() {
     // Create the fields, labels, and buttons
-    this.errorLabel       = new JLabel();
-    this.descriptionLabel = new JLabel();
-    this.okButton         = new JButton(okName);
-    this.detailsButton    = new JButton(showDetailsName);
+    errorLabel       = new JLabel();
+    descriptionLabel = new JLabel();
+    okButton         = new JButton(okName);
+    detailsButton    = new JButton(showDetailsName);
 
     // Create the text area and scroll pane
-    this.detailedMessageTextArea = new JTextArea();
-    this.detailedMessageTextArea.setLineWrap(true);
-    this.detailedMessageTextArea.setWrapStyleWord(true);
-    this.detailedMessageTextAreaScrollPane = new JScrollPane(detailedMessageTextArea);
-    this.detailedMessageTextAreaScrollPane.setBorder(new javax.swing.border.EmptyBorder(5,5,0,5));
-    this.detailedMessageTextAreaScrollPane.setVisible(false);
+    detailedMessageTextArea = new JTextArea();
+    detailedMessageTextArea.setLineWrap(true);
+    detailedMessageTextArea.setWrapStyleWord(true);
+    detailedMessageTextAreaScrollPane = new JScrollPane(detailedMessageTextArea);
+    detailedMessageTextAreaScrollPane.setBorder(new javax.swing.border.EmptyBorder(5,5,0,5));
+    detailedMessageTextAreaScrollPane.setVisible(false);
 
-    this.detailsButton.addActionListener(new java.awt.event.ActionListener() {
+    detailsButton.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent event) {
         setDetailedMessageVisible(!detailedMessageTextAreaScrollPane.isVisible());
       }
     });
 
-    this.okButton.addActionListener(new java.awt.event.ActionListener() {
+    okButton.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent event) {
         dispose();
       }
@@ -115,18 +113,10 @@ public class DetailedErrorMessageDialog extends JDialog {
     // Create a root JPanel
     JPanel rootPanel = new JPanel();
     rootPanel.setLayout(new BorderLayout());
-    this.getContentPane().add(rootPanel);
-
-    // Create a main JPanel for the labels and buttons
-    JPanel mainPanel = new JPanel();
-    BoxLayout layout = new BoxLayout(mainPanel, BoxLayout.Y_AXIS);
-    mainPanel.setLayout(layout);
-    mainPanel.setBorder(new javax.swing.border.EmptyBorder(5,5,0,5));
 
     // Create a labels JPanel
-    JPanel labelPanel = new JPanel();
-    BoxLayout labelLayout = new BoxLayout(labelPanel, BoxLayout.Y_AXIS);
-    labelPanel.setLayout(labelLayout);
+    JPanel labelPanel=new JPanel();
+    labelPanel.setLayout(new GridLayout(0, 2));
 
     // Create a button JPanel
     JPanel buttonPanel = new JPanel();
@@ -144,26 +134,18 @@ public class DetailedErrorMessageDialog extends JDialog {
     labelPanel.add(Box.createVerticalStrut(10));
     labelPanel.add(descriptionLabel);
     labelPanel.add(Box.createVerticalStrut(10));
-    mainPanel.add(labelPanel);
-    mainPanel.add(buttonPanel);
 
     // Add the panels to the root panel
-    rootPanel.add(mainPanel, BorderLayout.NORTH);
+    rootPanel.add(labelPanel, BorderLayout.NORTH);
     rootPanel.add(detailedMessageTextAreaScrollPane, BorderLayout.CENTER);
-  } // end-method
-
-// --------------------------------------------------------------------------
-
-  private void refresh() {
-    this.pack();
-    this.validate();
+    rootPanel.add(buttonPanel, BorderLayout.SOUTH);
+    getContentPane().add(rootPanel, BorderLayout.CENTER);
   } // end-method
 
 // --------------------------------------------------------------------------
 
   public void setDetailsText(String message) {
-    this.detailedMessageTextArea.setText(message);
-    this.refresh();
+    detailedMessageTextArea.setText(message);
   } // end-method
 
 // --------------------------------------------------------------------------
@@ -175,27 +157,26 @@ public class DetailedErrorMessageDialog extends JDialog {
 // --------------------------------------------------------------------------
 
   public void setDescriptionText(String description) {
-    setLabelText(this.descriptionLabel, this.descriptionName, description);
+    setLabelText(descriptionLabel, descriptionName, description);
   } // end-method
 
 // --------------------------------------------------------------------------
 
   public void setErrorText(String error) {
-    setLabelText(this.errorLabel, this.errorName, error);
+    setLabelText(errorLabel, errorName, error);
   } // end-method
 
 // --------------------------------------------------------------------------
 
   public void setErrorText(Throwable error) {
-    setLabelText(this.errorLabel, this.errorName, error.toString());
+    setLabelText(errorLabel, errorName, error.toString());
   } // end-method
 
 // --------------------------------------------------------------------------
 
   private void setLabelText(JLabel label, String preface, String text) {
-    text = this.addLineBreaks(text, preface);
+    text = addLineBreaks(text, preface);
     label.setText("<HTML><BODY>" + preface + text + "</BODY></HTML>");
-    this.refresh();
   } // end-method
 
 // --------------------------------------------------------------------------
@@ -235,18 +216,36 @@ public class DetailedErrorMessageDialog extends JDialog {
   private void setDetailedMessageVisible(boolean show) {
     detailedMessageTextAreaScrollPane.setVisible(show);
     if (show) {
-      this.setSize(this.getWidth(), this.getHeight() + 150);
-      this.detailsButton.setText(this.hideDetailsName);
+      setSize(getWidth(), getHeight() + 150);
+      detailsButton.setText(hideDetailsName);
     }
     else {
-      this.detailsButton.setText(this.showDetailsName);
-      int oldWidth = this.getWidth();
-      this.pack();
-      this.setSize(oldWidth, this.getHeight());
+      detailsButton.setText(showDetailsName);
+      int oldWidth = getWidth();
+      pack();
+      setSize(oldWidth, getHeight());
     }
-    this.validate();
+    validate();
   } // end-method
+
+// --------------------------------------------------------------------------
+
+public void setVisible(boolean b) {
+   super.setVisible(b);
+   pack();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public static final void main(String args[]) {
+   DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog("Title");
+   demd.setDetailsText("Details text.");
+   demd.setDescriptionText("Description Text.");
+   demd.setErrorText("Error Text.");
+   demd.setVisible(true);
+} // end-static-method
 
 // ==========================================================================
 
 } // end-class
+
