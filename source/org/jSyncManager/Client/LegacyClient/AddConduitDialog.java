@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.1.1.1 2002/11/27 17:28:25 yaztromo Exp $
+// $Id: AddConduitDialog.java,v 1.2 2002/12/17 07:11:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -34,8 +34,8 @@ import java.io.*;
 
 /** This class is a simple dialog used for accepting user input for user-installed Conduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:25 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/12/17 07:11:21 $.
+  * @version $Revision: 1.2 $
   */
 
 public class AddConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -246,7 +246,7 @@ private void okButton_ActionPerformed(ActionEvent actionevent) {
 	dispose();
 
 	try {
-		Class class1 = Class.forName("org.jSyncManager.Conduit." +s+".JConduit");
+		Class class1 = Class.forName("org.jSyncManager.Conduit." +s+"."+s);
 		conduit = (AbstractConduit)class1.newInstance();
 	} catch(Throwable t) {
       StringWriter sw=new StringWriter();

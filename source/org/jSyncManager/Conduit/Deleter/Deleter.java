@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
+// $Id: JConduit.java,v 1.3 2003/01/06 07:28:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -45,18 +45,18 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 07:28:12 $.
+  * @version $Revision: 1.3 $
   */
 
-public class JConduit extends AbstractConduit implements ItemListener {
+public class Deleter extends AbstractConduit implements ItemListener {
 	private transient boolean useNextSync;
 	private transient Object dbList[];
    private transient JCheckBox checkbox=null;
 
 // ==========================================================================
 
-public JConduit() {
+public Deleter() {
 	useNextSync = false;
 	dbList = null;
 } // end-constructor

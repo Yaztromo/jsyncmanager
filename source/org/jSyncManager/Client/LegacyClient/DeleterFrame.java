@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterFrame.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
+// $Id: DeleterFrame.java,v 1.3 2003/01/06 07:28:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -31,10 +31,12 @@ import java.util.EventObject;
 import java.util.ResourceBundle;
 import javax.swing.*;
 
+import org.jSyncManager.Conduit.Deleter.Deleter;
+
 /** Creates a frame used by the Deleter jConduit's menu item actions.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 07:28:12 $.
+  * @version $Revision: 1.3 $
   */
 
 public class DeleterFrame extends JFrame implements ActionListener, WindowListener {
@@ -42,7 +44,7 @@ public class DeleterFrame extends JFrame implements ActionListener, WindowListen
 	private JCheckBox ivjEnabledCB = null;
 	private JButton ivjOkButton = null;
 	private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
-	private org.jSyncManager.Conduit.Deleter.JConduit deleter = null;
+	private Deleter deleter = null;
 
 /** Creates a new deleter frame object.
   */
@@ -151,10 +153,10 @@ public void setActiveState(boolean flag) {
 }
 /** Sets the handle to the Deleter jConduit attached ot this frame.
   * @param deleter the Deleter jConduit to use with this frame.
-  * @see org.jSyncManager.Conduit.Deleter.JConduit
+  * @see Deleter
   */
 
-public void setDeleter(org.jSyncManager.Conduit.Deleter.JConduit deleter) {
+public void setDeleter(Deleter deleter) {
 	this.deleter = deleter;
 }
 /** Method to handle events for the WindowListener interface. 

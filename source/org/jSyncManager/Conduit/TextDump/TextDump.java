@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.11 2002/12/30 07:40:38 dingodave Exp $
+// $Id: JConduit.java,v 1.12 2002/12/30 07:51:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,10 +43,10 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.11 $
+ * @version $Revision: 1.12 $
  */
 
-public class JConduit extends AbstractConduit {
+public class TextDump extends AbstractConduit {
     protected transient JCheckBox toHRF_CB = null;  // CheckBox for human-readable format
     protected transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
     protected transient JCheckBox toXML_CB = null;  // CheckBox for XML format
@@ -86,12 +86,13 @@ public class JConduit extends AbstractConduit {
     DateBookDBXML datebookxml = null;
     ToDoListDBXML todolistxml = null;
     MemoDBXML memoxml = null;
+
     // ==========================================================================
     
     /**
      * Create a new AddressTextDump object.
      */
-    public JConduit() {
+    public TextDump() {
         super();
         try {
             addressxml = new AddressDBXML();
