@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.12 2004/11/04 02:08:57 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.13 2004/11/07 05:46:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/04 02:08:57 $.
-  * @version $Revision: 3.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/07 05:46:45 $.
+  * @version $Revision: 3.13 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -154,7 +154,7 @@ public synchronized void appendToPalmSyncLog(String text) {
 
 private void backupSync() throws NotConnectedException {
    int l = databaseInfo.size();
-   byte byte0 = 0;
+   byte dbID = 0;
    String setName = userInfo.getUserName().replace(' ', '_');
    String savePath=Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + setName + ".backup";
    (new File(savePath)).mkdirs();
@@ -172,36 +172,36 @@ private void backupSync() throws NotConnectedException {
       } /* endif */
 
       DLPDatabaseInfo dlpdatabaseinfo = (DLPDatabaseInfo)databaseInfo.elementAt(i);
-      if(   (!dlpdatabaseinfo.checkDatabaseFlag('\002')) & 
-            (!dlpdatabaseinfo.checkDatabaseFlag('\u8000')) &&
+      if(   !dlpdatabaseinfo.checkDatabaseFlag(DLPDatabase.READ_ONLY) &&
+            !dlpdatabaseinfo.checkDatabaseFlag(DLPDatabase.DB_OPEN) &&
             !dlpdatabaseinfo.getName().endsWith("_a68k")) {
          setStatus(rb.getString("engine.backup.backingup")+" " + dlpdatabaseinfo.getName());
 
          try {
             jhsHandler.openConduit();
-            byte0 = jhsHandler.openDatabase((byte)0, (byte)-128, dlpdatabaseinfo.getName());
-            int i1 = jhsHandler.getOpenDatabaseInfo(byte0);
+            dbID = jhsHandler.openDatabase((byte)0, DLPDatabase.READ_MODE, dlpdatabaseinfo.getName());
+            int i1 = jhsHandler.getOpenDatabaseInfo(dbID);
             DLPDatabase dlpdatabase;
 
-            if(dlpdatabaseinfo.checkDatabaseFlag('\001')) {
+            if(dlpdatabaseinfo.checkDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)) {
                dlpdatabase = new DLPDatabase(true, dlpdatabaseinfo);
                for(int j = 0; j < i1; j++) {
-                  dlpdatabase.addElement(jhsHandler.readResource(byte0, (char)j, (char)0, '\uFFFF'));
+                  dlpdatabase.addElement(jhsHandler.readResource(dbID, (char)j, (char)0, (char)0xFFFF));
                }
             } else {
                dlpdatabase = new DLPDatabase(false, dlpdatabaseinfo);
                for(int k = 0; k < i1; k++) {
-                  dlpdatabase.addElement(jhsHandler.readRecord(byte0, (char)k, (char)0, '\uFFFF'));
+                  dlpdatabase.addElement(jhsHandler.readRecord(dbID, (char)k, (char)0, (char)0xFFFF));
                }
             }
             
             try {
-               DLPBlock dlpblock = jhsHandler.getApplicationBlock(byte0, (char)0, (char)65535);
+               DLPBlock dlpblock = jhsHandler.getApplicationBlock(dbID, (char)0, (char)0xFFFF);
                dlpdatabase.setApplicationBlock(dlpblock);
             } catch(DLPFunctionCallException ex) {}
             
             try {
-               DLPBlock dlpblock1 = jhsHandler.getSortBlock(byte0, (char)0, (char)65535);
+               DLPBlock dlpblock1 = jhsHandler.getSortBlock(dbID, (char)0, (char)0xFFFF);
                dlpdatabase.setSortBlock(dlpblock1);
             } catch(DLPFunctionCallException ex) {}
             
@@ -213,8 +213,8 @@ private void backupSync() throws NotConnectedException {
          }
          
          try {
-            if(byte0 != 0) {
-               jhsHandler.closeDatabase(byte0);
+            if(dbID != 0) {
+               jhsHandler.closeDatabase(dbID);
             }
          } catch(DLPFunctionCallException dlpfunctioncallexception1) {
             setStatus(rb.getString("engine.backup.closeexception") + " " + dlpdatabaseinfo.getName() + "\n" + dlpfunctioncallexception1.toString());
@@ -475,7 +475,7 @@ private void restoreSync() throws NotConnectedException {
             jhsHandler.resetSystem();
          }
          
-         if(dbInfo.checkDatabaseFlag('\001')) {
+         if(dbInfo.checkDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)) {
             for(int j = 0; j < currentDB.getElements(); j++) {
                try {
                   DLPResource tempRes = (DLPResource)currentDB.getElement(j);
