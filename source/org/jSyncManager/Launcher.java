@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.2 2003/02/21 07:44:27 yaztromo Exp $
+// $Id: Launcher.java,v 1.3 2003/02/28 04:11:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -44,7 +44,7 @@ import java.util.ResourceBundle;
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 public class Launcher {
@@ -63,7 +63,7 @@ private Launcher() {
   * The first parameter should be one of the possible 
   */
 public static final void main(String args[]) {
-   
+
    if (args!=null && args.length!=0) {
       if (args[0].equals("--legacy-gui")) {
          // Launch the legacy GUI
@@ -94,6 +94,12 @@ public static final void main(String args[]) {
          showHelp("jsyncman.launcher.conditions.");
          System.exit(0);
       } /* endif */
+
+      if (args[0].equals("--inst-conduits")) {
+         // Launch the jConduit installer.
+         org.jSyncManager.Tools.ConduitInstallerTool.main(getParams(args));
+         return;
+      } /* endif */
    } /* endif */
 
    // Default -- run the Swing GUI
@@ -114,11 +120,11 @@ private static String[] getParams(String[] args) {
    if (args==null || args.length==0) return args;
 
    if (args[0].equals("--gui") || args[0].equals("--legacy-gui") || 
-       args[0].equals("--server") || args[0].equals("--help") || 
+       args[0].equals("--server") || args[0].equals("--help") || args[0].equals("--inst-conduits") || 
        args[0].equals("--warranty") || args[0].equals("--conditions")) {
 
       ret=new String[args.length-1];
-      for (int i=1;i<args.length;ret[i-1]=args[i]);
+      for (int i=1;i<args.length;ret[i-1]=args[i++]);
    } else {
       ret=args;
    } /* endif */
