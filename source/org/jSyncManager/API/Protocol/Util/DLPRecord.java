@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.8 2002/12/20 06:00:53 dingodave Exp $
+// $Id: DLPRecord.java,v 1.9 2002/12/21 17:32:52 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:53 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 17:32:52 $.
+  * @version $Revision: 1.9 $
   */
   
 public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
@@ -344,7 +344,7 @@ protected static StringBuffer getIndent(int newlevel) {
  * Escapes any html characters in the input string.
  *
  * @param in
- * @return
+ * @return StringBuffer
  */
 public StringBuffer escape(String in) {
     StringBuffer out = new StringBuffer(in);
@@ -357,7 +357,7 @@ public StringBuffer escape(String in) {
  * Escapes any html characters in the input string.
  *
  * @param in
- * @return
+ * @return StringBuffer
  */
 public StringBuffer escape(StringBuffer in) {
     StringBuffer out = new StringBuffer();

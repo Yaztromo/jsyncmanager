@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.7 2002/11/19 17:48:55 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.1.1.1 2002/11/27 17:28:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:55 $.
-  * @version $Revision: 1.7 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:45 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -88,7 +88,7 @@ public CommAPITransport() throws TransportException {
 // ==========================================================================
 
 /** Closes the Java COMM API port.
-  * @exception Exception any exception encountered is rethrown.
+  * @exception TransportException any exception encountered is rethrown.
   */
 
 public void close() throws TransportException {
@@ -131,7 +131,7 @@ protected void finalize() throws Throwable {
 // --------------------------------------------------------------------------
 
 /** Flushes the input buffer of any remaining data. 
-  * @exception IOException thrown when a problem occurs with flushing the stream.
+  * @exception TransportException thrown when a problem occurs with flushing the stream.
   */
 
 public void flush() throws TransportException {
@@ -181,7 +181,7 @@ private static Vector getPortNames() throws NoClassDefFoundError {
 
 /** Opens a read/write connection to the implemented transport. This method should open the transport
   * device being implemented using default parameters.
-  * @exception IOException thrown when a problem occurs with flushing the stream.
+  * @exception TransportException thrown when a problem occurs with flushing the stream.
   */
 
 public void open() throws TransportException {
@@ -209,7 +209,7 @@ public byte readByte() {
 
 /** Sets the speed of the underlying Java COMM API port.
   * @param speed The speed to set the transport to.
-  * @exception IOException thrown when a problem occurs with flushing the stream.
+  * @exception TransportException thrown when a problem occurs with flushing the stream.
   */
 
 public void setSpeed(int speed) throws TransportException {

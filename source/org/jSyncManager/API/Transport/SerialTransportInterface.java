@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SerialTransportInterface.java,v 1.3 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: SerialTransportInterface.java,v 1.1.1.1 2002/11/27 17:28:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -36,8 +36,8 @@ import java.util.*;
   * an additional method over the standard SLPTransportInterface class.
   * see SLPTransportInterface
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:22 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public abstract class SerialTransportInterface extends SLPTransportInterface {
@@ -53,7 +53,7 @@ public abstract class SerialTransportInterface extends SLPTransportInterface {
   * implemented for speed negotiation for serial line transports, other transports should present a null
   * implementation if speed negotiation is not supported (ie: for a TCP/IP based transport) 
   * @param speed - The speed to set the transport to.
-  * @exception Exception any exception the underlying code may throw.
+  * @exception TransportException any exception the underlying code may throw.
   */
 
 public abstract void setSpeed(int speed) throws TransportException;

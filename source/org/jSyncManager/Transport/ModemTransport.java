@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.5 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.1.1.1 2002/11/27 17:28:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:49 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -75,7 +75,7 @@ public class ModemTransport extends SLPTransportInterface implements ActionListe
 
 /**
  * Creates a new instance of the ModemTransport class.
- * @exception java.lang.Exception any exception thrown by the underlying serial handler.
+ * @exception TransportException any exception thrown by the underlying serial handler.
  */
 
 public ModemTransport() throws TransportException {
@@ -85,7 +85,7 @@ public ModemTransport() throws TransportException {
 // ==========================================================================
 
 /** Closes the Java COMM API port.
-  * @exception Exception any exception encountered is rethrown.
+  * @exception TransportException any exception encountered is rethrown.
   */
 
 public void close() throws TransportException {
@@ -183,7 +183,7 @@ private static Vector getPortNames() {
 
 /** Opens a read/write connection to the implemented transport. This method should open the transport
   * device being implemented using default parameters.
-  * @exception IOException thrown when a problem occurs with flushing the stream.
+  * @exception TransportException thrown when a problem occurs with flushing the stream.
   */
 
 public void open() throws TransportException {
