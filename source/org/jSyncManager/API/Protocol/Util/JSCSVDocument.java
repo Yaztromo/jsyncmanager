@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.7 2003/05/02 15:39:32 dingodave Exp $
+// $Id: JSCSVDocument.java,v 1.8 2003/05/02 16:22:03 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
  * This class holds a CSV delimited document.
  * Each "cell" in the record will be a double-quoted String, escaped if necessary.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 15:39:32 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:22:03 $.
+ * @version $Revision: 1.8 $
  */
 public class JSCSVDocument extends java.lang.Object {
     private Vector document = null;
@@ -150,7 +150,7 @@ protected void setElementAt(JSCSVCell cell, String title, int row, int col) {
 /** Get a JSCSVCell object at the row,col given.
  * @param row Row number (index starts at 0) to insert the cell.
  * @param col Column number (index starts at 0) to insert the cell.
- * @returns cell JSCSVCell type value to insert into the document.
+ * @return cell JSCSVCell type value to insert into the document.
  * @throws ArraIndexOutOfBoundException Thrown if the row,col given is outside the boundaries of the current document's values.
  */
 protected JSCSVCell elementAt(int row, int col) throws ArrayIndexOutOfBoundsException {
@@ -286,7 +286,7 @@ protected void parseRow(String line) {
 /** Retrieve the JSCSVCell object from the given row and column.
  * @param row Row number of the desired cell.
  * @param col Column number of the desired cell.
- * @returns JSCSVCell JSCSVCell object at the given row and column.
+ * @return JSCSVCell JSCSVCell object at the given row and column.
  */
 public JSCSVCell getCell(int row, int col) {
    JSCSVCell newcell = null;
@@ -313,7 +313,7 @@ public JSCSVCell getCell(int row, int col) {
 /** Retrieve the String value from the JSCSVCell at the given row and column.
  * @param row Row number of the desired cell.
  * @param col Column number of the desired cell.
- * @returns String String value of the contents of the JSCSVCell object at the given row and column.
+ * @return String String value of the contents of the JSCSVCell object at the given row and column.
  */
 public String getValue(int row, int col) {
    return (String)getCell(row, col).getValue();
@@ -387,7 +387,7 @@ public void setDocument(Vector document) {
 
 /** Get String value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns String value.
+ * @return String value.
  */
 public String readStringCell(JSCSVCell  node) {
    return node.getValue();
@@ -397,7 +397,7 @@ public String readStringCell(JSCSVCell  node) {
     
 /** Get String array value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns String[] value.
+ * @return String[] value.
  */
 public String[] readStringArrayCell(JSCSVCell  node) {
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
@@ -416,7 +416,7 @@ public String[] readStringArrayCell(JSCSVCell  node) {
 /** Get GregorianCalendar value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
  * @throws java.text.ParseException Thrown if the cell contents are NOT a Calendar type.
- * @returns GregorianCalendar value.
+ * @return GregorianCalendar value.
  */
 public GregorianCalendar readCalendarCell(JSCSVCell  node) throws java.text.ParseException {
    DateFormat df = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.FULL);
@@ -430,7 +430,7 @@ public GregorianCalendar readCalendarCell(JSCSVCell  node) throws java.text.Pars
    
 /** Get boolean value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns boolean value.
+ * @return boolean value.
  */
 public boolean readBooleanCell(JSCSVCell  node) {
    return node.getValue().equalsIgnoreCase("true");
@@ -440,7 +440,7 @@ public boolean readBooleanCell(JSCSVCell  node) {
     
 /** Get byte value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns byte value.
+ * @return byte value.
  */
 public byte readByteCell(JSCSVCell  node) { 
    return node.unescapeByte();
@@ -450,7 +450,7 @@ public byte readByteCell(JSCSVCell  node) {
     
 /** Get byte array value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns byte[] value.
+ * @return byte[] value.
  */
 public byte[] readByteArrayCell(JSCSVCell  node) {
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
@@ -468,7 +468,7 @@ public byte[] readByteArrayCell(JSCSVCell  node) {
     
 /** Get char value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns char value.
+ * @return char value.
  */
 public char readCharCell(JSCSVCell  node) {
    char tmp = 0x00;
@@ -480,7 +480,7 @@ public char readCharCell(JSCSVCell  node) {
     
 /** Get char array value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns char[] value.
+ * @return char[] value.
  */
 public char[] readCharArrayCell(JSCSVCell  node) {
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
@@ -498,7 +498,7 @@ public char[] readCharArrayCell(JSCSVCell  node) {
     
 /** Get int value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns int value.
+ * @return int value.
  */
 public int readIntCell(JSCSVCell  node) {
    return node.unescapeInt();
@@ -508,7 +508,7 @@ public int readIntCell(JSCSVCell  node) {
     
 /** Get int array value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns int[] value.
+ * @return int[] value.
  */
 public int[] readIntArrayCell(JSCSVCell  node) {
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
@@ -526,7 +526,7 @@ public int[] readIntArrayCell(JSCSVCell  node) {
     
 /** Get long value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns long value.
+ * @return long value.
  */
 public long readLongCell(JSCSVCell  node) {
    return node.unescapeLong();
@@ -536,7 +536,7 @@ public long readLongCell(JSCSVCell  node) {
     
 /** Get long array value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns long[] value.
+ * @return long[] value.
  */
 public long[] readLongArrayCell(JSCSVCell  node) {
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
@@ -554,7 +554,7 @@ public long[] readLongArrayCell(JSCSVCell  node) {
     
 /** Get float value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns float value.
+ * @return float value.
  */
 public float readFloatCell(JSCSVCell  node) {
    return node.unescapeFloat();
@@ -564,7 +564,7 @@ public float readFloatCell(JSCSVCell  node) {
     
 /** Get float array value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns float[] value.
+ * @return float[] value.
  */
 public float[] readFloatArrayCell(JSCSVCell  node) { 
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
@@ -582,7 +582,7 @@ public float[] readFloatArrayCell(JSCSVCell  node) {
     
 /** Get double value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns double value.
+ * @return double value.
  */
 public double readDoubleCell(JSCSVCell  node) {
    double tmp = (double)0.0;
@@ -593,7 +593,7 @@ public double readDoubleCell(JSCSVCell  node) {
     
 /** Get double array value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @returns double[] value.
+ * @return double[] value.
  */
 public double[] readDoubleArrayCell(JSCSVCell  node) {
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
