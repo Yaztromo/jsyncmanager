@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.94 2003/01/06 07:48:24 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.95 2003/01/15 08:45:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 07:48:24 $.
-  * @version $Revision: 2.94 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/15 08:45:13 $.
+  * @version $Revision: 2.95 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.94 $";
+   protected static final String version = "$Revision: 2.95 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -95,6 +95,7 @@ public class Synchronizer implements Runnable, ConduitManager {
 	private ConduitList root;
    private static String homeDirectory = null;
    private long startTime=0;
+   private ResourceBundle rb=ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
 
 // ==========================================================================
 
@@ -150,20 +151,21 @@ private void backupSync() throws NotConnectedException {
 	int l = databaseInfo.size();
 	byte byte0 = 0;
 	DLPDatabaseSet dlpdatabaseset = new DLPDatabaseSet();
-	setStatus("Starting PalmPilot Backup...");
+	setStatus(rb.getString("engine.sync.init"));
 
 	for(int i = 0; i < l; i++) {
 
       if (Thread.currentThread().isInterrupted()) {
          // Some thread has interrupted us -- so we end here.
          setStatus("Synchronization canceled by thread interruption.");
+         setStatus(rb.getString("engine.threadinterrupted"));
          running=false;
          break;
       } /* endif */
 
 		DLPDatabaseInfo dlpdatabaseinfo = (DLPDatabaseInfo)databaseInfo.elementAt(i);
 		if((!dlpdatabaseinfo.checkDatabaseFlag('\002')) & (!dlpdatabaseinfo.checkDatabaseFlag('\u8000'))) {
-			setStatus("Backing up " + dlpdatabaseinfo.getName());
+			setStatus(rb.getString("engine.backup.backingup")+" " + dlpdatabaseinfo.getName());
 
 			try {
 				jhsHandler.openConduit();
@@ -196,7 +198,7 @@ private void backupSync() throws NotConnectedException {
 				dlpdatabaseset.addDatabase(dlpdatabase);
 				dlpdatabase = null;
 			} catch(DLPFunctionCallException dlpfunctioncallexception) {
-				setStatus("Exception encountered during backup of database: " + dlpdatabaseinfo.getName() + "\n" + dlpfunctioncallexception.toString());
+				setStatus(rb.getString("engine.backup.exception") + " " + dlpdatabaseinfo.getName() + "\n" + dlpfunctioncallexception.toString());
 			}
 			
 			try {
@@ -204,7 +206,7 @@ private void backupSync() throws NotConnectedException {
 					jhsHandler.closeDatabase(byte0);
 				}
 			} catch(DLPFunctionCallException dlpfunctioncallexception1) {
-				setStatus("Exception encountered during close of database: " + dlpdatabaseinfo.getName() + "\n" + dlpfunctioncallexception1.toString());
+				setStatus(rb.getString("engine.backup.closeexception") + " " + dlpdatabaseinfo.getName() + "\n" + dlpfunctioncallexception1.toString());
 			}
 		}
 	}
@@ -213,7 +215,7 @@ private void backupSync() throws NotConnectedException {
 		String s = userInfo.getUserName().replace(' ', '_');
 		dlpdatabaseset.writeToFile(userPath + System.getProperty("file.separator") + s + ".backup");
 	} catch(IOException ioexception) {
-		setStatus("Exception during write of backup file: " + ioexception.toString());
+		setStatus(rb.getString("engine.backup.writeexception") + " " + ioexception.toString());
 	} 
 } /* end-method */
 
@@ -234,7 +236,7 @@ private void endHotSync(boolean state) {
    int minutes=(int)(totalTime/60000 - hours*60);
    int seconds=(int)(totalTime/1000 - hours*60 - minutes*60);
    int millis=(int)(totalTime%1000);
-   postToLog("Sync Time: "+hours+":"+minutes+":"+seconds+"."+millis);
+   postToLog(rb.getString("engine.sync.time")+" "+hours+":"+minutes+":"+seconds+"."+millis);
 
 	if(state) {
 		try {
@@ -398,11 +400,11 @@ private void restoreSync() throws NotConnectedException {
 	DLPDatabaseSet dbSet = parent.getRestoreDatabaseSet();
 
    if (dbSet==null) {
-      postToLog("Unable to restore, as the client application has provided a null database set object.  Skipping...");
+      postToLog(rb.getString("engine.restore.nullset"));
       return;
    } /* endif */
 
-	setStatus("Starting Palm Restore...");
+	setStatus(rb.getString("engine.restore.init"));
 
 	for(int i = 0; i < dbSet.databaseCount(); i++) {
 
@@ -420,7 +422,7 @@ private void restoreSync() throws NotConnectedException {
          jhsHandler.openConduit();
       } /* endtry */
       catch (DLPFunctionCallException e) {
-         postToLog("Warning:  Call to openConduit() caused the following exception:\n"+e.toString());
+         postToLog(rb.getString("engine.restore.openconduitwarning")+"\n"+e.toString());
       } /* endcatch */
 
 		try {
@@ -432,14 +434,14 @@ private void restoreSync() throws NotConnectedException {
 				jhsHandler.deleteDatabase((byte)0, dbInfo.getName());
 				dbHandle = jhsHandler.createDatabase((byte)0, dbInfo.getCreator(), dbInfo.getType(), dbInfo.getName(), dbInfo.getDatabaseFlags(), (char)dbInfo.getVersion());
 			} catch(DLPFunctionCallException ex2) {
-				postToLog("Unable to create or remove database \"" + dbInfo.getName() + "\"; skipping restore.");
+				postToLog(rb.getString("engine.restore.createremoveerror1")+" \"" + dbInfo.getName() + "\""+rb.getString("engine.restore.createremoveerror2"));
 				dbHandle = 0;
 				continue;
 			}
 		}
 		
 		try {
-			setStatus("Restoring database " + dbInfo.getName());
+			setStatus(rb.getString("engine.restore.db")+" " + dbInfo.getName());
 			if(currentDB.getApplicationBlock() != null) {
 				jhsHandler.writeApplicationBlock(dbHandle, currentDB.getApplicationBlock().getData());
 			}
@@ -458,7 +460,7 @@ private void restoreSync() throws NotConnectedException {
 						DLPResource tempRes = (DLPResource)currentDB.getElement(j);
 						jhsHandler.writeResource(dbHandle, tempRes.getResourceType(), tempRes.getResourceID(), tempRes.getData());
 					} catch(DLPFunctionCallException e2) {
-						postToLog("% *** Exception encountered while writing resource: " + e2.toString());
+						postToLog(rb.getString("engine.restore.writereserror")+" " + e2.toString());
 					}
 				}
 			} else {
@@ -467,22 +469,22 @@ private void restoreSync() throws NotConnectedException {
 						DLPRecord tempRec = (DLPRecord)currentDB.getElement(k);
 						jhsHandler.writeRecord(dbHandle, (byte)0, 0, tempRec.getAttributes(), tempRec.getCategory(), tempRec.getData());
 					} catch(DLPFunctionCallException e3) {
-						postToLog("% *** Exception encountered while writing record: " + e3.toString());
+						postToLog(rb.getString("engine.restore.writerecerror")+" " + e3.toString());
 					}
 				}
 			}
 			jhsHandler.closeDatabase(dbHandle);
 		} catch(DLPFunctionCallException e4) {
-			postToLog("Unable to restore database \"" + dbInfo.getName() + "\" due to exception: " + e4.toString());
+			postToLog(rb.getString("engine.restore.restoreerror1")+" \"" + dbInfo.getName() + "\" "+rb.getString("engine.restore.restoreerror2")+" " + e4.toString());
 
 			try {
 				jhsHandler.closeDatabase(dbHandle);
 			} catch(DLPFunctionCallException e5) {
-				postToLog("% Error encountered closing database: " + e5.toString() + "\n");
+				postToLog(rb.getString("engine.restore.closedberror")+" " + e5.toString() + "\n");
 			}
 		}
 	}
-	setStatus("Restore complete!");
+	setStatus(rb.getString("engine.restore.complete"));
 } /* end-method */
 
 // --------------------------------------------------------------------------
@@ -615,7 +617,7 @@ private void standardSync() throws NotConnectedException {
 	}
 
 	curr=root;
-	setStatus("Starting Synchronization...");
+	setStatus(rb.getString("engine.sync.start"));
 
 	while (curr!=null) {
 
@@ -625,12 +627,12 @@ private void standardSync() throws NotConnectedException {
          break;
       } /* endif */
 
-		setStatus("Calling Conduit " + curr.conduit.toString() + "...");
+		setStatus(rb.getString("engine.sync.conduit.calling")+" " + curr.conduit.toString() + "...");
 		try {
 			jhsHandler.openConduit();
 			curr.conduit.startSync(conduithandler, getUserInfo());
 		} catch(DLPFunctionCallException ex) {
-			setStatus("Encountered error syncing " + curr.conduit.toString() + "!");
+			setStatus(rb.getString("engine.sync.syncerror")+" " + curr.conduit.toString() + "!");
 		} finally {
 			curr=curr.next;
 		}
@@ -645,14 +647,14 @@ private void standardSync() throws NotConnectedException {
 	try {
 		jhsHandler.openConduit();
 		if (!(System.getProperty("jsyncman.bypassdefault")!=null && System.getProperty("jsyncman.bypassdefault").equals("true")) && parent.getDefaultConduit(this)!=null) {
-			setStatus("Backing up flagged Databases");
+			setStatus(rb.getString("engine.defaultconduit.backup"));
 			parent.getDefaultConduit(this).startSync(conduithandler, getUserInfo());
 		}
 	} catch(Throwable throwable) {
-		setStatus("Caught exception in default conduit: " + throwable.toString());
+		setStatus(rb.getString("engine.defaultconduit.exception")+" " + throwable.toString());
 	}
 	
-	setStatus("Finalizing Sync...");
+	setStatus(rb.getString("engine.sync.finalizing"));
 	return;
 } /* end-method */
 
@@ -673,18 +675,18 @@ private void startHotSync() {
 		Runtime.getRuntime().gc();
 
 		try {
-			setStatus("Waiting for Wakeup.");
+			setStatus(rb.getString("engine.sync.waiting"));
 			palmSyncLogBuffer=new StringBuffer();
 			jhsHandler.connect();
          startTime=System.currentTimeMillis();
 			
-			postToLog("Synchronization started at: "+new java.util.Date().toString());
-			setStatus("Starting HotSync Session...");
+			postToLog(rb.getString("engine.sync.syncstarttime")+" "+new java.util.Date().toString());
+			setStatus(rb.getString("engine.sync.start"));
 			if(parent!=null) parent.startOfSync(this);
 
          if (Thread.currentThread().isInterrupted()) {
             // Some thread has interrupted us -- so we end here.
-            setStatus("Synchronization canceled by thread interruption.");
+            setStatus(rb.getString("engine.threadinterrupted"));
             endHotSync(true);
             running=false;
             break;
@@ -696,16 +698,16 @@ private void startHotSync() {
 				try {
 					// Get the System Info
 					//jhsHandler.openConduit();
-					setStatus("Retrieving System Info.");
+					setStatus(rb.getString("engine.sync.getsysinfo"));
 					sysInfo = jhsHandler.getSystemInfo();
 					//postToLog(sysInfo.toString());
 				} catch(DLPFunctionCallException dlpfunctioncallexception) {
 					if (dlpfunctioncallexception.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-						setStatus("Synchronization canceled by user.");
+						setStatus(rb.getString("engine.sync.usercancelled"));
 						endHotSync(true);
 						continue;
 					} else {
-						setStatus("*** (2)Error encountered during sync initialization: " + dlpfunctioncallexception.toString());
+						setStatus(rb.getString("engine.sync.initerror")+" " + dlpfunctioncallexception.toString());
 					}
 				} 
 
@@ -716,11 +718,11 @@ private void startHotSync() {
 				jhsHandler.openConduit();
 				userInfo = jhsHandler.getUserInfo();
 				if(userInfo.getUserName() == null) throw new DLPFunctionCallException(DLPFunctionCallException.NO_DLP_ERROR);
-				setStatus("PalmPilot Owner: " + userInfo.getUserName());
+				setStatus(rb.getString("engine.sync.owner")+" " + userInfo.getUserName());
 				parent.processUser(userInfo, this);
 			} catch(DLPFunctionCallException ex) {
 				if (ex.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-					setStatus("Synchronization canceled by user.");
+					setStatus(rb.getString("engine.sync.usercancelled"));
 					endHotSync(true);
 					continue;
 				} else {
@@ -733,7 +735,7 @@ private void startHotSync() {
 							else endHotSync(false);
 							continue;
 						} catch(DLPFunctionCallException ex2) {
-							setStatus("Unable to write user info!");
+							setStatus(rb.getString("engine.sync.userinfo.writeerror"));
 						}
 					}
 					jhsHandler.stopTickles();
@@ -742,7 +744,7 @@ private void startHotSync() {
 
          if (Thread.currentThread().isInterrupted()) {
             // Some thread has interrupted us -- so we end here.
-            setStatus("Synchronization canceled by thread interruption.");
+            setStatus(rb.getString("engine.threadinterrupted"));
             endHotSync(true);
             running=false;
             break;
@@ -752,16 +754,16 @@ private void startHotSync() {
 
 			if((userInfo==null && parent.getSyncType(this)!=RESTORE_SYNC) || !parent.validateUser(userInfo.getUserID(), this)) {
 				// jSyncManager Security Check
-				setStatus("User not allowed to synchronize!  Aborting...");
+				setStatus(rb.getString("engine.sync.userinfo.notallowed"));
 				try {
-					jhsHandler.addSyncLogEntry("Unable to synchronize data as this Palm's user ID does not pass the hosts security check.  Synchronization aborted.");
+					jhsHandler.addSyncLogEntry(rb.getString("engine.sync.notallowed.log"));
 				} catch(DLPFunctionCallException exception) {
 					if (exception.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-						setStatus("Synchronization canceled by user.");
+						setStatus(rb.getString("engine.sync.usercancelled"));
 						endHotSync(true);
 						continue;
 					} else {
-						setStatus("*** (1)Error encountered during sync initialization: " + exception.toString());
+						setStatus(rb.getString("engine.sync.initerror")+" " + exception.toString());
 					}
 				} 
 				flag = false;
@@ -769,7 +771,7 @@ private void startHotSync() {
 
          if (Thread.currentThread().isInterrupted()) {
             // Some thread has interrupted us -- so we end here.
-            setStatus("Synchronization canceled by thread interruption.");
+            setStatus(rb.getString("engine.threadinterrupted"));
             endHotSync(true);
             running=false;
             break;
@@ -780,15 +782,15 @@ private void startHotSync() {
 				try {
 					// Get the Storage Info
 					jhsHandler.openConduit();
-					setStatus("Retrieving Storage Info.");
+					setStatus(rb.getString("engine.sync.getstorageinfo"));
 					storInfo = jhsHandler.getStorageInfo((byte)0);
 				} catch(DLPFunctionCallException dlpfunctioncallexception1) {
 					if (dlpfunctioncallexception1.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-						setStatus("Synchronization cancelled by user.");
+						setStatus(rb.getString("engine.sync.usercancelled"));
 						endHotSync(true);
 						continue;						
 					} else {
-						setStatus("*** (3)Error encountered during sync initialization: " + dlpfunctioncallexception1.toString());
+						setStatus(rb.getString("engine.sync.initerror")+" " + dlpfunctioncallexception1.toString());
 					}
 				}  
 
@@ -797,24 +799,24 @@ private void startHotSync() {
 				if(parent.useTimeSync(this) && (sysInfo.getCompatibilityVersion().getVersion()<3.1f
 					||sysInfo.getCompatibilityVersion().getVersion()>3.99f) ) {
 					// Synchronize the date/time
-					setStatus("Synchronizing Date/Time");
+					setStatus(rb.getString("engine.sync.datetime"));
 					try {
 						jhsHandler.openConduit();
 						jhsHandler.setTime(new GregorianCalendar());
 					} catch(DLPFunctionCallException dlpfunctioncallexception2) {
 						if (dlpfunctioncallexception2.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-							setStatus("Synchronization canceled by user.");
+							setStatus(rb.getString("engine.sync.usercancelled"));
 							endHotSync(true);
 							continue;
 						} else {
-							setStatus("*** (4)Error encountered during sync initialization: " + dlpfunctioncallexception2.toString());
+							setStatus(rb.getString("engine.sync.initerror")+" " + dlpfunctioncallexception2.toString());
 						}
 					} 
 				}
 				
             if (Thread.currentThread().isInterrupted()) {
                // Some thread has interrupted us -- so we end here.
-               setStatus("Synchronization canceled by thread interruption.");
+               setStatus(rb.getString("engine.threadinterrupted"));
                endHotSync(true);
                running=false;
                break;
@@ -824,7 +826,7 @@ private void startHotSync() {
 
 				try {
 					// Retrieve the database Info.
-					setStatus("Retrieving Database Info...");
+					setStatus(rb.getString("engine.sync.dbinfo"));
 					DLPDatabaseInfo dbInfoTemp;
 
 					databaseInfo.removeAllElements();
@@ -851,7 +853,7 @@ private void startHotSync() {
 
                   if (Thread.currentThread().isInterrupted()) {
                      // Some thread has interrupted us -- so we end here.
-                     setStatus("Synchronization canceled by thread interruption.");
+                     setStatus(rb.getString("engine.threadinterrupted"));
                      endHotSync(true);
                      running=false;
                      break;
@@ -859,11 +861,11 @@ private void startHotSync() {
 					} while (dbList.hasMoreElements());
 				} catch(DLPFunctionCallException dlpfunctioncallexception3) {
 					if (dlpfunctioncallexception3.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-						setStatus("Synchronization canceled by user.");
+						setStatus(rb.getString("engine.sync.usercancelled"));
 						endHotSync(true);
 						continue;
 					} else {
-						setStatus("*** (5)Error encountered during sync initialization: " + dlpfunctioncallexception3.toString());
+						setStatus(rb.getString("engine.sync.initerror")+" " + dlpfunctioncallexception3.toString());
 					}
 				} 
 
@@ -871,7 +873,7 @@ private void startHotSync() {
 
             if (Thread.currentThread().isInterrupted()) {
                // Some thread has interrupted us -- so we end here.
-               setStatus("Synchronization canceled by thread interruption.");
+               setStatus(rb.getString("engine.threadinterrupted"));
                endHotSync(true);
                running=false;
                break;
@@ -881,11 +883,11 @@ private void startHotSync() {
 					jhsHandler.openConduit();
 				} catch (DLPFunctionCallException dlpE2) {
 					if (dlpE2.getErrorCode()==DLP_Packet.ERR_CANCEL_SYNC) {
-						setStatus("Synchronization canceled by user.");
+						setStatus(rb.getString("engine.sync.usercancelled"));
 						endHotSync(true);
 						continue;
 					} else {
-						setStatus("*** (6)Error encountered during sync initialization: " + dlpE2.toString());
+						setStatus(rb.getString("engine.sync.initerror")+" " + dlpE2.toString());
 					}
 				} 
 
@@ -905,12 +907,12 @@ private void startHotSync() {
    // .......................................................................
 
 				try {
-					appendToPalmSyncLog("jSyncManager Sync complete at " + new GregorianCalendar().getTime().toString());
+					appendToPalmSyncLog(rb.getString("engine.sync.complete")+" " + new GregorianCalendar().getTime().toString());
 					jhsHandler.addSyncLogEntry(palmSyncLogBuffer.toString());
 				} catch(Exception exception1) {
-					setStatus("$$$ Error while writing sync log entry: " + exception1.toString());
+					setStatus(rb.getString("engine.sync.log.writeerror")+" " + exception1.toString());
 				}
-				setStatus("HotSync Successful!");
+				setStatus(rb.getString("engine.sync.success"));
 			}
 			endHotSync(true);
 
@@ -924,11 +926,12 @@ private void startHotSync() {
 
 
 		} catch(NotConnectedException ex) {
-			setStatus("*** Connection to Palm lost.  Aborting.");
+			setStatus(rb.getString("engine.sync.lostconnection"));
 			endHotSync(false);
 			continue;
 		} catch(SecurityException t) {
-			setStatus("Fatal sync exception caught: \n"+t.toString()+"\nAborting sync.");
+			postToLog(rb.getString("engine.sync.fatalexception")+"\n"+t.toString());
+         setStatus(rb.getString("engine.sync.aborting"));
 			endHotSync(false);
 			continue;
 		} 
