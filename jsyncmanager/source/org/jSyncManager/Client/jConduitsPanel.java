@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 3.2 2004/05/06 15:08:59 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
   * This class handles the jConduits panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 15:08:59 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.3 $
   */
 public final class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
    private JList jConduitList;
@@ -207,18 +207,18 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
 
       if (instDlg!=null) {
          if (ae.getSource()==instDlg.okButton) {
-            instDlg.setVisible(false);
+            instDlg.hide();
             installConduit(instDlg.getSelected());
             instDlg.getEntryField().setText("");
             instDlg.getEntryField().setEnabled(false);
-            instDlg.getNewentry().setSelected(false);
+            instDlg.clearButtons();
             return;
          } /* endif */
          if (ae.getSource()==instDlg.cancelButton) {
             instDlg.getEntryField().setText("");
             instDlg.getEntryField().setEnabled(false);
-            instDlg.getNewentry().setSelected(false);
-            instDlg.setVisible(false);
+            instDlg.clearButtons();
+            instDlg.hide();
          } /* endif */
       } /* endif */
    } // end-method
@@ -251,14 +251,14 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
       if (instDlg==null) instDlg = new JConduitInstallDialog(parent);
       instDlg.okButton.addActionListener(this);
       instDlg.cancelButton.addActionListener(this);
-      instDlg.setVisible(true);
+      instDlg.show();
    } // end-method
     
 // --------------------------------------------------------------------------
     
    private void installConduit(String s) {
       AbstractConduit conduit;
-      DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(instDlg, rb.getString("error.conduitinstaller.title"));
+      DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(getParentDialog(), rb.getString("error.conduitinstaller.title"));
         
       try {
          Class cls = Class.forName(s);
@@ -270,7 +270,7 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
          demd.setErrorText(rb.getString("error.conduitinstaller.notfound.error"));
          demd.setDescriptionText(rb.getString("error.conduitinstaller.notfound.desc"));
          demd.setDetailsText(t);
-         demd.setVisible(true);
+         demd.show();
          return;
       } // end-try
         
@@ -280,7 +280,7 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
          demd.setErrorText(rb.getString("error.conduitinstaller.notaconduit.error"));
          demd.setDescriptionText(rb.getString("error.conduitinstaller.notaconduit.desc"));
          demd.setDetailsText(rb.getString("error.conduitinstaller.notaconduit.details"));
-         demd.setVisible(true);
+         demd.show();
       } else {
          // Make sure this jConduit isn't already installed.
          try {
@@ -289,7 +289,7 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
             //demd.setErrorText(rb.getString("error.conduitinstaller.alreadyinstalled.error"));
             //demd.setDescriptionText(rb.getString("error.conduitinstaller.alreadyinstalled.desc"));
             //demd.setDetailsText(rb.getString("error.conduitinstaller.alreadyinstalled.details"));
-            //demd.setVisible(true);
+            //demd.show();
          } /* endtry */
          catch (Throwable t) {
             // If we get here, it's because the jConduit was /not/ found, which is what we want.
@@ -310,14 +310,16 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
 // --------------------------------------------------------------------------
     
    private void installConduit(AbstractConduit conduit) {
-      DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(instDlg, rb.getString("error.conduitinstaller.title"));
+      DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(getParentDialog(), rb.getString("error.conduitinstaller.title"));
 
       if (conduit==null) {
          // Handle Conduit Not Found error here
          demd.setErrorText(rb.getString("error.conduitinstaller.notfound.error"));
          demd.setDescriptionText(rb.getString("error.conduitinstaller.notfound.desc"));
-         demd.setDetailsText(rb.getString("error.conduitinstaller.notfound.desc"));
-         demd.setVisible(true);
+         Throwable t = instDlg.getFailureThrowable();
+         if (t == null) demd.setDetailsText(rb.getString("error.conduitinstaller.notfound.desc"));
+         else demd.setDetailsText(t);
+         demd.show();
          return;
       } /* endif */
         
@@ -327,7 +329,7 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
          demd.setErrorText(rb.getString("error.conduitinstaller.notaconduit.error"));
          demd.setDescriptionText(rb.getString("error.conduitinstaller.notaconduit.desc"));
          demd.setDetailsText(rb.getString("error.conduitinstaller.notaconduit.details"));
-         demd.setVisible(true);
+         demd.show();
       } else {
          // Make sure this jConduit isn't already installed.
          try {
@@ -363,6 +365,17 @@ void sendButtonActionMessage(int action) {
       AbstractConduit tempConduit = (AbstractConduit)((PluginSettings)jConduitIterator.next()).getAssociation();
       tempConduit.jConduitDialogActionPerformed(action);
    } // end-while
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the parent JDialog for this panel.
+  * @return  the parent JDialog for this panel.
+  */
+protected JDialog getParentDialog() {
+   Container temp = getParent();
+   while (!(temp instanceof JDialog)) temp = temp.getParent();
+   return (JDialog)temp;
 } // end-method
 
 // ==========================================================================

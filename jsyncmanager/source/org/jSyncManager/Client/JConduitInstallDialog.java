@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 3.4 2004/07/07 05:05:52 yaztromo Exp $
+// $Id: JConduitInstallDialog.java,v 3.5 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/07 05:05:52 $.
- * @version $Revision: 3.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+ * @version $Revision: 3.5 $
  */
 
 public final class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
@@ -59,7 +59,16 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
    JButton cancelButton  = new JButton(rb.getString("cancel_button"));
 
    private JRadioButton newentry = null;
+   
+   /** This radio button exists in the button group, but not on the panel itself.
+     * We use this button to clear the other buttons by selecting it.
+     */
+   private JRadioButton hiddenRadioButton = null;
    private JTextField entryField = new JTextField();
+   
+   /** This field is used to store a throwable for later display in an error dialog if we can't load a jConduit.
+     */
+   private Throwable thrownException = null;
     
    private class JConduitRadioButton extends JRadioButton {
       AbstractConduit conduit = null;
@@ -146,7 +155,10 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
       newentry = new JRadioButton(rb.getString("conduit.dlg.newentry"));
       bg.add(newentry);
       conduitmap.put(newentry, rb.getString("conduit.dlg.enternewconduit"));
-        
+      
+      hiddenRadioButton = new JRadioButton("null");
+      bg.add(hiddenRadioButton);
+            
       newentry.addActionListener(this);
         
       constraints.gridx = 0;
@@ -342,7 +354,8 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
                   ret = (AbstractConduit)cls.newInstance();
                } /* endtry */
                catch (Throwable t) {
-                  t.printStackTrace(System.err);
+                  thrownException = t;
+                  //t.printStackTrace(System.err);
                   return null;
                } /* endcatch */
             } else {
@@ -351,6 +364,7 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
             break;
          }
       }
+      if (ret == null) return null;
       ret.initialize();
       return ret;
    } // end-method
@@ -414,6 +428,18 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
       }
    } // end-method
     
+// --------------------------------------------------------------------------
+    
+      void clearButtons() {
+         hiddenRadioButton.doClick();
+      } // end-method
+
+// --------------------------------------------------------------------------
+    
+      Throwable getFailureThrowable() {
+         return thrownException;
+      } // end-method
+
 // ==========================================================================
     
 } // end-class

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: DetailedErrorMessageDialog.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas 
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
@@ -67,7 +67,7 @@ public class DetailedErrorMessageDialog extends JDialog {
      * @param title the title to use on this dialog.
      */
    public DetailedErrorMessageDialog(JDialog owner, String title) {
-      super(owner, title);
+      super(owner, title, false);
       createFields();
       createPanels();
       setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
@@ -240,8 +240,8 @@ public class DetailedErrorMessageDialog extends JDialog {
    /** Sets the visibility of this dialog.
      * @param b <b>true</b> if this dialog should be visible, <b>false</b> otherwise.
      */
-   public void setVisible(boolean b) {
-      super.setVisible(b);
+   public void show() {
+      super.show();
       pack();
    } // end-method
 
