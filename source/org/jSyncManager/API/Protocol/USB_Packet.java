@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB_Packet.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: USB_Packet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,33 +33,75 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** USB_Packet class.
   * This class holds a USB packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
+  * @version $Revision: 1.5 $
   */
 
 public class USB_Packet implements Serializable {
+
+   /** The packet type of the USB packet.       
+     * @see USB_Packet#DATA
+     * @see USB_Packet#ACK
+     * @see USB_Packet#NACK
+     * @see USB_Packet#TICKLE
+     * @see USB_Packet#ABORT
+     */
    public byte packetType;
+
+   /** This packets transaction ID.                                     */
    public byte transactionID;
+
+   /** The size of this packet, in bytes.                               */
    public int packetSize;
 
+   /** A value to denote that this packet is a data packet.             */
 	public static final byte DATA = 1;
+
+   /** A value to denote that this packet is an ACKnowledgement packet. */
 	public static final byte ACK = 2;
+
+   /** A value to denote that this packet is a Negative ACKnowledgement packet.
+     * Note that this type should not be used, as NACKs are unreliable,
+     * and are not used by any handheld devices.  It is provided here merely for the
+     * sake of completeness.
+     */
 	public static final byte NACK = 3;
+
+   /** A value to denote that this packet is a tickle packet.
+     * Tickle packets are used to keep the synchronization connection alive during
+     * lengthy periods of processing.  When received, the inter-packet timer is reset
+     * and the tickle packet is discarded.
+     */
 	public static final byte TICKLE = 4;
+
+   /** A value to denote that this packet is an abort packet.
+     * Abort packets are used to terminate the synchronization operation.
+     */
 	public static final byte ABORT = 8;
 
+   /** A byte array to hold this packets data portion.                              */
    public byte[] data;
 
+   /** A flag to denote wether or not this packet has been sent to the remote end.  */
 	public boolean sent;
 
 // ==========================================================================
 
+/** Create a new, empty USB_Packet instance.
+  * This method is only intended to be called from within this class 
+  * by the bytes2Packet method.
+  */
 private USB_Packet() {
    // Do nothing
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
+/** Create a new USB_Packet instance with the specified packet type, transaction ID, and data.
+  * @param type the packet type.
+  * @param transID the transaction ID for this packet.
+  * @param data the data to be encapsulated within this packet.
+  */
 public USB_Packet(byte type, byte transID, byte[] data) {
    packetType=type;
    transactionID=transID;
@@ -69,6 +111,10 @@ public USB_Packet(byte type, byte transID, byte[] data) {
 
 // ==========================================================================
 
+/** Convert an array of bytes representing a USB packet to a USB_Packet instance.
+  * @param pkt an array of bytes representing a USB packet.
+  * @return a USB_Packet representing the packet passed.
+  */
 public static USB_Packet bytes2Packet(byte pkt[]) {
 	USB_Packet usb_packet = new USB_Packet();
 	int i = 0;
@@ -85,6 +131,12 @@ public static USB_Packet bytes2Packet(byte pkt[]) {
 
 // --------------------------------------------------------------------------
 
+/** Convert two arrays of bytess representing a USB packet header 
+  * and data to a USB_Packet instance.
+  * @param headerPkt the byte array containing the packet header.
+  * @param dataPkt the data that is encapsulated inside this packet.
+  * @return a USB_Packet representing the packet passed.
+  */
 public static USB_Packet bytes2Packet(byte headerPkt[], byte dataPkt[]) {
 	USB_Packet usb_packet = new USB_Packet();
 	int i = 0;
@@ -98,6 +150,10 @@ public static USB_Packet bytes2Packet(byte headerPkt[], byte dataPkt[]) {
 
 // --------------------------------------------------------------------------
 
+/** Converts this USB_Packet instance into a byte array suitable 
+  * for transmission to a handheld device.
+  * @return an array of bytes containing this packet instances data.
+  */
 public byte[] packet2Bytes() {
 	byte pktdata[];
 

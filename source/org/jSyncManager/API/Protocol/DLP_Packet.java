@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.5 2003/02/26 05:12:53 yaztromo Exp $
+// $Id: DLP_Packet.java,v 1.6 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/26 05:12:53 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.6 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -42,131 +42,229 @@ public class DLP_Packet implements Serializable {
 // ==========================================================================
 
 	// --- DLP Header Abstract Class begins
+   /** The abstract DLP header class.
+     * This inner class contains the common elements of all DLP packets.
+     */
 	private abstract class DLPHeader implements Serializable {
+      /** The function ID for this packet.                                 */
 		byte functionID;
+
+      /** The number of arguments contained in this packet.                */
 		byte argCount;
+
+      /** The Argument objects for this packet.  May be null.              */
 		Argument args[];
 
+      /** Returns the total size of this packet, including all arguments.  
+        * @return the size of this packet, in bytes.
+        */
 		abstract int getSize();
 
+      /** Converts this packet to a byte array.                            
+        * @return a byte array representing this packet.
+        */
 		abstract byte[] packet2Bytes();
 
+      /** Returns the number of arguments.
+        * @return the number of arguments in this packet.
+        */
 		int countArgs() {
 			return args.length;
-		}
+		} // end-inner-method
 
+      /** Retreives the requested argument.
+        * @return  the requested argument.
+        */
 		Argument getArg(int i) {
 			if(i > args.length) return null;
 			else return args[i - 1];
-		}
+		} // end-inner-method
 
+      /** Constructs a new DLPHeader instance.
+        */
 		DLPHeader() {
 			args = null;
-		}
-	}
+		} // end-inner-constructor
+	} // end-inner-class
 	// --- DLP Header Abstract Class ends
 
 // --------------------------------------------------------------------------
 
 	// --- DLP Request Header Class begins
+   /** The DLP Request Header object.
+     * This is the DLP type always passed from the host to the handheld.
+     */
 	private class DLPRequestHeader extends DLPHeader implements Serializable {
+      /** Constructs a new, empty DLPRequestHeader object.                 */
 		DLPRequestHeader() { 
 			super();
-		}
+		} // end-inner-constructor
 
+      /** Returns the size of this packet.                                 */
 		int getSize() {
 			int i = 2;
 			if(args == null || args.length == 0) return i;
 			for(int j = 0; j < args.length; j++) i += args[j].getSize();
 			return i;
-		}
+		} // end-inner-method
 
+      /** Converts this packet object to an array of bytes.                */
 		byte[] packet2Bytes() {
-			byte abyte0[] = new byte[getSize()];
+			byte ret[] = new byte[getSize()];
 			int i = 0;
-			abyte0[i++] = functionID;
-			abyte0[i++] = argCount;
+			ret[i++] = functionID;
+			ret[i++] = argCount;
 			if(args != null) {
 				for(int j = 0; j < argCount; j++) {
-					byte abyte1[] = args[j].arg2Bytes();
-					System.arraycopy(abyte1, 0, abyte0, i, abyte1.length);
+					byte temp[] = args[j].arg2Bytes();
+					System.arraycopy(temp, 0, ret, i, temp.length);
 				}
 			}
-			return abyte0;
-		}
-	}
+			return ret;
+		} // end-inner-method
+	} // end-inner-class
 	// --- DLP Request Header Class ends
 
 // --------------------------------------------------------------------------
 
 	// --- DLP Response Header Class begins
+   /** The DLPResponseHeader packet type.
+     * This packet type is always sent by the handheld in response to a
+     * DLPRequestHeader.  If the request results in an error, this packet will be sent back
+     * containing the resulting error code.  Otherwise, this response will contain the response
+     * arguments.
+     */
 	private class DLPResponseHeader extends DLPHeader implements Serializable {
+      /** The error code associated with this packet.                      */
 		char errorCode;
 
+      /** Constructs a new DLP response header object.                     */
 		DLPResponseHeader() {
 			super();
-		}
+		} // end-inner-constructor
 
+      /** Returns the size of this response packet.
+        * @return the size of this response packet.
+        */
 		int getSize() {
 			int i = 4;
 			if(args == null || args.length == 0) return i;
 			for(int j = 0; j < args.length; j++) i += args[j].getSize();
 			return i;
-		}
+		} // end-inner-method
 
+      /** Converts this packet object to a series of bytes.
+        * @return this packet, represented as an array of bytes.
+        */
 		byte[] packet2Bytes() {
-			byte abyte0[] = new byte[getSize()];
+			byte ret[] = new byte[getSize()];
 			int i = 0;
-			abyte0[i++] = functionID;
-			abyte0[i++] = argCount;
-			abyte0[i++] = (byte)(errorCode / 256);
-			abyte0[i++] = (byte)(errorCode % 256);
+			ret[i++] = functionID;
+			ret[i++] = argCount;
+			ret[i++] = (byte)(errorCode / 256);
+			ret[i++] = (byte)(errorCode % 256);
 			if(args != null) {
 				for(int j = 0; j < argCount; j++) {
-					byte abyte1[] = args[j].arg2Bytes();
-					System.arraycopy(abyte1, 0, abyte0, i, abyte1.length);
+					byte temp[] = args[j].arg2Bytes();
+					System.arraycopy(temp, 0, ret, i, temp.length);
 				}
 			}
-			return abyte0;
-		}
-	}
+			return ret;
+		} // end-inner-method
+	} // end-inner-class
 	// --- DLP Response Header Class ends
 
 // --------------------------------------------------------------------------
 
 	// --- DLP Argument Abstract Class begins
+   /** An abstract class representing an argument.
+     * This class provides the interface for accessing the data in all the different
+     * argument formats.  Argument types must implement this interface to be accessable by the
+     * DLP_Packet class.
+     */
 	private abstract class Argument implements Serializable {
+      /** Constructs a new Argument.  As this class is abstract, 
+        * direct calls to this constructor will fail.
+        */
 		Argument() { }
-		abstract Argument bytes2Arg(byte abyte0[]);
+
+      /** Converts an array of bytes containing an argument into an Argument object.
+        * @param data the byte array containing the argument.
+        */
+		abstract Argument bytes2Arg(byte data[]);
+
+      /** Converts this argument into an array of bytes.
+        * @return a byte array representation of this argument.
+        */
 		abstract byte[] arg2Bytes();
+
+      /** Retreives the size of this argument.
+        * @return the size of this argument.
+        */
 		abstract int getSize();
+
+      /** Gets this arguments data as an array of bytes.
+        * Calls to this method differ from arg2Bytes in that where it returns
+        * the full bytes of the argument (including any header information), calls to this
+        * method will return only the data that this argument contains.
+        * @return an array of bytes containing this argument objects data.
+        */
 		abstract byte[] getArgument();
-	}
+	} // end-inner-class
 	// --- DLP Argument Abstract Class ends
 
 // --------------------------------------------------------------------------
 
    // --- DLP RPC Argument Class Begins
+   /** An Argument subclass for RPC responses.
+     * Remote Procedure Call (RPC) responses from the handheld are as one big
+     * byte array, all of which is data.  There are no headers.  As our DLP implementation
+     * will only hold "arguments", this class is provided as a sort of headerless argument type.
+     */
    private class RPCArgument extends Argument implements Serializable {
-      byte data[];      // RPC "arguments" are just one big array of bytes, with no other info.
+
+      /** The bytes of the argument.
+        * RPC "arguments" are just one big array of bytes, with no other info.
+        */
+      byte data[];
+
+      /** Create a new RPC argument.                                       */
       RPCArgument() {
          super();
-      }
+      } // end-inner-constructor
+
+      /** Converts an array of bytes to an RPC argument type.
+        * @param inData in input byte array.
+        * @return an Argument representation of the input data byte array.
+        */
       Argument bytes2Arg(byte inData[]) {
          RPCArgument ret=new RPCArgument();
          ret.data=new byte[inData.length];
          System.arraycopy(inData, 0, ret.data, 0, inData.length);
          return ret;
-      }
+      } // end-inner-method
+
+      /** Converts this argument into an array of bytes.
+        * @return a byte array representation of this argument.
+        */
 		byte[] arg2Bytes() {
          return data;
-      }
+      } // end-inner-method
+
+      /** Retreives the size of this argument.
+        * @return the size of this argument.
+        */
 		int getSize() {
          return data.length;
-      }
+      } // end-inner-method
+
+      /** Gets this arguments data as an array of bytes.
+        * in the RPC Argument, this returns the same information as arg2Bytes.
+        * @return an array of bytes containing this argument objects data.
+        */
 		byte[] getArgument() {
          return data;
-      }
+      } // end-inner-method
    } // end-inner-class
 
    // --- DLP RPC Argument Class Ends
@@ -174,222 +272,395 @@ public class DLP_Packet implements Serializable {
 // --------------------------------------------------------------------------
 
 	// --- DLP Short Argument Class begins
+   /** The short argument abstract class.
+     * This argument type is used as a parent to all "short" arguments.  Short arguments
+     * all contain an argument ID, and can have multiple representations.
+     */
 	private abstract class ShortArgument extends Argument implements Serializable {
+      /** A field to hold this arguments ID number.            */
 		byte argumentID;
+
+      /** The data contained by this argument.                 */
 		byte data[];
 
+      /** Create a new short argument.
+        * This class cannot be constructed directly, as it is marked as abstract.
+        * Instead, this is provided so subclasses can call super() in their constructors.
+        */
 		ShortArgument() {
 			super();
-		}
-	}
+		} // end-inner-constructor
+	} // end-inner-class
 	// --- DLP Short Argument Class ends
 
 // --------------------------------------------------------------------------
 
 	// --- DLP Tiny Argument Class begins
+   /** The Tiny Argument type.
+     * This argument type is used for arguments no more than 256 bytes in length.
+     */
 	private class TinyArgument extends ShortArgument implements Serializable {
+      /** The unsigned size of the argument.                               */
 		byte argumentSize;
 
+      /** Creates a new TinyArgument.                                      */
 		TinyArgument() {
 			super();
-		}
+		} // end-inner-constructor
 
-		Argument bytes2Arg(byte abyte0[]) {
-			if(abyte0.length == 0) return null;
+      /** Converts an array of bytes to a tiny argument type.
+        * @param inData in input byte array.
+        * @return an Argument representation of the input data byte array.
+        */
+		Argument bytes2Arg(byte data[]) {
+			if(data.length == 0) return null;
 			TinyArgument tinyargument = new TinyArgument();
-			tinyargument.argumentID = abyte0[0];
-			tinyargument.argumentSize = abyte0[1];
-			tinyargument.data = new byte[abyte0.length - 2];
-			//for(int i = 2; i < abyte0.length; i++) tinyargument.data[i - 2] = abyte0[i];
-			System.arraycopy(abyte0, 2, tinyargument.data, 0, abyte0.length-2);
+			tinyargument.argumentID = data[0];
+			tinyargument.argumentSize = data[1];
+			tinyargument.data = new byte[data.length - 2];
+			System.arraycopy(data, 2, tinyargument.data, 0, data.length-2);
 			return tinyargument;
-		}
+		} // end-inner-method
 
+      /** Converts this argument into an array of bytes.
+        * @return a byte array representation of this argument.
+        */
 		byte[] arg2Bytes() {
-			byte abyte0[];
+			byte ret[];
 			if(data == null) {
-				abyte0 = new byte[2];
-				abyte0[0] = argumentID;
-				abyte0[1] = argumentSize;
+				ret = new byte[2];
+				ret[0] = argumentID;
+				ret[1] = argumentSize;
 			} else {
-				abyte0 = new byte[data.length + 2];
-				abyte0[0] = argumentID;
-				abyte0[1] = argumentSize;
-				//for(int i = 2; i < abyte0.length; i++) abyte0[i] = data[i - 2];
-				System.arraycopy(data, 0, abyte0, 2, abyte0.length-2);
+				ret = new byte[data.length + 2];
+				ret[0] = argumentID;
+				ret[1] = argumentSize;
+				System.arraycopy(data, 0, ret, 2, ret.length-2);
 			}
-			return abyte0;
-		}
+			return ret;
+		} // end-inner-method
 
+      /** Retreives the size of this argument.
+        * @return the size of this argument.
+        */
 		int getSize() {
 			if(data == null) return 2;
 			else return data.length + 2;
-		}
+		} // end-inner-method
 
+      /** Gets this arguments data as an array of bytes.
+        * Calls to this method differ from arg2Bytes in that where it returns
+        * the full bytes of the argument (including any header information), calls to this
+        * method will return only the data that this argument contains.
+        * @return an array of bytes containing this argument objects data.
+        */
 		byte[] getArgument() {
 			if(data == null) return null;
 			else return data;
-		}
-	}
+		} // end-inner-method
+	} // end-inner-class
 	// --- DLP Tiny Argument Class ends
 
 // --------------------------------------------------------------------------
 
 	// --- DLP Small Argument Class begins
+   /** The Small Argument type.
+     * This argument type is for arguments that are at most 65 536 bytes in length.
+     */
 	private class SmallArgument extends ShortArgument implements Serializable {
-		byte unused;
+      /** An unused alignment byte.                                        */
+		byte unused=0;
+
+      /** The size of the argument.                                        */
 		char argumentSize;
 
+      /** Constructs a new Small Argument object.                          */
 		SmallArgument() {
 			super();
-			unused = 0;
-		}
+		} // end-inner-constructor
 
-		Argument bytes2Arg(byte abyte0[]) {
-			if(abyte0.length == 0) return null;
+      /** Converts an array of bytes to a small argument type.
+        * @param inData in input byte array.
+        * @return an Argument representation of the input data byte array.
+        */
+		Argument bytes2Arg(byte data[]) {
+			if(data.length == 0) return null;
 			SmallArgument smallargument = new SmallArgument();
-			smallargument.argumentID = abyte0[0];
-			smallargument.argumentSize = UnsignedByte.unsignedBytes2Char(abyte0[2], abyte0[3]);
-			smallargument.data = new byte[abyte0.length - 4];
-			//for(int i = 4; i < abyte0.length; i++) smallargument.data[i - 4] = abyte0[i];
-			System.arraycopy(abyte0, 4, smallargument.data, 0, abyte0.length-4);
+			smallargument.argumentID = data[0];
+			smallargument.argumentSize = UnsignedByte.unsignedBytes2Char(data[2], data[3]);
+			smallargument.data = new byte[data.length - 4];
+			System.arraycopy(data, 4, smallargument.data, 0, data.length-4);
 			return smallargument;
-		}
+		} // end-inner-method
 
+      /** Converts this argument into an array of bytes.
+        * @return a byte array representation of this argument.
+        */
 		byte[] arg2Bytes() {
-			byte abyte0[];
+			byte ret[];
 			if(data == null) {
-				abyte0 = new byte[4];
-				abyte0[0] = argumentID;
-				abyte0[1] = 0;
-				abyte0[2] = (byte)(argumentSize / 256);
-				abyte0[3] = (byte)(argumentSize % 256);
+				ret = new byte[4];
+				ret[0] = argumentID;
+				ret[1] = 0;
+				ret[2] = (byte)(argumentSize / 256);
+				ret[3] = (byte)(argumentSize % 256);
 			} else {
-				abyte0 = new byte[data.length + 4];
-				abyte0[0] = argumentID;
-				abyte0[1] = 0;
-				abyte0[2] = (byte)(argumentSize / 256);
-				abyte0[3] = (byte)(argumentSize % 256);
-				//for(int i = 4; i < abyte0.length; i++) abyte0[i] = data[i - 4];
-				System.arraycopy(data, 0, abyte0, 4, abyte0.length-4);
+				ret = new byte[data.length + 4];
+				ret[0] = argumentID;
+				ret[1] = 0;
+				ret[2] = (byte)(argumentSize / 256);
+				ret[3] = (byte)(argumentSize % 256);
+				System.arraycopy(data, 0, ret, 4, ret.length-4);
 			}
-			return abyte0;
-		}
+			return ret;
+		} // end-inner-method
 
+      /** Retreives the size of this argument.
+        * @return the size of this argument.
+        */
 		int getSize() {
 			if(data == null) return 4;
 			else return data.length + 4;
-		}
+		} // end-inner-method
 
+      /** Gets this arguments data as an array of bytes.
+        * Calls to this method differ from arg2Bytes in that where it returns
+        * the full bytes of the argument (including any header information), calls to this
+        * method will return only the data that this argument contains.
+        * @return an array of bytes containing this argument objects data.
+        */
 		byte[] getArgument() {
 			if(data == null) return null;
 			else return data;
-		}
-	}
+		} // end-inner-method
+	} // end-inner-class
 	// --- DLP Small Argument Class ends
 
 // --------------------------------------------------------------------------
 
 	// --- DLP Long Argument Class begins
+   /** The Long argument type.  This is used for arguments up to a whopping
+     * 4294967295 (2**32-1) bytes in size!
+     */
 	private class LongArgument extends Argument implements Serializable {
+      /** This arguments ID value.                                         */
 		char argumentID;
+
+      /** The size of this argument (excluding the header).                */
 		int argumentSize;
+
+      /** The data contained within this argument.                         */
 		byte data[];
 
+      /** Creates a new Long Argument.                                     */
 		LongArgument() {
 			super();
-		}
+		} // end-inner-constructor
 
-		Argument bytes2Arg(byte abyte0[]) {
-			if(abyte0.length == 0) return null;
+      /** Converts an array of bytes to a long argument type.
+        * @param inData in input byte array.
+        * @return an Argument representation of the input data byte array.
+        */
+		Argument bytes2Arg(byte data[]) {
+			if(data.length == 0) return null;
 			LongArgument longargument = new LongArgument();
-			longargument.argumentID = UnsignedByte.unsignedBytes2Char(abyte0[0], abyte0[1]);
-			longargument.argumentSize = UnsignedByte.unsignedBytes2Int(abyte0[2], abyte0[3], abyte0[4], abyte0[5]);
-			longargument.data = new byte[abyte0.length - 6];
-			System.arraycopy(abyte0, 6, longargument.data, 0, abyte0.length-6);
+			longargument.argumentID = UnsignedByte.unsignedBytes2Char(data[0], data[1]);
+			longargument.argumentSize = UnsignedByte.unsignedBytes2Int(data[2], data[3], data[4], data[5]);
+			longargument.data = new byte[data.length - 6];
+			System.arraycopy(data, 6, longargument.data, 0, data.length-6);
 			return longargument;
-		}
+		} // end-inner-method
 
+      /** Converts this argument into an array of bytes.
+        * @return a byte array representation of this argument.
+        */
 		byte[] arg2Bytes() {
-			byte abyte0[];
+			byte ret[];
 			if(data == null) {
-				abyte0 = new byte[6];
-				abyte0[0] = (byte)(argumentID / 256);
-				abyte0[1] = (byte)(argumentID % 256);
-				abyte0[2] = (byte)(argumentSize / 0x1000000);
-				abyte0[3] = (byte)((argumentSize & 0xff0000) / 0x10000);
-				abyte0[4] = (byte)((argumentSize & 0xff00) / 256);
-				abyte0[5] = (byte)(argumentSize & 0xff);
+				ret = new byte[6];
+				ret[0] = (byte)(argumentID / 256);
+				ret[1] = (byte)(argumentID % 256);
+				ret[2] = (byte)(argumentSize / 0x1000000);
+				ret[3] = (byte)((argumentSize & 0xff0000) / 0x10000);
+				ret[4] = (byte)((argumentSize & 0xff00) / 256);
+				ret[5] = (byte)(argumentSize & 0xff);
 			} else {
-				abyte0 = new byte[data.length + 6];
-				abyte0[0] = (byte)(argumentID / 256);
-				abyte0[1] = (byte)(argumentID % 256);
-				abyte0[2] = (byte)(argumentSize / 0x1000000);
-				abyte0[3] = (byte)((argumentSize & 0xff0000) / 0x10000);
-				abyte0[4] = (byte)((argumentSize & 0xff00) / 256);
-				abyte0[5] = (byte)(argumentSize & 0x100);
-				System.arraycopy(data, 0, abyte0, 6, abyte0.length-6);
+				ret = new byte[data.length + 6];
+				ret[0] = (byte)(argumentID / 256);
+				ret[1] = (byte)(argumentID % 256);
+				ret[2] = (byte)(argumentSize / 0x1000000);
+				ret[3] = (byte)((argumentSize & 0xff0000) / 0x10000);
+				ret[4] = (byte)((argumentSize & 0xff00) / 256);
+				ret[5] = (byte)(argumentSize & 0x100);
+				System.arraycopy(data, 0, ret, 6, ret.length-6);
 			}
-			return abyte0;
-		}
+			return ret;
+		} // end-inner-method
 
+      /** Retreives the size of this argument.
+        * @return the size of this argument.
+        */
 		int getSize() {
 			if(data == null) return 6;
 			else return data.length + 6;
-		}
+		} // end-inner-method
 
+      /** Gets this arguments data as an array of bytes.
+        * Calls to this method differ from arg2Bytes in that where it returns
+        * the full bytes of the argument (including any header information), calls to this
+        * method will return only the data that this argument contains.
+        * @return an array of bytes containing this argument objects data.
+        */
 		byte[] getArgument() {
 			if(data == null) return null;
 			else return data;
-		}
-	}
+		} // end-inner-method
+	} // end-inner-class
 	// --- DLP Long Argument Class ends
 
 // ==========================================================================
 
 	// DLP Function codes
+
+   /** DLP function code for reading the user information.                 */
 	public static final byte READ_USER_INFO = 16;
+
+   /** DLP function code for writing the user information.                 */
 	public static final byte WRITE_USER_INFO = 17;
+
+   /** DLP function code for reading the system information.               */
 	public static final byte READ_SYSTEM_INFO = 18;
+
+   /** DLP function code for reading the time on the handheld              */
 	public static final byte GET_TIME = 19;
+
+   /** DLP function code for setting the time on the handheld              */
 	public static final byte SET_TIME = 20;
+
+   /** DLP function code for reading the storage information.              */
 	public static final byte READ_STORAGE_INFO = 21;
+
+   /** DLP function code for reading the database list.                    */
 	public static final byte READ_DATABASE_LIST = 22;
+
+   /** DLP function code for opening a database.                           */
 	public static final byte OPEN_DATABASE = 23;
+
+   /** DLP function code for creating a database.                          */
 	public static final byte CREATE_DATABASE = 24;
+
+   /** DLP function code for closing a database.                           */
 	public static final byte CLOSE_DATABASE = 25;
+
+   /** DLP function code for deleting a database.                          */
 	public static final byte DELETE_DATABASE = 26;
+
+   /** DLP function code for reading an open databases application block.  */
 	public static final byte READ_APP_BLOCK = 27;
+
+   /** DLP function code for writing an open databases application block.  */
 	public static final byte WRITE_APP_BLOCK = 28;
+
+   /** DLP function code for reading a sort databases application block.   */
 	public static final byte READ_SORT_BLOCK = 29;
+
+   /** DLP function code for writing a sort databases application block.   */
 	public static final byte WRITE_SORT_BLOCK = 30;
+
+   /** DLP function code for reading the next modified record from a database.
+     */
 	public static final byte READ_NEXT_MOD_REC = 31;
+
+   /** DLP function code for reading a record from a database.             */
 	public static final byte READ_RECORD = 32;
+
+   /** DLP function code for writing a record to a database.               */
 	public static final byte WRITE_RECORD = 33;
+
+   /** DLP function code for deleting a record to a database.              */
 	public static final byte DELETE_RECORD = 34;
+
+   /** DLP function code for reading a resource from a database.           */
 	public static final byte READ_RESOURCE = 35;
+
+   /** DLP function code for writing a resource from a database.           */
 	public static final byte WRITE_RESOURCE = 36;
+
+   /** DLP function code for deleting a resource from a database.          */
 	public static final byte DELETE_RESOURCE = 37;
+
+
+   /** DLP function code for cleaning up a database.
+     * "Cleaning up" involves removing all records that were flagged as deleted,
+     * and resetting all modified flags in the database.
+     */
 	public static final byte CLEANUP_DATABASE = 38;
+
+   /** DLP function code to reset all the synchronization flags.           */
 	public static final byte RESET_SYNC_FLAGS = 39;
+
+   /** DLP function code to call a handheld application.                   */
 	public static final byte CALL_APPLICATION = 40;
+
+
+   /** DLP function code to force a handheld soft reset after the synchronization.
+     */
 	public static final byte RESET_SYSTEM = 41;
+
+   /** DLP function code to add an entry to the handheld sync log.         */
 	public static final byte ADD_SYNC_LOG_ENTRY = 42;
+
+   /** DLP function code to read the information on an open database.      */
 	public static final byte READ_OPEN_DB_INFO = 43;
+
+   /** DLP function code to move a category from one ID to another.        */
 	public static final byte MOVE_CATEGORY = 44;
+
+   /** DLP function code to process a Remote Procedure Call request.       */
 	public static final byte PROCESS_RPC = 45;
+
+   /** DLP function code to open a conduit.
+     * Calling this DLP function allows the Palm to update its display when a Conduit
+     * is initialized for synchronization.
+     */
 	public static final byte OPEN_CONDUIT = 46;
+
+   /** DLP function code to end a synchronization operation.               */
 	public static final byte END_OF_SYNC = 47;
+
+   /** DLP function code to reset the record index for all "get next" calls. 
+     */
 	public static final byte RESET_RECORD_INDEX = 48;
+
+   /** DLP function code to read a databases record ID list.               */
 	public static final byte READ_REC_ID_LIST = 49;
+
+   /** DLP function code to read the next category in a record.            */
 	public static final byte READ_NEXT_REC_IN_CAT = 50;
+
+   /** DLP function code to read the next modified record in a category.   */
 	public static final byte READ_NEXT_MOD_REC_IN_CAT = 51;
+
+   /** DLP function code to read an application preference.                */
 	public static final byte READ_APP_PREFERENCE = 52;
+
+   /** DLP function code to write an application preference.               */
+
 	public static final byte WRITE_APP_PREFERENCE = 53;
+
+   /** DLP function code to read the network HotSync information.          */
 	public static final byte READ_NET_SYNC_INFO = 54;
+
+   /** DLP function code to write the network HotSync information.         */
 	public static final byte WRITE_NET_SYNC_INFO = 55;
+
+   /** DLP function code to read a feature from the handheld.              */
 	public static final byte READ_FEATURE = 56;
+
+   /** DLP function code to find a database.                               */
 	public static final byte FIND_DB = 57;
+
+   /** DLP function code to set the database information.                  */
 	public static final byte SET_DB_INFO = 58;
 
 // --------------------------------------------------------------------------
