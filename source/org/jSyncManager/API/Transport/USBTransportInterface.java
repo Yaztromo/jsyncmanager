@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransportInterface.java,v 1.1 2002/11/23 21:35:39 yaztromo Exp $
+// $Id: USBTransportInterface.java,v 1.1.1.1 2002/11/27 17:28:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -32,9 +32,9 @@ package org.jSyncManager.API.Transport;
  * USB Transport Class.
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/23 21:35:39 $.
- * @version $Revision: 1.1 $
+ * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+ * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:23 $.
+ * @version $Revision: 1.1.1.1 $
  */
 
 public abstract class USBTransportInterface extends SLPTransportInterface {

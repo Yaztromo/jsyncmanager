@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TransportException.java,v 1.5 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: TransportException.java,v 1.1.1.1 2002/11/27 17:28:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -28,9 +28,9 @@ package org.jSyncManager.API.Transport;
 // ==========================================================================
 
 /** An exception class for dealing with errors while initializing the transport class.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.5 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:22 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class TransportException extends Exception {
