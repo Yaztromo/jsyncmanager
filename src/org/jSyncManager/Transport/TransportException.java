@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: TransportException.java,v 1.1 2002/11/10 22:50:49 yaztromo Exp $
+// $Id: TransportException.java,v 1.2 2002/11/12 20:38:23 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -15,8 +15,8 @@ package jSyncManager.Transport;
 
 /** An exception class for dealing with errors while initializing the transport class.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:49 $.
-  * @version $Revision: 1.1 $
+  * @author Last modified by: $Author: dingodave $ on $Date: 2002/11/12 20:38:23 $.
+  * @version $Revision: 1.2 $
   */
 
 public class TransportException extends Exception {
@@ -105,11 +105,20 @@ public Throwable getException() {
    return ex;
 } // end-method
 
-// ==========================================================================
+// --------------------------------------------------------------------------
 
 public java.lang.String toString() {
-	return new String(getException().toString() + ": Reason Code: " + getReasonCode());
-}
+   String exceptionText;
+   if (getException()!=null) {
+      exceptionText=getException().toString();
+   } else {
+      exceptionText="No Exception";
+   } /* endif */
+
+	return new String("TransportException: " + exceptionText + ": Reason Code: " + getReasonCode());
+} // end-method
+
+// ==========================================================================
 
 } // end-class
 
