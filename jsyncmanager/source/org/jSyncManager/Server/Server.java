@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.16 2004/11/16 00:02:45 yaztromo Exp $
+// $Id: Server.java,v 3.17 2004/11/30 01:50:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -48,8 +48,8 @@ import java.rmi.server.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/16 00:02:45 $.
-  * @version $Revision: 3.16 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/30 01:50:39 $.
+  * @version $Revision: 3.17 $
   */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, ServerRMIInterface {
@@ -66,8 +66,15 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
    private UserValidationInterface userValidator = null;
    private boolean logToConsole = false;
    
+   private static final int FIRST_TCP_ID_NUM = 2000000000;
+   private int nextTCPid = FIRST_TCP_ID_NUM;
+   
+   private Hashtable socketLogTable = null;
+   
    /** The default filename for the jConduit serialization file.  */
    public static final String JCONDUIT_FILE = "jsyncmanserver.jconduits";
+
+   
 
 // --------------------------------------------------------------------------
 
@@ -260,6 +267,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
       // Configure the TCP/IP sync server settings, if enabled
       String tcpEnable=props.getProperty("jsyncman.server.networkSync.enable").trim();
       if(tcpEnable.toUpperCase().equals("TRUE")) {
+         socketLogTable = new Hashtable();
          String tcpMaxConnsString = props.getProperty("jsyncman.server.networkSync.maxSockets").trim();
          try {
             tcpMaxConnections = Integer.parseInt(tcpMaxConnsString);
@@ -434,7 +442,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
          server=new Server();
          Naming.rebind("jsm_server", server);
       } catch (java.rmi.ConnectException e) {
-         System.out.println("The RMI Registry service isn't running.  Continuing without RMI support.");
+         System.err.println("The RMI Registry service isn't running.  Continuing without RMI support.");
          //System.setSecurityManager(security);
       } catch (Exception e) {
          // This should never happen
@@ -464,8 +472,15 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
      * @param x the message to be written to the log file.
      */
    private void printLineToLog(int syncNum, String x) {
-      if (syncNum == -1) System.out.println("[TCP] "+x);
-      else logStreams[syncNum].printlnToSuper("["+syncNum+"] "+x);
+      if (syncNum < FIRST_TCP_ID_NUM) {
+         // Grab the stream to write to from the hash table
+         LogPrintStream lps = (LogPrintStream)socketLogTable.get(new Integer(syncNum));
+         if (lps==null) {
+            System.err.println("Unable to find TCP socket with ID: "+syncNum);
+            return;
+         } // end-if
+         lps.printlnToSuper("[TCP] "+x);
+      } else logStreams[syncNum].printlnToSuper("["+syncNum+"] "+x);
    } // end-method
 
 // --------------------------------------------------------------------------
@@ -601,10 +616,13 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
       
          LogPrintStream lps = null;
 
-         if(fos!=null) lps=new LogPrintStream(fos, -1);
-         else if(logToConsole) {
-            lps=new LogPrintStream(System.err, -1);
+         if(fos!=null) {
+            lps=new LogPrintStream(fos, nextTCPid);
+         } else if(logToConsole) {
+            lps=new LogPrintStream(System.err, nextTCPid);
          } // end-if
+
+         socketLogTable.put(new Integer(nextTCPid++), lps);
 
          if (lps!=null) sync.setLogStream(lps);
          sync.setRunOnceMode(true);
