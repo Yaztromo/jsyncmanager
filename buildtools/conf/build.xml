@@ -52,7 +52,9 @@
 	
 	<target name="copy.img">
 		<copy todir="${build.classes.dir}">
-			<fileset dir="${img.dir}"/>
+			<fileset dir="${src.dir}">
+				<include name="**/*.gif"/>
+			</fileset>
 		</copy>
 	</target>
 	
@@ -69,6 +71,7 @@
 	<target name="compile.init" depends="init">
 		<!-- Create the build directory structure used by compile -->
 		<mkdir dir="${build.classes.dir}"/>
+		<antcall target="copy.img"/>
 		<antcall target="copy.conf"/>
 		<available classname="usb.core.USBListener" classpath="${compile.classpath}"
 						property="usb.exists" value="true"/>
