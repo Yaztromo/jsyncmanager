@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObjectSet.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vObjectSet.java,v 1.2 2004/07/27 15:35:07 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -96,7 +96,7 @@ public class vObjectSet extends LinkedList {
          Object paramobjs[] = {file, new Integer(lineno)};
 
          String tmpname = parseVObjectName(file.getLine(lineno));
-         tmpstr = resources.get("VOBJECT." + tmpname.toUpperCase());
+         tmpstr = resources.get(tmpname, "VOBJECT." + tmpname.toUpperCase());
          if (tmpstr != null) {
             obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
          }
@@ -114,7 +114,7 @@ public class vObjectSet extends LinkedList {
          throw(new java.text.ParseException("Invalid object: Illegal Access (" + tmpstr + ":\n" + exc.getMessage(), 0));
       }
       catch (java.lang.reflect.InvocationTargetException exc) {
-         throw(new java.text.ParseException("Invalid invocation of " + tmpstr, 0));
+         throw(new java.text.ParseException("Invalid invocation of " + tmpstr + ": " + exc.getTargetException().getMessage(), 0));
       }
       
       return obj;

@@ -20,15 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vAgent.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
 
 import java.io.*;
 
-import org.jSyncManager.API.Conduit.Tools.JSXMLElement;
-
+import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCard;
 
@@ -86,5 +85,10 @@ public class vAgent extends vCard {
       }
       
       return tmpstr;
+   }
+   
+   public AddressRecord getRecord(AddressRecord rec) {
+      rec.setNote(toString());
+      return rec;
    }
 }

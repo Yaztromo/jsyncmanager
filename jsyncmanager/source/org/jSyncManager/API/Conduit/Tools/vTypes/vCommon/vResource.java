@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vResource.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -105,26 +105,38 @@ public class vResource extends java.util.HashMap {
    } //end-method
    
 // --------------------------------------------------------------------------
-    
-   /**
-    * Finds the first resource value with the given key.
-    * @param key String value of key to be searched for.
-    * @return String value of found key, or null if not found.
-    */   
-   public String get(String key) {
-      String value = null;
-      HashMap tmphash = getAll(key);
-      
-      if (!tmphash.isEmpty()) {
-         Iterator iter = tmphash.entrySet().iterator();
-         Map.Entry entry = (Map.Entry)iter.next();
-         if (((String)entry.getKey()).equalsIgnoreCase(key)) {
-            value = (String)entry.getValue();
-         }
-      }
-      return value;
-   }
    
+  /**
+   * Finds the first resource value with the given key.
+   * @param key String value of key to be searched for.
+   * @return String value of found key, or null if not found.
+   */   
+  public String get(String vname, String key) {
+     String value = null;
+     HashMap tmphash = getAll(vname + "." + key);
+     
+     if (!tmphash.isEmpty()) {
+        Iterator iter = tmphash.entrySet().iterator();
+        Map.Entry entry = (Map.Entry)iter.next();
+        if (((String)entry.getKey()).equalsIgnoreCase(vname + "." + key)) {
+           value = (String)entry.getValue();
+        }
+     }
+     
+     if (value == null) {
+         tmphash = getAll(key);
+         if (!tmphash.isEmpty()) {
+             Iterator iter = tmphash.entrySet().iterator();
+             Map.Entry entry = (Map.Entry)iter.next();
+             if (((String)entry.getKey()).equalsIgnoreCase(key)) {
+                value = (String)entry.getValue();
+             }
+         }
+     }
+     
+     return value;
+  }
+  
    /**
     * Getter for property addtlResources.
     * @return Value of property addtlResources.

@@ -20,23 +20,26 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vObject.java,v 1.2 2004/07/27 15:35:07 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
 
-import java.io.BufferedReader;
+import java.beans.PropertyVetoException;
 import java.io.IOException;
 import java.text.ParseException;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Vector;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 
 /** Base object class for vTypes.
  * 
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/26 21:36:50 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/27 15:35:07 $.
+ * @version $Revision: 1.2 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */   
@@ -95,7 +98,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       setLineno(tmplineno);
       line = (String)file.get(getLineno());
 
-      while (lineno < file.size()) {
+      while (this.lineno < file.size()) {
          if (line.startsWith(BEGIN)) {
             if (isStarted()) {
                vProperty tmpobj = new vProperty(file, new Integer(getLineno()));
@@ -130,6 +133,9 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       if (!checkMandatory()) {
          throw(new ParseException("Mandatory properties not found", 0));
       }
+      if (!checkExclusive()) {
+          throw(new ParseException("Mutually exclusive properties found", 0));
+      }
    } // end-method
 
 // --------------------------------------------------------------------------
@@ -143,7 +149,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          Object paramobjs[] = {file, new Integer(lineno)};
 
          String tmpname = parseName(file.getLine(lineno));
-         tmpstr = resources.get("VOBJECT." + tmpname.toUpperCase());
+         tmpstr = this.resources.get(tmpname.toUpperCase(), "VOBJECT." + tmpname.toUpperCase());
          if (tmpstr != null) {
             obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
          }
@@ -172,47 +178,80 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
 
    protected String parseName(String line) throws java.text.ParseException {
       String tmpname = null;
-      if (line.indexOf(":") < 0) {
-         throw new java.text.ParseException("Error parsing line: Invalid format\n(" + line + ")", 0);
+      if (line.indexOf(":") != -1) {
+          if (line.indexOf(";") > 0) {
+              /** Not doing grouping at this time */
+              if (line.indexOf(".") >= 0 && line.indexOf(".") < line.indexOf(":") && line.indexOf(".") < line.indexOf(";")) {
+                 line = line.substring(line.indexOf(".") + 1);
+              }
+
+              if (line.indexOf(";") >= 0 && line.indexOf(";") < line.indexOf(":")) {
+                 tmpname = line.substring(0, line.indexOf(";"));
+              }
+              else {
+                 tmpname = line.substring(0, line.indexOf(":"));
+              }
+           }
+           else {
+              tmpname = line.substring(0, line.indexOf(":"));
+           }
       }
       else {
-         if (line.indexOf(";") > 0) {
-            /** Not doing grouping at this time */
-            if (line.indexOf(".") >= 0 && line.indexOf(".") < line.indexOf(":") && line.indexOf(".") < line.indexOf(";")) {
-               line = line.substring(line.indexOf(".") + 1);
-            }
-
-            if (line.indexOf(";") >= 0 && line.indexOf(";") < line.indexOf(":")) {
-               tmpname = line.substring(0, line.indexOf(";"));
-            }
-            else {
-               tmpname = line.substring(0, line.indexOf(":"));
-            }
-         }
-         else {
-            tmpname = line.substring(0, line.indexOf(":"));
-         }
+         throw new java.text.ParseException("Error parsing line: Invalid format\n(" + line + ")", 0);
       }
-      
+ 
       return tmpname;
-   } // end-method
+   } // end-method 
 
 // --------------------------------------------------------------------------
     
    protected boolean checkMandatory() {
       boolean result = true;
       
-      HashMap res = getResources().getAll("MANDATORY");
+      HashMap res = getResources().getAll(getName().toUpperCase() + ".MANDATORY");
       if  (res != null && res.size() > 0) {
          Iterator iter = res.entrySet().iterator();
          while (iter.hasNext()) {
             Map.Entry entry = (Map.Entry)iter.next();
-            String tmpname = (String)res.get((String)entry.getValue());
+            String tmpname = (String)entry.getValue();
             boolean found = false;
             
             for (int i = 0; !found && i < this.getProperties().size(); i++) {
                vObject tmpobj = (vObject)getProperties().elementAt(i);
-               found = tmpobj.getName().equals(tmpname);
+               // If comma-separated, at least ONE of the list must be present, but more than one 
+               // of the list MAY be present
+               if (tmpname.indexOf(",") != -1) {
+                   String names[] = tmpname.split(",");
+                   for (int nameindex = 0; !found && nameindex < names.length; nameindex++) {
+                       found = names[nameindex].equals(tmpobj.getName()); 
+                   }
+               }
+               else {
+                   if (tmpname.indexOf("|") != -1) {
+                       // If "pipe"-separated, ONLY ONE of the list may be present.
+                       String names[] = tmpname.split("|");
+                       if (!found && names.length > 1) {
+                           boolean found2 = false;
+                           for (int nameindex = 0; nameindex < names.length; nameindex++) {
+                               if (names[nameindex].equals(tmpobj.getName())) {
+                                   // If already found, this is an error...
+                                   if (found2) {
+                                       found = false;
+                                       break;
+                                   }
+                                   else {
+                                       found = true;
+                                   }
+                               }
+                           }
+                       }
+                   }
+                   else {
+                       if (tmpname.equals(tmpobj.getName())) {
+                           found = true;
+                       }
+                   }
+               }
             }
             if (!found) {
                result = false;
@@ -223,24 +262,54 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       
       return result;
    }
+
+// --------------------------------------------------------------------------
+  
+    protected boolean checkExclusive() {
+       boolean result = false;
+       
+       HashMap res = getResources().getAll(getName().toUpperCase() + ".EXCLUSIVE");
+       if  (res != null && res.size() > 0) {
+          Iterator iter = res.entrySet().iterator();
+          while (iter.hasNext()) {
+             Map.Entry entry = (Map.Entry)iter.next();
+             String tmpname = (String)res.get((String)entry.getValue());
+             boolean found = false;
+             
+             for (int i = 0; !found && i < this.getProperties().size(); i++) {
+                vObject tmpobj = (vObject)getProperties().elementAt(i);
+                found = tmpobj.getName().equals(tmpname);
+             }
+             if (found) {
+                 // if an exclusive property has not been found (result == false)
+                 // set result == true and keep scanning
+                 if (!result) {
+                     result = true;
+                 }
+                 // If an exclusive property has already been found, this is an error
+                 else {
+                     result = false;
+                     break;
+                 }
+             }
+          }
+       }
+       else {
+          result = true;
+       }
+       
+       return result;
+    }
+  
 // --------------------------------------------------------------------------
     
    public String format() {
-//      String tmpstr = new String();
-      
       String tmpstr = BEGIN + ":" + getName().toUpperCase() + CRLF;
       
       java.util.Enumeration iter = getProperties().elements();
       while (iter.hasMoreElements()) {
          java.lang.Object tmpobj = iter.nextElement();
-//         if (tmpobj instanceof vProperty) {
             tmpstr += ((vObject)tmpobj).format() + CRLF;
-//         }
-//         else {
-//            if (tmpobj instanceof vObject) {
-//               tmpstr += ((vObject)tmpobj).format() + CRLF;
-//            }
-//         }
       }
       tmpstr += END + ":" + getName().toUpperCase();
       
@@ -266,7 +335,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          }
          else if (tmpobj instanceof vObject) {
             vObject tmpvec = (vObject)tmpobj;
-            tmpstr += tmpvec.getName() + CRLF;
+            tmpstr += getResources().get("NAME." + tmpvec.getName().toUpperCase()) + CRLF;
             for (int i = 0; i < tmpvec.getProperties().size(); i++) {
                tmpstr += ((vObject)tmpvec.getProperties().elementAt(i)).toString();
             }
@@ -280,7 +349,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    /* Insert DLPRecord contents into parent element.
     * @param rec DLPRecord to be inserted.
     */
-   public void insertRecord(DLPRecord rec) {
+   public void importRecord(DLPRecord rec) {
       this.setRecordID(rec.getRecordID());
       this.setRecordID(rec.getIndex());
       this.setRecordID(rec.getRecordSize());
@@ -291,8 +360,8 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
 // --------------------------------------------------------------------------
     
    /**
-    * Getter for property getName().
-    * @return Value of property getName().
+    * Getter for property getname.
+    * @return Value of property name.
     */
    public java.lang.String getName() {
       return name;
@@ -314,7 +383,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
     * Getter for property properties.
     * @return Value of property properties.
     */
-   public org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.PropertyList getProperties() {
+   public PropertyList getProperties() {
       return properties;
    } // end-method
    
@@ -347,7 +416,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
     * @return Value of property singleInstance.
     */
    public boolean isSingleInstance() {
-      String res = getResources().get("SINGLE." + getName());
+      String res = getResources().get(getName(), "SINGLE." + getName());
       if  (res != null) {
          singleInstance = true;
       }

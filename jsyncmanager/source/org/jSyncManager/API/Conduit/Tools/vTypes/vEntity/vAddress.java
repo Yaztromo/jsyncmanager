@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vAddress.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -52,7 +52,7 @@ public class vAddress extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.
    }
    
    public vAddress(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
-      setRecord(rec);
+      importRecord(rec);
    }
    
    public vAddress(vAddress newname) throws java.text.ParseException {
@@ -243,8 +243,35 @@ public class vAddress extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.
       
       return tmpstr;
    }
+
+   public AddressRecord getRecord(AddressRecord rec) {
+      String tmpstr = new String();
+      if (getPoAddress() != null && getPoAddress().length() > 0) {
+         tmpstr = getPoAddress();
+      }
+      if (getExtAddress() != null && getExtAddress().length() > 0) {
+         if (tmpstr.length() > 0) {
+            tmpstr += ", ";
+         }
+         tmpstr += getExtAddress();
+      }
+      if (getStreet() != null && getStreet().length() > 0) {
+         if (tmpstr.length() > 0) {
+            tmpstr += ", ";
+         }
+         tmpstr += getStreet();
+      }
+      rec.setAddress(tmpstr);
+      rec.setCity(getLocality());
+      rec.setProvince(getRegion());
+      rec.setPostalCode(getPostalCode());
+      rec.setCountry(getCountry());
+      
+      return rec;
+   }
    
-   public void setRecord(AddressRecord rec) {
+   public void importRecord(AddressRecord rec) {
+      super.importRecord(rec);
       if (getPoAddress() != null) {
          if (getExtAddress() != null) {
             rec.setAddress(getPoAddress() + " " + getExtAddress());

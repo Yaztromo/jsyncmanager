@@ -20,30 +20,32 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vOrg.java,v 1.2 2004/07/26 23:30:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
 
+import java.io.IOException;
 import java.text.ParseException;
-import java.io.*;
+import java.util.Vector;
 
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
+import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
 
 /**
  *
  * @author  dingodave
  */
-public class vOrg extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty {
+public class vOrg extends vProperty {
    private String org = null;
-   private java.util.Vector units = null;
+   private Vector units = null;
    
    /** Creates a new instance of vOrg */
    public vOrg() {
       super();
    }
    
-   public vOrg(vFoldedFile file, Integer tmplineno) throws ParseException, java.io.IOException {
+   public vOrg(vFoldedFile file, Integer tmplineno) throws ParseException, IOException {
 		setLineno(tmplineno.intValue());
       parse(file, getLineno());
    }
@@ -53,11 +55,11 @@ public class vOrg extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPro
       setUnits(newname.getUnits());
    }
 
-   public vOrg(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
+   public vOrg(AddressRecord rec) {
       setRecord(rec);
    }
 
-   protected void parse(vFoldedFile file, int tmplineno) throws java.text.ParseException {
+   protected void parse(vFoldedFile file, int tmplineno) throws ParseException {
       super.parse(file, tmplineno);
       String parts[] = ((String)getValue()).split(";");
 
@@ -96,9 +98,9 @@ public class vOrg extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPro
     * @return Value of property units.
     *
     */
-   public java.util.Vector getUnits() {
+   public Vector getUnits() {
       if (units == null) {
-         units = new java.util.Vector(1,1);
+         units = new Vector(1,1);
       }
       return units;
    }
@@ -107,7 +109,7 @@ public class vOrg extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPro
     * @param units New value of property units.
     *
     */
-   public void setUnits(java.util.Vector units) {
+   public void setUnits(Vector units) {
       this.units = units;
    }
 
@@ -129,7 +131,15 @@ public class vOrg extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPro
       return tmpstr;
    }
    
-   public void setRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
+   public AddressRecord getRecord(AddressRecord rec) {
+      if (rec.getCompany() != null) {
+         rec.setCompany(this.getOrg());
+      }
+      
+      return rec;
+   }
+
+   public void setRecord(AddressRecord rec) {
       if (rec.getCompany() != null) {
          this.setOrg(rec.getCompany());
       }

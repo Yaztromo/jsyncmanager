@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.9 2004/07/06 10:22:52 dingodave Exp $
+// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -37,8 +37,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 10:22:52 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/26 21:36:50 $.
+ * @version $Revision: 1.1 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -165,7 +165,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
       String tmpstr = new String();
       boolean params = false;
 
-      tmpstr += getName();
+      tmpstr += getResources().get("NAME." + getName());
       java.util.Iterator iter = getParams().entrySet().iterator();
       if (iter.hasNext()) {
          tmpstr += "(";
