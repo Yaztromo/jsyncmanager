@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.9 2004/11/14 18:06:03 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.10 2004/12/15 09:23:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,10 +37,10 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 18:06:03 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 09:23:06 $.
+  * @version $Revision: 3.10 $
   */
-public class DLPDatabase implements Serializabl {
+public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
    protected Vector data = new Vector();
    private DLPDatabaseInfo databaseInfo = null;
@@ -109,7 +109,7 @@ public class DLPDatabase implements Serializabl {
 
 /** DLPDatabase default constructor
  */
-private DLPDatabase() {
+protected DLPDatabase() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -692,7 +692,7 @@ public void setApplicationBlock(DLPBlock dlpblock) {
 /** Set the Database Info object for this database.
   * @param dlpdatabaseinfo the Database Info object for this database.
   */
-private void setDatabaseInfo(DLPDatabaseInfo dlpdatabaseinfo) {
+protected void setDatabaseInfo(DLPDatabaseInfo dlpdatabaseinfo) {
    databaseInfo = dlpdatabaseinfo;
 } // end-method
 
@@ -701,7 +701,7 @@ private void setDatabaseInfo(DLPDatabaseInfo dlpdatabaseinfo) {
 /** Set the flag denoting whether this is a Resource DB or not.
   * @param flag <b>true</b> if this is a resource database, <b>false</b> otherwise.
   */
-private void setIsResourceDB(boolean flag) {
+protected void setIsResourceDB(boolean flag) {
    isResourceDB = flag;
 } // end-method
 
