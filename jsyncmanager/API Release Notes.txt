@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/08 17:08:34 $
+Date:  $Date: 2004/11/12 15:45:14 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -32,6 +32,7 @@ A.0      -- APPENDICES
    A.1   -- Appendix 1 -- Acknowledgements
    A.2   -- Appendix 2 -- What's New since alpha 01
    A.3   -- Appendix 3 -- What's New since alpha 02
+   A.4   -- Appendix 4 -- What's New since alpha 03
 
 1.0 -- NOTICES
 ==============
@@ -320,3 +321,14 @@ This release sees some major additions over alpha 02, including:
  - Added some preliminary support for handling Plucker records.
  
  - Added support for long PAD Packets in the serial protocol stack for both send and receive.
+
+A.3 -- Appendix 3 -- What's New since alpha 03
+----------------------------------------------
+
+This release sees some major additions over alpha 03, including:
+
+ - Added the ability to query the device serial number from the Queries database if present,
+   instead of using RPC (which doesn't work on newer OS5 handhelds).
+   
+ - The Synchronizer will now attempt to query the device serial number, and will pass it to the
+   SynchronizerListener's validateUser method to permit device-based validation.

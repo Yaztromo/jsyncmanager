@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserValidationInterface.java,v 1.1 2004/09/23 02:25:03 yaztromo Exp $
+// $Id: UserValidationInterface.java,v 1.1 2004/10/30 23:22:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Security;
@@ -33,7 +33,7 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
   * This interface exists to permit plug-in classes which can process handheld
   * user information, and decide wether or not to permit them to synchronize.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:03 $.
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/30 23:22:09 $.
   * @version $Revision: 1.1 $
   */
 
@@ -46,9 +46,10 @@ public interface UserValidationInterface {
      * password, and user ID against a trusted database to determine wether or not the
      * specified user is permitted to synchronize.
      * @param user the user who is synchronizing.
+     * @param serialNumber a String containing the devices serial number.
      * @return <B>true</B> if the specified user is permitted to synchronize, <B>false</B> otherwise.
      */
-   public boolean isSyncUserPermitted(DLPUserInfo user);
+   public boolean isSyncUserPermitted(DLPUserInfo user, String serialNumber);
 
 // ==========================================================================
 

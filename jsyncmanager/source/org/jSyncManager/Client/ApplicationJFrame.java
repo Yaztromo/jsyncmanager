@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 3.4 2004/10/08 05:24:45 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 3.5 2004/10/08 05:51:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -43,8 +43,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:45 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:51:17 $.
+  * @version $Revision: 3.5 $
   */
 
 public final class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
@@ -301,10 +301,11 @@ public boolean useTimeSync(Synchronizer s) {
 
 /** Requests user validation from the implementing application.
   * @param user the DLPUserInfo object to validate.
+  * @param serialNumber the serial number of the connecting device.
   * @param s a reference to the active Synchronizer.
   * @return <b>true</b>, as this implementation always permits synchronization.
   */
-public boolean validateUser(DLPUserInfo user, Synchronizer s) {
+public boolean validateUser(DLPUserInfo user, String serialNumber, Synchronizer s) {
    return true;
 } // end-method
 

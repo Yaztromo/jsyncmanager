@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.14 2004/11/14 16:50:15 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.15 2004/11/14 18:05:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 16:50:15 $.
-  * @version $Revision: 3.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 18:05:54 $.
+  * @version $Revision: 3.15 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -57,6 +57,9 @@ public class Synchronizer implements Runnable, ConduitManager {
 
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
+
+   /** Denotes a value for when we are unable to query the device serial number.                   */
+   public static final String SERIAL_NUMBER_QUERY_ERROR = "SERIAL READ ERROR";
 
    /** This variable hold the reference to the PrintWriter to be used for writing status messages. */
    public PrintWriter statusStream = null;
@@ -763,7 +766,42 @@ private void startHotSync() {
 
    // .......................................................................
 
-         if((userInfo==null && parent.getSyncType(this)!=RESTORE_SYNC) || !parent.validateUser(userInfo, this)) {
+         // Try to get the device serial number
+         String serialNumber;
+
+         // Check to see if the Queries database is available         
+         try {
+            byte dbID = jhsHandler.openDatabase((byte)0, DLPDatabase.READ_MODE, "Queries");
+         
+            DLPRecord rec = jhsHandler.readRecord(dbID, (char)2, (char)14, (char)12);
+            jhsHandler.closeDatabase(dbID);
+      
+            serialNumber = new String(rec.getData());
+         } catch (DLPFunctionCallException fce) {
+            // Try to get the serial number using RPC
+            byte[] param0 = { (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x0C };
+            byte[] param1 = { (byte)0x10, (byte)0x00, (byte)0x80, (byte)0x06 };
+            byte[] param2 = { (byte)0x9F, (byte)0x6D, (byte)0x00, (byte)0x40,
+                              (byte)0xB8, (byte)0x24, (byte)0x01, (byte)0x40,
+                              (byte)0x0B, (byte)0x00, (byte)0x00, (byte)0x00 };
+   
+            RPCPacket pkt = new RPCPacket((byte)0, (char)0xA026, 0, 0);
+            pkt.addParameter((byte)0, param0);
+            pkt.addParameter((byte)0, param1);
+            pkt.addParameter((byte)1, param2);
+   
+            try {
+               RPCPacket ret=jhsHandler.processRPC(pkt);
+               // Parameter 2 has what we requested.
+               serialNumber = new String(ret.getParamData(2));
+            } catch(DLPFunctionCallException fce2) {
+               serialNumber = SERIAL_NUMBER_QUERY_ERROR;
+            } // end-catch
+         } // end-catch
+
+   // .......................................................................
+
+         if((userInfo==null && parent.getSyncType(this)!=RESTORE_SYNC) || !parent.validateUser(userInfo, serialNumber, this)) {
             // jSyncManager Security Check
             setStatus(rb.getString("engine.sync.userinfo.notallowed"));
             try {
