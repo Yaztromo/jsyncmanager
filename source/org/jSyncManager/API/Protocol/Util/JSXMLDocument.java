@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.1 2002/12/30 07:36:49 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -30,24 +30,16 @@ import java.util.Calendar;
 import java.util.Vector;
 import org.w3c.dom.*;
 import org.xml.sax.*;
-/**
- * This is a read/write object that will read, parse, and write a DOM Document object
- *
- * Example:
- * <pre>
- *     javax.xml.parsers.DocumentBuilderFactory builderFactory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
- *     javax.xml.parsers.DocumentBuilder builder = builderFactory.newDocumentBuilder();
- *     org.w3c.dom.Document document = builder.parse (new org.xml.sax.InputSource (???));
- *     <font color="blue">JSXMLDocument scanner = new JSXMLDocument (document);</font>
- *     <font color="blue">scanner.readDocument();</font>
- * </pre>
- *
- * @see org.w3c.dom.Document
- * @see org.w3c.dom.Element
- * @see org.w3c.dom.NamedNodeMap
- *
- */
 
+// ==========================================================================
+
+/** JSXMLDocument class.
+  * This class holds a single record of data.
+  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
+  * @version $Revision: 1.12 $
+  */
+  
 public class JSXMLDocument extends java.lang.Object {
     /** org.w3c.dom.Document document */
     org.w3c.dom.Document document;
