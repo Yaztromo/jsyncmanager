@@ -1,0 +1,599 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id: CommAPITransport.java,v 1.3 2002/11/10 22:50:48 yaztromo Exp $
+// --------------------------------------------------------------------------
+
+package jSyncManager.Transport;
+
+import java.io.*;
+import java.util.*;
+import javax.swing.*;
+
+import usb.core.*;
+import usb.devices.*;
+import usb.remote.*;
+import usb.util.USBSocket;
+
+// ==========================================================================
+
+/**
+  * USBTransportInterface.java
+  * USB Transport Class.
+  * This class provides a bridge between the Java USB API
+  * and the SLP Protocol class. 
+  * @author David Bartmess &lt;dingodave@edingo.net&gt;
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
+  * @version $Revision: 1.3 $
+  */
+
+public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener
+{
+	private static final int HANDSPRING_VENDOR_ID = 0x082d;
+	private static final int PALM_VENDOR_ID = 0x0830;
+	
+	private Host		host = null;
+	private Bus			busses [];
+	private Hub			hubs [];
+		
+	private Device		dev = null;
+	private usb.core.Configuration conf = null;
+	
+	private InputStream dis = null;
+	private OutputStream dos = null;
+	
+	private boolean debug =  false;
+	private boolean connected = false;
+	
+	/** Creates a new instance of USBTransportInterface */
+	public USBTransport() throws TransportException
+	{
+		super();
+		initialize();
+	}
+	
+	public void showInfo()
+	{
+		try
+		{
+			if (dev != null)
+			{
+				if (dev.getDeviceDescriptor().getVendorId() == 2096)
+				{
+					System.err.println("\nDevice: " + dev.toString());
+					//									System.err.println("Port: " + dev.getPortIdentifier());
+					System.err.println("Descriptor: ");
+					System.err.println("\tVendor ID: " + dev.getDeviceDescriptor().getVendorId());
+					System.err.println("\tDevice ID: " + dev.getDeviceDescriptor().getDeviceId());
+					System.err.println("\tDevice Subclass: " + dev.getDeviceDescriptor().getDeviceSubClass());
+
+					System.err.println("Address: " + dev.getAddress());
+					System.err.println("Hub Port Num: " + dev.getHubPortNum());
+
+					usb.core.Configuration tmpconf = getConf();
+					int numInterfaces = tmpconf.getNumInterfaces();
+					System.err.println("Num Interfaces: " + numInterfaces);
+					for (int z = 0; z < numInterfaces; z++)
+					{
+						int numEnds= tmpconf.getInterface(z, 0).getNumEndpoints();
+						System.err.println("Num Endpoints: " + numEnds);
+						for (int endno = 0; endno < numEnds; endno++)
+						{
+							Endpoint end = tmpconf.getInterface(z,0).getEndpoint(endno);
+							System.err.println("\nEndpoint #" + endno + ": ");
+							System.err.println("Address: " + end.getEndpointAddress() + ": ");
+							if (end.isInput())
+							{
+								System.err.println("Input");
+							}
+							System.err.println("Max Packet Size: " + end.getMaxPacketSize());
+							System.err.println("Type: " + end.getType());
+						}
+					}
+				}
+			}
+		}
+		catch (java.io.IOException exc)
+		{
+			System.err.println(exc);
+		}
+	}
+	
+	public static void main(java.lang.String[] args)
+	{
+		try
+		{
+			USBTransport usb = new USBTransport();
+			usb.showInfo();
+		}
+		catch (TransportException exc)
+		{
+			System.err.println(exc);
+		}
+	}
+	/** Completed on garbage removal of the implemented transport. This method should call close() on the 
+	 * transport device being implemented.
+	 * @exception TransportException throws any required exception.
+	 *
+	 */
+	public void finalize() throws TransportException
+	{
+		close();
+	}
+	
+	/** Closes the implemented transport. This method should close the transport device being implemented.
+	 * @exception TransportException throws any required exception.
+	 *
+	 */
+	public void close() throws TransportException
+	{
+		flush();
+		try
+		{
+			dis.close();
+			dos.close();
+		}
+		catch (java.io.IOException exc)
+		{
+			throw(new TransportException(exc));
+		}
+	}
+	
+	/** Constructs this transports configuration panel.
+	 * This method will be called the first time a transports configuration panel is requested.
+	 * It is up to the specific transport implementation to handle its own configuration via
+	 * a configuration JPanel.  This JPanel may contain whatever controls you require.
+	 * @return a javax.swing.JPanel containing the transports settings panel.
+	 *
+	 */
+	protected JPanel constructConfigPanel()
+	{
+		return null;
+	}
+	
+	/** Flushes the input buffer of any remaining data.
+	 * @exception thrown when a problem occurs with flushing the stream.
+	 *
+	 */
+	public void flush() throws TransportException
+	{
+		try
+		{
+			  while (dis.available() > 0)
+			  {
+				  dis.read();
+			  }
+			dos.flush();
+		}
+		catch (java.io.IOException exc)
+		{
+			throw(new TransportException(exc));
+		}
+	}
+	
+	/** Returns the fully-qualified classname for the resources package to use for this transport.
+	 * Your Transport implementation should return a String containing the name of your ResourceBundle
+	 * class here.
+	 * @return a String object containing the fully qualified classname for a ResoureBundle
+	 * class to use for this transport.
+	 *
+	 */
+	public String getResourceBundleName()
+	{
+		return "jSyncManager.Resources.Transport.USBTransportResources";
+	}
+	
+	/** Retrieves error information for a given TransportInitException.
+	 * To ensure that we can keep code that uses the transport subclasses as generic as possible,
+	 * this method should take a TransportInitException instance, inspect it, and provide a plaintext
+	 * explaination for the error that can be shown to the user.
+	 * @param ex the TransportInitException to be inspected.
+	 * @return a String object containing a text explaination for the exception.
+	 *
+	 */
+	public String getTransportExceptionText(TransportException ex)
+	{
+		return null;
+	}
+	
+	/** Returns the name of this Transport Interface. This method will return a string containing the name of
+	 * this transport interface. This is used when searching for and selecting from one of many available
+	 * transport interfaces that are installed on the system.
+	 * @return the name of this transport interface.
+	 *
+	 */
+	public String getTransportName()
+	{
+		return resBundle.getString("transport.usb.name");
+	}
+	
+	/** Initialize the port.
+	 * This method is called to initialize this transport using the objects stored settings.
+	 * You should perform whatever setup you require here.  These objects may be serialized,
+	 * however it isn't guaranteed that the underlying API classes are also serializable.
+	 * As such you should store any user settings as non-transient fields, and setup the transport
+	 * based on those settings here.  This method will be called whenever the port requires initialization.
+	 * Note you may also call this method in your event handlers for when the user changes the
+	 * transport settings.
+	 * Your implementation should throw a TransportInitException if there isn't sufficient information
+	 * to setup the transport.  Applications can catch this exception and use it to display the necessary
+	 * settings dialog to the use.
+	 * @exception TransportException thrown if there isn't sufficient info to setup the transport,
+	 * or if another exception has occurred.
+	 *
+	 */
+	public void initialize() throws TransportException
+	{
+		try
+		{
+			if ((host = HostFactory.getHost()) == null)
+			{
+				throw new RuntimeException("transport.usb.usbunavailable");
+			}
+			busses = new Bus [0];	// NPE guard
+			host.addUSBListener(this);
+			busses = host.getBusses();
+			
+			hubs = new Hub[busses.length];
+			for (int i = 0; i < hubs.length; i++)
+			{
+				hubs[i] = new Hub(busses [i].getRootHub());
+				for (int y = 1; y < 128; y++)
+				{
+					if (hubs[i].getDevice().getBus().getDevice(y) != null)
+					{
+						Device tmpdev = hubs[i].getDevice().getBus().getDevice(y);
+						if (checkPDAType(tmpdev))
+						{
+							dev = tmpdev;
+							conf = dev.getConfiguration();
+							int numInterfaces = conf.getNumInterfaces();
+							System.err.println("Num Interfaces: " + numInterfaces);
+							int numEnds= conf.getInterface(0, 0).getNumEndpoints();
+							System.err.println("Num Endpoints: " + numEnds);
+
+							// Endpoints 2 & 3 are the correct ones to use!
+							for (int endno = 2; endno < numEnds; endno++)
+							{
+								Endpoint end = conf.getInterface(0,0).getEndpoint(endno);
+								System.err.println("\nEndpoint #" + endno + ": ");
+								System.err.println("Address: " + end.getEndpointAddress() + ": ");
+								if (end.isInput())
+								{
+									System.err.println("Input endpoint");
+								}
+								System.err.println("Max Packet Size: " + end.getMaxPacketSize());
+								System.err.println("Type: " + end.getType());
+							}
+							
+							break;
+						}
+					}
+				}
+			}
+			
+			if (dev == null)
+			{
+				throw(new TransportException(new IOException(resBundle.getString("transport.usb.portnotfound")), TransportException.TRANSPORT_NOT_INITIALIZED));
+			}
+			else
+			{
+				for (int i = 2; i < conf.getInterface(0,0).getNumEndpoints(); i++)
+				{
+					Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(2);
+					if (!"bulk".equals (end_tmp.getType ()))
+					{
+						throw(new TransportException(new IOException("Endpoint(" + i + ") is not a bulk-capable endpoint"), TransportException.TRANSPORT_NOT_INITIALIZED));
+					}
+					if (end_tmp.isInput ())
+					{
+						dis = end_tmp.getInputStream ();
+					}
+					else
+					{
+						dos = end_tmp.getOutputStream ();
+					}
+				}
+
+				connected = true;
+				System.err.println("Socket and in/out-put streams created");
+			}
+		}
+		catch (java.io.IOException e)
+		{
+			throw (new TransportException(e));
+		}
+	}
+	
+	public boolean checkPDAType(Device dev1)
+	{
+		boolean test = false;
+		
+		if (dev1.getDeviceDescriptor().getVendorId() == PALM_VENDOR_ID ||
+		dev1.getDeviceDescriptor().getVendorId() == HANDSPRING_VENDOR_ID)
+		{
+			test = true;
+		}
+		
+		return test;
+	}
+	
+	/** Initialize the port.
+	 * This initializer is called when the port needs to be configured from a properties
+	 * file.  This is necessary for when the jConduit is constructed in a text-only or daemon application,
+	 * which is unable to display the GUI configuration panel.  The method accepts a transport ID number 'id',
+	 * which should be used to differentiate the different ports defined in the properties file by using keys
+	 * of the form "header.property.<id>".  This is necessary as such a property file may contain
+	 * multiple sets of properties for different ports.
+	 * Once the properties have been loaded, it is acceptable to call the initialize() method from within
+	 * this method to initialize the connection, so long as the initialize() method contains no GUI code.
+	 * @param properties a reference to the properties file containing configuration information.
+	 * @param id the transport ID number to load data for.
+	 * @exception TransportException if there is a problem initializing the transport.
+	 *
+	 */
+	public void initialize(Properties properties, int id) throws TransportException
+	{
+		initialize();
+	}
+	
+	/** Opens a read/write connection to the implemented transport. This method should open the transport
+	 * device being implemented using default parameters.
+	 * @exception TransportException any exception the underlying code may throw.
+	 *
+	 */
+	public void open() throws TransportException
+	{
+	}
+	
+	/** Read a single byte from the underlying data stream. This method call should abstract the underlying
+	 * data connection stream to allow the SLP protocol to read a single byte from the stream.
+	 *
+	 */
+	public byte readByte()
+	{
+		return -1;
+	}
+	
+	/** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
+	 * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
+	 * @param data the bytes to be written to the underlying stream.
+	 *
+	 */
+	public void writeBytes(byte[] data)
+	{
+	}
+	
+	private Hub getBusOf(Device dev) throws IOException
+	{
+		Bus		bus = dev.getBus();
+		
+		for (int i = 0; i < busses.length; i++)
+		{
+			if (bus == busses [i])
+				return hubs [i];
+		}
+		System.err.println("what bus ??");
+		return null;
+	}
+	
+	public void busAdded(Bus bus) throws IOException
+	{
+		synchronized (busses)
+		{
+			Bus		newBusses [] = new Bus [busses.length + 1];
+			Hub		newHubs [] = new Hub[newBusses.length];
+			
+			// old busses first
+			System.arraycopy(busses, 0, newBusses, 0, busses.length);
+			System.arraycopy(hubs, 0, newHubs, 0, busses.length);
+			
+			// new one always at the end (simpler)
+			newBusses [busses.length] = bus;
+			try
+			{
+				newHubs [busses.length] = new Hub(bus.getRootHub());
+			} catch (IOException e)
+			{
+				// why?
+				e.printStackTrace();
+			}
+			
+			System.err.println("new bus: " + newHubs [busses.length]);
+			
+			busses = newBusses;
+			hubs = newHubs;
+		}
+	}
+	
+	public void busRemoved(Bus bus) throws IOException
+	{
+		synchronized (busses)
+		{
+			Bus		newBusses [] = new Bus[busses.length - 1];
+			Hub		newHubs [] = new Hub[newBusses.length];
+			int		index, nodeIndex = -1;
+			Hub		node = null;
+			
+			// which one went?
+			for (int i = index = 0; i < busses.length; i++)
+			{
+				if (busses [i] == bus)
+				{
+					nodeIndex = i;
+					node = hubs [i];
+				} else
+				{
+					newBusses [index] = busses [i];
+					newHubs [index] = hubs [i];
+					index++;
+				}
+			}
+			
+			System.err.println("rm bus: " + node);
+			
+			busses = newBusses;
+			hubs = newHubs;
+		}
+	}
+	
+	/** Getter for property busses.
+	 * @return Value of property busses.
+	 *
+	 */
+	public usb.core.Bus[] getBusses()
+	{
+		return this.busses;
+	}
+	
+	/** Setter for property busses.
+	 * @param busses New value of property busses.
+	 *
+	 */
+	public void setBusses(usb.core.Bus[] busses)
+	{
+		this.busses = busses;
+	}
+	
+	/** Getter for property host.
+	 * @return Value of property host.
+	 *
+	 */
+	public usb.core.Host getHost()
+	{
+		return host;
+	}
+	
+	/** Setter for property host.
+	 * @param host New value of property host.
+	 *
+	 */
+	public void setHost(usb.core.Host host)
+	{
+		this.host = host;
+	}
+	
+	/** Getter for property dis.
+	 * @return Value of property dis.
+	 *
+	 */
+	public java.io.InputStream getDis()
+	{
+		return dis;
+	}
+	
+	/** Setter for property dis.
+	 * @param dis New value of property dis.
+	 *
+	 */
+	public void setDis(java.io.InputStream dis)
+	{
+		this.dis = dis;
+	}
+	
+	/** Getter for property dos.
+	 * @return Value of property dos.
+	 *
+	 */
+	public java.io.OutputStream getDos()
+	{
+		return dos;
+	}
+	
+	/** Setter for property dos.
+	 * @param dos New value of property dos.
+	 *
+	 */
+	public void setDos(java.io.OutputStream dos)
+	{
+		this.dos = dos;
+	}
+	
+	/** Getter for property conf.
+	 * @return Value of property conf.
+	 *
+	 */
+	public usb.core.Configuration getConf()
+	{
+		return conf;
+	}
+	
+	/** Setter for property conf.
+	 * @param conf New value of property conf.
+	 *
+	 */
+	public void setConf(usb.core.Configuration conf)
+	{
+		this.conf = conf;
+	}
+	
+	/** Getter for property dev.
+	 * @return Value of property dev.
+	 *
+	 */
+	public usb.core.Device getDev()
+	{
+		return dev;
+	}
+	
+	/** Setter for property dev.
+	 * @param dev New value of property dev.
+	 *
+	 */
+	public void setDev(usb.core.Device dev)
+	{
+		this.dev = dev;
+	}
+	
+	/** Getter for property debug.
+	 * @return Value of property debug.
+	 *
+	 */
+	public boolean isDebug()
+	{
+		return debug;
+	}
+	
+	/** Setter for property debug.
+	 * @param debug New value of property debug.
+	 *
+	 */
+	public void setDebug(boolean debug)
+	{
+		this.debug = debug;
+	}
+	
+	/** Getter for property hubs.
+	 * @return Value of property hubs.
+	 *
+	 */
+	public usb.core.Hub[] getHubs()
+	{
+		return this.hubs;
+	}
+	
+	/** Setter for property hubs.
+	 * @param hubs New value of property hubs.
+	 *
+	 */
+	public void setHubs(usb.core.Hub[] hubs)
+	{
+		this.hubs = hubs;
+	}
+
+    /** New device added.  */
+    public void deviceAdded (Device dev) throws IOException
+	{
+	}
+
+    /** Device removed. */
+    public void deviceRemoved (Device dev) throws IOException
+	{
+	}
+	
+}
