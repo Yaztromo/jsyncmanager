@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email_Base.java,v 1.14 2003/08/04 00:37:42 dingodave Exp $
+// $Id: Email_Base.java,v 1.15 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
   * @see org.jSyncManager.Conduit.Email.SmtpMail
   * @see org.jSyncManager.Conduit.Email.PopMail
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/08/04 00:37:42 $
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $
+  * @version $Revision: 1.15 $
   */
 public class Email_Base extends MailRecord implements java.io.Serializable {
    private transient java.lang.String name = null;
@@ -376,6 +376,17 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
    }
    
  // end-method
+    
+// --------------------------------------------------------------------------
+
+/** This method will write a message to the ConduitHandler.
+  * This method exists so that it can prevent an exception from being thrown if the ConduitHandler is null.
+  * @param handler the ConduitHandler instance.
+  * @param message the message to post.
+  */
+protected void postToLog(ConduitHandler handler, String message) {
+   if (handler!=null) handler.postToLog(message);
+} // end-method
     
 // ==========================================================================
     

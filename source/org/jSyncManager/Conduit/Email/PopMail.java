@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PopMail.java,v 1.10 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: PopMail.java,v 1.11 2003/07/08 23:11:59 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -33,6 +33,7 @@ import javax.mail.internet.*;
 import javax.activation.*;
 
 import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
+import org.jSyncManager.API.Conduit.ConduitHandler;
 
 // ==========================================================================
 
@@ -75,7 +76,7 @@ public class PopMail extends Email_Base {
          pop3.setPort(args[1]);
          pop3.setUserid(args[2]);
          pop3.setPwd(args[3]);
-         pop3.fetch();
+         pop3.fetch(null);
       } catch (NoSuchProviderException exc) {
          exc.printStackTrace(System.err);
       } catch (MessagingException exc) {
@@ -87,11 +88,11 @@ public class PopMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
-   public Vector fetch() throws NoSuchProviderException, MessagingException, IOException {
+   public Vector fetch(ConduitHandler handler) throws NoSuchProviderException, MessagingException, IOException {
       Message[] messages = null;
       store.connect(getHost(), getPort(), getUserid(), getPwd());
 
-      getConduitHandler().postToLog("Fetching from " + getHost());
+      postToLog(handler, "Fetching from " + getHost());
       // Open the default folder
       Folder folder = store.getDefaultFolder();
       if (folder == null) throw new NullPointerException("No default mail folder");
@@ -103,7 +104,7 @@ public class PopMail extends Email_Base {
       folder.open(Folder.READ_WRITE);
       int totalMessages = folder.getMessageCount();
       if (totalMessages == 0) {
-         getConduitHandler().postToLog("No messages found in inbox");
+         postToLog(handler, "No messages found in inbox");
          folder.close(false);
          store.close();
          return getEmails();
@@ -120,7 +121,7 @@ public class PopMail extends Email_Base {
         
       // Process each message
       for (int i = 0; i < messages.length; i++) {
-         process((MimeMessage)messages[i]);
+         process((MimeMessage)messages[i], handler);
       }
         
       folder.close(true);
@@ -131,12 +132,12 @@ public class PopMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
-   private void process(MimeMessage message) throws IOException, MessagingException {
+   private void process(MimeMessage message, ConduitHandler handler) throws IOException, MessagingException {
       MailRecord mailrec = new MailRecord();
       Object genContent = message.getContent();
 
       mailrec.setSubject(message.getSubject());
-      getConduitHandler().postToLog("Recv: " + message.getSubject());
+      postToLog(handler, "Recv: " + message.getSubject());
       mailrec.setFrom(((Address)message.getFrom()[0]).toString());
         
       Address sentTo[] = message.getRecipients(Message.RecipientType.TO);
@@ -176,7 +177,7 @@ public class PopMail extends Email_Base {
        
       if (genContent instanceof Multipart) {
          Multipart contents = (Multipart) genContent;
-         getConduitHandler().postToLog("Multipart Email: " + contents.getCount() + " Parts");
+         postToLog(handler, "Multipart Email: " + contents.getCount() + " Parts");
             
          // Find body text (actual written message)
          for (int i = 0; i < contents.getCount(); i++) {
@@ -188,7 +189,7 @@ public class PopMail extends Email_Base {
                mailrec.setMessageBody((String)contents.getBodyPart(i).getDataHandler().getContent());
             } else {
                mailrec.setMessageBody("An undisplayable attachment was not included in the sync. User should check the email on the host machine for further information");
-               getConduitHandler().postToLog("An undisplayable attachment was not included in the sync. User should check the email on the host machine for further information");
+               postToLog(handler, "An undisplayable attachment was not included in the sync. User should check the email on the host machine for further information");
             }
          }
       }
@@ -314,7 +315,7 @@ public class PopMail extends Email_Base {
    protected void addMsg(javax.mail.internet.MimeMessage message) {
       getMsgs().addElement(message);
    } // end-method
-    
+
 // ==========================================================================
 
 } // end-class

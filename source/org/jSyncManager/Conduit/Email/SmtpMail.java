@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpMail.java,v 1.6 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: SmtpMail.java,v 1.7 2003/07/08 23:11:59 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -32,6 +32,7 @@ import javax.mail.internet.*;
 import javax.activation.*;
 
 import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
+import org.jSyncManager.API.Conduit.ConduitHandler;
 
 // ==========================================================================
 
@@ -81,21 +82,21 @@ public class SmtpMail extends Email_Base {
     
 // --------------------------------------------------------------------------
 
-   public void sendMail() throws IOException, AddressException, MessagingException {
-      getConduitHandler().postToLog("Sending: [" + getSubject() + "]");
+   public void sendMail(ConduitHandler handler) throws IOException, AddressException, MessagingException {
+      postToLog(handler, "Sending: [" + getSubject() + "]");
       MimeMessage msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
       msg.setContent(getMessageBody(), "text/plain");
       try {
          transport.sendMessage(msg, msg.getAllRecipients());
       } catch (SendFailedException exc) {
          String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
-         getConduitHandler().postToLog(tmpstr);
+         postToLog(handler, tmpstr);
       }
    } // end-method
     
 // --------------------------------------------------------------------------
 
-   public void sendMailWithAttachments(Vector attach) throws IOException, AddressException, MessagingException {
+   public void sendMailWithAttachments(Vector attach, ConduitHandler handler) throws IOException, AddressException, MessagingException {
       Message msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
 
       MimeMultipart mp = new MimeMultipart();
@@ -122,7 +123,7 @@ public class SmtpMail extends Email_Base {
          transport.send(msg);
       } catch (SendFailedException exc) {
          String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
-         getConduitHandler().postToLog(tmpstr);
+         postToLog(handler, tmpstr);
       }
    } // end-method
     

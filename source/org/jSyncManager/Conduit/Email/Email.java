@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.16 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: Email.java,v 1.17 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,7 +45,7 @@ import javax.mail.internet.*;
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
  * <br> Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.16 $
+ * @version $Revision: 1.17 $
  */
 
 public final class Email extends AbstractConduit {
@@ -215,7 +215,7 @@ public final class Email extends AbstractConduit {
                if (!mailRec.checkAttribute(DLPRecord.DELETED)) {
                   getHandler().startTickles();
                   SmtpMail tmp = new SmtpMail(mailRec, smtpbase);
-                  tmp.sendMail();
+                  tmp.sendMail(getHandler());
                   getHandler().stopTickles();
                   tmp.setCategory(sent);
                   getHandler().writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmp);
@@ -229,7 +229,7 @@ public final class Email extends AbstractConduit {
                   popbase = (PopMail)getEmail_connections(getHandler()).elementAt(i);
                   getHandler().startTickles();
                   Vector tmpvec = new Vector(1,1);
-                  tmpvec.addAll(((PopMail)getEmail_connections(getHandler()).elementAt(i)).fetch());
+                  tmpvec.addAll(((PopMail)getEmail_connections(getHandler()).elementAt(i)).fetch(getHandler()));
                   for (int k = 0; k < tmpvec.size(); k++) {
                      PopMail tmpmail = new PopMail((MailRecord)tmpvec.elementAt(k), popbase);
                      //tmpmail.setAttributes(DLPRecord.DIRTY);
@@ -311,7 +311,7 @@ public final class Email extends AbstractConduit {
       for (int i = 0; i < getEmailConns().size(); i++) {
          if (getEmailConns().elementAt(i) instanceof PopMail) {
             try {
-               tmpvec.addAll(((PopMail)getEmailConns().elementAt(i)).fetch());
+               tmpvec.addAll(((PopMail)getEmailConns().elementAt(i)).fetch(getHandler()));
             } catch (NoSuchProviderException exc) {
                handler.postToLog("\n******\nUnable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n******\n");
             } catch (MessagingException exc) {

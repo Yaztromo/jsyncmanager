@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.9 2003/09/09 21:56:47 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.10 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -40,8 +40,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 21:56:47 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.10 $
   */
 
 public class DefaultConduit extends AbstractConduit {
@@ -142,7 +142,12 @@ public class DefaultConduit extends AbstractConduit {
       try {
          for(int i = 0; i < dlpdatabaseset.databaseCount(); i++) {
             try {
-               if(!conduithandler.hasDatabase(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName()) || dlpdatabaseset.getDatabase(i).getDatabaseInfo().getModificationNumber() > conduithandler.getDatabaseInfo(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName()).getModificationNumber()) {
+               if (dlpdatabaseset==null) continue;
+               if (dlpdatabaseset.getDatabase(i)==null) continue;
+               if (dlpdatabaseset.getDatabase(i).getDatabaseInfo()==null) continue;
+               if (dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName()==null) continue;
+               if (conduithandler.getDatabaseInfo(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName())==null ) continue;
+               if (!conduithandler.hasDatabase(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName()) || dlpdatabaseset.getDatabase(i).getDatabaseInfo().getModificationNumber() > conduithandler.getDatabaseInfo(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName()).getModificationNumber()) {
                   if(!flag) {
                      conduithandler.startTickles();
                      int choice = showRestoreVerifyDialog(dlpdatabaseset.getDatabase(i).getDatabaseInfo().getName());
