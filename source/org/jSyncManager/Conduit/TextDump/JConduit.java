@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.1 2002/12/12 18:37:59 yaztromo Exp $
+// $Id: JConduit.java,v 1.2 2002/12/17 07:11:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.1 $
+  * @version $Revision: 1.2 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -121,7 +121,6 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
             dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
 
             pos=getDBNamePos((String)databases[x]);
-            conduitHandler.postToLog("Database is at pos "+pos);
 
 				switch(pos) {
 					case 0: AddressRecord addrRec=new AddressRecord(dlpRec);
@@ -240,7 +239,6 @@ protected JPanel constructConfigPanel() {
 
    // Not implemented yet -- disable these two options.
    toCSV_CB.setEnabled(false);
-   toXML_CB.setEnabled(false);
 
    // Setup the panel
    dumpTypePanel.add(toHRF_CB);
@@ -265,6 +263,8 @@ protected JPanel constructConfigPanel() {
 
 protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
    String seperator = "-----------------------------------------------------------------------------\n";
+   StringWriter sw=new StringWriter();
+   PrintWriter  pw=new PrintWriter(sw);
 
    // Don't write the record if it has been deleted or is flagged as archived.
    if ((rawRecord.checkAttribute(DLPRecord.DELETED) && !showDeleted_CB.isSelected())
@@ -278,7 +278,10 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
    } /* endtry */
    catch (Throwable e) {
       try {
-         hrfdos.writeBytes(e.toString());
+         e.printStackTrace(pw);
+         pw.flush();
+         hrfdos.writeBytes(e.toString()+"\n");
+         hrfdos.writeBytes(sw.toString());
       } /* endtry */
       catch (IOException e1) {
          // Do Nothing
@@ -289,9 +292,22 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
       // Not implemented yet
    } /* endif */
 
-   if (toXML_CB.isSelected()) {
-      // Not implemented yet
-   } /* endif */
+   try {
+      if (toXML_CB.isSelected()) {
+         xmldos.writeBytes(record.getXML(0));
+      } /* endif */
+   } /* endtry */
+   catch (Throwable e) {
+      try {
+         e.printStackTrace(pw);
+         pw.flush();
+         xmldos.writeBytes(e.toString()+"\n");
+         xmldos.writeBytes(sw.toString());
+      } /* endtry */
+      catch (IOException e1) {
+         // Do Nothing
+      } /* endcatch */
+   } /* endcatch */
 
    try {
       if (toHex_CB.isSelected()) {
@@ -301,11 +317,22 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
    } /* endtry */
    catch (Throwable e) {
       try {
-         hexdos.writeBytes(e.toString());
+         e.printStackTrace(pw);
+         pw.flush();
+         hexdos.writeBytes(e.toString()+"\n");
+         hexdos.writeBytes(sw.toString());
       } /* endtry */
       catch (IOException e1) {
          // Do Nothing
       } /* endcatch */
+   } /* endcatch */
+
+   try {
+      pw.close();
+      sw.close();
+   } /* endtry */
+   catch (IOException e) {
+      // Ignore
    } /* endcatch */
 } // end-method
 

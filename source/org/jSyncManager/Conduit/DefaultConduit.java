@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.6 2002/11/19 21:52:28 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.1.1.1 2002/11/27 17:28:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -29,19 +29,20 @@ import org.jSyncManager.Client.LegacyClient.RestoreDBVerifyDlg;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Conduit.ConduitHandler;
 import org.jSyncManager.API.Conduit.ConduitHandlerException;
-import java.io.IOException;
-import java.util.Vector;
 import org.jSyncManager.API.Protocol.NotConnectedException;
-import javax.swing.*;
 import org.jSyncManager.API.Threads.Synchronizer;
 import org.jSyncManager.API.Conduit.*;
+
+import java.io.*;
+import java.util.Vector;
+import javax.swing.*;
 
 /** The default jConduit.  This jConduit is always used during synchronization.
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 21:52:28 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:41 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 // ==========================================================================
@@ -148,7 +149,18 @@ public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws No
 			}
 		}
 	} catch (Exception e) {
-		conduithandler.postToLog("Caught exception at end of 1: "+e.toString());	
+      StringWriter sw=new StringWriter();
+      PrintWriter pw=new PrintWriter(sw, true);
+		conduithandler.postToLog("DefaultConduit> Caught exception at end of 1: "+e.toString());
+      e.printStackTrace(pw);
+      conduithandler.postToLog(sw.toString());
+      try {
+         pw.close();
+         sw.close();
+      } /* endtry */
+      catch (IOException e1) {
+         // Do nothing
+      } /* endcatch */
 	}
 
 	for(int j = 0; j < vector.size(); j++) {
