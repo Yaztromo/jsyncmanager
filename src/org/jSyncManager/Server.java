@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.7 2002/11/18 22:03:35 yaztromo Exp $
+// $Id: Server.java,v 1.8 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -40,8 +40,8 @@ import java.rmi.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/18 22:03:35 $.
- * @version $Revision: 1.7 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+ * @version $Revision: 1.8 $
  */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
@@ -241,7 +241,7 @@ public synchronized java.util.Vector getConduits(Synchronizer s) {
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 4:03:33 AM)
- * @return com.ibm.jSyncManager.Conduit.DefaultConduit
+ * @return org.jSyncManager.Conduit.DefaultConduit
  */
 public DefaultConduit getDefaultConduit(Synchronizer s) {
 	return null;

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.6 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: JHotSync.java,v 1.7 2002/11/19 17:48:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Protocol;
@@ -35,8 +35,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:55 $.
+  * @version $Revision: 1.7 $
   */
 
 public class JHotSync {
@@ -785,7 +785,7 @@ public void setTime(Calendar calendar) throws DLPFunctionCallException, NotConne
 }
 /**
  * This method was created in VisualAge.
- * @param t com.ibm.jSyncManager.Transport.SLPTransportInterface
+ * @param t org.jSyncManager.Transport.SLPTransportInterface
  */
 public void setTransport(SLPTransportInterface t) {
 	transport=t;
@@ -876,8 +876,8 @@ public void writeApplicationBlock(byte byte0, byte abyte0[]) throws DLPFunctionC
  * This method was created in VisualAge.
  * @param creatorID int
  * @param prefID char
- * @param preference com.ibm.jSyncManager.Protocol.Util.DLPAppPreference
- * @exception com.ibm.jSyncManager.Protocol.DLPFunctionCallException The exception description.
+ * @param preference org.jSyncManager.Protocol.Util.DLPAppPreference
+ * @exception org.jSyncManager.Protocol.DLPFunctionCallException The exception description.
  */
 
 public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPreference preference) throws DLPFunctionCallException, NotConnectedException {

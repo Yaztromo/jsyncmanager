@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.6 2002/11/15 14:47:45 yaztromo Exp $
+// $Id: AddConduitDialog.java,v 1.7 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -33,8 +33,8 @@ import java.util.ListResourceBundle;
 
 /** This class is a simple dialog used for accepting user input for user-installed Conduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
-  * @version $Revision: 1.6 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.7 $
   */
 
 public class AddConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -253,7 +253,7 @@ private void okButton_ActionPerformed(ActionEvent actionevent) {
 	}
 	
 	if(!(conduit instanceof AbstractConduit)) {
-		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "The specified package, \ncom.ibm.jSyncManager.Conduit." + s + "\ndoes not contain a valid conduit class.");
+		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "The specified package, \norg.jSyncManager.Conduit." + s + "\ndoes not contain a valid conduit class.");
 		return;
 	} else {
 		parent.addConduit(conduit);

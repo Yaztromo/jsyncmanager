@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: DateBookRecord.java,v 1.4 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -48,7 +48,7 @@ public DateBookRecord() {
 }
 /**
  * This method was created in VisualAge.
- * @param record com.ibm.jSyncManager.Protocol.Util.DLPRecord
+ * @param record org.jSyncManager.Protocol.Util.DLPRecord
  */
 
 public DateBookRecord(DLPRecord record) {
@@ -83,7 +83,7 @@ public String getDescription() {
 }
 /**
  * This method was created in VisualAge.
- * @return com.ibm.jSyncManager.Protocol.Util.StdApps.DateBookRecord
+ * @return org.jSyncManager.Protocol.Util.StdApps.DateBookRecord
  * @param eventNum int
  */
 public DateBookRecord getEvent(int eventNum) {

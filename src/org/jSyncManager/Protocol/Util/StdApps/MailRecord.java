@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: MailRecord.java,v 1.4 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ import org.jSyncManager.Protocol.Util.DLPRecord;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 1.4 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -45,7 +45,7 @@ public MailRecord() {
 }
 /**
  * This method was created in VisualAge.
- * @param record com.ibm.jSyncManager.Protocol.Util.DLPRecord
+ * @param record org.jSyncManager.Protocol.Util.DLPRecord
  */
 
 public MailRecord(DLPRecord record) {

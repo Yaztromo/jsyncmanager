@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.5 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 1.5 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -101,7 +101,7 @@ public ExpenseRecord() {
 }
 /**
  * This method was created in VisualAge.
- * @param record com.ibm.jSyncManager.Protocol.Util.DLPRecord
+ * @param record org.jSyncManager.Protocol.Util.DLPRecord
  */
 
 public ExpenseRecord(DLPRecord record) {
