@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.12 2003/01/04 16:16:47 dingodave Exp $
+// $Id: DateBookRecordEntry.java,v 1.13 2003/02/13 07:24:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
+  * @version $Revision: 1.13 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {
@@ -161,6 +161,9 @@ protected DateBookRecordEntry(DateBookRecordEntry original) {
    repeatFrequency = original.repeatFrequency;
    repeatOn = original.repeatOn;
    repeatStartOfWeek = original.repeatStartOfWeek;
+   for (int x = 0; x < original.getExceptionEntryCount(); x++) {
+       addExceptionEntry(original.getExceptionEntry(x));
+   }
 } // end-constructor
 
 // ==========================================================================
