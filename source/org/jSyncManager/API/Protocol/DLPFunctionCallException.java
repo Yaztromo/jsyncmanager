@@ -1,0 +1,84 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: DLPFunctionCallException.java,v 1.5 2002/11/19 17:48:54 yaztromo Exp $
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.API.Protocol;
+
+/** The DLPFunctionCallException class.
+  * This exception is thrown by methods in the JHotSync class
+  * whenever a DLP error is reported by the Palm.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:54 $.
+  * @version $Revision: 1.5 $
+  */
+
+public class DLPFunctionCallException extends Exception {
+	/** This error value is returned when no DLP Error code is available.
+	  * This can occur when the JHotSync class runs into an internal error in
+	  * one of its methods.  See the error text for details.
+	  */
+	public static final int NO_DLP_ERROR = Integer.MAX_VALUE;
+
+	private int errorCode;
+/** Constructs a new DLPFunctionCallException object with the given DLP
+  * error code.
+  * See the DLP_Packet class for a list of error codes.
+  * @param errorCode the DLP error code this exception represents.
+  * @see DLP_Packet
+  */
+
+public DLPFunctionCallException(int errorCode) {
+	super();
+	this.errorCode=errorCode;
+}
+/** Constructs a new DLPFunctionCallException object with the given DLP
+  * error code and text message.
+  * @param s a String containing a description of the exception caught.
+  * See the DLP_Packet class for a list of error codes.
+  * @param errorCode the DLP error code this exception represents.
+  * @see DLP_Packet
+  */
+
+public DLPFunctionCallException(String s, int errorCode) {
+	super(s);
+	this.errorCode=errorCode;
+}
+/**
+ * Returns the error code associated with this DLPFunctionCallException.
+ * @return the error code associated with this DLPFunctionCallException.
+ * @see DLP_Packet
+ * @see DLPFunctionCallException#NO_DLP_ERROR
+ */
+
+public int getErrorCode() {
+	return errorCode;
+}
+/**
+ * This method was created in VisualAge.
+ * @param newValue int
+ */
+private void setErrorCode(int newValue) {
+	this.errorCode = newValue;
+}
+}
