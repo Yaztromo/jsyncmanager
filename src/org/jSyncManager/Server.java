@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: Server.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager;
@@ -26,8 +26,8 @@ import java.rmi.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author$ on $Date$.
- * @version $Revision$
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+ * @version $Revision: 1.3 $
  */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
@@ -82,7 +82,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
 public Server() throws RemoteException {
 	super();
 	// Display copyright notice.
-	System.out.println("\njSyncManager Multiport Server "+Synchronizer.version+".");
+	System.out.println("\njSyncManager Multiport Server "+Synchronizer.getVersion()+".");
 	System.out.println("Copyright (c) 1999, 2000 "+Synchronizer.author);
 	System.out.println("============================================================\n");
 	

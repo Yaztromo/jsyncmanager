@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManagerFrame.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.GUIParts;
@@ -29,8 +29,8 @@ import java.util.*;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.3 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -1352,7 +1352,7 @@ private Label getVersionLabel() {
 			ivjVersionLabel = new Label();
 			ivjVersionLabel.setName("VersionLabel");
 			ivjVersionLabel.setAlignment(1);
-			ivjVersionLabel.setText(resEnglishStrings.getString("versionString") + Synchronizer.version);
+			ivjVersionLabel.setText(resEnglishStrings.getString("versionString") + Synchronizer.getVersion());
 			ivjVersionLabel.setForeground(Color.blue);
 		} catch(Throwable throwable) {
 			handleException(throwable);
