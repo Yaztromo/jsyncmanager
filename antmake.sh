@@ -54,6 +54,10 @@ if [ -e $JAVA_HOME/lib/tools.jar ]; then
   export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/tools.jar
 fi
 
+if [ -e $JAVA_HOME/lib/classes.zip ]; then
+  export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/classes.zip
+fi
+
 if [ -e $JAVA_HOME/lib/comm.jar ]; then
   export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/comm.jar
 fi
