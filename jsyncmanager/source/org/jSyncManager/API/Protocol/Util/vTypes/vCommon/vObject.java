@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.6 2004/07/06 05:08:09 dingodave Exp $
+// $Id: vObject.java,v 1.7 2004/07/06 10:22:52 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  * 
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 05:08:09 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 10:22:52 $.
+ * @version $Revision: 1.7 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
@@ -104,24 +104,20 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          if (line.trim().length() > 0) {
             if (line.trim().startsWith(BEGIN)) {
                setStarted(true);
-               if (reader.markSupported()) {
-                  reader.mark(256);
-               }
             }
             else {
                if (line.trim().startsWith(END)) {
                   setStarted(false);
-                  if (reader.markSupported()) {
-                     reader.mark(256);
-                  }
+                  break;
                }
                else {
                   parse(line);
-                  if (reader.markSupported()) {
-                     reader.mark(256);
-                  }
                }
             }
+         }
+         
+         if (reader.markSupported()) {
+            reader.mark(256);
          }
       }
    }
@@ -243,7 +239,9 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
 // --------------------------------------------------------------------------
     
    public String format() {
-      String tmpstr = new String();
+//      String tmpstr = new String();
+      
+      String tmpstr = BEGIN + ":" + vObjectName.toUpperCase() + CRLF;
       
       java.util.Iterator iter = getProperties().iterator();
       while (iter.hasNext()) {
@@ -254,20 +252,43 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          else {
             if (tmpobj instanceof vPropertyGroup) {
                vPropertyGroup tmpvec = (vPropertyGroup)tmpobj;
-               tmpstr += tmpvec.toString() + CRLF;
+               tmpstr += tmpvec.format() + CRLF;
             }
          }
       }
+      tmpstr += END + ":" + vObjectName.toUpperCase();
       
       return tmpstr;
    }
    
 // --------------------------------------------------------------------------
     
+   /**
+    * Convert to String output format
+    * @return String representation of vCard
+    */   
    public String toString() {
-      return new String();
-   };
-
+      String tmpstr = new String();
+      
+      java.util.Iterator iter = getProperties().iterator();
+      while (iter.hasNext()) {
+         java.lang.Object tmpobj = iter.next();
+         if (tmpobj instanceof vProperty) {
+            vProperty tmpobj2 = ((vProperty)tmpobj);
+            String newstr = tmpobj2.toString();
+            tmpstr += newstr + CRLF;
+         }
+         else if (tmpobj instanceof vPropertyGroup) {
+            vPropertyGroup tmpvec = (vPropertyGroup)tmpobj;
+            tmpstr += tmpvec.getName() + "." + tmpvec.getName() + CRLF;
+            for (int i = 0; i < tmpvec.size(); i++) {
+               tmpstr += ((vProperty)tmpvec.elementAt(i)).toString();
+            }
+         }
+      }
+      return tmpstr;
+   } // end-method
+   
 // --------------------------------------------------------------------------
     
    /* Insert DLPRecord contents into parent element.

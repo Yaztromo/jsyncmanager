@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCard.java,v 1.5 2004/07/06 02:17:17 dingodave Exp $
+// $Id: vCard.java,v 1.6 2004/07/06 10:22:52 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Protocol.Util.vTypes.vEntity.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 02:17:17 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 10:22:52 $.
+ * @version $Revision: 1.6 $
  */
 public class vCard extends vObject {
 
@@ -124,7 +124,7 @@ public class vCard extends vObject {
             boolean found = false;
 
             for (int i = 0; i < getProperties().size(); i++) {
-               if (((vPropertyGroup)getProperties().elementAt(i)) instanceof vPropertyGroup &&
+               if (getProperties().elementAt(i) instanceof vPropertyGroup &&
                ((vPropertyGroup)getProperties().elementAt(i)).getName().equals(group.getName())) {
                   ((vPropertyGroup)getProperties().elementAt(i)).addElement(tmpprop);
                   found = true;
@@ -223,51 +223,6 @@ public class vCard extends vObject {
     */
    public void setProperties(java.util.Vector properties) {
       this.properties = properties;
-   } // end-method
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Format for vCard output according to vCard specifications
-    * @return vCard formatted String representation
-    */   
-   public String format() {
-      String tmpstr = BEGIN + ":" + vObjectName.toUpperCase() + CRLF;
-      
-      tmpstr += super.format();
-      
-      tmpstr += END + ":" + vObjectName.toUpperCase();
-      return tmpstr;
-   } // end-method
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Convert to String output format
-    * @return String representation of vCard
-    */   
-   public String toString() {
-      String tmpstr = new String();
-      
-      java.util.Iterator iter = getProperties().iterator();
-      while (iter.hasNext()) {
-         java.lang.Object tmpobj = iter.next();
-         if (tmpobj instanceof vProperty) {
-            vProperty tmpobj2 = ((vProperty)tmpobj);
-            String newstr = tmpobj2.toString();
-            tmpstr += newstr + CRLF;
-         }
-         else {
-            if (tmpobj instanceof vPropertyGroup) {
-               vPropertyGroup tmpvec = (vPropertyGroup)tmpobj;
-               tmpstr += tmpvec.getName() + CRLF;
-               for (int i = 0; i < tmpvec.size(); i++) {
-                  tmpstr += ((vCardProperty)tmpvec.elementAt(i)).toString() + CRLF;
-               }
-            }
-         }
-      }
-      return tmpstr;
    } // end-method
    
 // --------------------------------------------------------------------------

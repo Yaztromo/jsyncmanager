@@ -28,7 +28,7 @@ public class vPropertyGroup extends java.util.Vector {
       setName(name);
    }
    
-   public vPropertyGroup(String name, vCardProperty prop) {
+   public vPropertyGroup(String name, vProperty prop) {
       this(name);
       addElement(prop);
    }
@@ -52,7 +52,7 @@ public class vPropertyGroup extends java.util.Vector {
    public String format() {
       String tmpstr = new String();
       for (int i = 0; i < size(); i++) {
-         tmpstr += ((vProperty)elementAt(i)).format() + "\n";
+         tmpstr += getName() + "." + ((vProperty)elementAt(i)).format() + "\n";
       }
       
       return tmpstr;
