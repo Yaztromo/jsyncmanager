@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractMetadataSubrecord.java,v 1.1 2004/11/25 06:12:39 yaztromo Exp $
+// $Id: AbstractMetadataSubrecord.java,v 1.2 2004/11/27 03:25:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -34,8 +34,8 @@ import java.util.*;
 /** The Abstract Metadata Sub-record class.
   * This class is the abstract parent for all metadata subrecords.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/25 06:12:39 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:25:00 $.
+  * @version $Revision: 1.2 $
   */  
 
 public abstract class AbstractMetadataSubrecord {
@@ -174,9 +174,11 @@ private static ParserReturnType parseSubrecordInstance(byte[] data, int index) {
   * @param numRecs the number of records to be parsed.
   * @return an array of AbstractMetadataSubrecords.
   */
-public static AbstractMetadataSubrecord[] parseSubRecords(byte data[], int numRecs) {
+public static AbstractMetadataSubrecord[] parseSubRecords(byte data[]) {
    int i=0;
    int parsed = 0;
+   int numRecs = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
+
    AbstractMetadataSubrecord[] ret = new AbstractMetadataSubrecord[numRecs];
    
    while(i<data.length && parsed < numRecs) {
@@ -267,6 +269,15 @@ public String toString() {
    sb.append("Length:               ").append(getDataLength());
    
    return sb.toString();   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the type code for this sub record type.
+  * @return the type code for this sub record type.
+  */
+public char getTypeCode() {
+   return typeCode;
 } // end-method
 
 // ==========================================================================
