@@ -1,0 +1,146 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published 
+// by the Free Software Foundation; either version 2.1 of the License, or 
+// (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public 
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
+
+import org.jSyncManager.API.Protocol.Util.DLP_Date;
+
+import java.util.Calendar;
+
+// ==========================================================================
+
+public class PublicationDateSubrecord extends AbstractMetadataSubrecord {
+
+   /** A field to store the date information.                     */
+   private DLP_Date date;
+
+// ==========================================================================
+
+/** The default constructor.
+  */
+protected PublicationDateSubrecord() {
+   // Do nothing
+} // end-method
+
+// ==========================================================================
+
+/** A method for parsing the sub-records data.
+  * @param data the byte array to parse from.
+  * @param index the index of the start of this sub-record data.
+  * @return the index of the next byte in the data array.
+  */
+protected int parseSubrecordData(byte[] data, int index) {
+   byte[] b = new byte[4];
+   System.arraycopy(data, index, b, 0, 4);
+   
+   try {
+      date = new DLP_Date(b);
+   } catch (Exception e) {
+      // Set the date to the current date and time.
+      date = new DLP_Date();
+   } // end-catch
+   return index+4;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Gets the length of the data in this sub record.
+  * @return the length of the data in this sub record, expressed in words.
+  */
+public char getDataLength() {
+   return (char)2;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts this sub-record to an array of bytes.
+  * @return this sub-record as a byte array.
+  */
+public byte[] generateSubrecordBlock() {
+   int size = 8;
+   byte[] ret = new byte[size];
+   int i=0;
+
+   i = generateHeaderBlock(ret, i);
+   
+   // Add in the data block
+   System.arraycopy(date.convertToBytes(), 0, ret, i, 4);
+   
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the DLP_Date object contained in this object.
+  * @return the DLP_Date object contained in this object.
+  */
+public DLP_Date getDate() {
+   return date;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the date for this object.
+  * @param d the DLP_Date object to set this date to.
+  */
+public void setDate(DLP_Date d) {
+   date = d;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the date for this object.
+  * @param cal the Calendar object containing the date information.
+  */
+public void setDate(Calendar cal) {
+   try {
+      date = new DLP_Date(cal);
+   } catch (Exception e) {
+      // Set the date to the current date.
+      date = new DLP_Date();
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves this date as a Calendar object.
+  * @return this date as a Calendar object.
+  */
+public Calendar getDateAsCalendar() {
+   return date.convertToCalendar();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the date to the current date and time.
+  */
+public void setDate() {
+   // Set the date to the current date.
+   date = new DLP_Date();
+} // end-method
+
+// ==========================================================================
+
+} // end-class
