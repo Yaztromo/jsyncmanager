@@ -9,7 +9,14 @@ REM Usage : antmake [target name]
 setlocal
 
 if "%JAVA_HOME%" == "" goto javahomeerror
-if "%JRE_HOME%" == "" goto jrehomeerror
+if "%JRE_HOME%" == "" (
+    if exist %JAVA_HOME%\jre (
+	set JRE_HOME=%JAVA_HOME%\jre
+	echo Using JRE_HOME = %JAVA_HOME%\jre
+    ) else (
+	goto jrehomeerror
+    )
+)
 if "%ANT_HOME%"  == "" goto anthomeerror
 
 SET PATH=%PATH%;
@@ -21,6 +28,8 @@ REM Notice override of CLASSPATH
 SET CLASSPATH=
 SET CLASSPATH=%ANT_HOME%\lib\ant.jar
 SET CLASSPATH=%CLASSPATH%;%ANT_HOME%\lib\optional.jar
+SET CLASSPATH=%CLASSPATH%;%TOOLS_HOME%\lib\mail.jar
+SET CLASSPATH=%CLASSPATH%;%TOOLS_HOME%\lib\activation.jar
 
 REM Uncomment the next line when we are ready for unit tests
 REM SET CLASSPATH=%CLASSPATH%;%ANT_HOME%\lib\junit.jar
