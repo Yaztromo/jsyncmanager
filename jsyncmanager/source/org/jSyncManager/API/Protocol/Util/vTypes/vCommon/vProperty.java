@@ -51,7 +51,7 @@ abstract public class vProperty extends java.lang.Object {
       String line = newline;
       
       if ((line.indexOf(";") < 0 && line.indexOf(":") < 0)) {
-         throw new java.text.ParseException("Error parsing vCardProperty: Invalid format", 0);
+         throw new java.text.ParseException("Error parsing vProperty: Invalid format", 0);
       }
       else {
          if (line.indexOf(":") < 0) {
