@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: SLP.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol;
 import org.jSyncManager.API.Transport.SLPTransportInterface;
 import org.jSyncManager.API.Transport.TransportException;
 import org.jSyncManager.Transport.DebugTransport;
-import org.jSyncManager.API.Tools.UnsignedByte;
+import org.jSyncManager.API.Tools.*;
 import java.io.PrintStream;
 
 // ==========================================================================
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
 public class SLP {
@@ -56,7 +56,7 @@ public class SLP {
 		public void run() {
 			while(connected) {
 				try {
-					SLP_Packet nextPktObj = outputQueue[incOutputQueueStart()];
+               SLP_Packet nextPktObj = (SLP_Packet)outputQueue.getNextElement();
 					byte nextPkt[] = nextPktObj.packet2Bytes(true);
 					if(debugMode) {
 						StringBuffer stringbuffer = new StringBuffer("");
@@ -70,7 +70,7 @@ public class SLP {
                } /* endif */
 					transport.writeBytes(nextPkt);
 					if(debugMode) out.println("[SLP]  > Output Handler wrote packet containing " + nextPkt.length + " bytes.");
-				} catch(SLP_QueueOverrunException ex) {
+				} catch(CircularQueueUnderrunException ex) {
 					if(debugMode) out.println("[SLP]  > Output handler suspending...");
 					synchronized(this) {
 						try {
@@ -249,22 +249,10 @@ public class SLP {
 	private boolean debugMode = false;
 
    /** The SLP Output Packet Queue.                                        */
-	private SLP_Packet outputQueue[] = new SLP_Packet[queueLength];
+   private CircularQueue outputQueue;
 
    /** The SLP Input Packet Queue.                                         */
-	private SLP_Packet inputQueue[] = new SLP_Packet[queueLength];
-
-   /** The start pointer of the output queue.                              */
-	private int outputQueueStart = 0;
-
-   /** The end pointer for the output queue.                               */
-	private int outputQueueEnd = 0;
-
-   /** The start pointer of the input queue.                               */
-	private int inputQueueStart = 0;
-
-   /** The end pointer of the input queue.                                 */
-	private int inputQueueEnd = 0;
+   private CircularQueue inputQueue;
 
    /** A handle to an active instance of the OutputThread inner class.     */
 	private OutputHandler outputThread = new OutputHandler();;
@@ -310,6 +298,9 @@ public SLP(SLPTransportInterface trans) {
 	  transport = trans;
    } /* endif */
 
+   inputQueue = new CircularQueue(queueLength);
+   outputQueue = new CircularQueue(queueLength);
+
 	inputThread.setDaemon(true);
 	outputThread.setDaemon(true);
 	inputThread.setPriority(7);
@@ -330,10 +321,6 @@ public SLP(SLPTransportInterface trans) {
   */
 public synchronized void connect() {
 	try {
-		outputQueueStart = 0;
-		outputQueueEnd = 0;
-		inputQueueStart = 0;
-		inputQueueEnd = 0;
 		transport.open();
 		connected = true;
 	} catch(TransportException ex) {
@@ -356,10 +343,8 @@ public synchronized void disconnect() {
 	if(debugMode) out.println("[SLP]  - SLP received disconnect command...");
 	connected = false;
 
-   for (int i=0;i<queueLength;i++) {
-      outputQueue[i]=null;
-      inputQueue[i]=null;
-   } /* endfor */
+   outputQueue.clear();
+   inputQueue.clear();
 
 	try {
 		synchronized(outputThread) {
@@ -419,11 +404,10 @@ protected synchronized void handlePADPacket(SLP_Packet pkt) {
 	if(pkt.packetType != 2) return;
 
 	try {
-		if(debugMode) out.println("[SLP]  > Putting packet in queue pos: " + inputQueueEnd);
-		inputQueue[incInputQueueEnd()] = pkt;
+      inputQueue.addElement(pkt);
 		if(debugMode) out.println("[SLP]  > Notifing threads waiting on input...");
 		notifyAll();
-	} catch(SLP_QueueOverrunException ex) {
+	} catch(CircularQueueOverrunException ex) {
 		if(debugMode) out.println("[SLP]  > SLP Input Queue Overrun!");
 		disconnect();
 	}
@@ -438,9 +422,6 @@ protected synchronized void handlePADPacket(SLP_Packet pkt) {
   */
 protected void handleSystemPacket(SLP_Packet pkt) {
 	if(debugMode) out.println("[SLP]  > Received System Packet...");
-
-	//if(pkt.packetType != 0) return;
-	//else return;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -453,80 +434,6 @@ protected void handleSystemPacket(SLP_Packet pkt) {
   */
 protected void handleTestPacket(SLP_Packet pkt) {
 	if(debugMode) out.println("[SLP]  > Received Test Packet...");
-	//if(pkt.packetType != 3) return;
-	//else return;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Increment the end pointer for the input queue.
-  * The I/O queues in this class are treated as circular arrays.  When we hit the end of the array,
-  * we advance back to the beginning, if it isn't being used already.
-  * If the end pointer's incrementation would cause it to overwrite the packet pointed 
-  * to by the start pointer, an SLP_QueueOverrunException will occur.
-  * @return the new value for the input queue end pointer.
-  * @exception SLP_QueueOverrunException if the input queue is overrun.
-  */
-protected int incInputQueueEnd() throws SLP_QueueOverrunException {
-	int i = inputQueueEnd;
-	if((inputQueueEnd + 1) % queueLength == inputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Input Queue end pointer over start pointer!");
-	inputQueueEnd = (inputQueueEnd + 1) % queueLength;
-	if(debugMode) out.println("[SLP]  - Incrementing Input Queue End Ptr from " + i + " to " + inputQueueEnd);
-	return i;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Increment the start pointer for the input queue.
-  * The I/O queues in this class are treated as circular arrays.  When we hit the end of the array,
-  * we advance back to the beginning, if it isn't being used already.
-  * If the start pointer's incrementation would cause it to pass the cell referenced by
-  * to by the end pointer (ie:  an underrun occurs), an SLP_QueueOverrunException will occur.
-  * @return the new value for the input queue start pointer.
-  * @exception SLP_QueueOverrunException if the input queue is underrun.
-  */
-protected int incInputQueueStart() throws SLP_QueueOverrunException {
-	int i = inputQueueStart;
-	if(inputQueueStart == inputQueueEnd) throw new SLP_QueueOverrunException("Attempt to move start pointer beyond end pointer!");
-	inputQueueStart = (inputQueueStart + 1) % queueLength;
-	if(debugMode) out.println("[SLP]  - Incrementing Receive Start Ptr from " + i + " to " + inputQueueStart);
-	return i;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Increment the end pointer for the output queue.
-  * The I/O queues in this class are treated as circular arrays.  When we hit the end of the array,
-  * we advance back to the beginning, if it isn't being used already.
-  * If the end pointer's incrementation would cause it to overwrite the packet pointed 
-  * to by the start pointer, an SLP_QueueOverrunException will occur.
-  * @return the new value for the output queue end pointer.
-  * @exception SLP_QueueOverrunException if the output queue is overrun.
-  */
-protected int incOutputQueueEnd() throws SLP_QueueOverrunException {
-	int i = outputQueueEnd;
-	if((outputQueueEnd + 1) % queueLength == outputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Output Queue end pointer over start pointer!");
-	outputQueueEnd = (outputQueueEnd + 1) % queueLength; 
-	if(debugMode) out.println("[SLP]  - Incrementing Output Queue End Ptr from " + i + " to " + outputQueueEnd);
-	return i;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Increment the start pointer for the output queue.
-  * The I/O queues in this class are treated as circular arrays.  When we hit the end of the array,
-  * we advance back to the beginning, if it isn't being used already.
-  * If the start pointer's incrementation would cause it to pass the cell referenced by
-  * to by the end pointer (ie:  an underrun occurs), an SLP_QueueOverrunException will occur.
-  * @return the new value for the output queue start pointer.
-  * @exception SLP_QueueOverrunException if the output queue is underrun.
-  */
-protected int incOutputQueueStart() throws SLP_QueueOverrunException {
-	int i = outputQueueStart;
-	if(outputQueueStart == outputQueueEnd) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Output Queue start pointer beyond end pointer!");
-	outputQueueStart = (outputQueueStart + 1) % queueLength;
-	if(debugMode) out.println("[SLP]  - Incrementing Output Queue Start Ptr from " + i + " to " + outputQueueStart);
-	return i;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -543,8 +450,8 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
 
 	do {
 		try {
-			return inputQueue[incInputQueueStart()].getGenericPacket();
-		} catch(SLP_QueueOverrunException ex) {} 
+         return ((SLP_Packet)inputQueue.getNextElement()).getGenericPacket();
+		} catch(CircularQueueUnderrunException ex) {} 
 		
 		try {
 			wait();
@@ -589,11 +496,11 @@ public synchronized void writePacket(byte data[], byte src, byte dest, byte tran
 	pkt.CRC = pkt.calcCRC();
 
 	try {
-		outputQueue[incOutputQueueEnd()] = pkt;
+      outputQueue.addElement(pkt);
 		synchronized(outputThread) {
 			outputThread.notify();
 		}
-	} catch(SLP_QueueOverrunException ex) {
+	} catch(CircularQueueOverrunException ex) {
 		if(debugMode) out.println("[SLP]  > Unable to send packet - output queue full!");
 		disconnect();
 	}

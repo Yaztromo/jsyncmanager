@@ -20,12 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: PADP.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
 
-import org.jSyncManager.API.Tools.UnsignedByte;
+import org.jSyncManager.API.Tools.*;
 import java.io.PrintStream;
 
 // ==========================================================================
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
@@ -99,13 +99,14 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
    private volatile PADPFragmentSet inputQueue = new PADPFragmentSet();
 
    /** A queue to hold packets that have been received                     */
-   private volatile GenericPacket readyPackets[] = new GenericPacket[queueLength];
+   //private volatile GenericPacket readyPackets[] = new GenericPacket[queueLength];
+   private CircularQueue readyPackets;
 
    /** A pointer to the start of the packet input queue.                   */
-   private volatile int readyQueueStart=0;
+   //private volatile int readyQueueStart=0;
 
    /** A pointer to the end of the packet input queue.                     */
-   private volatile int readyQueueEnd=0;
+   //private volatile int readyQueueEnd=0;
 
    /** The maximum number of attempts that should be made to resend 
      * a packet before giving up and assuming the connection has been lost.
@@ -151,6 +152,7 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
   * @param slp the underlying SLP packet handler.
   */
 public PADP(SLP slp) {
+   readyPackets = new CircularQueue(queueLength);
    slpHandler = slp;
    setPriority(8);
    setDaemon(false);
@@ -174,9 +176,9 @@ public void connect() {
    if(connectState>=STATE_SUSPENDED) return;
    if(debugMode) out.println("[PADP] - Connecting to SLP layer.");
    inputQueue = new PADPFragmentSet();
-   readyPackets = new GenericPacket[queueLength];
-   readyQueueStart = 0;
-   readyQueueEnd = 0;
+   readyPackets.clear();
+   //readyQueueStart = 0;
+   //readyQueueEnd = 0;
    slpHandler.connect();
    connectState = STATE_SUSPENDED;
    start();
@@ -297,14 +299,15 @@ protected void handleData(PADP_Packet pkt) {
    if((pkt.flags & 0x40) == 64) {
       try {
          if(debugMode) out.println("[PADP] - Rebuilding packet from " + inputQueue.getSize() + " fragments...");
-         readyPackets[incReadyQueueEnd()] = inputQueue.rebuildPacket();
+         //readyPackets[incReadyQueueEnd()] = inputQueue.rebuildPacket();
+         readyPackets.addElement(inputQueue.rebuildPacket());
          inputQueue = new PADPFragmentSet();
          synchronized(this) {
-            if(debugMode) out.println("[PADP] - Notifing waiting read threads that data is available...(Added to queue position " + (readyQueueEnd - 1 == -1 ? 4 : readyQueueEnd - 1) + ")");
+            if(debugMode) out.println("[PADP] - Notifing waiting read threads that data is available...");
             notifyAll();
          }
-      } catch(PADP_QueueOverrunException padp_queueoverrunexception) {
-         if(debugMode) out.println("[PADP] - Queue Overrun while rebuilding packet: " + padp_queueoverrunexception.toString());
+      } catch(CircularQueueOverrunException ex) {
+         if(debugMode) out.println("[PADP] - Queue Overrun while rebuilding packet: " + ex.toString());
          disconnect();
       }
    }
@@ -331,46 +334,6 @@ protected void handleTickle(PADP_Packet pkt) {
    if(interPktTimer!=null && interPktTimer.isAlive()) interPktTimer.interrupt();
    interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
    interPktTimer.start();
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Increment the end pointer for the ready queue.
-  * The input queue in this class is treated as a circular array.  When we hit the end of 
-  * the array, we advance back to the beginning, if it isn't being used already.
-  * If the end pointer's incrementation would cause it to overwrite the packet pointed 
-  * to by the start pointer, a PADP_QueueOverrunException will occur.
-  * @return the new value for the ready queue end pointer.
-  * @exception PADP_QueueOverrunException if the ready queue is overrun.
-  */
-protected int incReadyQueueEnd() throws PADP_QueueOverrunException {
-   int i = readyQueueEnd;
-   if((readyQueueEnd + 1) % queueLength == readyQueueStart) {
-      throw new PADP_QueueOverrunException("Attempt to move Ready Queue end pointer over start pointer!");
-   } else {
-      readyQueueEnd = (readyQueueEnd + 1) % queueLength;
-      return i;
-   }
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Increment the start pointer for the ready queue.
-  * The I/O queue in this class is treated as a circular array.  When we hit the end of the array,
-  * we advance back to the beginning, if it isn't being used already.
-  * If the start pointer's incrementation would cause it to pass the cell referenced by
-  * to by the end pointer (ie:  an underrun occurs), a PADP_QueueOverrunException will occur.
-  * @return the new value for the ready queue start pointer.
-  * @exception PADP_QueueOverrunException if the ready queue is underrun.
-  */
-protected int incReadyQueueStart() throws PADP_QueueOverrunException {
-   int i = readyQueueStart;
-   if(readyQueueStart == readyQueueEnd) {
-      throw new PADP_QueueOverrunException("Attempt to move Ready Queue start pointer beyond end pointer!");
-   } else {
-      readyQueueStart = (readyQueueStart + 1) % queueLength;
-      return i;
-   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -462,7 +425,7 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
       interPktTimer.start();
    }
    
-   if(readyQueueStart == readyQueueEnd) {
+   if(readyPackets.isQueueEmpty()) {
       try {
          wait();
       } catch(InterruptedException ex) {
@@ -474,9 +437,10 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
    GenericPacket data;
 
    try {
-      data = readyPackets[incReadyQueueStart()];
-   } catch(PADP_QueueOverrunException ex) {
-      if(debugMode) out.println("[PADP] - Queue overrun reading from the Ready Packet queue. (Queue pointer: " + readyQueueStart + ")");
+      //data = readyPackets[incReadyQueueStart()];
+      data = (GenericPacket)readyPackets.getNextElement();
+   } catch(CircularQueueUnderrunException ex) {
+      if(debugMode) out.println("[PADP] - Queue overrun reading from the Ready Packet queue.");
       data = null;
    }
    return data;

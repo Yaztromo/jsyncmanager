@@ -20,38 +20,37 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP_QueueOverrunException.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id$
 // --------------------------------------------------------------------------
 
-package org.jSyncManager.API.Protocol;
+package org.jSyncManager.API.Tools;
 
 // ==========================================================================
 
-/** The SLP_QueueOverrunException class.
-  * This exeception is generated when the SLP packet incoming or outgoing
-  * queue is overrun.
+/** The CircularQueueUnderrunException class.
+  * This exeception is generated when a circular queue is underrun.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
-public class SLP_QueueOverrunException extends Exception {
+public class CircularQueueUnderrunException extends Exception {
 
 // ==========================================================================
 
-/** Constructs a new SLP_QueueOverrunException object.
+/** Constructs a new CircularQueueUnderrunException object.
   */
 
-public SLP_QueueOverrunException() {
+public CircularQueueUnderrunException() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/** Constructs a new SLP_QueueOverrunException object with the given message.
+/** Constructs a new CircularQueueUnderrunException object with the given message.
   * @param s a String containing the exeception message text.
   */
 
-public SLP_QueueOverrunException(String s) {
+public CircularQueueUnderrunException(String s) {
 	super(s);
 } // end-constructor
 

@@ -20,37 +20,37 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP_QueueOverrunException.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id$
 // --------------------------------------------------------------------------
 
-package org.jSyncManager.API.Protocol;
+package org.jSyncManager.API.Tools;
 
 // ==========================================================================
 
-/** The PADP_QueueOverrunException class.
-  * This exeception is generated when the PADP packet incoming queue is overrun.
+/** The CircularQueueOverrunException class.
+  * This exeception is generated when a circular queue is overrun.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
-public class PADP_QueueOverrunException extends Exception {
+public class CircularQueueOverrunException extends Exception {
 
 // ==========================================================================
 
-/** Constructs a new PADP_QueueOverrunException object.
+/** Constructs a new CircularQueueOverrunException object.
   */
 
-public PADP_QueueOverrunException() {
+public CircularQueueOverrunException() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/** Constructs a new PADP_QueueOverrunException object with the given message.
+/** Constructs a new CircularQueueOverrunException object with the given message.
   * @param s a String containing the exeception message text.
   */
 
-public PADP_QueueOverrunException(String s) {
+public CircularQueueOverrunException(String s) {
 	super(s);
 } // end-constructor
 
