@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.5 2003/03/03 06:15:21 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.6 2003/03/03 06:40:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:21 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:40:43 $.
+  * @version $Revision: 1.6 $
   */
 
 public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
@@ -53,7 +53,7 @@ public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface 
    private JMenu file;
    private JMenu settings;
    private JMenu help;
-   private JMenuItem export;
+//   private JMenuItem export;
    private JMenuItem log;
    private JMenuItem quit;
    private JMenuItem connection;
@@ -78,7 +78,7 @@ public ApplicationJMenuBar(ApplicationJFrame frame, UserPreferences prefs) {
    settings = new JMenu(rb.getString("settings_option"));
    help = new JMenu(rb.getString("help_option"));
 
-   export      = new JMenuItem(rb.getString("export_data"));
+   //export      = new JMenuItem(rb.getString("export_data"));
    log         = new JMenuItem(rb.getString("view_log"));
    quit        = new JMenuItem(rb.getString("quit_option"));
    connection  = new JMenuItem(rb.getString("connection"));
@@ -128,14 +128,6 @@ public ApplicationJMenuBar(ApplicationJFrame frame, UserPreferences prefs) {
       }
    });
 
-   export.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(java.awt.event.ActionEvent e) {
-         JFileChooser chooser = new JFileChooser();
-         chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-         chooser.showSaveDialog(temp);
-      }
-   });
-
    about.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent e) {
          JDialog d = new AboutDialog(temp);
@@ -155,7 +147,6 @@ public ApplicationJMenuBar(ApplicationJFrame frame, UserPreferences prefs) {
    this.add(settings);
    this.add(help);
 
-   file.add(export);
    file.add(log);
    file.addSeparator();
    file.add(quit);
@@ -265,7 +256,6 @@ void changeMenuItemVisibility(boolean state) {
    synchronize.setEnabled(state);
    backup.setEnabled(state);
    restore.setEnabled(state);
-   export.setEnabled(state);
    quit.setEnabled(state);
    connection.setEnabled(state);
    jConduits.setEnabled(state);

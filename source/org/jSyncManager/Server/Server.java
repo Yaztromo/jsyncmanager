@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.4 2003/02/13 07:29:56 yaztromo Exp $
+// $Id: Server.java,v 1.5 2003/02/21 07:44:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -41,8 +41,8 @@ import java.util.zip.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:56 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/21 07:44:27 $.
+ * @version $Revision: 1.5 $
  */
 
 public class Server implements SynchronizerListener {
@@ -481,7 +481,7 @@ public synchronized boolean validateUser(int userID, Synchronizer s) {
 
 // --------------------------------------------------------------------------
 
-public DLPDatabaseSet getRestoreDatabaseSet() {
+public File getRestoreDatabasePath() {
    // Server doesn't support restore sync.
    return null;
 } // end-method

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.4 2003/01/13 06:04:58 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.5 2003/02/13 07:29:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/13 06:04:58 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
+  * @version $Revision: 1.5 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -97,7 +97,6 @@ public final class JSyncManagerFrame extends Frame implements ActionListener, It
 	private AddConduitDialog ivjAddConduit;
 	private RemoveConduitDialog ivjRemoveConduit;
 	private MessageDialog messageDlg=new MessageDialog(this, resEnglishStrings);
-	private MenuItem ivjExtractDatabasesMenuItem;
 	private FileDialog fileDlg;
 	private String userPath;
 	private String restoreName;
@@ -194,13 +193,6 @@ public void actionPerformed(ActionEvent actionevent) {
 		return;
 	}
 	
-	if(actionevent.getSource() == getExtractDatabasesMenuItem()) {
-		if(dbsd==null) dbsd=new DBSetSelectDialog(this);
-		dbsd.setLabelRes("dbLoader_Expand");
-		dbsd.showMe();
-		return;
-	}
-
 	if(actionevent.getSource() == getLogFrameMenuItem()) {
 		log.setVisible(true);
 		return;
@@ -496,8 +488,6 @@ private Menu getBackupMenu() {
 			ivjBackupMenu.setLabel(resEnglishStrings.getString("backupMenu"));
 			ivjBackupMenu.add(getBackupMenuItem());
 			ivjBackupMenu.add(getRestoreMenuItem());
-			ivjBackupMenu.add(getMenuSeparator1());
-			ivjBackupMenu.add(getExtractDatabasesMenuItem());
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
@@ -605,17 +595,6 @@ private CheckboxMenuItem getdisablePopups() {
 		}
 	}
 	return ivjdisablePopups;
-}
-private MenuItem getExtractDatabasesMenuItem() {
-	if(ivjExtractDatabasesMenuItem == null) {
-		try {
-			ivjExtractDatabasesMenuItem = new MenuItem();
-			ivjExtractDatabasesMenuItem.setLabel(resEnglishStrings.getString("extractDBs"));
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivjExtractDatabasesMenuItem;
 }
 private FileDialog getFileDialog() {
 	if(fileDlg == null) {
@@ -1259,7 +1238,6 @@ private void initConnections() {
 	getBackupMenuItem().addItemListener(this);
 	getInstallConduitMenuItem().addActionListener(this);
 	getRemoveConduitMenuItem().addActionListener(this);
-	getExtractDatabasesMenuItem().addActionListener(this);
 	getSecurityDialogMenuItem().addActionListener(this);
 	getUseSyncFrameMenuItem().addItemListener(this);
 	getLogFrameMenuItem().addActionListener(this);
@@ -1523,16 +1501,8 @@ public void windowIconified(WindowEvent windowevent) {
 public void windowOpened(WindowEvent windowevent) {
 }
 
-public DLPDatabaseSet getRestoreDatabaseSet() {
-   if (restoreName==null) return null;
-   else {
-      try {
-         return new DLPDatabaseSet(restoreName);
-      } /* endtry */
-      catch (Exception e) {
-         return null;
-      } /* endcatch */
-   } /* endif */
+public File getRestoreDatabasePath() {
+   return new File(restoreName);
 } // end-method
 
 }

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.6 2003/03/03 06:15:21 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.7 2003/03/03 06:40:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Transport.SLPTransportInterface;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:21 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:40:43 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
@@ -310,7 +310,7 @@ public boolean validateUser(int userID, Synchronizer s) {
   * to retreive the DLPDatabaseSet containing the databases to be restored.
   * @return the DLPDatabaseSet object containing the databases to be restored.
   */
-public DLPDatabaseSet getRestoreDatabaseSet() {
+public File getRestoreDatabasePath() {
    // This method will need to be implemented to return the database set selected by the 
    // user for the restore operation.
    return null;

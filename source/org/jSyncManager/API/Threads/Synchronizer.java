@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.96 2003/02/04 02:28:33 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.97 2003/03/03 06:15:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/04 02:28:33 $.
-  * @version $Revision: 2.96 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:20 $.
+  * @version $Revision: 2.97 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.96 $";
+   protected static final String version = "$Revision: 2.97 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -148,7 +148,10 @@ public synchronized void appendToPalmSyncLog(String text) {
 private void backupSync() throws NotConnectedException {
 	int l = databaseInfo.size();
 	byte byte0 = 0;
-	DLPDatabaseSet dlpdatabaseset = new DLPDatabaseSet();
+   String setName = userInfo.getUserName().replace(' ', '_');
+   String savePath=Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + setName + ".backup";
+   (new File(savePath)).mkdirs();
+
 	setStatus(rb.getString("engine.sync.init"));
 
 	for(int i = 0; i < l; i++) {
@@ -193,7 +196,8 @@ private void backupSync() throws NotConnectedException {
 					dlpdatabase.setSortBlock(dlpblock1);
 				} catch(DLPFunctionCallException ex) {}
 				
-				dlpdatabaseset.addDatabase(dlpdatabase);
+            // Save the database here!
+            dlpdatabase.exportDatabase(savePath);
 				dlpdatabase = null;
 			} catch(DLPFunctionCallException dlpfunctioncallexception) {
 				setStatus(rb.getString("engine.backup.exception") + " " + dlpdatabaseinfo.getName() + "\n" + dlpfunctioncallexception.toString());
@@ -209,12 +213,6 @@ private void backupSync() throws NotConnectedException {
 		}
 	}
 
-	try {
-		String s = userInfo.getUserName().replace(' ', '_');
-		dlpdatabaseset.writeToFile(userPath + System.getProperty("file.separator") + s + ".backup");
-	} catch(IOException ioexception) {
-		setStatus(rb.getString("engine.backup.writeexception") + " " + ioexception.toString());
-	} 
 } /* end-method */
 
 // --------------------------------------------------------------------------
@@ -395,16 +393,20 @@ public synchronized void postToLog(String s) {
   */
 
 private void restoreSync() throws NotConnectedException {
-	DLPDatabaseSet dbSet = parent.getRestoreDatabaseSet();
+	//DLPDatabaseSet dbSet = parent.getRestoreDatabaseSet();
+   File dbPath = parent.getRestoreDatabasePath();
 
-   if (dbSet==null) {
+   if (dbPath==null || !dbPath.isDirectory()) {
       postToLog(rb.getString("engine.restore.nullset"));
       return;
    } /* endif */
 
+   // Get the list of databases in a Vector
+   File[] dbSet = dbPath.listFiles();
+
 	setStatus(rb.getString("engine.restore.init"));
 
-	for(int i = 0; i < dbSet.databaseCount(); i++) {
+	for(int i = 0; i < dbSet.length; i++) {
 
       if (Thread.currentThread().isInterrupted()) {
          // Some thread has interrupted us -- so we end here.
@@ -412,7 +414,15 @@ private void restoreSync() throws NotConnectedException {
          return;
       } /* endif */
 
-		DLPDatabase currentDB = dbSet.getDatabase(i);
+      DLPDatabase currentDB = null;
+      try {
+     		currentDB = DLPDatabase.importFromFile(dbSet[i]);
+      } /* endtry */
+      catch (DatabaseFormatException e) {
+         // Unable to load the database -- skip it
+         continue;
+      } /* endcatch */
+
 		DLPDatabaseInfo dbInfo = currentDB.getDatabaseInfo();
 		byte dbHandle;
 

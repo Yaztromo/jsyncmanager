@@ -20,12 +20,13 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SynchronizerListener.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
+// $Id: SynchronizerListener.java,v 1.4 2003/02/13 07:23:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
 
 import java.awt.*;
+import java.io.File;
 import org.jSyncManager.Conduit.*;
 import org.jSyncManager.API.Conduit.*;
 import org.jSyncManager.API.Protocol.Util.*;
@@ -42,8 +43,8 @@ import org.jSyncManager.API.Protocol.Util.*;
   * Note that every call provides as a parameter the Synchronizer that generated the call.
   * Applications that implement multiple Synchronizers should use this to differentiate between them.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:23:45 $.
+  * @version $Revision: 1.4 $
   */
 
 public interface SynchronizerListener {
@@ -163,10 +164,10 @@ boolean validateUser(int userID, Synchronizer s);
 
 /** Gets the database set to be used for the restore operation.
   * If the sync type equals Synchronizer.RESTORE_SYNC, this method will be called at sync time
-  * to retreive the DLPDatabaseSet containing the databases to be restored.
-  * @return the DLPDatabaseSet object containing the databases to be restored.
+  * to retreive the File containing the directory with the databases to be restored.
+  * @return the File object containing the directory of databases to be restored.
   */
-DLPDatabaseSet getRestoreDatabaseSet();
+File getRestoreDatabasePath();
 
 // ==========================================================================
 

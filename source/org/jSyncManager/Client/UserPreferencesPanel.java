@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.4 2003/03/03 06:15:22 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.5 2003/03/03 06:40:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,12 +30,13 @@ import java.awt.event.*;
 import java.io.File;
 import java.awt.*;
 import java.util.ResourceBundle;
+import org.jSyncManager.API.Threads.Synchronizer;
 
 /** The User Preferences Panel.
   * This class contains the user preferences panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:22 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:40:43 $.
+  * @version $Revision: 1.5 $
   */
 
 public class UserPreferencesPanel extends JPanel implements ActionListener {
@@ -55,7 +56,8 @@ public class UserPreferencesPanel extends JPanel implements ActionListener {
     useDateTimeSync = new JCheckBox(rb.getString("use_date_time_sync"));
 
     exportPanel.add(new JLabel(rb.getString("export_dir")));
-    exportPanel.add(buildDataExportDirectoryField(preferences.getDataExportDirectory()));
+    //exportPanel.add(buildDataExportDirectoryField(preferences.getDataExportDirectory()));
+    exportPanel.add(buildDataExportDirectoryField(new File(Synchronizer.getHomeDirectory())));
 
     add(useDateTimeSync);
     add(exportPanel);
@@ -115,6 +117,9 @@ public class UserPreferencesPanel extends JPanel implements ActionListener {
         }
       }
     });
+
+    browse.setEnabled(false);
+    dataExportDirectory.setEditable(false);
 
     JPanel panel = new JPanel();
     panel.add(dataExportDirectory);
