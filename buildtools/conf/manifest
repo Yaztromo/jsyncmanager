@@ -1,7 +1,7 @@
 Manifest-Version: 1.0
 Created-By: Brad BARCLAY <bbarclay@jsyncmanager.org>
 Sealed: false
-Main-Class: org/jSyncManager/Client/LegacyMain
+Main-Class: org/jSyncManager/Launcher
 
 Name: org/jSyncManager/API/Resources/Text/JSyncManAPIResources.properties
 Content-Type: text/plain
@@ -53,3 +53,7 @@ Content-Type: text/plain
 
 Name: org/jSyncManager/Transport/Resources/Text/JUSBTransportResources.properties
 Content-Type: text/plain
+
+Name: org/jSyncManager/LauncherResources.properties
+Content-Type: text/plain
+
