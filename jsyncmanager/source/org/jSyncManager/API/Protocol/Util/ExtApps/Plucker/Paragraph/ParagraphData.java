@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMultiImageRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.1 2004/12/15 03:24:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 03:24:11 $.
+  * @version $Revision: 1.1 $
   */
 
 // ==========================================================================
@@ -177,6 +177,12 @@ public int getExtraSpacing() {
  
 // --------------------------------------------------------------------------
 
+public char getAttributes() {
+   return attributes;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExtraSpacing(int spacing) {
    attributes = (char)((spacing > 7)?spacing%8:spacing);
 } // end-method
@@ -219,15 +225,14 @@ public void removeElementByIndex(int index) {
 
 // --------------------------------------------------------------------------
 
-public byte[] convertToBytes() {
-   byte[] ret = new byte[getSize()];
-   int i=0;
+public int writeAsBytes(byte[] buffer, int offset) {
+   int i=offset;
    
    for(Enumeration e=functionVector.elements();e.hasMoreElements();) {
-      i = ((AbstractTextFunction)e.nextElement()).writeAsBytes(ret, i);
+      i = ((AbstractTextFunction)e.nextElement()).writeAsBytes(buffer, i);
    } // end-for
    
-   return ret;
+   return i;
 } // end-method
 
 // ==========================================================================
