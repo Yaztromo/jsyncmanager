@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAppBlock.java,v 1.5 2005/01/06 04:02:56 yaztromo Exp $
+// $Id: PluckerAppBlock.java,v 1.6 2005/01/11 18:15:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A class to represent a Plucker application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/06 04:02:56 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/11 18:15:47 $.
+  * @version $Revision: 1.6 $
   */
 
 public class PluckerAppBlock extends DLPBlock {
@@ -269,6 +269,23 @@ public Bitmap getSmallIcon() {
   */
 public void setSmallIcon(Bitmap icon) {
    smallIcon = icon;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the contents of this object as a human-readable String.
+  * @return the contents of this object as a human-readable String.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+
+   sb.append("Signature:                        0x6C6E6368\n");
+   sb.append("Header Version:                   3\n");
+   sb.append("Header Encoding:                  0\n");
+   sb.append("Version Information String:       ").append(versionInfoString).append('\n');
+   sb.append("Title String:                     ").append(titleString).append('\n');
+
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

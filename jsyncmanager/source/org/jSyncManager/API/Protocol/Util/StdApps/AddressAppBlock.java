@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 3.5 2004/10/12 17:35:39 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 3.6 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 /** AddAppBlock record abstraction/parser class.
   * This class reprenests a Palm Address Application database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+  * @version $Revision: 3.6 $
   */
 
 public class AddressAppBlock extends AbstractAppBlock {
@@ -228,9 +228,7 @@ protected void generateData()    {
    // Next, add in the category names
    for(int j=0;j<CategoryInfo.MAX_CATEGORIES;j++) {
       byte[] temp=categories[j].getCategoryName().getBytes();
-      for(int k=0;k<temp.length;k++) {
-         data[i++]=temp[k];
-      }
+      System.arraycopy(temp, 0, data, i, temp.length);
       for(int k=0;k<CategoryInfo.MAX_NAME_LENGTH-temp.length;k++) {
          data[i++]=0;
       }
@@ -382,9 +380,8 @@ protected void parseFields() throws ParseException {
    // Next, grab the field labels
    for (int j=0;j<NUM_FIELD_LABELS;j++) {
       byte[] tempName=new byte[CategoryInfo.MAX_NAME_LENGTH];
-      for (int k=0;k<CategoryInfo.MAX_NAME_LENGTH;k++) {
-         tempName[k]=data[i++];
-      }
+      System.arraycopy(data, i, tempName, 0, CategoryInfo.MAX_NAME_LENGTH);
+      i+=CategoryInfo.MAX_NAME_LENGTH;
       fieldLabels[j]=StringManipulator.strip(new String(tempName));
    }
 

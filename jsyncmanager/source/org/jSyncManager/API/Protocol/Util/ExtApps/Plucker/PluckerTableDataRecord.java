@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTableDataRecord.java,v 1.1 2004/12/15 08:24:35 yaztromo Exp $
+// $Id: PluckerTableDataRecord.java,v 1.2 2005/01/02 10:08:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,11 +36,11 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 08:24:35 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
+  * @version $Revision: 1.2 $
   */
 
-public class PluckerTableDataRecord extends PluckerAbstractDataRecord {
+public class PluckerTableDataRecord extends PluckerAbstractDataRecord implements FunctionAcceptorInterface  {
 
 //size 	Numeric 	2 	Size of the following data
 //   protected char size;
@@ -140,16 +140,25 @@ protected void parseFields() throws ParseException {
   */
 public String toString() {
    StringBuffer sb = new StringBuffer();
+   sb.append(super.toString());
 
    sb.append("Table Data Element\n");
    sb.append("==================\n");
-   sb.append("# Rows:    ").append((int)rows).append('\n');
-   sb.append("# Columns: ").append((int)columns).append("\n\n");
+   sb.append("Size:          ").append(getSize()).append('\n');
+   sb.append("# Columns:     ").append((int)columns).append('\n');
+   sb.append("# Rows:        ").append((int)rows).append('\n');
+   sb.append("Depth:         ").append(getBitsPerPixel()).append('\n');
+   sb.append("Border:        ").append(drawBorder()).append('\n');
+   sb.append("Border Colour: ").append(getBorderColour().toString()).append('\n');
+   sb.append("Link Colour:   ").append(getLinkColour().toString()).append("\n\n");
    
    for(Enumeration e=functions.elements();e.hasMoreElements();) {
       AbstractTextFunction func = (AbstractTextFunction)e.nextElement();
       sb.append(func.toString());
    } // end-for
+   
+   sb.append("\n--------------------------------------------------------------------------\n\n");
+   sb.append(UnsignedByte.toString(getData()));
    
    return sb.toString();
 } // end-method

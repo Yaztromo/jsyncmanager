@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTextRecord.java,v 1.7 2005/01/10 20:29:27 yaztromo Exp $
+// $Id: PluckerTextRecord.java,v 1.8 2005/01/17 23:08:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/10 20:29:27 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/17 23:08:30 $.
+  * @version $Revision: 1.8 $
   */
 
 public class PluckerTextRecord extends PluckerAbstractDataRecord {
@@ -171,6 +171,7 @@ protected void parseFields() throws ParseException {
 public String toString() {
    StringBuffer sb = new StringBuffer();
 
+   setNumParagraphs((char)paragraphs.size());
    sb.append(super.toString());
    sb.append("Text Record contains "+paragraphs.size()+" paragraphs.");
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.9 2004/12/15 19:10:15 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.10 2005/01/04 18:46:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:15 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/04 18:46:29 $.
+  * @version $Revision: 3.10 $
   */
 
 public final class UnsignedByte {
@@ -230,7 +230,8 @@ public static char[] unsignedByteArrayToCharArray(byte[] inBuffer) {
   */
 
 public static String toString(byte[] b) {
-   return UnsignedByte.toString(b, b.length);
+   if (b!=null) return UnsignedByte.toString(b, b.length);
+   else return "null data array";
 } // end-static-method
 
 // --------------------------------------------------------------------------

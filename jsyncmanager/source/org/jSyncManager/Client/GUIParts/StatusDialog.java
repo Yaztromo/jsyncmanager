@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StatusDialog.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: StatusDialog.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -35,8 +35,8 @@ import org.jSyncManager.Client.*;
 /** The synchronization status pop-up dialog class.
   * This class displays the synchronization status dialog during synchronization.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
    private ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
@@ -155,7 +155,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {
       // Add your handling code here:
       setVisible(false);
-      dispose();
+      hide();
    } // end-method
     
 // --------------------------------------------------------------------------
@@ -164,7 +164,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
      */
    private void closeDialog(java.awt.event.WindowEvent evt) {
       setVisible(false);
-      dispose();
+      hide();
    } // end-method
     
 // --------------------------------------------------------------------------

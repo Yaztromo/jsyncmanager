@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ParagraphData.java,v 1.8 2005/01/06 04:02:47 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.9 2005/01/10 20:28:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,13 +33,13 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/06 04:02:47 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/10 20:28:51 $.
+  * @version $Revision: 1.9 $
   */
 
 // ==========================================================================
 
-public class ParagraphData {
+public class ParagraphData implements FunctionAcceptorInterface {
 
    protected int size = 0;
    protected char attributes = (char)0; // Extra spacing [0 - 7].

@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.9 2005/01/06 04:02:56 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.10 2005/01/10 20:29:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -71,8 +71,8 @@ import java.util.zip.*;
   * <B>NOTE:</B> Portions of this class are taken from the JPluck project (http://jpluck.sf.net),
   * and are licensed under the BSD license.  See source for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/06 04:02:56 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/10 20:29:27 $.
+  * @version $Revision: 1.10 $
   */
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
  
@@ -261,7 +261,7 @@ public String toString() {
    
    sb.append("Unique ID:      ").append((int)uniqueID).append('\n');
    sb.append("Number of Paragraphs: ").append((int)numParagraphs).append('\n');
-   sb.append("Type:                 ").append(typeNames[(int)recordType]).append('\n');
+   sb.append("Type:                 ").append(typeNames[(int)getRecordType(indexRecord.getCompressionType()!=PluckerIndexRecord.NO_COMPRESSION)]).append('\n');
    
    sb.append("Flags:         ");
    

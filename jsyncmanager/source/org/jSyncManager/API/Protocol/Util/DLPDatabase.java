@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.11 2004/12/15 09:26:09 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.12 2005/01/05 02:16:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 09:26:09 $.
-  * @version $Revision: 3.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/05 02:16:27 $.
+  * @version $Revision: 3.12 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -712,6 +712,48 @@ protected void setIsResourceDB(boolean flag) {
   */
 public void setSortBlock(DLPBlock dlpblock) {
    sortBlock = dlpblock;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Displays the contents of this DLPDatabase object as human-readable Strings.
+  * Note that the results of this method may differ depending on the source of the data it contains.
+  * A DLPDatabase object built in Java code using DLPBlock, DLPRecord, and/or DLPResource sub-classes
+  * will display the results of those classes toString() methods.  Data read from the handheld 
+  * or a PRC/PDB file in and of these generic types won't be up-casted to their parser types,
+  * and thus will be displayed in human-readable hex dump format.
+  * @return a human-readable String of the data contained within this DLPDatabase.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append("==========================================================================\n");
+   sb.append("DLPDatabase dump\n");
+
+   if (applicationBlock!=null) {
+      sb.append("==========================================================================\n");
+      sb.append("Application Block:\n");
+      sb.append("--------------------------------------------------------------------------\n");
+      sb.append(applicationBlock.toString()).append('\n');
+   } // end-if
+
+   if (sortBlock!=null) {
+      sb.append("==========================================================================\n");
+      sb.append("Sort Block:\n");
+      sb.append("--------------------------------------------------------------------------\n");
+      sb.append(sortBlock.toString()).append('\n');
+   } // end-if
+   
+   for(int i=0;i<data.size();i++) {
+      sb.append("==========================================================================\n");
+      sb.append(data.elementAt(i).getClass().getName()).append('\n');
+      sb.append("--------------------------------------------------------------------------\n");
+      sb.append(data.elementAt(i).toString()).append('\n');
+   } // end-for
+   
+   sb.append("==========================================================================\n");
+   
+   return sb.toString();
+   
 } // end-method
 
 // ==========================================================================

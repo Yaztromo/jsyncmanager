@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TableCellDataFunction.java,v 1.3 2004/12/15 07:11:58 yaztromo Exp $
+// $Id: TableCellDataFunction.java,v 1.4 2004/12/15 08:11:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -32,6 +32,12 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 public class TableCellDataFunction extends AbstractTextFunction {
    public static final byte FUNCTION_ID = (byte)0x97; 	//Table cell data 	7 	8-bit alignment, 16-bit image record ID, 8-bit columns, 8-bit rows, 16-bit text length
    protected static final int SIZE_TABLE_CELL_DATA = 9;
+
+   // left = 0, right = 1, center = 2, justify = 3
+   public static final byte ALIGN_LEFT = (byte)0;
+   public static final byte ALIGN_RIGHT = (byte)1;
+   public static final byte ALIGN_CENTER = (byte)2;
+   public static final byte ALIGN_JUSTIFY = (byte)3;
 
    protected byte alignment;
    protected char imageRecordID;

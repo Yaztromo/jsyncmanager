@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: CategoryInfo.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
   * This class is also usuable for any other databases that follow the PalmOS 
   * categury information standards.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 
 public class CategoryInfo {
@@ -112,11 +112,10 @@ public void setCategoryName(String name) {
 /** Sets the modified flag for this category.
   * @param flag set to <b>true</b> if this category has been modified, <b>false</b> otherwise.
   */
-void setModifiedFlag(boolean flag) {
+public void setModifiedFlag(boolean flag) {
 	modifiedFlag = flag;
 } // end-method
 
 // ==========================================================================
 
 } // end-class
-

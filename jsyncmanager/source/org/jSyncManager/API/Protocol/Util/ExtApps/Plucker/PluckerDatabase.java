@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDatabase.java,v 1.6 2005/01/11 18:49:40 yaztromo Exp $
+// $Id: PluckerDatabase.java,v 1.7 2005/01/17 23:08:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -45,8 +45,8 @@ import org.w3c.dom.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/11 18:49:40 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/17 23:08:29 $.
+  * @version $Revision: 1.7 $
   */
 
 public class PluckerDatabase extends DLPDatabase {
@@ -245,16 +245,24 @@ private static PluckerAbstractDataRecord parseRecord(DLPRecord rec, PluckerIndex
 
 public static void main(String args[]) throws Exception {
    if (args==null || args.length==0) {
-      System.out.println("You must supply a URL as the parameter for this command.");
+      System.out.println("You must supply a URL or PDB filename as the parameter for this command.");
       System.exit(1);
    } // end-if
 
-   String[] cats = { "Test" };
-   byte[] iconData = new byte[16*16];
-   Bitmap icon = new Bitmap(iconData);
+   if (args[0].endsWith("html")) {
+      String[] cats = { "Test" };
+      byte[] iconData = new byte[16*16];
+      Bitmap icon = new Bitmap(iconData);
 
-   PluckerDatabase pdb = new PluckerDatabase(new URL(args[0]), 0, "TestDoc", "1.0", icon, icon, cats);
-   pdb.exportDatabase(".");
+      PluckerDatabase pdb = new PluckerDatabase(new URL(args[0]), 0, "TestDoc", "1.0", icon, icon, cats, PluckerIndexRecord.NO_COMPRESSION);
+      System.out.println(pdb.toString());
+
+      pdb.exportDatabase(".");
+   } else {
+      DLPDatabase db = DLPDatabase.importFromFile(args[0]);
+      PluckerDatabase pdb = new PluckerDatabase(db);
+      System.out.println(pdb.toString());
+   } // end-if
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -277,6 +285,37 @@ public static void main(String args[]) throws Exception {
   * @exception Exception thrown if anything goes awry that we can't otherwise deal with.
   */
 protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock, String[] defaultCategories, char compressionType) throws Exception {
+   PluckerTextRecord homeRoot = initialize(appBlock, defaultCategories, compressionType);
+   parseXHTMLData(home, homeRoot, 6, 8, depth);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Instantiate this instance from the data at the specified URL.
+  * Note that this method currently has a number of limitations, including:
+  * <UL>
+  * <LI> Only HTML files are currently parsable.  RSS/XML files are not yet supported.
+  * <LI> The depth value is currently ignored.  This will be implemented in an upcoming release.
+  * <LI> Images are currently not supported as we haven't implemented GIF/JPG/PNG to Palm Image format conversion yet.
+  * </UL>
+  * @param home the URL of the root document to start parsing at.
+  * @param depth the depth to parse down to.  A depth of 1 signifies parsing this document only, 2 includes all links, 3 includes all links of links, etc.
+  * @param appBlock the Plucker App Block to use with this database.
+  * @param defaultCategories the default categories to use for this database.
+  * @param compressionType the type of compression to use (see PluckerIndexRecord for values).
+  * @see org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.PluckerIndexRecord#ZLIB_COMPRESSION
+  * @see org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.PluckerIndexRecord#DOC_COMPRESSION
+  * @see org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.PluckerIndexRecord#NO_COMPRESSION
+  * @exception Exception thrown if anything goes awry that we can't otherwise deal with.
+  */
+protected void initInstanceFromDOM(Document doc, int depth, PluckerAppBlock appBlock, String[] defaultCategories, char compressionType) throws Exception {
+   PluckerTextRecord homeRoot = initialize(appBlock, defaultCategories, compressionType);
+   parseDOMTree(doc, homeRoot, 6, 8, depth);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected PluckerTextRecord initialize(PluckerAppBlock appBlock, String[] defaultCategories, char compressionType) throws Exception {
    // Put together all of the record objects we're going to need.
    index = new PluckerIndexRecord();
    PluckerMetadataRecord metadata = new PluckerMetadataRecord();
@@ -369,22 +408,14 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    addElement(extBookmarks);
 
 // ..........................................................................
-   
-   // Set the next available record ID.
-   nextRecordIndex = (char)6;
-
-// ..........................................................................
 
    // Set-up our root plucker document
    PluckerTextRecord homeRoot = new PluckerTextRecord(index);
    homeRoot.setIndex((char)5);
    homeRoot.setUniqueID((char)nextUniqueID++);
    addElement(homeRoot);
-
-// ..........................................................................
-
-   parseXHTMLData(home, homeRoot, nextRecordIndex, nextUniqueID, depth);
-
+   
+   return homeRoot;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -395,6 +426,12 @@ protected void parseXHTMLData(URL home, PluckerTextRecord homeRoot, int index, i
    dbf.setValidating(false);
    Document doc = dbf.newDocumentBuilder().parse(home.openStream());
    parseDOMDocument(doc, home, homeRoot, index, id, depth);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void parseDOMTree(Document doc, PluckerTextRecord homeRoot, int index, int id, int depth) throws Exception {
+   parseDOMDocument(doc, null, homeRoot, index, id, depth);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -457,7 +494,7 @@ protected String dumpNode(Node n) {
 
 // --------------------------------------------------------------------------
 
-protected void handleText(Node n, ParagraphData pd) {
+protected void handleText(Node n, FunctionAcceptorInterface pd) {
    String s = n.getNodeValue();
    if (s == null || s.equals("\n") || s.equals("\r") || s.equals("\n\r") || s.equals("\r\n")) return;
    pd.addFunction(new TextString(n.getNodeValue()));
@@ -465,98 +502,98 @@ protected void handleText(Node n, ParagraphData pd) {
 
 // --------------------------------------------------------------------------
 
-protected void handleH1(Node n, ParagraphData pd) {
+protected void handleH1(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_1_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleH2(Node n, ParagraphData pd) {
+protected void handleH2(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_2_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleH3(Node n, ParagraphData pd) {
+protected void handleH3(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_3_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleH4(Node n, ParagraphData pd) {
+protected void handleH4(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_4_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleH5(Node n, ParagraphData pd) {
+protected void handleH5(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_5_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleH6(Node n, ParagraphData pd) {
+protected void handleH6(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.HEADER_6_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleB(Node n, ParagraphData pd) {
+protected void handleB(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.BOLD_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleTT(Node n, ParagraphData pd) {
+protected void handleTT(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.FIXED_WIDTH_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleSmall(Node n, ParagraphData pd) {
+protected void handleSmall(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.SMALL_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleSub(Node n, ParagraphData pd) {
+protected void handleSub(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.SUBSCRIPT_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleSup(Node n, ParagraphData pd) {
+protected void handleSup(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.SUPERSCRIPT_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleRegular(Node n, ParagraphData pd) {
+protected void handleRegular(Node n, FunctionAcceptorInterface pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.REGULAR_TEXT);
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleEndLink(Node n, ParagraphData pd) {
+protected void handleEndLink(Node n, FunctionAcceptorInterface pd) {
    EndLinkFunction ret = new EndLinkFunction();
    pd.addFunction(ret);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleA(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url) throws Exception {
+protected void handleA(Node n, FunctionAcceptorInterface pd, int index, int id, int depth, int paragraphNum, URL url) throws Exception {
    // Find out if this is an internal or external link
    boolean paragraphLink = false;
    int myID = id;
@@ -613,7 +650,7 @@ protected void handleA(Node n, ParagraphData pd, int index, int id, int depth, i
 
 // --------------------------------------------------------------------------
 
-protected void handleImg(Node n, ParagraphData pd, URL url) throws Exception {
+protected void handleImg(Node n, FunctionAcceptorInterface pd, URL url) throws Exception {
    char recID = (char)nextUniqueID++;
    EmbedImageFunction ret = new EmbedImageFunction(recID);
    pd.addFunction(ret);
@@ -658,62 +695,117 @@ protected void handleImg(Node n, ParagraphData pd, URL url) throws Exception {
 
 // --------------------------------------------------------------------------
 
-protected void handleHR(Node n, ParagraphData pd) {
+protected void handleHR(Node n, FunctionAcceptorInterface pd) {
    pd.addFunction(new HorizontalRuleFunction((byte)2, (byte)0, (byte)100));
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleBR(Node n, ParagraphData pd) {
+protected void handleBR(Node n, FunctionAcceptorInterface pd) {
    pd.addFunction(new NewLineFunction());
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleI(Node n, ParagraphData pd) {
+protected void handleI(Node n, FunctionAcceptorInterface pd) {
    pd.addFunction(new BeginItalicsFunction());
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleU(Node n, ParagraphData pd) {
+protected void handleU(Node n, FunctionAcceptorInterface pd) {
    pd.addFunction(new BeginUnderlineFunction());
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleS(Node n, ParagraphData pd) {
+protected void handleS(Node n, FunctionAcceptorInterface pd) {
    pd.addFunction(new BeginStrikethroughFunction());
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleTable(Node n, ParagraphData pd) {
-   char recID = 0;
+protected void handleTable(Node n, FunctionAcceptorInterface pd, int index, int id, int depth, int paragraphNum, URL url, int listType, int orderedListNextOrdinal) throws Exception {
+   // Create a new PluckerTableDataRecord
+   PluckerTableDataRecord tableData = new PluckerTableDataRecord(this.index);
+   
+   // Figure out how many rows/columns this table has
+   System.out.println(dumpNode(n));
+
+   int rows=0, cols=0;
+   boolean flag = false;
+   NodeList tempNodes = n.getChildNodes();
+
+   for(int i=0;i<tempNodes.getLength();i++) {
+      Node tmp = tempNodes.item(i);
+      if (tmp.getNodeName().toLowerCase().equals("tr")) {
+         rows++;
+         if(!flag) {
+            // Count the columns
+            NodeList tempNodes2 = tmp.getChildNodes();
+            for(int j=0;j<tempNodes2.getLength();j++) {
+               if (tempNodes2.item(j).getNodeName().toLowerCase().equals("td")) cols++;
+            } // end-for
+            flag=true;
+         } // end-if
+      } // end-if
+   } // end-for
+
+   tableData.setRows((char)rows);
+   tableData.setColumns((char)cols);
+   tableData.setBitsPerPixel((byte)8);
+   
+   // Check if we want to use a border
+   Node borderNode = n.getAttributes().getNamedItem("border");
+   tableData.setDrawBorder(borderNode!=null && !borderNode.getNodeValue().equals("0"));
+   
+   tableData.setBorderColour(java.awt.Color.BLACK);
+   tableData.setLinkColour(java.awt.Color.BLUE);
+   
+   NodeList rowNodes = n.getChildNodes();
+   
+   // For each row...
+   for(int i=0;i<rowNodes.getLength();i++) {
+      Node rowNode = rowNodes.item(i);
+      if (!rowNode.getNodeName().equals("tr")) continue;
+      
+      // Create/add the BeginTableRowFunction
+      tableData.addFunction(new BeginTableRowFunction());
+   
+      // For each column in row...
+      NodeList columnNodes = rowNode.getChildNodes();
+      for(int j=0;j<columnNodes.getLength();j++) {
+         Node colNode = columnNodes.item(j);
+         if (!colNode.getNodeName().toLowerCase().equals("td")) continue;
+
+         // Create/add the TableCellDataFunction
+         TableCellDataFunction dataFn = new TableCellDataFunction(TableCellDataFunction.ALIGN_CENTER, (char)0, (byte)1, (byte)1, (char)0);
+         tableData.addFunction(dataFn);
+         
+         ParagraphData temp = new ParagraphData();
+         // Add the data nodes inside the cell
+         handleSubNode(colNode, temp, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
+         
+         // Update the TableCellDataFunctions's text length field
+         dataFn.setTextLength((char)temp.getSize());
+         for(int k=0;k<temp.getFunctionCount();k++) tableData.addFunction(temp.getFunctionByIndex(k));
+      } // end-for
+      
+   } // end-for
+   
+   // Add the table record to the database
+   char recID = (char)nextUniqueID++;
+   tableData.setIndex((char)nextRecordIndex++);
+   tableData.setUniqueID(recID);
+   addElement(tableData);
+   
+   // Add the InsertTableFunction.
    pd.addFunction(new InsertTableFunction(recID));
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleTR(Node n, ParagraphData pd) {
-   
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected void handleTD(Node n, ParagraphData pd) {
-   byte alignment = 0;
-   char imageRecordID = 0; 
-   byte columns = 0;
-   byte rows = 0;
-   char textLength = 0;
-
-   pd.addFunction(new TableCellDataFunction(alignment, imageRecordID, columns, rows, textLength));
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected void handleLI(Node n, ParagraphData pd, int listType, int orderedListNextOrdinal) {
+protected void handleLI(Node n, FunctionAcceptorInterface pd, int listType, int orderedListNextOrdinal) {
    String s = "";
 
    if (listType == UNORDERED_LIST) s = "*";
@@ -725,7 +817,7 @@ protected void handleLI(Node n, ParagraphData pd, int listType, int orderedListN
 
 // --------------------------------------------------------------------------
 
-protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url, int listType, int orderedListNextOrdinal) throws Exception {
+protected void handleNode(Node n, FunctionAcceptorInterface pd, int index, int id, int depth, int paragraphNum, URL url, int listType, int orderedListNextOrdinal) throws Exception {
    if (n.getNodeName().toUpperCase().equals("H1")) { 
       handleH1(n, pd);
       handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
@@ -861,20 +953,7 @@ protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth
    } // end-if
 
    if (n.getNodeName().toUpperCase().equals("TABLE")) {
-      handleTable(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
-      return;
-   } // end-if
-
-   if (n.getNodeName().toUpperCase().equals("TR")) {
-      handleTR(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
-      return;
-   } // end-if
-
-   if (n.getNodeName().toUpperCase().equals("TD")) {
-      handleTD(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
+      handleTable(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       return;
    } // end-if
 
@@ -930,7 +1009,7 @@ protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth
 
 // --------------------------------------------------------------------------
 
-protected void handleSubNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url, int listType, int orderedListNextOrdinal) throws Exception {
+protected void handleSubNode(Node n, FunctionAcceptorInterface pd, int index, int id, int depth, int paragraphNum, URL url, int listType, int orderedListNextOrdinal) throws Exception {
    NodeList nl = n.getChildNodes();
    for(int i=0;i<nl.getLength();i++) handleNode(nl.item(i), pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal+1);
 } // end-method

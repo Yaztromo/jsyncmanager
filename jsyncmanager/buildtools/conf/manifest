@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
 Created-By: Brad BARCLAY <bbarclay@jsyncmanager.org>
 Sealed: false
-Class-Path: lib/jsyncmanager-api.jar lib/jsyncmanager-jconduits.jar
+Class-Path: lib/jsyncmanager-api.jar lib/jsyncmanager-jconduits.jar lib/North_Shore_Mobile.jar
 Main-Class: org/jSyncManager/Launcher
