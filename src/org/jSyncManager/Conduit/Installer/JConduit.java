@@ -1,4 +1,4 @@
-package jSyncManager.Conduit;
+package jSyncManager.Conduit.Installer;
 
 import jSyncManager.GUIParts.InstallerFrame;
 import jSyncManager.Protocol.Util.*;
@@ -9,6 +9,7 @@ import java.io.PrintStream;
 import java.net.URL;
 import java.util.Vector;
 import jSyncManager.Protocol.NotConnectedException;
+import jSyncManager.Conduit.Conduit;
 
 /** A jConduit used to install PRC and PDB files.
   * This jConduit allows the user to install PRC and PDB files from
@@ -17,13 +18,15 @@ import jSyncManager.Protocol.NotConnectedException;
   * @version 1.1
   */
 
-public class Installer extends Conduit {
+public class JConduit extends Conduit {
 	private Vector dbList;
 	private transient InstallerFrame frame;
-public Installer() {
+
+public JConduit() {
 	dbList = new Vector();
 	frame = new InstallerFrame();
 }
+
 /** Activates this jConduits menu.
   */
 

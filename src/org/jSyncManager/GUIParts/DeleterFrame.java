@@ -1,6 +1,5 @@
 package jSyncManager.GUIParts;
 
-import jSyncManager.Conduit.Deleter;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
@@ -16,7 +15,7 @@ public class DeleterFrame extends Frame implements ActionListener, WindowListene
 	private Checkbox ivjEnabledCB = null;
 	private Button ivjOkButton = null;
 	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
-	private Deleter deleter = null;
+	private jSyncManager.Conduit.Deleter.JConduit deleter = null;
 /** Creates a new deleter frame object.
   */
 
@@ -135,7 +134,7 @@ public void setActiveState(boolean flag) {
   * @see com.ibm.jSyncManager.Conduit.Deleter
   */
 
-public void setDeleter(Deleter deleter) {
+public void setDeleter(jSyncManager.Conduit.Deleter.JConduit deleter) {
 	this.deleter = deleter;
 }
 /** Method to handle events for the WindowListener interface. 

@@ -1,6 +1,5 @@
 package jSyncManager.GUIParts;
 
-import jSyncManager.Conduit.Installer;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.PrintStream;
@@ -22,7 +21,7 @@ public class InstallerFrame extends Frame implements ActionListener, WindowListe
 	private Panel ivjPanel1 = null;
 	private Button ivjRemoveDatabase = null;
 	private Button ivjLoadViaURL = null;
-	private Installer installer = null;
+	private jSyncManager.Conduit.Installer.JConduit installer = null;
 	private ListResourceBundle resEnglish = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 /** Creates a new Installer Frame.
   */
@@ -274,7 +273,7 @@ public void setHomeDirectory(String s) {
   * @param installer the active Installer jConduit.
   */
 
-public void setInstaller(Installer installer) {
+public void setInstaller(jSyncManager.Conduit.Installer.JConduit  installer) {
 	this.installer = installer;
 }
 /** Method to handle events for the WindowListener interface. 

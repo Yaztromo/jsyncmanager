@@ -219,16 +219,11 @@ private void okButton_ActionPerformed(ActionEvent actionevent) {
 	dispose();
 
 	try {
-		Class class1 = Class.forName("jSyncManager.Conduit." + s);
+		Class class1 = Class.forName("jSyncManager.Conduit." +s+".JConduit");
 		conduit = (Conduit)class1.newInstance();
 	} catch(Exception exception) {
-		try {
-			Class class1 = Class.forName("com.ibm.PalmPilot.jSyncManager.Conduit." + s);
-			conduit = (Conduit)class1.newInstance();
-		} catch (Exception e1) {
-			mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "Unable to load class " + s + "\n due to exception: " + exception.toString());
-			return;
-		}
+		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "Unable to load class " + s + "\n due to exception: " + exception.toString());
+		return;
 	}
 	
 	if(!(conduit instanceof Conduit)) {

@@ -1,6 +1,5 @@
 package jSyncManager.GUIParts;
 
-import jSyncManager.Conduit.Deleter;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
@@ -18,7 +17,7 @@ public class DeleterSelectionFrame extends Dialog implements ActionListener, Win
 	private Panel ivjContentsPane = null;
 	private Button ivjDeleteSelected = null;
 	private List ivjList1 = null;
-	private Deleter deleter = null;
+	private jSyncManager.Conduit.Deleter.JConduit deleter = null;
 	private boolean state=false;
 	private Frame parent = null;
 	private DeleterConfirmDialog ivjConfirmDlg = null;
@@ -154,7 +153,7 @@ private Panel getContentsPane() {
 	}
 	return ivjContentsPane;
 }
-private Deleter getDeleter() {
+private jSyncManager.Conduit.Deleter.JConduit getDeleter() {
 	return deleter;
 }
 private Button getDeleteSelected() {
@@ -214,7 +213,7 @@ private void initialize() {
  * @param deleter the Deleter jConduit object used to delete the databases.
  */
 
-public void setDeleter(Deleter deleter) {
+public void setDeleter(jSyncManager.Conduit.Deleter.JConduit deleter) {
 	this.deleter = deleter;
 }
 /** A method to specify when the user has finished making their deletion selections.

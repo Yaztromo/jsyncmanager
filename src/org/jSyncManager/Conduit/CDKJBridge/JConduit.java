@@ -1,5 +1,5 @@
-package jSyncManager.Conduit;
-
+package jSyncManager.Conduit.CDKJBridge;
+import jSyncManager.Conduit.Conduit;
 import palm.conduit.*;
 import jSyncManager.*;
 import java.io.Serializable;
@@ -15,14 +15,14 @@ import jSyncManager.Protocol.Util.*;
  * @version 1.0
  */
 
-public abstract class CDKJBridge extends Conduit {
+public abstract class JConduit extends Conduit {
 	private transient palm.conduit.Conduit cdkjConduit=null;
 /**
  * CDKJBridge constructor.
  * If your CDK-J conduit needs any special configuration done, do it here.
  */
 
-public CDKJBridge() {
+public JConduit() {
 	super();
 }
 /** Activates this jConduits menu, if one exists.

@@ -1,4 +1,4 @@
-package jSyncManager.Conduit;
+package jSyncManager.Conduit.Deleter;
 
 import jSyncManager.GUIParts.DeleterFrame;
 import jSyncManager.GUIParts.DeleterSelectionFrame;
@@ -8,6 +8,7 @@ import jSyncManager.ConduitHandlerException;
 import java.awt.Component;
 import java.util.Vector;
 import jSyncManager.Protocol.NotConnectedException;
+import jSyncManager.Conduit.Conduit;
 
 /** The Deleter jConduit.  This jConduit allows the user to delete 
   * selected databases.  It is particularily useful in deleting the
@@ -17,13 +18,15 @@ import jSyncManager.Protocol.NotConnectedException;
   * @version 1.0
   */
 
-public class Deleter extends Conduit {
+public class JConduit extends Conduit {
 	private transient boolean useNextSync;
 	private transient String dbList[];
-public Deleter() {
+
+public JConduit() {
 	useNextSync = false;
 	dbList = null;
 }
+
 /** Activates this jConduits menu.
   */
 
