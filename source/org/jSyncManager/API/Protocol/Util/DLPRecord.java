@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.1.1.1 2002/11/27 17:28:09 yaztromo Exp $
+// $Id: DLPRecord.java,v 1.2 2002/12/12 12:51:42 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:09 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:51:42 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
@@ -71,6 +71,7 @@ public DLPRecord(byte abyte0[]) throws DLPFunctionCallException {
 		setRecordID(UnsignedByte.unsignedBytes2Int(abyte0[i++], abyte0[i++], abyte0[i++], abyte0[i++]));
 		setIndex(UnsignedByte.unsignedBytes2Char(abyte0[i++], abyte0[i++]));
 		setRecordSize(UnsignedByte.unsignedBytes2Char(abyte0[i++], abyte0[i++]));
+		System.err.println(this.getClass().getName() + ": RecordSize #" + getIndex() + ": " + (int)getRecordSize() + "\n");
 		setAttributes(abyte0[i++]);
 		setCategory(abyte0[i++]);
 		data = new byte[abyte0.length - 10];
@@ -161,10 +162,10 @@ public String getDTD(int indent, boolean needHeader) {
 	
 	//Set up the DTD code embedded in the XML output
 	if (needHeader) {
-		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+		xmlstr = "<!DOCTYPE jSyncManagerDLPRecord [\n";
 	}
 	
-	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerDLPRecord";
 	xmlstr += " (recordID, index, recordSize, attributes, category)>\n";
 	
 	xmlstr += getIndent(indent + 1) + "<!ELEMENT recordID (#PCDATA)>\n";
@@ -185,16 +186,30 @@ public String getDTD(int indent, boolean needHeader) {
  * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
+public String getXML() {
+	String xmlstr = new String();
+	
+	xmlstr += getDTD(0, true);
+	xmlstr += getXML(0);
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
 public String getXML(int indent) {
 	String xmlstr = new String();
 	
-	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "<jSyncManagerDLPRecord>\n";
 	xmlstr += getIndent(indent + 1) + "<recordID>" + getRecordID() + "</recordid>\n";
-	xmlstr += getIndent(indent + 1) + "<index>" + getIndex() + "</index>\n";
-	xmlstr += getIndent(indent + 1) + "<recordSize>" + getRecordSize() + "</recordSize>\n";
+	xmlstr += getIndent(indent + 1) + "<index>" + ((int)getIndex()) + "</index>\n";
+	xmlstr += getIndent(indent + 1) + "<recordSize>" + ((int)getRecordSize()) + "</recordSize>\n";
 	xmlstr += getIndent(indent + 1) + "<attributes>" + getAttributes() + "</attributes>\n";
 	xmlstr += getIndent(indent + 1) + "<category>" + getCategory() + "</category>\n";
-	xmlstr += getIndent(indent) + "</jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "</jSyncManagerDLPRecord>\n";
 	
 	return xmlstr;
 }
