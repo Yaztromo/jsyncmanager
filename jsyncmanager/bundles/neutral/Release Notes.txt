@@ -3,7 +3,7 @@ The jSyncManager Core Application Set v3.2 ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date$
+Date:  $Date: 2004/08/16 19:50:45 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -158,12 +158,6 @@ running the following command:
    For those who wish to run the jSyncManager CAS Launcher directly, run
 the class "org.jSyncManager.Launcher".
 
-   For Mac OS X users, a disk image file containing a runnable JAR Bundle 
-is available for download.  To run this version, simply mount the disk image file and double-click on the jSyncManager icon.  Note that the 
-jSyncManager icon may also be dragged and dropped to a more convenient location and run from there.
-
-  For users on other operating systems, a platform-neutral bundle is now available for download that contains the API, jConduits, and CAS together in a readily runnable form.  Please visit the jSyncManager Project Homepage at http://sf.jsyncmanager.org to download and for more details.
-
 
 2.3 -- Installable jConduits
 ----------------------------
@@ -180,8 +174,14 @@ following jConduits:
 
    Installer	-- Allows you to install PRC/PDB files to the handheld.
 
-   NotepadViewer
-		-- Allows you to view bitmap images created in Notepad.
+   NetInstaller	-- Allows you to install a series of databases (PRC/PDB)
+		   from a list of URLs as listed in the specified file.
+		   Give the NetInstaller a URL to the list file, and it 
+		   will go out and download all of the relevant databases, 
+		   and, if newer than copies present on the handheld, will 
+		   install them.
+
+   NotepadViewer-- Allows you to view bitmap images created in Notepad.
 
    TextDump
 		-- Allows you to dump any of the standard PalmOS 
@@ -242,14 +242,15 @@ required, some which are optional depending on your systems needs:
    i.    REQUIRED:
       - The Core Java API v1.3 or higher
 
-      - The jSyncManager API v3.2 alpha 02
+      - The jSyncManager API v3.2 alpha 02 (included)
 
    ii.   OPTIONAL:
-      - The jSyncManager jConduit Pack v3.2 alpha 02
+      - The jSyncManager jConduit Pack v3.2 alpha 02 (included)
 
       - Java API for XML Processing
          -- http://java.sun.com/xml
          -- Required by the jSyncManager TextDump jConduit.
+	 -- Required only on Java2 v1.3-based platforms.
 
       - The Java Communications API (JCA)
          -- http://java.sun.com/products/javacomm/
@@ -258,7 +259,7 @@ required, some which are optional depending on your systems needs:
 
       - JDOM 
          -- http://www.jdom.org
-         -- Required by the jSyncManager TextDump jConduit.
+         -- Required by the jSyncManager TextDump jConduit (included).
 
       - jUSB
          -- http://jusb.sourceforge.net
@@ -266,15 +267,15 @@ required, some which are optional depending on your systems needs:
 
       - Java Mail API
          -- http://java.sun.com/products/javamail/
-         -- Required for the Email jConduit.
+         -- Required for the Email jConduit (included)
 
       - JavaBeans Activation Framework (JAF)
          -- http://java.sun.com/beans/glasgow/jaf.html
-         -- Required for the Email jConduit.
+         -- Required for the Email jConduit (included)
 
       - JavaHelp
          -- http://java.sun.com/products/javahelp
-         -- Required to activate the built-in help subsystem
+         -- Required to activate the built-in help subsystem (included)
 
 
 2.8 -- Program Control Properties

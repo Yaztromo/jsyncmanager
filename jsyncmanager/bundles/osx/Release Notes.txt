@@ -1,13 +1,11 @@
-The jSyncManager Core Application Set v3.2 ALPHA 02 -- RELEASE NOTES
-====================================================================
+The jSyncManager Core Application Set Bundle v3.2 ALPHA 02 -- RELEASE NOTES
+===========================================================================
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date$
+Date:  $Date: 2004/08/16 19:50:45 $
 
-Welcome to the jSyncManager Core Application Set Release Notes.  This
-document contains important information on this release.  Please be sure
-to read it before attempting to use the files in this release.
+Welcome to the jSyncManager Core Application Set Bundle Release Notes.  This document contains important information on this release.  Please be sure to read it before attempting to use the files in this release.
 
 
 CONTENTS 
@@ -137,33 +135,9 @@ documentation for details on how to set a property.
 2.2 -- How to run the program
 -----------------------------
 
-   The jSyncManager Core Application Set implements the runnable JAR 
-system.  Starting the jSyncManager using this system is as simple as 
-running the following command:
+   This Mac OS X bundle is distributed as a compressed disk image.  To open the disk image, simply double-click on it in the Finder.  This will create a removable disk icon on your desktop which you can open to find the runnable jSyncManager application icon.
 
-                  java -jar jsyncmanager.jar <parameters>
-
-   The jSyncManager Launcher understands the following parameters:
-
-   --gui		Launches the jSyncManager in GUI mode (Default).
-   --legacy-gui		Launches the jSyncManager in Legacy (AWT) GUI mode.
-   --server		Launches the jSyncManager in MultiPort Server mode.
-   --inst-conduits	Install the specified list of jConduits.
-   --test-class		Tests to see if the specified class exists.
-   --comm-api-test	Tests the Java Communications API installation.
-   --warranty		jSyncManager warranty information.
-   --conditions		jSyncManager redistribution conditions.
-   --help		Lists the acceptable launch parameters.
-
-   For those who wish to run the jSyncManager CAS Launcher directly, run
-the class "org.jSyncManager.Launcher".
-
-   For Mac OS X users, a disk image file containing a runnable JAR Bundle 
-is available for download.  To run this version, simply mount the disk image file and double-click on the jSyncManager icon.  Note that the 
-jSyncManager icon may also be dragged and dropped to a more convenient location and run from there.
-
-  For users on other operating systems, a platform-neutral bundle is now available for download that contains the API, jConduits, and CAS together in a readily runnable form.  Please visit the jSyncManager Project Homepage at http://sf.jsyncmanager.org to download and for more details.
-
+   You may run the jSyncManager from within the disk image, or it may be copied to your Applications folder.  To run, simply double-click this icon.
 
 2.3 -- Installable jConduits
 ----------------------------
@@ -180,11 +154,16 @@ following jConduits:
 
    Installer	-- Allows you to install PRC/PDB files to the handheld.
 
-   NotepadViewer
-		-- Allows you to view bitmap images created in Notepad.
+   NetInstaller	-- Allows you to install a series of databases (PRC/PDB)
+		   from a list of URLs as listed in the specified file.
+		   Give the NetInstaller a URL to the list file, and it 
+		   will go out and download all of the relevant databases, 
+		   and, if newer than copies present on the handheld, will 
+		   install them.
 
-   TextDump
-		-- Allows you to dump any of the standard PalmOS 
+   NotepadViewer-- Allows you to view bitmap images created in Notepad.
+
+   TextDump     -- Allows you to dump any of the standard PalmOS 
 		   databases to human-readable TXT, CSV, XML, or 
 		   human-readable HEX files.
 
@@ -237,19 +216,15 @@ This program's sources are tagged as follows:  JSYNCMAN_CAS_3-2_alpha_02
 -------------------
 
 This program has several external dependencies -- some which are 
-required, some which are optional depending on your systems needs:
+required, some which are optional depending on your systems needs.  Depending on your bundle distribution, some of these requirements may already be included.
 
    i.    REQUIRED:
-      - The Core Java API v1.3 or higher
+      - The Core Java API v1.4 or higher
 
-      - The jSyncManager API v3.2 alpha 02
+      - The jSyncManager API v3.2 alpha 02 (included)
 
    ii.   OPTIONAL:
-      - The jSyncManager jConduit Pack v3.2 alpha 02
-
-      - Java API for XML Processing
-         -- http://java.sun.com/xml
-         -- Required by the jSyncManager TextDump jConduit.
+      - The jSyncManager jConduit Pack v3.2 alpha 02 (included)
 
       - The Java Communications API (JCA)
          -- http://java.sun.com/products/javacomm/
@@ -258,7 +233,7 @@ required, some which are optional depending on your systems needs:
 
       - JDOM 
          -- http://www.jdom.org
-         -- Required by the jSyncManager TextDump jConduit.
+         -- Required by the jSyncManager TextDump jConduit (included).
 
       - jUSB
          -- http://jusb.sourceforge.net
@@ -266,24 +241,22 @@ required, some which are optional depending on your systems needs:
 
       - Java Mail API
          -- http://java.sun.com/products/javamail/
-         -- Required for the Email jConduit.
+         -- Required for the Email jConduit (included).
 
       - JavaBeans Activation Framework (JAF)
          -- http://java.sun.com/beans/glasgow/jaf.html
-         -- Required for the Email jConduit.
+         -- Required for the Email jConduit (included).
 
       - JavaHelp
          -- http://java.sun.com/products/javahelp
-         -- Required to activate the built-in help subsystem
+         -- Required to activate the built-in help subsystem (included).
 
 
 2.8 -- Program Control Properties
 ---------------------------------
 
 The jSyncManager supports the following Java properties to control program 
-control.  Typically, these are used for program debugging, but users may find 
-some of these useful if they are experiencing problems, or if they wish to 
-enable/disable some special program features:
+control.  Typically, these are used for program debugging, but users may find some of these useful if they are experiencing problems, or if they wish to enable/disable some special program features:
 
 Property: 		jsyncman.bypassdefault 
 Acceptable Values:	true/false
