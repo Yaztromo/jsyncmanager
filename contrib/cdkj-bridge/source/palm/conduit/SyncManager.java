@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SyncManager.java,v 1.4 2004/07/14 04:31:13 yaztromo Exp $
+// $Id: SyncManager.java,v 1.5 2004/07/23 03:38:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package palm.conduit;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.*;
 /** 
   *
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:13 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/23 03:38:30 $.
+  * @version $Revision: 1.5 $
   */
 
 public class SyncManager {
@@ -1112,7 +1112,7 @@ public class SyncManager {
          card.cardNameLen        = (byte)temp.getCardName().length();
          card.cardNo             = (byte)temp.getCardNumber();
          card.cardVersion        = (short)temp.getCardVersion();
-         card.createDate         = temp.getCreationTime().convertToSeconds();
+         card.createDate         = (int)temp.getCreationTime().convertToSeconds();
          card.freeRam            = temp.getFreeRam();
          card.manufName          = temp.getCardManufacturer();
          card.manufNameLen       = (byte)temp.getCardManufacturer().length();
@@ -1136,7 +1136,7 @@ public class SyncManager {
    static public int readSysDateTime() throws SyncException {
       if (tickling) stopTickles();
 
-      return(new DLP_Date()).convertToSeconds();
+      return(int)(new DLP_Date()).convertToSeconds();
       //"Error Reading System Date/Time");
    } // end-method
 
@@ -1181,7 +1181,7 @@ public class SyncManager {
       userInfo.password=new String(temp.getEncryptedPassword());
 
       try {
-         userInfo.lastSyncDate=(new DLP_Date(temp.getLastSyncDate())).convertToSeconds();
+         userInfo.lastSyncDate=(int)(new DLP_Date(temp.getLastSyncDate())).convertToSeconds();
       } catch (Exception e) {
          userInfo.lastSyncDate=0;
       }
