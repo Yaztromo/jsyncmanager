@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.16 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DateBookRecordEntry.java,v 1.17 2003/04/23 03:20:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,10 +31,10 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 // ==========================================================================
 
-/**
+/** A single entry record for a DateBookRecord.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.16 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:21 $.
+  * @version $Revision: 1.17 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {
@@ -130,7 +130,7 @@ public class DateBookRecordEntry implements java.io.Serializable {
 
 // ==========================================================================
 
-/** DateBookRecordEntry constructor.
+/** DateBookRecordEntry defauit constructor.
   */
 public DateBookRecordEntry() {
    super();
@@ -139,6 +139,7 @@ public DateBookRecordEntry() {
 // --------------------------------------------------------------------------
 
 /** Creates a new DateBookRecord entry that is a copy of the provided DateBookRecordEntry.
+ * @param original DateBookRecordEntry original version.
   */
 protected DateBookRecordEntry(DateBookRecordEntry original) {
    this();
@@ -209,7 +210,6 @@ public void setHasDescription(boolean hasDescription) {
 
 /** Getter for property whenInfoChanged.
  * @return Value of property whenInfoChanged.
- *
  */
 public boolean isWhenInfoChanged() {
    return hasFlag(WHEN_MODIFIED);
@@ -284,8 +284,7 @@ public void setExceptionList(boolean flag) {
 
 // --------------------------------------------------------------------------
 
-/**
- * Get alarm time of appointment
+/** Get alarm time of appointment
  * @return java.util.Calendar
  */
 public Calendar getAlarmTime() {
@@ -294,8 +293,7 @@ public Calendar getAlarmTime() {
 
 // --------------------------------------------------------------------------
 
-/**
- * Get end time of appointment
+/** Get end time of appointment
  * @return java.util.Calendar
  */
 public Calendar getEndTime() {
@@ -304,8 +302,7 @@ public Calendar getEndTime() {
 
 // --------------------------------------------------------------------------
 
-/**
- * Get start time of appointment
+/** Get start time of appointment
  * @return java.util.Calendar
  */
 public Calendar getStartTime() {
@@ -314,8 +311,7 @@ public Calendar getStartTime() {
 
 // --------------------------------------------------------------------------
 
-/**
- * Check if alarm is set
+/** Check if alarm is set
  * @return boolean
  */
 
@@ -496,12 +492,22 @@ public void setAlarmAdvance(byte alarmAdvance) {
 
 // --------------------------------------------------------------------------
 
+/** Check whether a given flag is set.
+ * @param flag byte value of flag.
+ * @return boolean Whether the flag is set or not.
+ */
 public boolean hasFlag(byte flag) {
    return (apptFlags&flag)!=0;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Utility method to convert a byte set into the Calendar date/time.
+ * @param hourByte byte Hour value.
+ * @param minuteByte byte Minute value.
+ * @param date char Date value.
+ * @return Calendar.
+ */
 public static Calendar convertDateTime(byte hourByte, byte minuteByte, char date) {
    if (date==REPEAT_TYPE_NO_END_DATE) return MAXIMUM_DATE;
 
@@ -598,6 +604,9 @@ protected boolean isExceptionEntry(Calendar date) {
 
 // --------------------------------------------------------------------------
 
+/** Add a new Exception entry from the date given.
+ * @param date Calendar date of exception entry.
+ */
 public void addExceptionEntry(Calendar date) {
     if (exceptionArray == null) {
         exceptionArray = new Vector(1,1);
@@ -607,18 +616,26 @@ public void addExceptionEntry(Calendar date) {
 
 // --------------------------------------------------------------------------
 
+/** Add a new Exception entry from the date given.
+ * @param date char date value of exception entry.
+ */
 public void addExceptionEntry(char date) {
    addExceptionEntry(convertDateTime((byte)0, (byte)0, date));
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the index indicated exception entry.
+ * @param i int index to the exception entry.
+ * @return Calendar.
+ */
 public Calendar getExceptionEntry(int i) {
    return (Calendar)exceptionArray.elementAt(i);
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the number of exception entries for this record.
+ * @return int Number of exception entries.
+ */
 public int getExceptionEntryCount() {
     int count = 0;
     if (exceptionArray != null) {
@@ -629,6 +646,9 @@ public int getExceptionEntryCount() {
 
 // --------------------------------------------------------------------------
 
+/** Return a String representation of this record.
+ * @return String A representation of this record.
+ */
 public String toString() {
    StringBuffer sb=new StringBuffer();
    int i;
@@ -660,6 +680,10 @@ public String toString() {
 
 // --------------------------------------------------------------------------
 
+/** Parse the Calendar and convert to a byte array of date information.
+ * @param c Calendar value to convert.
+ * @return byte[] Byte array of the date value.
+ */
 public static byte[] getDateBytesFromCalendar(Calendar c) {
    byte[] ret = new byte[4];
    int i=0;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 1.5 2003/04/16 04:56:35 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 1.6 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,10 +30,11 @@ import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
 
-/**
+/** AddAppBlock record abstraction/parser class.
+  * This class reprenests a Palm Address Application database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
+  * @version $Revision: 1.6 $
   */
 
 public class AddressAppBlock extends DLPBlock {
@@ -94,7 +95,7 @@ public class AddressAppBlock extends DLPBlock {
 // ==========================================================================
 
 /**
- * AddressAppBlock constructor comment.
+ * AddressAppBlock default constructor.
  */
 
 public AddressAppBlock() {
@@ -103,7 +104,8 @@ public AddressAppBlock() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** AddressAppBlock constructor from DLPBlock.
+ * This constructor will parse the DLPBlock data.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
  */
 public AddressAppBlock(DLPBlock block) {
@@ -114,9 +116,9 @@ public AddressAppBlock(DLPBlock block) {
 
 // ==========================================================================
 
-/**
- * @return int
+/** Converts a bitmap int value to an offset int value.
  * @param value int
+ * @return int
  */
 private int convertBitmapToOffset(int value) {
 	return (int)(Math.log((double)value)/Math.log(2.0d));
@@ -124,6 +126,8 @@ private int convertBitmapToOffset(int value) {
 
 // --------------------------------------------------------------------------
 
+/** Generate the data block from the existing data.
+ */
 protected void generateData() 	{
 	// Determine the size of the data array
 	int size=0, i=0;
@@ -205,9 +209,9 @@ protected void generateData() 	{
 
 // --------------------------------------------------------------------------
 
-/**
- * @return jSyncManager.Protocol.Util.StdApps.CategoryInfo
+/** Return the CategoryInof block from the existing data.
  * @param i int
+ * @return jSyncManager.Protocol.Util.StdApps.CategoryInfo
  */
 public CategoryInfo getCategoryInfo(int i) {
 	return categories[i%16];
@@ -215,7 +219,7 @@ public CategoryInfo getCategoryInfo(int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the country code from the existing data.
  * @return byte
  */
 public byte getCountryCode() {
@@ -224,7 +228,7 @@ public byte getCountryCode() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the data block as byte array.
  * @return byte[]
  */
 public byte[] getData() {
@@ -234,9 +238,9 @@ public byte[] getData() {
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
+/** Return the Field Labels as a String variable.
  * @param i int
+ * @return java.lang.String
  */
 public String getFieldLabel(int i) {
 	return fieldLabels[i%NUM_FIELD_LABELS];
@@ -244,7 +248,7 @@ public String getFieldLabel(int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the Fields Label by the offset value, derived from the bitmap.
  * @return java.lang.String
  * @param i int
  */
@@ -254,7 +258,7 @@ public String getFieldLabelByBitmap(int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the last unique ID.
  * @return byte
  */
 public byte getLastUniqueID() {
@@ -263,7 +267,7 @@ public byte getLastUniqueID() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the number of categories.
  * @return int
  */
 public int getNumCategories() {
@@ -272,7 +276,7 @@ public int getNumCategories() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return a boolean value denoting whether to view by company.
  * @return boolean
  */
 public boolean getViewByCompany() {
@@ -281,9 +285,9 @@ public boolean getViewByCompany() {
 
 // --------------------------------------------------------------------------
 
-/**
- * @return boolean
+/** Return a boolean value denoting whether a field is modified by given category.
  * @param category int
+ * @return boolean
  */
 public boolean isFieldModified(int category) {
 	return (modifiedFieldLabelBitmap&category)>0;
@@ -291,6 +295,8 @@ public boolean isFieldModified(int category) {
 
 // --------------------------------------------------------------------------
 
+/** Parse the byte array data block to the AddressAppBlock data fields. 
+ */
 protected void parseFields() 	{
 	// Convert from a byte array to an AddressAppBlock object.
 	char renamedCatsBitmap;
@@ -350,7 +356,7 @@ protected void parseFields() 	{
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the category info block, given the bitmap to the category.
  * @param info jSyncManager.Protocol.Util.StdApps.CategoryInfo
  * @param i int
  */
@@ -360,7 +366,7 @@ public void setCategoryInfo(CategoryInfo info, int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the country code.
  * @param newValue byte
  */
 public void setCountryCode(byte newValue) {
@@ -369,7 +375,7 @@ public void setCountryCode(byte newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the Field Label by index.
  * @param label java.lang.String
  * @param i int
  */
@@ -379,7 +385,7 @@ public void setFieldLabel(String label, int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the last unique ID value.
  * @param newValue byte
  */
 public void setLastUniqueID(byte newValue) {
@@ -388,7 +394,7 @@ public void setLastUniqueID(byte newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the number of categories.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
@@ -397,7 +403,7 @@ private void setNumCategories(int newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set whether to view by company.
  * @param newValue boolean
  */
 public void setViewByCompany(boolean newValue) {

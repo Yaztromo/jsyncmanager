@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 1.5 2003/04/16 04:56:35 yaztromo Exp $
+// $Id: DateBookAppBlock.java,v 1.6 2003/04/23 00:22:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
+  * @version $Revision: 1.6 $
   */
 
 public class DateBookAppBlock extends DLPBlock {
@@ -44,8 +44,7 @@ public class DateBookAppBlock extends DLPBlock {
 
 // ==========================================================================
 
-/**
- * DateBookAppBlock constructor comment.
+/** DateBookAppBlock default constructor.
  */
 
 public DateBookAppBlock() {
@@ -54,7 +53,8 @@ public DateBookAppBlock() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** DateBookAppBlock constructor from DLPBlock.
+ * This constructor will parse the DLPBlock data.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
  */
 
@@ -66,6 +66,10 @@ public DateBookAppBlock(DLPBlock block) {
 
 // ==========================================================================
 
+/** Find the category info block, given the category ID.
+ * @param i int category ID
+ * @return int Index of the category info block.
+ */
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
@@ -77,7 +81,7 @@ public int findCategoryInfo(int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Generate the raw data block from the existing fields.
  */
 
 protected void generateData() {
@@ -109,6 +113,10 @@ protected void generateData() {
 
 // --------------------------------------------------------------------------
 
+/** Get the category info block given the category index.
+ * @param i int index to the desired category info.
+ * @return CategoryInfo
+ */
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
@@ -119,7 +127,7 @@ public CategoryInfo getCategoryInfo(int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Generate and return the raw data block from the existing fields.
  * @return byte[]
  */
 public byte[] getData() {
@@ -129,13 +137,16 @@ public byte[] getData() {
 
 // --------------------------------------------------------------------------
 
+/** Return the last unique ID.
+ * @return byte
+ */
 public byte getLastUniqueID() {
 	return lastUniqueID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the number of categories.
  * @return int
  */
 public int getNumCategories() {
@@ -144,7 +155,7 @@ public int getNumCategories() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the byte value for the start of the week.
  * @return byte
  */
 
@@ -154,7 +165,7 @@ public byte getStartOfWeek() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Parse the data fields.
  */
 protected void parseFields() {
 	int counter = 0;
@@ -180,13 +191,16 @@ protected void parseFields() {
 
 // --------------------------------------------------------------------------
 
+/** Set the category info block, given the index.
+ * @param i int Index of the category info slot.
+ */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the number of categories.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
@@ -195,7 +209,7 @@ private void setNumCategories(int newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the value for the start of the week field.
  * @param newValue byte
  */
 
