@@ -1,0 +1,38 @@
+<!-- The jSyncManager Project -- JavaHelp File.
+     Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+-->
+
+<?xml version="1.0" encoding='ISO-8859-1' ?>
+<!DOCTYPE index PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Index Version 1.0//EN" "http://java.sun.com/products/javahelp/index_1_0.dtd">
+<index version="1.0">
+   <indexitem target="howto_backup">Backup</indexitem>
+   <indexitem target="time_sync_setup">Date and Time Synchronization</indexitem>
+   <indexitem target="howto_export">Exporting Data</indexitem>
+
+   <indexitem>jConduits
+      <indexitem target="jconduit_configure">Configuration</indexitem>
+      <indexitem target="jconduit_create">Creation</indexitem>
+      <indexitem target="jconduit_install">Installation</indexitem>
+      <indexitem target="installer_use">Installer jConduit Usage</indexitem>
+      <indexitem target="jconduit_remove">Removal</indexitem>
+   </indexitem>
+
+   <indexitem>Licensing
+      <indexitem target="conditions">Conditions</indexitem>
+      <indexitem target="warranty">Warranty</indexitem>
+   </indexitem>
+
+   <indexitem target="open_source">Open Source</indexitem>
+
+   <indexitem target="howto_restore">Restore</indexitem>
+
+   <indexitem target="view_sync_log">Synchronization Log</indexitem>
+
+   <indexitem>Transports
+      <indexitem target="infrared_setup">Infra-Red (IR) Setup</indexitem>
+      <indexitem target="serial_dock_setup">Serial Dock Setup</indexitem>
+      <indexitem target="serial_modem_setup">Serial Modem Setup</indexitem>
+      <indexitem target="usb_dock_setup">USB Dock Setup</indexitem>
+   </indexitem>
+</index>
+

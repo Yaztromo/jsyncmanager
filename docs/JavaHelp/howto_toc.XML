@@ -1,0 +1,15 @@
+<!-- The jSyncManager Project -- JavaHelp File.
+     Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+-->
+
+<?xml version="1.0" encoding='ISO-8859-1' ?>
+<!DOCTYPE toc PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 1.0//EN" "http://java.sun.com/products/javahelp/toc_1_0.dtd">
+
+<toc version="1.0">
+   <tocitem target="howto_backup">How do I perform a full handheld backup?</tocitem>
+   <tocitem target="howto_restore">How do I perform a full handheld restore from a previous backup?</tocitem>
+   <tocitem target="installer_use">How do I install PRC/PDB files?</tocitem>
+   <tocitem target="howto_export">How do I export data to CSV/XML/TXT?</tocitem>
+   <tocitem target="view_sync_log">How do I view the Synchronization Log?</tocitem>
+</toc>
+

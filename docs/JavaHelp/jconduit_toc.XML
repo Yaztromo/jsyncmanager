@@ -1,0 +1,14 @@
+<!-- The jSyncManager Project -- JavaHelp File.
+     Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+-->
+
+<?xml version="1.0" encoding='ISO-8859-1' ?>
+<!DOCTYPE toc PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 1.0//EN" "http://java.sun.com/products/javahelp/toc_1_0.dtd">
+
+<toc version="1.0">
+   <tocitem target="jconduit_install">How do I install a jConduit?</tocitem>
+   <tocitem target="jconduit_configure">How do I configure a jConduit?</tocitem>
+   <tocitem target="jconduit_remove">How do I remove a jConduit?</tocitem>
+   <tocitem target="jconduit_create">How do I create my own jConduit?</tocitem>
+</toc>
+

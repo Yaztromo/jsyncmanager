@@ -1,0 +1,13 @@
+<!-- The jSyncManager Project -- JavaHelp File.
+     Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+-->
+
+<?xml version="1.0" encoding='ISO-8859-1' ?>
+<!DOCTYPE toc PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 1.0//EN" "http://java.sun.com/products/javahelp/toc_1_0.dtd">
+
+<toc version="1.0">
+   <tocitem target="conditions">jSyncManager Core Application Set Licensing Conditions</tocitem>
+   <tocitem target="warranty">jSyncManager Core Application Set Warranty</tocitem>
+   <tocitem target="open_source">About Open Source Software</tocitem>
+</toc>
+
