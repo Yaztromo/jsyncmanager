@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.18 2004/12/01 22:14:10 yaztromo Exp $
+// $Id: Server.java,v 3.19 2004/12/02 04:21:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -48,8 +48,8 @@ import java.rmi.server.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/01 22:14:10 $.
-  * @version $Revision: 3.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/02 04:21:09 $.
+  * @version $Revision: 3.19 $
   */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, ServerRMIInterface {
@@ -479,7 +479,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
             System.err.println("Unable to find TCP socket with ID: "+syncNum);
             return;
          } // end-if
-         lps.printlnToSuper("[TCP] "+x);
+         lps.printlnToSuper("[TCP-"+(syncNum-FIRST_TCP_ID_NUM)+"] "+x);
       } else logStreams[syncNum].printlnToSuper("["+syncNum+"] "+x);
    } // end-method
 
