@@ -6,21 +6,22 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
+// $Id: SLP.java,v 1.4 2002/11/10 22:50:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Protocol;
 
 import jSyncManager.Transport.SLPTransportInterface;
 import jSyncManager.Transport.TransportException;
+import jSyncManager.Transport.DebugTransport;
 import jSyncManager.Tools.UnsignedByte;
 import java.io.PrintStream;
 
 /** SLP class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
+  * @version $Revision: 1.4 $
   */
 
 public class SLP {
@@ -205,7 +206,14 @@ public SLP(SLPTransportInterface slptransportinterface) {
 	inputQueue = new SLP_Packet[queueLength];
 	outputThread = new OutputHandler();
 	inputThread = new InputHandler();
-	transport = slptransportinterface;
+
+   if (System.getProperty("jsyncman.slptransportdebug")!=null 
+      && System.getProperty("jsyncman.slptransportdebug").toLowerCase().equals("true")) {
+      transport=new DebugTransport(slptransportinterface);
+   } else {
+	  transport = slptransportinterface;
+   } /* endif */
+
 	inputThread.setDaemon(true);
 	outputThread.setDaemon(true);
 	inputThread.setPriority(7);
