@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSerialTransport.java,v 1.3 2003/11/18 20:55:58 yaztromo Exp $
+// $Id: JSerialTransport.java,v 1.4 2003/11/20 17:50:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -39,8 +39,8 @@ import java.awt.*;
   * interface based on the J-HotSync Protocol stack's SLPTransportInterface Interface, providing hardware serial
   * port access through the Java Serial Handler, written by Brad BARCLAY. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 20:55:58 $.
-  * @version $Revision: 1.3 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 17:50:58 $.
+  * @version $Revision: 1.4 $
   */
   
 public class JSerialTransport extends SerialTransportInterface implements ActionListener {
@@ -198,6 +198,7 @@ protected JPanel constructConfigPanel() {
    v.addElement("19200");
    v.addElement("57600");
    v.addElement("115200");
+   v.addElement("230400");
 
    Vector pnV=new Vector();
    pnV.addElement("Serial 0");
