@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 3.4 2004/10/29 15:55:02 yaztromo Exp $
+// $Id: DLPRecord.java,v 3.5 2004/11/05 04:27:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to hold a handheld record of information.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:55:02 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/05 04:27:21 $.
+  * @version $Revision: 3.5 $
   */
 public class DLPRecord implements Serializable {
    /** A byte array to hold the input data array.                       */
@@ -316,6 +316,7 @@ public String toString() {
    sb.append('\n');
 
    sb.append("Category:       ");sb.append(category);sb.append("\n\n");
+   generateData();
    sb.append(UnsignedByte.toString(data));
 
    return sb.toString();
