@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailDBXML.java,v 1.2 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: MailDBXML.java,v 1.3 2003/02/21 06:06:17 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -127,6 +127,8 @@ public class MailDBXML extends DLPRecordXML {
             createElem("sentto", tmpelem, record.getSentTo());
         }
         
+        createElem("body", tmpelem, record.getMessageBody());
+        
         return record;
     }
     
@@ -191,6 +193,9 @@ public class MailDBXML extends DLPRecordXML {
                         readElement_replyto(nodeElement);
                     }                    
                     if (nodeElement.getTagName().equals("sentto")) {
+                        readElement_sentto(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("message")) {
                         readElement_sentto(nodeElement);
                     }                    
                 }
@@ -318,4 +323,15 @@ public class MailDBXML extends DLPRecordXML {
         }
     }
     
+    /** Scan through org.w3c.dom.Element named message. */
+    void readElement_message(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setMessageBody(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
 }
