@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.4 2003/03/19 04:09:33 yaztromo Exp $
+// $Id: DLPDatabase.java,v 1.5 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.util.Vector;
 /** DLPDatabase class.
   * This class holds a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/19 04:09:33 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.5 $
   */
   
 public class DLPDatabase implements Serializable {
@@ -64,7 +64,8 @@ public class DLPDatabase implements Serializable {
 	public static final byte SHOW_SECRET = 16;
 
 // ==========================================================================
-
+/** DLPDatabase default constructor
+ */
 private DLPDatabase() {
 	isResourceDB = false;
 	data = new Vector();
@@ -74,7 +75,11 @@ private DLPDatabase() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
-
+/** DLPDatabase constructor, with a flag denoting whether this is a resource DB 
+ * or not, and the DLPDatabaseInfo block.
+ * @param flag boolean flag denoting whether this is a resource DB or not.
+ * @param dlpdatabaseinfo DLPDatabaseInfo block.
+ */
 public DLPDatabase(boolean flag, DLPDatabaseInfo dlpdatabaseinfo) {
 	isResourceDB = false;
 	data = new Vector();
@@ -86,25 +91,34 @@ public DLPDatabase(boolean flag, DLPDatabaseInfo dlpdatabaseinfo) {
 } // end-constructor
 
 // ==========================================================================
-
+/** Add an element in the form of a DLPRecord to the database.
+ * @param dlprecord DLPRecord to be inserted.
+ */
 public void addElement(DLPRecord dlprecord) {
 	data.addElement(dlprecord);
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Add an element in the form of a DLPResource to the database.
+ * @param dlpresource DLPResource to be inserted.
+ */
 public void addElement(DLPResource dlpresource) {
 	data.addElement(dlpresource);
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Convert a byte array block to a file.
+ * This returns null.
+ */
 public byte[] convert2File() {
 	return null;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Export a database to a java.io.File.
+ * @param s String name of file to export to.
+ */
 public void exportDatabase(String s) {
 	java.io.File file=new java.io.File(s);
 	if (file.isFile()) file.delete();
@@ -115,7 +129,9 @@ public void exportDatabase(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Export a database to a PDB-format file.
+ * @param s String name of file to export to.
+ */
 private void exportPDB(String s) {
 	int i = 78 + 10 * getElements();
 	if(getApplicationBlock() != null) i += getApplicationBlock().getData().length;
@@ -251,7 +267,9 @@ private void exportPDB(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Export a PRC-format file.
+ * @param s String name of file to export to.
+ */
 private void exportPRC(String s) {
 	int i = 78 + 10 * getElements();
 	for(int j = 0; j < getElements(); j++) i += ((DLPResource)getElement(j)).getData().length;
@@ -356,40 +374,50 @@ private void exportPRC(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get DLPBlock application block.
+ * @return DLPBlock.
+ */
 public DLPBlock getApplicationBlock() {
 	return applicationBlock;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get DLPDatabaseInfo object.
+ * @return DLPDatabaseInfo.
+ */
 public DLPDatabaseInfo getDatabaseInfo() {
 	return databaseInfo;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get an element from the database by index <code>i</code>.
+ * @param i int index to element requested.
+ * @return java.lang.Object.
+ */
 public Object getElement(int i) {
 	if(i >= data.size()) return null;
 	else return data.elementAt(i);
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get number of elements in the database.
+ * @return int.
+ */
 public int getElements() {
 	return data.size();
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get sort block in the form of a DLPBlock.
+ * @retyrn DLPBlock.
+ */
 public DLPBlock getSortBlock() {
 	return sortBlock;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * 
+/** Get the unique DB ID for this database from the DLPDatabaseInfo object.
  * @return java.lang.String
  */
 String getUniqueDBID() {
@@ -397,7 +425,11 @@ String getUniqueDBID() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Import a database from an InputStream.
+ * @param inputStream InputStream to read for import.
+ * @throws DatabaseFormatException.
+ * @return DLPDatabase.
+ */
 private static DLPDatabase importDB(InputStream inputStream) throws DatabaseFormatException {
 	DLPDatabase db = new DLPDatabase();
 	DLPDatabaseInfo dbinfo = new DLPDatabaseInfo();
@@ -536,6 +568,11 @@ public static DLPDatabase importFromFile(File filename) throws DatabaseFormatExc
 
 // --------------------------------------------------------------------------
 
+/** Import a database from an java.io.File object.
+ * @param url java.net.URL object to read for import.
+ * @throws DatabaseFormatException.
+ * @return DLPDatabase.
+ */
 public static DLPDatabase importFromURL(URL url) throws DatabaseFormatException {
 	DLPDatabase db;
 	DataInputStream inputStream;
@@ -561,13 +598,19 @@ public static DLPDatabase importFromURL(URL url) throws DatabaseFormatException 
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return boolean denoting whether this is a Resource DB or not.
+ * @return boolean.
+ */
 public boolean isResourceDB() {
 	return isResourceDB;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Read a stream input and return a byte[] buffer for parsing.
+ * @param stream java.io.InputStream stream to be read..
+ * @throws java.lang.Exception.
+ * @return byte[].
+ */
 private static byte[] readStream(InputStream stream) throws Exception {
 	byte buffer[] = null;
 
@@ -609,25 +652,33 @@ private static byte[] readStream(InputStream stream) throws Exception {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the ApplicationBlock from a DLPBlock object.
+ * @param dlpblock DLPBlock.
+ */
 public void setApplicationBlock(DLPBlock dlpblock) {
 	applicationBlock = dlpblock;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the Database Info object from a DLPDatabaseInfo object.
+ * @param dlpdatabaseinfo DLPDatabaseInfo.
+ */
 private void setDatabaseInfo(DLPDatabaseInfo dlpdatabaseinfo) {
 	databaseInfo = dlpdatabaseinfo;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the flag denoting whether this is a Resource DB or not.
+ * @param flag boolean.
+ */
 private void setIsResourceDB(boolean flag) {
 	isResourceDB = flag;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the Sort Block from a DLPBLock object.
+ * @param dlpblock DLPBlock.
+ */
 public void setSortBlock(DLPBlock dlpblock) {
 	sortBlock = dlpblock;
 } // end-method
