@@ -1,0 +1,70 @@
+#!/bin/sh
+# --------------------------------------------------------------------------
+# The jSyncManager Project -- Source File.
+# Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+# --------------------------------------------------------------------------
+# OSI Certified Open Source Software
+# --------------------------------------------------------------------------
+#
+# This program is free software; you can redistribute it and/or modify it 
+# under the terms of the GNU General Public License as published by the Free 
+# Software Foundation; either version 2 of the License, or (at your option) 
+# any later version.
+#
+# This program is distributed in the hope that it will be useful, but WITHOUT
+# ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+# FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+# more details.
+#
+# You should have received a copy of the GNU General Public License along 
+# with this program; if not, write to the Free Software Foundation, Inc., 
+# 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+#
+# --------------------------------------------------------------------------
+# $Id$
+# --------------------------------------------------------------------------
+
+# Setup our environment variables
+CURRENT_DATE=`date +%Y%m%d`
+TODAYS_DIR=$HOME/archives/$CURRENT_DATE
+JSM_DIST_DIR=$HOME/work_dir/$CURRENT_DATE
+WORK_DIR=$HOME/work_dir
+LOGFILE=$TODAYS_DIR/mknightly.log
+
+export JAVA_HOME=/usr/java/j2sdk1.4.1_02
+export JRE_HOME=$JAVA_HOME/jre
+export ANT_HOME=/usr/java/jakarta-ant-1.5.1
+
+# Create our directories
+mkdir $TODAYS_DIR
+
+# Ensure we have the latest build metadata
+cd $WORK_DIR/buildtools/conf
+cvs update build.xml >> $LOGFILE 2>>$LOGFILE
+cvs update manifest >> $LOGFILE  2>>$LOGFILE
+cvs update *.inc >> $LOGFILE     2>>$LOGFILE
+
+# Start the build process.
+cd $WORK_DIR
+$WORK_DIR/antmake.sh daily.init  >> $LOGFILE 2>>$LOGFILE
+$WORK_DIR/antmake.sh daily.compile 1>$CURRENT_DATE/compile.log 2>$CURRENT_DATE/compile.log
+$WORK_DIR/antmake.sh daily.javadoc 1>$CURRENT_DATE/javadoc.log 2>$CURRENT_DATE/javadoc.log
+$WORK_DIR/antmake.sh daily.dist  >> $LOGFILE 2>>$LOGFILE
+$WORK_DIR/antmake.sh report.results  >> $LOGFILE 2>>$LOGFILE
+
+# Move the results to the archive directory
+mv $JSM_DIST_DIR/*.log $TODAYS_DIR  >> $LOGFILE 2>>$LOGFILE
+mv $JSM_DIST_DIR/*.zip $TODAYS_DIR  >> $LOGFILE 2>>$LOGFILE
+mv $JSM_DIST_DIR/*.jar $TODAYS_DIR >> $LOGFILE 2>>$LOGFILE
+
+# Remove build trees -- general cleanup
+rm -rf $JSM_DIST_DIR  >> $LOGFILE 2>>$LOGFILE
+rm -rf $HOME/work_dir/CVSROOT  >> $LOGFILE 2>>$LOGFILE
+rm -rf $HOME/work_dir/src  >> $LOGFILE 2>>$LOGFILE
+rm -rf $HOME/work_dir/build  >> $LOGFILE 2>>$LOGFILE
+rm -rf $HOME/work_dir/CVS  >> $LOGFILE 2>>$LOGFILE
+rm -rf $HOME/work_dir/docs  >> $LOGFILE 2>>$LOGFILE
+rm -rf $HOME/work_dir/img  >> $LOGFILE 2>>$LOGFILE
+rm -rf $HOME/work_dir/property_files  >> $LOGFILE 2>>$LOGFILE
+
+# Done!
