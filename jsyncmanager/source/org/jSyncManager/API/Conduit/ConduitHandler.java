@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.0001 2003/10/29 19:39:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:13 $.
+ * @version $Revision: 3.0001 $
  */
 
 public final class ConduitHandler {
@@ -638,7 +638,7 @@ public DLPDatabase readDatabase(String dbName) throws ConduitHandlerException, N
 		int k = jHotSync.getOpenDatabaseInfo(temp);
 		DLPDatabase dlpdatabase;
 
-		if(dlpdatabaseinfo.checkDatabaseFlag('\001')) {
+		if(dlpdatabaseinfo.checkDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)) {
 			dlpdatabase = new DLPDatabase(true, dlpdatabaseinfo);
 
 			for(int i = 0; i < k; i++) {
@@ -646,8 +646,8 @@ public DLPDatabase readDatabase(String dbName) throws ConduitHandlerException, N
 			}
 		} else {
 			dlpdatabase = new DLPDatabase(false, dlpdatabaseinfo);
-			for(int j = 0; j < k; j++) {
-				dlpdatabase.addElement(jHotSync.readRecord(temp, (char)j, (char)0, '\uFFFF'));
+			for(int i = 0; i < k; i++) {
+				dlpdatabase.addElement(jHotSync.readRecord(temp, (char)i, (char)0, '\uFFFF'));
 			}
 		}
 
@@ -664,7 +664,7 @@ public DLPDatabase readDatabase(String dbName) throws ConduitHandlerException, N
 		if(temp != 0) {
 			jHotSync.closeDatabase(temp);
 		}
-		
+
 		return dlpdatabase;
 	} catch(DLPFunctionCallException dlpfunctioncallexception) {
 		throw new ConduitHandlerException(dlpfunctioncallexception.toString(), dlpfunctioncallexception);

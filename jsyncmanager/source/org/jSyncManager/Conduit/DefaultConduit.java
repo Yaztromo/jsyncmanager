@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: DefaultConduit.java,v 3.2 2003/11/13 22:46:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -41,8 +41,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/13 22:46:32 $.
+  * @version $Revision: 3.2 $
   */
 
 public class DefaultConduit extends AbstractConduit {
@@ -131,7 +131,7 @@ public class DefaultConduit extends AbstractConduit {
       } catch(NullPointerException ex) {
          s2 = "Unknown_User";
       }
-   
+
       conduithandler.startTickles();
       try {
          dlpdatabaseset = new DLPDatabaseSet(s + s1 + s2 + ".data");
@@ -193,7 +193,8 @@ public class DefaultConduit extends AbstractConduit {
       }
 
       for(int j = 0; j < vector.size(); j++) {
-         if(((DLPDatabaseInfo)vector.elementAt(j)).checkDatabaseFlag('\b')) {
+         if (((DLPDatabaseInfo)vector.elementAt(j)).checkDatabaseFlag(DLPDatabase.BACKUP_FLAG)
+              && ((DLPDatabaseInfo)vector.elementAt(j)).checkMiscFlag(DLPDatabaseInfo.RAM_BASED)) {
             try {
                if(!dlpdatabaseset.hasDatabase(((DLPDatabaseInfo)vector.elementAt(j)).getName()) || dlpdatabaseset.getDatabaseInfo(((DLPDatabaseInfo)vector.elementAt(j)).getName()).getModificationNumber() < ((DLPDatabaseInfo)vector.elementAt(j)).getModificationNumber()) {
                   if(dlpdatabaseset.hasDatabase(((DLPDatabaseInfo)vector.elementAt(j)).getName())) {
