@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DebugTransport.java,v 1.1 2002/11/14 16:27:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -21,8 +21,8 @@ import javax.swing.JPanel;
   * routines to dump the incoming and outgoing byte data to stdout.
   * Note that applications shouldn't try to instantiate this class -- it won't work.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/14 16:27:51 $.
+  * @version $Revision: 1.1 $
   */
 
 public class DebugTransport extends SLPTransportInterface {
@@ -161,7 +161,7 @@ public String getTransportExceptionText(TransportException ex) {
   */
 
 public String getResourceBundleName() {
-   return realTransport.getResourceBundleName();
+   return "jSyncManager.Resources.JSyncManResources";
 } // end-method
 
 // ==========================================================================

@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.5 2002/11/14 16:27:48 yaztromo Exp $
+// $Id: SLP.java,v 1.6 2002/11/14 16:34:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Protocol;
@@ -20,8 +20,8 @@ import java.io.PrintStream;
 /** SLP class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/14 16:27:48 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/14 16:34:18 $.
+  * @version $Revision: 1.6 $
   */
 
 public class SLP {
@@ -212,7 +212,7 @@ public SLP(SLPTransportInterface slptransportinterface) {
          try {
             transport=new DebugTransport(slptransportinterface);
          } /* endtry */
-         catch (TransportException e) {
+         catch (Throwable e) {
             System.err.println("[SLP] - Unable to initialize the DebugTransport.  Bypassing...");
             transport = slptransportinterface;
          } /* endcatch */
