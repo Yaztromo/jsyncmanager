@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADPFragmentSet.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: PADPFragmentSet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,86 +33,110 @@ import java.io.Serializable;
   * This class provides the functionality to fragment and defragment
   * PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
+  * @version $Revision: 1.5 $
   */
 
 public class PADPFragmentSet implements Serializable {
-	private PADP_Packet packets[];
-	private int fragmentPtr;
-	private int size;
-	private int bytesReceived;
+   /** An array to hold a series of PADP_Packets containing fragments that represent a single packet.
+     * This array is constructed to hold up to 64 PADP_Packet objects, the maximum possible.
+     */
+	private PADP_Packet packets[]=new PADP_Packet[64];
+
+   /** A field to store the packet fragment pointer.                       */
+	private int fragmentPtr=0;
+
+   /** The total size of the packet.                                       */
+	private int size=0;
+
+   /** The total number of bytes received thus far.                        */
+	private int bytesReceived=0;
 
 // ==========================================================================
 
+/** Construct a new instance of PADPFragmentSet with default values.
+  */
 PADPFragmentSet() {
-	packets = null;
-	fragmentPtr = 0;
-	size = 0;
-	bytesReceived = 0;
-	packets = new PADP_Packet[64];
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-PADPFragmentSet(PADP_Packet apadp_packet[]) {
-	packets = null;
-	fragmentPtr = 0;
-	size = 0;
-	bytesReceived = 0;
-	packets = apadp_packet;
-	size = apadp_packet.length;
+/** Construct a new PADP Fragment Set with the given array of PADP Packets.
+  * @param pkt an array of PADP Packets that constitute a fragment set.
+  */
+PADPFragmentSet(PADP_Packet pkt[]) {
+	packets = pkt;
+	size = pkt.length;
 } // end-constructor
 
 // ==========================================================================
 
-void addFragment(PADP_Packet padp_packet) {
-	packets[size++] = padp_packet;
-	bytesReceived += padp_packet.data.length;
+/** Add a fragment to the end of the set.
+  * @param pkt the packet to add to the back of the set.
+  */
+void addFragment(PADP_Packet pkt) {
+	packets[size++] = pkt;
+	bytesReceived += pkt.data.length;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the total number of bytes received by this fragment set.
+  * @return the total number of bytes received.
+  */
 int bytesReceived() {
 	return bytesReceived;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-static PADPFragmentSet fragmentPacket(byte abyte0[], byte byte0, byte byte1, byte byte2) throws PADP_PacketTooBigException {
-	if(abyte0.length > 65535) throw new PADP_PacketTooBigException("[PADP] > Packet for transmission over 64k in length.");
-	PADPFragmentSet padpfragmentset = new PADPFragmentSet();
+/** Fragments a packet of data into multiple PADP packets.
+  * This method will take an incoming packet of data to be transmitted via the PAD Protocol,
+  * and will break it up into multiple PADP Packets, stored inside a PADP Fragment Set.
+  * @param data the packet of data to transmit, with a maximum size of 65535 bytes.
+  * @param src the source socket for the data to be transmitted.
+  * @param the destination socket for the data to be transmitted.
+  * @param transID the transaction ID for the data to be transmitted.
+  * @return a PADP Fragment Set containing the PADP Packets for the data to be transmitted.
+  */
+static PADPFragmentSet fragmentPacket(byte data[], byte src, byte dest, byte transID) throws PADP_PacketTooBigException {
+	if(data.length > 65535) throw new PADP_PacketTooBigException("[PADP] > Packet for transmission over 64k in length.");
+	PADPFragmentSet fragSet = new PADPFragmentSet();
 	boolean flag = false;
-	int k = abyte0.length;
+	int k = data.length;
 	int j;
 
 	for(int l = 0; k > 0; l += j) {
-		PADP_Packet padp_packet = new PADP_Packet();
+		PADP_Packet pkt = new PADP_Packet();
 
 		if(k >= 1024) j = 1024;
 		else j = k;
 		
-		padp_packet.data = new byte[j];
-		//for(int i = 0; i < j; i++) padp_packet.data[i] = abyte0[(abyte0.length - k) + i];
-		System.arraycopy(abyte0, (abyte0.length - k), padp_packet.data, 0, j);
+		pkt.data = new byte[j];
+		System.arraycopy(data, (data.length - k), pkt.data, 0, j);
 
 		k -= j;
-		padp_packet.packetType = 1;
-		padp_packet.packetSize = (char)l;
-		padp_packet.sourceSocket = byte0;
-		padp_packet.destinationSocket = byte1;
-		padp_packet.transactionID = byte2;
-		padpfragmentset.addFragment(padp_packet);
+		pkt.packetType = 1;
+		pkt.packetSize = (char)l;
+		pkt.sourceSocket = src;
+		pkt.destinationSocket = dest;
+		pkt.transactionID = transID;
+		fragSet.addFragment(pkt);
 	}
 
-	padpfragmentset.getPacket(0).flags |= 0x80;
-	padpfragmentset.getPacket(0).packetSize = (char)abyte0.length;
-	padpfragmentset.getPacket(padpfragmentset.getSize() - 1).flags |= 0x40;
-	return padpfragmentset;
+	fragSet.getPacket(0).flags |= 0x80;
+	fragSet.getPacket(0).packetSize = (char)data.length;
+	fragSet.getPacket(fragSet.getSize() - 1).flags |= 0x40;
+	return fragSet;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the current packet from the set.
+  * This method will retreive the packet at the current fragment pointer.
+  * If this set is empty, this method will return null.
+  * @return the packet at the current fragment pointer, or null if this set is empty.
+  */
 PADP_Packet getCurrentFragment() {
 	if(fragmentPtr < packets.length) return packets[fragmentPtr];
 	else return null;
@@ -120,6 +144,12 @@ PADP_Packet getCurrentFragment() {
 
 // --------------------------------------------------------------------------
 
+/** Retreives the next fragment is this packet set, according to the fragment pointer.
+  * This method will retreive the next packet according to the current fragment pointer,
+  * and will then update the fragment pointer to point to this packet.
+  * If this set is empty, this method will return null.
+  * @return the next packet from the current fragment pointer, or null if this set is empty.
+  */
 PADP_Packet getNextFragment() {
 	if(fragmentPtr < size) return packets[fragmentPtr++];
 	else return null;
@@ -127,39 +157,55 @@ PADP_Packet getNextFragment() {
 
 // --------------------------------------------------------------------------
 
+/** Retreives the packet at the specified index.
+  * This method will return the packet at the specified index.
+  * @param i the packet index to retreive.
+  * @return the PADP_packet object at the specified index, or null if it doesn't exist.
+  */
 PADP_Packet getPacket(int i) {
 	return packets[i];
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the size of the packet this set represents.
+  * @return  the size of the packet this set represents.
+  */
 int getSize() {
 	return size;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Tests to see if this set has more fragments that have yet to be added to the set.
+  * @return <b>true</b> if there are more fragments to be added to this set, <b>false</b> otherwise.
+  */
 boolean hasMoreFragments() {
 	return fragmentPtr < packets.length;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Rebuilds the packet this set represents into a single Generic Packet object.
+  * @return the GenericPacket object represented by this fragment set.
+  */
 GenericPacket rebuildPacket() {
 	int k = 0;
-	byte abyte0[] = new byte[packets[0].packetSize];
+	byte data[] = new byte[packets[0].packetSize];
 
 	for(int i = 0; i < size; i++) {
-		//for(int j = 0; j < packets[i].data.length; j++) abyte0[k++] = packets[i].data[j];
-		System.arraycopy(packets[i].data, 0, abyte0, k, packets[i].data.length);
+		System.arraycopy(packets[i].data, 0, data, k, packets[i].data.length);
 		k+=packets[i].data.length;
 	}
 
-	return new GenericPacket(abyte0, packets[0].sourceSocket, packets[0].destinationSocket);
+	return new GenericPacket(data, packets[0].sourceSocket, packets[0].destinationSocket);
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the size of this fragment set.
+  * @param i the size of this fragment set.
+  */
 void setSize(int i) {
 	size = i;
 } // end-method

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP_Packet.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: PADP_Packet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,87 +33,166 @@ import java.io.Serializable;
 /** PADP_Packet class.
   * This class provides the class representation of a PADP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
+  * @version $Revision: 1.5 $
   */
 
 public class PADP_Packet implements Serializable {
-	public static final byte DATA = 1;
-	public static final byte ACK = 2;
-	public static final byte NACK = 3;
-	public static final byte TICKLE = 4;
-	public static final byte ABORT = 8;
-	public static final byte FIRST_FRAGMENT = -128;
-	public static final byte LAST_FRAGMENT = 64;
-	public static final byte OUT_OF_MEMORY = 32;
-	public byte packetType;
-	public byte flags;
-	public char packetSize;
-	public byte data[];
-	public byte destinationSocket;
-	public byte sourceSocket;
-	public byte transactionID;
-	public boolean sent;
+   /** Denotes that this packets type is Data Packet.                      */
+   public static final byte DATA = 1;
+
+   /** Denotes that this packets type is an Acknowledgement Parket.        */
+   public static final byte ACK = 2;
+
+   /** Denotes that this packets type is a Negative Acknowledgement Packet.
+     * Note that since PADP 1.0, this packet type is no longer used or supported.
+     * NACKs are inherently problematic.  This field is included purely for
+     * the sake of completeness.
+     */
+   public static final byte NACK = 3;
+
+   /** Denotes that this packets type is a Tickle Packet.
+     * Tickle packets are used to prevent the connection from timing out.
+     * They are, in effect, a "keep alive" packet.
+     */
+   public static final byte TICKLE = 4;
+
+
+   /** Denotes that this packets type is an Abort Packet.
+     * Abort packets are used to terminate the PADP connection.
+     */
+   public static final byte ABORT = 8;
+
+   /** This flag identifies this packet as the first fragment of a series.
+     * PADP breaks large packets into smaller fragments (of at most 1KB in size).
+     * This flag is used to denote that the received packet is the first in a series.
+     */
+   public static final byte FIRST_FRAGMENT = -128;
+
+   /** This flag identifies this packet as being the last fragment in a series.
+     * Note that it is required for a packet that can fit within 
+     * a single fragment to sport both the first and last fragment flags.
+     * @see PADP_Packet#FIRST_FRAGMENT
+     */
+   public static final byte LAST_FRAGMENT = 64;
+
+   /** This flag denotes an error condition on the handheld signifying that it is out of memory.
+     * It is forseeable that on a handheld where nearly all of the available memory is used
+     * that it won't have sufficient RAM to perform packetizing operations.  If this is the case,
+     * an out of memory error occurs.  Note that this flag isn't intended be set for packets 
+     * going <u>to</u> the handheld.
+     */
+   public static final byte OUT_OF_MEMORY = 32;
+
+   /** A field to hold the packet type for this packet.                    */
+   public byte packetType;
+
+   /** A field to hold the flags for this packet.                          */
+   public byte flags=0;
+
+   /** A field to hold the size of this packet.                            */
+   public char packetSize;
+
+   /** A field to hold the data encapsulated within this packet.           */
+   public byte data[];
+
+   /** A field to hold the destination socket for this packet.
+     * Note that this field isn't actually a part of the packet itself.
+     * This data is transmitted as a part of the SLP packet.  However, it may be needed
+     * at various levels of the protocol stack, and is thus included here as a way of propogating
+     * it between protocols.
+     */
+   public byte destinationSocket;
+
+   /** A field to hold the source socket for this packet.
+     * Note that this field isn't actually a part of the packet itself.
+     * This data is transmitted as a part of the SLP packet.  However, it may be needed
+     * at various levels of the protocol stack, and is thus included here as a way of propogating
+     * it between protocols.
+     */
+   public byte sourceSocket;
+
+   /** A field to hold the transaction ID for this packet.
+     * Note that this field isn't actually a part of the packet itself.
+     * This data is transmitted as a part of the SLP packet.  However, it may be needed
+     * at various levels of the protocol stack, and is thus included here as a way of propogating
+     * it between protocols.
+     */
+   public byte transactionID;
+
+   /** A field to denote wether or not this packet has been sent.
+     * This field is set to <b>true</b> if this packet has been transmitted, <b>false</b> otherwise.
+     */
+   public boolean sent=false;
 
 // ==========================================================================
 
+/** Construct a new, empty PAD Packet instance.
+  */
 PADP_Packet() {
-	flags = 0;
-	sent = false;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
+/** Construct a new PAD Packet instance with the specified information.
+  * @param type of type for this packet.
+  * @param flags the flags associated with this packet.
+  * @param data the data to be encapsulated within this packet.
+  * @param destSocket the destination socket for this packet.
+  * @param srcSocket the source socket for this packet.
+  * @param transID the Transaction ID for this packet.
+  */
 PADP_Packet(byte type, byte flags, byte data[], byte destSocket, byte srcSocket, byte transID) {
-	flags = 0;
-	sent = false;
-	packetType = type;
-	this.flags = flags;
-	this.data = data;
+   packetType = type;
+   this.flags = flags;
+   this.data = data;
 
-	if(data != null) packetSize = (char)data.length;
-	else packetSize = 0;
-	
-	destinationSocket = destSocket;
-	sourceSocket = srcSocket;
-	transactionID = transID;
+   if(data != null) packetSize = (char)data.length;
+   else packetSize = 0;
+   
+   destinationSocket = destSocket;
+   sourceSocket = srcSocket;
+   transactionID = transID;
 } // end-constructor
 
 // ==========================================================================
 
+/** Converts a packet byte array into an instance of PADP_Packet.
+  * @param pkt a byte array containing a valid PAD packet.
+  * @return an instance of PADP_Packet repsesenting this packet.
+  */
 static PADP_Packet bytes2Packet(byte pkt[]) {
-	PADP_Packet padp_packet = new PADP_Packet();
-	int i = 0;
-	padp_packet.packetType = pkt[i++];
-	padp_packet.flags = pkt[i++];
-	padp_packet.packetSize = UnsignedByte.unsignedBytes2Char(pkt[i++], pkt[i++]);
-	if(pkt.length - 4 == 0) return padp_packet;
-	byte data[] = new byte[pkt.length - 4];
-	//for(int j = 4; j < pkt.length; j++) data[j - 4] = pkt[j];
-	System.arraycopy(pkt, 4, data, 0, pkt.length-4);
+   PADP_Packet padp_packet = new PADP_Packet();
+   int i = 0;
+   padp_packet.packetType = pkt[i++];
+   padp_packet.flags = pkt[i++];
+   padp_packet.packetSize = UnsignedByte.unsignedBytes2Char(pkt[i++], pkt[i++]);
+   if(pkt.length - 4 == 0) return padp_packet;
+   byte data[] = new byte[pkt.length - 4];
+   System.arraycopy(pkt, 4, data, 0, pkt.length-4);
 
-	padp_packet.data = data;
-	return padp_packet;
+   padp_packet.data = data;
+   return padp_packet;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Converts this packet object into a byte array suitable for transmission.
+  * @return  a byte array suitable for transmission.
+  */
 byte[] packet2Bytes() {
-	byte pktdata[];
+   byte pktdata[];
 
-	if(data != null) pktdata = new byte[4 + data.length];
-	else pktdata = new byte[4];
+   if(data != null) pktdata = new byte[4 + data.length];
+   else pktdata = new byte[4];
 
-	pktdata[0] = packetType;
-	pktdata[1] = flags;
-	pktdata[2] = (byte)(packetSize / 256);
-	pktdata[3] = (byte)(packetSize & 0xff);
+   pktdata[0] = packetType;
+   pktdata[1] = flags;
+   pktdata[2] = (byte)(packetSize / 256);
+   pktdata[3] = (byte)(packetSize & 0xff);
 
-	if(data != null) {
-		//for(int i = 4; i < data.length + 4; i++) pktdata[i] = data[i - 4];
-		System.arraycopy(data, 0, pktdata, 4, data.length);
-	}
-	return pktdata;
+   if(data != null) System.arraycopy(data, 0, pktdata, 4, data.length);
+   return pktdata;
 } // end-method
 
 // ==========================================================================

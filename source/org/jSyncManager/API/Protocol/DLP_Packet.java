@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.6 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: DLP_Packet.java,v 1.7 2003/04/24 05:12:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/24 05:12:23 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -666,57 +666,159 @@ public class DLP_Packet implements Serializable {
 // --------------------------------------------------------------------------
 
 	// Error codes
+
+   /** An error code signifying that no error has occured.                    */
 	public static final char ERR_NONE = 0;
+
+   /** An error code signifying that the handheld encountered a system error. */
 	public static final char ERR_SYSTEM_ERROR = 1;
+
+   /** An error code signifying that an illegal request was made.             */
 	public static final char ERR_ILLEGAL_REQUEST = 2;
+
+   /** An error code signifying that a memory error has occurred on the handheld.
+     */
 	public static final char ERR_MEMORY_ERROR = 3;
+
+   /** An error code signifying that an invalid parameter was passed.         */
 	public static final char ERR_INVALID_PARAMETER = 4;
+
+   /** An error code signifying that the requested item could not be found.   */
 	public static final char ERR_NOT_FOUND = 5;
+
+   /** An error code signifying that no databases are open.                   */
 	public static final char ERR_NONE_OPEN = 6;
+
+   /** An error code signifying that a database is already open.              */
 	public static final char ERR_DATABASE_OPEN = 7;
+
+   /** An error code signifying that too many databases are already open.     */
 	public static final char ERR_TOO_MANY_OPEN_DBS = 8;
+
+   /** An error code signifying that an element being created already exists. */
 	public static final char ERR_ALREADY_EXISTS = 9;
+
+   /** An error code signifying that the handheld was unable to open a database. 
+     */
 	public static final char ERR_UNABLE_TO_OPEN = 10;
+
+   /** An error code signifying that a requested record has been deleted.     */
 	public static final char ERR_RECORD_DELETED = 11;
+
+   /** An error code signifying that the requested record is busy.            */
 	public static final char ERR_RECORD_BUSY = 12;
+
+   /** An error code signifying that a request is not supported.              */
 	public static final char ERR_NOT_SUPPORTED = 13;
+
+   /** An error code signifying that the database to be written to is ROM based,
+     * and thus isn't writable.
+     */
 	public static final char ERR_ROM_BASED = 14;
+
+   /** An error code signifying that a write attempt was made to a read-only piece of data.
+     */
 	public static final char ERR_READ_ONLY = 15;
+
+   /** An error code signifying that there is insufficient space to process the request.
+     */
 	public static final char ERR_INSUFFICIENT_SPACE = 16;
+
+   /** An error code signifying that a limit has been exceeded.               */
 	public static final char ERR_LIMIT_EXCEEDED = 17;
+
+   /** An error code signifying that the synchronization has been cancelled 
+     * by the user on the handheld end of the sync.
+     */
 	public static final char ERR_CANCEL_SYNC = 18;
+
+   /** An error code signifying that a bad wrapper was detected.              */
 	public static final char ERR_BAD_WRAPPER = 19;
+
+   /** An error code signifying that an argument was missing from a request.  */
 	public static final char ERR_ARG_MISSING = 20;
+
+   /** An error code signifying that an invalid argument size was detected.   */
 	public static final char ERR_INVALID_ARG_SIZE = 21;
 
 // --------------------------------------------------------------------------
 
 	// Other
+
+   /** A flag to denote that this packet is a DLP Response.
+     * This value is logically OR'ed with the DLP Request value to form the
+     * DLP Packet type.
+     */
 	private static final byte DLP_RESPONSE_FLAG = -128;
+
+   /** A masking value for easily extracting the DLP Request information from a
+     * DLP Response packet.
+     */
 	private static final byte DLP_FUNCTION_ID_MASK = 127;
+
+   /** The ID number for the first argument in any DLP packet containing arguments.
+     */
 	public static final byte DLP_FIRST_ARG_ID = 32;
+
+   /** A flag that denotes that this argument is a Small Argument.            */
 	private static final byte SMALL_ARGUMENT_FLAG = -128;
+
+   /** A masking value to extract the small argument ID from its argument type.
+     */
 	private static final byte SMALL_ARGUMENT_ID_MASK = 127;
+
+   /** A flag that denotes that this argument is a Long Argument.             */
 	private static final char LONG_ARGUMENT_FLAG = 49152;
+
+   /** A masking value to extract the long argument ID from its argument type.
+     */
 	private static final char LONG_ARGUMENT_ID_MASK = 16383;
+
+   /** The maximum size of a Tiny argument.                                   */
 	private static final long MAX_TINY_ARG_SIZE = 255L;
+
+   /** The maximum size of a small argument.                                  */
 	private static final long MAX_SMALL_ARG_SIZE = 65535L;
+
+   /** The maximum size of a long argument.                                   */
 	private static final long MAX_LONG_ARG_SIZE = -1L;
 
 // --------------------------------------------------------------------------
 
 	// Variables
+
+   /** The actual packet this object represents.
+     * There are several different formats for DLP packets, all of which are represented
+     * internally through inner objects.  The DLP_Packet class provides a single external
+     * access mechanism for handling these different formats, so application developers
+     * don't have to care about all the different types.
+     */
 	private DLPHeader packet;
+
+   /** The socket being used by the host system for data I/O.
+     * This is typically set to 3, the Desktop Socket.
+     */
 	public byte hostSocket;
+
+   /** The socket being used by the server (the handheld) for data I/O.
+     * This is typically set to 3, the Desktop Socket.
+     */
 	public byte serverSocket;
 
 // ==========================================================================
 
+/** Create a new DLP Packet instance using default field settings.
+  */
 private DLP_Packet() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
+/** Create a new DLP Request Packet using the specified settings.
+  * @param funcID the function ID for this request packet.
+  * @param numArgs the number of arguments for this packet.
+  * @param args a byte array containing the arguments for this packet.
+  */
 private DLP_Packet(byte funcID, byte numArgs, byte args[]) {
 	packet = new DLPRequestHeader();
 	packet.functionID = funcID;
@@ -729,6 +831,12 @@ private DLP_Packet(byte funcID, byte numArgs, byte args[]) {
 
 // --------------------------------------------------------------------------
 
+/** Create a new DLP Response Packet using the specified settings.
+  * @param funcID the function ID for this request packet.
+  * @param the error code to be associated with this response packet.
+  * @param numArgs the number of arguments for this packet.
+  * @param args a byte array containing the arguments for this packet.
+  */
 private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
 	packet = new DLPResponseHeader();
 	packet.functionID = (byte)(funcID | 0xffffff80);
@@ -743,6 +851,11 @@ private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
 
 // --------------------------------------------------------------------------
 
+/** Creates a new DLP Response Packet using the specified settings.
+  * @param funcID the function ID for this request packet.
+  * @param the error code to be associated with this response packet.
+  * @param args a 2-dimensional byte array containing the arguments for this packet.
+  */
 DLP_Packet(byte funcID, char error, byte args[][]) {
 	packet = new DLPResponseHeader();
 	packet.functionID = (byte)(funcID | 0xffffff80);
@@ -763,6 +876,10 @@ DLP_Packet(byte funcID, char error, byte args[][]) {
 
 // --------------------------------------------------------------------------
 
+/** Creates a new DLP Request Packet using the specified values.
+  * @param funcID the function ID for this request packet.
+  * @param args a 2-dimensional byte array containing the arguments for this packet.
+  */
 DLP_Packet(byte funcID, byte args[][]) {
 	packet = new DLPRequestHeader();
 	packet.functionID = funcID;
@@ -783,7 +900,12 @@ DLP_Packet(byte funcID, byte args[][]) {
 
 // --------------------------------------------------------------------------
 
-DLP_Packet(byte funcID, byte args[][], int i) {
+/** Creates a new DLP Request Packet using the specified values.
+  * @param funcID the function ID for this request packet.
+  * @param args a 2-dimensional byte array containing the arguments for this packet.
+  * @param argID the ID value for the first argument in the set.
+  */
+DLP_Packet(byte funcID, byte args[][], int argID) {
 	packet = new DLPRequestHeader();
 	packet.functionID = funcID;
 
@@ -798,12 +920,16 @@ DLP_Packet(byte funcID, byte args[][], int i) {
 
 	for(int j = 0; j < packet.argCount; j++) {
       if (funcID==PROCESS_RPC) packet.args[j] = parseRPCArgument(args[j]);
-		else packet.args[j] = createArgument(args[j], j + i);
+		else packet.args[j] = createArgument(args[j], j + argID);
 	}
 } // end-constructor
 
 // ==========================================================================
 
+/** Converts a byte array into a DLP packet object.
+  * @param pkt the byte array representing the packet.
+  * @return the DLP_Packet object for the input byte array.
+  */
 static DLP_Packet bytes2Packet(byte pkt[]) {
 	DLP_Packet dlp_packet = null;
 
@@ -813,7 +939,6 @@ static DLP_Packet bytes2Packet(byte pkt[]) {
 			temp = null;
 		} else {
 			temp = new byte[pkt.length - 4];
-			//for(int i = 4; i < pkt.length; i++) temp[i - 4] = pkt[i];
          System.arraycopy(pkt, 4, temp, 0, pkt.length-4);
 		}
 		dlp_packet = new DLP_Packet((byte)(pkt[0] & 0x7f), (char)(pkt[2] * 256 + pkt[3]), pkt[1], temp);
@@ -827,40 +952,55 @@ static DLP_Packet bytes2Packet(byte pkt[]) {
 
 // --------------------------------------------------------------------------
 
-private Argument createArgument(byte abyte0[], int i) {
+/** Creates an argument from a byte array.
+  * This method will construct the proper Argument subclass according the size
+  * of the input data.
+  * @param data the data to be included in the argument.
+  * @param i the ID of the first argument in this packet.
+  * @return the Argument object representing the input data.
+  */
+private Argument createArgument(byte data[], int i) {
 	Object obj = null;
 
-	if((long)abyte0.length <= 255L) {
+	if((long)data.length <= 255L) {
 		obj = new TinyArgument();
 		((TinyArgument)obj).argumentID = (byte)i;
-		((TinyArgument)obj).argumentSize = (byte)abyte0.length;
-		((TinyArgument)obj).data = abyte0;
+		((TinyArgument)obj).argumentSize = (byte)data.length;
+		((TinyArgument)obj).data = data;
 	}
 
-	if((long)abyte0.length <= 65535L) {
+	if((long)data.length <= 65535L) {
 		obj = new SmallArgument();
 		((SmallArgument)obj).argumentID = (byte)(i | 0xffffff80);
-		((SmallArgument)obj).argumentSize = (char)abyte0.length;
-		((SmallArgument)obj).data = abyte0;
+		((SmallArgument)obj).argumentSize = (char)data.length;
+		((SmallArgument)obj).data = data;
 	}
 
-	if((long)abyte0.length <= -1L) {
+	if((long)data.length <= -1L) {
 		obj = new LongArgument();
 		((LongArgument)obj).argumentID = (char)(i | 0xc000);
-		((LongArgument)obj).argumentSize = abyte0.length;
-		((LongArgument)obj).data = abyte0;
+		((LongArgument)obj).argumentSize = data.length;
+		((LongArgument)obj).data = data;
 	}
 	return ((Argument) (obj));
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Returns the number of arguments in this DLP Packet.
+  * @return the number of arguments in this DLP Packet.
+  */
 int getArgCount() {
 	return packet.countArgs();
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the error code associated with this packet.
+  * Only response packets have an error code.  If this object represents any other packet type,
+  * it will return 0 for NO ERROR.
+  * @return  the error code associated with this packet.
+  */
 char getErrorCode() {
 	if(getPacketType()) return 0;
 	else return ((DLPResponseHeader)packet).errorCode;
@@ -868,24 +1008,37 @@ char getErrorCode() {
 
 // --------------------------------------------------------------------------
 
+/** Retreives the function ID for this DLP packet.
+  * @return  the function ID for this DLP packet.
+  */
 byte getFunctionID() {
 	return (byte)(packet.functionID & 0x7f);
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Returns a boolean representing the packet type of this DLP packet.
+  * @return <b>true</b> if this packet is a Request Packet, <b>false</b> otherwise.
+  */
 boolean getPacketType() {
 	return packet instanceof DLPRequestHeader;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Converts this packet to a byte array suitable for transmission.
+  * @return a byte array representing this packet.
+  */
 byte[] packet2Bytes() {
 	return packet.packet2Bytes();
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Parses a byte array representing an argument into its corresponding Argument object.
+  * @param inData the input byte array to be parsed.
+  * @return the argument object representing by the input data.
+  */
 private Argument parseArgument(byte inData[]) {
 	Object obj = null;
 	char c = UnsignedByte.unsignedBytes2Char(inData[0], inData[1]);
@@ -907,6 +1060,10 @@ private Argument parseArgument(byte inData[]) {
 
 // --------------------------------------------------------------------------
 
+/** Parses a series of arguments into an array of argument objects.
+  * @param i the number of arguments to parse.
+  * @param data the input data array.
+  */
 private Argument[] parseArguments(int i, byte data[]) {
 	Argument arg[] = new Argument[i];
 	int j = 0;
@@ -938,6 +1095,11 @@ private Argument[] parseArguments(int i, byte data[]) {
 
 // --------------------------------------------------------------------------
 
+/** Parse an RPC argument into an Argument object.
+  * There isn't any actual parsing involved -- the naming is simply for the sake of consistency.
+  * @param data the data to be parsed.
+  * @return the Argument object representing the input data.
+  */
 private Argument parseRPCArgument(byte data[]) {
    RPCArgument ret=new RPCArgument();
 	return ret.bytes2Arg(data);
@@ -945,6 +1107,12 @@ private Argument parseRPCArgument(byte data[]) {
 
 // --------------------------------------------------------------------------
 
+/** Parse a series of RPC arguments into an array of Argument object.
+  * As RPC is always a single argument, this method exists solely to take that data and
+  * add it to a single argument in an array of one.
+  * @param data the data array to be parsed.
+  * @return the Argument object array representing the input data.
+  */
 private Argument[] parseRPCArguments(byte data[]) {
    Argument[] ret=new Argument[1];
    ret[0]=parseRPCArgument(data);
@@ -953,6 +1121,10 @@ private Argument[] parseRPCArguments(byte data[]) {
 
 // --------------------------------------------------------------------------
 
+/** Returns the data in the specified argument.
+  * @param i the index of the argument to read the data from.
+  * @return the byte array containing data in the specified argument.
+  */
 byte[] readArgument(int i) {
 	if((i > getArgCount()) | (i < 1)) return null;
 	else return packet.getArg(i).getArgument();
@@ -960,6 +1132,9 @@ byte[] readArgument(int i) {
 
 // --------------------------------------------------------------------------
 
+/** Converts this packet into a human readable hex dump, 
+  * suitable for tracing and debugging protocol issues.
+  */
 public String toString() {
 	return UnsignedByte.toString(packet2Bytes());
 } // end-method
@@ -967,3 +1142,4 @@ public String toString() {
 // ==========================================================================
 
 } // end-class
+

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.98 2003/04/03 20:56:35 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.99 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:35 $.
-  * @version $Revision: 2.98 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 2.99 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.98 $";
+   protected static final String version = "$Revision: 2.99 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -187,12 +187,12 @@ private void backupSync() throws NotConnectedException {
 				}
 				
 				try {
-					DLPBlock dlpblock = jhsHandler.getApplicationBlock(byte0, 0, 65535);
+					DLPBlock dlpblock = jhsHandler.getApplicationBlock(byte0, (char)0, (char)65535);
 					dlpdatabase.setApplicationBlock(dlpblock);
 				} catch(DLPFunctionCallException ex) {}
 				
 				try {
-					DLPBlock dlpblock1 = jhsHandler.getSortBlock(byte0, 0, 65535);
+					DLPBlock dlpblock1 = jhsHandler.getSortBlock(byte0, (char)0, (char)65535);
 					dlpdatabase.setSortBlock(dlpblock1);
 				} catch(DLPFunctionCallException ex) {}
 				

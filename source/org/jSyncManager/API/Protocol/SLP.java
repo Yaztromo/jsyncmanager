@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: SLP.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** SLP class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
+  * @version $Revision: 1.5 $
   */
 
 public class SLP {
@@ -208,39 +208,32 @@ public class SLP {
 	// Object Variables
 	private final int queueLength = 4;
 	private SLPTransportInterface transport;
-	private volatile boolean connected;
-	private boolean debugMode;
-	private SLP_Packet outputQueue[];
-	private SLP_Packet inputQueue[];
+	private volatile boolean connected = false;
+	private boolean debugMode = false;
+	private SLP_Packet outputQueue[] = new SLP_Packet[queueLength];;
+	private SLP_Packet inputQueue[] = new SLP_Packet[queueLength];;
 	private int outputQueueStart = 0;
 	private int outputQueueEnd = 0;
 	private int inputQueueStart = 0;
 	private int inputQueueEnd = 0;
-	private OutputHandler outputThread;
-	private InputHandler inputThread;
+	private OutputHandler outputThread = new OutputHandler();;
+	private InputHandler inputThread = new InputHandler();;
 	private PrintStream out = System.out;
 
 // ==========================================================================
 
-public SLP(SLPTransportInterface slptransportinterface) {
-	connected = false;
-	debugMode = false;
-	outputQueue = new SLP_Packet[queueLength];
-	inputQueue = new SLP_Packet[queueLength];
-	outputThread = new OutputHandler();
-	inputThread = new InputHandler();
-
+public SLP(SLPTransportInterface trans) {
    if (System.getProperty("jsyncman.slptransportdebug")!=null 
       && System.getProperty("jsyncman.slptransportdebug").toLowerCase().equals("true")) {
          try {
-            transport=new DebugTransport(slptransportinterface);
+            transport=new DebugTransport(trans);
          } /* endtry */
          catch (Throwable e) {
             System.err.println("[SLP] - Unable to initialize the DebugTransport.  Bypassing...");
-            transport = slptransportinterface;
+            transport = trans;
          } /* endcatch */
    } else {
-	  transport = slptransportinterface;
+	  transport = trans;
    } /* endif */
 
 	inputThread.setDaemon(true);
@@ -315,7 +308,7 @@ public synchronized void enableDebugMode() {
 
 // --------------------------------------------------------------------------
 
-protected void handleCMPPacket(SLP_Packet slp_packet) {
+protected void handleCMPPacket(SLP_Packet pkt) {
 	if(debugMode) {
 		out.println("[SLP]  > Received CMP packet...");
 		out.println("*** CMP_PACKET type received by SLP Protocol Manager Class.");
@@ -326,13 +319,13 @@ protected void handleCMPPacket(SLP_Packet slp_packet) {
 
 // --------------------------------------------------------------------------
 
-protected synchronized void handlePADPacket(SLP_Packet slp_packet) {
+protected synchronized void handlePADPacket(SLP_Packet pkt) {
 	if(debugMode) out.println("[SLP]  > Received PAD Packet...");
-	if(slp_packet.packetType != 2) return;
+	if(pkt.packetType != 2) return;
 
 	try {
 		if(debugMode) out.println("[SLP]  > Putting packet in queue pos: " + inputQueueEnd);
-		inputQueue[incInputQueueEnd()] = slp_packet;
+		inputQueue[incInputQueueEnd()] = pkt;
 		if(debugMode) out.println("[SLP]  > Notifing threads waiting on input...");
 		notifyAll();
 	} catch(SLP_QueueOverrunException ex) {
@@ -343,17 +336,17 @@ protected synchronized void handlePADPacket(SLP_Packet slp_packet) {
 
 // --------------------------------------------------------------------------
 
-protected void handleSystemPacket(SLP_Packet slp_packet) {
+protected void handleSystemPacket(SLP_Packet pkt) {
 	if(debugMode) out.println("[SLP]  > Received System Packet...");
 
-	if(slp_packet.packetType != 0) return;
+	if(pkt.packetType != 0) return;
 	else return;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleTestPacket(SLP_Packet slp_packet) {
-	if(slp_packet.packetType != 3) return;
+protected void handleTestPacket(SLP_Packet pkt) {
+	if(pkt.packetType != 3) return;
 	else return;
 } // end-method
 
@@ -417,28 +410,27 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
 
 // --------------------------------------------------------------------------
 
-public void setDebugOutputStream(PrintStream printstream) {
-	out = printstream;
+public void setDebugOutputStream(PrintStream stream) {
+	out = stream;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public synchronized void writePacket(byte abyte0[], byte byte0, byte byte1, byte byte2) throws NotConnectedException {
+public synchronized void writePacket(byte data[], byte src, byte dest, byte transID) throws NotConnectedException {
 	if(!connected) throw new NotConnectedException("[SLP]  - Not connected.");
 	if(debugMode) out.println("[SLP]  > Processing packet for transmission...");
-	SLP_Packet slp_packet = new SLP_Packet();
-	slp_packet.destinationSocket = byte1;
-	slp_packet.sourceSocket = byte0;
-	slp_packet.packetType = 2;
-	slp_packet.bodySize = (char)(abyte0.length & 0xffff);
-	slp_packet.transactionID = byte2;
-	slp_packet.checksum = slp_packet.calcHeaderChecksum();
-	slp_packet.data = abyte0;
-	slp_packet.CRC = slp_packet.calcCRC();
+	SLP_Packet pkt = new SLP_Packet();
+	pkt.destinationSocket = dest;
+	pkt.sourceSocket = src;
+	pkt.packetType = 2;
+	pkt.bodySize = (char)(data.length & 0xffff);
+	pkt.transactionID = transID;
+	pkt.checksum = pkt.calcHeaderChecksum();
+	pkt.data = data;
+	pkt.CRC = pkt.calcCRC();
 
 	try {
-		outputQueue[incOutputQueueEnd()] = slp_packet;
-		//outputThread.resume();
+		outputQueue[incOutputQueueEnd()] = pkt;
 		synchronized(outputThread) {
 			outputThread.notify();
 		}

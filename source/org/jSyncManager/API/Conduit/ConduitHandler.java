@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.9 2003/04/23 00:22:48 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.10 2003/04/23 16:34:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:48 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 16:34:45 $.
+ * @version $Revision: 1.10 $
  */
 
 public final class ConduitHandler {
@@ -223,7 +223,7 @@ public void deleteResource(byte dbID, byte flags, int type, char resourceID) thr
 
 public DLPBlock getApplicationBlock(byte dbID) throws ConduitHandlerException, NotConnectedException {
 	try {
-		return jHotSync.getApplicationBlock(dbID, 0, -1);
+		return jHotSync.getApplicationBlock(dbID, (char)0, (char)-1);
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
@@ -340,7 +340,7 @@ public int getRecordCount(byte dbID) throws ConduitHandlerException, NotConnecte
 
 public DLPBlock getSortBlock(byte dbID) throws ConduitHandlerException, NotConnectedException {
 	try {
-		return jHotSync.getSortBlock(dbID, 0, -1);
+		return jHotSync.getSortBlock(dbID, (char)0, (char)-1);
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
@@ -648,12 +648,12 @@ public DLPDatabase readDatabase(String dbName) throws ConduitHandlerException, N
 		}
 
 		try {
-			DLPBlock dlpblock = jHotSync.getApplicationBlock(temp, 0, 65535);
+			DLPBlock dlpblock = jHotSync.getApplicationBlock(temp, (char)0, (char)65535);
 			dlpdatabase.setApplicationBlock(dlpblock);
 		} catch(DLPFunctionCallException ex) {}
 		
 		try {
-			DLPBlock dlpblock1 = jHotSync.getSortBlock(temp, 0, 65535);
+			DLPBlock dlpblock1 = jHotSync.getSortBlock(temp, (char)0, (char)65535);
 			dlpdatabase.setSortBlock(dlpblock1);
 		} catch(DLPFunctionCallException ex) {}
 		
