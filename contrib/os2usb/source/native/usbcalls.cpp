@@ -675,17 +675,13 @@ APIRET APIENTRY UsbBulkRead( USBHANDLE Handle,
                       (PVOID)&BulkRequest, ulParmLen, &ulParmLen,
                       pucBuffer, ulDataLen, &ulDataLen);
 
-    //printf("USBCALLS> DosDevIOCtl exited with rc = %d\n", rc);
-
     if (rc==NO_ERROR) 
     {
       // We made the request, now wait for it to finish...
       rc = DosWaitEventSem( (HEV)BulkRequest.ulEventDone,
                             ulTimeout==0?0xFFFFFFFF:ulTimeout);
-      //printf("USBCALLS> DosWaitEventSem exited with rc = %d\n", rc);
       if (rc==ERROR_TIMEOUT) 
       {
-        //printf("USBCALLS> Timeout error!");
         // We experienced a Timeout, so abort Bulk-Writing
         DosDevIOCtl( g_hUSBDrv,
                      IOCAT_USBRES, IOCTLF_CANCEL_IORB,
@@ -697,7 +693,6 @@ APIRET APIENTRY UsbBulkRead( USBHANDLE Handle,
       DosResetEventSem( (HEV)BulkRequest.ulEventDone, &ulTempEventCount);
     }
     else {
-      //printf("USBCALLS> Exiting from loop with rc = %d\n", rc);
       break;
     }
 
@@ -712,7 +707,6 @@ APIRET APIENTRY UsbBulkRead( USBHANDLE Handle,
     if (BulkRequest.usDataProcessed!=ulDataLen) 
     {
       // Transfered less than we wanted? so something is wrong, abort
-      //printf("USBCALLS> Transferred less data than expected!");
       rc = USB_ERROR_LESSTRANSFERED; 
       break;
     }

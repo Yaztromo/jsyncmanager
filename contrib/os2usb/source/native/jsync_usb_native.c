@@ -2,7 +2,7 @@
 // The jSyncManager Project -- Source File.
 // Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
-// $Id: jsync_usb_native.c,v 1.1 2003/10/31 05:26:25 yaztromo Exp $
+// $Id: jsync_usb_native.c,v 1.2 2003/11/11 12:01:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 #define INCL_DOSERRORS
@@ -330,7 +330,13 @@ VOID _System eventWatchThread(ULONG paramsPtr) {
 
    do {
       rc = DosWaitEventSem(params.semaphore, -1);  // Wait forever
+      if (rc!=0) {
+         printf("USBJNI> Unable to wait upon event semaphore due to: %d!\n", rc);
+         return;
+      } /* endif */
+
       rc = DosResetEventSem(params.semaphore, &postCount);
+      if (rc!=0) printf("USBJNI> Unable to reset event semaphore due to: %d!\n", rc);
 
       if (params.isConnectListener == FALSE) printf("USBJNI> A device was disconnected!\n");
 
@@ -386,8 +392,8 @@ JNIEXPORT void JNICALL Java_org_jSyncManager_Transport_OS2UsbIOHandler_listenFor
    // Setup the bus listener here.
    APIRET rc;
    USBNOTIFY notify;
-   EventThreadParams threadParams1;
-   EventThreadParams threadParams2;
+   EventThreadParamsPtr threadParams1;
+   EventThreadParamsPtr threadParams2;
    USBDeviceDescriptorPtr devDescriptor;
 
    ULONG numDevs;
@@ -437,25 +443,27 @@ JNIEXPORT void JNICALL Java_org_jSyncManager_Transport_OS2UsbIOHandler_listenFor
    rc = DosCreateEventSem("\\sem32\\jsmusbr", &deviceRemovalSemaphore, 0, FALSE);
 
    // Setup the event thread params
-   threadParams1.env=env;
-   threadParams1.obj=globalRef;
-   threadParams1.semaphore=deviceConnectionSemaphore;
-   threadParams1.isConnectListener=TRUE;
-   threadParams1.vm=vm;
-   threadParams1.cls=&cls;
+   threadParams1=malloc(sizeof(EventThreadParams));
+   threadParams1->env=env;
+   threadParams1->obj=globalRef;
+   threadParams1->semaphore=deviceConnectionSemaphore;
+   threadParams1->isConnectListener=TRUE;
+   threadParams1->vm=vm;
+   threadParams1->cls=&cls;
 
-   threadParams2.env=env;
-   threadParams2.obj=globalRef;
-   threadParams2.semaphore=deviceRemovalSemaphore;
-   threadParams2.isConnectListener=FALSE;
-   threadParams2.vm=vm;
-   threadParams2.cls=&cls;
+   threadParams2=malloc(sizeof(EventThreadParams));
+   threadParams2->env=env;
+   threadParams2->obj=globalRef;
+   threadParams2->semaphore=deviceRemovalSemaphore;
+   threadParams2->isConnectListener=FALSE;
+   threadParams2->vm=vm;
+   threadParams2->cls=&cls;
 
    // Create a thread that will monitor each semaphore
-   rc = DosCreateThread(&connectionThreadID, &eventWatchThread, (ULONG)&threadParams1, CREATE_READY, 32768);
+   rc = DosCreateThread(&connectionThreadID, &eventWatchThread, (ULONG)threadParams1, CREATE_READY, 32768);
    if (rc!=0) printf("\nUSBJNI> Error creating thread #1: %d", rc);
 
-   rc = DosCreateThread(&removalThreadID, &eventWatchThread, (ULONG)&threadParams2, CREATE_READY, 32768);
+   rc = DosCreateThread(&removalThreadID, &eventWatchThread, (ULONG)threadParams2, CREATE_READY, 32768);
    if (rc!=0) printf("USBJNI> Error creating thread #2: %d", rc);
 
    // Setup the USB monitor
@@ -484,7 +492,7 @@ JNIEXPORT jint JNICALL Java_org_jSyncManager_Transport_OS2UsbIOHandler_readByte
       bytesInBuffer = INPUT_BUFFER_LEN;
       nextByteInBuffer = 0;
       rc = UsbBulkRead(hnd, 0x82, 0x00, &bytesInBuffer, inputBuffer, 100000);
-      printf("USBJNI> Bulk read read %d bytes.\n", bytesInBuffer);
+      if (bytesInBuffer!=0) printf("USBJNI> Bulk read read %d bytes.\n", bytesInBuffer);
    } /* endif */
 
    ret = inputBuffer[nextByteInBuffer++];
