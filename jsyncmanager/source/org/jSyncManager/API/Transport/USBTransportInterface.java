@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransportInterface.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: USBTransportInterface.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -33,8 +33,8 @@ package org.jSyncManager.API.Transport;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
- * @version $Revision: 3.0001 $
+ * @author Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+ * @version $Revision: 3.2 $
  */
 
 public abstract class USBTransportInterface extends SLPTransportInterface {
@@ -76,6 +76,9 @@ public abstract class USBTransportInterface extends SLPTransportInterface {
 	public static final int PALM_TUNGSTEN_Z_ID = 0x0031;
    /** The Palm Zire Device ID.                             */
 	public static final int PALM_ZIRE_ID = 0x0070;
+   /** The Palm Tungsten T5 Device ID.                      */
+	public static final int PALM_TUNGSTEN_T5_ID = 0x0061;
+
 
    /** The Sony Clie 3.5 Device ID.                         */
 	public static final int SONY_CLIE_3_5_ID = 0x0038;
@@ -99,7 +102,8 @@ public abstract class USBTransportInterface extends SLPTransportInterface {
    /** An array containing all the Palm device IDs.   */
    public static final int[] PALM_DEVICE_IDS =  {  PALM_M500_ID, PALM_M505_ID, PALM_M515_ID, PALM_I705_ID, 
                                                    PALM_M125_ID, PALM_M130_ID, PALM_TUNGSTEN_T_ID, 
-                                                   PALM_TUNGSTEN_Z_ID, PALM_ZIRE_ID, PALM_M100_ID };
+                                                   PALM_TUNGSTEN_Z_ID, PALM_ZIRE_ID, PALM_M100_ID,
+                                                   PALM_TUNGSTEN_T5_ID };
 
    /** An array containing all the Sony device IDs.   */
    public static final int[] SONY_DEVICE_IDS =  {  SONY_CLIE_3_5_ID, SONY_CLIE_4_0_ID, SONY_CLIE_S360_ID,
