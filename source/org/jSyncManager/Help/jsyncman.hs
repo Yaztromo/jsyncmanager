@@ -22,6 +22,13 @@
    </view>
 
    <view>
+      <name>transport_toc</name>
+      <label>Transports Table of Contents</label>
+      <type>javax.help.TOCView</type>
+      <data>transport_toc.XML</data>
+   </view>
+
+   <view>
       <name>jconduit_toc</name>
       <label>jConduit Table of Contents</label>
       <type>javax.help.TOCView</type>

@@ -20,12 +20,13 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.12 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: SettingsDialog.java,v 1.13 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
 import javax.swing.*;
+import javax.help.*;
 import java.awt.event.*;
 import java.awt.*;
 import java.util.HashMap;
@@ -37,8 +38,8 @@ import java.util.ResourceBundle;
  * Parent dialog window that manages a tabbed pane with
  * UserPreferences, Connection, and jConduit settings panels.
  * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
- * @version $Revision: 1.12 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+ * @version $Revision: 1.13 $
  */
 
 public class SettingsDialog extends JDialog {
@@ -143,7 +144,32 @@ public class SettingsDialog extends JDialog {
             temp.hide();
          }
       });
-        
+
+      JsmHelpSingleton helpSingleton = JsmHelpSingleton.getHelpSingleton();
+      helpSingleton.getHelpBroker().enableHelp(help, "jsm_welcome", helpSingleton.getHelpSet());
+      help.addActionListener(new CSH.DisplayHelpFromSource(helpSingleton.getHelpBroker()));
+
+      help.addActionListener(new ActionListener() {
+         public void actionPerformed(ActionEvent e) {
+            JsmHelpSingleton hs = JsmHelpSingleton.getHelpSingleton();
+            if (tabbedPane.getSelectedComponent()==connections) {
+               // Show the Transports TOC
+               hs.getHelpBroker().setCurrentView("transport_toc");
+            } /* endif */
+
+            if (tabbedPane.getSelectedComponent()==jconduits) {
+               // Show the Transports TOC
+               hs.getHelpBroker().setCurrentView("jconduit_toc");
+            } /* endif */
+
+            if (tabbedPane.getSelectedComponent()==preferencesPanel) {
+               // Show the Transports TOC
+               hs.getHelpBroker().setCurrentView("preferences_toc");
+            } /* endif */
+         }
+      });
+      
+
       JPanel buttonPanel = new JPanel();
       buttonPanel.setLayout(new GridBagLayout());
       gridBagConstraints = new java.awt.GridBagConstraints();
