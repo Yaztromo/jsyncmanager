@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.5 2004/11/04 06:08:10 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.6 2004/11/23 05:57:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -68,11 +68,12 @@ import java.util.zip.*;
 
 /** An abstract parent class for all Plucker data record types.
   * This abstract class contains all of the code common to Plucker Data records.
+  * <B>NOTE:</B> Portions of this class are taken from the JPluck project (http://jpluck.sf.net),
+  * and are licensed under the BSD license.  See source for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/04 06:08:10 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
+  * @version $Revision: 1.6 $
   */
-
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
  
    public static final byte DATATYPE_PHTML               = 0;
