@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAppBlock.java,v 1.3 2004/12/15 10:35:30 yaztromo Exp $
+// $Id: PluckerAppBlock.java,v 1.4 2004/12/15 11:23:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A class to represent a Plucker application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 10:35:30 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 11:23:12 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PluckerAppBlock extends DLPBlock {
@@ -85,7 +85,7 @@ protected void generateData() {
    size+=primaryIconData.length;
    size+=smallIconData.length;
    
-   byte[] data = new byte[size];
+   data = new byte[size];
    int i=0;
    
    // Start generating the data

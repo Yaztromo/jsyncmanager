@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMetadataRecord.java,v 1.3 2004/12/15 19:10:06 yaztromo Exp $
+// $Id: PluckerMetadataRecord.java,v 1.4 2005/01/05 22:19:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:06 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/05 22:19:18 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PluckerMetadataRecord extends PluckerAbstractDataRecord {
@@ -85,7 +85,7 @@ protected byte[] generateDataBlock() {
    int numRecs = metadataMap.size();
    
    for(Iterator keys = metadataMap.keySet().iterator();keys.hasNext();) {
-      Integer nextKey = (Integer)keys.next();
+      Character nextKey = (Character)keys.next();
       size+=((AbstractMetadataSubrecord)metadataMap.get(nextKey)).getDataLength()*2+AbstractMetadataSubrecord.HEADER_SIZE;
    } // end-for
    
@@ -96,7 +96,7 @@ protected byte[] generateDataBlock() {
    i = UnsignedByte.copyCharToByteArray((char)numRecs, ret, i);
 
    for(Iterator keys = metadataMap.keySet().iterator();keys.hasNext();) {
-      Integer nextKey = (Integer)keys.next();
+      Character nextKey = (Character)keys.next();
       byte[] temp = ((AbstractMetadataSubrecord)metadataMap.get(nextKey)).generateSubrecordBlock();
       System.arraycopy(temp, 0, ret, i, temp.length);
       i+=temp.length;

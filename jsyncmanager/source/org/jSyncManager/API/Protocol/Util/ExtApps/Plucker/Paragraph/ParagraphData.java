@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ParagraphData.java,v 1.6 2004/12/15 19:10:52 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.7 2004/12/16 03:21:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:52 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/16 03:21:09 $.
+  * @version $Revision: 1.7 $
   */
 
 // ==========================================================================
@@ -42,7 +42,7 @@ import java.util.*;
 public class ParagraphData {
 
    protected int size = 0;
-   protected char attributes; // Extra spacing [0 - 7].
+   protected char attributes = (char)0; // Extra spacing [0 - 7].
 
    protected Vector functionVector = new Vector();
 

@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.7 2004/12/15 09:35:33 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.8 2005/01/02 10:08:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -71,8 +71,8 @@ import java.util.zip.*;
   * <B>NOTE:</B> Portions of this class are taken from the JPluck project (http://jpluck.sf.net),
   * and are licensed under the BSD license.  See source for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 09:35:33 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
+  * @version $Revision: 1.8 $
   */
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
  
@@ -278,6 +278,15 @@ public String toString() {
   */
 public char getUniqueID() {
    return uniqueID;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the unique ID for this record.
+  * @param id the unique ID number for this record.
+  */
+public void setUniqueID(char id) {
+   uniqueID = id;
 } // end-method
 
 // --------------------------------------------------------------------------
