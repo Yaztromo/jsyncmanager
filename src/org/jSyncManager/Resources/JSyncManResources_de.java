@@ -6,20 +6,18 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManResources_de.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Resources;
 
-import java.io.Serializable;
-
 /** The German language resources file for the jSyncManager.
   * @author F.v.S &lt;F.v.S@GMX.NET&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.3 $
   */
 
-public class JSyncManResources_de extends java.util.ListResourceBundle implements Serializable {
+public class JSyncManResources_de extends java.util.ListResourceBundle {
 	static final Object[][] contents = {
 		{"Language", "Deutsch"}, 
 		{"Translator", "F.v.S"}, 

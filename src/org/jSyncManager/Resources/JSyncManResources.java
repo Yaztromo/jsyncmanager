@@ -6,20 +6,18 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManResources.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Resources;
 
-import java.io.Serializable;
-
 /** The default (English) language resources file for the jSyncManager.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.3 $
   */
 
-public class JSyncManResources extends java.util.ListResourceBundle implements Serializable {
+public class JSyncManResources extends java.util.ListResourceBundle {
 	static final Object[][] contents = {
 		{"Language", "English"}, 
 		{"Translator", "Brad BARCLAY"}, 
@@ -178,6 +176,7 @@ public class JSyncManResources extends java.util.ListResourceBundle implements S
 		{"dbLoader_Expand", "Please Select the Database Set to Expand:"}, 
 		{"dblist_Title", "Database Set Selection"}, 
 	};
+
 /** Returns the contents of this ListBundleResources class.
   * @see java.util.ListBundleResource
   * @return an Object array containing this classes resources.
