@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.6 2003/04/07 22:56:37 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.7 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The Log Frame.
   * This class contains the frame for the sync log.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:37 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.7 $
   */
 
 public class LogJFrame extends JFrame {
@@ -118,9 +118,16 @@ public class LogJFrame extends JFrame {
       }
     };
 
+    AbstractAction clearAction = new AbstractAction() {
+      public void actionPerformed(ActionEvent e) {
+        clear();
+      }
+    };
+
     exitAction.putValue(AbstractAction.NAME, rb.getString("exit_option"));
     saveAction.putValue(AbstractAction.NAME, rb.getString("save_option"));
     copyAction.putValue(AbstractAction.NAME, rb.getString("copy_option"));
+    clearAction.putValue(AbstractAction.NAME, rb.getString("clear_option"));
 
     menuBar.add(file);
     menuBar.add(edit);
@@ -128,6 +135,7 @@ public class LogJFrame extends JFrame {
     file.add(saveAction);
     file.add(exitAction);
     edit.add(copyAction);
+    edit.add(clearAction);
 
     menuBar.setBackground(java.awt.Color.black);
     file.setBackground(java.awt.Color.black);
@@ -168,6 +176,11 @@ public class LogJFrame extends JFrame {
 
 public void appendText(String s) {
    textArea.append(s+"\n");
+} // end-method
+
+protected void clear() {
+   // Clear the text area
+   textArea.setText("");
 } // end-method
 
 } // end-class
