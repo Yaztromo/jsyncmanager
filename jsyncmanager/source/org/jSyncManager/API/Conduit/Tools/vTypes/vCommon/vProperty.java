@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.3 2004/08/07 17:12:21 yaztromo Exp $
+// $Id: vProperty.java,v 1.4 2004/08/09 04:52:49 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -34,11 +34,11 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 
 /** Common ancestor for vProperty types.
  *
- * @see org.jSyncManager.API.Protocol.Util.DLPRecord.
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/07 17:12:21 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/09 04:52:49 $.
+ * @version $Revision: 1.4 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -69,7 +69,8 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     
    /**
     * Creates a new instance of vProperty
-    * @param reader BufferedReader input to be parsed into vProperty type
+    * @param file a vFoldedFile instance.
+    * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
    public vProperty(vFoldedFile file, Integer lineno) throws java.text.ParseException {
@@ -81,7 +82,8 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     
    /**
     * Parses a String for property values and parameters.
-    * @param newline String value of line to be parsed.
+    * @param file a vFoldedFile instance.
+    * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
    protected void parse(vFoldedFile file, int tmplineno) throws java.text.ParseException {
@@ -122,7 +124,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     
    /**
     * Formats the object in .vcs format, according to the RFC 2445.
-    * @specification http://www.ietf.org/rfc/rfc2445.txt
+    * See the specification at <A HREF="http://www.ietf.org/rfc/rfc2445.txt">http://www.ietf.org/rfc/rfc2445.txt</A>
     * @return RFC2445 specification-formatted String.
     */   
    public String format() {
