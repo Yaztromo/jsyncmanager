@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AbstractAppBlock.java,v 1.1 2003/11/20 18:59:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,18 +31,18 @@ import org.jSyncManager.API.Protocol.Util.*;
 
 /** This interface provides the common method signatures for App Block classes.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:59:52 $.
+  * @version $Revision: 1.1 $
   */
 public abstract class AbstractAppBlock extends DLPBlock {
    /** An array to hold category information.                              */
-	protected CategoryInfo categories[] = new CategoryInfo[16];
+   protected CategoryInfo categories[] = new CategoryInfo[16];
 
    /** The last unique ID in use.                                          */
-	protected byte lastUniqueID = (byte)0;
+   protected byte lastUniqueID = (byte)0;
 
    /** The number of categories in this database.                          */
-	protected int numCategories = 0;
+   protected int numCategories = 0;
 
    /** The sort order for this database.                                   */
    protected byte sortOrder = 0;
@@ -64,63 +64,76 @@ public AbstractAppBlock(DLPBlock block) {
 // ==========================================================================
 
 /** Find a category info object, given the category ID.
+ * @param categoryName the name of the category to search for.
+ * @return Index of the category info block.
+ */
+public int findCategoryInfoByName(String categoryName) {
+   for(int j = 0; j < 16; j++) {
+      if(categories[j].getCategoryName().equals(categoryName)) return j;
+   }
+   return -1;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Find a category info object, given the category ID.
  * @param i int category ID.
  * @return the matching CategoryInfo object, or null if no matching category object is found.
  */
 public CategoryInfo findCategoryInfoObject(int i) {
-	for(int j = 0; j < 16; j++) {
-		if(categories[j].getCategoryID() == i) {
-			return getCategoryInfo(j);
-		}
-	}
-	return null;
+   for(int j = 0; j < 16; j++) {
+      if(categories[j].getCategoryID() == i) {
+         return getCategoryInfo(j);
+      }
+   }
+   return null;
 } // end-method
 
 // --------------------------------------------------------------------------
 
 /** Find the category info block, given the category ID.
  * @param i int category ID.
- * @return int Index of the category info block.
+ * @return the index of the category info block.
  */
 public int findCategoryInfo(int i) {
-	for(int j = 0; j < 16; j++) {
-		if(categories[j].getCategoryID() == i) {
-			return j;
-		}
-	}
-	return 0;
+   for(int j = 0; j < 16; j++) {
+      if(categories[j].getCategoryID() == i) {
+         return j;
+      }
+   }
+   return -1;
 } // end-method
 
 // --------------------------------------------------------------------------
 
 /** Get the category info block given the category index.
- * @param i int index to the desired category info.
- * @return the CategoryInfo object containing the requested category information.
- */
+  * @param i int index to the desired category info.
+  * @return the CategoryInfo object containing the requested category information.
+  */
 public CategoryInfo getCategoryInfo(int i) {
-	try {
-		return categories[i];
-	} catch(Throwable ex) {
-		return null;
-	}
+   try {
+      return categories[i];
+   } catch(Throwable ex) {
+      return null;
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
 
 /** Return the last unique ID.
- * @return the last unique ID.
- */
+  * @return the last unique ID.
+  */
 public byte getLastUniqueID() {
-	return lastUniqueID;
+   return lastUniqueID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
 /** Return the number of categories.
- * @return the number of categories.
- */
+  * @return the number of categories.
+  */
 public int getNumCategories() {
-	return numCategories;
+   return numCategories;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -130,16 +143,16 @@ public int getNumCategories() {
   * @param i Index in which to insert of the category info.
   */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
-	categories[i] = categoryinfo;
+   categories[i] = categoryinfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
 /** Set the number of categories.
- * @param newValue the number of categories.
- */
+  * @param newValue the number of categories.
+  */
 private void setNumCategories(int newValue) {
-	this.numCategories = newValue;
+   this.numCategories = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -163,8 +176,8 @@ public void setSortOrder(byte order) {
 // --------------------------------------------------------------------------
 
 /** Set the last unique ID value.
- * @param newValue the last unique ID value.
- */
+  * @param newValue the last unique ID value.
+  */
 public void setLastUniqueID(byte newValue) {
    this.lastUniqueID = newValue;
 } // end-method
