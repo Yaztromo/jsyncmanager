@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: PublicationDateSubrecord.java,v 1.1 2004/11/25 06:12:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -31,6 +31,11 @@ import java.util.Calendar;
 
 // ==========================================================================
 
+/** A class to hold the Plucker metadata sub-record for the publication date.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/25 06:12:39 $.
+  * @version $Revision: 1.1 $
+  */  
 public class PublicationDateSubrecord extends AbstractMetadataSubrecord {
 
    /** A field to store the date information.                     */
@@ -141,6 +146,20 @@ public void setDate() {
    date = new DLP_Date();
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Expresses this object as a human-readable String.
+  * @return this object as a human-readable String.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer();
+   sb.append(super.toString());
+
+   sb.append("Publication Date:     ").append(date.toString()).append('\n');
+
+   return sb.toString();
+} // end-method
+   
 // ==========================================================================
 
 } // end-class
