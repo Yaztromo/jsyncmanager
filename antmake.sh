@@ -48,7 +48,7 @@ export TOOLS_HOME=./buildtools
 export BUILDFILE=$TOOLS_HOME/conf/build.xml
 
 # Notice override of CLASSPATH
-export CLASSPATH=$ANT_HOME/lib/ant.jar:$ANT_HOME/lib/optional.jar
+export CLASSPATH=$ANT_HOME/lib/ant.jar:$ANT_HOME/lib/optional.jar:$TOOLS_HOME/lib/mail.jar:$TOOLS_HOME/lib/activation.jar
 
 if [ -e $JAVA_HOME/lib/tools.jar ]; then
   export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/tools.jar
