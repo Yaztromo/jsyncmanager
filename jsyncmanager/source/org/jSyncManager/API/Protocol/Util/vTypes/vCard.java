@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCard.java,v 1.2 2004/06/15 01:38:05 dingodave Exp $
+// $Id: vCard.java,v 1.3 2004/06/17 05:35:43 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes;
@@ -32,6 +32,7 @@ import java.util.Vector;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
 import org.jSyncManager.API.Protocol.Util.vTypes.vCommon.*;
+import org.jSyncManager.API.Protocol.Util.vTypes.vEntity.*;
 
 /**
  * vCard specification implementation for the AddressRecord API class.
@@ -39,8 +40,8 @@ import org.jSyncManager.API.Protocol.Util.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/06/15 01:38:05 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/06/17 05:35:43 $.
+ * @version $Revision: 1.3 $
  */
 public class vCard extends vObject {
    private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
