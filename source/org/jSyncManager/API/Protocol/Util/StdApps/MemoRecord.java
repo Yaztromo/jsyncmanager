@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoRecord.java,v 1.16 2003/05/11 16:42:54 dingodave Exp $
+// $Id: MemoRecord.java,v 1.17 2003/05/14 03:24:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /** Record parser/generater for the Memo Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 16:42:54 $.
-  * @version $Revision: 1.16 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:24:24 $.
+  * @version $Revision: 1.17 $
   */
 
 public class MemoRecord extends DLPRecord {
@@ -73,10 +73,11 @@ public MemoRecord(DLPRecord record) {
 /** Generate the raw data block from the existing fields.
  */
 protected synchronized void generateData() {
-   data = new byte[memoText.length() + 1];
-   byte abyte0[] = memoText.getBytes();
-   for(int i = 0; i < abyte0.length; i++) data[i] = abyte0[i];
-   data[data.length] = 0;
+   byte temp[] = memoText.getBytes();
+   data = new byte[temp.length + 1];
+   //for(int i = 0; i < temp.length; data[i] = temp[i++]);
+   System.arraycopy(temp, 0, data, 0, temp.length);
+   data[data.length-1] = 0;
 } // end-method
 
 // --------------------------------------------------------------------------
