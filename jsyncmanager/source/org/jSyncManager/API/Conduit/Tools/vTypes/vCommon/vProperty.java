@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vProperty.java,v 1.2 2004/08/07 05:59:25 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -37,8 +37,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/26 21:36:50 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 05:59:25 $.
+ * @version $Revision: 1.2 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -126,33 +126,30 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     * @return RFC2445 specification-formatted String.
     */   
    public String format() {
-      String tmpstr = new String();
+      StringBuffer tmpstr = new StringBuffer();
 
-      tmpstr += getName();
+      tmpstr.append(getName());
       java.util.Iterator iter = getParams().entrySet().iterator();
       while (iter.hasNext()) {
          java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
-         tmpstr += ";" + entry.getKey();
+         tmpstr.append(";");tmpstr.append(entry.getKey());
          if (entry.getValue() != null && ((String)entry.getValue()).length() > 0) {
-            tmpstr += "=" + entry.getValue();
+            tmpstr.append("=");tmpstr.append(entry.getValue());
          }
       }
-      tmpstr += ":" + getValue().toString();
+      tmpstr.append(":");tmpstr.append(getValue().toString());
       
       // According to RFC2445, lines should not be more than 75 "octets" long
-      if (tmpstr.length() > 75) {
-         String newstr = tmpstr;
-         tmpstr = new String();
-         while (newstr.length() > 75) {
-            if (tmpstr.length() > 0) {
-               tmpstr += System.getProperty("line.separator") + " ";
-            }
-            tmpstr += newstr.substring(0,75);
-            newstr = newstr.substring(newstr.length() > 75 ? 75 : newstr.length());
-         }
-         tmpstr += System.getProperty("line.separator") + " " + newstr;
-      }
-      return tmpstr;
+      int count = 0;
+      String newLine = System.getProperty("line.separator");
+
+      while(tmpstr.length() > (count + 75)) {
+         count+=75;
+         tmpstr.insert(count, newLine);
+         count+=newLine.length();
+      } // end-while
+
+      return tmpstr.toString();
    } //end-method
    
 // --------------------------------------------------------------------------
