@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.5 2004/08/03 02:35:11 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.6 2004/08/03 05:02:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:11 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:02:16 $.
+  * @version $Revision: 3.6 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -53,7 +53,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
    public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 3.5 $";
+   protected static final String version = "$Revision: 3.6 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -919,6 +919,10 @@ private void startHotSync() {
             try {
                appendToPalmSyncLog(rb.getString("engine.sync.complete")+" " + new GregorianCalendar().getTime().toString());
                jhsHandler.addSyncLogEntry(palmSyncLogBuffer.toString());
+               userInfo.setLastSyncDate(new GregorianCalendar());
+               // Hopefully this is going to be sufficiently unique for each host!
+               userInfo.setLastHostID(java.net.InetAddress.getLocalHost().hashCode());
+               jhsHandler.setUserInfo(userInfo);
             } catch(Exception exception1) {
                setStatus(rb.getString("engine.sync.log.writeerror")+" " + exception1.toString());
             }
