@@ -18,8 +18,12 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
  */
 //public class StatusDialog extends javax.swing.JDialog implements org.jSyncManager.API.Threads.SynchronizerListener {
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
+	private java.util.ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
     
-    /** Creates new form StatusDialog */
+    /** Creates new form StatusDialog 
+     *  @param parent JFrame parent of dialog
+     *  @param modal Boolean denoting whether dialog should be modal or not
+     */
     public StatusDialog(javax.swing.JFrame parent, boolean modal) {
         super(parent, modal);
         initComponents();
@@ -38,7 +42,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
         txtStatus = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Synchronizing");
+        setTitle(java.util.ResourceBundle.getBundle("org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources").getString("frame.title"));
         setCursor(new java.awt.Cursor(java.awt.Cursor.WAIT_CURSOR));
         setLocationRelativeTo(this);
         setName("StatusDialog");
@@ -54,13 +58,13 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
         TextPanel.setPreferredSize(new java.awt.Dimension(300, 99));
         txtTitle.setEditable(false);
         txtTitle.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtTitle.setText("Synchronizing");
+        txtTitle.setText(java.util.ResourceBundle.getBundle("org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources").getString("dialog.title"));
         txtTitle.setBorder(null);
         txtTitle.setFont(new java.awt.Font("Default", 3, 14));
         txtTitle.setPreferredSize(new java.awt.Dimension(150, 24));
         TextPanel.add(txtTitle, java.awt.BorderLayout.NORTH);
 
-        btnCancel.setText("Cancel");
+        btnCancel.setText(java.util.ResourceBundle.getBundle("org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources").getString("button.cancel"));
         btnCancel.setPreferredSize(new java.awt.Dimension(75, 28));
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -95,7 +99,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
         dispose();
     }//GEN-LAST:event_closeDialog
     
-    /**
+    /** Main (test) method
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -174,7 +178,10 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
     public void setTxtTitle(javax.swing.JTextField txtTitle) {
         this.txtTitle = txtTitle;
     }
-    
+
+    /** Method callback from Synchornizer to set text field in dialog
+     *  @param in String containing status text for display
+     */
     public void postToLog(String in) {
         getTxtStatus().setText(in);
     }
