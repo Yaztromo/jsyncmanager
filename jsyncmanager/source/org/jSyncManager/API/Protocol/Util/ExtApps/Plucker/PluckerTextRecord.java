@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTextRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerTextRecord.java,v 1.1 2004/12/15 06:35:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 06:35:59 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerTextRecord extends PluckerAbstractDataRecord {
@@ -196,6 +196,42 @@ protected byte getRecordType(boolean compressed) {
    if (compressed) return PluckerAbstractDataRecord.DATATYPE_PHTML;
    else return PluckerAbstractDataRecord.DATATYPE_PHTML_COMPRESSED;
 } // end-if
+
+// --------------------------------------------------------------------------
+
+public ParagraphData getParagraphByIndex(int i) {
+   return (ParagraphData)paragraphs.elementAt(i);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int getParagraphCount() {
+   return paragraphs.size();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public Enumeration getParagraphs() {
+   return paragraphs.elements();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void addParagraph(ParagraphData paragraph) {
+   paragraphs.addElement(paragraph);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void removeParagraph(ParagraphData paragraph) {
+   paragraphs.removeElement(paragraph);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void removeParagraphByIndex(int index) {
+   paragraphs.removeElementAt(index);
+} // end-method
 
 // ==========================================================================
 
