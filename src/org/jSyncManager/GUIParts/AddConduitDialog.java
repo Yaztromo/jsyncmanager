@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
+// $Id: AddConduitDialog.java,v 1.4 2002/11/03 11:48:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.GUIParts;
@@ -19,8 +19,8 @@ import java.util.ListResourceBundle;
 
 /** This class is a simple dialog used for accepting user input for user-installed Conduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:32 $.
+  * @version $Revision: 1.4 $
   */
 
 public class AddConduitDialog extends Dialog implements ActionListener, WindowListener {

@@ -6,15 +6,15 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: JSyncManResources.java,v 1.4 2002/11/10 18:19:06 yaztromo Exp $
+// $Id: JSyncManResources.java,v 1.5 2002/11/10 22:50:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Resources;
 
 /** The default (English) language resources file for the jSyncManager.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 18:19:06 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
+  * @version $Revision: 1.5 $
   */
 
 public class JSyncManResources extends java.util.ListResourceBundle {
@@ -174,10 +174,15 @@ public class JSyncManResources extends java.util.ListResourceBundle {
 		{"dbLoader_Restore", "Please Select the Database Set to Restore:"}, 
 		{"dbLoader_Expand", "Please Select the Database Set to Expand:"}, 
 		{"dblist_Title", "Database Set Selection"}, 
+      // Newly added resources go below this line.
       {"comselect.transpropfoferr", "Transport Properties File Not Found!"},
       {"comselect.transpropfoftitle", "Transport Selection Dialog Error"},
       {"comselect.notransports", "Transport Properties file was found, but it contains no data."},
       {"comselect.notransportsfound", "We were unable to find any of the transports listed in the transport properties file."},
+      {"detailederror.description", "Description:"},
+      {"detailederror.error", "Error:"},
+      {"detailederror.showdetails", "Details >"},
+      {"detairederror.hidedetails", "< Details"},
 	};
 
 /** Returns the contents of this ListBundleResources class.
