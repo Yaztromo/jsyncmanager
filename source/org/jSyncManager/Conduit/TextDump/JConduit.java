@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.6 2002/12/18 14:25:42 dingodave Exp $
+// $Id: JConduit.java,v 1.7 2002/12/20 06:33:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import javax.swing.border.*;
 /** This jConduit simply dumps the contents of the standard Palm application
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: dingodave $.
-  * @version $Revision: 1.6 $
+  * @author Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.7 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -73,13 +73,14 @@ public class JConduit extends AbstractConduit {
    protected transient FileWriter csvfos = null;
    protected transient PrintWriter csvdos = null;
    protected transient FileWriter xmlfos = null;
-   protected transient PrintWriter xmldos = null;
+   protected transient XMLWriter xmldos = null;
    protected transient FileWriter hexfos = null;
    protected transient PrintWriter hexdos = null;
    public static final String DUMP_DIRNAME = "TextDump";
   	protected static String[] databases={"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"};
     
    private transient boolean xmlheader = true;
+   private transient boolean xmltrailer = false;
 // ==========================================================================
 
 /**
@@ -134,7 +135,10 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
          }
          
 			for(int i=0;i<count;i++) {
-            dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
+                dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
+                if (i == count-1) {
+                    xmltrailer = true;
+                }
 
 				switch(pos) {
 					case 0: AddressRecord addrRec=new AddressRecord(dlpRec);
@@ -157,6 +161,7 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 							  break;
 					default:break;
 				}
+//                xmlheader = false;
 			}
          
          closeStreams();
@@ -321,15 +326,24 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
 
    try {
       if (toXML_CB.isSelected()) {
-         xmldos.println(new String(record.getXML(xmlheader)));
-         if (xmlheader) {
-             xmlheader = false;
-         }
+         xmldos.setRecord(record);
+//        if (xmlheader) {
+//            xmldos.write(record.getXMLHeader());
+//        }
+         xmldos.write(record.getXML());
+//         if (xmltrailer) {
+//             xmldos.write(record.getXMLTrailer());
+//         }
       } /* endif */
    } /* endtry */
    catch (Throwable e) {
-      xmldos.println(e.toString()+"\n");
-      e.printStackTrace(xmldos);
+       try {
+           xmldos.write(e.toString()+"\n");
+       }
+       catch (IOException exc) {
+           // do nothing
+       }
+      e.printStackTrace(new java.io.PrintWriter(xmldos));
    } /* endcatch */
 
    try {
@@ -361,7 +375,7 @@ protected void openStreams(String rootName) throws IOException {
 
    if (toXML_CB.isSelected()) {
       xmlfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".XML");
-      xmldos=new PrintWriter(xmlfos);
+      xmldos=new XMLWriter(xmlfos);
    } /* endif */
 
    if (toHex_CB.isSelected()) {
@@ -372,41 +386,54 @@ protected void openStreams(String rootName) throws IOException {
 
 // --------------------------------------------------------------------------
 
-protected void closeStreams() throws IOException {
+protected void openStreams(OutputStreamWriter out) throws FileNotFoundException {
    if (toHRF_CB.isSelected()) {
-      hrfdos.flush();
-      hrfdos.close();
-      hrffos.flush();
-      hrffos.close();
-      hrfdos=null;
-      hrffos=null;
+      hrfdos=new PrintWriter(out);
    } /* endif */
 
    if (toCSV_CB.isSelected()) {
-      csvdos.flush();
-      csvdos.close();
-      csvfos.flush();
-      csvfos.close();
-      csvdos=null;
-      csvfos=null;
+      csvdos=new PrintWriter(out);
    } /* endif */
 
    if (toXML_CB.isSelected()) {
-      xmldos.flush();
+      xmldos=new XMLWriter(out);
+   } /* endif */
+
+   if (toHex_CB.isSelected()) {
+      hexdos=new PrintWriter(out);
+   } /* endif */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void closeStreams() throws IOException {
+   if (toHRF_CB.isSelected()) {
+      hrfdos.close();
+//      hrffos.close();
+      hrfdos=null;
+//      hrffos=null;
+   } /* endif */
+
+   if (toCSV_CB.isSelected()) {
+      csvdos.close();
+//      csvfos.close();
+      csvdos=null;
+//      csvfos=null;
+   } /* endif */
+
+   if (toXML_CB.isSelected()) {
       xmldos.close();
-      xmlfos.flush();
-      xmlfos.close();
+//      xmlfos.close();
       xmldos=null;
-      xmlfos=null;
+//      xmlfos=null;
    } /* endif */
 
    if (toHex_CB.isSelected()) {
       hexdos.flush();
       hexdos.close();
-      hexfos.flush();
-      hexfos.close();
+//      hexfos.close();
       hexdos=null;
-      hexfos=null;
+//      hexfos=null;
    } /* endif */
 } // end-method
 
