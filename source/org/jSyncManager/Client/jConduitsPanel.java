@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.9 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.10 2003/05/29 05:32:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -34,160 +34,256 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.event.*;
 
 import org.jSyncManager.API.Conduit.AbstractConduit;
+import org.jSyncManager.Client.GUIParts.*;
+
+// ==========================================================================
 
 /** The jConduits Panel.
  * This class handles the jConduits panel.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:32:32 $.
+ * @version $Revision: 1.10 $
  */
-
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener {
+   //  protected JTable jConduitJTable;
+   protected JList jConduitList;
+   protected HashMap isJConduitActive;
+   protected ArrayList jConduitNames;
+   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+   private SettingsDialog parent;
+   protected JButton install;
+   protected JButton remove;
+   protected DefaultListModel listModel;
+   protected JConduitInstallDialog instDlg = null;
+
+// ==========================================================================
     
-    //  protected JTable jConduitJTable;
-    protected JList jConduitList;
-    protected HashMap isJConduitActive;
-    protected ArrayList jConduitNames;
-    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
-    private SettingsDialog parent;
-    protected JButton install;
-    protected JButton remove;
-    protected DefaultListModel listModel;
+public jConduitsPanel(RegistrationData preferences, SettingsDialog parent) {
+   super(preferences);
+        
+   this.parent=parent;
+   isJConduitActive = new HashMap();
+   jConduitNames = new ArrayList();
+        
+   Vector c=preferences.getConduits();
+   for (int i=0;i<c.size();i++) {
+      if (c.elementAt(i)!=null) {
+         PluginSettings ps=createPluginSettings((AbstractConduit)c.elementAt(i));
+         ps.setAssociation((AbstractConduit)c.elementAt(i));
+         if (ps!=null) addPluginSettings(ps);
+      } /* endif */
+   } /* endfor */
+        
+   if (listModel.getSize()>0) {
+      jConduitList.setSelectedIndex(0);
+      jConduitList.ensureIndexIsVisible(0);
+   } /* endif */
+        
+} // end-constructor
+
+// ==========================================================================
     
-    public jConduitsPanel(RegistrationData preferences, SettingsDialog parent) {
-        super(preferences);
-        
-        this.parent=parent;
-        isJConduitActive = new HashMap();
-        jConduitNames = new ArrayList();
-        
-        Vector c=preferences.getConduits();
-        for (int i=0;i<c.size();i++) {
-            if (c.elementAt(i)!=null) {
-                PluginSettings ps=createPluginSettings((AbstractConduit)c.elementAt(i));
-                ps.setAssociation((AbstractConduit)c.elementAt(i));
-                if (ps!=null) addPluginSettings(ps);
-            } /* endif */
-        } /* endfor */
-        
-        if (listModel.getSize()>0) {
-            jConduitList.setSelectedIndex(0);
-            jConduitList.ensureIndexIsVisible(0);
-        } /* endif */
-        
-    } // end-constructor
+protected Object getSelectedPlugin() {
+   return jConduitList.getSelectedValue();
+} // end-method
+
+// --------------------------------------------------------------------------
     
-    protected Object getSelectedPlugin() {
-        return jConduitList.getSelectedValue();
-    }
+protected void addPluginSettings(PluginSettings settings) {
+   String name = settings.getName();
+   this.pluginSettingsHashMap.put(name, settings);
+   this.jConduitNames.add(name);
+   this.isJConduitActive.put(name, new Boolean(true));
+   //this.jConduitList.setListData(this.jConduitNames.toArray());
+   listModel.addElement(name);
+} // end-method
+
+// --------------------------------------------------------------------------
     
-    protected void addPluginSettings(PluginSettings settings) {
-        String name = settings.getName();
-        this.pluginSettingsHashMap.put(name, settings);
-        this.jConduitNames.add(name);
-        this.isJConduitActive.put(name, new Boolean(true));
-        //this.jConduitList.setListData(this.jConduitNames.toArray());
-        listModel.addElement(name);
-    }
+protected JPanel buildPluginSelectionPanel() {
+   if (listModel==null) listModel=new DefaultListModel();
+   jConduitList = new JList(listModel);
+   jConduitList.addListSelectionListener(this);
+   jConduitList.setOpaque(false);
+   jConduitList.setVisibleRowCount(4);
+   jConduitList.setSelectionBackground(Color.black);
+   jConduitList.setSelectionForeground(Color.white);
+   jConduitList.setBackground(null);
+   JScrollPane scrollPane = new JScrollPane(jConduitList);
+   scrollPane.setBorder(BorderFactory.createLineBorder(java.awt.Color.orange));
+        
+   install = new JButton(rb.getString("install"));
+   remove = new JButton(rb.getString("remove"));
+        
+   install.addActionListener(this);
+   remove.addActionListener(this);
+        
+   install.setAlignmentX(JPanel.RIGHT_ALIGNMENT);
+   remove.setAlignmentX(JPanel.RIGHT_ALIGNMENT);
+   install.setAlignmentY(JPanel.TOP_ALIGNMENT);
+   remove.setAlignmentY(JPanel.TOP_ALIGNMENT);
+   scrollPane.setAlignmentX(JPanel.LEFT_ALIGNMENT);
+   scrollPane.setAlignmentY(JPanel.TOP_ALIGNMENT);
+        
+   JPanel panel = new JPanel();
+        
+   panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
+        
+   panel.add(scrollPane);
+   panel.add(Box.createHorizontalStrut(10));
+   panel.add(Box.createHorizontalGlue());
+   panel.add(install);
+   panel.add(Box.createHorizontalStrut(5));
+   panel.add(remove);
+   panel.setBorder(BorderFactory.createEmptyBorder(10,10,10,9));
+   panel.setBackground(java.awt.Color.white);
+        
+   return panel;
+} // end-method
+
+// --------------------------------------------------------------------------
     
-    protected JPanel buildPluginSelectionPanel() {
-        if (listModel==null) listModel=new DefaultListModel();
-        jConduitList = new JList(listModel);
-        jConduitList.addListSelectionListener(this);
-        jConduitList.setOpaque(false);
-        jConduitList.setVisibleRowCount(4);
-        jConduitList.setSelectionBackground(Color.black);
-        jConduitList.setSelectionForeground(Color.white);
-        jConduitList.setBackground(null);
-        JScrollPane scrollPane = new JScrollPane(jConduitList);
-        scrollPane.setBorder(BorderFactory.createLineBorder(java.awt.Color.orange));
-        
-        install = new JButton(rb.getString("install"));
-        remove = new JButton(rb.getString("remove"));
-        
-        install.addActionListener(this);
-        remove.addActionListener(this);
-        
-        install.setAlignmentX(JPanel.RIGHT_ALIGNMENT);
-        remove.setAlignmentX(JPanel.RIGHT_ALIGNMENT);
-        install.setAlignmentY(JPanel.TOP_ALIGNMENT);
-        remove.setAlignmentY(JPanel.TOP_ALIGNMENT);
-        scrollPane.setAlignmentX(JPanel.LEFT_ALIGNMENT);
-        scrollPane.setAlignmentY(JPanel.TOP_ALIGNMENT);
-        
-        JPanel panel = new JPanel();
-        
-        panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
-        
-        panel.add(scrollPane);
-        panel.add(Box.createHorizontalStrut(10));
-        panel.add(Box.createHorizontalGlue());
-        panel.add(install);
-        panel.add(Box.createHorizontalStrut(5));
-        panel.add(remove);
-        panel.setBorder(BorderFactory.createEmptyBorder(10,10,10,9));
-        panel.setBackground(java.awt.Color.white);
-        
-        return panel;
-    }
+public void valueChanged(javax.swing.event.ListSelectionEvent e) {
+   if (jConduitList.getSelectedValue()==null) return;
+   String name = jConduitList.getSelectedValue().toString();
+   this.showSelectedPluginSettings(name);
+} // end-method
+
+// --------------------------------------------------------------------------
     
-    public void valueChanged(javax.swing.event.ListSelectionEvent e) {
-        if (jConduitList.getSelectedValue()==null) return;
-        String name = jConduitList.getSelectedValue().toString();
-        this.showSelectedPluginSettings(name);
-    }
-    
-    public void handleActionEvent(ActionEvent ae) {
-        if ((JButton)ae.getSource()==install) {
-            // Install button was pressed here
-            return;
-        } /* endif */
+public void handleActionEvent(ActionEvent ae) {
+   if (ae.getSource()==install) {
+      // Install button was pressed here
+      showInstConduitDlg();
+      return;
+   } /* endif */
         
-        if ((JButton)ae.getSource()==remove) {
-            // Remove button was pressed here
-            String jConduitName=(String)getSelectedPlugin();
-            AbstractConduit c=(AbstractConduit)((PluginSettings)pluginSettingsHashMap.get(jConduitName)).getAssociation();
+   if (ae.getSource()==remove) {
+      // Remove button was pressed here
+      String jConduitName=(String)getSelectedPlugin();
+      AbstractConduit c=(AbstractConduit)((PluginSettings)pluginSettingsHashMap.get(jConduitName)).getAssociation();
             
-            // Remove it from the JList
-            //((DefaultListModel)jConduitList.getModel()).removeElement(jConduitName);
-            listModel.removeElement(jConduitName);
+      // Remove it from the JList
+      //((DefaultListModel)jConduitList.getModel()).removeElement(jConduitName);
+      listModel.removeElement(jConduitName);
             
-            // Remove it from the HashMap
-            pluginSettingsHashMap.remove(jConduitName);
+      // Remove it from the HashMap
+      pluginSettingsHashMap.remove(jConduitName);
             
-            // Remove it from the preferences object
-            preferences.removeConduit(c);
+      // Remove it from the preferences object
+      preferences.removeConduit(c);
             
-            // Select the first item in the list
-            if (listModel.getSize()>0) {
-                jConduitList.setSelectedIndex(0);
-                jConduitList.ensureIndexIsVisible(0);
-            } else {
-               // The list in now empty.  Display a blank Panel.
-               pluginSettingsPanel.removeAll();
-               pluginDescription.setText("");
-               this.paintComponents(this.getGraphics());
-            } /* endif */
-            return;
-        } /* endif */
-    } // end-method
+      // Select the first item in the list
+      if (listModel.getSize()>0) {
+         jConduitList.setSelectedIndex(0);
+         jConduitList.ensureIndexIsVisible(0);
+      } else {
+         // The list in now empty.  Display a blank Panel.
+         pluginSettingsPanel.removeAll();
+         pluginDescription.setText("");
+         this.paintComponents(this.getGraphics());
+      } /* endif */
+      return;
+   } /* endif */
+
+   if (instDlg!=null) {
+      if (ae.getSource()==instDlg.okButton || ae.getSource()==instDlg.entryField) {
+         instDlg.setVisible(false);
+         if (instDlg.entryField.getText()!=null &&
+            instDlg.entryField.getText()!="") installConduit(instDlg.entryField.getText());
+         instDlg.entryField.setText("");
+         return;
+      } /* endif */
+      if (ae.getSource()==instDlg.cancelButton) {
+         instDlg.entryField.setText("");
+         instDlg.setVisible(false);
+      } /* endif */
+   } /* endif */
+} // end-method
     
-    protected PluginSettings createPluginSettings(AbstractConduit conduit) {
-        if (conduit==null) return null;
-        PluginSettings ret = new PluginSettings();
+// --------------------------------------------------------------------------
+    
+protected PluginSettings createPluginSettings(AbstractConduit conduit) {
+   if (conduit==null) return null;
+   PluginSettings ret = new PluginSettings();
         
-        try {
-            ret.setFieldsJPanel(conduit.getConfigurationPanel());
-            ret.setName(conduit.getConduitName());
-            ret.setDescription(conduit.getConduitDescription());
-        } /* endtry */
-        catch (Throwable t) {
-            t.printStackTrace(System.err);
-            return null;
-        } /* endcatch */
-        return ret;
-    } // end-method
+   try {
+      ret.setFieldsJPanel(conduit.getConfigurationPanel());
+      ret.setName(conduit.getConduitName());
+      ret.setDescription(conduit.getConduitDescription());
+   } /* endtry */
+   catch (Throwable t) {
+      t.printStackTrace(System.err);
+      return null;
+   } /* endcatch */
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Called when the user presses the "Install" button to add a new jConduit.
+  */
+private void showInstConduitDlg() {
+   if (instDlg==null) instDlg = new JConduitInstallDialog(parent);
+   instDlg.okButton.addActionListener(this);
+   instDlg.cancelButton.addActionListener(this);
+   instDlg.entryField.addActionListener(this);
+   instDlg.setVisible(true);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private void installConduit(String s) {
+   AbstractConduit conduit;
+   DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(rb.getString("error.conduitinstaller.title"));
+   try {
+      Class cls = Class.forName("org.jSyncManager.Conduit." +s+"."+s);
+      conduit = (AbstractConduit)cls.newInstance();
+   } catch(Throwable t) {
+      // Handle Conduit Not Found error here
+      demd.setErrorText(rb.getString("error.conduitinstaller.notfound.error"));
+      demd.setDescriptionText(rb.getString("error.conduitinstaller.notfound.desc"));
+      demd.setDetailsText(t);
+      demd.setVisible(true);
+      return;
+   } // end-try
+   
+   if(!(conduit instanceof AbstractConduit)) {
+      // Error!
+      // Not a Conduit error.
+      demd.setErrorText(rb.getString("error.conduitinstaller.notaconduit.error"));
+      demd.setDescriptionText(rb.getString("error.conduitinstaller.notaconduit.desc"));
+      demd.setDetailsText(rb.getString("error.conduitinstaller.notaconduit.details"));
+      demd.setVisible(true);
+      return;
+   } /* endif */
+
+   // Make sure this jConduit isn't already installed.
+   try {
+      preferences.getConduit(conduit.getConduitName());
+      // Conduit already installed error.
+      demd.setErrorText(rb.getString("error.conduitinstaller.alreadyinstalled.error"));
+      demd.setDescriptionText(rb.getString("error.conduitinstaller.alreadyinstalled.desc"));
+      demd.setDetailsText(rb.getString("error.conduitinstaller.alreadyinstalled.details"));
+      demd.setVisible(true);
+      return;
+   } /* endtry */
+   catch (Throwable t) {
+      // If we get here, it's because the jConduit was /not/ found, which is what we want.
+   } /* endcatch */
+
+   // Install the jConduit
+   preferences.registerConduit(conduit);
+
+   // Add the jConduit info to the panel
+   PluginSettings ps=createPluginSettings(conduit);
+   ps.setAssociation(conduit);
+   if (ps!=null) addPluginSettings(ps);
+
+   // Done!
+} // end-method
+
+// ==========================================================================
     
 } // end-class
-
 
