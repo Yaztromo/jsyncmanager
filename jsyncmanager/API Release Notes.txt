@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/16 00:06:38 $
+Date:  $Date: 2004/11/21 21:22:07 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -341,3 +341,4 @@ This release sees some major additions over alpha 03, including:
  
  - Added the USB device ID for the new Tungsten T5 to permit it to connect to the jSyncManager via USB.
  
+ - Added the "jsyncman.enable_rpc_snum" property to enable the RPC mechanism for serial number retrieval.  RPC serial number retrieval is now disabled by default due to its propensity to crash many handheld devices.

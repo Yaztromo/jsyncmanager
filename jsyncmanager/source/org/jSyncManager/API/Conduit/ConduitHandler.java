@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.23 2004/11/05 04:25:36 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.24 2004/11/14 19:34:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/05 04:25:36 $.
- * @version $Revision: 3.23 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 19:34:14 $.
+ * @version $Revision: 3.24 $
  */
 
 public final class ConduitHandler {
@@ -1292,7 +1292,7 @@ public void writeSortBlock(byte dbID, byte sortBlock[]) throws ConduitHandlerExc
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
-public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnectedException {
+public String getDeviceSerialNumber() throws ConduitHandlerException, NotConnectedException {
 
    // Check to see if the Queries database is available
    if (hasDatabase("Queries")) {
@@ -1304,19 +1304,19 @@ public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnec
       System.arraycopy(rec.getData(), 14, ret, 0, 12);
          
       return new String(ret);
-   } else {
+   } else if (System.getProperty("jsyncman.enable_rpc_snum")!=null && System.getProperty("jsyncman.enable_rpc_snum").toLowerCase().equals("true")) {
       // Try to get the serial number using RPC
       byte[] param0 = { (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x0C };
       byte[] param1 = { (byte)0x10, (byte)0x00, (byte)0x80, (byte)0x06 };
       byte[] param2 = { (byte)0x9F, (byte)0x6D, (byte)0x00, (byte)0x40,
                         (byte)0xB8, (byte)0x24, (byte)0x01, (byte)0x40,
                         (byte)0x0B, (byte)0x00, (byte)0x00, (byte)0x00 };
-   
+
       RPCPacket pkt = new RPCPacket((byte)0, (char)0xA026, 0, 0);
       pkt.addParameter((byte)0, param0);
       pkt.addParameter((byte)0, param1);
       pkt.addParameter((byte)1, param2);
-   
+
       try {
          RPCPacket ret=jHotSync.processRPC(pkt);
          // Parameter 2 has what we requested.
@@ -1325,6 +1325,7 @@ public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnec
          throw new ConduitHandlerException(e.toString(), e);
       } // end-catch
    } // end-if
+   return null;
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -3,7 +3,7 @@ The jSyncManager Core Application Set v3.2 ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/08 14:25:07 $
+Date:  $Date: 2004/11/12 15:45:14 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -303,6 +303,15 @@ Acceptable Values:	true/false
 Notes: 
 
 Set this property to "true" to prevent the Default jConduit from running at sync time. The Default jConduit provides backup services for handheld databases that don't normally synchronize with another jConduit, and which are flagged as requiring backup on the handheld. Disabling this can speed up data synchronization, however as the Default jConduit does incremental backups, and can automatically prompt you to restore the data if it detects something is missing, we suggest you leave this enabled.  The default setting is to always run the Default jConduit.
+
+
+Property:      jsyncman.enable_rpc_snum
+Acceptable Values:   true/false
+
+Notes:
+
+Set this property to "true" if you want to attempt to do serial number validation using the RPC retreival mechanism.  
+IMPORTANT WARNING:  RPC serial number retrieval can crash many handheld devices.  It is unnecessary for many modern PalmOS v5-based handhelds, and won't work at all for older PalmOS v1 and v2 based devices.  If you need to enable this feature, please be sure to test it against the handhelds you intend to use for synchronization before using it in a production environment.
 
 
 Property: 		jsyncman.home
