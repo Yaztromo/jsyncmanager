@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBCSV.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: ToDoListDBCSV.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -41,9 +41,12 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.JSCSVCell
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
+ * @deprecated This class has been moved to the org.jSyncManager.API.Conduit.Tools package.
+ * Please update your code to use this new package instead.
+ *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+ * @version $Revision: 3.0001 $
  */
 public class ToDoListDBCSV extends DLPRecordCSV {
     /** org.w3c.dom.Document document */

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: DLPRecordCSV.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,10 +38,12 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see DLPRecord
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/Document.html">org.w3c.dom.Document</A>
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
+ * @deprecated This class has been moved to the org.jSyncManager.API.Conduit.Tools package.
+ * Please update your code to use this new package instead.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+ * @version $Revision: 3.0001 $
  */
 public class DLPRecordCSV extends JSCSVDocument {
     private transient DLPRecord record = null;

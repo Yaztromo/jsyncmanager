@@ -20,15 +20,27 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 3.2 2004/04/12 02:57:07 dingodave Exp $
+// $Id: TextDump.java,v 3.3 2004/04/12 10:32:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
 
 import org.jSyncManager.API.Conduit.*;
 import org.jSyncManager.API.Protocol.*;
-import org.jSyncManager.API.Protocol.Util.*;
-import org.jSyncManager.API.Protocol.Util.StdApps.*;
+import org.jSyncManager.API.Conduit.Tools.*;
+import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
+import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.DLPDatabase;
+import org.jSyncManager.API.Protocol.Util.DLPBlock;
+
+import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
+import org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord;
+import org.jSyncManager.API.Protocol.Util.StdApps.ExpenseRecord;
+import org.jSyncManager.API.Protocol.Util.StdApps.MemoRecord;
+import org.jSyncManager.API.Protocol.Util.StdApps.ToDoListRecord;
+import org.jSyncManager.API.Protocol.Util.StdApps.AddressAppBlock;
+import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
+
 import org.jSyncManager.API.Threads.Synchronizer;
 
 import java.io.*;
@@ -43,7 +55,7 @@ import java.util.Properties;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 3.2 $
+ * @version $Revision: 3.3 $
  */
 
 public final class TextDump extends AbstractConduit {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLElement.java,v 3.2 2003/12/21 16:46:51 dingodave Exp $
+// $Id: JSXMLElement.java,v 3.3 2004/04/12 03:50:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -33,9 +33,11 @@ import java.util.*;
 /** A single node of the JSXML XML Tree. This node
  * is used for all types of elements in the XML tree,
  * including CDATA.
+ * @deprecated This class has been moved to the org.jSyncManager.API.Conduit.Tools package.
+ * Please update your code to use this new package instead.
  * @author David BARTMESS &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/21 16:46:51 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/04/12 03:50:44 $.
+ * @version $Revision: 3.3 $
  */
 
 public class JSXMLElement extends org.jdom.Element {

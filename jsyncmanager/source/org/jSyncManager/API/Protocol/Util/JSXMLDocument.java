@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: JSXMLDocument.java,v 3.2 2003/12/21 16:46:51 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,10 +36,12 @@ import org.jdom.*;
  *
  * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
+ * @deprecated This class has been moved to the org.jSyncManager.API.Conduit.Tools package.
+ * Please update your code to use this new package instead.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
- * @version $Revision: 3.0001 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/21 16:46:51 $.
+ * @version $Revision: 3.2 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {

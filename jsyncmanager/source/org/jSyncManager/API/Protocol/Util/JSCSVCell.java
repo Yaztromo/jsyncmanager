@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: JSCSVCell.java,v 3.2 2004/07/06 18:43:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,9 +37,11 @@ import java.util.GregorianCalendar;
  * &nbsp;&nbsp;the value will be the concatenation of the encoded string values
  * for all the data items.
  * All binary values will be encoded using the "0x<hex>;" XML-compatible encoding.
+ * @deprecated This class has been moved to the org.jSyncManager.API.Conduit.Tools package.
+ * Please update your code to use this new package instead.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
- * @version $Revision: 3.0001 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/06 18:43:14 $.
+ * @version $Revision: 3.2 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {
