@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.13 2003/08/04 00:13:49 dingodave Exp $
+// $Id: Email.java,v 1.14 2003/08/04 00:33:12 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -46,7 +46,7 @@ import javax.mail.internet.*;
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
  * <br> Last modified by: $Author: dingodave $.
- * @version $Revision: 1.13 $
+ * @version $Revision: 1.14 $
  */
 
 public class Email extends AbstractConduit {
@@ -67,6 +67,8 @@ public class Email extends AbstractConduit {
    protected transient byte sent = -1; // sent category id
 
    private static final long serialVersionUID = 5668195204890920577L;
+
+   private transient ConduitHandler handler = null;
     
 // ==========================================================================
 
@@ -305,6 +307,8 @@ public class Email extends AbstractConduit {
       catch (Exception e) {
          // Ignore.
       } /* endcatch */
+
+      setHandler(null);
    } // end-method
 
 // --------------------------------------------------------------------------
@@ -594,6 +598,24 @@ public class Email extends AbstractConduit {
      */
    public void setMap(java.util.HashMap map) {
       this.map = map;
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Getter for property handler.
+     * @return Value of property handler.
+     */
+   public org.jSyncManager.API.Conduit.ConduitHandler getHandler() {
+      return handler;
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Setter for property handler.
+     * @param handler New value of property handler.
+     */
+   public void setHandler(org.jSyncManager.API.Conduit.ConduitHandler handler) {
+      this.handler = handler;
    } // end-method
     
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Installer.java,v 1.9 2003/07/15 21:35:34 yaztromo Exp $
+// $Id: Installer.java,v 1.10 2003/07/31 05:45:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
@@ -46,8 +46,8 @@ import javax.swing.filechooser.FileFilter;
  * This jConduit allows the user to install PRC and PDB files from
  * either a local or network filesystem, or via a specified URL.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:35:34 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/31 05:45:06 $.
+ * @version $Revision: 1.10 $
  */
 
 public class Installer extends AbstractInstaller implements ActionListener {
@@ -97,7 +97,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
          dbList.addElement(dlpdatabase);
          dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
       } catch(DatabaseFormatException databaseformatexception) {
-         getHandler().postToLog(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
+         System.err.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
       }
    } // end-method
     
@@ -109,7 +109,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
          dbList.addElement(dlpdatabase);
          dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
       } catch(DatabaseFormatException databaseformatexception) {
-         getHandler().postToLog(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
+         System.err.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
       }
    } // end-method
     
