@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTextRecord.java,v 1.6 2005/01/02 10:08:37 yaztromo Exp $
+// $Id: PluckerTextRecord.java,v 1.7 2005/01/10 20:29:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/10 20:29:27 $.
+  * @version $Revision: 1.7 $
   */
 
 public class PluckerTextRecord extends PluckerAbstractDataRecord {
@@ -241,6 +241,19 @@ public void removeParagraphByIndex(int index) {
   */
 public char getNumParagraphs() {
    return (char)paragraphs.size();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the total size of all paragraphs.
+  * This method will return a total of the getSize() methods of all contained ParagraphData elements.
+  * This is primarily useful to determine if the record requires splitting or not.
+  * @return the total size of all paragraphs.
+  */
+public int getTotalParagraphSize() {
+   int ret = 0;
+   for(int i=0;i<paragraphs.size();i++) ret+=((ParagraphData)paragraphs.elementAt(i)).getSize();
+   return ret;
 } // end-method
 
 // ==========================================================================

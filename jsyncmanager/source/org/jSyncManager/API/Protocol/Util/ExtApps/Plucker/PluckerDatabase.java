@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDatabase.java,v 1.5 2005/01/11 18:15:47 yaztromo Exp $
+// $Id: PluckerDatabase.java,v 1.6 2005/01/11 18:49:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -45,8 +45,8 @@ import org.w3c.dom.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/11 18:15:47 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/11 18:49:40 $.
+  * @version $Revision: 1.6 $
   */
 
 public class PluckerDatabase extends DLPDatabase {
@@ -57,6 +57,11 @@ public class PluckerDatabase extends DLPDatabase {
    private PluckerIndexRecord index = null;
    private int nextRecordIndex = 0;
    private int nextUniqueID = 0;
+   
+   private static final int NO_LIST = 0;
+   private static final int UNORDERED_LIST = 1;
+   private static final int ORDERED_LIST = 2;
+   private static final int DETAILED_LIST = 3;
 
 // ==========================================================================
 
@@ -380,42 +385,58 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
 
    parseXHTMLData(home, homeRoot, nextRecordIndex, nextUniqueID, depth);
 
-   //System.out.println(extBookmarks.toString());
-
 } // end-method
 
 // --------------------------------------------------------------------------
 
 protected void parseXHTMLData(URL home, PluckerTextRecord homeRoot, int index, int id, int depth) throws Exception {
-   int paragraphNum = 0;
-   
    // Parse the HTML and init the data records.
    DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
    dbf.setValidating(false);
    Document doc = dbf.newDocumentBuilder().parse(home.openStream());
+   parseDOMDocument(doc, home, homeRoot, index, id, depth);
+} // end-method
 
-/*
-   // Get the document title
-   NodeList titleNodes = doc.getElementsByTagName("TITLE");
-   if (titleNodes.item(0).getNodeValue()!=null) {
-      title.setTitle(titleNodes.item(0).getNodeValue());
-   } else {
-      title.setTitle("Document");
-   } // end-if
+// --------------------------------------------------------------------------
+
+protected void parseHTMLData(URL home, PluckerTextRecord homeRoot, int index, int id, int depth) throws Exception {
+
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void parseDOMDocument(Document doc, URL home, PluckerTextRecord homeRoot, int index, int id, int depth) throws Exception {
+   int paragraphNum = 0;
    
-   metadata.addSubRecord(title);
-*/
-
    // Get the body and start parsing
    NodeList body = doc.getElementsByTagName("BODY");
+   if (body==null || body.getLength()==0) body=doc.getElementsByTagName("body");
+   if (body==null || body.getLength()==0) throw new Exception("Unable to find the body of the document!  Aborting...");
+   
    NodeList bodyContents = body.item(0).getChildNodes();
+   
+   PluckerTextRecord nextTextRec = homeRoot;
    
    for(int i=0;i<bodyContents.getLength();i++) {
       Node n = bodyContents.item(i);
       n.normalize();
       ParagraphData pd = new ParagraphData();
-      homeRoot.addParagraph(pd);
-      handleNode(n, pd, index, id, depth, paragraphNum++, home);
+      nextTextRec.addParagraph(pd);
+      handleNode(n, pd, index, id, depth, paragraphNum++, home, 0, 0);
+      
+      if (nextTextRec.getTotalParagraphSize() > 32*1024) {
+         // That last record took us over the limit.  Mark the current record as continued and start
+         // a new record.
+         
+         nextTextRec.removeParagraph(pd);
+         nextTextRec.setFlag(PluckerAbstractDataRecord.RECORD_CONTINUED_FLAG);
+
+         nextTextRec = new PluckerTextRecord(this.index);
+         nextTextRec.setIndex((char)nextRecordIndex++);
+         nextTextRec.setUniqueID((char)nextUniqueID++);
+         addElement(nextTextRec);
+         nextTextRec.addParagraph(pd);
+      } // end-if
    } // end-for
 } // end-method
 
@@ -486,6 +507,13 @@ protected void handleH6(Node n, ParagraphData pd) {
 
 // --------------------------------------------------------------------------
 
+protected void handleB(Node n, ParagraphData pd) {
+   SetFontFunction ret = new SetFontFunction(SetFontFunction.BOLD_TEXT);
+   pd.addFunction(ret);
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void handleTT(Node n, ParagraphData pd) {
    SetFontFunction ret = new SetFontFunction(SetFontFunction.FIXED_WIDTH_TEXT);
    pd.addFunction(ret);
@@ -538,6 +566,11 @@ protected void handleA(Node n, ParagraphData pd, int index, int id, int depth, i
    Node hrefNode;
    hrefNode = attribs.getNamedItem("HREF");
    if(hrefNode == null) hrefNode = attribs.getNamedItem("href");
+   if(hrefNode == null) {
+      // There is no HREF, this must just be a named anchor.
+      // FIXME -- we need to flag this position somehow so instances of the anchor links can find this point.
+      return;
+   } // end-if
 
    String addrStr = hrefNode.getNodeValue();
    URL addr;
@@ -680,91 +713,104 @@ protected void handleTD(Node n, ParagraphData pd) {
 
 // --------------------------------------------------------------------------
 
-protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url) throws Exception {
+protected void handleLI(Node n, ParagraphData pd, int listType, int orderedListNextOrdinal) {
+   String s = "";
+
+   if (listType == UNORDERED_LIST) s = "*";
+   else if (listType == ORDERED_LIST) s = " "+Integer.toString(orderedListNextOrdinal)+". ";
+   else s = " ";
+   
+   pd.addFunction(new TextString(s));
+} // end-method
+
+// --------------------------------------------------------------------------
+
+protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url, int listType, int orderedListNextOrdinal) throws Exception {
    if (n.getNodeName().toUpperCase().equals("H1")) { 
       handleH1(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("H2")) { 
       handleH2(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("H3")) { 
       handleH3(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("H4")) { 
       handleH4(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("H5")) { 
       handleH5(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("H6")) { 
       handleH6(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("TT") || n.getNodeName().toUpperCase().equals("CODE") || n.getNodeName().toUpperCase().equals("PRE")) { 
       handleTT(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("SMALL")) { 
       handleS(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("SUP")) { 
       handleSup(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("SUB")) { 
       handleSub(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleRegular(n, pd);
       return;
    } // end-if
 
    if (n.getNodeName().toUpperCase().equals("A")) {
       handleA(n, pd, index, id, depth, paragraphNum, url);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       handleEndLink(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("IMG")) {
       handleImg(n, pd, url);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       return;
    } // end-if
 
    if (n.getNodeName().toUpperCase().equals("HR")) {
+      handleBR(n, pd);
       handleHR(n, pd);
       return;
    } // end-if
@@ -774,58 +820,119 @@ protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth
       return;
    } // end-if
    
-   if (n.getNodeName().toUpperCase().equals("I")) {
+   if (n.getNodeName().toUpperCase().equals("I") ||
+       n.getNodeName().toUpperCase().equals("EM") || 
+       n.getNodeName().toUpperCase().equals("CITE") || 
+       n.getNodeName().toUpperCase().equals("SPAN")) {
+       
       handleI(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       pd.addFunction(new EndItalicsFunction());
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("B") || n.getNodeName().toUpperCase().equals("STRONG")) {
+      handleB(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
+      handleRegular(n, pd);
+      return;
+   } // end-if
+
+   if (n.getNodeName().toUpperCase().equals("DT")) {
+      handleBR(n, pd);
+      handleB(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
+      handleRegular(n, pd);
       return;
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("U")) {
       handleU(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       pd.addFunction(new EndUnderlineFunction());
       return;
    } // end-if
 
    if (n.getNodeName().toUpperCase().equals("S") || n.getNodeName().toUpperCase().equals("STRIKE")) {
       handleS(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       pd.addFunction(new EndStrikethroughFunction());
       return;
    } // end-if
 
    if (n.getNodeName().toUpperCase().equals("TABLE")) {
       handleTable(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       return;
    } // end-if
 
    if (n.getNodeName().toUpperCase().equals("TR")) {
       handleTR(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       return;
    } // end-if
 
    if (n.getNodeName().toUpperCase().equals("TD")) {
       handleTD(n, pd);
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       return;
    } // end-if
 
-   if (n.getNodeName().toUpperCase().equals("P")) {
-      handleSubNode(n, pd, index, id, depth, paragraphNum, url);
+   if (n.getNodeName().toUpperCase().equals("P") || n.getNodeName().toUpperCase().equals("DIV") || n.getNodeName().toUpperCase().equals("DD")) {
+      handleBR(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
       return;
    } // end-if
 
-   if (n.getNodeName().equals("#text")) handleText(n, pd);
+   if (n.getNodeName().toUpperCase().equals("ABBR") || n.getNodeName().toUpperCase().equals("ACRONYM")) {
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
+      return;
+   } // end-if
+
+   if (n.getNodeName().equals("#text")) {
+      handleText(n, pd);
+      return;
+   } // end-if
+   
+   if (n.getNodeName().toUpperCase().equals("#COMMENT")) {
+      // Skip this tag type -- no need to retain comments.
+      return;
+   } // end-method
+   
+   if (n.getNodeName().toUpperCase().equals("UL")) {
+      handleBR(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, UNORDERED_LIST, orderedListNextOrdinal);
+      return;
+   } // end-method
+
+   if (n.getNodeName().toUpperCase().equals("OL")) {
+      handleBR(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, ORDERED_LIST, 1);
+      return;
+   } // end-method
+
+   if (n.getNodeName().toUpperCase().equals("DL")) {
+      handleBR(n, pd);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, DETAILED_LIST, orderedListNextOrdinal);
+      return;
+   } // end-method
+
+   if (n.getNodeName().toUpperCase().equals("LI")) {
+      handleBR(n, pd);
+      handleLI(n, pd, listType, orderedListNextOrdinal);
+      handleSubNode(n, pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal);
+      return;
+   } // end-method
+   
+   System.out.println("*** Skipping unknown tag type: "+n.getNodeName().toUpperCase());
+   
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void handleSubNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url) throws Exception {
+protected void handleSubNode(Node n, ParagraphData pd, int index, int id, int depth, int paragraphNum, URL url, int listType, int orderedListNextOrdinal) throws Exception {
    NodeList nl = n.getChildNodes();
-   for(int i=0;i<nl.getLength();i++) handleNode(nl.item(i), pd, index, id, depth, paragraphNum, url);
+   for(int i=0;i<nl.getLength();i++) handleNode(nl.item(i), pd, index, id, depth, paragraphNum, url, listType, orderedListNextOrdinal+1);
 } // end-method
 
 // ==========================================================================
