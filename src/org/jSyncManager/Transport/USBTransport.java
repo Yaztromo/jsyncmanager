@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: USBTransport.java,v 1.1 2002/11/12 21:32:05 dingodave Exp $
+// $Id: USBTransport.java,v 1.2 2002/11/13 03:39:29 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -29,8 +29,8 @@ import usb.remote.*;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/12 21:32:05 $.
- * @version $Revision: 1.1 $
+ * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/13 03:39:29 $.
+ * @version $Revision: 1.2 $
  */
 
 public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener, ActionListener
@@ -111,7 +111,6 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 		try
 		{
 			USBTransport usb = new USBTransport();
-			usb.showInfo();
 		}
 		catch (TransportException exc)
 		{
@@ -134,11 +133,13 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void close() throws TransportException
 	{
+		System.err.println("Closing USBTransport");
 		flush();
 		try
 		{
 			dis.close();
 			dos.close();
+			connected = false;
 		}
 		catch (java.io.IOException exc)
 		{
@@ -152,6 +153,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void flush() throws TransportException
 	{
+		System.err.println("Flushing USBTransport");
 		try
 		{
 			while (dis.available() > 0)
@@ -219,6 +221,12 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void initialize() throws TransportException
 	{
+		System.err.println("Beginning USBTransport.initialize()");
+		if (connected)
+		{
+			close();
+		}
+		
 		try
 		{
 			if ((host = HostFactory.getHost()) == null)
@@ -269,7 +277,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 			
 			if (dev == null)
 			{
-				throw(new TransportException(new IOException(resBundle.getString("transport.usb.portnotfound")), TransportException.TRANSPORT_NOT_INITIALIZED));
+				throw(new TransportException(new IOException(resBundle.getString("transport.usb.nosuchport")), TransportException.TRANSPORT_NOT_INITIALIZED));
 			}
 			else
 			{
@@ -289,12 +297,12 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 						dos = new DataOutputStream(end_tmp.getOutputStream());
 					}
 				}
-				
+
 				connected = true;
 				System.err.println("Socket and in/out-put streams created");
 			}
 		}
-		catch (java.io.IOException e)
+		catch (Exception e)
 		{
 			throw (new TransportException(e));
 		}
@@ -339,6 +347,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void open() throws TransportException
 	{
+		System.err.println("Opening USBTransport");
 		initialize();
 	}
 	
@@ -574,13 +583,29 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	}
 	
 	/** New device added.  */
-	public void deviceAdded(Device dev) throws IOException
+	public void deviceAdded(Device dev)
 	{
+		try
+		{
+			open();
+		}
+		catch (TransportException exc)
+		{
+			System.err.println(exc);
+		}
 	}
 	
 	/** Device removed. */
 	public void deviceRemoved(Device dev) throws IOException
 	{
+		try
+		{
+			close();
+		}
+		catch (TransportException exc)
+		{
+			System.err.println(exc);
+		}
 	}
 	
 	// --------------------------------------------------------------------------
