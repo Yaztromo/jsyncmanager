@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 1.8 2003/05/11 16:59:50 dingodave Exp $
+// $Id: ToDoListAppBlock.java,v 1.9 2003/05/13 00:00:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,21 +32,31 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 16:59:50 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 00:00:08 $.
+  * @version $Revision: 1.9 $
   */
-
 public class ToDoListAppBlock extends DLPBlock {
 	private CategoryInfo categories[];
 	private byte lastUniqueID;
 	private int dirtyAppInfo;
 	private byte sortOrder;
-	
-	public static final byte DUEDATE_PRIORITY = 0;
-	public static final byte PRIORITY_DUEDATE = 1;
-	public static final byte CATEGORY_PRIORITY = 2;
-	public static final byte CATEGORY_DUEDATE = 3;
 	private int numCategories = 0;
+
+   /** A value denoting that we should sort the databases records by due date and then priority.
+     */
+	public static final byte SORT_BY_DUEDATE_THEN_PRIORITY = 0;
+
+   /** A value denoting that we should sort the databases records by priority then due date.
+     */
+	public static final byte SORT_BY_PRIORITY_THEN_DUEDATE = 1;
+
+   /** A value denoting that we should sort the databases records by category and then priority.
+     */
+	public static final byte SORT_BY_CATEGORY_THEN_PRIORITY = 2;
+
+   /** A value denoting that we should sort the databases records by category and then due date.
+     */
+	public static final byte SORT_BY_CATEGORY_THEN_DUEDATE = 3;
 
 // ==========================================================================
 
@@ -58,9 +68,9 @@ public ToDoListAppBlock() {
 
 // --------------------------------------------------------------------------
 
-/** ToDoListAppBlock constructor with given DLPBlock.
- * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
- */
+/** Construct a new ToDoList app block object using the data from the specified DLPBlork object.
+  * @param block a DLPBlock object containing an app block from the ToDo List database.
+  */
 public ToDoListAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
@@ -70,9 +80,9 @@ public ToDoListAppBlock(DLPBlock block) {
 // ==========================================================================
 
 /** Find the category info block given the category ID.
- * @param i int Requested category ID.
- * @return int Index of requested category.
- */
+  * @param i the requested category ID.
+  * @return the index of requested category.
+  */
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
@@ -122,9 +132,9 @@ protected void generateData() {
 // --------------------------------------------------------------------------
 
 /** Get the category info block given the category index.
- * @param i int index to the desired category info.
- * @return CategoryInfo
- */
+  * @param i the index to the desired category info.
+  * @return the requested category info object.
+  */
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
@@ -136,17 +146,17 @@ public CategoryInfo getCategoryInfo(int i) {
 // --------------------------------------------------------------------------
 
 /** Get the designator for Whether the app info has changed and needs to be refreshed.
- * @return char Dirty App info indicator.
- */
+  * @return the Dirty App info indicator.
+  */
 public int getDirtyAppInfo() {
 	return dirtyAppInfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Get the last unique ID.
- * @return byte Last unique ID.
- */
+/** Get the last unique record ID.
+  * @return byte Last unique record ID.
+  */
 public byte getLastUniqueID() {
 	return lastUniqueID;
 } // end-method
@@ -154,8 +164,8 @@ public byte getLastUniqueID() {
 // --------------------------------------------------------------------------
 
 /** Return the number of categories.
- * @return int
- */
+  * @return the number of categories.
+  */
 public int getNumCategories() {
 	return numCategories;
 } // end-method
@@ -163,8 +173,8 @@ public int getNumCategories() {
 // --------------------------------------------------------------------------
 
 /** Get the sort order for the data records.
- * @return byte Sort order.
- */
+  * @return the sort order for the data records.
+  */
 public byte getSortOrder() {
 	return sortOrder;
 } // end-method
@@ -172,7 +182,7 @@ public byte getSortOrder() {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
- */
+  */
 protected void parseFields() {
 	int i1 = 0;
 
@@ -199,17 +209,18 @@ protected void parseFields() {
 // --------------------------------------------------------------------------
 
 /** Set the category info block, given the index.
- * @param i int Index of the category info slot.
- */
+  * @param categoryinfo the CategoryInfo object to store.
+  * @param i the index to store the CategoryInfo object to.
+  */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Set the designator for Whether the app info has changed and needs to be refreshed.
- * @param char Dirty App info indicator.
- */
+/** Set the designator for whether the app info has changed and needs to be refreshed.
+  * @param the new value for the dirtyAppInfo field.
+  */
 public void setDirtyAppInfo(int i) {
 	dirtyAppInfo = i;
 } // end-method
@@ -217,8 +228,8 @@ public void setDirtyAppInfo(int i) {
 // --------------------------------------------------------------------------
 
 /** Set the number of categories.
- * @param newValue int
- */
+  * @param newValue the number of categories.
+  */
 private void setNumCategories(int newValue) {
 	this.numCategories = newValue;
 } // end-method
@@ -226,10 +237,10 @@ private void setNumCategories(int newValue) {
 // --------------------------------------------------------------------------
 
 /** Set the sort order of this application block.
- * @param byte0 byte representation of the sort order.
- */
-public void setSortOrder(byte byte0) {
-	sortOrder = byte0;
+  * @param so the sort order of this application block.
+  */
+public void setSortOrder(byte so) {
+	sortOrder = so;
 } // end-method
 
 // ==========================================================================

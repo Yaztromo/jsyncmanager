@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadRecord.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: NotepadRecord.java,v 1.5 2003/05/11 16:42:54 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -38,7 +38,7 @@ import java.awt.image.*;
   * Notepad records are RLE compressed bitmapped images.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by$.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
 
 public class NotepadRecord extends DLPRecord {
@@ -55,9 +55,19 @@ public class NotepadRecord extends DLPRecord {
    private int l2=0;
    private int dataLength = 0;
 
+   /** A class to represent a single Notepad data element.
+     * The notepad stores data as a series of Run-Length-Encoded (RLE)
+     * elements.  This class can represent one of them.
+     */
    class NotepadDataRecord {
+      /** The repeat value.            */
       byte repeat = (byte)0;
+      /** The data value.              */
       byte data   = (byte)0;
+         /** Create a new Notepad record with the specified repeat and data.
+           * @param r the repeat byte.
+           * @param d the data byte.
+           */
          NotepadDataRecord(byte r, byte d) {
             repeat=r;
             data=d;
@@ -66,11 +76,17 @@ public class NotepadRecord extends DLPRecord {
 
    private NotepadDataRecord[] recordSet;
 
+   /** A flag to denote that this record has a body (image).               */
    public static final char NOTEPAD_HAS_BODY    = (char)0x0001;
+
+   /** A flag to denote that this record has a name.                       */
    public static final char NOTEPAD_HAS_NAME    = (char)0x0002;
+
+   /** A flag to denote that this record has an alarm.                     */
    public static final char NOTEPAD_HAS_ALARM   = (char)0x0004;
 
 // ==========================================================================
+
 /** NotepadRecord default constructor.
  */
 public NotepadRecord() {
@@ -80,9 +96,8 @@ public NotepadRecord() {
 // --------------------------------------------------------------------------
 
 /** Create a NotepadRecord using the given DLPRecord.
- * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
- */
-
+  * @param record a DLPRecord object containing a record for the Notepad database.
+  */
 public NotepadRecord(DLPRecord record) {
    this.recordID=record.getRecordID();
    this.index=record.getIndex();
@@ -96,14 +111,14 @@ public NotepadRecord(DLPRecord record) {
 // ==========================================================================
 
 /** Generate the raw data block from the existing fields.
- */
+  */
 protected void generateData() {
 } // end-method
 
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
- */
+  */
 protected void parseFields() {
    int second, minute, hour, day, month, year;
    int i=0;
@@ -182,12 +197,11 @@ protected void parseFields() {
 } // end-method
 
 // --------------------------------------------------------------------------
-/** Parse the recordset data and return an ImageProducer image set.
- * @return ImageProducer
- */
-public ImageProducer getImage() {
-   //BufferedImage ret=new BufferedImage(width+8, height, BufferedImage.TYPE_BYTE_BINARY);
 
+/** Parse the recordset data and return an ImageProducer image set.
+  * @return the ImageProducer representing the data in the image.
+  */
+public ImageProducer getImage() {
    // Tally the total number of bytes needed.
    int count = 0, x=0;
    for (int i=0;i<recordSet.length;i++) count+=UnsignedByte.intValue(recordSet[i].repeat)*8;
@@ -209,51 +223,51 @@ public ImageProducer getImage() {
       } /* endfor */
    } /* endfor */
 
-   //// Init the image objects
-   //DataBufferByte buffer=new DataBufferByte(buf, count);
-   //WritableRaster wr=Raster.createPackedRaster(buffer, width+8, height, 1, null);
-   //ret.setData(wr);
-   
    MemoryImageSource mis=new MemoryImageSource(getWidth(), getHeight(), buf, 0, getWidth());
    return mis;
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the creation time of this Notepad record.
- * @return Calendar Calendar time value.
- */
+  * @return the creation time of this Notepad record.
+  */
 public Calendar getCreationTime() {
    return creationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the modification time of this Notepad record.
- * @return Calendar Calendar time value.
- */
+  * @return the modification time of this Notepad record.
+  */
 public Calendar getModificationTime() {
    return modificationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the alarm time of this Notepad record.
- * @return Calendar Calendar time value.
- */
+  * @return the alarm time of this Notepad record.
+  */
 public Calendar getAlarmTime() {
    return alarmTime;
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the title string of this Notepad record.
- * @return String Title String value.
- */
+  * @return the title string of this Notepad record.
+  */
 public String getTitle() {
    return title;
 } // end-method
          
 // --------------------------------------------------------------------------
+
 /** Get the width of the Notepad record image buffer.
- * @return int Width of the Notepad image.
- */
+  * @return the width of the Notepad record image buffer.
+  */
 public int getWidth() {
    return width+8;
 } // end-method
@@ -261,8 +275,8 @@ public int getWidth() {
 // --------------------------------------------------------------------------
 
 /** Get the height of the Notepad record image buffer.
- * @return int height of the Notepad image.
- */
+  * @return the height of the Notepad record image buffer.
+  */
 public int getHeight() {
    return height;
 } // end-method

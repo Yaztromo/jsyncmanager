@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadAppBlock.java,v 1.3 2003/04/23 16:34:46 yaztromo Exp $
+// $Id: NotepadAppBlock.java,v 1.4 2003/05/13 00:00:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,7 +35,7 @@ import java.util.*;
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by $Author: yaztromo $.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
 
 public class NotepadAppBlock extends DLPBlock {
@@ -57,7 +57,6 @@ public class NotepadAppBlock extends DLPBlock {
      * @see NotepadAppBlock#UNSORTED
      * @see NotepadAppBlock#ALPHA_ORDER
      */
-   
 	private byte sortOrder;
 
    /** The number of categories defined in this application block.      */
@@ -67,7 +66,6 @@ public class NotepadAppBlock extends DLPBlock {
 
 /** Constructs an empty application block.
   */
-
 public NotepadAppBlock() {
 	categories = new CategoryInfo[16];
 } // end-constructor
@@ -135,6 +133,7 @@ protected void generateData() {
 // --------------------------------------------------------------------------
 
 /** Retreives the category info for the category with the specified index number.
+  * @param i the index of the category info to retreive.
   * @return CateroryInfo the requested category information.
   */
 public CategoryInfo getCategoryInfo(int i) {
