@@ -36,6 +36,7 @@ REM SET CLASSPATH=%CLASSPATH%;%ANT_HOME%\lib\junit.jar
 
 if exist %JAVA_HOME%\lib\tools.jar set CLASSPATH=%CLASSPATH%;%JAVA_HOME%\lib\tools.jar
 if exist %JAVA_HOME%\lib\classes.zip set CLASSPATH=%CLASSPATH%;%JAVA_HOME%\lib\classes.zip
+if not exist extlib mkdir extlib
 
 %JRE_HOME%\bin\java.exe -Dbasedir=. -Dant.home=%ANT_HOME% org.apache.tools.ant.Main -buildfile %BUILDFILE% %1 %2 %3 %4 %5 %6 %7 %8 %9 
 

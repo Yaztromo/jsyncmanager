@@ -62,6 +62,10 @@ if [ -e $JAVA_HOME/lib/comm.jar ]; then
   export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/comm.jar
 fi
 
+if [ ! -e extlib ]; then
+   mkdir extlib
+fi
+
 $JRE_HOME/bin/java -Dbasedir=. -Dant.home=$ANT_HOME org.apache.tools.ant.Main \
 -buildfile $BUILDFILE $1 $2 $3 $4 $5 $6 $7 $8 $9 
 

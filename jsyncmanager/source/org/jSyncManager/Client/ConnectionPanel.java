@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 3.0 2003/10/18 04:17:43 yaztromo Rel $
+// $Id: ConnectionPanel.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,15 +40,14 @@ import org.jSyncManager.API.Transport.*;
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/18 04:17:43 $.
-  * @version $Revision: 3.0 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
+  * @version $Revision: 1.1 $
   */
 
 public final class ConnectionPanel extends AbstractSettingsPanel {
    private JComboBox connection;
    private SLPTransportInterface[] transports;
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
-   private ResourceBundle resources=(ResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
    private SLPTransportInterface transport = null;
    private TransportChangedListener transListener = null;
    private SettingsDialog parent;
@@ -177,8 +176,8 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
       } /* endtry */
       catch (FileNotFoundException e) {
          // Properties file not found!
-         JOptionPane.showMessageDialog(null, resources.getString("comselect.transpropfoferr"),
-         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+         JOptionPane.showMessageDialog(null, rb.getString("comselect.transpropfoferr"),
+         rb.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
          throw new Exception("File \"jsyncman_transports.properties\" not found!");
       } /* endcatch */
         
@@ -197,8 +196,8 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
       } while (true); /* enddo */
         
       if (i==0) {
-         JOptionPane.showMessageDialog(null, resources.getString("comselect.notransports"),
-         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+         JOptionPane.showMessageDialog(null, rb.getString("comselect.notransports"),
+         rb.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
          throw new Exception("File \"jsyncman_transports.properties\" contains no transports!");
       } /* endif */
         
@@ -224,8 +223,8 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
         
       if (v1.size()==0) {
          // We didn't find any Transports...
-         JOptionPane.showMessageDialog(null, resources.getString("comselect.notransportsfound"),
-         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+         JOptionPane.showMessageDialog(null, rb.getString("comselect.notransportsfound"),
+         rb.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
          throw new Exception("Couldn't find any of the transports listed in file \"jsyncman_transports.properties\"!");
       } /* endif */
         
