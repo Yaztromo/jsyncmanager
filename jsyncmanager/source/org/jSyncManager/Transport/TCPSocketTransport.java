@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TCPSocketTransport.java,v 1.1 2003/11/20 21:10:13 yaztromo Exp $
+// $Id: TCPSocketTransport.java,v 1.2 2003/11/20 22:59:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -37,8 +37,8 @@ import java.awt.GridLayout;
 /** TCP Socket-based Transport.
   * This class provides the transport code for TCP Socket access.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 21:10:13 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 22:59:56 $.
+  * @version $Revision: 1.2 $
   */
 public final class TCPSocketTransport extends USBTransportInterface {
    private transient Socket socket = null;
@@ -64,6 +64,7 @@ public TCPSocketTransport() throws TransportException {
 public void close() throws TransportException {
    try {
       socket.close();
+      connected=false;
    } /* endtry */
    catch (Throwable t) {
       t.printStackTrace(System.err);
@@ -126,13 +127,10 @@ public void open() throws TransportException {
 public byte readByte() {
    if (!isConnected()) {
       try {
-         System.out.println("TCPSocket> Listening to socket...");
          socket=serverSocket.accept();
-         System.out.println("TCPSocket> Got a connection!!!");
          dis = new DataInputStream(socket.getInputStream());
          dos = new DataOutputStream(socket.getOutputStream());
          connected=true;
-         System.out.println("TCPSocket> Connected!!!");
       } /* endtry */
       catch (Exception e) {
          e.printStackTrace(System.err);
