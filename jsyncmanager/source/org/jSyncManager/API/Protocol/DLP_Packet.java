@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -662,6 +662,123 @@ public class DLP_Packet implements Serializable {
 
    /** DLP function code to set the database information.                  */
 	public static final byte SET_DB_INFO = 58;
+
+   /** DLP function code to initiate a loopback connection test.           */
+   public static final byte DO_LOOPBACK_TEST = 59;
+
+   /** DLP function code to enumerate the expansion slots.                 */
+   public static final byte EXPANSION_SLOT_ENUMERATE = 60;
+
+   /** DLP function code to test if an expansion card is present.          */
+   public static final byte EXPANSION_CARD_PRESENT = 61;
+
+   /** DLP function code to get the expansion card info.                   */
+   public static final byte EXPANSION_CARD_INFO = 62;
+
+   /** DLP function code to make a custom control call.                    */
+   public static final byte VFS_CUSTOM_CONTROL = 63;
+
+   /** DLP function code to get the default directory.                     */
+   public static final byte VFS_GET_DEFAULT_DIR = 64;
+
+   /** DLP function code to import a database from a file.                 */
+   public static final byte VFS_IMPORT_DB_FROM_FILE = 65;
+
+   /** DLP function code to create a file.                                 */
+   public static final byte VFS_FILE_CREATE = 66;
+
+   /** DLP function code to open a file.                                   */
+   public static final byte VFS_FILE_OPEN = 67;
+
+   /** DLP function code to close a file.                                  */
+   public static final byte VFS_FILE_CLOSE = 68;
+
+   /** DLP function code to write a file.                                  */
+   public static final byte VFS_FILE_WRITE = 69;
+
+   /** DLP function code to read a file.                                   */
+   public static final byte VFS_FILE_READ = 70;
+
+   /** DLP function code to delete a file.                                 */
+   public static final byte VFS_FILE_DELETE = 71;
+
+   /** DLP function code to rename a file.                                 */
+   public static final byte VFS_FILE_RENAME = 72;
+
+   /** DLP function code to test end-of-file.                              */
+   public static final byte VFS_FILE_EOF = 73;
+
+   /** DLP function code to get a files current offset position.           */
+   public static final byte VFS_FILE_TELL = 74;
+
+   /** DLP function code to truncate a file.                               */
+   public static final byte VFS_FILE_TRUNCATE = 75;
+
+   /** DLP function code to get the file attributes.                       */
+   public static final byte VFS_FILE_GET_ATTRS = 76;
+
+   /** DLP function code to set the file attributes.                       */
+   public static final byte VFS_FILE_SET_ATTRS = 77;
+
+   /** DLP function code to get the file dates.                            */
+   public static final byte VFS_FILE_GET_DATES = 78;
+
+   /** DLP function code to set the file dates.                            */
+   public static final byte VFS_FILE_SET_DATES = 79;
+
+   /** DLP function code to get the file size.                             */
+   public static final byte VFS_FILE_GET_SIZE = 80;
+
+   /** DLP function code to create a directory.                            */
+   public static final byte VFS_DIR_CREATE = 81;
+
+   /** DLP function code to get a file.                                    */
+   public static final byte VFS_GET_FILE = 82;
+
+   /** DLP function code to put a file.                                    */
+   public static final byte VFS_PUT_FILE = 83;
+
+   /** DLP function code to format a volume.                               */
+   public static final byte VFS_VOLUME_FORMAT = 84;
+
+   /** DLP function code to enumerate volumes.                             */
+   public static final byte VFS_VOLUME_ENUMERATE = 85;
+
+   /** DLP function code to get a volumes info.                            */
+   public static final byte VFS_VOLUME_INFO = 86;
+
+   /** DLP function code to get a volumes label.                           */
+   public static final byte VFS_VOLUME_GET_LABEL = 87;
+
+   /** DLP function code to set a volumes label.                           */
+   public static final byte VFS_VOLUME_SET_LABEL = 88;
+
+   /** DLP function code to get a volumes size.                            */
+   public static final byte VFS_VOLUME_SIZE = 89;
+
+   /** DLP function code to seek a file.                                   */
+   public static final byte VFS_FILE_SEEK = 90;
+
+   /** DLP function code to resize a file.                                 */
+   public static final byte VFS_FILE_RESIZE = 91;
+
+   /** DLP function code to do ??? (apparently unused).                    */
+   public static final byte VFS_FILE_SIZE = 92;
+
+   /** DLP function code to check the expansion media type.                */
+   public static final byte EXPANSION_SLOT_MEDIA_TYPE = 93;
+
+   /** DLP function code to write a resource as a stream.                  */
+   public static final byte WRITE_RESOURCE_STREAM = 94;
+
+   /** DLP function code to write a record as a stream.                    */
+   public static final byte WRITE_RECORD_STREAM = 95;
+
+   /** DLP function code to read a resource as a stream.                   */
+   public static final byte READ_RESOURCE_STREAM = 96;
+
+   /** DLP function code to read a record as a stream.                     */
+   public static final byte READ_RECORD_STREAM = 97;
 
 // --------------------------------------------------------------------------
 
