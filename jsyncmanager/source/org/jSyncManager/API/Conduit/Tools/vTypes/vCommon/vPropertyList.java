@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPropertyList.java,v 1.2 2004/10/16 18:43:32 dingodave Exp $
+// $Id: vPropertyList.java,v 1.3 2004/10/22 05:24:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -106,7 +106,7 @@ public class vPropertyList extends java.util.Vector {
       for (int i = 0; i < size(); i++) {
          vObject obj = (vObject)elementAt(i);
          if (obj.getName().equals(key)) {
-            list.add((vProperty)elementAt(i));
+            list.add((vObject)elementAt(i));
          }
       }
       
