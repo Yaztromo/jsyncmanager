@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 3.2 2003/11/11 12:19:55 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 3.3 2003/11/21 05:24:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Transport.*;
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/11 12:19:55 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/21 05:24:51 $.
+  * @version $Revision: 3.3 $
   */
 
 public final class ConnectionPanel extends AbstractSettingsPanel {
@@ -146,22 +146,22 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
      */    
    protected void populatePanel() throws Exception {
       // Query the transport list from the properties file
+      FileWriter fw;
+      PrintWriter pw;
       StringBuffer sb=new StringBuffer();
       String s = Synchronizer.getHomeDirectory();
       String s1 = System.getProperty("file.separator");
       SLPTransportInterface savedTransport=preferences.getTransport();
         
       sb.append(s);
-      if(!s.endsWith(s1)) {
-         sb.append(s1);
-      }
-        
+      if(!s.endsWith(s1)) sb.append(s1);
       sb.append("jsyncman_transports.properties");
       File transFile=new File(sb.toString());
+
       if (!transFile.exists()) {
          // Transports file doesn't exist.  Create a basic one.
-         FileWriter fw=new FileWriter(transFile);
-         PrintWriter pw=new PrintWriter(fw);
+         fw=new FileWriter(transFile);
+         pw=new PrintWriter(fw);
          pw.println("# jSyncManager Transport Properties File\n");
          pw.println("jsyncman.transport.0=CommAPITransport");
          pw.println("jsyncman.transport.1=ModemTransport");
@@ -205,6 +205,23 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
       // Load the transports
       Vector v1=new Vector();
       Class c;
+
+      // Setup the transport init error log file
+      sb=new StringBuffer();
+      sb.append(s);
+      if(!s.endsWith(s1)) sb.append(s1);
+      sb.append("jsyncman_transports_init_errors.log");
+
+      try {
+         fw=new FileWriter(sb.toString(), false);
+         pw=new PrintWriter(fw);
+      } /* endtry */
+      catch (IOException e) {
+         System.err.println("The jSyncManager couldn't open the \"jsyncman_transports_init_errors.log\" file.\nContinuing without logging transport initialization errors.");
+         fw=null;pw=null;
+      } /* endcatch */
+
+      // Query the transport list from the properties file
       for (int j=0;j<i;j++) {
          try {
             c=Class.forName("org.jSyncManager.Transport."+values.elementAt(j));
@@ -218,9 +235,17 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
          catch (Throwable t) {
             // Argh.  The user has a transport in their properties file that doesn't actually exist.
             // We won't do anything here.  If it doesn't exist, it won't get added to the Vector.
-            //System.err.println(t.toString());
+            if (pw!=null) {
+               pw.println("An error was encountered while attempting to initialize transport #"+j+":");
+               t.printStackTrace(pw);
+            } /* endif */
          } /* endcatch */
       } /* endfor */
+
+      if (pw!=null) {
+         pw.flush();fw.flush();
+         pw.close();fw.close();
+      } /* endif */
         
       if (v1.size()==0) {
          // We didn't find any Transports...
