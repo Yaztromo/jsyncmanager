@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.0001 2003/10/29 19:39:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:15 $.
+  * @version $Revision: 3.0001 $
   */
 
 public class CMP_DLP {
@@ -84,15 +84,17 @@ public CMP_DLP(CMPDLPTransferInterface padp) {
   */
 
 public void connect() throws NotConnectedException {
-   byte speedFlag = 0;
+   byte flags = 0;
 
    if (padpHandler instanceof PADP) {
-      GenericPacket genericpacket = padpHandler.readPacket();
-      if(determinePacketType(genericpacket)) return;
-      if(speed!=9600) speedFlag = -128;
+      GenericPacket pkt = padpHandler.readPacket();
+      if(determinePacketType(pkt)) return;
+      CMP_Packet cmpPkt = CMP_Packet.bytes2Packet(pkt.data);
+      if(speed!=9600) flags = CMP_Packet.CHANGE_BAUD_RATE;
+      if(cmpPkt.testFlag(CMP_Packet.LONG_PACKET_SUPPORT)) flags |= CMP_Packet.LONG_PACKET_SUPPORT;
 
       try {
-         padpHandler.transmitPacket(new CMP_Packet((byte)2, speedFlag, (byte)0, (byte)0, speed).packet2Bytes(), (byte)3, (byte)3);
+         padpHandler.transmitPacket(new CMP_Packet(CMP_Packet.CMP_INIT, flags, (byte)0, (byte)0, speed).packet2Bytes(), (byte)3, (byte)3);
       } catch(PADP_PacketTooBigException ex) {} 
    } /* endif */
 

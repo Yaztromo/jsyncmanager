@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Packet.java,v 3.0001 2003/10/29 19:39:15 yaztromo Exp $
+// $Id: CMP_Packet.java,v 3.2 2004/07/08 15:09:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_Packet class.
   * This class provides the class representation of a CMP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:15 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/08 15:09:20 $.
+  * @version $Revision: 3.2 $
   */
 
 public class CMP_Packet implements Serializable {
@@ -95,6 +95,7 @@ public class CMP_Packet implements Serializable {
      * @see CMP_Packet#CHANGE_BAUD_RATE
      * @see CMP_Packet#ONE_MINUTE_TIMEOUT
      * @see CMP_Packet#TWO_MINUTE_TIMEOUT
+     * @see CMP_Packet#LONG_PACKET_SUPPORT
      */     
 	public byte flags;
 
@@ -169,6 +170,17 @@ byte[] packet2Bytes() {
 	data[8] = (byte)((baudRate & 0xff00) >> 8);
 	data[9] = (byte)(baudRate & 0xff);
 	return data;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Tests to see if the packet flags contain the specified flag.
+  * @param flag the flag to test.
+  * @return <B>true</B> if this flag is present in this packet, <B>false</B> otherwise.
+  */
+
+public boolean testFlag(byte flag) {
+   return (byte)(flags & flag) == flag;
 } // end-method
 
 // ==========================================================================
