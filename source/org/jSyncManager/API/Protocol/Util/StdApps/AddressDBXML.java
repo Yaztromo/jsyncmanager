@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.9 2003/04/29 03:59:17 dingodave Exp $
+// $Id: AddressDBXML.java,v 1.10 2003/05/02 17:41:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,15 +36,15 @@ import org.jdom.*;
 
 // ==========================================================================
     
-/** This is a synchronization JConduit for a CSV document from the AddressDB database.
+/** This is a synchronization JConduit for ax XML document from the AddressDB database.
  * Each element in the record will be a double-quoted String, escaped if necessary.
  * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
  * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
- * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:53 $.
+ * @version $Revision: 1.10 $
  */
 public class AddressDBXML extends DLPRecordXML {
     /** XML Database name. */    
@@ -182,26 +182,26 @@ public AddressRecord insertRecord(AddressRecord rec) {
  * @return String containing complete DTD, delimited by System.Properties.line.separator
  */
 public String getDTD() {
-   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>" + System.getProperty("line.separator");
    dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
    dtd += "surname*, givenname*, title*, company*, address*, city*, ";
    dtd += "province*, postalCode*, country*, phone*, phoneField*,";
-   dtd += "customfield*, displayforlist, note*)>\n";
+   dtd += "customfield*, displayforlist, note*)>" + System.getProperty("line.separator");
    dtd += super.getDTD();
-   dtd += "\t\t<!ELEMENT surname (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT givenname (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT title (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT company (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT address (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT city (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT province (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT postalCode (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT country (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT phone (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT phoneField (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT customfield (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT displayforlist (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT surname (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT givenname (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT title (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT company (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT address (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT city (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT province (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT postalCode (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT country (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT phone (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT phoneField (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT customfield (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT displayforlist (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT note (#PCDATA)>" + System.getProperty("line.separator");
         
    return dtd;
 } // end-method

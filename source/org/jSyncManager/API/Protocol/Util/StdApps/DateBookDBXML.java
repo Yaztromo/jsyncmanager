@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 1.9 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: DateBookDBXML.java,v 1.10 2003/05/02 17:41:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -44,7 +44,7 @@ import org.jSyncManager.API.Protocol.Util.JSXMLDate;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:53 $.
  * @version $Revision: 1.10 $
  */
 public class DateBookDBXML extends DLPRecordXML {
@@ -55,7 +55,7 @@ public class DateBookDBXML extends DLPRecordXML {
     
 // ==========================================================================
     
-/** Create new DateBookDBScanner with JSXMLDocument. */
+/** Create new DateBookXML Document with default name and DTD. */
 public DateBookDBXML() {
    super(XMLNAME);
    setDTD(XMLNAME);
@@ -63,7 +63,9 @@ public DateBookDBXML() {
     
 // --------------------------------------------------------------------------
     
-/** Create new DateBookDBScanner with JSXMLDocument. */
+/** Create new DateBookXML Document with given DateBookRecord. 
+ * @param rec DateBookRecord to create XML record from
+ */
 public DateBookDBXML(DateBookRecord rec) {
    this();
    this.record = rec;
@@ -71,7 +73,9 @@ public DateBookDBXML(DateBookRecord rec) {
     
 // --------------------------------------------------------------------------
     
-/** Create new DateBookDBScanner with JSXMLDocument. */
+/** Create new DateBookXML Document with given org.jdom.Document. 
+ * @param document JDOM document to create DateBookXML document from.
+ */
 public DateBookDBXML(org.jdom.Document document) {
    this();
    setDocument(document);
@@ -79,7 +83,9 @@ public DateBookDBXML(org.jdom.Document document) {
     
 // --------------------------------------------------------------------------
     
-/** Create new DateBookDBScanner with JSXMLDocument. */
+/** Create new DateBookXMLDocument from InputStreamReader stream. 
+ * @param inputfile InputStreamReader to parse into document.
+ */
 public DateBookDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    super(inputfile);
    readDocument(inputfile);
@@ -87,6 +93,10 @@ public DateBookDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException,
     
 // ==========================================================================
     
+/** Insert DateBookRecord into XML Document.
+ * @param rec DateBookRecord input.
+ * @return Return the DateBookRecord for further processing.
+ */
 public DateBookRecord insertRecord(DateBookRecord rec) {
    this.record = rec;
 
@@ -114,29 +124,32 @@ public DateBookRecord insertRecord(DateBookRecord rec) {
 
 // --------------------------------------------------------------------------
     
+/** Get the complete DTD for this database type.
+ * @return String containing complete DTD, delimited by System.getProperty("line.separator")
+ */
 public String getDTD() {
-   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>" + System.getProperty("line.separator");
    dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
-   dtd += "jSyncManagerDateBookRecordEntry*, note*, description*)>\n";
+   dtd += "jSyncManagerDateBookRecordEntry*, note*, description*)>" + System.getProperty("line.separator");
    dtd += super.getDTD();
    dtd += "\t\t<!ELEMENT jSyncManagerDateBookRecordEntry ";
    dtd += "(startTime, endTime, apptflags, alarmUnitType*, alarmAdvance*, ";
    dtd += "repeatType*, repeatEndDate*, repeatFrequency*, repeatOn*, ";
-   dtd += "repeatStartOfWeek*, exceptionEntryList*)>\n";
-   dtd += "\t\t\t<!ELEMENT startTime (JSXMLDate)>\n";
-   dtd += "\t\t\t<!ELEMENT endTime (JSXMLDate)>\n";
-   dtd += "\t\t\t<!ELEMENT apptflags (#PCDATA)>\n";
-   dtd += "\t\t\t<!ELEMENT alarmUnitType (#PCDATA)>\n";
-   dtd += "\t\t\t<!ELEMENT alarmAdvance (#PCDATA)>\n";
-   dtd += "\t\t\t<!ELEMENT repeatType (#PCDATA)>\n";
-   dtd += "\t\t\t<!ELEMENT repeatEndDate (JSXMLDate)>\n";
-   dtd += "\t\t\t<!ELEMENT repeatFrequency (#PCDATA)>\n";
-   dtd += "\t\t\t<!ELEMENT repeatOn (#PCDATA)>\n";
-   dtd += "\t\t\t<!ELEMENT repeatStartOfWeek (#PCDATA)>\n";
-   dtd += "\t\t\t<!ELEMENT exceptionEntryList (exceptionEntry+)>\n";
-   dtd += "\t\t\t\t<!ELEMENT exceptionEntry (JSXMLDate)>\n";
-   dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
-   dtd += "\t\t<!ELEMENT description (#PCDATA)>\n";
+   dtd += "repeatStartOfWeek*, exceptionEntryList*)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT startTime (JSXMLDate)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT endTime (JSXMLDate)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT apptflags (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT alarmUnitType (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT alarmAdvance (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT repeatType (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT repeatEndDate (JSXMLDate)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT repeatFrequency (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT repeatOn (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT repeatStartOfWeek (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t<!ELEMENT exceptionEntryList (exceptionEntry+)>" + System.getProperty("line.separator");
+   dtd += "\t\t\t\t<!ELEMENT exceptionEntry (JSXMLDate)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT note (#PCDATA)>" + System.getProperty("line.separator");
+   dtd += "\t\t<!ELEMENT description (#PCDATA)>" + System.getProperty("line.separator");
    dtd += new JSXMLDate().getDTD();
         
    return dtd;
@@ -144,6 +157,10 @@ public String getDTD() {
 
 // --------------------------------------------------------------------------
     
+/** Create an JSXMLElement instance from the given DateBookRecordEntry.
+ * @param rec DateBookRecordEntry to be parsed and returned as a JSXMLElement.
+ * @return JSXMLElement Element created from DateBookRecordEntry.
+ */
 public JSXMLElement DBRecordEntry(DateBookRecordEntry rec) {
    // Create datebookrecordentry XML element
    JSXMLElement entryElem = new JSXMLElement("jSyncManagerDateBookRecordEntry");
@@ -174,7 +191,11 @@ public JSXMLElement DBRecordEntry(DateBookRecordEntry rec) {
 
 // --------------------------------------------------------------------------
     
-/** Scan through JSXMLDocument document. */
+/** Read JSXMLDocument through InputStreamReader and parse into the JSCSVDocument.
+ * @param inputfile InputStreamReader input.
+ * @throws JDOMException JDOMException thrown.
+ * @throws IOException IOException thrown.
+ */
 public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    super.readDocument(inputfile);
    JSXMLElement element = (JSXMLElement)this.getRootElement();
@@ -197,8 +218,10 @@ public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMExcept
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSXMLElement named jSyncManagerDatebookRecord. */
-void readElement_jSyncManagerDatebookRecord(JSXMLElement element) { // <jSyncManagerDatebookRecord>
+/** Parse the DateBookRecord JSXMLElement element into Document
+ * @param element JSXMLElement to be parsed and inserted.
+ */
+void readElement_jSyncManagerDatebookRecord(JSXMLElement element) {
    // element.getValue();
    List nodes = element.getChildren();
    for (int i = 0; i < nodes.size(); i++) {
@@ -220,8 +243,10 @@ void readElement_jSyncManagerDatebookRecord(JSXMLElement element) { // <jSyncMan
 
 // --------------------------------------------------------------------------
     
-/** Scan through JSXMLElement named jSyncManagerDateBookRecordEntry. */
-void readElement_jSyncManagerDateBookRecordEntry(JSXMLElement element) { // <jSyncManagerDateBookRecordEntry>
+/** Parse JSXMLElement DateBookRecordEntry element into Document
+ * @param element JSXMLElement to be parsed and inserted.
+ */
+void readElement_jSyncManagerDateBookRecordEntry(JSXMLElement element) {
    // element.getValue();
    dbentry = new DateBookRecordEntry();
         

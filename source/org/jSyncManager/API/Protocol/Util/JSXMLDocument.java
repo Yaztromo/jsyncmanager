@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.12 2003/05/02 16:22:03 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.13 2003/05/02 16:30:20 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,11 +34,15 @@ import org.jdom.*;
 
 // ==========================================================================
 
-/** The JSXMLDocument class.
+/** A container for holding an XML representation of a database.
  * This class parses and holds an XML document for use. 
+ *
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
+ *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:22:03 $.
- * @version $Revision: 1.12 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.13 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
