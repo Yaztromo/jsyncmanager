@@ -20,18 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: Client.java,v 1.3 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager;
 
 import jSyncManager.GUIParts.JSyncManagerFrame;
+import java.io.*;
+import java.util.Properties;
 
 /**
  * An executable class for launching the jSyncManager end-user client.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:00 $.
- * @version $Revision: 1.2 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+ * @version $Revision: 1.3 $
  */
 
 public class Client {
@@ -42,6 +44,25 @@ public class Client {
  */
 
 public static void main(java.lang.String[] args) {
+   // If available, load the properties file for later access.
+	String s = System.getProperty("jsyncman.home");
+	if(s == null) s = System.getProperty("user.home");
+	String s1 = System.getProperty("file.separator");
+   if (!s.endsWith(s1)) s=s+s1;
+   
+   File propFile=new File(s+"jsyncman_core.properties");
+
+   if (propFile.exists()) {
+      try {
+         Properties props=System.getProperties();
+         FileInputStream fis=new FileInputStream(propFile);
+         props.load(fis);
+      } /* endtry */
+      catch (IOException e) {
+         // Do nothing
+      } /* endcatch */
+   } /* endif */
+
 	JSyncManagerFrame jsFrame=new JSyncManagerFrame();
 }
 }
