@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
+// $Id: vName.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vEntity;
@@ -32,8 +32,13 @@ import org.jdom.*;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 
 /**
+ * vCard Name specification implementation for the AddressRecord API class.
  *
- * @author  dingodave
+ * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
+ *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/26 21:38:53 $.
+ * @version $Revision: 1.1 $
  */
 public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty {
    private String formattedName = null;
@@ -43,15 +48,21 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
    private String prefix = null;
    private String suffix = null;
    
+// ==========================================================================
+    
    /** Creates a new instance of vName */
    public vName() throws java.text.ParseException {
       super();
    }
    
+// --------------------------------------------------------------------------
+
    public vName(vFoldedFile file, Integer lineno) throws java.text.ParseException, java.io.IOException {
       parse(file, lineno.intValue());
    }
    
+// --------------------------------------------------------------------------
+
    public vName(vName newname) throws java.text.ParseException {
       surname = newname.getSurname();
       givenName = newname.getGivenName();
@@ -60,10 +71,14 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       suffix = newname.getSuffix();
    }
    
+// --------------------------------------------------------------------------
+
    public vName(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) throws java.text.ParseException {
-      setRecord(rec);
+      importRecord(rec);
    }
    
+// ==========================================================================
+    
    protected void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
       super.parse(file, lineno);
       if (getName().equalsIgnoreCase("N")) {
@@ -92,6 +107,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       }
    }
    
+// --------------------------------------------------------------------------
+
    /**
     * Getter for property formattedName.
     * @return Value of property formattedName.
@@ -100,6 +117,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return formattedName;
    }
    
+// --------------------------------------------------------------------------
+
    /**
     * Setter for property formattedName.
     * @param formattedName New value of property formattedName.
@@ -108,6 +127,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       this.formattedName = formattedName;
    }
    
+// --------------------------------------------------------------------------
+
    /** Getter for property givenName.
     * @return Value of property givenName.
     *
@@ -116,6 +137,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return givenName;
    }
    
+// --------------------------------------------------------------------------
+
    /** Setter for property givenName.
     * @param givenName New value of property givenName.
     *
@@ -124,6 +147,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       this.givenName = givenName;
    }
    
+// --------------------------------------------------------------------------
+
    /** Getter for property middleName.
     * @return Value of property middleName.
     *
@@ -132,6 +157,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return middleName;
    }
    
+// --------------------------------------------------------------------------
+
    /** Setter for property middleName.
     * @param middleName New value of property middleName.
     *
@@ -140,6 +167,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       this.middleName = middleName;
    }
    
+// --------------------------------------------------------------------------
+
    /** Getter for property prefix.
     * @return Value of property prefix.
     *
@@ -148,6 +177,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return prefix;
    }
    
+// --------------------------------------------------------------------------
+
    /** Setter for property prefix.
     * @param prefix New value of property prefix.
     *
@@ -156,6 +187,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       this.prefix = prefix;
    }
    
+// --------------------------------------------------------------------------
+
    /** Getter for property suffix.
     * @return Value of property suffix.
     *
@@ -164,6 +197,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return suffix;
    }
    
+// --------------------------------------------------------------------------
+
    /** Setter for property suffix.
     * @param suffix New value of property suffix.
     *
@@ -172,6 +207,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       this.suffix = suffix;
    }
    
+// --------------------------------------------------------------------------
+
    /** Getter for property surname.
     * @return Value of property surname.
     *
@@ -180,6 +217,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return surname;
    }
    
+// --------------------------------------------------------------------------
+
    /** Setter for property surname.
     * @param surname New value of property surname.
     *
@@ -188,6 +227,8 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       this.surname = surname;
    }
    
+// --------------------------------------------------------------------------
+
    public String format() {
       String tmpstr = new String(getName() + ":");
       
@@ -215,8 +256,10 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return tmpstr;
    }
    
+// --------------------------------------------------------------------------
+
    public String toString() {
-      String tmpstr = new String(getName() + ":");
+      String tmpstr = new String(getResources().get("NAME." + getName()) + ":");
       
       if (getName().equalsIgnoreCase("FN")) {
          tmpstr += getFormattedName();
@@ -257,8 +300,60 @@ public class vName extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vPr
       return tmpstr;
    }
    
-   public void setRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
+// --------------------------------------------------------------------------
+
+   public org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord getRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
+      String tmpstr = new String();
+      if (getName().equalsIgnoreCase("FN")) {
+         givenName = getFormattedName();
+         rec.setGivenName(tmpstr);
+      }
+      else {
+         if (getSurname() != null && getSurname().length() > 0) {
+            if (tmpstr.length() > 0) {
+               tmpstr += " ";
+            }
+            tmpstr += getSurname();
+         }
+         if (getSuffix() != null && getSuffix().length() > 0) {
+            if (tmpstr.length() > 0) {
+               tmpstr += ", ";
+            }
+            tmpstr += getSuffix();
+         }
+         rec.setSurname(tmpstr);
+         
+         if (getPrefix() != null && getPrefix().length() > 0) {
+            if (tmpstr.length() > 0) {
+               tmpstr += " ";
+            }
+            tmpstr += getPrefix();
+         }
+         if (getGivenName() != null && getGivenName().length() > 0) {
+            if (tmpstr.length() > 0) {
+               tmpstr += " ";
+            }
+            tmpstr += getGivenName();
+         }
+         if (getMiddleName() != null && getMiddleName().length() > 0) {
+            if (tmpstr.length() > 0) {
+               tmpstr += " ";
+            }
+            tmpstr += getMiddleName();
+         }
+         rec.setGivenName(tmpstr);
+      }
+      
+      return rec;
+   }
+
+// --------------------------------------------------------------------------
+
+   public void importRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
       surname = rec.getSurname();
       givenName = rec.getGivenName();
    }
+
+// ==========================================================================
+    
 }
