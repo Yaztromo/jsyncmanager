@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.4 2004/08/09 04:52:49 dingodave Exp $
+// $Id: vProperty.java,v 1.5 2004/08/10 09:59:57 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -37,8 +37,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/09 04:52:49 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 09:59:57 $.
+ * @version $Revision: 1.5 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -143,7 +143,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
       
       // According to RFC2445, lines should not be more than 75 "octets" long
       int count = 0;
-      String newLine = System.getProperty("line.separator");
+      String newLine = System.getProperty("line.separator") + " ";
 
       while(tmpstr.length() > (count + 75)) {
          count+=75;
