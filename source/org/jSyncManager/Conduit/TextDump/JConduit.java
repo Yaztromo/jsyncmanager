@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.7 2002/12/20 06:33:29 yaztromo Exp $
+// $Id: JConduit.java,v 1.8 2002/12/21 03:27:19 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import javax.swing.border.*;
 /** This jConduit simply dumps the contents of the standard Palm application
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.7 $
+  * @author Last modified by: $Author: dingodave $.
+  * @version $Revision: 1.8 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -313,6 +313,7 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
       if (toHRF_CB.isSelected()) {
          hrfdos.println(seperator);
          hrfdos.println(record.toString());
+         hrfdos.flush();
       } /* endif */
    } /* endtry */
    catch (Throwable e) {
@@ -331,6 +332,7 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
 //            xmldos.write(record.getXMLHeader());
 //        }
          xmldos.write(record.getXML());
+         xmldos.flush();
 //         if (xmltrailer) {
 //             xmldos.write(record.getXMLTrailer());
 //         }
@@ -350,6 +352,7 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
       if (toHex_CB.isSelected()) {
          hexdos.println(seperator);
          hexdos.println(rawRecord.toString());
+         hexdos.flush();
       } /* endif */
    } /* endtry */
    catch (Throwable e) {
