@@ -1,0 +1,276 @@
+The jSyncManager API v3.0 Gamma 01 -- RELEASE NOTES
+===================================================
+
+Copyright (c) 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+Date:  20030923
+
+Welcome to the jSyncManager API Release Notes.  This document contains 
+important information on this release.  Please be sure to read it before 
+attempting to use the files in this release.
+
+
+CONTENTS
+========
+
+1.0      -- NOTICES
+   1.1   -- How this Library is Licensed
+   1.2   -- Contacting Us
+
+2.0      -- USAGE NOTES
+   2.1   -- Where to place this library
+   2.2   -- How to develop code using this library
+   2.3   -- Where to obtain documentation for this library
+   2.4   -- Where to obtain source code for this library
+   2.5   -- CVS tags for this library
+   2.6   -- Dependencies
+
+A.0      -- APPENDICES
+   A.1   -- Appendix 1 -- Acknowledgements
+   A.2   -- Changes since beta 01.
+   A.3   -- Changes since beta 02.
+   A.4   -- Changes since beta 03.
+   A.5   -- Changes since beta 04.
+   A.6   -- Changes since beta 05.
+
+1.0 -- NOTICES
+==============
+
+1.1 -- How This Library is Licensed
+-----------------------------------
+
+These files are released under the GNU Lesser General Public License, 
+version 2.1.  Please be aware of the following notice concerning this
+software:
+
+   The jSyncManager API
+   Copyright (C) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+   This library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   This library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with this library; if not, write to the Free Software
+   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+
+For full text of this license, please see:
+
+         http://www.opensource.org/licenses/lgpl-license.php
+
+
+1.2 -- Contacting Us
+--------------------
+
+Questions or comments concerning this library, its contents, or its license
+should be directed to the jSyncManager team.  Here's how you can contact us 
+online:
+
+      E-Mail:     info@jsyncmanager.org
+      Web:        http://www.jsyncmanager.org
+      IRC:        irc://irc.sourceforge.net/jsyncmanager
+
+   Alternately, you can contact us via letter mail at:
+
+                     jSyncManager.org
+                     6 Park Vista Dr., #910
+                     Toronto, Ontario
+                     CANADA  M4B 1A2
+
+
+2.0 -- USAGE NOTES
+==================
+
+2.1 -- Where to place this library
+----------------------------------
+
+This library implements the Java Languages "standard extension" feature. 
+As such, you have two possible choices as to its location:
+
+   i.    Place the library in the Java Standard Extension directory
+
+         This library may be placed in the directory Java sets aside for the 
+         storage of standard extensions.  Depending on your platform, this
+         directory will typically be in your Java runtime directory as
+         'lib/ext'.  Please see the release notes for your Java distribution 
+         for more details.
+
+   ii.   Place the library elsewhere, and add it to your CLASSPATH
+
+         Please see the release notes for your Java distribution for more 
+         information on adding a library to your CLASSPATH.
+
+
+2.2   -- How to develop code using this library
+-----------------------------------------------
+
+To develop code using this library, a familiarity of Java software 
+development is a must.  As well, it is suggested that you download the JavaDoc
+documentation for this library, as it contains details and descriptions for 
+every class, interface, method, and field accessible in this library.
+
+Additionally, depending on what sort of code you're developing, you may 
+require additional third-party libraries.  Please see section 2.6 below for 
+details.
+
+Note that this library is GAMMA code.  We're confident that it will work as 
+advertised, however it may still contain bugs. Before starting development, 
+please check the jSyncManager web site in the event that a newer release is
+available.
+
+
+2.3 -- Where to obtain documentation for this library
+-----------------------------------------------------
+
+JavaDoc documentation in HTML format is available for this library.  Please 
+visit http://sourceforge.net/projects/jsyncmanager to download this 
+documentation as a JAR file.
+
+Please be sure that the documentation package you download matches the version
+of this library that you're developing for.
+
+
+2.4 -- Where to obtain source code for this library
+---------------------------------------------------
+
+Source Code for this library is available from our project web site at 
+http://sourceforge.net/projects/jsyncmanager.  This library's sources are 
+released under the LGPL license -- please be sure to familiarize yourself with
+its requirements before modifying the sources for this library.
+
+
+2.5 -- CVS tags for this library
+--------------------------------
+
+Source code for this library is accessible via the Internet through the 
+Concurrent Versions System (CVS).  For information on how to access this 
+source repository, please visit:
+
+         https://sourceforge.net/cvs/?group_id=63234
+
+This library's sources are tagged as follows:   JSYNCMAN_API_3-0_gamma_01
+
+
+2.6 -- Dependencies
+-------------------
+
+This library has several external dependencies -- some which are required, 
+some which are optional depending on what type of code you're developing. 
+
+   i.    REQUIRED:
+      - The Core Java API v1.1 or higher (v1.3 recommended)
+
+   ii.   OPTIONAL:
+      - Java API for XML Processing
+         -- http://java.sun.com/xml
+         -- Required for the jSyncManager XML objects.
+
+      - The Java Communications API (JCA)
+         -- http://java.sun.com/products/javacomm/
+         -- Required for access to serial based handheld docks and IR ports.
+
+      - JDOM 
+         -- http://www.jdom.org
+         -- Required for use of the jSyncManager XML objects.
+
+      - jUSB
+         -- http://jusb.sourceforge.net
+         -- Required for access to USB based handheld docks.
+
+      - Java Mail API
+         -- http://java.sun.com/products/javamail/
+         -- Required for the Email jConduit.
+
+      - JavaBeans Activation Framework (JAF)
+         -- http://java.sun.com/beans/glasgow/jaf.html
+         -- Required for the Email jConduit.
+
+
+A.0 -- APPENDICES
+=================
+
+A.1 -- Appendix 1 -- Acknowledgements
+-------------------------------------
+
+The jSyncManager team would like to acknowledge the following individuals for 
+their time and effort in contributing to the development of this library:
+
+   Anuj AGRAWAL            <build@jsyncmanager.org>
+   Brad BARCLAY            <bbarclay@jsyncmanager.org>
+   Dave BARTMESS           <dbartmess@jsyncmanager.org>
+   Jean-Fran‡ois EL FOULY  <jfelfouly@users.sourceforge.net>
+   Per JOHANSSON           <hawklord@one.se>
+   Michael REINSCH         <michael.reinsch@InnoviData.com>
+   Bob YURKOVIC            <webmaster@jsyncmanager.org>
+
+We'd also like to thank everyone who has taken the time to support our 
+efforts.
+
+Special thanks to the SourceForge team for providing the services necessary to
+bring this project to the Open Source world.
+
+
+A.2 -- Appendix 2 -- Changes since beta 01
+------------------------------------------
+
+This release fixes a serious bug in DLPResource that could cause an 
+exception and/or data corruption when converting resources from the handheld.
+
+
+A.3 -- Appendix 3 -- Changes since beta 02
+------------------------------------------
+
+This release added the ability to change the default serial synchronization
+queue sizes from their default values using the "jsyncman.queuelength" 
+property.
+
+This release also changed the default queue length from 4 to 3.
+
+
+A.4 -- Appendix 4 -- Changes since beta 03
+------------------------------------------
+
+This release incorporates fixes in handling of null packets, to prevent them
+from being fatal.  Null packets shouldn't occur, and may point to another
+parsing error, but until their source is found, this fix will prevent
+synchronization from ending.
+
+This release also fixes some bugs in the SLP debug transport.
+
+The PRC/PDB output routines have also been heavily debugged, so the
+jSyncManager will now write PRC/PDB files compatible with other tools.
+
+This release also adds serialization IDs to all serializable objects so as to 
+ensure that data written by this release will be compatible with future 
+releases.
+
+
+A.5 -- Appendix 5 -- Changes since beta 04
+------------------------------------------
+
+This release attempts to make some performence improvements by switching from 
+using mathematical operations to seperate and integrate numerical types to 
+using bitwise operators.
+
+Additionally, this release fixes a bug in the PDB export facility that would 
+cause it to leave out category information.  PDB files written with the 
+previous release are still functionally correct, but if they are written to 
+the handheld the records will all be placed into the "Unfiled" category.  This
+affects backup/restore functionality, as well as any other tools that can 
+export to PDB files.  PRC files are unaffected by this bug.
+
+
+A.6 -- Appendix 6 -- Changes since beta 05
+------------------------------------------
+
+This release has gone through a major code cleanup.  Many unused variables and
+methods have been removed.  Unnecessary import statements have also been 
+removed.  Also added JavaDoc data for packages, and performed various other 
+forms of JavaDoc updates and code cleanups.
+

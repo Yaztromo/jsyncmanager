@@ -1,0 +1,5792 @@
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Launcher.java,v
+Working file: Launcher.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.9
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 11;	selected revisions: 2
+description:
+----------------------------
+revision 1.11
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +3 -3
+Marked classes that should never be overridden as final.
+----------------------------
+revision 1.10
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +17 -17
+JavaDoc updates for the CAS classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/LauncherResources.properties,v
+Working file: LauncherResources.properties
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/package.html,v
+Working file: package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/package.html,v
+Working file: API/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/AbstractConduit.java,v
+Working file: API/Conduit/AbstractConduit.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 2
+description:
+----------------------------
+revision 1.8
+date: 2003/09/13 19:08:27;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.7
+date: 2003/09/09 17:17:43;  author: yaztromo;  state: Exp;  lines: +3 -22
+Removed the getter and setter methods in AbstractConduit for holding onto the ConduitHandler,
+as this violates our design requirements.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/AbstractInstaller.java,v
+Working file: API/Conduit/AbstractInstaller.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.4
+	JSYNCMAN_API_3-0_beta_04: 1.4
+	JSYNCMAN_API_3-0_beta_03: 1.4
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 2
+description:
+----------------------------
+revision 1.6
+date: 2003/09/13 19:08:27;  author: yaztromo;  state: Exp;  lines: +4 -3
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.5
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +2 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/ConduitHandler.java,v
+Working file: API/Conduit/ConduitHandler.java
+head: 1.17
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.15
+	JSYNCMAN_API_3-0_beta_04: 1.15
+	JSYNCMAN_API_3-0_beta_03: 1.15
+	JSYNCMAN_API_3-0_beta02: 1.13
+	JSYNCMAN_API_3-0_beta_01: 1.12
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 18;	selected revisions: 2
+description:
+----------------------------
+revision 1.17
+date: 2003/09/13 19:08:27;  author: yaztromo;  state: Exp;  lines: +15 -15
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.16
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/ConduitHandlerException.java,v
+Working file: API/Conduit/ConduitHandlerException.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.6
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +5 -16
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/ConduitManager.java,v
+Working file: API/Conduit/ConduitManager.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 2
+description:
+----------------------------
+revision 1.8
+date: 2003/09/14 18:03:01;  author: yaztromo;  state: Exp;  lines: +3 -4
+Removed double documentation for a "text" parameter.
+----------------------------
+revision 1.7
+date: 2003/09/13 19:08:27;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/ConduitNotFoundException.java,v
+Working file: API/Conduit/ConduitNotFoundException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/DatabaseNotFoundException.java,v
+Working file: API/Conduit/DatabaseNotFoundException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/Attic/out,v
+Working file: API/Conduit/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Conduit/package.html,v
+Working file: API/Conduit/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/CMPDLPTransferInterface.java,v
+Working file: API/Protocol/CMPDLPTransferInterface.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.4
+	JSYNCMAN_API_3-0_beta_04: 1.4
+	JSYNCMAN_API_3-0_beta_03: 1.4
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+keyword substitution: kv
+total revisions: 5;	selected revisions: 1
+description:
+----------------------------
+revision 1.5
+date: 2003/09/13 19:08:27;  author: yaztromo;  state: Exp;  lines: +3 -3
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/CMP_DLP.java,v
+Working file: API/Protocol/CMP_DLP.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.8
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 2
+description:
+----------------------------
+revision 1.11
+date: 2003/09/13 19:08:27;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.10
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/CMP_Packet.java,v
+Working file: API/Protocol/CMP_Packet.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/DLPError.java,v
+Working file: API/Protocol/DLPError.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/DLPFunctionCallException.java,v
+Working file: API/Protocol/DLPFunctionCallException.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.6
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -12
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/DLP_Packet.java,v
+Working file: API/Protocol/DLP_Packet.java
+head: 1.12
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.10
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.9
+	JSYNCMAN_API_3-0_beta02: 1.9
+	JSYNCMAN_API_3-0_beta_01: 1.8
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 13;	selected revisions: 2
+description:
+----------------------------
+revision 1.12
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.11
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +24 -24
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/GenericPacket.java,v
+Working file: API/Protocol/GenericPacket.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/JHotSync.java,v
+Working file: API/Protocol/JHotSync.java
+head: 1.16
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.15
+	JSYNCMAN_API_3-0_beta_04: 1.14
+	JSYNCMAN_API_3-0_beta_03: 1.14
+	JSYNCMAN_API_3-0_beta02: 1.12
+	JSYNCMAN_API_3-0_beta_01: 1.12
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 17;	selected revisions: 1
+description:
+----------------------------
+revision 1.16
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -7
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Attic/NetCMP_DLP_Client.java,v
+Working file: API/Protocol/NetCMP_DLP_Client.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Attic/NetCMP_DLP_Server.java,v
+Working file: API/Protocol/NetCMP_DLP_Server.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/NotConnectedException.java,v
+Working file: API/Protocol/NotConnectedException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/PADP.java,v
+Working file: API/Protocol/PADP.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.13
+	JSYNCMAN_API_3-0_beta_04: 1.13
+	JSYNCMAN_API_3-0_beta_03: 1.12
+	JSYNCMAN_API_3-0_beta02: 1.8
+	JSYNCMAN_API_3-0_beta_01: 1.8
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 15;	selected revisions: 1
+description:
+----------------------------
+revision 1.14
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +6 -7
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/PADPFragmentSet.java,v
+Working file: API/Protocol/PADPFragmentSet.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 2
+description:
+----------------------------
+revision 1.8
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.7
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/PADP_Packet.java,v
+Working file: API/Protocol/PADP_Packet.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/PADP_PacketTooBigException.java,v
+Working file: API/Protocol/PADP_PacketTooBigException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/PADP_QueueOverrunException.java,v
+Working file: API/Protocol/PADP_QueueOverrunException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/PacketTimer.java,v
+Working file: API/Protocol/PacketTimer.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/PacketTimerInterface.java,v
+Working file: API/Protocol/PacketTimerInterface.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.4
+	JSYNCMAN_API_3-0_beta_04: 1.4
+	JSYNCMAN_API_3-0_beta_03: 1.4
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/SLP.java,v
+Working file: API/Protocol/SLP.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.12
+	JSYNCMAN_API_3-0_beta_04: 1.11
+	JSYNCMAN_API_3-0_beta_03: 1.10
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 14;	selected revisions: 1
+description:
+----------------------------
+revision 1.13
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +24 -31
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/SLP_Packet.java,v
+Working file: API/Protocol/SLP_Packet.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/SLP_QueueOverrunException.java,v
+Working file: API/Protocol/SLP_QueueOverrunException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/USB.java,v
+Working file: API/Protocol/USB.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/USB_Packet.java,v
+Working file: API/Protocol/USB_Packet.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Attic/out,v
+Working file: API/Protocol/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/package.html,v
+Working file: API/Protocol/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPAppPreference.java,v
+Working file: API/Protocol/Util/DLPAppPreference.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.9
+	JSYNCMAN_API_3-0_beta02: 1.9
+	JSYNCMAN_API_3-0_beta_01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPBlock.java,v
+Working file: API/Protocol/Util/DLPBlock.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPCardInfo.java,v
+Working file: API/Protocol/Util/DLPCardInfo.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPDatabase.java,v
+Working file: API/Protocol/Util/DLPDatabase.java
+head: 1.17
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.16
+	JSYNCMAN_API_3-0_beta_04: 1.13
+	JSYNCMAN_API_3-0_beta_03: 1.11
+	JSYNCMAN_API_3-0_beta02: 1.10
+	JSYNCMAN_API_3-0_beta_01: 1.10
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 18;	selected revisions: 1
+description:
+----------------------------
+revision 1.17
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPDatabaseInfo.java,v
+Working file: API/Protocol/Util/DLPDatabaseInfo.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPDatabaseListGroup.java,v
+Working file: API/Protocol/Util/DLPDatabaseListGroup.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPDatabaseSet.java,v
+Working file: API/Protocol/Util/DLPDatabaseSet.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 2
+description:
+----------------------------
+revision 1.8
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.7
+date: 2003/09/10 08:23:19;  author: yaztromo;  state: Exp;  lines: +4 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPRecord.java,v
+Working file: API/Protocol/Util/DLPRecord.java
+head: 1.24
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.24
+	JSYNCMAN_API_3-0_beta_04: 1.23
+	JSYNCMAN_API_3-0_beta_03: 1.22
+	JSYNCMAN_API_3-0_beta02: 1.22
+	JSYNCMAN_API_3-0_beta_01: 1.22
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 25;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPRecordCSV.java,v
+Working file: API/Protocol/Util/DLPRecordCSV.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.11
+	JSYNCMAN_API_3-0_beta_04: 1.11
+	JSYNCMAN_API_3-0_beta_03: 1.11
+	JSYNCMAN_API_3-0_beta02: 1.10
+	JSYNCMAN_API_3-0_beta_01: 1.10
+keyword substitution: kv
+total revisions: 13;	selected revisions: 2
+description:
+----------------------------
+revision 1.13
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.12
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPRecordWriter.java,v
+Working file: API/Protocol/Util/DLPRecordWriter.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+keyword substitution: kv
+total revisions: 7;	selected revisions: 2
+description:
+----------------------------
+revision 1.7
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +6 -6
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.6
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPRecordXML.java,v
+Working file: API/Protocol/Util/DLPRecordXML.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.10
+	JSYNCMAN_API_3-0_beta_04: 1.10
+	JSYNCMAN_API_3-0_beta_03: 1.10
+	JSYNCMAN_API_3-0_beta02: 1.10
+	JSYNCMAN_API_3-0_beta_01: 1.10
+keyword substitution: kv
+total revisions: 11;	selected revisions: 1
+description:
+----------------------------
+revision 1.11
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPResource.java,v
+Working file: API/Protocol/Util/DLPResource.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.8
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +5 -5
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPStorageInfo.java,v
+Working file: API/Protocol/Util/DLPStorageInfo.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPSystemInfo.java,v
+Working file: API/Protocol/Util/DLPSystemInfo.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPUserInfo.java,v
+Working file: API/Protocol/Util/DLPUserInfo.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +8 -12
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLPVersion.java,v
+Working file: API/Protocol/Util/DLPVersion.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +5 -5
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DLP_Date.java,v
+Working file: API/Protocol/Util/DLP_Date.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.8
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/Attic/DLP_XMLDTD_Interface.java,v
+Working file: API/Protocol/Util/DLP_XMLDTD_Interface.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/DatabaseFormatException.java,v
+Working file: API/Protocol/Util/DatabaseFormatException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/EncryptionNotSupportedException.java,v
+Working file: API/Protocol/Util/EncryptionNotSupportedException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/InvalidDLPDateException.java,v
+Working file: API/Protocol/Util/InvalidDLPDateException.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.4
+	JSYNCMAN_API_3-0_beta_04: 1.4
+	JSYNCMAN_API_3-0_beta_03: 1.4
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/JSCSVCell.java,v
+Working file: API/Protocol/Util/JSCSVCell.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.11
+	JSYNCMAN_API_3-0_beta_04: 1.11
+	JSYNCMAN_API_3-0_beta_03: 1.11
+	JSYNCMAN_API_3-0_beta02: 1.11
+	JSYNCMAN_API_3-0_beta_01: 1.11
+keyword substitution: kv
+total revisions: 13;	selected revisions: 2
+description:
+----------------------------
+revision 1.13
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +5 -6
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.12
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -7
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/JSCSVDocument.java,v
+Working file: API/Protocol/Util/JSCSVDocument.java
+head: 1.15
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.13
+	JSYNCMAN_API_3-0_beta_04: 1.13
+	JSYNCMAN_API_3-0_beta_03: 1.13
+	JSYNCMAN_API_3-0_beta02: 1.12
+	JSYNCMAN_API_3-0_beta_01: 1.12
+keyword substitution: kv
+total revisions: 15;	selected revisions: 2
+description:
+----------------------------
+revision 1.15
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -5
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.14
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/JSXMLDate.java,v
+Working file: API/Protocol/Util/JSXMLDate.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/JSXMLDocument.java,v
+Working file: API/Protocol/Util/JSXMLDocument.java
+head: 1.18
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.16
+	JSYNCMAN_API_3-0_beta_04: 1.16
+	JSYNCMAN_API_3-0_beta_03: 1.16
+	JSYNCMAN_API_3-0_beta02: 1.15
+	JSYNCMAN_API_3-0_beta_01: 1.15
+keyword substitution: kv
+total revisions: 18;	selected revisions: 2
+description:
+----------------------------
+revision 1.18
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +6 -5
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.17
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -7
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/JSXMLElement.java,v
+Working file: API/Protocol/Util/JSXMLElement.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/Attic/XMLWriter.java,v
+Working file: API/Protocol/Util/XMLWriter.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/Attic/out,v
+Working file: API/Protocol/Util/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/package.html,v
+Working file: API/Protocol/Util/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/AddressAppBlock.java,v
+Working file: API/Protocol/Util/StdApps/AddressAppBlock.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.8
+	JSYNCMAN_API_3-0_beta_03: 1.8
+	JSYNCMAN_API_3-0_beta02: 1.8
+	JSYNCMAN_API_3-0_beta_01: 1.8
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/Attic/AddressDBCSV.class,v
+Working file: API/Protocol/Util/StdApps/AddressDBCSV.class
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/AddressDBCSV.java,v
+Working file: API/Protocol/Util/StdApps/AddressDBCSV.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.13
+	JSYNCMAN_API_3-0_beta_04: 1.13
+	JSYNCMAN_API_3-0_beta_03: 1.13
+	JSYNCMAN_API_3-0_beta02: 1.13
+	JSYNCMAN_API_3-0_beta_01: 1.13
+keyword substitution: kv
+total revisions: 14;	selected revisions: 1
+description:
+----------------------------
+revision 1.14
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/AddressDBXML.java,v
+Working file: API/Protocol/Util/StdApps/AddressDBXML.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.13
+	JSYNCMAN_API_3-0_beta_04: 1.13
+	JSYNCMAN_API_3-0_beta_03: 1.13
+	JSYNCMAN_API_3-0_beta02: 1.13
+	JSYNCMAN_API_3-0_beta_01: 1.13
+keyword substitution: kv
+total revisions: 14;	selected revisions: 1
+description:
+----------------------------
+revision 1.14
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/AddressRecord.java,v
+Working file: API/Protocol/Util/StdApps/AddressRecord.java
+head: 1.26
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.24
+	JSYNCMAN_API_3-0_beta_04: 1.24
+	JSYNCMAN_API_3-0_beta_03: 1.24
+	JSYNCMAN_API_3-0_beta02: 1.24
+	JSYNCMAN_API_3-0_beta_01: 1.24
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 27;	selected revisions: 2
+description:
+----------------------------
+revision 1.26
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.25
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/CategoryInfo.java,v
+Working file: API/Protocol/Util/StdApps/CategoryInfo.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.11
+	JSYNCMAN_API_3-0_beta_04: 1.11
+	JSYNCMAN_API_3-0_beta_03: 1.11
+	JSYNCMAN_API_3-0_beta02: 1.11
+	JSYNCMAN_API_3-0_beta_01: 1.11
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/DateBookAppBlock.java,v
+Working file: API/Protocol/Util/StdApps/DateBookAppBlock.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.9
+	JSYNCMAN_API_3-0_beta02: 1.9
+	JSYNCMAN_API_3-0_beta_01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 11;	selected revisions: 1
+description:
+----------------------------
+revision 1.10
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/DateBookDBCSV.java,v
+Working file: API/Protocol/Util/StdApps/DateBookDBCSV.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.12
+	JSYNCMAN_API_3-0_beta_04: 1.12
+	JSYNCMAN_API_3-0_beta_03: 1.12
+	JSYNCMAN_API_3-0_beta02: 1.12
+	JSYNCMAN_API_3-0_beta_01: 1.12
+keyword substitution: kvl
+total revisions: 13;	selected revisions: 1
+description:
+----------------------------
+revision 1.13
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/DateBookDBXML.java,v
+Working file: API/Protocol/Util/StdApps/DateBookDBXML.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.12
+	JSYNCMAN_API_3-0_beta_04: 1.12
+	JSYNCMAN_API_3-0_beta_03: 1.12
+	JSYNCMAN_API_3-0_beta02: 1.12
+	JSYNCMAN_API_3-0_beta_01: 1.12
+keyword substitution: kv
+total revisions: 13;	selected revisions: 1
+description:
+----------------------------
+revision 1.13
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +5 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/DateBookRecord.java,v
+Working file: API/Protocol/Util/StdApps/DateBookRecord.java
+head: 1.22
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.21
+	JSYNCMAN_API_3-0_beta_04: 1.21
+	JSYNCMAN_API_3-0_beta_03: 1.21
+	JSYNCMAN_API_3-0_beta02: 1.21
+	JSYNCMAN_API_3-0_beta_01: 1.21
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 23;	selected revisions: 1
+description:
+----------------------------
+revision 1.22
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/DateBookRecordEntry.java,v
+Working file: API/Protocol/Util/StdApps/DateBookRecordEntry.java
+head: 1.20
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.19
+	JSYNCMAN_API_3-0_beta_04: 1.19
+	JSYNCMAN_API_3-0_beta_03: 1.19
+	JSYNCMAN_API_3-0_beta02: 1.19
+	JSYNCMAN_API_3-0_beta_01: 1.19
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 21;	selected revisions: 1
+description:
+----------------------------
+revision 1.20
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ExpenseAppBlock.java,v
+Working file: API/Protocol/Util/StdApps/ExpenseAppBlock.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.9
+	JSYNCMAN_API_3-0_beta02: 1.9
+	JSYNCMAN_API_3-0_beta_01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ExpenseDBCSV.java,v
+Working file: API/Protocol/Util/StdApps/ExpenseDBCSV.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.9
+	JSYNCMAN_API_3-0_beta02: 1.8
+	JSYNCMAN_API_3-0_beta_01: 1.8
+keyword substitution: kvl
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.10
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/Attic/ExpenseDBScanner.java,v
+Working file: API/Protocol/Util/StdApps/ExpenseDBScanner.java
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ExpenseDBXML.java,v
+Working file: API/Protocol/Util/StdApps/ExpenseDBXML.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.9
+	JSYNCMAN_API_3-0_beta02: 1.9
+	JSYNCMAN_API_3-0_beta_01: 1.9
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.10
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -7
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ExpenseRecord.java,v
+Working file: API/Protocol/Util/StdApps/ExpenseRecord.java
+head: 1.21
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.20
+	JSYNCMAN_API_3-0_beta_04: 1.19
+	JSYNCMAN_API_3-0_beta_03: 1.19
+	JSYNCMAN_API_3-0_beta02: 1.19
+	JSYNCMAN_API_3-0_beta_01: 1.19
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 22;	selected revisions: 1
+description:
+----------------------------
+revision 1.21
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MailAppBlock.java,v
+Working file: API/Protocol/Util/StdApps/MailAppBlock.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.9
+	JSYNCMAN_API_3-0_beta_04: 1.9
+	JSYNCMAN_API_3-0_beta_03: 1.9
+	JSYNCMAN_API_3-0_beta02: 1.9
+	JSYNCMAN_API_3-0_beta_01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 11;	selected revisions: 1
+description:
+----------------------------
+revision 1.10
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MailDBCSV.java,v
+Working file: API/Protocol/Util/StdApps/MailDBCSV.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.7
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MailDBXML.java,v
+Working file: API/Protocol/Util/StdApps/MailDBXML.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.11
+	JSYNCMAN_API_3-0_beta_04: 1.11
+	JSYNCMAN_API_3-0_beta_03: 1.11
+	JSYNCMAN_API_3-0_beta02: 1.11
+	JSYNCMAN_API_3-0_beta_01: 1.11
+keyword substitution: kv
+total revisions: 11;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MailRecord.java,v
+Working file: API/Protocol/Util/StdApps/MailRecord.java
+head: 1.20
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.19
+	JSYNCMAN_API_3-0_beta_04: 1.19
+	JSYNCMAN_API_3-0_beta_03: 1.19
+	JSYNCMAN_API_3-0_beta02: 1.19
+	JSYNCMAN_API_3-0_beta_01: 1.19
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 21;	selected revisions: 1
+description:
+----------------------------
+revision 1.20
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MemoAppBlock.java,v
+Working file: API/Protocol/Util/StdApps/MemoAppBlock.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.10
+	JSYNCMAN_API_3-0_beta_04: 1.10
+	JSYNCMAN_API_3-0_beta_03: 1.10
+	JSYNCMAN_API_3-0_beta02: 1.9
+	JSYNCMAN_API_3-0_beta_01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 1
+description:
+----------------------------
+revision 1.11
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MemoDBCSV.java,v
+Working file: API/Protocol/Util/StdApps/MemoDBCSV.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.8
+	JSYNCMAN_API_3-0_beta_03: 1.8
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+keyword substitution: kvl
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MemoDBXML.java,v
+Working file: API/Protocol/Util/StdApps/MemoDBXML.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.10
+	JSYNCMAN_API_3-0_beta_04: 1.10
+	JSYNCMAN_API_3-0_beta_03: 1.10
+	JSYNCMAN_API_3-0_beta02: 1.10
+	JSYNCMAN_API_3-0_beta_01: 1.10
+keyword substitution: kv
+total revisions: 11;	selected revisions: 1
+description:
+----------------------------
+revision 1.11
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/MemoRecord.java,v
+Working file: API/Protocol/Util/StdApps/MemoRecord.java
+head: 1.19
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.19
+	JSYNCMAN_API_3-0_beta_04: 1.18
+	JSYNCMAN_API_3-0_beta_03: 1.18
+	JSYNCMAN_API_3-0_beta02: 1.17
+	JSYNCMAN_API_3-0_beta_01: 1.17
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 20;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/NotepadAppBlock.java,v
+Working file: API/Protocol/Util/StdApps/NotepadAppBlock.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.5
+	JSYNCMAN_API_3-0_beta_01: 1.5
+keyword substitution: kv
+total revisions: 6;	selected revisions: 1
+description:
+----------------------------
+revision 1.6
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +3 -3
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/NotepadRecord.java,v
+Working file: API/Protocol/Util/StdApps/NotepadRecord.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ToDoListAppBlock.java,v
+Working file: API/Protocol/Util/StdApps/ToDoListAppBlock.java
+head: 1.12
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.11
+	JSYNCMAN_API_3-0_beta_04: 1.10
+	JSYNCMAN_API_3-0_beta_03: 1.10
+	JSYNCMAN_API_3-0_beta02: 1.10
+	JSYNCMAN_API_3-0_beta_01: 1.10
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 13;	selected revisions: 1
+description:
+----------------------------
+revision 1.12
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ToDoListDBCSV.java,v
+Working file: API/Protocol/Util/StdApps/ToDoListDBCSV.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+keyword substitution: kvl
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ToDoListDBXML.java,v
+Working file: API/Protocol/Util/StdApps/ToDoListDBXML.java
+head: 1.12
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.11
+	JSYNCMAN_API_3-0_beta_04: 1.11
+	JSYNCMAN_API_3-0_beta_03: 1.11
+	JSYNCMAN_API_3-0_beta02: 1.11
+	JSYNCMAN_API_3-0_beta_01: 1.11
+keyword substitution: kv
+total revisions: 12;	selected revisions: 1
+description:
+----------------------------
+revision 1.12
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/ToDoListRecord.java,v
+Working file: API/Protocol/Util/StdApps/ToDoListRecord.java
+head: 1.19
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.19
+	JSYNCMAN_API_3-0_beta_04: 1.18
+	JSYNCMAN_API_3-0_beta_03: 1.18
+	JSYNCMAN_API_3-0_beta02: 1.18
+	JSYNCMAN_API_3-0_beta_01: 1.18
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 20;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/Attic/out,v
+Working file: API/Protocol/Util/StdApps/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Protocol/Util/StdApps/package.html,v
+Working file: API/Protocol/Util/StdApps/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Resources/Text/JSyncManAPIResources.properties,v
+Working file: API/Resources/Text/JSyncManAPIResources.properties
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Resources/Text/JSyncManAPIResources_fr.properties,v
+Working file: API/Resources/Text/JSyncManAPIResources_fr.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.1
+	JSYNCMAN_API_3-0_beta_04: 1.1
+	JSYNCMAN_API_3-0_beta_03: 1.1
+	JSYNCMAN_API_3-0_beta02: 1.1
+	JSYNCMAN_API_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Resources/Text/JSyncManAPIResources_sv.properties,v
+Working file: API/Resources/Text/JSyncManAPIResources_sv.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.1
+	JSYNCMAN_API_3-0_beta_04: 1.1
+	JSYNCMAN_API_3-0_beta_03: 1.1
+	JSYNCMAN_API_3-0_beta02: 1.1
+	JSYNCMAN_API_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Threads/Attic/NetSynchronizer.java,v
+Working file: API/Threads/NetSynchronizer.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Threads/Synchronizer.java,v
+Working file: API/Threads/Synchronizer.java
+head: 2.104
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 2.101
+	JSYNCMAN_API_3-0_beta_04: 2.101
+	JSYNCMAN_API_3-0_beta_03: 2.100
+	JSYNCMAN_API_3-0_beta02: 2.100
+	JSYNCMAN_API_3-0_beta_01: 2.100
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 19;	selected revisions: 3
+description:
+----------------------------
+revision 2.104
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;  lines: +6 -6
+Update to add package comment files for the JavaDoc generation.
+----------------------------
+revision 2.103
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +7 -9
+A big pile of JavaDoc fixes.
+----------------------------
+revision 2.102
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Threads/SynchronizerListener.java,v
+Working file: API/Threads/SynchronizerListener.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Threads/Attic/out,v
+Working file: API/Threads/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Threads/package.html,v
+Working file: API/Threads/package.html
+head: 2.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 2.1
+date: 2003/09/13 22:40:40;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Tools/Attic/DatabaseExtractor.java,v
+Working file: API/Tools/DatabaseExtractor.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Tools/StringManipulator.java,v
+Working file: API/Tools/StringManipulator.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.6
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Tools/UnsignedByte.java,v
+Working file: API/Tools/UnsignedByte.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Tools/Attic/out,v
+Working file: API/Tools/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Tools/package.html,v
+Working file: API/Tools/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Transport/SLPTransportInterface.java,v
+Working file: API/Transport/SLPTransportInterface.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Transport/SerialTransportInterface.java,v
+Working file: API/Transport/SerialTransportInterface.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.7
+	JSYNCMAN_API_3-0_beta_04: 1.7
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.7
+	JSYNCMAN_API_3-0_beta_01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Transport/TransportException.java,v
+Working file: API/Transport/TransportException.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.4
+	JSYNCMAN_API_3-0_beta_04: 1.4
+	JSYNCMAN_API_3-0_beta_03: 1.4
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Transport/USBTransportInterface.java,v
+Working file: API/Transport/USBTransportInterface.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.6
+	JSYNCMAN_API_3-0_beta_04: 1.6
+	JSYNCMAN_API_3-0_beta_03: 1.4
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Transport/Attic/out,v
+Working file: API/Transport/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/API/Transport/package.html,v
+Working file: API/Transport/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/AboutDialog.java,v
+Working file: Client/AboutDialog.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.7
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 9;	selected revisions: 2
+description:
+----------------------------
+revision 1.9
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +7 -3
+CAS JavaDoc Updates.
+----------------------------
+revision 1.8
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/AbstractSettingsPanel.java,v
+Working file: Client/AbstractSettingsPanel.java
+head: 1.17
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.15
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+keyword substitution: kv
+total revisions: 17;	selected revisions: 2
+description:
+----------------------------
+revision 1.17
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.16
+date: 2003/09/11 23:24:59;  author: yaztromo;  state: Exp;  lines: +60 -11
+Updated JavaDoc.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/ApplicationJFrame.java,v
+Working file: Client/ApplicationJFrame.java
+head: 1.23
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.20
+	JSYNCMAN_CAS_3-0_beta_01: 1.20
+	JSYNCMAN_CAS_3-0_alpha_02: 1.17
+	JSYNCMAN_CAS_3-0_alpha01: 1.15
+keyword substitution: kv
+total revisions: 23;	selected revisions: 3
+description:
+----------------------------
+revision 1.23
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.22
+date: 2003/09/12 07:25:06;  author: yaztromo;  state: Exp;  lines: +71 -83
+JavaDoc updates.
+----------------------------
+revision 1.21
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/ApplicationJMenuBar.java,v
+Working file: Client/ApplicationJMenuBar.java
+head: 1.17
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.14
+	JSYNCMAN_CAS_3-0_beta_01: 1.14
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+keyword substitution: kv
+total revisions: 17;	selected revisions: 3
+description:
+----------------------------
+revision 1.17
+date: 2003/09/12 07:25:06;  author: yaztromo;  state: Exp;  lines: +38 -12
+JavaDoc updates.
+----------------------------
+revision 1.16
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.15
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Client.java,v
+Working file: Client/Client.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.9
+	JSYNCMAN_CAS_3-0_beta_01: 1.9
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.10
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +16 -10
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/ConnectionPanel.java,v
+Working file: Client/ConnectionPanel.java
+head: 1.19
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.15
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.13
+	JSYNCMAN_CAS_3-0_alpha01: 1.11
+keyword substitution: kv
+total revisions: 19;	selected revisions: 4
+description:
+----------------------------
+revision 1.19
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.18
+date: 2003/09/12 07:25:06;  author: yaztromo;  state: Exp;  lines: +38 -14
+JavaDoc updates.
+----------------------------
+revision 1.17
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.16
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/JConduitInstallDialog.java,v
+Working file: Client/JConduitInstallDialog.java
+head: 1.12
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.9
+	JSYNCMAN_CAS_3-0_beta_01: 1.9
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 3
+description:
+----------------------------
+revision 1.12
+date: 2003/09/12 07:25:06;  author: yaztromo;  state: Exp;  lines: +23 -12
+JavaDoc updates.
+----------------------------
+revision 1.11
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -7
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.10
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/JsmHelpSingleton.java,v
+Working file: Client/JsmHelpSingleton.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 2
+description:
+----------------------------
+revision 1.3
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +14 -3
+CAS JavaDoc Updates.
+----------------------------
+revision 1.2
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyMain.java,v
+Working file: Client/LegacyMain.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 3
+description:
+----------------------------
+revision 1.8
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.7
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +11 -3
+CAS JavaDoc Updates.
+----------------------------
+revision 1.6
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +8 -9
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LogJFrame.java,v
+Working file: Client/LogJFrame.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.11
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.9
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+keyword substitution: kv
+total revisions: 14;	selected revisions: 3
+description:
+----------------------------
+revision 1.14
+date: 2003/09/12 17:05:16;  author: yaztromo;  state: Exp;  lines: +19 -6
+JavaDoc updates, and removed unused class UserPreferences.
+----------------------------
+revision 1.13
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.12
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LogStream.java,v
+Working file: Client/LogStream.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.4
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 5;	selected revisions: 1
+description:
+----------------------------
+revision 1.5
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +12 -5
+CAS JavaDoc Updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LogStreamInterface.java,v
+Working file: Client/LogStreamInterface.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/PluginSettings.java,v
+Working file: Client/PluginSettings.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.9
+	JSYNCMAN_CAS_3-0_beta_01: 1.9
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.10
+date: 2003/09/12 18:56:39;  author: yaztromo;  state: Exp;  lines: +28 -9
+JavaDoc updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/RegistrationData.java,v
+Working file: Client/RegistrationData.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.6
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 1
+description:
+----------------------------
+revision 1.7
+date: 2003/09/12 18:56:39;  author: yaztromo;  state: Exp;  lines: +102 -12
+JavaDoc updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/SettingsDialog.java,v
+Working file: Client/SettingsDialog.java
+head: 1.16
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.15
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.12
+	JSYNCMAN_CAS_3-0_alpha01: 1.10
+keyword substitution: kv
+total revisions: 16;	selected revisions: 1
+description:
+----------------------------
+revision 1.16
+date: 2003/09/12 18:56:39;  author: yaztromo;  state: Exp;  lines: +39 -22
+JavaDoc updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/TransportChangedListener.java,v
+Working file: Client/TransportChangedListener.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.3
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.2
+keyword substitution: kv
+total revisions: 4;	selected revisions: 1
+description:
+----------------------------
+revision 1.4
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -5
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Attic/UserPreferences.java,v
+Working file: Client/UserPreferences.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 7;	selected revisions: 2
+description:
+----------------------------
+revision 1.7
+date: 2003/09/12 17:05:16;  author: yaztromo;  state: dead;  lines: +3 -3
+JavaDoc updates, and removed unused class UserPreferences.
+----------------------------
+revision 1.6
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/UserPreferencesPanel.java,v
+Working file: Client/UserPreferencesPanel.java
+head: 1.15
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.11
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.8
+keyword substitution: kv
+total revisions: 15;	selected revisions: 4
+description:
+----------------------------
+revision 1.15
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.14
+date: 2003/09/11 23:24:59;  author: yaztromo;  state: Exp;  lines: +14 -3
+Updated JavaDoc.
+----------------------------
+revision 1.13
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.12
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/jConduitsPanel.java,v
+Working file: Client/jConduitsPanel.java
+head: 1.24
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.19
+	JSYNCMAN_CAS_3-0_beta_01: 1.19
+	JSYNCMAN_CAS_3-0_alpha_02: 1.17
+	JSYNCMAN_CAS_3-0_alpha01: 1.11
+keyword substitution: kv
+total revisions: 24;	selected revisions: 5
+description:
+----------------------------
+revision 1.24
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.23
+date: 2003/09/12 17:05:16;  author: yaztromo;  state: Exp;  lines: +25 -6
+JavaDoc updates, and removed unused class UserPreferences.
+----------------------------
+revision 1.22
+date: 2003/09/12 07:25:06;  author: yaztromo;  state: Exp;  lines: +13 -13
+JavaDoc updates.
+----------------------------
+revision 1.21
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.20
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Attic/out,v
+Working file: Client/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/package.html,v
+Working file: Client/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/DetailedErrorMessageDialog.java,v
+Working file: Client/GUIParts/DetailedErrorMessageDialog.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.8
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 3
+description:
+----------------------------
+revision 1.11
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +7 -6
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.10
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -7
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.9
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +28 -3
+CAS JavaDoc Updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Attic/ImagePanel.java,v
+Working file: Client/GUIParts/ImagePanel.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.2
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/ImageSetPanel.java,v
+Working file: Client/GUIParts/ImageSetPanel.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.7
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 9;	selected revisions: 2
+description:
+----------------------------
+revision 1.9
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -10
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.8
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +16 -10
+CAS JavaDoc Updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/RestoreDialog.java,v
+Working file: Client/GUIParts/RestoreDialog.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 2
+description:
+----------------------------
+revision 1.3
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.2
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +5 -7
+CAS JavaDoc Updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Attic/StatusDialog.form,v
+Working file: Client/GUIParts/StatusDialog.form
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/StatusDialog.java,v
+Working file: Client/GUIParts/StatusDialog.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.8
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+keyword substitution: kv
+total revisions: 11;	selected revisions: 3
+description:
+----------------------------
+revision 1.11
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +5 -5
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.10
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -14
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.9
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +13 -10
+CAS JavaDoc Updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Attic/out,v
+Working file: Client/GUIParts/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/package.html,v
+Working file: Client/GUIParts/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/done-dim.gif,v
+Working file: Client/GUIParts/Resources/Images/done-dim.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/done.gif,v
+Working file: Client/GUIParts/Resources/Images/done.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/start-dim.gif,v
+Working file: Client/GUIParts/Resources/Images/start-dim.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/start.gif,v
+Working file: Client/GUIParts/Resources/Images/start.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/sync-dim.gif,v
+Working file: Client/GUIParts/Resources/Images/sync-dim.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/sync.gif,v
+Working file: Client/GUIParts/Resources/Images/sync.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources.properties,v
+Working file: Client/GUIParts/Resources/Text/StatusDialogResources.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Layout/Attic/TableLayout.License.txt,v
+Working file: Client/Layout/TableLayout.License.txt
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Layout/Attic/TableLayout.java,v
+Working file: Client/Layout/TableLayout.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.2
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Layout/Attic/TableLayoutConstants.java,v
+Working file: Client/Layout/TableLayoutConstants.java
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Layout/Attic/TableLayoutConstraints.java,v
+Working file: Client/Layout/TableLayoutConstraints.java
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/AddConduitDialog.java,v
+Working file: Client/LegacyClient/AddConduitDialog.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.6
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/ComSelectDialog.java,v
+Working file: Client/LegacyClient/ComSelectDialog.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.11
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/DBSetSelectDialog.java,v
+Working file: Client/LegacyClient/DBSetSelectDialog.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.7
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/DatabaseViewer.java,v
+Working file: Client/LegacyClient/DatabaseViewer.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/DeleterConfirmDialog.java,v
+Working file: Client/LegacyClient/DeleterConfirmDialog.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/DeleterFrame.java,v
+Working file: Client/LegacyClient/DeleterFrame.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/DeleterSelectionFrame.java,v
+Working file: Client/LegacyClient/DeleterSelectionFrame.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/GetURLDialog.java,v
+Working file: Client/LegacyClient/GetURLDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/ImageCanvas.java,v
+Working file: Client/LegacyClient/ImageCanvas.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.6
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/JSyncManagerFrame.java,v
+Working file: Client/LegacyClient/JSyncManagerFrame.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.11
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/LogFrame.java,v
+Working file: Client/LegacyClient/LogFrame.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.6
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/MessageDialog.java,v
+Working file: Client/LegacyClient/MessageDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/NoPortHandlerAvailableException.java,v
+Working file: Client/LegacyClient/NoPortHandlerAvailableException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/RemoveConduitDialog.java,v
+Working file: Client/LegacyClient/RemoveConduitDialog.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.6
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 1
+description:
+----------------------------
+revision 1.7
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/RestoreDBVerifyDlg.java,v
+Working file: Client/LegacyClient/RestoreDBVerifyDlg.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.6
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SecurityDialog.java,v
+Working file: Client/LegacyClient/SecurityDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SyncFrame.java,v
+Working file: Client/LegacyClient/SyncFrame.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.6
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +9 -9
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SyncPanel.java,v
+Working file: Client/LegacyClient/SyncPanel.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.6
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 1
+description:
+----------------------------
+revision 1.7
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +9 -11
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SyncWindow.java,v
+Working file: Client/LegacyClient/SyncWindow.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.6
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +9 -9
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/UserNameEntryDialog.java,v
+Working file: Client/LegacyClient/UserNameEntryDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/out,v
+Working file: Client/LegacyClient/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/package.html,v
+Working file: Client/LegacyClient/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/done-dim.gif,v
+Working file: Client/LegacyClient/Resources/Images/done-dim.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/done.gif,v
+Working file: Client/LegacyClient/Resources/Images/done.gif
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.3
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/icon1.gif,v
+Working file: Client/LegacyClient/Resources/Images/icon1.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/start-dim.gif,v
+Working file: Client/LegacyClient/Resources/Images/start-dim.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/start.gif,v
+Working file: Client/LegacyClient/Resources/Images/start.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/sync-dim.gif,v
+Working file: Client/LegacyClient/Resources/Images/sync-dim.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/sync.gif,v
+Working file: Client/LegacyClient/Resources/Images/sync.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Text/JSyncManLegacyClientResources.properties,v
+Working file: Client/LegacyClient/Resources/Text/JSyncManLegacyClientResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.4
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/background.png,v
+Working file: Client/Resources/Images/background.png
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon16.gif,v
+Working file: Client/Resources/Images/icon16.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon20.gif,v
+Working file: Client/Resources/Images/icon20.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon32.gif,v
+Working file: Client/Resources/Images/icon32.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon40.gif,v
+Working file: Client/Resources/Images/icon40.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/logo_large.gif,v
+Working file: Client/Resources/Images/logo_large.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/logo_small.png,v
+Working file: Client/Resources/Images/logo_small.png
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/osi-certified-60x50.gif,v
+Working file: Client/Resources/Images/osi-certified-60x50.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Text/JSyncManClientResources.properties,v
+Working file: Client/Resources/Text/JSyncManClientResources.properties
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.11
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/DefaultConduit.java,v
+Working file: Conduit/DefaultConduit.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.8
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 3
+description:
+----------------------------
+revision 1.11
+date: 2003/09/12 21:12:17;  author: yaztromo;  state: Exp;  lines: +9 -4
+Fixed a NullPointerException in the Email jConduit, and another in the DefaultConduit.
+----------------------------
+revision 1.10
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.9
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +14 -3
+JavaDoc updates for the CAS classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Attic/out,v
+Working file: Conduit/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/package.html,v
+Working file: Conduit/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Alerter/Alerter.java,v
+Working file: Conduit/Alerter/Alerter.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 6;	selected revisions: 1
+description:
+----------------------------
+revision 1.6
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +3 -3
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Alerter/package.html,v
+Working file: Conduit/Alerter/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/Deleter.java,v
+Working file: Conduit/Deleter/Deleter.java
+head: 1.12
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.8
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 12;	selected revisions: 4
+description:
+----------------------------
+revision 1.12
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -6
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.11
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+----------------------------
+revision 1.10
+date: 2003/09/09 22:08:36;  author: yaztromo;  state: Exp;  lines: +12 -3
+Accidentially removed a required method from the Deleter jConduit.
+----------------------------
+revision 1.9
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +7 -11
+JavaDoc updates for the CAS classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/DeleterConfirmDialog.java,v
+Working file: Conduit/Deleter/DeleterConfirmDialog.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 4;	selected revisions: 3
+description:
+----------------------------
+revision 1.4
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +3 -6
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.3
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +153 -134
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.2
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/DeleterSelectionFrame.java,v
+Working file: Conduit/Deleter/DeleterSelectionFrame.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.2
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 4;	selected revisions: 2
+description:
+----------------------------
+revision 1.4
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +193 -143
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.3
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/Attic/JConduit.java,v
+Working file: Conduit/Deleter/JConduit.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/Attic/out,v
+Working file: Conduit/Deleter/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/package.html,v
+Working file: Conduit/Deleter/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/Attic/ConnectionsPanel.form,v
+Working file: Conduit/Email/ConnectionsPanel.form
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/ConnectionsPanel.java,v
+Working file: Conduit/Email/ConnectionsPanel.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.11
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 14;	selected revisions: 3
+description:
+----------------------------
+revision 1.14
+date: 2003/09/23 02:45:30;  author: yaztromo;  state: Exp;  lines: +24 -33
+JavaDoc updates for the e-mail jConduit.
+----------------------------
+revision 1.13
+date: 2003/09/15 12:05:07;  author: dingodave;  state: Exp;  lines: +23 -6
+Fixed javadoc comments
+----------------------------
+revision 1.12
+date: 2003/09/13 19:08:28;  author: yaztromo;  state: Exp;  lines: +4 -5
+A big pile of JavaDoc fixes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/Email.java,v
+Working file: Conduit/Email/Email.java
+head: 1.22
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.14
+	JSYNCMAN_CAS_3-0_beta_01: 1.14
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+keyword substitution: kv
+total revisions: 22;	selected revisions: 8
+description:
+----------------------------
+revision 1.22
+date: 2003/09/23 02:50:12;  author: yaztromo;  state: Exp;  lines: +5 -5
+Fixed a problem with the last update that accidentially marked two protected methods as private.
+----------------------------
+revision 1.21
+date: 2003/09/23 02:45:30;  author: yaztromo;  state: Exp;  lines: +83 -108
+JavaDoc updates for the e-mail jConduit.
+----------------------------
+revision 1.20
+date: 2003/09/15 12:05:08;  author: dingodave;  state: Exp;  lines: +111 -35
+Fixed javadoc comments
+----------------------------
+revision 1.19
+date: 2003/09/13 19:08:29;  author: yaztromo;  state: Exp;  lines: +3 -3
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.18
+date: 2003/09/12 21:12:17;  author: yaztromo;  state: Exp;  lines: +5 -5
+Fixed a NullPointerException in the Email jConduit, and another in the DefaultConduit.
+----------------------------
+revision 1.17
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +5 -12
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.16
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+----------------------------
+revision 1.15
+date: 2003/09/09 17:17:44;  author: yaztromo;  state: Exp;  lines: +26 -4
+Removed the getter and setter methods in AbstractConduit for holding onto the ConduitHandler,
+as this violates our design requirements.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/Email_Base.java,v
+Working file: Conduit/Email/Email_Base.java
+head: 1.18
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.14
+	JSYNCMAN_CAS_3-0_beta_01: 1.14
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+keyword substitution: kv
+total revisions: 18;	selected revisions: 4
+description:
+----------------------------
+revision 1.18
+date: 2003/09/23 02:45:31;  author: yaztromo;  state: Exp;  lines: +30 -32
+JavaDoc updates for the e-mail jConduit.
+----------------------------
+revision 1.17
+date: 2003/09/15 12:05:08;  author: dingodave;  state: Exp;  lines: +25 -21
+Fixed javadoc comments
+----------------------------
+revision 1.16
+date: 2003/09/12 21:12:17;  author: yaztromo;  state: Exp;  lines: +14 -3
+Fixed a NullPointerException in the Email jConduit, and another in the DefaultConduit.
+----------------------------
+revision 1.15
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/PopMail.java,v
+Working file: Conduit/Email/PopMail.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.11
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.8
+keyword substitution: kv
+total revisions: 14;	selected revisions: 3
+description:
+----------------------------
+revision 1.14
+date: 2003/09/23 02:45:31;  author: yaztromo;  state: Exp;  lines: +45 -53
+JavaDoc updates for the e-mail jConduit.
+----------------------------
+revision 1.13
+date: 2003/09/15 12:05:08;  author: dingodave;  state: Exp;  lines: +50 -7
+Fixed javadoc comments
+----------------------------
+revision 1.12
+date: 2003/09/12 21:12:17;  author: yaztromo;  state: Exp;  lines: +12 -11
+Fixed a NullPointerException in the Email jConduit, and another in the DefaultConduit.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/SmtpAuthenticator.java,v
+Working file: Conduit/Email/SmtpAuthenticator.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.4
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 6;	selected revisions: 2
+description:
+----------------------------
+revision 1.6
+date: 2003/09/23 02:45:31;  author: yaztromo;  state: Exp;  lines: +16 -18
+JavaDoc updates for the e-mail jConduit.
+----------------------------
+revision 1.5
+date: 2003/09/15 12:05:09;  author: dingodave;  state: Exp;  lines: +28 -20
+Fixed javadoc comments
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/SmtpMail.java,v
+Working file: Conduit/Email/SmtpMail.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.7
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 10;	selected revisions: 3
+description:
+----------------------------
+revision 1.10
+date: 2003/09/23 02:45:31;  author: yaztromo;  state: Exp;  lines: +51 -58
+JavaDoc updates for the e-mail jConduit.
+----------------------------
+revision 1.9
+date: 2003/09/15 12:05:09;  author: dingodave;  state: Exp;  lines: +59 -2
+Fixed javadoc comments
+----------------------------
+revision 1.8
+date: 2003/09/12 21:12:17;  author: yaztromo;  state: Exp;  lines: +7 -6
+Fixed a NullPointerException in the Email jConduit, and another in the DefaultConduit.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/package.html,v
+Working file: Conduit/Email/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Installer/Installer.java,v
+Working file: Conduit/Installer/Installer.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.10
+	JSYNCMAN_CAS_3-0_beta_01: 1.10
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 14;	selected revisions: 4
+description:
+----------------------------
+revision 1.14
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -8
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.13
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+----------------------------
+revision 1.12
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +7 -5
+JavaDoc updates for the CAS classes.
+----------------------------
+revision 1.11
+date: 2003/09/09 17:17:44;  author: yaztromo;  state: Exp;  lines: +5 -5
+Removed the getter and setter methods in AbstractConduit for holding onto the ConduitHandler,
+as this violates our design requirements.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Installer/Attic/JConduit.java,v
+Working file: Conduit/Installer/JConduit.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Installer/Attic/out,v
+Working file: Conduit/Installer/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Installer/package.html,v
+Working file: Conduit/Installer/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/NotepadViewer/ImagePanel.java,v
+Working file: Conduit/NotepadViewer/ImagePanel.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.3
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 2
+description:
+----------------------------
+revision 1.5
+date: 2003/09/13 19:08:29;  author: yaztromo;  state: Exp;  lines: +4 -4
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.4
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +15 -3
+CAS JavaDoc Updates.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/NotepadViewer/NotepadViewer.java,v
+Working file: Conduit/NotepadViewer/NotepadViewer.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.7
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 11;	selected revisions: 4
+description:
+----------------------------
+revision 1.11
+date: 2003/09/13 19:08:29;  author: yaztromo;  state: Exp;  lines: +3 -3
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.10
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +2 -4
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.9
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +3 -3
+CAS JavaDoc Updates.
+----------------------------
+revision 1.8
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +3 -3
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/NotepadViewer/NotepadViewerJPanel.java,v
+Working file: Conduit/NotepadViewer/NotepadViewerJPanel.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.4
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.2
+keyword substitution: kv
+total revisions: 7;	selected revisions: 3
+description:
+----------------------------
+revision 1.7
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +2 -3
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.6
+date: 2003/09/10 00:18:15;  author: yaztromo;  state: Exp;  lines: +27 -8
+CAS JavaDoc Updates.
+----------------------------
+revision 1.5
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +3 -3
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/NotepadViewer/package.html,v
+Working file: Conduit/NotepadViewer/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/AlerterConduitResources.properties,v
+Working file: Conduit/Resources/Text/AlerterConduitResources.properties
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.3
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/DefaultConduitResources.properties,v
+Working file: Conduit/Resources/Text/DefaultConduitResources.properties
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/DeleterConduitResources.properties,v
+Working file: Conduit/Resources/Text/DeleterConduitResources.properties
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.3
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/EmailConduitResources.properties,v
+Working file: Conduit/Resources/Text/EmailConduitResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.4
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/InstallerConduitResources.properties,v
+Working file: Conduit/Resources/Text/InstallerConduitResources.properties
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.3
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/NotepadViewerConduitResources.properties,v
+Working file: Conduit/Resources/Text/NotepadViewerConduitResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.4
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/TextDumpConduitResources.properties,v
+Working file: Conduit/Resources/Text/TextDumpConduitResources.properties
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.5
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/TextDump/Attic/JConduit.java,v
+Working file: Conduit/TextDump/JConduit.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 13;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/TextDump/TextDump.java,v
+Working file: Conduit/TextDump/TextDump.java
+head: 1.18
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.15
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.14
+	JSYNCMAN_CAS_3-0_alpha01: 1.11
+keyword substitution: kv
+total revisions: 18;	selected revisions: 3
+description:
+----------------------------
+revision 1.18
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +2 -3
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.17
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +3 -3
+Marked classes that should never be overridden as final.
+----------------------------
+revision 1.16
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +44 -41
+JavaDoc updates for the CAS classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/TextDump/package.html,v
+Working file: Conduit/TextDump/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/conditions.html,v
+Working file: Help/conditions.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/credits.html,v
+Working file: Help/credits.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_backup.html,v
+Working file: Help/howto_backup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_export.html,v
+Working file: Help/howto_export.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_restore.html,v
+Working file: Help/howto_restore.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_toc.XML,v
+Working file: Help/howto_toc.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/infrared_setup.html,v
+Working file: Help/infrared_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/installer_use.html,v
+Working file: Help/installer_use.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_configure.html,v
+Working file: Help/jconduit_configure.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_create.html,v
+Working file: Help/jconduit_create.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_install.html,v
+Working file: Help/jconduit_install.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_remove.html,v
+Working file: Help/jconduit_remove.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_toc.XML,v
+Working file: Help/jconduit_toc.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsm_welcome.html,v
+Working file: Help/jsm_welcome.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsyncman.hs,v
+Working file: Help/jsyncman.hs
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.2
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsyncman_index.XML,v
+Working file: Help/jsyncman_index.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsyncman_map.XML,v
+Working file: Help/jsyncman_map.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/licensing_toc.XML,v
+Working file: Help/licensing_toc.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/logo_large.gif,v
+Working file: Help/logo_large.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/open_source.html,v
+Working file: Help/open_source.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/osi-certified-60x50.gif,v
+Working file: Help/osi-certified-60x50.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/preferences_toc.XML,v
+Working file: Help/preferences_toc.XML
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.2
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/serial_dock_setup.html,v
+Working file: Help/serial_dock_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/serial_modem_setup.html,v
+Working file: Help/serial_modem_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/time_sync_setup.html,v
+Working file: Help/time_sync_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/transport_toc.XML,v
+Working file: Help/transport_toc.XML
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.2
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/usb_dock_setup.html,v
+Working file: Help/usb_dock_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/view_sync_log.html,v
+Working file: Help/view_sync_log.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/warranty.html,v
+Working file: Help/warranty.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Attic/NetSyncServer.java,v
+Working file: Server/NetSyncServer.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Attic/RemoteManagementListener.java,v
+Working file: Server/RemoteManagementListener.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Server.java,v
+Working file: Server/Server.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.10
+	JSYNCMAN_CAS_3-0_beta_01: 1.10
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.8
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 14;	selected revisions: 3
+description:
+----------------------------
+revision 1.13
+date: 2003/09/13 19:08:29;  author: yaztromo;  state: Exp;  lines: +4 -5
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.12
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -14
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+----------------------------
+revision 1.11
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +68 -62
+JavaDoc updates for the CAS classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Attic/out,v
+Working file: Server/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/package.html,v
+Working file: Server/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/CommAPITester.java,v
+Working file: Tools/CommAPITester.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.2
+keyword substitution: kv
+total revisions: 4;	selected revisions: 2
+description:
+----------------------------
+revision 1.4
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+----------------------------
+revision 1.3
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +13 -5
+JavaDoc updates for the CAS classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/ConduitInstallerTool.java,v
+Working file: Tools/ConduitInstallerTool.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.2
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+	JSYNCMAN_CAS_3-0_alpha_02: 1.2
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 1
+description:
+----------------------------
+revision 1.3
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/TestIfClassExists.java,v
+Working file: Tools/TestIfClassExists.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 2
+description:
+----------------------------
+revision 1.3
+date: 2003/09/09 22:42:42;  author: yaztromo;  state: Exp;  lines: +4 -4
+Marked classes that should never be overridden as final.
+----------------------------
+revision 1.2
+date: 2003/09/09 21:56:47;  author: yaztromo;  state: Exp;  lines: +11 -3
+JavaDoc updates for the CAS classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/package.html,v
+Working file: Tools/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/Resources/Text/ConduitInstallerToolResources.properties,v
+Working file: Tools/Resources/Text/ConduitInstallerToolResources.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_02: 1.1
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/CommAPITransport.java,v
+Working file: Transport/CommAPITransport.java
+head: 1.20
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.18
+	JSYNCMAN_API_3-0_beta_04: 1.18
+	JSYNCMAN_API_3-0_beta_03: 1.18
+	JSYNCMAN_API_3-0_beta02: 1.17
+	JSYNCMAN_API_3-0_beta_01: 1.17
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 21;	selected revisions: 2
+description:
+----------------------------
+revision 1.20
+date: 2003/09/13 19:08:29;  author: yaztromo;  state: Exp;  lines: +4 -5
+A big pile of JavaDoc fixes.
+----------------------------
+revision 1.19
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/DebugTransport.java,v
+Working file: Transport/DebugTransport.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.8
+	JSYNCMAN_API_3-0_beta_04: 1.8
+	JSYNCMAN_API_3-0_beta_03: 1.7
+	JSYNCMAN_API_3-0_beta02: 1.6
+	JSYNCMAN_API_3-0_beta_01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/JUSBTransport.java,v
+Working file: Transport/JUSBTransport.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.13
+	JSYNCMAN_API_3-0_beta_04: 1.13
+	JSYNCMAN_API_3-0_beta_03: 1.12
+	JSYNCMAN_API_3-0_beta02: 1.12
+	JSYNCMAN_API_3-0_beta_01: 1.12
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 15;	selected revisions: 1
+description:
+----------------------------
+revision 1.14
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +4 -13
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/ModemTransport.java,v
+Working file: Transport/ModemTransport.java
+head: 1.17
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.16
+	JSYNCMAN_API_3-0_beta_04: 1.16
+	JSYNCMAN_API_3-0_beta_03: 1.16
+	JSYNCMAN_API_3-0_beta02: 1.15
+	JSYNCMAN_API_3-0_beta_01: 1.15
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 18;	selected revisions: 1
+description:
+----------------------------
+revision 1.17
+date: 2003/09/10 08:23:20;  author: yaztromo;  state: Exp;  lines: +3 -5
+All sorts of code cleanup:
+
+  - Got rid of unused fields, variables, and methods,
+  - Got rid of all unnecessary imports
+  - Fixed the DLP_Packet class so it used its static constant names instead of just the constant values when dealing with flags
+  - Lots of other code cleanups.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/Attic/out,v
+Working file: Transport/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/package.html,v
+Working file: Transport/package.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/09/13 22:40:41;  author: yaztromo;  state: Exp;
+Update to add package comment files for the JavaDoc generation.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/Resources/Text/CommAPITransportResources.properties,v
+Working file: Transport/Resources/Text/CommAPITransportResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.4
+	JSYNCMAN_API_3-0_beta_04: 1.4
+	JSYNCMAN_API_3-0_beta_03: 1.4
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/Resources/Text/CommAPITransportResources_fr.properties,v
+Working file: Transport/Resources/Text/CommAPITransportResources_fr.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.1
+	JSYNCMAN_API_3-0_beta_04: 1.1
+	JSYNCMAN_API_3-0_beta_03: 1.1
+	JSYNCMAN_API_3-0_beta02: 1.1
+	JSYNCMAN_API_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/Resources/Text/CommAPITransportResources_sv.properties,v
+Working file: Transport/Resources/Text/CommAPITransportResources_sv.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.1
+	JSYNCMAN_API_3-0_beta_04: 1.1
+	JSYNCMAN_API_3-0_beta_03: 1.1
+	JSYNCMAN_API_3-0_beta02: 1.1
+	JSYNCMAN_API_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/Resources/Text/JUSBTransportResources.properties,v
+Working file: Transport/Resources/Text/JUSBTransportResources.properties
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.5
+	JSYNCMAN_API_3-0_beta_04: 1.5
+	JSYNCMAN_API_3-0_beta_03: 1.5
+	JSYNCMAN_API_3-0_beta02: 1.4
+	JSYNCMAN_API_3-0_beta_01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/Resources/Text/JUSBTransportResources_fr.properties,v
+Working file: Transport/Resources/Text/JUSBTransportResources_fr.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.1
+	JSYNCMAN_API_3-0_beta_04: 1.1
+	JSYNCMAN_API_3-0_beta_03: 1.1
+	JSYNCMAN_API_3-0_beta02: 1.1
+	JSYNCMAN_API_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Transport/Resources/Text/JUSBTransportResources_sv.properties,v
+Working file: Transport/Resources/Text/JUSBTransportResources_sv.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_API_3-0_beta_05: 1.1
+	JSYNCMAN_API_3-0_beta_04: 1.1
+	JSYNCMAN_API_3-0_beta_03: 1.1
+	JSYNCMAN_API_3-0_beta02: 1.1
+	JSYNCMAN_API_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
