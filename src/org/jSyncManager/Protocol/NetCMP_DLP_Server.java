@@ -1,0 +1,91 @@
+package jSyncManager.Protocol;
+
+import java.net.*;
+import java.io.*;
+import jSyncManager.Tools.*;
+
+/** NetCMP_DLP_Server class.
+  * This class provides the server functionality for
+  * the remote handling of CMP and DLP packets.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @version 1.0
+  */
+  
+public class NetCMP_DLP_Server extends CMP_DLP {
+	Socket socket=null;
+	private ObjectOutputStream oos=null;
+	private ObjectInputStream ois=null;
+/**
+ * NetCMP_DLP_Server constructor comment.
+ * @param padp jSyncManager.Protocol.PADP
+ */
+public NetCMP_DLP_Server(Socket skt) throws IOException {
+	socket=skt;
+
+	oos=new ObjectOutputStream(skt.getOutputStream());
+	ois=new ObjectInputStream(skt.getInputStream());
+}
+public void connect() throws NotConnectedException {
+	byte speedFlag = 0;
+	
+	try {
+		GenericPacket pkt = (GenericPacket)ois.readObject();
+		if(determinePacketType(pkt)) return;
+		if(speed!=9600) speedFlag = -128;
+
+		pkt=new GenericPacket(new CMP_Packet((byte)2, speedFlag, (byte)0, (byte)0, speed).packet2Bytes(), (byte)3, (byte)3);
+	
+		oos.writeObject(pkt);
+	} catch(Exception e) {
+		throw new NotConnectedException(e.toString());
+	} 
+	
+	connected = true;
+}
+public void disconnect(char c) {
+	super.disconnect(c);
+	try {
+		socket.close();
+	} catch(IOException ex) {}
+}
+public DLP_Packet getDLPPacket(DLP_Packet pkt) throws NotConnectedException, DLPError {
+	GenericPacket tmpPkt;
+	if(!connected) throw new NotConnectedException("Not connected.");
+
+	try {
+		tmpPkt=new GenericPacket(pkt.packet2Bytes(), pkt.hostSocket, pkt.serverSocket);
+		oos.writeObject(tmpPkt);
+	} catch(IOException ex) {
+		throw new NotConnectedException();
+	}
+
+	try {
+		tmpPkt = (GenericPacket)ois.readObject();
+	} catch (Exception e) {
+		throw new NotConnectedException(e.toString());
+	}
+
+	if(tmpPkt == null) {
+		throw new NotConnectedException();
+	}
+
+	if(tmpPkt.data == null) {
+		throw new NotConnectedException();
+	}
+
+	if((tmpPkt.data[0] < 16) & (tmpPkt.data[0] >= 0)) {
+		return null;
+	}
+	
+	DLP_Packet dlpPkt = DLP_Packet.bytes2Packet(tmpPkt.data);
+
+	if(dlpPkt.getErrorCode() != 0) {
+		throw new DLPError(dlpPkt);
+	} else {
+		return dlpPkt;
+	}
+}
+public void suspend() throws NotConnectedException {
+	disconnect((char)0);
+}
+}

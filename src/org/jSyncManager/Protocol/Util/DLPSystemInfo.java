@@ -1,0 +1,97 @@
+package jSyncManager.Protocol.Util;
+
+import jSyncManager.Protocol.DLPFunctionCallException;
+import jSyncManager.Tools.UnsignedByte;
+import java.io.Serializable;
+
+/** DLPSystemInfo class.
+  * This class holds system information.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @version 1.0
+  */
+
+public class DLPSystemInfo implements Serializable {
+	private int romVersion=0;
+	private int localeID=0;
+	private byte prodIDSize=0;
+	private int productID=0;
+	private DLPVersion dlpVersion=new DLPVersion(1,3); // Claim to be DLP ver 1.3
+	private DLPVersion compatibilityVersion=new DLPVersion();
+	private int maxRecordSize=-1;
+	private boolean extInfo=false;
+public DLPSystemInfo(byte arg1[], byte arg2[]) throws DLPFunctionCallException {
+	int i = 0;
+
+	try {
+		setRomVersion(UnsignedByte.unsignedBytes2Int(arg1[i++], arg1[i++], arg1[i++], arg1[i++]));
+		setLocaleID(UnsignedByte.unsignedBytes2Int(arg1[i++], arg1[i++], arg1[i++], arg1[i++]));
+		i++;
+		setProdIDSize(UnsignedByte.intValue(arg1[i++]));
+		setProductID(UnsignedByte.unsignedBytes2Int(arg1[i++], arg1[i++], arg1[i++], arg1[i++]));
+
+		if(arg2 != null) {
+			int j = 0;
+			extInfo = true;
+			setDlpVersion(new DLPVersion(UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++]), UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++])));
+			setCompatibilityVersion(new DLPVersion(UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++]), UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++])));
+			setMaxRecordSize(UnsignedByte.unsignedBytes2Int(arg2[j++], arg2[j++], arg2[j++], arg2[j++]));
+		}
+	} catch(Throwable t) {
+		throw new DLPFunctionCallException("Error while parsing System Info: " + t.toString()+"\n"+toString(), DLPFunctionCallException.NO_DLP_ERROR);
+	}
+}
+public DLPVersion getCompatibilityVersion() {
+	return compatibilityVersion;
+}
+public DLPVersion getDlpVersion() {
+	return dlpVersion;
+}
+public int getLocaleID() {
+	return localeID;
+}
+public int getMaxRecordSize() {
+	return maxRecordSize;
+}
+public int getProductID() {
+	return productID;
+}
+public int getRomVersion() {
+	return romVersion;
+}
+private void setCompatibilityVersion(DLPVersion dlpversion) {
+	compatibilityVersion = dlpversion;
+}
+private void setDlpVersion(DLPVersion dlpversion) {
+	dlpVersion = dlpversion;
+}
+private void setLocaleID(int i) {
+	localeID = i;
+}
+private void setMaxRecordSize(int i) {
+	maxRecordSize = i;
+}
+private void setProdIDSize(int i) {
+	prodIDSize=(byte)i;
+}
+private void setProductID(int i) {
+	productID = i;
+}
+private void setRomVersion(int i) {
+	romVersion = i;
+}
+public String toString() {
+	StringBuffer stringbuffer = new StringBuffer();
+	stringbuffer.append("ROM Version:           " + romVersion + "\n");
+	stringbuffer.append("Locale ID:             " + localeID + "\n");
+	stringbuffer.append("Product ID:            " + productID + "\n");
+
+	if(!extInfo) {
+		return stringbuffer.toString();
+	} else {
+		stringbuffer.append("DLP Version:           " + dlpVersion.toString() + "\n");
+		stringbuffer.append("Compatibility Version: " + compatibilityVersion.toString() + "\n");
+		stringbuffer.append("Maximum record Size:   " + maxRecordSize + "\n");
+		return stringbuffer.toString();
+	}
+}
+}

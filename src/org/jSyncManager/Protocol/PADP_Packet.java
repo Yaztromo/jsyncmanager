@@ -1,0 +1,86 @@
+package jSyncManager.Protocol;
+
+import jSyncManager.Tools.UnsignedByte;
+import java.io.Serializable;
+
+/** PADP_Packet class.
+  * This class provides the class representation of a PADP packet.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @version 1.0
+  */
+
+public class PADP_Packet implements Serializable {
+	public static final byte DATA = 1;
+	public static final byte ACK = 2;
+	public static final byte NACK = 3;
+	public static final byte TICKLE = 4;
+	public static final byte ABORT = 8;
+	public static final byte FIRST_FRAGMENT = -128;
+	public static final byte LAST_FRAGMENT = 64;
+	public static final byte OUT_OF_MEMORY = 32;
+	public byte packetType;
+	public byte flags;
+	public char packetSize;
+	public byte data[];
+	public byte destinationSocket;
+	public byte sourceSocket;
+	public byte transactionID;
+	public boolean sent;
+PADP_Packet() {
+	flags = 0;
+	sent = false;
+}
+PADP_Packet(byte byte0, byte byte1, byte abyte0[], byte byte2, byte byte3, byte byte4) {
+	flags = 0;
+	sent = false;
+	packetType = byte0;
+	flags = byte1;
+	data = abyte0;
+
+	if(abyte0 != null) packetSize = (char)abyte0.length;
+	else packetSize = 0;
+	
+	destinationSocket = byte2;
+	sourceSocket = byte3;
+	transactionID = byte4;
+}
+static PADP_Packet bytes2Packet(byte pkt[]) {
+	PADP_Packet padp_packet = new PADP_Packet();
+	int i = 0;
+	padp_packet.packetType = pkt[i++];
+	padp_packet.flags = pkt[i++];
+	padp_packet.packetSize = UnsignedByte.unsignedBytes2Char(pkt[i++], pkt[i++]);
+	if(pkt.length - 4 == 0) return padp_packet;
+	byte data[] = new byte[pkt.length - 4];
+	//for(int j = 4; j < pkt.length; j++) data[j - 4] = pkt[j];
+	System.arraycopy(pkt, 4, data, 0, pkt.length-4);
+
+	padp_packet.data = data;
+	return padp_packet;
+}
+byte[] packet2Bytes() {
+	byte pktdata[];
+
+	if(data != null) pktdata = new byte[4 + data.length];
+	else pktdata = new byte[4];
+
+	pktdata[0] = packetType;
+	pktdata[1] = flags;
+	pktdata[2] = (byte)(packetSize / 256);
+	pktdata[3] = (byte)(packetSize & 0xff);
+
+	if(data != null) {
+		//for(int i = 4; i < data.length + 4; i++) pktdata[i] = data[i - 4];
+		System.arraycopy(data, 0, pktdata, 4, data.length);
+	}
+	return pktdata;
+}
+/**
+ * Insert the method's description here.
+ * Creation date: (00-09-20 21:01:13)
+ * @return java.lang.String
+ */
+public String toString() {
+	return null;
+}
+}
