@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2005/01/23 23:07:50 $
+Date:  $Date: 2005/02/18 16:09:29 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -358,3 +358,8 @@ This release sees some major additions over alpha 03, including:
    to reflect this change.  USB now throws a NotConnectedException, and SLP simply consumes the
    exception (as the SLP and PADP handler classes already detect and manage connectivity problems through
    a CRC check and packet timeouts).
+   
+ - Removed the Plucker support classes from the core API.  These now exist as their own sub-project 
+   in the CVS "contrib" directory, and will undergo their own separate release cycle until such time
+   that it is suitable stable and feature complete, at which point it may be re-integrated into the
+   core jSyncManager API.
