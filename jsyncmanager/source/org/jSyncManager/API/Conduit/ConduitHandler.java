@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.8 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.9 2004/07/26 23:30:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
- * @version $Revision: 3.8 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/26 23:30:40 $.
+ * @version $Revision: 3.9 $
  */
 
 public final class ConduitHandler {
@@ -1521,6 +1521,23 @@ public DLPExpansionCardInfo getExpansionCardInfo(int cardRef) throws ConduitHand
 public char[] makeVFSCustomControlRequest(int fsCreator, int apiCreator, char apiSelector, char[] buffer) throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.makeVFSCustomControlRequest(fsCreator, apiCreator, apiSelector, buffer);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the VFS Default Directory.
+  * @param volRef the volume reference number of the volume to query.
+  * @param fileType a String containing the file type information.
+  * @return the default directory for the specified volume and filetype.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */  
+public String getVFSDefaultDirectory(char volRef, String fileType) throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.getVFSDefaultDirectory(volRef, fileType);
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}

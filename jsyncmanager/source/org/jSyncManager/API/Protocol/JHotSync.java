@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.8 2004/07/16 05:58:07 yaztromo Exp $
+// $Id: JHotSync.java,v 3.9 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/16 05:58:07 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 3.9 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1974,7 +1974,85 @@ public DLPExpansionCardInfo getExpansionCardInfo(char cardRef) throws DLPFunctio
    }
 } //end-method
 
+// --------------------------------------------------------------------------
+
+/** VFS File custom control method.
+  * Calls to this method will make the corresponding custom control calls to the handhelds
+  * VFS Manager filesystem API.
+  * @param fsCreator the fsCreator value.
+  * @param apiCreator the apiCreator value.
+  * @param apiSelector the API Selector
+  * @param buffer the data to transmit with this request.
+  * @return an array of char containing the returned data.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public char[] makeVFSCustomControlRequest(int fsCreator, int apiCreator, char apiSelector, char[] buffer) throws DLPFunctionCallException, NotConnectedException {
+   byte pktData[][] = new byte[1][10+buffer.length];
+   int i=0;
+   pktData[0][i++] = (byte)((fsCreator & 0xFF000000)>>24);
+   pktData[0][i++] = (byte)((fsCreator & 0x00FF0000)>>16);
+   pktData[0][i++] = (byte)((fsCreator & 0x0000FF00)>>8);
+   pktData[0][i++] = (byte)((fsCreator & 0x000000FF));
+
+   pktData[0][i++] = (byte)((apiCreator & 0xFF000000)>>24);
+   pktData[0][i++] = (byte)((apiCreator & 0x00FF0000)>>16);
+   pktData[0][i++] = (byte)((apiCreator & 0x0000FF00)>>8);
+   pktData[0][i++] = (byte)((apiCreator & 0x000000FF));
+
+   pktData[0][i++] = (byte)((apiSelector & 0xFF00)>>8);
+   pktData[0][i++] = (byte)(apiSelector & 0x00FF);
+
+   System.arraycopy(buffer, 0, pktData[0], 10, buffer.length);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_CUSTOM_CONTROL, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt = cmpDlpHandler.getDLPPacket(dlp_packet);
+      byte[] arg = pkt.readArgument(1);
+      int bufLen = UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, arg[0], arg[1]);
+      byte buf[] = new byte[bufLen];
+      System.arraycopy(arg, 2, buf, 0, bufLen);
+      return UnsignedByte.unsignedByteArrayToCharArray(buf);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.makeVFSCustomControlRequest()", dlperror.getErrorCode());
+   }   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the VFS Default Directory.
+  * @param volRef the volume reference number of the volume to query.
+  * @param fileType a String containing the file type information.
+  * @return the default directory for the specified volume and filetype.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */  
+public String getVFSDefaultDirectory(char volRef, String fileType) throws DLPFunctionCallException, NotConnectedException {
+   byte[] ft = fileType.getBytes();
+   byte[][] argument = new byte[1][2+ft.length];
+   argument[0][0]=(byte)((volRef & 0xFF00) >> 8);
+   argument[0][1]=(byte)((volRef) & 0x00FF);
+   System.arraycopy(ft, 0, argument[0], 2, ft.length);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_GET_DEFAULT_DIR, argument);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt = cmpDlpHandler.getDLPPacket(dlp_packet);
+      byte[] arg = pkt.readArgument(1);
+      int bufLen = UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, arg[0], arg[1]);
+      byte buf[] = new byte[bufLen];
+      System.arraycopy(arg, 2, buf, 0, bufLen);
+      return new String(buf);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSDefaultDirectory()", dlperror.getErrorCode());
+   }   
+} // end-method
+
 // ==========================================================================
 
 } // end-class
-
