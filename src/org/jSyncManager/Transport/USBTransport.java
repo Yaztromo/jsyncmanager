@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransport.java,v 1.6 2002/11/16 16:29:02 dingodave Exp $
+// $Id: USBTransport.java,v 1.7 2002/11/16 16:38:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -43,14 +43,16 @@ import usb.remote.*;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 16:29:02 $.
- * @version $Revision: 1.6 $
+ * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 16:38:09 $.
+ * @version $Revision: 1.7 $
  */
 
 public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener, ActionListener
 {
 	private static final int HANDSPRING_VENDOR_ID = 0x082d;
 	private static final int PALM_VENDOR_ID = 0x0830;
+
+	private boolean USBdebug = true;
 	
 	private transient Host		host = null;
 	private transient Bus			busses [];
@@ -183,12 +185,12 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void initialize() throws TransportException
 	{
-		System.err.println("Beginning USBTransport.initialize()");
-		if (connected)
+		System.err.println("\nBeginning USBTransport.initialize()");
+/*		if (connected)
 		{
 			close();
 		}
-		
+*/		
 		try
 		{
 			if ((host = HostFactory.getHost()) == null)
@@ -213,56 +215,49 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 							dev = tmpdev;
 							conf = dev.getConfiguration();
 							int numInterfaces = conf.getNumInterfaces();
-							System.err.println("Num Interfaces: " + numInterfaces);
-							int numEnds= conf.getInterface(0, 0).getNumEndpoints();
-							System.err.println("Num Endpoints: " + numEnds);
-							
-							// Endpoints 2 & 3 are the correct ones to use!
-							for (int endno = 2; endno < numEnds; endno++)
-							{
-								Endpoint end = conf.getInterface(0,0).getEndpoint(endno);
-								System.err.println("\nEndpoint #" + endno + ": ");
-								System.err.println("Address: " + end.getEndpointAddress() + ": ");
-								if (end.isInput())
-								{
-									System.err.println("Input endpoint");
-								}
-								System.err.println("Max Packet Size: " + end.getMaxPacketSize());
-								System.err.println("Type: " + end.getType());
-							}
-							
+
 							break;
 						}
 					}
 				}
 			}
 			
-//			if (dev == null)
-//			{
-//				throw(new TransportException(new IOException(resBundle.getString("transport.usb.nosuchport")), TransportException.TRANSPORT_NOT_INITIALIZED));
-//			}
-//			else
-			if (dev != null)
+			if (dev != null && conf != null)
 			{
 				for (int i = 0; i < conf.getInterface(0,0).getNumEndpoints(); i++)
 				{
-					Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(2);
-					if (!"bulk".equals(end_tmp.getType()))
+					Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(i);
+					if (USBdebug == true)
 					{
-						throw(new TransportException(new IOException("Endpoint(" + i + ") is not a bulk-capable endpoint"), TransportException.TRANSPORT_NOT_INITIALIZED));
+						System.err.print("Endpoint (" + i + ") type: " + end_tmp.getType());
+						if (end_tmp.isInput())
+						{
+							System.err.print(" (Input)");
+						}
+						System.err.println(" Max Packet Size: " + end_tmp.getMaxPacketSize());
 					}
-					if (end_tmp.isInput())
+					if (end_tmp.getType().equalsIgnoreCase("bulk"))
 					{
-						dis = new DataInputStream(end_tmp.getInputStream());
-					}
-					else
-					{
-						dos = new DataOutputStream(end_tmp.getOutputStream());
+						if (end_tmp.isInput())
+						{
+							if (dis == null)
+							{
+								dis = new DataInputStream(end_tmp.getInputStream());
+								System.err.println("\nSocket input streams created");
+							}
+						}
+						else
+						{
+							if (dos == null)
+							{
+								dos = new DataOutputStream(end_tmp.getOutputStream());
+								System.err.println("\nSocket output streams created");
+							}
+						}
 					}
 				}
 
 				connected = true;
-				System.err.println("Socket and in/out-put streams created");
 			}
 		}
 		catch (Throwable e)
@@ -300,6 +295,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void initialize(Properties properties, int id) throws TransportException
 	{
+		System.err.println("initialize(Properties, int): Opening USBTransport");
 		initialize();
 	}
 	
@@ -310,7 +306,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void open() throws TransportException
 	{
-		System.err.println("Opening USBTransport");
+		System.err.println("initialize(): Opening USBTransport");
 		initialize();
 	}
 	
@@ -356,7 +352,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void flush() throws TransportException
 	{
-		System.err.println("Flushing USBTransport");
+//		System.err.println("Flushing USBTransport");
 		try
 		{
 			while (dis.available() > 0)
@@ -486,7 +482,10 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	{
 		try
 		{
-			open();
+			if (!isConnected())
+			{
+				open();
+			}
 		}
 		catch (TransportException exc)
 		{
@@ -499,7 +498,10 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	{
 		try
 		{
-			close();
+			if (isConnected())
+			{
+				close();
+			}
 		}
 		catch (TransportException exc)
 		{
