@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.5 2003/02/03 14:07:45 dingodave Exp $
+// $Id: TextDump.java,v 1.6 2003/02/03 15:51:01 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.5 $
+ * @version $Revision: 1.6 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -91,7 +91,7 @@ public class TextDump extends AbstractConduit {
 
     private transient AddressDBCSV addresscsv = null;
     private transient DateBookDBCSV datebookcsv = null;
-//    private transient ToDoListDBCSV todolistcsv = null;
+    private transient ToDoListDBCSV todolistcsv = null;
     private transient MemoDBCSV memocsv = null;
 //    private transient MailDBCSV mailcsv = null;
     private transient ExpenseDBCSV expensecsv = null;
@@ -119,7 +119,7 @@ public class TextDump extends AbstractConduit {
         }
         addresscsv = new AddressDBCSV();
         datebookcsv = new DateBookDBCSV();
-//        todolistcsv = new ToDoListDBCSV();
+        todolistcsv = new ToDoListDBCSV();
         memocsv = new MemoDBCSV();
         expensecsv = new ExpenseDBCSV();
 //        mailcsv = new MailDBCSV();
@@ -243,9 +243,9 @@ public class TextDump extends AbstractConduit {
                         if (todolistxml != null) {
                             todolistxml.writeDocument(xmldos);
                         }
-//                        if (todolistcsv != null) {
-//                            todolistcsv.writeDocument(csvdos);
-//                        }
+                        if (todolistcsv != null) {
+                            todolistcsv.writeDocument(csvdos);
+                        }
                         break;
                 }
                 
@@ -479,12 +479,12 @@ public class TextDump extends AbstractConduit {
 //                    }
 //                    mailcsv.insertRecord((MailRecord)record);
 //                }
-//                if (record.getClass().getName().endsWith("ToDoListRecord")) {
-//                    if (todolistcsv == null) {
-//                        todolistcsv = new ToDoListDBCSV();
-//                    }
-//                    todolistcsv.insertRecord((ToDoListRecord)record);
-//                }
+                if (record.getClass().getName().endsWith("ToDoListRecord")) {
+                    if (todolistcsv == null) {
+                        todolistcsv = new ToDoListDBCSV();
+                    }
+                    todolistcsv.insertRecord((ToDoListRecord)record);
+                }
             } /* endif */
         } /* endtry */
         catch (Throwable e) {
