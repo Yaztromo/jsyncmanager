@@ -21,6 +21,7 @@
 	<property name="doc.jar"						value="${ant.project.name}-docs.jar"/>
 	<property name="bin.jar"						value="${ant.project.name}.jar"/>
 	<property name="dist.zip"					value="${ant.project.name}.zip"/>
+	<property name="manifest.file"			value="${tools.conf.dir}/manifest"/>
 
 	<!-- ======================================================================= -->
 	
@@ -157,7 +158,7 @@
 	
 	<target name="binjar" depends="init, dist.init, compile"
 				description="Creates a jar containing all compiled classes">
-		<jar destfile="${dist.dir}/${bin.jar}" basedir="${build.classes.dir}"/>
+		<jar destfile="${dist.dir}/${bin.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}" index="true"/>
 	</target>
 	
 	<target name="dist" depends="dist.init, javadoc, binjar"
