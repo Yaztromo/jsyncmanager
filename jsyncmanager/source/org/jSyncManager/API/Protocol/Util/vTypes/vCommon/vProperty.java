@@ -1,0 +1,296 @@
+/*
+ * vProperty.java
+ *
+ * Created on April 20, 2004, 9:52 PM
+ */
+
+package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.text.ParseException;
+import java.util.Vector;
+import java.util.HashMap;
+
+import org.jSyncManager.API.Protocol.Util.DLPRecord;
+
+/**
+ *
+ * @author  dingodave
+ */
+abstract public class vProperty extends java.lang.Object {
+   private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
+
+   private String name = null;
+   private java.lang.Object value = null;
+   private int propertyType = -1;
+   private HashMap params = null;
+   
+   private String group = null;
+   private boolean grouped = false;
+
+   /** Creates a new instance of vCalendar */
+   public vProperty() {
+      super();
+   }
+   
+   /** Creates a new instance of vCalendar */
+   public vProperty(String name, Object value) {
+      this();
+      this.name = name;
+      this.value = value;
+   }
+
+   /** Creates a new instance of vCalendar */
+   public vProperty(String line) throws java.text.ParseException {
+      this();
+      parse(line);
+   }
+
+   protected void parse(String newline) throws java.text.ParseException {
+      String line = newline;
+      
+      if ((line.indexOf(";") < 0 && line.indexOf(":") < 0)) {
+         throw new java.text.ParseException("Error parsing vCardProperty: Invalid format", 0);
+      }
+      else {
+         if (line.indexOf(":") < 0) {
+            throw new java.text.ParseException("Error parsing vProperty: Invalid format", 0);
+         }
+         else {
+            if (line.indexOf(".") >= 0 && line.indexOf(".") < line.indexOf(":") && line.indexOf(".") < line.indexOf(";")) {
+               setGrouped(true);
+               setGroup(line.substring(0, line.indexOf(".") - 1));
+               line = line.substring(line.indexOf(".") + 1);
+            }
+
+            if (line.indexOf(";") >= 0 && line.indexOf(";") < line.indexOf(":")) {
+               setName(line.substring(0, line.indexOf(";")));
+               line = line.substring(line.indexOf(";") + 1);
+               parseParams(line.substring(0, line.indexOf(":")));
+               setValue(line.substring(line.indexOf(":") + 1));
+            }
+            else {
+               setName(line.substring(0, line.indexOf(":")));
+               setValue(line.substring(line.indexOf(":") + 1));
+            }
+         }
+      }
+   }
+   
+   private void parseParams(String paramstr) {
+      if (paramstr != null) {
+         String paramstrs[] = paramstr.split(";");
+         
+         for (int i = 0; i < paramstrs.length; i++) {
+            if (paramstrs[i].indexOf("=") >= 0) {
+               getParams().put(paramstrs[i].substring(0, paramstrs[i].indexOf("=")), 
+                          paramstrs[i].substring(paramstrs[i].indexOf("=") + 1));
+            }
+            else {
+               getParams().put(paramstrs[i], "");
+            }
+         }
+      }
+   }
+   
+   /**
+    * Getter for property name.
+    * @return Value of property name.
+    */
+   public java.lang.String getName() {
+      return name;
+   }
+   
+   /**
+    * Setter for property name.
+    * @param name New value of property name.
+    */
+   public void setName(java.lang.String name) {
+      this.name = name;
+   }
+   
+   /** Getter for property value.
+    * @return Value of property value.
+    *
+    */
+   public java.lang.Object getValue() {
+      return value;
+   }
+   
+   /** Setter for property value.
+    * @param value New value of property value.
+    *
+    */
+   public void setValue(java.lang.Object value) {
+      this.value = value;
+   }
+   
+   /** Getter for property params.
+    * @return Value of property params.
+    *
+    */
+   public HashMap getParams() {
+      if (this.params == null) {
+         this.params = new java.util.HashMap();
+      }
+      return this.params;
+   }
+   
+   /** Keyed Getter for property params.
+    * @param key Key value of reqested property from HashMap params.
+    * @return Indexed value of property param[index].
+    *
+    */
+   public java.lang.String getParams(String key) {
+      String tmpstr = null;
+      tmpstr = (String)getParams().get(key);
+      
+      return tmpstr;
+   }
+   
+   /** Add new value to property params.
+    * @param param New value to add to property params.
+    */
+   public void addParam(java.lang.String param) {
+      getParams().put(param.substring(0, param.indexOf("=") - 1),
+      param.substring(param.indexOf("=") + 1));
+   }
+   
+   /** Add new value to property params.
+    * @param key New key for param value.
+    * @param param New value to add to property params.
+    */
+   public void addParam(java.lang.String key, java.lang.String param) {
+      getParams().put(key, param);
+   }
+   
+   /** Setter for property params.
+    * @param params HashMap of property params.
+    */
+   public void setParams(HashMap params) {
+      java.util.Iterator iter = getParams().entrySet().iterator();
+      while (iter.hasNext()) {
+         java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
+         getParams().put(entry.getKey(), entry.getValue());
+      }
+   }
+   
+   /** Setter for property params.
+    * @param params String array of property params.
+    */
+   public void setParams(java.lang.String[] params) {
+      for (int i = 0; i < params.length; i++) {
+         getParams().put(params[i].substring(0, params[i].indexOf("=") - 1),
+         params[i].substring(params[i].indexOf("=") + 1));
+      }
+   }
+   
+   public java.util.Enumeration getResources(String partialkey) {
+      java.util.Enumeration e = vObjectResources.getKeys();
+      java.util.Vector vec = new java.util.Vector(1,1);
+      
+      while (e.hasMoreElements()) {
+         String tmpstr = (String)e.nextElement();
+         if (tmpstr.startsWith(partialkey)) {
+            vec.addElement(vObjectResources.getString(tmpstr));
+         }
+      }
+      
+      return vec.elements();
+   }
+   
+   public String getResource(String partialkey) {
+      java.util.Enumeration e = vObjectResources.getKeys();
+      String resource = null;
+      
+      while (e.hasMoreElements()) {
+         String tmpstr = (String)e.nextElement();
+         if (tmpstr.startsWith(partialkey)) {
+            resource = vObjectResources.getString(tmpstr);
+         }
+      }
+      
+      return resource;
+   }
+   
+    
+   /** Getter for property isGrouped.
+    * @return Value of property isGrouped.
+    *
+    */
+   public boolean isGrouped() {
+      return grouped;
+   }
+   
+   /** Setter for property isGrouped.
+    * @param isGrouped New value of property isGrouped.
+    *
+    */
+   public void setGrouped(boolean isGrouped) {
+      this.grouped = isGrouped;
+   }
+   
+   /** Getter for property group.
+    * @return Value of property group.
+    *
+    */
+   public java.lang.String getGroup() {
+      return group;
+   }
+   
+   /** Setter for property group.
+    * @param group New value of property group.
+    *
+    */
+   public void setGroup(java.lang.String group) {
+      this.group = group;
+   }
+   
+   public String format() {
+      String tmpstr = new String();
+
+      tmpstr += getName();
+      java.util.Iterator iter = getParams().entrySet().iterator();
+      while (iter.hasNext()) {
+         java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
+         tmpstr += ";" + entry.getKey();
+         if (entry.getValue() != null && ((String)entry.getValue()).length() > 0) {
+            tmpstr += " = " + (String)entry.getValue();
+         }
+      }
+      tmpstr += ":" + getValue().toString();
+      
+      return tmpstr;
+   }
+   
+   public String toString() {
+      String tmpstr = new String();
+      boolean params = false;
+
+      if (vObjectResources.getString("vobject.NAME." + getName()) != null) {
+         tmpstr += vObjectResources.getString("vobject.NAME." + getName());
+      }
+      java.util.Iterator iter = getParams().entrySet().iterator();
+      if (iter.hasNext()) {
+         tmpstr += "(";
+         params = true;
+      }
+      while (iter.hasNext()) {
+         java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
+         tmpstr += entry.getKey();
+         if (entry.getValue() != null && ((String)entry.getValue()).length() > 0) {
+            tmpstr += "=" + (String)entry.getValue();
+         }
+         if (iter.hasNext()) {
+            tmpstr += ",";
+         }
+      }
+      if (params) {
+         tmpstr += ")";
+      }
+      tmpstr += ":" + getValue().toString();
+      
+      return tmpstr;
+   }
+}
