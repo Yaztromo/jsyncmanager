@@ -20,12 +20,13 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Installer.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: Installer.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
 
 import org.jSyncManager.API.Conduit.*;
+import org.jSyncManager.API.Protocol.NotConnectedException;
 import org.jSyncManager.API.Protocol.Util.*;
 import java.io.*;
 import java.net.URL;
@@ -41,8 +42,8 @@ import javax.swing.filechooser.FileFilter;
  * This jConduit allows the user to install PRC and PDB files from
  * either a local or network filesystem, or via a specified URL.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+ * @version $Revision: 3.0001 $
  */
 
 public final class Installer extends AbstractInstaller implements ActionListener {
@@ -312,7 +313,7 @@ public final class Installer extends AbstractInstaller implements ActionListener
      * @param user the DLPUserInfo object for the currently syncing user.
      * @return <b>true</b>.  Always :).
      */
-   protected boolean isDatabaseInstallAllowed(DLPDatabase db, ConduitHandler handler, DLPUserInfo user) {
+   protected boolean isDatabaseInstallAllowed(DLPDatabase db, ConduitHandler handler, DLPUserInfo user) throws NotConnectedException {
       return true;
    } // end-method
     
@@ -330,7 +331,7 @@ public final class Installer extends AbstractInstaller implements ActionListener
      * We'll just tell the user that we're installing the specified database.
      * @param db the database that is about to be installed.
      */
-   protected void installingDatabase(DLPDatabase db, ConduitHandler handler) {
+   protected void installingDatabase(DLPDatabase db, ConduitHandler handler) throws NotConnectedException {
       handler.setStatus(getConduitResourceBundle().getString("installer.writingdb") + db.getDatabaseInfo().getName());
    } // end-method
     
@@ -341,7 +342,7 @@ public final class Installer extends AbstractInstaller implements ActionListener
      * for this method.
      * @param db the database that is about to be skipped.
      */
-   protected void skippingDatabase(DLPDatabase db, ConduitHandler handler) {
+   protected void skippingDatabase(DLPDatabase db, ConduitHandler handler) throws NotConnectedException {
       return;
    } // end-method
     
@@ -353,7 +354,7 @@ public final class Installer extends AbstractInstaller implements ActionListener
      * the exception occurred, and to then display a message to the user.
      * @param db the database that was being installed when the exception occurred.
      */
-   protected void exceptionInstallingDatabase(DLPDatabase db, ConduitHandler handler, ConduitHandlerException e) {
+   protected void exceptionInstallingDatabase(DLPDatabase db, ConduitHandler handler, ConduitHandlerException e) throws NotConnectedException {
       handler.postToLog(getConduitResourceBundle().getString("installer.instdberror") + e.toString());
    } // end-method
     

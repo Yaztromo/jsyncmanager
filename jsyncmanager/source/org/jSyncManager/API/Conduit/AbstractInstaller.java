@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractInstaller.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: AbstractInstaller.java,v 3.0001 2003/10/29 19:39:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -33,7 +33,7 @@ import org.jSyncManager.API.Protocol.NotConnectedException;
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.1 $
+  * @version $Revision: 3.0001 $
   */
 
 // ==========================================================================
@@ -75,7 +75,7 @@ protected abstract DLPDatabase[] getDatabaseList();
   * @return <b>true</b> if this database can be installed, <b>false</b> otherwise.
   */
 
-protected abstract boolean isDatabaseInstallAllowed(DLPDatabase db, ConduitHandler handler, DLPUserInfo user);
+protected abstract boolean isDatabaseInstallAllowed(DLPDatabase db, ConduitHandler handler, DLPUserInfo user) throws NotConnectedException;
 
 // --------------------------------------------------------------------------
 
@@ -96,7 +96,7 @@ protected abstract void clearDatabaseList();
   * @param db the database that is about to be installed.
   */
 
-protected abstract void installingDatabase(DLPDatabase db, ConduitHandler handler);
+protected abstract void installingDatabase(DLPDatabase db, ConduitHandler handler) throws NotConnectedException;
 
 // --------------------------------------------------------------------------
 
@@ -105,7 +105,7 @@ protected abstract void installingDatabase(DLPDatabase db, ConduitHandler handle
   * @param db the database that is about to be skipped.
   */
 
-protected abstract void skippingDatabase(DLPDatabase db, ConduitHandler handler);
+protected abstract void skippingDatabase(DLPDatabase db, ConduitHandler handler) throws NotConnectedException;
 
 // --------------------------------------------------------------------------
 
@@ -116,7 +116,7 @@ protected abstract void skippingDatabase(DLPDatabase db, ConduitHandler handler)
   * @param db the database that was being installed when the exception occurred.
   */
 
-protected abstract void exceptionInstallingDatabase(DLPDatabase db, ConduitHandler handler, ConduitHandlerException e);
+protected abstract void exceptionInstallingDatabase(DLPDatabase db, ConduitHandler handler, ConduitHandlerException e) throws NotConnectedException;
 
 // --------------------------------------------------------------------------
 
@@ -129,6 +129,8 @@ protected abstract void exceptionInstallingDatabase(DLPDatabase db, ConduitHandl
 public final void startSync(ConduitHandler cHandler, DLPUserInfo user) throws NotConnectedException {
    DLPDatabase[] dbList=getDatabaseList();
 
+   if (dbList == null) return;
+   
 	for(int i = 0; i < dbList.length; i++) {
       if (dbList[i]!=null && isDatabaseInstallAllowed(dbList[i], cHandler, user)) {
 		   try {
