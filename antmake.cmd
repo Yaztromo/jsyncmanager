@@ -9,10 +9,10 @@ REM Usage : antmake [target name]
 setlocal
 
 if "%JAVA_HOME%" == "" goto javahomeerror
+if "%JRE_HOME%" == "" goto jrehomeerror
+if "%ANT_HOME%"  == "" goto anthomeerror
 
 SET PATH=%PATH%;
-REM SET ANT_HOME=.\buildtools
-SET ANT_HOME=C:\OpenSource\jakarta-ant-1.5.1
 SET TOOLS_HOME=.\buildtools
 SET BUILDFILE=%TOOLS_HOME%\conf\build.xml
 
@@ -27,7 +27,7 @@ REM SET CLASSPATH=%CLASSPATH%;%ANT_HOME%\lib\junit.jar
 
 if exist %JAVA_HOME%\lib\tools.jar set CLASSPATH=%CLASSPATH%;%JAVA_HOME%\lib\tools.jar
 
-%JAVA_HOME%\bin\java.exe -Dbasedir=. -Dant.home=%ANT_HOME% org.apache.tools.ant.Main -buildfile %BUILDFILE% %1 %2 %3 %4 %5 %6 %7 %8 %9 
+%JRE_HOME%\bin\java.exe -Dbasedir=. -Dant.home=%ANT_HOME% org.apache.tools.ant.Main -buildfile %BUILDFILE% %1 %2 %3 %4 %5 %6 %7 %8 %9 
 
 goto end
 
@@ -35,7 +35,23 @@ REM -----------ERROR-------------
 :javahomeerror
 echo ERROR: JAVA_HOME not found in your environment.
 echo Please, set the JAVA_HOME variable in your environment to match the
-echo location of the Java Virtual Machine you want to use.
+echo location of the Java Virtual Machine (compiler) you want to use.
+goto end
+
+REM -----------ERROR-------------
+:jrehomeerror
+echo ERROR: JRE_HOME not found in your environment.
+echo Please, set the JRE_HOME variable in your environment to match the
+echo location of the Java Virtual Machine (run-time) you want to use.
+goto end
+
+REM -----------ERROR-------------
+:anthomeerror
+echo ERROR: ANT_HOME not found in your environment.
+echo Please, set the ANT_HOME variable in your environment to match the
+echo location of the Jakarta ANT installation you want to use.
+echo Note: The location should have lib as a sub-directory.
+goto end
 
 :end
 
