@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: FileReference.java,v 1.5 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: MountParameters.java,v 1.1 2004/08/05 15:50:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.VFS;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
   * use the SlotMountParameters class instead.
   * @see SlotMountParameters
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:13 $.
+  * @version $Revision: 1.1 $
   */
 
 public class MountParameters {
@@ -60,7 +60,7 @@ public class MountParameters {
 /** Constructs a new mount parameters object from the specified array of bytes.
   * @param data an array of bytes containing basic mount parameters.
   */
-public MountParameters(byte[] data) {
+protected MountParameters(byte[] data) {
    volumeReference = UnsignedByte.unsignedBytes2Char(data[0], data[1]);
    // Skip two unused bytes
    mountClass = UnsignedByte.unsignedBytes2Int(data[4], data[5], data[6], data[7]);
@@ -72,7 +72,7 @@ public MountParameters(byte[] data) {
   * @param volRef the volume reference to be created.
   * @param mntCls the mount class value to use.
   */
-public MountParameters(char volRef, int mntCls) {
+protected MountParameters(char volRef, int mntCls) {
    volumeReference = volRef;
    mountClass = mntCls;
 } // end-constructor
