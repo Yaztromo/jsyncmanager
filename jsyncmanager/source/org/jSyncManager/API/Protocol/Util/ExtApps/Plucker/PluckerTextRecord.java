@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTextRecord.java,v 1.1 2004/12/15 06:35:59 yaztromo Exp $
+// $Id: PluckerTextRecord.java,v 1.2 2004/12/15 08:56:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 06:35:59 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 08:56:26 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerTextRecord extends PluckerAbstractDataRecord {
@@ -127,7 +127,7 @@ protected void parseFields() throws ParseException {
    int nextOffset = PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
    int startOfData = 4*getNumParagraphs();
    
-   for(int i=0;i<getNumParagraphs();i++) {
+   for(int i=0;i<super.getNumParagraphs();i++) {
       paragraphs.addElement(new ParagraphData(UnsignedByte.unsignedBytes2Char(data[nextOffset++], data[nextOffset++]), UnsignedByte.unsignedBytes2Char(data[nextOffset++], data[nextOffset++])));
    } // end-for
 
@@ -205,12 +205,6 @@ public ParagraphData getParagraphByIndex(int i) {
 
 // --------------------------------------------------------------------------
 
-public int getParagraphCount() {
-   return paragraphs.size();
-} // end-method
-
-// --------------------------------------------------------------------------
-
 public Enumeration getParagraphs() {
    return paragraphs.elements();
 } // end-method
@@ -231,6 +225,15 @@ public void removeParagraph(ParagraphData paragraph) {
 
 public void removeParagraphByIndex(int index) {
    paragraphs.removeElementAt(index);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the number of paragraphs for this record.
+  * @return the number of paragraphs for this record.
+  */
+public char getNumParagraphs() {
+   return (char)paragraphs.size();
 } // end-method
 
 // ==========================================================================
