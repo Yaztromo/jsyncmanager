@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterSelectionFrame.java,v 1.8 2003/06/26 02:28:43 yaztromo Exp $
+// $Id: DeleterSelectionFrame.java,v 1.1 2003/07/18 04:34:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -35,8 +35,8 @@ import org.jSyncManager.Conduit.Deleter.Deleter;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:28:43 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/18 04:34:45 $.
+  * @version $Revision: 1.1 $
   */
 
 class DeleterSelectionFrame extends JDialog implements ActionListener, WindowListener {
@@ -50,7 +50,7 @@ class DeleterSelectionFrame extends JDialog implements ActionListener, WindowLis
 	private DeleterConfirmDialog ivjConfirmDlg = null;
 	private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
 
-/** Creates a new DeleterFrame object.
+/** Creates a new DeleterSelectionFrame object.
  * @param frame the frame object this dialog will use as it's parent.
  */
 
@@ -59,7 +59,7 @@ public DeleterSelectionFrame(Frame frame) {
 	initialize();
 }
 
-/** Creates a new DeleterFrame object.
+/** Creates a new DeleterSelectionFrame object.
  * @param frame the frame object this dialog will use as it's parent.
  * @param language the ResourceBundle object to use to retrieve NLV strings.
  */
