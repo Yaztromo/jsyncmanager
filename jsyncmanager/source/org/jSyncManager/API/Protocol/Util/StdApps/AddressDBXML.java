@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: AddressDBXML.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -43,8 +43,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+ * @version $Revision: 3.0001 $
  */
 public class AddressDBXML extends DLPRecordXML {
     /** XML Database name. */
@@ -215,7 +215,7 @@ public class AddressDBXML extends DLPRecordXML {
         super.readDocument(inputfile);
         JSXMLElement element = (JSXMLElement)this.getRootElement();
         if ((element != null) && element.getName().equals(XMLNAME)) {
-            List nodes = element.getChildren();
+            List nodes = element.getChildElements();
             for (int i = 0; i < nodes.size(); i++) {
                 JSXMLElement node = (JSXMLElement)nodes.get(i);
                 if (node.getName().equals(super.RECORDNAME)) {
@@ -235,7 +235,7 @@ public class AddressDBXML extends DLPRecordXML {
      */
     void readJSXMLElement_jSyncManagerAddressRecord(JSXMLElement element) {
         // element.getValue();
-        List nodes = element.getChildren();
+        List nodes = element.getChildElements();
         for (int i = 0; i < nodes.size(); i++) {
             JSXMLElement node = (JSXMLElement)nodes.get(i);
             if (element != null) {

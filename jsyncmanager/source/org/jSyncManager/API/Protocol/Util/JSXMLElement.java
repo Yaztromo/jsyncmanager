@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLElement.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: JSXMLElement.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.util.*;
  * is used for all types of elements in the XML tree,
  * including CDATA.
  * @author David BARTMESS &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+ * @version $Revision: 3.0001 $
  */
 
 public class JSXMLElement extends org.jdom.Element {
@@ -281,7 +281,7 @@ public JSXMLElement(String name, StringBuffer value) {
  * @return String[] An array of String values from the Children of this Element.
  */
 public String[] readStringArrayElement() {
-   List nodes = getChildren();
+   List nodes = this.getChildElements();
    String tmp[] = new String[nodes.size()];
    for (int i = 0; i < nodes.size(); i++) {
       tmp[i] = ((JSXMLElement)nodes.get(i)).getText();
@@ -316,7 +316,7 @@ public byte readByteElement() { // <city>
  * @return byte array value content of the element's children.
  */
 public byte[] readByteArrayElement() { // <city>
-   List nodes = getChildren();
+   List nodes = getChildElements();
    byte tmp[] = new byte[nodes.size()];
    for (int i = 0; i < nodes.size(); i++) {
       tmp[i] = Byte.parseByte(((JSXMLElement)nodes.get(i)).getText());
@@ -340,7 +340,7 @@ public char readCharElement() { // <city>
  * @return char array value content of the element's children.
  */
 public char[] readCharArrayElement() { // <city>
-   List nodes = getChildren();
+   List nodes = getChildElements();
    char tmp[] = new char[nodes.size()];
    for (int i = 0; i < nodes.size(); i++) {
       tmp[i] = (char)(Integer.parseInt(((JSXMLElement)nodes.get(i)).getText()));
@@ -364,7 +364,7 @@ public int readIntElement() { // <city>
  * @return int array value content of the element's children.
  */
 public int[] readIntArrayElement() { // <city>
-   List nodes = getChildren();
+   List nodes = getChildElements();
    int tmp[] = new int[nodes.size()];
    for (int i = 0; i < nodes.size(); i++) {
       tmp[i] = Integer.parseInt(((JSXMLElement)nodes.get(i)).getText());
@@ -388,7 +388,7 @@ public long readLongElement() { // <city>
  * @return long array value content of the element's children.
  */
 public long[] readLongArrayElement() { // <city>
-   List nodes = getChildren();
+   List nodes = getChildElements();
    long tmp[] = new long[nodes.size()];
    for (int i = 0; i < nodes.size(); i++) {
       tmp[i] = Long.parseLong(((JSXMLElement)nodes.get(i)).getText());
@@ -412,7 +412,7 @@ public float readFloatElement() { // <city>
  * @return float array value content of the element's children.
  */
 public float[] readFloatArrayElement() { // <city>
-   List nodes = getChildren();
+   List nodes = getChildElements();
    float tmp[] = new float[nodes.size()];
    for (int i = 0; i < nodes.size(); i++) {
       tmp[i] = Float.parseFloat(((JSXMLElement)nodes.get(i)).getText());
@@ -436,7 +436,7 @@ public double readDoubleElement() { // <city>
  * @return double array value content of the element's children.
  */
 public double[] readDoubleArrayElement() { // <city>
-   List nodes = getChildren();
+   List nodes = getChildElements();
    double tmp[] = new double[nodes.size()];
    for (int i = 0; i < nodes.size(); i++) {
       tmp[i] = Double.parseDouble(((JSXMLElement)nodes.get(i)).getText());
@@ -452,7 +452,7 @@ public double[] readDoubleArrayElement() { // <city>
  */
 public Calendar readDateElement() {
    GregorianCalendar date = new GregorianCalendar();
-   List datenodes = getChildren();
+   List datenodes = getChildElements();
    for (int i = 0; i < datenodes.size(); i++) {
       JSXMLElement node = (JSXMLElement)datenodes.get(i);
       if (node.getName().equals("month")) {
