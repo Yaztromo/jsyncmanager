@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.6 2003/12/23 05:47:59 yaztromo Exp $
+// $Id: JHotSync.java,v 3.7 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/23 05:47:59 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.7 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -146,7 +146,7 @@ public void cleanupDatabase(byte dbID) throws DLPFunctionCallException, NotConne
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public void closeAllDatabases() throws DLPFunctionCallException, NotConnectedException {
-   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CLOSE_DATABASE, null, 33);
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CLOSE_DATABASE, null, DLP_Packet.DLP_FIRST_ARG_ID+1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
@@ -901,7 +901,7 @@ public DLPRecord readRecord(byte dbID, char index, char offset, char length) thr
    pktData1[0][i++] = (byte)((offset & 0xff));
    pktData1[0][i++] = (byte)((length & 0xff00) >> 8);
    pktData1[0][i++] = (byte)((length & 0xff));
-   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RECORD, pktData1, 33);
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RECORD, pktData1, DLP_Packet.DLP_FIRST_ARG_ID+1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
@@ -1061,7 +1061,7 @@ public DLPResource readResource(byte dbID, int type, char id, char offset, char 
    pktData1[0][j++] = (byte)((offset & 0xff));
    pktData1[0][j++] = (byte)((length & 0xff00) >> 8);
    pktData1[0][j++] = (byte)((length & 0xff));
-   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RESOURCE, pktData1, 33);
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RESOURCE, pktData1, DLP_Packet.DLP_FIRST_ARG_ID+1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
@@ -1595,9 +1595,11 @@ public byte[] processRPC(byte[] data) throws DLPFunctionCallException, NotConnec
 
 /** Reads the network synchronization information from the handheld.
   * @return the DLPNetSyncInfo object for the synchronizing device.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public DLPNetSyncInfo readNetSyncInfo() throws DLPFunctionCallException, NotConnectedException {
-   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_NET_SYNC_INFO, null, 0);
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_NET_SYNC_INFO, null, DLP_Packet.DLP_FIRST_ARG_ID+1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
@@ -1614,6 +1616,8 @@ public DLPNetSyncInfo readNetSyncInfo() throws DLPFunctionCallException, NotConn
 
 /** Writes the network synchronization information to the handheld.
   * @param netSyncInfo the DLPNetSyncInfo object to write.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public void writeNetSyncInfo(DLPNetSyncInfo netSyncInfo) throws DLPFunctionCallException, NotConnectedException {
    byte blockData[] = netSyncInfo.object2Bytes();
@@ -1638,6 +1642,8 @@ public void writeNetSyncInfo(DLPNetSyncInfo netSyncInfo) throws DLPFunctionCallE
   * @param creator an integer containing the creator ID of the feature to be read.
   * @param featureNum the feature number to read.
   * @return the feature information requested.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public int readFeature(int creator, char featureNum) throws DLPFunctionCallException, NotConnectedException {
    byte pktData[][] = new byte[1][6];
@@ -1672,6 +1678,8 @@ public int readFeature(int creator, char featureNum) throws DLPFunctionCallExcep
   * @param openMode the open mode flags for the file.
   * @param pathString the path and filename of the file to open.
   * @return the file reference to the opened file.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public FileReference openVFSFile(char volRef, char openMode, String pathString) throws DLPFunctionCallException, NotConnectedException {
    byte[][] argument = new byte[1][4+pathString.length()+1];
@@ -1713,6 +1721,8 @@ public FileReference openVFSFile(char volRef, char openMode, String pathString) 
   * @param dbTypeID the databases new type ID.
   * @param dbCreator the new creator for the database.
   * @param dbName the new name for the database.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVersion, DLP_Date creationDate, DLP_Date modifiedDate, DLP_Date backupDate, int dbTypeID, int dbCreator, String dbName) throws DLPFunctionCallException, NotConnectedException {
    int argSize = 40;
@@ -1792,6 +1802,8 @@ public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVe
   * @param cardNumber the card number to search on.
   * @param dbName the name of the database to find.
   * @return the handhelds search results object.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public DLPFindDBResponse findDatabaseByName(byte flags, byte cardNumber, String dbName) throws DLPFunctionCallException, NotConnectedException {
    int i=0;
@@ -1822,6 +1834,8 @@ public DLPFindDBResponse findDatabaseByName(byte flags, byte cardNumber, String 
   * @param flags the search flags to use.
   * @param dbID the open database handle to query.
   * @return the handhelds search results object.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws DLPFunctionCallException, NotConnectedException {
    int i=0;
@@ -1850,6 +1864,8 @@ public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws 
   * @param type the type information for the database to find.
   * @param creator the creator ID of the database to find.
   * @return the handhelds search results object.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int type, int creator) throws DLPFunctionCallException, NotConnectedException {
    int i=0;
@@ -1877,6 +1893,35 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.findDatabaseByCreator()", dlperror.getErrorCode());
    } /* endcatch */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves a list of the slot reference numbers available on the device.
+  * To discover how many slots are available on the device,
+  * query the length of the array calls to this method return.
+  * @return a list of the slot reference numbers available on the device.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */  
+
+public int[] getSlotEnumeration() throws DLPFunctionCallException, NotConnectedException {
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.EXPANSION_SLOT_ENUMERATE, null, DLP_Packet.DLP_FIRST_ARG_ID+1);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(dlp_packet);
+      // First two bytes in argument gives us the number of slots
+      byte[] arg = respPkt.readArgument(1);
+      int i=0;
+      int numCards = UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, arg[i++], arg[i++]);
+      int[] cardEnum = new int[numCards];
+      for(int j=0;j<numCards;j++) cardEnum[j] = UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, arg[i++], arg[i++]);
+      return cardEnum;
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getSlotEnumeration()", dlperror.getErrorCode());
+   }
 } // end-method
 
 // ==========================================================================

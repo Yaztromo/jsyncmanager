@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.5 2003/12/23 05:47:59 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.6 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -40,8 +40,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/23 05:47:59 $.
- * @version $Revision: 3.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+ * @version $Revision: 3.6 $
  */
 
 public final class ConduitHandler {
@@ -1306,6 +1306,8 @@ public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnec
   * @param creator the creator ID, expressed as an integer.
   * @param featureNum the feature number to be read.
   * @return the requested feature value.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public int readFeature(int creator, char featureNum) throws ConduitHandlerException, NotConnectedException {
 	try {
@@ -1323,6 +1325,8 @@ public int readFeature(int creator, char featureNum) throws ConduitHandlerExcept
   * @param creator the 4-character creator ID, expressed as a String.
   * @param featureNum the feature number to be read.
   * @return the requested feature value.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public int readFeature(String creator, char featureNum) throws ConduitHandlerException, NotConnectedException {
    byte[] creatorIDBytes=creator.getBytes();
@@ -1337,6 +1341,8 @@ public int readFeature(String creator, char featureNum) throws ConduitHandlerExc
   * @param openMode the open mode flags for the file.
   * @param pathString the path and filename of the file to open.
   * @return the file reference to the opened file.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public FileReference openVFSFile(char volRef, char openMode, String pathString) throws ConduitHandlerException, NotConnectedException {
 	try {
@@ -1359,6 +1365,8 @@ public FileReference openVFSFile(char volRef, char openMode, String pathString) 
   * @param dbTypeID the databases new type ID.
   * @param dbCreator the new creator for the database.
   * @param dbName the new name for the database.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVersion, DLP_Date creationDate, DLP_Date modifiedDate, DLP_Date backupDate, int dbTypeID, int dbCreator, String dbName) throws ConduitHandlerException, NotConnectedException {
 	try {
@@ -1375,6 +1383,8 @@ public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVe
   * @param cardNumber the card number to search on.
   * @param dbName the name of the database to find.
   * @return the handhelds search results object.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public DLPFindDBResponse findDatabaseByName(byte flags, byte cardNumber, String dbName) throws ConduitHandlerException, NotConnectedException {
 	try {
@@ -1390,6 +1400,8 @@ public DLPFindDBResponse findDatabaseByName(byte flags, byte cardNumber, String 
   * @param flags the search flags to use.
   * @param dbID the open database handle to query.
   * @return the handhelds search results object.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws ConduitHandlerException, NotConnectedException {
 	try {
@@ -1407,6 +1419,8 @@ public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws 
   * @param type the type information for the database to find.
   * @param creator the creator ID of the database to find.
   * @return the handhelds search results object.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int type, int creator) throws ConduitHandlerException, NotConnectedException {
 	try {
@@ -1424,6 +1438,8 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int
   * @param type the type information for the database to find.
   * @param creator the creator ID of the database to find.
   * @return the handhelds search results object.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, String type, String creator) throws ConduitHandlerException, NotConnectedException {
    byte[] typeBytes=type.getBytes();
@@ -1431,7 +1447,27 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, Str
 
    byte[] creatorIDBytes=creator.getBytes();
    int creatorID = (creatorIDBytes[0]<<24) | (creatorIDBytes[1]<<16) | (creatorIDBytes[2]<<8) | (creatorIDBytes[3]);
-   return findDatabaseByCreator(flags, searchFlags, typeInt, creatorID);
+   try {
+      return jHotSync.findDatabaseByCreator(flags, searchFlags, typeInt, creatorID);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves a list of the slot reference IDs present on this device.
+  * To query the number of slots, use returnedValue.length.
+  * @return a list of the slot reference IDs present on this device.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  */
+public int[] getSlotEnumeration() throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.getSlotEnumeration();
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
 } // end-method
 
 // ==========================================================================
