@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.18 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.19 2003/07/15 21:14:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -29,6 +29,7 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
 import java.io.*;
+import java.util.ResourceBundle;
 
 import org.jSyncManager.API.Threads.*;
 import org.jSyncManager.Conduit.DefaultConduit;
@@ -42,8 +43,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
-  * @version $Revision: 1.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:14:29 $.
+  * @version $Revision: 1.19 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
@@ -59,6 +60,7 @@ public class ApplicationJFrame extends JFrame implements WindowListener, Synchro
    private StatusDialog statusdlg = new StatusDialog(this, false);
    private PrintWriter statusStream=new PrintWriter(new org.jSyncManager.Client.LogStream(statusdlg));
    private RestoreDialog restoreDlg = null;
+   private ResourceBundle rb=ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
 // ==========================================================================
 
@@ -229,7 +231,10 @@ public AbstractConduit getDefaultConduit(Synchronizer s) {
 public DLPUserInfo getNewUserInfo(Synchronizer s) {
    // This method should display a message to the user, requesting that they enter a user name,
    // Blocking until they have done so.
-   return null;
+   String name=JOptionPane.showInputDialog(this, rb.getString("username.query"));
+	int j = Math.abs(name.hashCode() % 10000);
+   DLPUserInfo ret = new DLPUserInfo(j, 1123, 1597, name);
+	return ret;
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.9 2003/07/03 19:39:35 yaztromo Exp $
+// $Id: SLP.java,v 1.10 2003/07/08 19:13:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/03 19:39:35 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/08 19:13:26 $.
+  * @version $Revision: 1.10 $
   */
 
 public class SLP {
@@ -238,7 +238,7 @@ public class SLP {
 
 	// Object Variables
    /** The default I/O queue length.                                       */
-	private static int queueLength = 3;
+	private static int queueLength = 4;
 
    /** The transport to use for all SLP data I/O.                          */
 	private SLPTransportInterface transport;
@@ -293,7 +293,7 @@ public class SLP {
          queueLength = Integer.parseInt(System.getProperty("jsyncman.queuelength"));
       } /* endtry */
       catch (NumberFormatException e) {
-         queueLength=3;
+         queueLength=4;
       } /* endcatch */
    } // end-static
 
@@ -310,6 +310,7 @@ public SLP(SLPTransportInterface trans) {
          } /* endtry */
          catch (Throwable e) {
             System.err.println("[SLP] - Unable to initialize the DebugTransport.  Bypassing...");
+            e.printStackTrace(System.err);
             transport = trans;
          } /* endcatch */
    } else {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 1.6 2003/04/23 00:22:49 yaztromo Exp $
+// $Id: CMP_DLP.java,v 1.7 2003/04/23 03:20:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:49 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:16 $.
+  * @version $Revision: 1.7 $
   */
 
 public class CMP_DLP {
@@ -184,12 +184,12 @@ public DLP_Packet getDLPPacket(DLP_Packet dlp_packet) throws NotConnectedExcepti
 
 	if(genericpacket == null) {
 		System.out.println("[CMP]  > Received a null packet!");
-		throw new NotConnectedException();
+		throw new DLPError(null);
 	}
 
 	if(genericpacket.data == null) {
 		System.out.println("[CMP]  > Received a packet with null data!");
-		throw new NotConnectedException();
+		throw new DLPError(null);
 	}
 
 	if((genericpacket.data[0] < 16) & (genericpacket.data[0] >= 0)) {

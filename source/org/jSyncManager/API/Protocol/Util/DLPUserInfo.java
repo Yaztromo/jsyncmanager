@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 1.5 2003/05/13 07:13:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,30 +37,30 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 07:13:12 $.
+  * @version $Revision: 1.5 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */
-	private int userID;
+	private int userID = 0;
 
    /** The viewer ID for the handheld.                                        */
-	private int viewerID;
+	private int viewerID = 0;
 
    /** The last HotSync host ID for the handheld.                             */
-	private int lastSyncHostID;
+	private int lastSyncHostID = 0;
 
    /** The date/time of the last good (completed) synchronization operation.  */
-	private Calendar lastGoodSync;
+	private Calendar lastGoodSync = null;
 
    /** The date/time of the last synchronization attempt.                     */
-	private Calendar lastSync;
+	private Calendar lastSync = null;
 
    /** The name of the handheld user.                                         */
-	private String userName;
+	private String userName = null;
 
    /** The encrypted password for the handheld user.                          */
-	private byte[] password;
+	private byte[] password = null;
 
    /** A flag denoting wether or not the user ID has been changed.
      * This is set to <b>true</b> if the user ID has been changed, <b>false</b> otherwise.
@@ -346,19 +346,23 @@ public void setViewerID(int i) {
 public String toString() {
 	String s;
 
-	if(lastGoodSync.get(1) < 1900) s = new String("No Last Successful Sync Date.");
+	if(lastGoodSync==null || lastGoodSync.get(1) < 1900) s = new String("No Last Successful Sync Date.");
 	else s = lastGoodSync.getTime().toString();
 
 	String s1;
 
-	if(lastSync.get(1) < 1900) s1 = new String("No Last Sync Date.");
+	if(lastSync==null || lastSync.get(1) < 1900) s1 = new String("No Last Sync Date.");
 	else s1 = lastSync.getTime().toString();
 
-	try {
-		return new String("User ID: " + userID + "\nViewer ID: " + viewerID + "\nLast Sync Host ID: " + lastSyncHostID + "\nLast Successful Sync: " + s + "\nLast Sync: " + s1 + "\nUsername: " + userName);
-	} catch(NullPointerException nullpointerexception) {
-		return nullpointerexception.toString();
-	}
+   StringBuffer sb = new StringBuffer();
+   sb.append("User ID:              "+userID+"\n");
+   sb.append("Viewer ID:            "+viewerID+"\n");
+   sb.append("Last Sync Host ID:    "+lastSyncHostID+"\n");
+   sb.append("Last Successful Sync: "+s+"\n");
+   sb.append("Last Sync:            "+s1+"\n");
+   sb.append("Username:             "+userName+"\n");
+
+   return sb.toString();
 } // end-method
 
 // --------------------------------------------------------------------------
