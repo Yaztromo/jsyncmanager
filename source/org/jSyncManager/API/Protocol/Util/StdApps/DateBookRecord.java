@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.3 2002/12/15 18:58:53 dingodave Exp $
+// $Id: DateBookRecord.java,v 1.4 2002/12/16 01:56:40 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -28,27 +28,37 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
 import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Tools.UnsignedByte;
+
 import java.util.*;
 
+// ==========================================================================
+
 /** INCOMPLETE.  NOT READY FOR USE.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 18:58:53 $.
-  * @version $Revision: 1.3 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/16 01:56:40 $.
+  * @version $Revision: 1.4 $
   */
 
-public class DateBookRecord extends DLPRecord implements Enumeration,DLP_XMLDTD_Interface {
+public class DateBookRecord extends DLPRecord implements Enumeration, DLP_XMLDTD_Interface {
 	private String note = null;
 	private String description = null;
 	private DateBookRecordEntry firstEntry = null;
 	private DateBookRecordEntry lastEntry = null;
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
+ * 
  */
 public DateBookRecord() {
 	super();
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
  */
 
@@ -60,190 +70,205 @@ public DateBookRecord(DLPRecord record) {
 	this.category=record.getCategory();
 	this.data=record.getData();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
+ * 
  */
 private void generateData() {
-}
+
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return byte[]
  */
 
 public byte[] getData() {
 	generateData();
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return java.lang.String
  */
 public String getDescription() {
 	return description;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
- * @param eventNum int
- */
-public DateBookRecord getEvent(int eventNum) {
-	return null;
-}
-/**
- * This method was created in VisualAge.
+ * 
  * @return jSyncManager.Protocol.Util.StdApps.DateBookRecordEntry
  */
 public DateBookRecordEntry getFirstEntry() {
 	return firstEntry;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return java.lang.String
  */
 public String getNote() {
 	return note;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return int
- */
-public int getNumEvents() {
-	return 0;
-}
-/**
- * This method was created in VisualAge.
+ * 
  * @return boolean
  */
 public boolean hasMoreElements() {
-	return false;
-}
+   if (lastEntry==null) return false;
+	else return lastEntry.calculateNextEntry()!=null;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return java.lang.Object
  */
 public Object nextElement() {
-	return null;
-}
-/**
- * This method was created in VisualAge.
- */
+   if (lastEntry!=null) lastEntry=lastEntry.calculateNextEntry();
+	return lastEntry;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Parses the data byte array into Datebook Record fields.
+  */
 
 private void parseFields() {
-// The format of a packed appointment record is as follows:
-//
-//	ApptDateTimeType 		when;
-//	ApptDBRecordFlags		flags;			// A flag set for each datum present
-//	AlarmInfoType			alarm;			// optional
-//	RepeatInfoType			repeat;			// optional
-//	ExceptionsListType	exceptions;		// optional
-//	char []					note;				// null terminated, optional
-//	char []					description;	// null terminated
-//
-// All optional data may or may not appear.
+   firstEntry=new DateBookRecordEntry();
+   int i=0;
 
-//typedef struct {
-//	TimeType			startTime;			// Time the appointment starts
-//	TimeType			endTime;				// Time the appointment ends
-//	DateType			date;					// date of appointment
-//} ApptDateTimeType;
+   // Check to ensure there is something to parse first.
+   // There should be at least 8 bytes.
+   if (data==null || data.length<8
+       || checkAttribute(DLPRecord.DELETED)) return;
 
-//typedef struct {
-//	unsigned when			:1;			// set if when info changed (ApptChangeRecord)
-//	unsigned alarm			:1;			// set if record contains alarm info
-//	unsigned repeat		:1;			// set if record contains repeat info
-//	unsigned note			:1;			// set if record contains a note
-//	unsigned exceptions	:1;			// set if record contains exceptions list
-//	unsigned description	:1;			
-//} ApptDBRecordFlags;
+   // Read the first 7 bytes, starting with the date/time values
+   byte startHours=data[i++];
+   byte startMinutes=data[i++];
+   byte endHours=data[i++];
+   byte endMinutes=data[i++];
+   char date=UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
 
-//typedef struct {
-//	SByte					advance;			// Alarm advance (-1 = no alarm)
-//	AlarmUnitType		advanceUnit;	// minutes, hours, days
-//} AlarmInfoType;
+   firstEntry.setStartTime(DateBookRecordEntry.convertDateTime(startHours, startMinutes, date));
+   firstEntry.setEndTime(DateBookRecordEntry.convertDateTime(endHours, endMinutes, date));
 
-//typedef enum alarmTypes {aauMinutes, aauHours, aauDays} AlarmUnitType;
+   // Now set the appointment flags
+   firstEntry.setApptFlags(data[i++]);
 
-// This structure contains information about repeat appointments.  The 
-// repeatOn member is only used by weelky and monthly-by-day repeating
-// appointments.  For weekly the byte is a bit field that contains the 
-// days of the week the appointments occurs on (bit: 0-sun, 1-mon, 
-// 2-tue, etc.).  For monthly-by-day the byte contains the day the 
-// appointments occurs, (ex: the 3rd friday), the byte is of type 
-// DayOfMonthType.
-//
-//typedef struct {
-//	RepeatType		repeatType;			// daily, weekly, monthlyByDay, etc.
-//	DateType			repeatEndDate;		// minus one if forever
-//	unsigned char	repeatFrequency;	// i.e. every 2 days if repeatType daily
-//	unsigned char	repeatOn;			// monthlyByDay and repeatWeekly only	
-//	unsigned char  repeatStartOfWeek;// repeatWeekly only
-//} RepeatInfoType;
+   // Skip a reserved byte
+   i++;
 
-//enum repeatTypes {
-//	repeatNone, 
-//	repeatDaily, 
-//	repeatWeekly, 
-//	repeatMonthlyByDay, 
-//	repeatMonthlyByDate,
-//	repeatYearly
-//};
+   // Check to see if this record contains alarm, repeat, or exception info
 
-// This is the structure for a repeating appointment's exceptions list.  The
-// exceptions list is a variable length list of dates that the repeating appointment
-// should not appear on.  The list is in chronological order.
-//
-//typedef struct {
-//	UInt    	numExceptions;
-//	DateType	exception;
-//} ExceptionsListType;
+   if (firstEntry.hasAlarmSet()) {
+      // Parse out the alarm info
+      firstEntry.setAlarmAdvance(data[i++]);
+      firstEntry.setAlarmUnitType(data[i++]);
+   } /* endif */
 
-// This is the time format.  Times are treated as words so don't 
-// change the order of the members in this structure.
-//
-//typedef struct {
-//	Byte        hours;
-//	Byte        minutes;
-//} TimeType;
+   if (firstEntry.isRepeating()) {
+      // Parse out the repeating record info
+      firstEntry.setRepeatType(data[i++]);
 
-// This is the date format.  Dates are treated as words so don't 
-// change the order of the members in this structure.
-//
-//typedef struct {
-//	Word year  :7;                   // years since 1904 (MAC format)
-//	Word month :4; 
-//	Word day   :5;
-//} DateType;
+      // Skip one reserved byte.
+      i++;
 
-	
-}
+      firstEntry.setRepeatEndDate(DateBookRecordEntry.convertDateTime((byte)0, (byte)0, UnsignedByte.unsignedBytes2Char(data[i++], data[i++])));
+      firstEntry.setRepeatFrequency(data[i++]);
+      firstEntry.setRepeatOn(data[i++]);
+      firstEntry.setRepeatStartOfWeek(data[i++]);
+
+      // Skip one reserved byte.
+      i++;
+   } /* endif */
+
+   if (firstEntry.hasExceptionList()) {
+      int numExceptions=(int)UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
+
+      // Add the next two bytes to the exception list
+      for (int j=0;j<numExceptions;j++) {
+         firstEntry.addExceptionEntry(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
+      } /* endfor */
+   } /* endif */
+
+   // Get the description
+   int j=i;
+   while (data[j++]!='\0');
+
+   description=new String(data, i, j-i);
+   i=j;
+
+   if (firstEntry.hasNote()) {
+      j=i;
+      while (data[j++]!='\0');
+
+      note=new String(data, i, j-i);
+   } /* endif */
+
+   // Set the last entry to the first entry for correct enumeration.
+   lastEntry=firstEntry;
+	// Done!
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  */
 public void resetEnumeration() {
 	lastEntry=null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param newValue java.lang.String
  */
 public void setDescription(String newValue) {
 	this.description = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param newValue jSyncManager.Protocol.Util.StdApps.DateBookRecordEntry
  */
 public void setFirstEntry(DateBookRecordEntry newValue) {
-	this.firstEntry = newValue;
-}
+	firstEntry = newValue;
+   lastEntry = newValue;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param newValue java.lang.String
  */
 public void setNote(String newValue) {
 	this.note = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /** Get DTD String to embed in the XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
  * getXML(), then no, if called from another class, yes
@@ -276,7 +301,9 @@ public String getDTD(int indent, boolean needHeader) {
 	}
 	
 	return xmlstr;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
  * @return XML code String
@@ -287,7 +314,9 @@ public String getXML() {
 	xmlstr += getXML(true);
 	
 	return xmlstr;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
@@ -297,19 +326,19 @@ public String getXML() {
 public String getXML(boolean headerNeeded) {
 	String xmlstr = new String();
 	
-    if (headerNeeded)
-    {
+    if (headerNeeded) {
         xmlstr += getDTD(0, true);
         xmlstr += "<jSyncManagerDatebookDB>\n";
     }
 	xmlstr += getXML(1);
-    if (headerNeeded)
-    {
+    if (headerNeeded) {
         xmlstr += "</jSyncManagerDatebookDB>\n";
     }
 	
 	return xmlstr;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
@@ -335,5 +364,34 @@ public String getXML(int indent) {
 	xmlstr += getIndent(indent) + "</jSyncManagerDatebookRecord>\n";
 
 	return xmlstr;
-}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   // We should only include the data from the first entry, plus the description and
+   // Note if present.
+
+   StringBuffer sb=new StringBuffer();
+
+   if (firstEntry!=null) {
+      sb.append(firstEntry.toString());
+      sb.append('\n');
+   } // end-method
+
+   if (description!=null) {
+      sb.append(description);
+      sb.append('\n');
+   } /* endif */
+
+   if (note!=null) {
+      sb.append(note);
+      sb.append('\n');
+   } /* endif */
+
+   return sb.toString();
+} // end-method
+
+// ==========================================================================
+
+} // end-method

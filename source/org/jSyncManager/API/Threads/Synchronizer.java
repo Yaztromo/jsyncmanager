@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 1.3 2002/12/10 20:30:59 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.90 2002/12/17 21:49:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,9 +40,9 @@ import java.io.*;
   * This class encapsulates the jSyncManagers synchronization engine as
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/10 20:30:59 $.
-  * @version $Revision: 1.3 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/17 21:49:21 $.
+  * @version $Revision: 2.90 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,9 +54,9 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 1.3 $";
+   protected static final String version = "$Revision: 2.90 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
-	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
+	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
    /** This class variable holds the state of this Synchronizer engine.       */
    protected static final String state = "$State: Exp $";
