@@ -1,0 +1,406 @@
+The jSyncManager Core Application Set v3.0 alpha 02 -- RELEASE NOTES
+====================================================================
+
+Copyright (c) 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+Date:  20030709
+
+Welcome to the jSyncManager Core Application Set Release Notes.  This
+document contains important information on this release.  Please be sure
+to read it before attempting to use the files in this release.
+
+
+CONTENTS 
+========
+
+1.0      -- NOTICES 
+   1.1   -- How this Program is Licensed 
+   1.2   -- Contacting Us
+
+2.0      -- USAGE NOTES
+   2.1   -- Where to place this program 
+   2.2   -- How to run this program
+   2.3   -- Included jConduits
+   2.4   -- Where to obtain documentation for this program. 
+   2.5   -- Where to obtain source code for this program 
+   2.6   -- CVS tags for this program
+   2.7   -- Dependencies
+   2.8   -- Program Control Properties
+   2.9   -- MultiPort Server Properties File
+   2.10  -- Help not yet Implemented
+
+A.0      -- APPENDICES 
+   A.1   -- Appendix 1 -- Acknowledgements 
+
+
+1.0 -- NOTICES 
+==============
+
+1.1 -- How This Program is Licensed 
+-----------------------------------
+
+These files are released under the GNU General Public License,
+version 2.0.  Please be aware of the following notice concerning this
+software:
+
+   The jSyncManager Core Application Set 
+   Copyright (C) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+   This program is free software; you can redistribute it and/or modify 
+   it under the terms of the GNU General Public License as published by 
+   the Free Software Foundation; either version 2 of the License, or (at
+   your option) any later version.
+
+   This program is distributed in the hope that it will be useful, but 
+   WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
+   General Public License for more details.
+
+   You should have received a copy of the GNU General Public License 
+   along with this program; if not, write to the Free Software 
+   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 
+   USA
+
+For full text of this license, please see:
+
+         http://www.opensource.org/licenses/gpl-license.php
+
+------------------
+
+This appplication contains the jSyncManager API, which is licensed under
+the GNU Lesser General Public License, version 2.1.  Please be aware of
+the following notice concerning this software:
+
+   The jSyncManager API
+   Copyright (C) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+   This library is free software; you can redistribute it and/or
+   modify it under the terms of the GNU Lesser General Public
+   License as published by the Free Software Foundation; either
+   version 2.1 of the License, or (at your option) any later version.
+
+   This library is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+   Lesser General Public License for more details.
+
+   You should have received a copy of the GNU Lesser General Public
+   License along with this library; if not, write to the Free Software
+   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+
+For full text of this license, please see:
+
+         http://www.opensource.org/licenses/lgpl-license.php
+
+
+
+1.2 -- Contacting Us 
+--------------------
+
+Questions or comments concerning this program, its contents, or its
+license should be directed to the jSyncManager team.  Here's how you can
+contact us online:
+
+      E-Mail:     info@jsyncmanager.org 
+      Web:        http://www.jsyncmanager.org 
+      IRC:        irc://irc.sourceforge.net/jsyncmanager
+
+   Alternately, you can contact us via letter mail at:
+
+                     jSyncManager.org 
+                     6 Park Vista Dr., #910 
+                     Toronto, Ontario 
+                     CANADA M4B 1A2
+
+
+2.0 -- USAGE NOTES 
+==================
+
+2.1 -- Where to place this program
+----------------------------------
+
+   Feel free to place this program in any directory you have write 
+access to.  It does not require that it be installed in any specific 
+location.
+
+   The jSyncManager will create its own directory for writing its own 
+data files.  This directory will be generated the first time you run the
+jSyncManager.  The directory name is ".jsyncmanager", and it is created 
+in the directory reported by the Java property "user.home".  On Unix 
+systems, this will be the users home directory.  On other operating 
+systems, this is implementation-dependant.  "user.home" can be 
+overridden on the command line -- see your Java implementations 
+documentation for details on how to set a property.
+
+
+2.2 -- How to run the program
+-----------------------------
+
+   The jSyncManager Core Application Set implements the runnable JAR 
+system.  Starting the jSyncManager using this system is as simple as 
+running the following command:
+
+                  java -jar jsyncmanager.jar <parameters>
+
+   The jSyncManager Launcher understands the following parameters:
+
+   --gui            Launches the jSyncManager in GUI mode (Default).
+   --legacy-gui     Launches the jSyncManager in Legacy (AWT) GUI mode.
+   --server         Launches the jSyncManager in MultiPort Server mode.
+   --inst-conduits  Install the specified list of jConduits.
+   --warranty       jSyncManager warranty information.
+   --conditions     jSyncManager redistribution conditions.
+   --help           This help screen.
+   
+   For those who wish to run the jSyncManager CAS Launcher directly, run
+the class "org.jSyncManager.Launcher".
+
+
+2.3 -- Installable jConduits
+----------------------------
+
+This release of the jSyncManager Core Application Set includes the 
+following jConduits:
+
+   Alerter     -- informs you of when new versions of the jSyncManager
+                  are available for download.
+
+   Deleter     -- Allows you to interactively delete handheld databases.
+
+   Email       -- Allows you to send and receive e-mail via POP/SMTP
+
+   Installer   -- Allows you to install PRC/PDB files to the handheld.
+
+   NotepadViewer
+               -- Allows you to view bitmap images created in Notepad.
+
+   TextDump    -- Allows you to dump any of the standard PalmOS 
+                  databases to human-readable TXT, CSV, XML, or 
+                  human-readible HEX files.
+
+To install a jConduit, select Settings --> jConduits --> Install, and 
+select the jConduit you want to install.
+
+
+2.4 -- Where to obtain documentation for this program
+-----------------------------------------------------
+
+End-user documentation for the jSyncManager CAS is currently not 
+available, however, when it does become available, check 
+http://www.jsyncmanager.org for location and download details.
+
+JavaDoc documentation in HTML format is available for this program. 
+Please visit http://sourceforge.net/projects/jsyncmanager to download
+this documentation as a JAR file.
+
+Please be sure that the documentation package you download matches the
+version of this program that you're developing for.
+
+
+2.5 -- Where to obtain source code for this program
+---------------------------------------------------
+
+Source Code for this program is available from our project web site at
+http://sourceforge.net/projects/jsyncmanager.  This library's sources
+are released under the GPL license -- please be sure to familiarize
+yourself with its requirements before modifying the sources for this
+program.
+
+The jSyncManager API is licensed under the LGPL license -- please be 
+sure to familiarize yourself with its requirements before modifying the
+sources for this library.
+
+
+2.6 -- CVS tags for this program 
+--------------------------------
+
+Source code for this program is accessible via the Internet through the
+Concurrent Versions System (CVS).  For information on how to access this
+source repository, please visit:
+
+https://sourceforge.net/cvs/?group_id=63234
+
+This program's sources are tagged as follows:  JSYNCMAN_CAS_3-0_alpha_02
+
+
+2.7 -- Dependencies 
+-------------------
+
+This program has several external dependencies -- some which are 
+required, some which are optional depending on your systems needs:
+
+   i.    REQUIRED:
+      - The Core Java API v1.3 or higher
+
+   ii.   OPTIONAL:
+      - Java API for XML Processing
+         -- http://java.sun.com/xml
+         -- Required by the jSyncManager TextDump jConduit.
+
+      - The Java Communications API (JCA)
+         -- http://java.sun.com/products/javacomm/
+         -- Required for access to serial based handheld docks and IR ports.
+
+      - JDOM 
+         -- http://www.jdom.org
+         -- Required by the jSyncManager TextDump jConduit.
+
+      - jUSB
+         -- http://jusb.sourceforge.net
+         -- Required for access to USB based handheld docks.
+
+      - Java Mail API
+         -- http://java.sun.com/products/javamail/
+         -- Required for the Email jConduit.
+
+      - JavaBeans Activation Framework (JAF)
+         -- http://java.sun.com/beans/glasgow/jaf.html
+         -- Required for the Email jConduit.
+
+
+2.8 -- Program Control Properties
+---------------------------------
+
+The jSyncManager supports the following Java properties to control program 
+control.  Typically, these are used for program debugging, but users may find 
+some of these useful if they are experiencing problems, or if they wish to 
+enable/disable some special program features:
+
+Property             Acceptible Values    Notes
+--------             -----------------    -----
+jsyncman.bypassdefault true/false         Set this property to "true" to 
+                                          prevent the Default jConduit from 
+                                          running at sync time. The Default
+                                          jConduit provides backup services 
+                                          for handheld databases that don't 
+                                          normally synchronize with another 
+                                          jConduit, and which are flagged as 
+                                          requiring backup on the handheld. 
+                                          Disabling this can speed up data 
+                                          synchronization, however as the 
+                                          Default jConduit does incremental 
+                                          backups, and can automatically 
+                                          prompt you to restore the data if it 
+                                          detects something is missing, we 
+                                          suggest you leave this enabled.  The 
+                                          default setting is to always run the 
+                                          Default jConduit.
+
+jsyncman.enabledbviewer
+                       true/false         Set this property to "true" if you 
+                                          want to enable the database browser 
+                                          in the Legacy (AWT) client. This 
+                                          option is not available in the Swing 
+                                          GUI client.
+
+jsyncman.hide          true/false         Set this property to "true" if you 
+                                          want to hide the GUI for the Legacy 
+                                          (AWT) client. This option is not 
+                                          available in the Swing GUI client.
+
+jsyncman.home          path               You may set this property to 
+                                          override your default user.home 
+                                          directory setting. The jSyncManager
+                                          will create a subdirectory called 
+                                          ".jsyncmanager" in the specified 
+                                          directory containing all 
+                                          jSyncManaager program and jConduit 
+                                          settings. Note that this property is 
+                                          here to maintain compatibility with 
+                                          prior versions of the jSyncManager;
+                                          on most systems you should override 
+                                          "user.home" directly.  Note as well 
+                                          that you _must_ have write access to 
+                                          the directory specified.
+
+jsyncman.padpdebug     true/false         Set this property to "true" if you 
+                                          wish to have the PADP protocol debug 
+                                          information dumped to standard 
+                                          error. Note that dumping this 
+                                          information directly to the console 
+                                          can significantly slow down 
+                                          synchronization, thus it is 
+                                          suggested if you use this property 
+                                          you redirect stderr to a file.  The 
+                                          default is false (no PADP debug 
+                                          output).
+
+jsyncman.queuelength   an integer > 2     Users should set this property if 
+                                          they are encountering queue overrun 
+                                          errors. This typically manifests 
+                                          itself as the synchronization being 
+                                          aborted on the handheld before it 
+                                          has completed. The default value if 
+                                          this property is not set is 3.
+
+jsyncman.slpdebug      true/false         Set this property to "true" if you 
+                                          wish to dump SLP protocol debug 
+                                          data to standard error as 
+                                          human-readable text. Note that 
+                                          dumping this information directly to 
+                                          the console can significantly slow 
+                                          down synchronization, thus it is 
+                                          suggested if you use this property 
+                                          you redirect stderr to a file. The 
+                                          default is false. This property only 
+                                          works when using a serial dock or 
+                                          serial IR synchronization.
+
+jsyncman.slptransportdebug
+                       true/false         Set this property to "true" if you 
+                                          wish to dump the raw incoming serial 
+                                          data to standard error as 
+                                          human-readable text. Note that 
+                                          dumping this information directly to 
+                                          the console can significantly slow 
+                                          down synchronization, thus it is 
+                                          suggested if you use this property 
+                                          you redirect stderr to a file.  The 
+                                          default is false.  This property 
+                                          only works when using a serial dock 
+                                          or serial IR synchronization.
+
+
+2.9 -- MultiPort Server Properties File
+---------------------------------------
+
+The MultiPort Server requires a properties file for configuration and setup. 
+This property file is available through the jSyncManager CVS server in the 
+"property_files" directory, or via the web at:
+
+   http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/*checkout*/jsyncmanager/
+      property_files/jsyncmanserver.properties?rev=1.3
+
+
+2.10 -- Help not yet Implemented
+--------------------------------
+
+Please note that the jSyncManager Swing GUI's Help subsystem is not yet 
+implemented.  It will be implemented for the beta 01 CAS release.
+
+
+A.0 -- APPENDICES 
+=================
+
+A.1 -- Appendix 1 -- Acknowledgements
+-------------------------------------
+
+The jSyncManager team would like to acknowledge the following
+individuals for their time and effort in contributing to the development
+of this library:
+
+   Anuj AGRAWAL <build@jsyncmanager.org> 
+   Brad BARCLAY <bbarclay@jsyncmanager.org> 
+   Dave BARTMESS <dbartmess@jsyncmanager.org>
+   Ian DALLAS <occupant@iandallas.com>
+   Jean-Fran‡ois EL FOULY <jfelfouly@users.sourceforge.net> 
+   Per JOHANSSON <hawklord@one.se> 
+   Michael REINSCH <michael.reinsch@InnoviData.com> 
+   Bob YURKOVIC <webmaster@jsyncmanager.org>
+
+We'd also like to thank everyone who has taken the time to support our
+efforts.
+
+Special thanks to the SourceForge team for providing the services
+necessary to bring this project to the Open Source world.
+
