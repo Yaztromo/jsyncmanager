@@ -3,10 +3,24 @@
 // Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
-// This file is licensed under the GNU General Public License, version 2.
-// http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: DebugTransport.java,v 1.1 2002/11/14 16:27:51 yaztromo Exp $
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id$
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -21,8 +35,8 @@ import javax.swing.JPanel;
   * routines to dump the incoming and outgoing byte data to stdout.
   * Note that applications shouldn't try to instantiate this class -- it won't work.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/14 16:27:51 $.
-  * @version $Revision: 1.1 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/14 16:54:26 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DebugTransport extends SLPTransportInterface {

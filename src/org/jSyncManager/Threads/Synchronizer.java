@@ -3,10 +3,24 @@
 // Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
-// This file is licensed under the GNU General Public License, version 2.
-// http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.6 2002/11/03 11:48:33 yaztromo Exp $
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id$
 // --------------------------------------------------------------------------
 
 package jSyncManager.Threads;
@@ -27,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:33 $.
-  * @version $Revision: 2.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
+  * @version $Revision: 2.7 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -40,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.6 $";
+   protected static final String version = "$Revision: 2.7 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 
