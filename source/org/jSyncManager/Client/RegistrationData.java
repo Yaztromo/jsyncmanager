@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 1.5 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: RegistrationData.java,v 1.6 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitNotFoundException;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.6 $
   */
 
 public final class RegistrationData implements Serializable {
@@ -67,11 +67,16 @@ public final class RegistrationData implements Serializable {
 
 // ==========================================================================
 
+   /** Creates a new instance of the Registration Data user application preferences object.
+     */
    public RegistrationData() {
    } // end-constructor
 
 // ==========================================================================
 
+   /** Finalizes this object by ensuring its values are properly saved.
+     * @exception Throwable thrown in the event any un-handleable throwables are generated during finalization.
+     */
    protected void finalize() throws Throwable {
       String s = Synchronizer.getHomeDirectory();
       String s1 = System.getProperty("file.separator");
@@ -87,18 +92,30 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Retreives a list of the IDs allowed to synchronize with this jSyncManager instance.
+     * @return an array of Palm user ID numbers representing the values allowed to synchronize.
+     */
    public int[] getAllowedIDs() {
       return allowedIDs;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the specified installed jConduit.
+     * @param i the jConduit index to retreive.
+     * @return the jConduit from the specified index.
+     */
    public AbstractConduit getConduit(int i) {
       return (AbstractConduit)getConduits().elementAt(i);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreives an installed jConduit by name.
+     * @param s the name of the jConduit to retreive.
+     * @return the jConduit with the specified name.
+     * @exception ConduitNotFoundException thrown if the named jConduit isn't installed.
+     */
    public AbstractConduit getConduit(String s) throws ConduitNotFoundException {
       for (int i = 0; i < getConduits().size(); i++) {
          if (s.equals(((AbstractConduit) getConduits().elementAt(i)).getConduitName())) {
@@ -110,40 +127,55 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Gets the count of installed jConduits.
+     * @return the count of installed jConduits.
+     */
    public int getConduitCount() {
       return getConduits().size();
    } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- */
+   /** Gets all installed jConduits as a Vector object.
+     * @return all installed jConduits as a Vector object.
+     */
    public synchronized java.util.Vector getConduits() {
       return conduits;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the default jConduit.
+     * @deprecated the Synchronization engine now takes care of this.  This method only exists 
+     * to satisfy the LegacyClient, and will be removed in the next release.
+     * @return the default jConduit.
+     */
    public DefaultConduit getDefaultConduit() {
       return defaultConduit;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Checks to see if popups are enabled or disabled.
+     * @return <b>true</b> if popups are allowed, <b>false</b> otherwise.
+     */
    public boolean getDisablePopups() {
       return disablePopups;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Checks to see if the manual hide option is enabled.
+     * @return <b>true</b> if manual hide is enabled, <b>false</b> otherwise.
+     */
    public boolean getManualHide() {
       return manualHide;
    } // end-method
 
 // --------------------------------------------------------------------------
 
-   /**
-     * @return boolean
+   /** Checks to see if the active transport is a modem transport.
+     * @return <b>true</b> if this transport is an instance of ModemTransport, <b>false</b> otherwise.
      */
    public boolean getModemFlag() {
       return (transport instanceof ModemTransport);
@@ -151,32 +183,44 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the number of IDs allowed to synchronize with this system.
+     * @return the number of IDs allowed to synchronize with this system.
+     */
    public int getNumAllowedIDs() {
       return numAllowedIDs;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Tests to see if security is enabled or not.
+     * @return <b>true</b> if security is enabled, <b>false</b> otherwise.
+     */
    public boolean getSecurityEnabled() {
       return securityEnabled;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Tests to see if date/time synchronization is enabled or not.
+     * @return <b>true</b> if date/time synchronization is enabled, <b>false</b> otherwise.
+     */
    public boolean getSyncTimeOption() {
       return syncTimeOption;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the saved window position for the jSyncManager frame.
+     * @return the Rectangle object representing the co-ordinates for the frames corners.
+     */
    public Rectangle getWindowPosition() {
       return windowPosition;
    } // end-method
 
 // --------------------------------------------------------------------------
 
-   /**
-     * @return boolean
+   /** Tests to see if this instance is configured.
+     * @return <b>true</b> if this instance is configured, <b>false</b> otherwise.
      */
    public boolean isConfigured() {
       return configured;
@@ -184,6 +228,9 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Loads an existing RegistrationData instance from disk.
+     * @return the loaded RegistrationData instance.
+     */
    public static RegistrationData loadRegistrationData() {
       RegistrationData registrationdata = null;
       String s = Synchronizer.getHomeDirectory();
@@ -218,24 +265,36 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Registers (adds) a jConduit to the installed list.
+     * @param conduit the jConduit instance to add.
+     */
    public void registerConduit(AbstractConduit conduit) {
       conduits.addElement(conduit);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Removes the jConduit at the specified index.
+     * @param i the index of the jConduit to remove.
+     */
    public void removeConduit(int i) {
       conduits.removeElementAt(i);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Removes the specified jConduit from the installed list.
+     * @param conduit the jConduit to remove.
+     */
    public void removeConduit(AbstractConduit conduit) {
       conduits.removeElement(conduit);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Saves this user application properties object to its file.
+     * @exception Exception thrown if any exceptions occur during write.
+     */
    public void saveSettings() throws Exception {
       configured=true;
       String s = Synchronizer.getHomeDirectory();
@@ -259,6 +318,9 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Sets the IDs allowed to synchronize.
+     * @param ai an array of allowed IDs.
+     */
    public void setAllowedIDs(int ai[]) {
       allowedIDs = ai;
       setNumAllowedIDs(ai.length);
@@ -266,14 +328,17 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Sets the disable popup flag.
+     * @param flag set to <b>true</b> to disable popups, <b>false</b> otherwise.
+     */
    public void setDisablePopups(boolean flag) {
       disablePopups = flag;
    } // end-method
 
 // --------------------------------------------------------------------------
 
-   /**
-     * @param b boolean
+   /** Sets the frame flag for the synchronization dialog.
+     * @param b set to <b>true</b> to use a frame, <b>false</b> otherwise.
      */
    public void setFrameFlag(boolean b) {
       useFrameFlag=b;
@@ -281,37 +346,53 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Sets the manual hide flag for the synchronization dialog.
+     * @param flag set to <b>true</b> to use manual hide, <b>false</b> otherwise.
+     */
    public void setManualHide(boolean flag) {
       manualHide = flag;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the number of allowed IDs.
+     * @param i the number of allowed IDs.
+     */
    private void setNumAllowedIDs(int i) {
       numAllowedIDs = i;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the security enablement state flag.
+     * @param flag set to <b>true</b> to enable security, <b>false</b> otherwise.
+     */
    public void setSecurityEnabled(boolean flag) {
       securityEnabled = flag;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the date/time sync option.
+     * @param flag set to <b>true</b> to enable date/time synchronization, <b>false</b> otherwise.
+     */
    public void setSyncTimeOption(boolean flag) {
       syncTimeOption = flag;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the window position to the specified rectangle.
+     * @param rectangle the window position for the main jSyncManager frame.
+     */
    public void setWindowPosition(Rectangle rectangle) {
       windowPosition = rectangle;
    } // end-method
 
 // --------------------------------------------------------------------------
 
-   /**
+   /** Tests to see if the synchronizing dialog should use a frame.
+     * @return <b>true</b> if we should use a frame, <b>false</b> otherwise.
      */
    public boolean useFrame() {
       return useFrameFlag;
@@ -319,18 +400,27 @@ public final class RegistrationData implements Serializable {
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the active transport instance.
+     * @return the active transport instance.
+     */
    public SLPTransportInterface getTransport() {
       return transport;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the active transport instance.
+     * @param t the active transport instance.
+     */
    public void setTransport(SLPTransportInterface t) {
       transport=t;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreive this user application preferences object as a String.
+     * @return  this user application preferences object as a String.
+     */
    public String toString() {
       StringBuffer sb=new StringBuffer();
       sb.append("==================================\n");

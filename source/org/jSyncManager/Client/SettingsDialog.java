@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.14 2003/08/12 23:24:54 yaztromo Exp $
+// $Id: SettingsDialog.java,v 1.15 2003/08/13 02:01:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,12 +35,12 @@ import java.util.ResourceBundle;
 // ==========================================================================
 
 /** The Settings dialog.
- * Parent dialog window that manages a tabbed pane with
- * UserPreferences, Connection, and jConduit settings panels.
- * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/12 23:24:54 $.
- * @version $Revision: 1.14 $
- */
+  * Parent dialog window that manages a tabbed pane with
+  * UserPreferences, Connection, and jConduit settings panels.
+  * @author Ian DALLAS 
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/13 02:01:50 $.
+  * @version $Revision: 1.15 $
+  */
 
 public class SettingsDialog extends JDialog {
    private JTabbedPane tabbedPane;
@@ -55,13 +55,22 @@ public class SettingsDialog extends JDialog {
    private ConnectionPanel connections = null;
    private jConduitsPanel jconduits = null;
    private UserPreferencesPanel preferencesPanel = null;
-    
+
+   /** A field to store the name label for the connections tab.               */    
    public static final String CONNECTIONS_TAB = rb.getString("connection_option");
+
+   /** A field to store the name label for the jConduits tab.                 */    
    public static final String JCONDUITS_TAB   = rb.getString("jconduits2");
+
+   /** A field to store the name label for the preferences tab.               */    
    public static final String PREFERENCES_TAB = rb.getString("preferences_option");
     
 // ==========================================================================
-    
+
+   /** Create a new SettingDialog.
+     * @param owner the owning frame.
+     * @param preferences the user application preferences object for this instance.
+     */    
    public SettingsDialog(Frame owner, RegistrationData preferences) {
       super(owner);
       java.awt.GridBagConstraints gridBagConstraints;
@@ -97,7 +106,10 @@ public class SettingsDialog extends JDialog {
    } // end-constructor
     
 // ==========================================================================
-    
+
+   /** Sets the specified tab.
+     * @param tab the name of the tab to set.
+     */    
    public void setTab(String tab) {
       this.tabbedPane.setSelectedComponent((JComponent)tabs.get(tab));
    } // end-method
@@ -212,21 +224,27 @@ public class SettingsDialog extends JDialog {
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Sets the transport listener object for this settings dialog.
+     * @param listener the transport listener object for this settings dialog.
+     */
    void setTransportListener(TransportChangedListener listener) {
       connections.setTransportListener(listener);
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Tests to see if date/time synchronization is enabled.
+     * @return <b>true</b> if date/time synchronization is enabled, <b>false</b> otherwise.
+     */    
    boolean isDateTimeSyncEnabled() {
       return preferencesPanel.isDateTimeSyncEnabled();
    } // end-method
     
 // --------------------------------------------------------------------------
     
-   /** Getter for property ok.
-     * @return Value of property ok.
+   /** Getter for ok button.
+     * @return the ok button.
      */
    public javax.swing.JButton getOk() {
       return ok;
@@ -234,9 +252,8 @@ public class SettingsDialog extends JDialog {
     
 // --------------------------------------------------------------------------
     
-   /** Setter for property ok.
-     * @param ok New value of property ok.
-     *
+   /** Setter for the ok button.
+     * @param ok new value for the ok button.
      */
    public void setOk(javax.swing.JButton ok) {
       this.ok = ok;
@@ -245,8 +262,7 @@ public class SettingsDialog extends JDialog {
 // --------------------------------------------------------------------------
     
    /** Getter for property help.
-     * @return Value of property help.
-     *
+     * @return value of property help.
      */
    public javax.swing.JButton getHelp() {
       return help;
@@ -255,7 +271,7 @@ public class SettingsDialog extends JDialog {
 // --------------------------------------------------------------------------
     
    /** Setter for property help.
-     * @param help New value of property help.
+     * @param help new value of property help.
      */
    public void setHelp(javax.swing.JButton help) {
       this.help = help;
@@ -264,7 +280,7 @@ public class SettingsDialog extends JDialog {
 // --------------------------------------------------------------------------
     
    /** Getter for property cancel.
-     * @return Value of property cancel.
+     * @return value of property cancel.
      */
    public javax.swing.JButton getCancel() {
       return cancel;
@@ -273,7 +289,7 @@ public class SettingsDialog extends JDialog {
 // --------------------------------------------------------------------------
     
    /** Setter for property cancel.
-     * @param cancel New value of property cancel.
+     * @param cancel new value of property cancel.
      */
    public void setCancel(javax.swing.JButton cancel) {
       this.cancel = cancel;
@@ -282,3 +298,4 @@ public class SettingsDialog extends JDialog {
 // ==========================================================================
     
 } // end-class
+

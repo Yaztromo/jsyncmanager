@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluginSettings.java,v 1.8 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: PluginSettings.java,v 1.9 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,14 +30,14 @@ import javax.swing.*;
 // ==========================================================================
 
 /** Plugin Settings Panel.
- * Encapsulates all of the settings information for a plugin.
- * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
- * @version $Revision: 1.8 $
- */
+  * Encapsulates all of the settings information for a plugin.
+  * @author Ian DALLAS 
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+  * @version $Revision: 1.9 $
+  */
 
 public class PluginSettings {
-   int currentRow = 0;
+   private int currentRow = 0;
    private JPanel fieldsPanel;
    private String name;
    private String description;
@@ -46,6 +46,8 @@ public class PluginSettings {
 
 // ==========================================================================
 
+   /** Create a new plug-in settings instance.
+     */
    public PluginSettings() {
       this.fieldsPanel = new JPanel(new java.awt.GridBagLayout());
       this.fieldsPanel.setBorder(BorderFactory.createLineBorder(java.awt.Color.orange));
@@ -63,7 +65,10 @@ public class PluginSettings {
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Retreives the JPanel containing this plug-ins fields.
+     * @return the JPanel containing this plug-ins fields.
+     */
    public JPanel getFieldsJPanel() {
       fieldsPanel.validate();
       return this.fieldsPanel;
@@ -72,6 +77,7 @@ public class PluginSettings {
 // --------------------------------------------------------------------------
     
    /** Returns the combined fields and description panel. 
+     * @return the combined fields and description panel. 
      */
    protected JPanel getFieldsAndDescriptionJPanel() {
        return fieldsAndDescriptionPanel;
@@ -80,6 +86,7 @@ public class PluginSettings {
 // --------------------------------------------------------------------------
     
    /** Returns the name of the plugin. 
+     * @return the name of the plugin. 
      */
    public String getName() {
       return name;
@@ -88,6 +95,7 @@ public class PluginSettings {
 // --------------------------------------------------------------------------
     
    /** Sets the name of the plugin. 
+     * @param value the name of the plugin. 
      */
    public void setName(String value) {
       this.name = value;
@@ -96,6 +104,7 @@ public class PluginSettings {
 // --------------------------------------------------------------------------
     
    /** Returns a description of the plugin which may optionally be in HTML format. 
+     * @return a description of the plugin which may optionally be in HTML format. 
      */
    public String getDescription() {
       return description;
@@ -104,19 +113,27 @@ public class PluginSettings {
 // --------------------------------------------------------------------------
     
    /** Sets a description of the plugin which may optionally be in HTML format. 
+     * @param value a description of the plugin which may optionally be in HTML format. 
      */
    public void setDescription(String value) {
       this.description = value;
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Adds the specified field to this plug-ins panel.
+     * @param field the field to this plug-ins panel.
+     */
    public void addField(JComponent field) {
       addField(field, new JLabel(""));
    } // end-method
     
 // --------------------------------------------------------------------------
     
+   /** Adds the specified field with the specified label to this plug-ins panel.
+     * @param field the field to this plug-ins panel.
+     * @param labelText the label to associate with this field.
+     */
    public void addField(JComponent field, String labelText) {
       addField(field, new JLabel(labelText));
    } // end-method
@@ -125,6 +142,8 @@ public class PluginSettings {
     
    /** Adds the specified field to the JPanel. All fields will be
      * arranged in columns with labels on the left and fields on the right. 
+     * @param field the field to this plug-ins panel.
+     * @param label the label to associate with this field.
      */
    public void addField(JComponent field, JLabel label) {
       java.awt.GridBagConstraints gridBagConstraints;
