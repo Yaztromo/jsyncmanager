@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetCMP_DLP_Client.java,v 1.2 2002/12/10 07:54:14 yaztromo Exp $
+// $Id: NetCMP_DLP_Client.java,v 1.3 2003/01/04 16:16:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -31,9 +31,9 @@ import java.io.*;
 /**
   * This class provides CMP_DLP functionality to the client side of a
   * network synchronization routine.  
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/10 07:54:14 $.
-  * @version $Revision: 1.2 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:46 $.
+  * @version $Revision: 1.3 $
   */
 
 public class NetCMP_DLP_Client extends CMP_DLP {

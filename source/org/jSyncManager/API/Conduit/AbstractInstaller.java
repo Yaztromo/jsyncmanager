@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AbstractInstaller.java,v 1.1.1.1 2002/11/27 17:27:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Conduit.AbstractConduit;
   * This jConduit allows you to create your own jConduit to install whole databases,
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author$.
-  * @version $Revision$
+  * @author Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 // ==========================================================================

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandlerException.java,v 1.1.1.1 2002/11/27 17:27:54 yaztromo Exp $
+// $Id: ConduitHandlerException.java,v 1.2 2003/01/04 16:16:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -31,9 +31,9 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
  * This exception is thrown by the ConduitHandler whenever any of its
  * methods encounters a problem or failure.  The exeception which
  * causes the ConduitHandlerException is passed with this exception.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:27:54 $.
- * @version $Revision: 1.1.1.1 $
+ * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:46 $.
+ * @version $Revision: 1.2 $
  */
 
 public class ConduitHandlerException extends Exception {

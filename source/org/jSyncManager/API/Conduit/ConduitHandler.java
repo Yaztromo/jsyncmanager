@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.2 2002/12/17 21:42:38 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.3 2003/01/04 16:16:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -37,9 +37,9 @@ import java.util.Vector;
  * synchronization logic classes conforming to the jConduit specification.
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/17 21:42:38 $.
- * @version $Revision: 1.2 $
+ * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:46 $.
+ * @version $Revision: 1.3 $
  */
 
 public final class ConduitHandler {
