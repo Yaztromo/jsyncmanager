@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.GUIParts;
 
 import jSyncManager.Resources.*;
@@ -9,9 +20,10 @@ import java.util.EventObject;
 import java.util.ListResourceBundle;
 
 /** The main jSyncManager synchronization window.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @version 1.1
- */
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class SyncPanel extends Panel {
 	private Label ivjConnectingLabel = null;

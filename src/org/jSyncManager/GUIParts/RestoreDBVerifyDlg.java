@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.GUIParts;
 
 import java.awt.*;
@@ -6,9 +17,10 @@ import java.awt.event.ActionListener;
 import java.util.*;
 
 /** A simple dialog to verify a restore procedure from the Default Conduit.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @version 1.1
- */
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class RestoreDBVerifyDlg extends Frame implements ActionListener {
 	private Button ivjAllButton = null;

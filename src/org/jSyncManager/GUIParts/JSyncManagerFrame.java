@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.GUIParts;
 
 import jSyncManager.GUIParts.*;
@@ -18,7 +29,8 @@ import java.util.*;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @version 1.1  
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {

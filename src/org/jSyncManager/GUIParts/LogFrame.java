@@ -1,12 +1,24 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.GUIParts;
 
 import java.util.ListResourceBundle;
 
 /**
- * A frame for displaying and handling the logging of status and debugging information.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @version 1.1
- */
+  * A frame for displaying and handling the logging of status and debugging information.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class LogFrame extends java.awt.Frame implements java.awt.datatransfer.ClipboardOwner, java.awt.event.ActionListener, java.awt.event.WindowListener {
 	private java.awt.Panel ivjContentsPane = null;

@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Tools;
 
 import jSyncManager.Protocol.Util.*;
@@ -9,7 +20,8 @@ import java.io.PrintStream;
   * mode to extract PRC and PDB files from serialized DLPDatabaseSets.
   * @see jSyncManager.Protocol.Util.DLPDatabaseSet
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @version 1.0
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
   */
 
 public class DatabaseExtractor {

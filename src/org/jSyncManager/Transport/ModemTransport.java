@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Transport;
 
 import java.io.*;
@@ -7,13 +18,14 @@ import javax.comm.*;
 import jSyncManager.Tools.UnsignedByte;
 
 /**
- * Modem Communications Transport.
- * This transport, based on the Sun Communications API provides additional
- * connection and configuration methods required for synchronizing through
- * a modem connection.  It assumes a modem with a standard response set.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @version 1.0 
- */
+  * Modem Communications Transport.
+  * This transport, based on the Sun Communications API provides additional
+  * connection and configuration methods required for synchronizing through
+  * a modem connection.  It assumes a modem with a standard response set.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class ModemTransport extends SLPTransportInterface {
 	protected CommPortIdentifier port;

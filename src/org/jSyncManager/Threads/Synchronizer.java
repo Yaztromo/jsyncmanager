@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Threads;
 
 import jSyncManager.*;
@@ -12,11 +23,13 @@ import java.io.*;
 // ==========================================================================
 
 /**
- * This class encapsulates the jSyncManagers synchronization engine as
- * a seperate Runnable class, allowing it to be incorporated into multithreaded
- * applications which listen to multiple synchronization ports at once.
- * @author: Brad BARCLAY &lt;bbarclay@acm.org&gt;
- */
+  * This class encapsulates the jSyncManagers synchronization engine as
+  * a seperate Runnable class, allowing it to be incorporated into multithreaded
+  * applications which listen to multiple synchronization ports at once.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class Synchronizer implements Runnable, ConduitManager {
 

@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Threads;
 
 import jSyncManager.*;
@@ -11,14 +22,15 @@ import java.io.*;
 import java.net.*;
 
 /**
- * This class encapsulates the jSyncManagers synchronization engine as
- * a seperate Runnable class, allowing it to be incorporated into multithreaded
- * applications which listen to multiple synchronization sockets at once.
- * It differs from the Synchronizer class in that it communicates with a remote
- * jSyncManager session over a TCP/IP based network.
- * Creation date: (04/03/00 12:48:00 AM)
- * @author: Brad BARCLAY &lt;bbarclay@acm.org&gt;
- */
+  * This class encapsulates the jSyncManagers synchronization engine as
+  * a seperate Runnable class, allowing it to be incorporated into multithreaded
+  * applications which listen to multiple synchronization sockets at once.
+  * It differs from the Synchronizer class in that it communicates with a remote
+  * jSyncManager session over a TCP/IP based network.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
  
 public class NetSynchronizer extends Synchronizer implements Runnable {
 	private NetCMP_DLP_Server cmpDlp;

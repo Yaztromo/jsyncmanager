@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Transport;
 
 import CA.BrockU.cosc.Serial.SerialInterface;
@@ -6,8 +17,9 @@ import java.io.*;
 /** JSerial Transport implementation of the J-HotSync SLPTransport Interface. This class defines the transport
   * interface based on the J-HotSync Protocol stack's SLPTransportInterface Interface, providing hardware serial
   * port access through the Java Serial Handler, written by Brad BARCLAY. 
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt
-  * @version 1.0
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
   */
   
 public class JSerialTransport extends SLPTransportInterface {

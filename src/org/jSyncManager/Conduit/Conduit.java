@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Conduit;
 
 import jSyncManager.ConduitHandler;
@@ -6,7 +17,8 @@ import jSyncManager.Protocol.NotConnectedException;
 
 /** The abstract class representing a jConduit. All jConduits are derived from this class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @version 1.2
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
   */
 
 public abstract class Conduit implements Serializable {

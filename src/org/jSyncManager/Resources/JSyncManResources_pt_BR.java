@@ -1,10 +1,22 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Resources;
 
 import java.io.Serializable;
 
-/** Arquivo de Idioma em Portugu\u00EA;s Brasileiro para o  jSyncManager.
-  * @author J\u00E9ferson Golfetto &lt;jgolfetto@yahoo.com.br&gt;
-  * @vers\u00E3o 1.0
+/** Arquivo de Idioma em Portugues Brasileiro para o  jSyncManager.
+  * @author Jeferson Golfetto &lt;jgolfetto@yahoo.com.br&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
   */
 
 public class JSyncManResources_pt_BR extends java.util.ListResourceBundle implements Serializable {

@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager;
 
 import jSyncManager.Protocol.*;
@@ -8,13 +19,14 @@ import java.util.Hashtable;
 import java.util.Vector;
 
 /** The Conduit Handler class.
-  * This class provides high-level access to Palm data structures for 
-  * synchronization logic classes conforming to the jConduit specification.
-  * Note that this class cannot be constructed outside its parent package.
-  * jConduits are passed an active instance of the ConduitHandler at sync time.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @version 1.1  
-  */
+ * This class provides high-level access to Palm data structures for 
+ * synchronization logic classes conforming to the jConduit specification.
+ * Note that this class cannot be constructed outside its parent package.
+ * jConduits are passed an active instance of the ConduitHandler at sync time.
+ * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+ * @author Lost modified by: $Author$ on $Date$.
+ * @version $Revision$
+ */
 
 public final class ConduitHandler {
 	private ConduitManager cManager;

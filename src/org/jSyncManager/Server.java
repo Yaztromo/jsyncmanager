@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager;
 
 import java.net.*;
@@ -14,9 +25,11 @@ import java.rmi.*;
 
 /**
  * Insert the type's description here.
- * Creation date: (05/03/00 12:55:29 AM)
- * @author: @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+ * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+ * @author Lost modified by: $Author$ on $Date$.
+ * @version $Revision$
  */
+
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
 	private Vector conduits=new Vector();
 	private Thread threads[];

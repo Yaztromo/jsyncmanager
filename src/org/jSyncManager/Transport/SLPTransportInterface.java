@@ -1,15 +1,27 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Transport;
 
 import java.io.IOException;
 
 /** SLP Transport Abstract Class. 
- * This abstract class provides a standardized manner in which to define
- * the possible transport mechanisms for a SLP packet, including various
- * serial interfaces, and potentially through the embedding of SLP into
- * other protocols.
- * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @version 1.0
- */
+  * This abstract class provides a standardized manner in which to define
+  * the possible transport mechanisms for a SLP packet, including various
+  * serial interfaces, and potentially through the embedding of SLP into
+  * other protocols.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public abstract class SLPTransportInterface {
 	/** The name of the selected serial port, in device-dependent format. */

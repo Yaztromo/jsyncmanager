@@ -1,3 +1,14 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// This file is licensed under the GNU General Public License, version 2.
+// http://www.opensource.org/licenses/gpl-license.php
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
 package jSyncManager.Threads;
 
 import java.awt.*;
@@ -8,16 +19,18 @@ import jSyncManager.Protocol.Util.*;
 // ==========================================================================
 
 /**
- * An interface to be implemented by classes that wish to implement
- * Synchronizer callback functionality.
- * Any application that wishes to use the Synchronizer class to implement data sync capabilities
- * needs to provide a class that implements this interface the the Synchronizer instance so that
- * the Synchronizer can make callbacks to exchange information, and to allow the application to
- * handle app-centric processing during synchronization.
- * Note that every call provides as a parameter the Synchronizer that generated the call.
- * Applications that implement multiple Synchronizers should use this to differentiate between them.
- * @author: Brad BARCLAY &lt;bbarclay@acm.org&gt;
- */
+  * An interface to be implemented by classes that wish to implement
+  * Synchronizer callback functionality.
+  * Any application that wishes to use the Synchronizer class to implement data sync capabilities
+  * needs to provide a class that implements this interface the the Synchronizer instance so that
+  * the Synchronizer can make callbacks to exchange information, and to allow the application to
+  * handle app-centric processing during synchronization.
+  * Note that every call provides as a parameter the Synchronizer that generated the call.
+  * Applications that implement multiple Synchronizers should use this to differentiate between them.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public interface SynchronizerListener {
 
