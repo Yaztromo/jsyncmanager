@@ -1,0 +1,61 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published 
+// by the Free Software Foundation; either version 2.1 of the License, or 
+// (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public 
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: SLP_QueueOverrunException.java,v 3.0 2003/10/18 04:17:42 yaztromo Rel $
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.API.Protocol;
+
+// ==========================================================================
+
+/** The SLP_QueueOverrunException class.
+  * This exeception is generated when the SLP packet incoming or outgoing
+  * queue is overrun.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/18 04:17:42 $.
+  * @version $Revision: 3.0 $
+  */
+
+public class SLP_QueueOverrunException extends Exception {
+
+// ==========================================================================
+
+/** Constructs a new SLP_QueueOverrunException object.
+  */
+
+public SLP_QueueOverrunException() {
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+/** Constructs a new SLP_QueueOverrunException object with the given message.
+  * @param s a String containing the exeception message text.
+  */
+
+public SLP_QueueOverrunException(String s) {
+	super(s);
+} // end-constructor
+
+// ==========================================================================
+
+} // end-class
+
