@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.8 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: JSCSVCell.java,v 1.9 2003/05/02 16:21:32 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,15 +35,15 @@ import java.util.Vector;
 
 // ==========================================================================
 
-/** JSCSVDocument class.
+/** A class for holding a single cell of data for a CSV delimited document.
  * This class holds a single cell of data for a CSV delimited document.
  * In the event that a cell contains more than one data item (byte[], int[], etc)
  * &nbsp;&nbsp;the value will be the concatenation of the encoded string values
  * for all the data items.
  * All binary values will be encoded using the "0x<hex>;" XML-compatible encoding.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:21:32 $.
+ * @version $Revision: 1.9 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {

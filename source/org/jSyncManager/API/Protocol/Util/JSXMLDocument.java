@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.11 2003/04/23 00:22:51 yaztromo Exp $
+// $Id: JSXMLDocument.java,v 1.12 2003/05/02 16:22:03 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,11 +34,11 @@ import org.jdom.*;
 
 // ==========================================================================
 
-/** JSXMLDocument class.
- * This class holds a single record of data.
+/** The JSXMLDocument class.
+ * This class parses and holds an XML document for use. 
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:22:03 $.
+ * @version $Revision: 1.12 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
