@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vAlarm.java,v 1.6 2004/10/13 04:29:19 dingodave Exp $
+// $Id: vAlarm.java,v 1.7 2004/10/16 20:04:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 
@@ -30,13 +30,14 @@ import java.io.IOException;
 import java.io.EOFException;
 import java.util.*;
 
+import org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecordEntry;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 
 /** Implements the ALARM type for the vCalendar class, according to 
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 04:29:19 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/16 20:04:20 $.
+ * @version $Revision: 1.7 $
  */
 public class vAlarm extends vObject {
    private static java.util.ResourceBundle vEventResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vAlarmResources");
@@ -66,6 +67,13 @@ public class vAlarm extends vObject {
       this();
    } // end-constructor
 
+// --------------------------------------------------------------------------
+    
+   public vAlarm(DateBookRecordEntry entry) throws  vParseException {
+      this();
+      parseRecord(entry);
+   } // end-constructor
+
 // ==========================================================================
 
   /**
@@ -79,8 +87,12 @@ public class vAlarm extends vObject {
    
 // --------------------------------------------------------------------------
     
-   public void importRecord(org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord rec) {
-      super.importRecord(rec);
+   public void parseRecord(org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecordEntry entry) {
+      // Add in the alarm info, if it's present
+      if (entry.hasAlarmSet()) {
+         byte alarmAdvance = entry.getAlarmAdvance();
+         byte alarmUnitType = entry.getAlarmUnitType();
+      } /* endif */
    } // end-method
    
 // --------------------------------------------------------------------------
@@ -123,7 +135,9 @@ public class vAlarm extends vObject {
       checkSingleEntry("TRIGGER");
       checkMandatoryEntry("ACTION");
       checkSingleEntry("ACTION");
-         
+      
+      
+      
       if ((getProperties().getProperty("DURATION") != null && getProperties().getProperty("REPEAT") == null) ||
          (getProperties().getProperty("DURATION") == null && getProperties().getProperty("REPEAT") != null)) {
             vParseException exc = new vParseException("DURATION and REPEAT must be included together", 0);
@@ -133,19 +147,13 @@ public class vAlarm extends vObject {
       }
       
       vProperty action = (vProperty)getProperties().getProperty("ACTION");
-      if (action.equals("AUDIO")) {
-         vParseException exc = new vParseException(2);
-         exc.addKey("AUDIO");
-         exc.addKey("ATTACH");
-         throw exc;
-      }
-      if (action.equals("DISPLAY") && getProperties().getProperty("DESCRIPTION") == null) {
+      if (action.getValue().equals("DISPLAY") && getProperties().getProperty("DESCRIPTION") == null) {
          vParseException exc = new vParseException(2);
          exc.addKey("DISPLAY");
          exc.addKey("DESCRIPTION");
          throw exc;
       }
-      if (action.equals("EMAIL")) {
+      if (action.getValue().equals("EMAIL")) {
          if (getProperties().getProperty("DESCRIPTION") == null) {
             vParseException exc = new vParseException(2);
             exc.addKey("EMAIL");
@@ -165,7 +173,7 @@ public class vAlarm extends vObject {
             throw exc;
          }
       }
-      if (action.equals("PROCEDURE")) {
+      if (action.getValue().equals("PROCEDURE")) {
          if (getProperties().getProperty("ATTACH") == null) {
             vParseException exc = new vParseException(2);
             exc.addKey("PROCEDURE");

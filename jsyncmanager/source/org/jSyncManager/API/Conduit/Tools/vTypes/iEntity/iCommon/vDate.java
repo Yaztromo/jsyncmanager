@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.8 2004/10/13 03:16:48 yaztromo Exp $
+// $Id: vDate.java,v 1.9 2004/10/13 04:29:19 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:16:48 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 04:29:19 $.
+ * @version $Revision: 1.9 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -108,7 +108,10 @@ public class vDate extends vProperty {
       value = Integer.parseInt(datestr.substring(pos, pos + 2));
       getCal().set(getCal().DAY_OF_MONTH, value);
       pos += 2;
-      if (datestr.charAt(pos) == 'T') {
+      if (datestr.length() > pos && datestr.charAt(pos) == 'T') {
+         if (this.getParam("VALUE") != null && this.getParam("VALUE").equals("DATE")) {
+            throw(new vParseException(this.getName(), 3));
+         }
          timeset = true;
          pos++;
          getCal().set(getCal().HOUR_OF_DAY, Integer.parseInt(datestr.substring(pos, pos + 2)));
@@ -133,6 +136,11 @@ public class vDate extends vProperty {
             }
          }
       }
+      else {
+         if (this.getParam("VALUE") != null && this.getParam("VALUE").equals("DATE-TIME")) {
+            throw(new vParseException(this.getName(), 3));
+         }
+      }
    }
    
 // --------------------------------------------------------------------------
@@ -140,29 +148,29 @@ public class vDate extends vProperty {
    /** Create String containing formatted version of vDate for iCalendar output.
     * @return Value of formatted vDate String
     */
-   public String format() {
-      String tmpstr = new String();
-
-      if (getName() != null) {
-         tmpstr = super.format();
-      }
-      
-      tmpstr += getCal().get(getCal().YEAR);
-      tmpstr += ((getCal().get(getCal().MONTH) + 1) < 10 ? "0" : "") + (getCal().get(getCal().MONTH) + 1);
-      tmpstr += (getCal().get(getCal().DAY_OF_MONTH) < 10 ? "0" : "") + getCal().get(getCal().DAY_OF_MONTH);
-      if (timeset) {
-         tmpstr += "T";
-         tmpstr += (getCal().get(GregorianCalendar.HOUR_OF_DAY) < 10 ? "0" : "") + getCal().get(GregorianCalendar.HOUR_OF_DAY);
-         tmpstr += (getCal().get(GregorianCalendar.MINUTE) < 10 ? "0" : "") + getCal().get(GregorianCalendar.MINUTE);
-         tmpstr += (getCal().get(GregorianCalendar.SECOND) < 10 ? "0" : "") + getCal().get(GregorianCalendar.SECOND);
-         if (isGmt()) {
-            getCal().setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
-            tmpstr += "Z";
-         }
-      }
-      
-      return tmpstr;
-   } // end-method
+//   public String format() {
+//      String tmpstr = new String();
+//
+//      if (getName() != null) {
+//         tmpstr = super.format();
+//      }
+//      
+//      tmpstr += getCal().get(getCal().YEAR);
+//      tmpstr += ((getCal().get(getCal().MONTH) + 1) < 10 ? "0" : "") + (getCal().get(getCal().MONTH) + 1);
+//      tmpstr += (getCal().get(getCal().DAY_OF_MONTH) < 10 ? "0" : "") + getCal().get(getCal().DAY_OF_MONTH);
+//      if (timeset) {
+//         tmpstr += "T";
+//         tmpstr += (getCal().get(GregorianCalendar.HOUR_OF_DAY) < 10 ? "0" : "") + getCal().get(GregorianCalendar.HOUR_OF_DAY);
+//         tmpstr += (getCal().get(GregorianCalendar.MINUTE) < 10 ? "0" : "") + getCal().get(GregorianCalendar.MINUTE);
+//         tmpstr += (getCal().get(GregorianCalendar.SECOND) < 10 ? "0" : "") + getCal().get(GregorianCalendar.SECOND);
+//         if (isGmt()) {
+//            getCal().setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
+//            tmpstr += "Z";
+//         }
+//      }
+//      
+//      return tmpstr;
+//   } // end-method
    
 // --------------------------------------------------------------------------
 
@@ -170,7 +178,7 @@ public class vDate extends vProperty {
     * @return String represenation of this instantiation.
     */
    public String toString() {
-      String tmpstr = new String();
+      String tmpstr = this.getName() + ": ";
 
       DateFormat fmt = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.LONG);
       
@@ -178,7 +186,7 @@ public class vDate extends vProperty {
          fmt.setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
       }
 
-      tmpstr = fmt.format(getCal().getTime());
+      tmpstr += fmt.format(getCal().getTime());
       
       return tmpstr;
    } // end-method
@@ -195,6 +203,8 @@ public class vDate extends vProperty {
    public String toString(int datefmt, int timefmt) {
       String tmpstr = new String();
 
+      tmpstr += this.getName() + ":";
+      
       DateFormat fmt = DateFormat.getDateTimeInstance(datefmt, timefmt);
       
       if (this.isGmt()) {
