@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.11 2003/04/16 03:40:21 dingodave Exp $
+// $Id: ApplicationJFrame.java,v 1.12 2003/04/18 13:15:11 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.StatusDialog;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/04/16 03:40:21 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/04/18 13:15:11 $.
+  * @version $Revision: 1.12 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
@@ -184,7 +184,14 @@ public void endOfSync(Synchronizer s) {
    // This method should be implemented to do any necessary GUI tasks when the sync ends.
    // Examples include dismissing the "synchronizing" dialog, re-enabling menu items, etc.
    menuBar.changeMenuItemVisibility(true);
-   menuBar.resetSyncType();
+   statusdlg.getImagePanel().setEndImages();
+    synchronized(this) {
+        try {
+            wait(2500L);
+            menuBar.resetSyncType();
+            wait(2000L);
+        } catch(InterruptedException ex2) {}
+    }
    statusdlg.dispose();
 } // end-method 
 
@@ -254,6 +261,7 @@ public int getSyncType(Synchronizer s) {
 public void midSync(Synchronizer s) {
    // Do any mid-sync tasks here.  These can include updating the synchronization dialog to show
    // That we've hit the next stage of the sync process.
+   statusdlg.getImagePanel().setSyncImages();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -283,6 +291,7 @@ public void startOfSync(Synchronizer s) {
    }
    statusdlg.setVisible(true);
    syncEngine.setStatusStream(statusStream);
+   statusdlg.getImagePanel().setStartImages();
 } // end-method
 
 // --------------------------------------------------------------------------
