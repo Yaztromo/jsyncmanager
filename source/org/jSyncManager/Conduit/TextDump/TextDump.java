@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.3 2003/01/13 06:04:58 yaztromo Exp $
+// $Id: TextDump.java,v 1.4 2003/01/26 04:36:04 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import javax.swing.border.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.3 $
+ * @author Last modified by: $Author: dingodave $.
+ * @version $Revision: 1.4 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -86,11 +86,16 @@ public class TextDump extends AbstractConduit {
     private transient DateBookDBXML datebookxml = null;
     private transient ToDoListDBXML todolistxml = null;
     private transient MemoDBXML memoxml = null;
+    private transient MailDBXML mailxml = null;
+    private transient ExpenseDBXML expensexml = null;
 
     private transient AddressDBCSV addresscsv = null;
-//    private transient DateBookDBCSV datebookcsv = null;
+    private transient DateBookDBCSV datebookcsv = null;
 //    private transient ToDoListDBCSV todolistcsv = null;
-//    private transient MemoDBCSV memocsv = null;
+    private transient MemoDBCSV memocsv = null;
+//    private transient MailDBCSV mailcsv = null;
+    private transient ExpenseDBCSV expensecsv = null;
+//    private transient ToDoListDBCSV todolistcsv = null;
     // ==========================================================================
     
     /**
@@ -103,6 +108,8 @@ public class TextDump extends AbstractConduit {
             datebookxml = new DateBookDBXML();
             todolistxml = new ToDoListDBXML();
             memoxml = new MemoDBXML();
+            expensexml = new ExpenseDBXML();
+            mailxml = new MailDBXML();
         }
         catch (javax.xml.parsers.ParserConfigurationException exc) {
             exc.printStackTrace(System.err);
@@ -111,9 +118,11 @@ public class TextDump extends AbstractConduit {
             exc.printStackTrace(System.err);
         }
         addresscsv = new AddressDBCSV();
-//        datebookcsv = new DateBookDBCSV();
+        datebookcsv = new DateBookDBCSV();
 //        todolistcsv = new ToDoListDBCSV();
-//        memocsv = new MemoDBCSV();
+        memocsv = new MemoDBCSV();
+        expensecsv = new ExpenseDBCSV();
+//        mailcsv = new MailDBCSV();
     } // end-constructor
     
     // ==========================================================================
@@ -202,16 +211,41 @@ public class TextDump extends AbstractConduit {
                         if (datebookxml != null) {
                             datebookxml.writeDocument(xmldos);
                         }
+                        if (datebookcsv != null) {
+                            datebookcsv.writeDocument(csvfos);
+                        }
+                        break;
+                    case 2:
+                        if (expensexml != null) {
+                            expensexml.writeDocument(xmldos);
+                        }
+                        if (expensecsv != null) {
+                            expensecsv.writeDocument(csvfos);
+                        }
+                        break;
+                    case 3:
+//                        if (mailxml != null) {
+//                            mailxml.writeDocument(xmldos);
+//                        }
+//                        if (mailcsv != null) {
+//                            mailcsv.writeDocument(csvfos);
+//                        }
                         break;
                     case 4:
                         if (memoxml != null) {
                             memoxml.writeDocument(xmldos);
+                        }
+                        if (memocsv != null) {
+                            memocsv.writeDocument(csvfos);
                         }
                         break;
                     case 5:
                         if (todolistxml != null) {
                             todolistxml.writeDocument(xmldos);
                         }
+//                        if (todolistcsv != null) {
+//                            todolistcsv.writeDocument(xmldos);
+//                        }
                         break;
                 }
                 
@@ -372,10 +406,6 @@ public class TextDump extends AbstractConduit {
             e.printStackTrace(hrfdos);
         } /* endcatch */
         
-        if (toCSV_CB.isSelected()) {
-            // Not implemented yet
-        } /* endif */
-        
         try {
             if (toXML_CB.isSelected()) {
                 if (record.getClass().getName().endsWith("AddressRecord")) {
@@ -390,6 +420,12 @@ public class TextDump extends AbstractConduit {
                     }
                     memoxml.insertRecord((MemoRecord)record);
                 }
+                if (record.getClass().getName().endsWith("MailRecord")) {
+                    if (mailxml == null) {
+                        mailxml = new MailDBXML();
+                    }
+                    mailxml.insertRecord((MailRecord)record);
+                }
                 if (record.getClass().getName().endsWith("DateBookRecord")) {
                     if (datebookxml == null) {
                         datebookxml = new DateBookDBXML();
@@ -402,6 +438,12 @@ public class TextDump extends AbstractConduit {
                     }
                     todolistxml.insertRecord((ToDoListRecord)record);
                 }
+                if (record.getClass().getName().endsWith("ExpenseRecord")) {
+                    if (expensexml == null) {
+                        expensexml = new ExpenseDBXML();
+                    }
+                    expensexml.insertRecord((ExpenseRecord)record);
+                }
                 
                 xmldos.flush();
             } /* endif */
@@ -413,6 +455,36 @@ public class TextDump extends AbstractConduit {
                     }
                     addresscsv.insertRecord((AddressRecord)record);
                 }
+                if (record.getClass().getName().endsWith("DateBookRecord")) {
+                    if (datebookcsv == null) {
+                        datebookcsv = new DateBookDBCSV();
+                    }
+                    datebookcsv.insertRecord((DateBookRecord)record);
+                }
+                if (record.getClass().getName().endsWith("ExpenseRecord")) {
+                    if (expensecsv == null) {
+                        expensecsv = new ExpenseDBCSV();
+                    }
+                    expensecsv.insertRecord((ExpenseRecord)record);
+                }
+                if (record.getClass().getName().endsWith("MemoRecord")) {
+                    if (memocsv == null) {
+                        memocsv = new MemoDBCSV();
+                    }
+                    memocsv.insertRecord((MemoRecord)record);
+                }
+//                if (record.getClass().getName().endsWith("MailRecord")) {
+//                    if (mailcsv == null) {
+//                        mailcsv = new MailDBCSV();
+//                    }
+//                    mailcsv.insertRecord((MailRecord)record);
+//                }
+//                if (record.getClass().getName().endsWith("ToDoListRecord")) {
+//                    if (todolistcsv == null) {
+//                        todolistcsv = new ToDoListDBCSV();
+//                    }
+//                    todolistcsv.insertRecord((ToDoListRecord)record);
+//                }
             } /* endif */
         } /* endtry */
         catch (Throwable e) {
