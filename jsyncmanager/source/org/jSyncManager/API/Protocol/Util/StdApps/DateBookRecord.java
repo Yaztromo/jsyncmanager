@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: DateBookRecord.java,v 3.5 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -37,8 +37,8 @@ import java.util.*;
 /** Datebook database record abstraction/parser class.
   * This class represents a Palm Datebook database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+  * @version $Revision: 3.5 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -100,12 +100,22 @@ protected synchronized void generateData() {
    byte[] starttime=DateBookRecordEntry.getDateBytesFromCalendar(firstEntry.getStartTime());
    byte[] endtime=DateBookRecordEntry.getDateBytesFromCalendar(firstEntry.getEndTime());
 
-   data[i++]=starttime[0]; // Start time
-   data[i++]=starttime[1]; 
-   data[i++]=endtime[0];   // End time
-   data[i++]=endtime[1];
+   if (starttime[0]==endtime[0] && starttime[1]==endtime[1]) {
+      // Start and end times are identical -- use no time values
+      data[i++]=DateBookRecordEntry.NO_TIME;
+      data[i++]=DateBookRecordEntry.NO_TIME;
+      data[i++]=DateBookRecordEntry.NO_TIME;
+      data[i++]=DateBookRecordEntry.NO_TIME;
+   } else {
+      data[i++]=starttime[0]; // Start time
+      data[i++]=starttime[1]; 
+      data[i++]=endtime[0];   // End time
+      data[i++]=endtime[1];
+   } // end-if 
+   
    data[i++]=starttime[2]; // Record Date
    data[i++]=starttime[3];
+
 
    // Add in the flags
    data[i++]=firstEntry.getApptFlags();
