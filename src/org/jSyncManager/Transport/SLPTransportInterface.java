@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SLPTransportInterface.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -38,8 +38,8 @@ import java.util.*;
   * serial interfaces, and potentially through the embedding of SLP into
   * other protocols.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:49 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.4 $
   */
 
 public abstract class SLPTransportInterface implements Serializable {
@@ -49,6 +49,9 @@ public abstract class SLPTransportInterface implements Serializable {
 
    /** A handle to the transport resources file.                  */
    protected transient ResourceBundle resBundle=null;   
+   
+   /** Boolean flag to determine if connection has been established    */
+   protected transient boolean connected = false;
 
 // ==========================================================================
 
@@ -203,12 +206,36 @@ public abstract String getResourceBundleName();
 
 public final void loadResourceBundle() throws TransportException {
    try {
-      if (resBundle==null) resBundle=ResourceBundle.getBundle(getResourceBundleName());
+      if (resBundle==null)
+	  {
+		  String tmpname = getResourceBundleName();
+		  resBundle=ResourceBundle.getBundle(tmpname);
+	  }
    } /* endtry */
    catch (MissingResourceException e) {
       throw new TransportException(e);
    } /* endcatch */
-} // end-method
+}
+
+/** Getter for property connected.
+ * @return Value of property connected.
+ *
+ */
+public boolean isConnected()
+{
+	return connected;
+}
+
+/** Setter for property connected.
+ * @param connected New value of property connected.
+ *
+ */
+public void setConnected(boolean connected)
+{
+	this.connected = connected;
+}
+
+ // end-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransport.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: USBTransport.java,v 1.5 2002/11/15 15:48:52 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
@@ -43,8 +43,8 @@ import usb.remote.*;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
- * @version $Revision: 1.4 $
+ * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/15 15:48:52 $.
+ * @version $Revision: 1.5 $
  */
 
 public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener, ActionListener
@@ -61,8 +61,6 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	
 	private transient DataInputStream dis = null;
 	private transient DataOutputStream dos = null;
-	
-	private transient boolean connected = false;
 	
 	/** A button for the user to press when they want settings to take effect. */
 	protected transient JButton okButton = null;
@@ -239,13 +237,14 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 				}
 			}
 			
-			if (dev == null)
+//			if (dev == null)
+//			{
+//				throw(new TransportException(new IOException(resBundle.getString("transport.usb.nosuchport")), TransportException.TRANSPORT_NOT_INITIALIZED));
+//			}
+//			else
+			if (dev != null)
 			{
-				throw(new TransportException(new IOException(resBundle.getString("transport.usb.nosuchport")), TransportException.TRANSPORT_NOT_INITIALIZED));
-			}
-			else
-			{
-				for (int i = 2; i < conf.getInterface(0,0).getNumEndpoints(); i++)
+				for (int i = 0; i < conf.getInterface(0,0).getNumEndpoints(); i++)
 				{
 					Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(2);
 					if (!"bulk".equals(end_tmp.getType()))
@@ -266,7 +265,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 				System.err.println("Socket and in/out-put streams created");
 			}
 		}
-		catch (Exception e)
+		catch (Throwable e)
 		{
 			throw (new TransportException(e));
 		}
@@ -322,7 +321,10 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void finalize() throws TransportException
 	{
-		close();
+		if (isConnected())
+		{
+			close();
+		}
 	}
 	
 	/** Closes the implemented transport. This method should close the transport device being implemented.
@@ -331,17 +333,20 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public void close() throws TransportException
 	{
-		System.err.println("Closing USBTransport");
-		flush();
-		try
+		if (isConnected())
 		{
-			dis.close();
-			dos.close();
-			connected = false;
-		}
-		catch (java.io.IOException exc)
-		{
-			throw(new TransportException(exc));
+			flush();
+			System.err.println("Closing USBTransport");
+			try
+			{
+				dis.close();
+				dos.close();
+				connected = false;
+			}
+			catch (java.io.IOException exc)
+			{
+				throw(new TransportException(exc));
+			}
 		}
 	}
 	
@@ -375,6 +380,11 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 		try
 		{
 			return dis.readByte();
+		}
+		catch (NullPointerException exc)
+		{
+			// This is thrown because the transport is not initialized before the hotsync button is pressed!
+			return 0;
 		}
 		catch(IOException exc)
 		{
