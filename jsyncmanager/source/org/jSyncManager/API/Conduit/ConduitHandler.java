@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.14 2004/08/09 04:54:40 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.15 2004/08/10 23:27:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:54:40 $.
- * @version $Revision: 3.14 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 23:27:53 $.
+ * @version $Revision: 3.15 $
  */
 
 public final class ConduitHandler {
@@ -1345,7 +1345,7 @@ public int readFeature(String creator, char featureNum) throws ConduitHandlerExc
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
-public FileReference openVFSFile(char volRef, char openMode, String pathString) throws ConduitHandlerException, NotConnectedException {
+public FileReference openVFSFile(VolumeReference volRef, char openMode, String pathString) throws ConduitHandlerException, NotConnectedException {
 	try {
 		return jHotSync.openVFSFile(volRef, openMode, pathString);
 	} catch(DLPFunctionCallException e) {
@@ -1463,7 +1463,7 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, Str
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
-public char[] getExpansionSlotEnumeration() throws ConduitHandlerException, NotConnectedException {
+public SlotReference[] getExpansionSlotEnumeration() throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.getSlotEnumeration();
 	} catch(DLPFunctionCallException e) {
@@ -1474,15 +1474,14 @@ public char[] getExpansionSlotEnumeration() throws ConduitHandlerException, NotC
 // --------------------------------------------------------------------------
 
 /** Tests to see wether a card is present in the specified expansion slot.
-  * @param cardRef the expansion slot reference to test.
+  * @param slotRef the expansion slot reference to test.
   * @return <B>true</B> if a card is present, <B>false</B> otherwise.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
-public boolean isExpansionCardPresent(int cardRef) throws ConduitHandlerException, NotConnectedException {
+public boolean isExpansionCardPresent(SlotReference slotRef) throws ConduitHandlerException, NotConnectedException {
    try {
-      char val = (char)(cardRef & 0x0000FFFF);
-      return jHotSync.isExpansionCardPresent(val);
+      return jHotSync.isExpansionCardPresent(slotRef);
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
@@ -1491,15 +1490,14 @@ public boolean isExpansionCardPresent(int cardRef) throws ConduitHandlerExceptio
 // --------------------------------------------------------------------------
 
 /** Reads the information for the specified expansion card.
-  * @param cardRef the expansion slot reference to query.
+  * @param slotRef the expansion slot reference to query.
   * @return the information for the specified expansion card.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
-public DLPExpansionCardInfo getExpansionCardInfo(int cardRef) throws ConduitHandlerException, NotConnectedException {
+public DLPExpansionCardInfo getExpansionCardInfo(SlotReference slotRef) throws ConduitHandlerException, NotConnectedException {
    try {
-      char val = (char)(cardRef & 0x0000FFFF);
-      return jHotSync.getExpansionCardInfo(val);
+      return jHotSync.getExpansionCardInfo(slotRef);
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
@@ -1535,7 +1533,7 @@ public char[] makeVFSCustomControlRequest(int fsCreator, int apiCreator, char ap
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public String getVFSDefaultDirectory(char volRef, String fileType) throws ConduitHandlerException, NotConnectedException {
+public String getVFSDefaultDirectory(VolumeReference volRef, String fileType) throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.getVFSDefaultDirectory(volRef, fileType);
    } catch (DLPFunctionCallException e) {
@@ -1551,7 +1549,7 @@ public String getVFSDefaultDirectory(char volRef, String fileType) throws Condui
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public void createVFSFile(char volRef, String filename) throws ConduitHandlerException, NotConnectedException {
+public void createVFSFile(VolumeReference volRef, String filename) throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.createVFSFile(volRef, filename);
    } catch (DLPFunctionCallException e) {
@@ -1584,7 +1582,7 @@ public void closeVFSFile(FileReference file) throws ConduitHandlerException, Not
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public ImportDBFromVFSFileResponse importDatabaseFromVFSFile(char volRef, String filename) throws ConduitHandlerException, NotConnectedException {
+public ImportDBFromVFSFileResponse importDatabaseFromVFSFile(VolumeReference volRef, String filename) throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.importDatabaseFromVFSFile(volRef, filename);
    } catch (DLPFunctionCallException e) {
@@ -1604,7 +1602,7 @@ public ImportDBFromVFSFileResponse importDatabaseFromVFSFile(char volRef, String
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public void exportDatabaseToVFSFile(char volRef, char cardNum, int dbID, String filename) throws ConduitHandlerException, NotConnectedException {
+public void exportDatabaseToVFSFile(VolumeReference volRef, char cardNum, int dbID, String filename) throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.exportDatabaseToVFSFile(volRef, cardNum, dbID, filename);
    } catch (DLPFunctionCallException e) {
@@ -1620,7 +1618,7 @@ public void exportDatabaseToVFSFile(char volRef, char cardNum, int dbID, String 
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public void deleteVFSFile(char volRef, String filename) throws ConduitHandlerException, NotConnectedException {
+public void deleteVFSFile(VolumeReference volRef, String filename) throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.deleteVFSFile(volRef, filename);
    } catch (DLPFunctionCallException e) {
@@ -1637,7 +1635,7 @@ public void deleteVFSFile(char volRef, String filename) throws ConduitHandlerExc
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public void renameVFSFile(char volRef, String oldFilename, String newFilename) throws ConduitHandlerException, NotConnectedException {
+public void renameVFSFile(VolumeReference volRef, String oldFilename, String newFilename) throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.renameVFSFile(volRef, oldFilename, newFilename);
    } catch (DLPFunctionCallException e) {
@@ -1733,7 +1731,7 @@ public int getVFSFileSize(FileReference file) throws ConduitHandlerException, No
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public void createVFSDirectory(char volRef, String pathname) throws ConduitHandlerException, NotConnectedException {
+public void createVFSDirectory(VolumeReference volRef, String pathname) throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.createVFSDirectory(volRef, pathname);
    } catch (DLPFunctionCallException e) {
@@ -1748,7 +1746,7 @@ public void createVFSDirectory(char volRef, String pathname) throws ConduitHandl
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
-public char[] enumerateVFSVolumes() throws ConduitHandlerException, NotConnectedException {
+public VolumeReference[] enumerateVFSVolumes() throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.enumerateVFSVolumes();
    } catch (DLPFunctionCallException e) {
@@ -1764,7 +1762,7 @@ public char[] enumerateVFSVolumes() throws ConduitHandlerException, NotConnected
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public String getVFSVolumeLabel(char volRef) throws ConduitHandlerException, NotConnectedException {
+public String getVFSVolumeLabel(VolumeReference volRef) throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.getVFSVolumeLabel(volRef);
    } catch (DLPFunctionCallException e) {
@@ -1780,7 +1778,7 @@ public String getVFSVolumeLabel(char volRef) throws ConduitHandlerException, Not
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public void setVFSVolumeLabel(char volRef, String newLabel) throws ConduitHandlerException, NotConnectedException {
+public void setVFSVolumeLabel(VolumeReference volRef, String newLabel) throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.setVFSVolumeLabel(volRef, newLabel);
    } catch (DLPFunctionCallException e) {
@@ -1891,6 +1889,42 @@ public byte[] readVFSFile(FileReference file, int numBytes)  throws ConduitHandl
 public int readVFSFileToStream(FileReference file, int numBytes, OutputStream out)  throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.readVFSFileToStream(file, numBytes, out);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Write the specified data to a VFS file.
+  * @param file the file reference to write to.
+  * @param data the data to be written.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public void writeVFSFile(FileReference file, byte[] data)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      jHotSync.writeVFSFile(file, data);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Seeks to the specified position in the specified VFS file.
+  * @param file the file reference to seek in.
+  * @param origin the location to seek from.
+  * @see org.jSyncManager.API.Protocol.Util.VFS.FileReference#SEEK_ORIGIN_BEGINNING
+  * @see org.jSyncManager.API.Protocol.Util.VFS.FileReference#SEEK_ORIGIN_CURRENT_POSITION
+  * @see org.jSyncManager.API.Protocol.Util.VFS.FileReference#SEEK_ORIGIN_END
+  * @param offset the offset to seek to (may be negative).
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public void seekVFSFile(FileReference file, char origin, int offset)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      jHotSync.seekVFSFile(file, origin, offset);
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
    } // end-catch
