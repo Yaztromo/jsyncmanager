@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.4 2003/01/13 06:04:58 yaztromo Exp $
+// $Id: DefaultConduit.java,v 1.5 2003/02/13 07:29:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -41,8 +41,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/13 06:04:58 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:33 $.
+  * @version $Revision: 1.5 $
   */
 
 // ==========================================================================

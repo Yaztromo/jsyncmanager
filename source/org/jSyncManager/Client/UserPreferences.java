@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferences.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: UserPreferences.java,v 1.2 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -31,8 +31,8 @@ import java.util.HashMap;
 /** The User Preferences class.
   * This class contains the user preferences.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.2 $
   */
 
 public class UserPreferences {

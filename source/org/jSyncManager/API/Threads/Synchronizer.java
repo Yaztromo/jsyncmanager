@@ -1,26 +1,26 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
 //
-// This program is free software; you can redistribute it and/or modify it 
-// under the terms of the GNU General Public License as published by the Free 
-// Software Foundation; either version 2 of the License, or (at your option) 
-// any later version.
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published 
+// by the Free Software Foundation; either version 2.1 of the License, or 
+// (at your option) any later version.
 //
-// This program is distributed in the hope that it will be useful, but WITHOUT
-// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
-// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
-// more details.
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// Lesser General Public License for more details.
 //
-// You should have received a copy of the GNU General Public License along 
-// with this program; if not, write to the Free Software Foundation, Inc., 
-// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+// You should have received a copy of the GNU Lesser General Public 
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.97 2003/03/03 06:15:20 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.98 2003/04/03 20:56:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:20 $.
-  * @version $Revision: 2.97 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:35 $.
+  * @version $Revision: 2.98 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.97 $";
+   protected static final String version = "$Revision: 2.98 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 

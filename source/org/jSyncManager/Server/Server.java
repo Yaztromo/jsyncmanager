@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.5 2003/02/21 07:44:27 yaztromo Exp $
+// $Id: Server.java,v 1.6 2003/04/03 20:56:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -41,8 +41,8 @@ import java.util.zip.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/21 07:44:27 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:42 $.
+ * @version $Revision: 1.6 $
  */
 
 public class Server implements SynchronizerListener {

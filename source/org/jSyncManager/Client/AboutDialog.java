@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AboutDialog.java,v 1.3 2003/03/01 01:35:08 yaztromo Exp $
+// $Id: AboutDialog.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The About Dialog.
   * This class contains the data from the jSyncManager About Dialog.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.4 $
   */
 
 public class AboutDialog extends JDialog {

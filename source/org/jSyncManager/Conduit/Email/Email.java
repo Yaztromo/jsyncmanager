@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.4 2003/03/24 04:37:48 yaztromo Exp $
+// $Id: Email.java,v 1.5 2003/04/03 06:43:28 dingodave Exp $
 // --------------------------------------------------------------------------
 /*
  * Email.java
@@ -50,8 +50,8 @@ import javax.mail.internet.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.4 $
+ * @author Last modified by: $Author: dingodave $.
+ * @version $Revision: 1.5 $
  */
 
 public class Email extends AbstractConduit {

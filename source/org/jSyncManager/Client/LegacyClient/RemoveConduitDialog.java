@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RemoveConduitDialog.java,v 1.3 2003/01/13 06:04:58 yaztromo Exp $
+// $Id: RemoveConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A simple dialog to allow the user to select a jConduit for removal.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/13 06:04:58 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
+  * @version $Revision: 1.4 $
   */
 
 public class RemoveConduitDialog extends Dialog implements ActionListener, WindowListener {

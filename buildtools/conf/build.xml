@@ -14,13 +14,14 @@
 	<property name="lib.dir"						value="extlib"/>
 	<property name="img.dir"						value="img"/>
 	<property name="build.dir"					value="build"/>
-	<property name="build.classes.dir"		value="${build.dir}/classes"/>
-	<property name="build.lib.dir"			value="${build.dir}/lib"/>
-	<property name="build.apidocs.dir"		value="${build.dir}/${apidocs.dir}"/>
+	<property name="build.classes.dir"	value="${build.dir}/classes"/>
+	<property name="build.lib.dir"			   value="${build.dir}/lib"/>
+	<property name="build.apidocs.dir"	value="${build.dir}/${apidocs.dir}"/>
 	<property name="src.jar"						value="${ant.project.name}-src.jar"/>
-	<property name="doc.jar"						value="${ant.project.name}-docs.jar"/>
+	<property name="doc.jar"					value="${ant.project.name}-docs.jar"/>
 	<property name="bin.jar"						value="${ant.project.name}.jar"/>
 	<property name="api.jar"						value="${ant.project.name}-api.jar"/>
+	<property name="apisrc.jar"				value="${ant.project.name}-api-src.jar"/>
 	<property name="dist.zip"					value="${ant.project.name}.zip"/>
 	<property name="manifest.file"			value="${tools.conf.dir}/manifest"/>
 
@@ -172,10 +173,25 @@
 		<jar destfile="${dist.dir}/${api.jar}">
 			<fileset dir="${build.classes.dir}">
 				<include name="**/org/jSyncManager/API/**"/>
+				<include name="**/org/jSyncManager/Transport/**"/>
 			</fileset>
 		</jar>
 	</target>
-	
+
+	<target name="apisrcjar" depends="dist.init"
+				description="Creates a jar containing the API src files">
+		<jar destfile="${dist.dir}/${apisrc.jar}">
+			<fileset dir="${src.dir}">
+				<include name="**/org/jSyncManager/API/**"/>
+				<include name="**/org/jSyncManager/Transport/**"/>
+         </fileset>
+			<fileset dir="${img.dir}">
+				<include name="**/org/jSyncManager/API/**"/>
+				<include name="**/org/jSyncManager/Transport/**"/>
+         </fileset>
+		</jar>
+	</target>
+
 	<target name="srcjar" depends="dist.init"
 				description="Creates a jar containing the src files">
 		<jar destfile="${dist.dir}/${src.jar}">
