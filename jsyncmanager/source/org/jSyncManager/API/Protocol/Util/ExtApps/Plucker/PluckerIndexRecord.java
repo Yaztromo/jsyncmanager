@@ -20,10 +20,10 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerIndexRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerIndexRecord.java,v 1.1 2004/10/29 17:04:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package org.jSyncManager.API.Protocol.Util.ExtApps;
+package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.ParseException;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 17:04:39 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerIndexRecord extends DLPRecord {
