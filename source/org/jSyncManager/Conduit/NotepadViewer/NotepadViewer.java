@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewer.java,v 1.2 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: NotepadViewer.java,v 1.3 2003/04/15 19:34:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -43,37 +43,12 @@ import java.awt.image.*;
   * in a standard graphic format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 public class NotepadViewer extends AbstractConduit {
 
-   class ImagePanel extends JPanel {
-      Image image=null;
-      public ImagePanel(Image img) {
-         super();
-         image=img;
-      } // end-inner-constructor
-
-      // --------------------------------------------------------------------
-
-      public ImagePanel() {
-         super();
-      } // end-inner-constructor
-
-      // --------------------------------------------------------------------
-
-      public void setImage(Image i) {
-         image=i;
-      } // end-inner-method
-
-      // --------------------------------------------------------------------
-
-      public void paintComponent(Graphics g) {
-         super.paintComponent(g); //paint background
-         g.drawImage(image, 0, 0, this);
-      } // end-inner-method
-   }; // end-class
+   protected transient NotepadViewerJPanel npPanel = null;
 
 // ==========================================================================
 
@@ -113,22 +88,14 @@ public void startSync(ConduitHandler ch, DLPUserInfo user) throws NotConnectedEx
       File outputFile;
       PrintWriter pw;
       FileWriter fw;
-      JDialog jd;
+
+      npPanel.clearImages();
 
       for (int i=0;i<c;i++) {
          try{
             DLPRecord r=ch.readRecordByIndex(dbID, (char)i);
             NotepadRecord npr=new NotepadRecord(r);
-            ImageProducer imgP=npr.getImage();
-            jd=new JDialog();
-            jd.setTitle(npr.getTitle());
-            ImagePanel ip=new ImagePanel();
-            ip.setImage(ip.createImage(imgP));
-            ip.setSize(npr.getWidth(), npr.getHeight());
-            jd.getContentPane().setLayout(new BorderLayout());
-            jd.getContentPane().add(ip, BorderLayout.CENTER);
-            jd.setBounds(20*(i+1), 20*(i+1), npr.getWidth(), npr.getHeight());
-            jd.setVisible(true);
+            npPanel.addImage(npr);
          } /* endtry */
          catch (Throwable e) {
             e.printStackTrace(System.err);
@@ -149,9 +116,9 @@ public void startSync(ConduitHandler ch, DLPUserInfo user) throws NotConnectedEx
 /** Constructs a configuration panel for this jConduit.
   * @return a JPanel containing whatever configuration widgets this jConduit requires.
   */
-
 protected JPanel constructConfigPanel() {
-   return new JPanel();
+   npPanel = new NotepadViewerJPanel();
+   return npPanel;
 } // end-method
 
 // ==========================================================================
