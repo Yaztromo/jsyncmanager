@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.7 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.8 2003/06/17 21:04:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,149 +38,155 @@ import java.util.ResourceBundle;
 import org.jSyncManager.Client.GUIParts.*;
 import org.jSyncManager.API.Threads.Synchronizer;
 
+// ==========================================================================
+
 /** The Log Frame.
   * This class contains the frame for the sync log.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 21:04:06 $.
+  * @version $Revision: 1.8 $
   */
 
 public class LogJFrame extends JFrame {
+   //private JEditorPane textArea;
+   private JTextArea textArea;
+   private RegistrationData preferences;
+   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
-  //private JEditorPane textArea;
-  private JTextArea textArea;
-  private RegistrationData preferences;
-  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+// ==========================================================================
 
-  public LogJFrame(JFrame parent, RegistrationData preferences) {
+   public LogJFrame(JFrame parent, RegistrationData preferences) {
+      this.preferences = preferences;
+      textArea = new JTextArea();
+      textArea.setLineWrap(true);
+      textArea.setEditable(false);
+      JScrollPane scrollPane = new JScrollPane(textArea);
+      scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+      this.setBackground(Color.white);
+      scrollPane.setBackground(Color.white);
 
-    this.preferences = preferences;
+      this.getContentPane().add(scrollPane);
 
-    //textArea = new JEditorPane("text/html", "");
-    textArea = new JTextArea();
-    textArea.setLineWrap(true);
-    textArea.setEditable(false);
-    JScrollPane scrollPane = new JScrollPane(textArea);
-    scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
-    this.setBackground(Color.white);
-    scrollPane.setBackground(Color.white);
+      setSizeTo95PercentOfParent(parent);
+      this.setJMenuBar(this.buildJMenuBar());
+      this.setIconImage(parent.getIconImage());
+      this.setTitle(rb.getString("sync_log"));
+      textArea.setColumns(40);
+      textArea.setRows(16);
+      pack();
+   } // end-constructor
 
-    this.getContentPane().add(scrollPane);
+// ==========================================================================
 
-    setSizeTo95PercentOfParent(parent);
-    this.setJMenuBar(this.buildJMenuBar());
-    this.setIconImage(parent.getIconImage());
-    this.setTitle(rb.getString("sync_log"));
-//    this.setLocationRelativeTo(parent);
-    textArea.setColumns(40);
-    textArea.setRows(16);
-    pack();
-  }
+   private void setSizeTo95PercentOfParent(JFrame parent) {
+      Dimension parentSize = parent.getSize();
+      int width = (int)(parentSize.width *.95);
+      int height = (int)(parentSize.height * .95);
+      Dimension childSize = new Dimension(width, height);
+      this.setSize(childSize );
+   } // end-method
 
-  private void setSizeTo95PercentOfParent(JFrame parent) {
-    Dimension parentSize = parent.getSize();
-    int width = (int)(parentSize.width *.95);
-    int height = (int)(parentSize.height * .95);
-    Dimension childSize = new Dimension(width, height);
-    this.setSize(childSize );
-  }
+// --------------------------------------------------------------------------
 
-  public void setText(String text) {
-    textArea.setText(text);
-  }
+   public void setText(String text) {
+      textArea.setText(text);
+   } // end-method
 
-  public String getText() {
-    return textArea.getText();
-  }
+// --------------------------------------------------------------------------
 
-  private JMenuBar buildJMenuBar() {
+   public String getText() {
+      return textArea.getText();
+   } // end-method
 
-    JMenuBar menuBar = new JMenuBar();
+// --------------------------------------------------------------------------
 
-    JMenu file = new JMenu(rb.getString("file_option"));
-    JMenu edit = new JMenu(rb.getString("edit_option"));
+   private JMenuBar buildJMenuBar() {
+      JMenuBar menuBar = new JMenuBar();
 
-    AbstractAction exitAction = new AbstractAction() {
-      public void actionPerformed(ActionEvent e) {
-        dispose();
+      JMenu file = new JMenu(rb.getString("file_option"));
+      JMenu edit = new JMenu(rb.getString("edit_option"));
+
+      AbstractAction exitAction = new AbstractAction() {
+         public void actionPerformed(ActionEvent e) {
+            dispose();
+         }
+      };
+
+      AbstractAction copyAction = new AbstractAction() {
+         public void actionPerformed(ActionEvent e) {
+            textArea.copy();
+         }
+      };
+
+      AbstractAction saveAction = new AbstractAction() {
+         public void actionPerformed(ActionEvent e) {
+            save();
+         }
+      };
+
+      AbstractAction clearAction = new AbstractAction() {
+         public void actionPerformed(ActionEvent e) {
+            clear();
+         }
+      };
+
+      exitAction.putValue(AbstractAction.NAME, rb.getString("exit_option"));
+      saveAction.putValue(AbstractAction.NAME, rb.getString("save_option"));
+      copyAction.putValue(AbstractAction.NAME, rb.getString("copy_option"));
+      clearAction.putValue(AbstractAction.NAME, rb.getString("clear_option"));
+
+      menuBar.add(file);
+      menuBar.add(edit);
+
+      file.add(saveAction);
+      file.add(exitAction);
+      edit.add(copyAction);
+      edit.add(clearAction);
+
+      menuBar.setBackground(java.awt.Color.black);
+      file.setBackground(java.awt.Color.black);
+      edit.setBackground(java.awt.Color.black);
+      file.setForeground(java.awt.Color.white);
+      edit.setForeground(java.awt.Color.white);
+
+      return menuBar;
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   protected void save() {
+      //JFileChooser chooser = new JFileChooser(preferences.getLogExportFile());
+      JFileChooser chooser = new JFileChooser(new File(Synchronizer.getHomeDirectory()));
+      chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
+      int returnValue = chooser.showSaveDialog(this);
+
+      if (returnValue == chooser.APPROVE_OPTION) {
+         try {
+            // Save the log file to disk
+            File file = chooser.getSelectedFile();
+            FileWriter out = new FileWriter(file);
+            out.write(this.getText());
+            out.flush();
+         } catch (IOException e) {
+            // We should use our own detailed error message dialog here.
+            JOptionPane.showMessageDialog(this, rb.getString("logfile.saveerror")+" " + e.getMessage(), rb.getString("logfile.saveerror2"), JOptionPane.ERROR_MESSAGE);
+         }
       }
-    };
+   } // end-method
 
-    AbstractAction copyAction = new AbstractAction() {
-      public void actionPerformed(ActionEvent e) {
-        textArea.copy();
-      }
-    };
+// --------------------------------------------------------------------------
 
-    AbstractAction saveAction = new AbstractAction() {
-      public void actionPerformed(ActionEvent e) {
-        save();
-      }
-    };
+   public void appendText(String s) {
+      textArea.append(s+"\n");
+   } // end-method
 
-    AbstractAction clearAction = new AbstractAction() {
-      public void actionPerformed(ActionEvent e) {
-        clear();
-      }
-    };
+// --------------------------------------------------------------------------
 
-    exitAction.putValue(AbstractAction.NAME, rb.getString("exit_option"));
-    saveAction.putValue(AbstractAction.NAME, rb.getString("save_option"));
-    copyAction.putValue(AbstractAction.NAME, rb.getString("copy_option"));
-    clearAction.putValue(AbstractAction.NAME, rb.getString("clear_option"));
+   protected void clear() {
+      // Clear the text area
+      textArea.setText("");
+   } // end-method
 
-    menuBar.add(file);
-    menuBar.add(edit);
-
-    file.add(saveAction);
-    file.add(exitAction);
-    edit.add(copyAction);
-    edit.add(clearAction);
-
-    menuBar.setBackground(java.awt.Color.black);
-    file.setBackground(java.awt.Color.black);
-    edit.setBackground(java.awt.Color.black);
-    file.setForeground(java.awt.Color.white);
-    edit.setForeground(java.awt.Color.white);
-
-    return menuBar;
-  }
-
-  protected void save() {
-
-    //JFileChooser chooser = new JFileChooser(preferences.getLogExportFile());
-    JFileChooser chooser = new JFileChooser(new File(Synchronizer.getHomeDirectory()));
-    chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-    int returnValue = chooser.showSaveDialog(this);
-
-    if (returnValue == chooser.APPROVE_OPTION) {
-      try {
-
-        // Save the log file to disk
-        File file = chooser.getSelectedFile();
-        FileWriter out = new FileWriter(file);
-        out.write(this.getText());
-        out.flush();
-
-        // Save the new log output file
-        //preferences.setLogExportFile(file);
-        //preferences.saveChanges();
-      }
-      catch (IOException e) {
-         // We should use our own detailed error message dialog here.
-        JOptionPane.showMessageDialog(this, rb.getString("logfile.saveerror")+" " + e.getMessage(), rb.getString("logfile.saveerror2"), JOptionPane.ERROR_MESSAGE);
-      }
-    }
-
-  }
-
-public void appendText(String s) {
-   textArea.append(s+"\n");
-} // end-method
-
-protected void clear() {
-   // Clear the text area
-   textArea.setText("");
-} // end-method
+// ==========================================================================
 
 } // end-class

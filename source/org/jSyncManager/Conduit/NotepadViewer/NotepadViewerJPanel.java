@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewerJPanel.java,v 1.2 2003/06/04 07:19:25 yaztromo Exp $
+// $Id: NotepadViewerJPanel.java,v 1.3 2003/06/17 21:04:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -37,11 +37,10 @@ import org.jSyncManager.API.Protocol.Util.StdApps.NotepadRecord;
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 class NotepadViewerJPanel extends JPanel implements ActionListener {
-
    private ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Conduit.Resources.Text.NotepadViewerConduitResources");
    private JButton nextButton = null;
    private JButton prevButton = null;
@@ -63,144 +62,145 @@ class NotepadViewerJPanel extends JPanel implements ActionListener {
 
 // ==========================================================================
 
-public NotepadViewerJPanel() {
-   super();
+   public NotepadViewerJPanel() {
+      super();
 
-   // Put together the panel here.
+      // Put together the panel here.
    
-   // Init the parts
-   nextButton = new JButton(rb.getString("notepadviewer.jpanel.next"));
-   prevButton = new JButton(rb.getString("notepadviewer.jpanel.prev"));
-   titleLabel = new JLabel(rb.getString("notepadviewer.jpanel.titlelabel"));
-   creationTimeLabel = new JLabel(rb.getString("notepadviewer.jpanel.creationtimelabel"));
-   modificationTimeLabel = new JLabel(rb.getString("notepadviewer.jpanel.modificationtimelabel"));
-   alarmTimeLabel = new JLabel(rb.getString("notepadviewer.jpanel.alarmtimelabel"));
-   imageNumLabel = new JLabel(rb.getString("notepadviewer.jpanel.imgnumlabel"));
+      // Init the parts
+      nextButton = new JButton(rb.getString("notepadviewer.jpanel.next"));
+      prevButton = new JButton(rb.getString("notepadviewer.jpanel.prev"));
+      titleLabel = new JLabel(rb.getString("notepadviewer.jpanel.titlelabel"));
+      creationTimeLabel = new JLabel(rb.getString("notepadviewer.jpanel.creationtimelabel"));
+      modificationTimeLabel = new JLabel(rb.getString("notepadviewer.jpanel.modificationtimelabel"));
+      alarmTimeLabel = new JLabel(rb.getString("notepadviewer.jpanel.alarmtimelabel"));
+      imageNumLabel = new JLabel(rb.getString("notepadviewer.jpanel.imgnumlabel"));
 
-   title = new JLabel();
-   creationTime = new JLabel();
-   modificationTime = new JLabel();
-   alarmTime = new JLabel();
+      title = new JLabel();
+      creationTime = new JLabel();
+      modificationTime = new JLabel();
+      alarmTime = new JLabel();
 
-   prevButton.setEnabled(false);
-   nextButton.setEnabled(false);
+      prevButton.setEnabled(false);
+      nextButton.setEnabled(false);
 
-   infoPanel = new JPanel();
-   imgPanel = new ImagePanel();
-   buttonPanel = new JPanel();
+      infoPanel = new JPanel();
+      imgPanel = new ImagePanel();
+      buttonPanel = new JPanel();
 
-   infoPanel.setLayout(new GridLayout(0, 2));
-   buttonPanel.setLayout(new FlowLayout());
+      infoPanel.setLayout(new GridLayout(0, 2));
+      buttonPanel.setLayout(new FlowLayout());
 
-   infoPanel.add(titleLabel);
-   infoPanel.add(title);
-   infoPanel.add(creationTimeLabel);
-   infoPanel.add(creationTime);
-   infoPanel.add(modificationTimeLabel);
-   infoPanel.add(modificationTime);
-   infoPanel.add(alarmTimeLabel);
-   infoPanel.add(alarmTime);
+      infoPanel.add(titleLabel);
+      infoPanel.add(title);
+      infoPanel.add(creationTimeLabel);
+      infoPanel.add(creationTime);
+      infoPanel.add(modificationTimeLabel);
+      infoPanel.add(modificationTime);
+      infoPanel.add(alarmTimeLabel);
+      infoPanel.add(alarmTime);
 
-   buttonPanel.add(prevButton);
-   buttonPanel.add(nextButton);
+      buttonPanel.add(prevButton);
+      buttonPanel.add(nextButton);
       
-   setLayout(new BorderLayout());
-   add(infoPanel, BorderLayout.NORTH);
-   add(imgPanel, BorderLayout.CENTER);
-   add(buttonPanel, BorderLayout.SOUTH);
-   add(Box.createVerticalStrut(352), BorderLayout.EAST);
-   imgPanel.setSize(160, 352);
+      setLayout(new BorderLayout());
+      add(infoPanel, BorderLayout.NORTH);
+      add(imgPanel, BorderLayout.CENTER);
+      add(buttonPanel, BorderLayout.SOUTH);
+      add(Box.createVerticalStrut(352), BorderLayout.EAST);
+      imgPanel.setSize(160, 352);
    
-   nextButton.addActionListener(this);
-   prevButton.addActionListener(this);
-} // end-constructor
+      nextButton.addActionListener(this);
+      prevButton.addActionListener(this);
+   } // end-constructor
 
 // ==========================================================================
 
-void addImage(NotepadRecord img) {
-   images.addElement(img);
+   void addImage(NotepadRecord img) {
+      images.addElement(img);
 
-   if (getImageCount()>1) {
-      nextButton.setEnabled(true);
-      prevButton.setEnabled(true);
-   } /* endif */
+      if (getImageCount()>1) {
+         nextButton.setEnabled(true);
+         prevButton.setEnabled(true);
+      } /* endif */
 
-   if (getImageCount()==1) {
-      currentImage=0;
-      showImage(currentImage);
-   } /* endif */
-} // end-method
-
-// --------------------------------------------------------------------------
-
-void clearImages() {
-   nextButton.setEnabled(false);
-   prevButton.setEnabled(false);
-   images.removeAllElements();
-   currentImage=-1;
-} // end-method
+      if (getImageCount()==1) {
+         currentImage=0;
+         showImage(currentImage);
+      } /* endif */
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-protected int getImageCount() {
-   return images.size();
-} // esd-method
+   void clearImages() {
+      nextButton.setEnabled(false);
+      prevButton.setEnabled(false);
+      images.removeAllElements();
+      currentImage=-1;
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void showImage(int i) {
-   NotepadRecord data= (NotepadRecord)images.elementAt(i);
+   protected int getImageCount() {
+      return images.size();
+   } // end-method
 
-   imgPanel.setImage(imgPanel.createImage(data.getImage()));
-   imgPanel.repaint();   
+// --------------------------------------------------------------------------
 
-   if (data.getTitle()!=null) title.setText(data.getTitle());
-   else title.setText(rb.getString("notepadviewer.jpanel.notset"));
+   protected void showImage(int i) {
+      NotepadRecord data= (NotepadRecord)images.elementAt(i);
+
+      imgPanel.setImage(imgPanel.createImage(data.getImage()));
+      imgPanel.repaint();   
+
+      if (data.getTitle()!=null) title.setText(data.getTitle());
+      else title.setText(rb.getString("notepadviewer.jpanel.notset"));
   
-   if (data.getCreationTime()!=null) creationTime.setText(data.getCreationTime().getTime().toString());
-   else creationTime.setText(rb.getString("notepadviewer.jpanel.notset"));
+      if (data.getCreationTime()!=null) creationTime.setText(data.getCreationTime().getTime().toString());
+      else creationTime.setText(rb.getString("notepadviewer.jpanel.notset"));
 
-   if (data.getModificationTime()!=null) modificationTime.setText(data.getModificationTime().getTime().toString());
-   else modificationTime.setText(rb.getString("notepadviewer.jpanel.notset"));
+      if (data.getModificationTime()!=null) modificationTime.setText(data.getModificationTime().getTime().toString());
+      else modificationTime.setText(rb.getString("notepadviewer.jpanel.notset"));
 
-   if (data.getAlarmTime()!=null) alarmTime.setText(data.getAlarmTime().getTime().toString());
-   else alarmTime.setText(rb.getString("notepadviewer.jpanel.notset"));
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected void showNextImage() {
-   if (++currentImage>=getImageCount()) currentImage=0;
-   showImage(currentImage);
-} // end-method
+      if (data.getAlarmTime()!=null) alarmTime.setText(data.getAlarmTime().getTime().toString());
+      else alarmTime.setText(rb.getString("notepadviewer.jpanel.notset"));
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void showPreviousImage() {
-   --currentImage;
-   if (currentImage<0) currentImage=0;
-   showImage(currentImage);
-} // end-method
+   protected void showNextImage() {
+      if (++currentImage>=getImageCount()) currentImage=0;
+      showImage(currentImage);
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public void actionPerformed(ActionEvent ae) {
-   if (!(ae.getSource() instanceof JButton)) return;
-   JButton source=(JButton)ae.getSource();
+   protected void showPreviousImage() {
+      --currentImage;
+      if (currentImage<0) currentImage=0;
+      showImage(currentImage);
+   } // end-method
 
-   if (source==nextButton) {
-      // Show the next image in the list
-      showNextImage();
-      return;
-   } /* endif */
+// --------------------------------------------------------------------------
 
-   if (source==prevButton) {
-      // Show the previous image in the list
-      showPreviousImage();
-      return;
-   } /* endif */
-} // end-method
+   public void actionPerformed(ActionEvent ae) {
+      if (!(ae.getSource() instanceof JButton)) return;
+      JButton source=(JButton)ae.getSource();
+
+      if (source==nextButton) {
+         // Show the next image in the list
+         showNextImage();
+         return;
+      } /* endif */
+
+      if (source==prevButton) {
+         // Show the previous image in the list
+         showPreviousImage();
+         return;
+      } /* endif */
+   } // end-method
 
 // ==========================================================================
 
 } // end-class
+

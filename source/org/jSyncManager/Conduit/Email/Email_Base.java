@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email_Base.java,v 1.7 2003/05/07 05:11:30 yaztromo Exp $
+// $Id: Email_Base.java,v 1.9 2003/05/07 05:39:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -40,28 +40,30 @@ import org.jSyncManager.API.Threads.Synchronizer;
   * @see org.jSyncManager.Conduit.Email.SmtpMail
   * @see org.jSyncManager.Conduit.Email.PopMail
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:11:30 $
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:39:10 $
+  * @version $Revision: 1.9 $
   */
 public class Email_Base extends MailRecord implements java.io.Serializable {
-    private transient java.lang.String name = null;
-    private transient java.lang.String host = null;
-    private transient int port = -1;
-    private transient java.lang.String userid = null;
-    private transient java.lang.String pwd = null;
-    private transient java.lang.String from = null;
+   private transient java.lang.String name = null;
+   private transient java.lang.String host = null;
+   private transient int port = -1;
+   private transient java.lang.String userid = null;
+   private transient java.lang.String pwd = null;
+   private transient java.lang.String from = null;
     
-    private Properties props = null;
+   private Properties props = null;
     
-    // ==========================================================================
+// ==========================================================================
     
-    /** Email_Base default constructor. 
+   /** Email_Base default constructor. 
       */
-    public Email_Base() {
-        super();
-    }
+   public Email_Base() {
+      super();
+   } // end-constructor
     
-    /** Email_Base constructor.
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
      * @param newname Name of this email configuration.
      * @param address Address (or name) of email server.
      * @param port Port number of email server.
@@ -69,23 +71,25 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-    public Email_Base(String newname, String address, int port, String user, String passwd, String from) {
-        super();
-        this.setName(newname);
-        this.setHost(address);
-        this.setPort(Integer.toString(port));
-        this.setUserid(user);
-        this.setPwd(passwd);
-        this.setFrom(from);
-        getProps().setProperty("mail.smtp.host", getHost());
-        getProps().setProperty("mail.smtp.port", Integer.toString(getPort()));
-        getProps().setProperty("mail.smtp.user", getUserid());
-        getProps().setProperty("mail.smtp.password", getPwd());
-        getProps().setProperty("mail.smtp.from", getFrom());
-        getProps().setProperty("mail.smtp.auth", "true");
-    }
+   public Email_Base(String newname, String address, int port, String user, String passwd, String from) {
+      super();
+      this.setName(newname);
+      this.setHost(address);
+      this.setPort(Integer.toString(port));
+      this.setUserid(user);
+      this.setPwd(passwd);
+      this.setFrom(from);
+      getProps().setProperty("mail.smtp.host", getHost());
+      getProps().setProperty("mail.smtp.port", Integer.toString(getPort()));
+      getProps().setProperty("mail.smtp.user", getUserid());
+      getProps().setProperty("mail.smtp.password", getPwd());
+      getProps().setProperty("mail.smtp.from", getFrom());
+      getProps().setProperty("mail.smtp.auth", "true");
+   } // end-constructor
     
-    /** Email_Base constructor.
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
      * @param name Name of this email configuration.
      * @param address Address (or name) of email server.
      * @param port Port number of email server.
@@ -93,11 +97,13 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-    public Email_Base(String name, String address, String port, String user, String passwd, String from) {
-        this(name, address, Integer.parseInt(port), user, passwd, from);
-    }
+   public Email_Base(String name, String address, String port, String user, String passwd, String from) {
+      this(name, address, Integer.parseInt(port), user, passwd, from);
+   } // end-constructor
     
-    /** Email_Base constructor.
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
      * @param record MailRecord to create this class from.
      * @param newname Name of this email configuration.
      * @param address Address (or name) of email server.
@@ -106,32 +112,38 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-    public Email_Base(MailRecord record, String newname, String address, int port, String user, String passwd, String from) {
-        super(record);
-        this.setName(newname);
-        this.setHost(address);
-        this.setPort(Integer.toString(port));
-        this.setUserid(user);
-        this.setPwd(passwd);
-        this.setFrom(from);
-    }
+   public Email_Base(MailRecord record, String newname, String address, int port, String user, String passwd, String from) {
+      super(record);
+      this.setName(newname);
+      this.setHost(address);
+      this.setPort(Integer.toString(port));
+      this.setUserid(user);
+      this.setPwd(passwd);
+      this.setFrom(from);
+   } // end-constructor
     
-    /** Email_Base constructor.
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
      * @param base Email_Base to copy this class from.
      */
-    public Email_Base(Email_Base base) {
-        this(base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
-    }
+   public Email_Base(Email_Base base) {
+      this(base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
+   } // end-constructor
     
-    /** Email_Base constructor.
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
      * @param record MailRecord to create this class from.
      * @param base Email_Base to copy this class from.
      */
-    public Email_Base(MailRecord record, Email_Base base) {
-        this(record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
-    }
+   public Email_Base(MailRecord record, Email_Base base) {
+      this(record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
+   } // end-constructor
     
-    /** Email_Base constructor.
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
      * @param record MailRecord to create this class from.
      * @param name Name of this email configuration.
      * @param address Address (or name) of email server.
@@ -140,165 +152,167 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-    public Email_Base(MailRecord record, String name, String address, String port, String user, String passwd, String from) {
-        this(record, name, address, Integer.parseInt(port), user, passwd, from);
-    }
+   public Email_Base(MailRecord record, String name, String address, String port, String user, String passwd, String from) {
+      this(record, name, address, Integer.parseInt(port), user, passwd, from);
+   } // end-constructor
     
-    // ==========================================================================
+// ==========================================================================
     
-    /** Getter for property pwd (User Password).
+   /** Getter for property pwd (User Password).
      * @return Value of property pwd.
      */
-    public java.lang.String getPwd() {
-        return pwd;
-    }
+   public java.lang.String getPwd() {
+      return pwd;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property pwd (User Password).
+   /** Setter for property pwd (User Password).
      * @param pwd New value of property pwd.
      */
-    public void setPwd(java.lang.String pwd) {
-        this.pwd = pwd;
-    }
+   public void setPwd(java.lang.String pwd) {
+      this.pwd = pwd;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Getter for property host.
+   /** Getter for property host.
      * @return Value of property host.
      */
-    public java.lang.String getHost() {
-        return this.host;
-    }
+   public java.lang.String getHost() {
+      return this.host;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property host.
+   /** Setter for property host.
      * @param host New value of property host.
      */
-    public void setHost(java.lang.String host) {
-        this.host = host;
-    }
+   public void setHost(java.lang.String host) {
+      this.host = host;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Getter for property port.
+   /** Getter for property port.
      * @return Value of property port.
      */
-    public int getPort() {
-        return this.port;
-    }
+   public int getPort() {
+      return this.port;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property port.
+   /** Setter for property port.
      * @param port New value of property port.
      */
-    public void setPort(int port) {
-        this.port = port;
-    }
+   public void setPort(int port) {
+      this.port = port;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property port.
+   /** Setter for property port.
      * @param port New value of property port.
      */
-    public void setPort(String port) {        this.port = Integer.parseInt(port);
-    }
+   public void setPort(String port) {
+      this.port = Integer.parseInt(port);
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Getter for property userid.
+   /** Getter for property userid.
      * @return Value of property userid.
      */
-    public java.lang.String getUserid() {
-        return this.userid;
-    }
+   public java.lang.String getUserid() {
+      return this.userid;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property userid.
+   /** Setter for property userid.
      * @param userid New value of property userid.
      */
-    public void setUserid(java.lang.String userid) {
-        this.userid = userid;
-    }
+   public void setUserid(java.lang.String userid) {
+      this.userid = userid;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Getter for property name.
+   /** Getter for property name.
      * @return Value of property name.
      */
-    public java.lang.String getName() {
-        return name;
-    }
+   public java.lang.String getName() {
+      return name;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property name.
+   /** Setter for property name.
      * @param name New value of property name.
      */
-    public void setName(java.lang.String name) {
-        this.name = name;
-    }
+   public void setName(java.lang.String name) {
+      this.name = name;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** String representation of the Email_Base class.
+   /** String representation of the Email_Base class.
      * @return String String containing the representation of the Email_Base class.
      */
-    public String toString() {
-        return this.getName();
-    }
+   public String toString() {
+      return this.getName();
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Getter for property props.
+   /** Getter for property props.
      * @return Value of property props.
      */
-    public java.util.Properties getProps() {
-        if (props == null) {
-            props = new Properties();
-        }
-        return props;
-    }
+   public java.util.Properties getProps() {
+      if (props == null) {
+         props = new Properties();
+      }
+      return props;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property props.
+   /** Setter for property props.
      * @param props New value of property props.
      */
-    public void setProps(java.util.Properties props) {
-        this.props = props;
-    }
+   public void setProps(java.util.Properties props) {
+      this.props = props;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for parent class MailRecord.
+   /** Setter for parent class MailRecord.
      * @param record MailRecord record.
      */
-    public void setMailRecord(MailRecord record) {
-        super.setRecord(record);
-    }
+   public void setMailRecord(MailRecord record) {
+      super.setRecord(record);
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Getter for property from.
+   /** Getter for property from.
      * @return Value of property from.
      */
-    public java.lang.String getFrom() {
-        return from;
-    }
+   public java.lang.String getFrom() {
+      return from;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property from.
+   /** Setter for property from.
      * @param from New value of property from.
      */
-    public void setFrom(java.lang.String from) {
-        this.from = from;
-    }
+   public void setFrom(java.lang.String from) {
+      this.from = from;
+   } // end-method
     
-    // ==========================================================================
+// ==========================================================================
     
 } // end-class
+

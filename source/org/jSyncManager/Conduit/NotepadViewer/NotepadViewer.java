@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewer.java,v 1.4 2003/04/15 22:10:20 yaztromo Exp $
+// $Id: NotepadViewer.java,v 1.5 2003/06/17 21:04:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -43,79 +43,76 @@ import java.awt.image.*;
   * in a standard graphic format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
 
 public class NotepadViewer extends AbstractConduit {
-
    protected transient NotepadViewerJPanel npPanel = null;
 
 // ==========================================================================
 
-/** The constructor used to initialize this jConduit.
-  */
-
-public NotepadViewer() {
-   super();
-} // end-constructor
+   /** The constructor used to initialize this jConduit.
+     */
+   public NotepadViewer() {
+      super();
+   } // end-constructor
 
 // ==========================================================================
 
-/** Retrieves the name of the properties file to use as the Conduits Resource Bundle.
-  * @return the fully-qualified property file name to use as this jConduits resource bundle.
-  */
-
-protected String getResourceBundleName() {
-   return "org.jSyncManager.Conduit.Resources.Text.NotepadViewerConduitResources";
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** This method is called when this jConduit is given the opportunity to synchronize.
-  * @param conduitHandler the handle to the active ConduitHandler to use for synchronization.
-  * @param user the user information object for the handhelds owner.
-  * @exception NotConnectedException thrown if the connection to the Palm is lost during sync.
-  */
-
-public void startSync(ConduitHandler ch, DLPUserInfo user) throws NotConnectedException {
-   try {
-      byte dbID=ch.openDatabase("npadDB", (byte)(DLPDatabase.READ_MODE | DLPDatabase.WRITE_MODE));
-
-      int c=ch.getOpenDatabaseInfo(dbID);
-      DLPRecord temp;
-
-      npPanel.clearImages();
-
-      for (int i=0;i<c;i++) {
-         try{
-            DLPRecord r=ch.readRecordByIndex(dbID, (char)i);
-            NotepadRecord npr=new NotepadRecord(r);
-            npPanel.addImage(npr);
-         } /* endtry */
-         catch (Throwable e) {
-            e.printStackTrace(System.err);
-         } /* endcatch */
-      } /* endfor */ 
-
-      ch.cleanupDatabase(dbID);
-      ch.closeDatabase(dbID);
-   } /* endtry */
-   catch (ConduitHandlerException e) {
-      // Handle exceptions here.
-      e.printStackTrace(System.err);
-   } /* endcatch */
-} // end-method
+   /** Retrieves the name of the properties file to use as the Conduits Resource Bundle.
+     * @return the fully-qualified property file name to use as this jConduits resource bundle.
+     */
+   protected String getResourceBundleName() {
+      return "org.jSyncManager.Conduit.Resources.Text.NotepadViewerConduitResources";
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Constructs a configuration panel for this jConduit.
-  * @return a JPanel containing whatever configuration widgets this jConduit requires.
-  */
-protected JPanel constructConfigPanel() {
-   npPanel = new NotepadViewerJPanel();
-   return npPanel;
-} // end-method
+   /** This method is called when this jConduit is given the opportunity to synchronize.
+     * @param conduitHandler the handle to the active ConduitHandler to use for synchronization.
+     * @param user the user information object for the handhelds owner.
+     * @exception NotConnectedException thrown if the connection to the Palm is lost during sync.
+     */
+   public void startSync(ConduitHandler ch, DLPUserInfo user) throws NotConnectedException {
+      try {
+         byte dbID=ch.openDatabase("npadDB", (byte)(DLPDatabase.READ_MODE | DLPDatabase.WRITE_MODE));
+
+         int c=ch.getOpenDatabaseInfo(dbID);
+         DLPRecord temp;
+
+         npPanel.clearImages();
+
+         for (int i=0;i<c;i++) {
+            try{
+               DLPRecord r=ch.readRecordByIndex(dbID, (char)i);
+               NotepadRecord npr=new NotepadRecord(r);
+               npPanel.addImage(npr);
+            } /* endtry */
+            catch (Throwable e) {
+               e.printStackTrace(System.err);
+            } /* endcatch */
+         } /* endfor */ 
+
+         ch.cleanupDatabase(dbID);
+         ch.closeDatabase(dbID);
+      } /* endtry */
+      catch (ConduitHandlerException e) {
+         // Handle exceptions here.
+         e.printStackTrace(System.err);
+      } /* endcatch */
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Constructs a configuration panel for this jConduit.
+     * @return a JPanel containing whatever configuration widgets this jConduit requires.
+     */
+   protected JPanel constructConfigPanel() {
+      npPanel = new NotepadViewerJPanel();
+      return npPanel;
+   } // end-method
 
 // ==========================================================================
 
 } // end-class
+

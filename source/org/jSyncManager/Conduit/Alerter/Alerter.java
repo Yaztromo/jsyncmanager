@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Alerter.java,v 1.2 2003/02/13 07:29:33 yaztromo Exp $
+// $Id: Alerter.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Alerter;
@@ -42,109 +42,104 @@ import java.awt.*;
   * available for download from our online website.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 public class Alerter extends AbstractConduit {
-
    /** The URL for the new version information.       */
    protected static final String versionInfoURLString = "http://www.jsyncmanager.org/versioninfo.txt";
 
 // ==========================================================================
 
-/** The constructor used to initialize a new Alerter jConduit.
-  */
-
-public Alerter() {
-   super();
-} // end-constructor
+   /** The constructor used to initialize a new Alerter jConduit.
+     */
+   public Alerter() {
+      super();
+   } // end-constructor
 
 // ==========================================================================
 
-/** Retrieves the name of the class to use as the Conduits Resource Bundle.
-  * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
-  */
-
-protected String getResourceBundleName() {
-   return "org.jSyncManager.Conduit.Resources.Text.AlerterConduitResources";
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** This method returns the jConduits priority byte.
-  * This jConduit is set to the max, so that alerting the user to a new version 
-  * is the first thing to occur.
-  * @return the jConduits priority ordering byte of 127.
-  */
-
-public byte getPriority() {
-	return (byte)127;
-} // end-method
+   /** Retrieves the name of the class to use as the Conduits Resource Bundle.
+     * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
+     */
+   protected String getResourceBundleName() {
+      return "org.jSyncManager.Conduit.Resources.Text.AlerterConduitResources";
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-/** This method is called when this jConduit is given the opportunity to synchronize.
-  * @param conduitHandler the handle to the active ConduitHandler to use for synchronization.
-  * @param user the user information object for the handhelds owner.
-  * @exception NotConnectedException thrown if the connection to the Palm is lost during sync.
-  */
-
-public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
-   // Do the following tasks:
-   //    - Read the version info file from the URL http://www.jsyncmanager.org/versioninfo.txt
-   //    - Compare the version info in the file to the version in the Synchronizer class
-   //       -- If a newer version is available, alert the user
-
-   conduitHandler.startTickles();
-
-   try {
-      BufferedReader br=new BufferedReader(new InputStreamReader(new URL(versionInfoURLString).openStream()));
-      String version=br.readLine();
-      br.close();
-
-      if (version.compareTo(Synchronizer.getVersion())>0) {
-         // A new version is available -- alert the user.
-         conduitHandler.setStatus(getConduitResourceBundle().getString("alerter.newversionavailable"));
-         conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
-         conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversionavailable"));
-         conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
-
-         synchronized(this) {
-            // Pause for three seconds to ensure the user can see the alert
-            try {
-               wait(3000);
-            } /* endtry */
-            catch (InterruptedException ie) {
-               // Who cares? :)
-            } /* endcatch */
-         } // end-synchronized
-      } /* endif */
-   } /* endtry */
-   catch (NullPointerException e1) {
-      conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.seriouserror"));
-   } /* endcatch */
-   catch (Exception e) {
-      conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.unabletoconnect"));
-   } /* endcatch */
-   finally {
-      conduitHandler.stopTickles();
-   } /* endfinally */
-} // end-method
+   /** This method returns the jConduits priority byte.
+     * This jConduit is set to the max, so that alerting the user to a new version 
+     * is the first thing to occur.
+     * @return the jConduits priority ordering byte of 127.
+     */
+   public byte getPriority() {
+   	return (byte)127;
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Constructs a configuration panel for this jConduit.
-  * @return a JPanel containing whatever configuration widgets this jConduit requires.
-  */
+   /** This method is called when this jConduit is given the opportunity to synchronize.
+     * @param conduitHandler the handle to the active ConduitHandler to use for synchronization.
+     * @param user the user information object for the handhelds owner.
+     * @exception NotConnectedException thrown if the connection to the Palm is lost during sync.
+     */
+   public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
+      // Do the following tasks:
+      //    - Read the version info file from the URL http://www.jsyncmanager.org/versioninfo.txt
+      //    - Compare the version info in the file to the version in the Synchronizer class
+      //       -- If a newer version is available, alert the user
 
-protected JPanel constructConfigPanel() {
-   JPanel ret=new JPanel();
-   JLabel label=new JLabel(getConduitResourceBundle().getString("alerter.nosettings"));
-   ret.setLayout(new BorderLayout());
-   ret.add(label, BorderLayout.CENTER);
-   return ret;
-} // end-method
+      conduitHandler.startTickles();
+
+      try {
+         BufferedReader br=new BufferedReader(new InputStreamReader(new URL(versionInfoURLString).openStream()));
+         String version=br.readLine();
+         br.close();
+
+         if (version.compareTo(Synchronizer.getVersion())>0) {
+            // A new version is available -- alert the user.
+            conduitHandler.setStatus(getConduitResourceBundle().getString("alerter.newversionavailable"));
+            conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
+            conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversionavailable"));
+            conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
+
+            synchronized(this) {
+               // Pause for three seconds to ensure the user can see the alert
+               try {
+                  wait(3000);
+               } /* endtry */
+               catch (InterruptedException ie) {
+                  // Who cares? :)
+               } /* endcatch */
+            } // end-synchronized
+         } /* endif */
+      } /* endtry */
+      catch (NullPointerException e1) {
+         conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.seriouserror"));
+      } /* endcatch */
+      catch (Exception e) {
+         conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.unabletoconnect"));
+      } /* endcatch */
+      finally {
+         conduitHandler.stopTickles();
+      } /* endfinally */
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Constructs a configuration panel for this jConduit.
+     * @return a JPanel containing whatever configuration widgets this jConduit requires.
+     */
+   protected JPanel constructConfigPanel() {
+      JPanel ret=new JPanel();
+      JLabel label=new JLabel(getConduitResourceBundle().getString("alerter.nosettings"));
+      ret.setLayout(new BorderLayout());
+      ret.add(label, BorderLayout.CENTER);
+      return ret;
+   } // end-method
 
 // ==========================================================================
 
 } // end-class
+

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogStreamInterface.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: LogStreamInterface.java,v 1.4 2003/04/18 13:15:12 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,19 +30,19 @@ package org.jSyncManager.Client;
 /** The Log Stream Interface.
   * This interface must be implemented by classes that wish to use the LogStream class.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/04/18 13:15:12 $.
+  * @version $Revision: 1.4 $
   */
 
 public interface LogStreamInterface {
 
 // ==========================================================================
 
-/** This method is called when the log stream has a line of text to be posted to the log.
-  * @param in the line to be logged.
-  */
+   /** This method is called when the log stream has a line of text to be posted to the log.
+     * @param in the line to be logged.
+     */
 
-void postToLog(String in);
+   void postToLog(String in);
 
 // ==========================================================================
 

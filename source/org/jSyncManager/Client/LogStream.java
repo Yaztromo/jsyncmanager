@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogStream.java,v 1.2 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: LogStream.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,8 +32,8 @@ import java.io.*;
   * complete lines to a method provided by a LogStreamInterface implementor.
   * @see LogStreamInterface
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.3 $
   */
 
 // ==========================================================================
@@ -44,25 +44,25 @@ class LogStream extends OutputStream {
 
 // ==========================================================================
 
-public LogStream(LogStreamInterface l) {
-   in=new StringBuffer();
-   log=l;
-} // end-constructor
+   public LogStream(LogStreamInterface l) {
+      in=new StringBuffer();
+      log=l;
+   } // end-constructor
 		
 // ==========================================================================
 
-public void write(int b) throws IOException {
-   if(b!=(int)'\n' && b!=(int)'\r') in.append((char)b);
-      else {
-         try {
-            if(in.charAt(0)=='\n' || in.charAt(0)=='\r') return;
-         } catch (Throwable t) {
-            return;
-         }
-      log.postToLog(in.toString());
-      in=new StringBuffer();
-   }
-} // end-method
+   public void write(int b) throws IOException {
+      if(b!=(int)'\n' && b!=(int)'\r') in.append((char)b);
+         else {
+            try {
+               if(in.charAt(0)=='\n' || in.charAt(0)=='\r') return;
+            } catch (Throwable t) {
+               return;
+            }
+         log.postToLog(in.toString());
+         in=new StringBuffer();
+      }
+   } // end-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.8 2003/04/07 22:56:37 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.9 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:37 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.9 $
   */
 
 public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
@@ -53,7 +53,6 @@ public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface 
    private JMenu file;
    private JMenu settings;
    private JMenu help;
-//   private JMenuItem export;
    private JMenuItem log;
    private JMenuItem quit;
    private JMenuItem connection;
@@ -71,210 +70,209 @@ public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface 
 
 // ==========================================================================
 
-public ApplicationJMenuBar(ApplicationJFrame frame, RegistrationData prefs) {
-   this.parentFrame = frame;
+   public ApplicationJMenuBar(ApplicationJFrame frame, RegistrationData prefs) {
+      this.parentFrame = frame;
 
-   file = new JMenu(rb.getString("file_option"));
-   settings = new JMenu(rb.getString("settings_option"));
-   help = new JMenu(rb.getString("help_option"));
+      file = new JMenu(rb.getString("file_option"));
+      settings = new JMenu(rb.getString("settings_option"));
+      help = new JMenu(rb.getString("help_option"));
 
-   //export      = new JMenuItem(rb.getString("export_data"));
-   log         = new JMenuItem(rb.getString("view_log"));
-   quit        = new JMenuItem(rb.getString("quit_option"));
-   connection  = new JMenuItem(rb.getString("connection"));
-   jConduits   = new JMenuItem(rb.getString("jconduits"));
-   preferencesMenuItem = new JMenuItem(rb.getString("preferences_option"));
-   helpTopics  = new JMenuItem(rb.getString("help_topics"));
-   about       = new JMenuItem(rb.getString("about_jsyncmanager"));
+      log         = new JMenuItem(rb.getString("view_log"));
+      quit        = new JMenuItem(rb.getString("quit_option"));
+      connection  = new JMenuItem(rb.getString("connection"));
+      jConduits   = new JMenuItem(rb.getString("jconduits"));
+      preferencesMenuItem = new JMenuItem(rb.getString("preferences_option"));
+      helpTopics  = new JMenuItem(rb.getString("help_topics"));
+      about       = new JMenuItem(rb.getString("about_jsyncmanager"));
 
-   JMenu     onSync      = new JMenu(rb.getString("sync_type"));
-   synchronize = new JRadioButtonMenuItem(this.ON_SYNC_STANDARD_SYNC);
-   backup      = new JRadioButtonMenuItem(this.ON_SYNC_BACKUP);
-   restore     = new JRadioButtonMenuItem(this.ON_SYNC_RESTORE);
+      JMenu     onSync      = new JMenu(rb.getString("sync_type"));
+      synchronize = new JRadioButtonMenuItem(this.ON_SYNC_STANDARD_SYNC);
+      backup      = new JRadioButtonMenuItem(this.ON_SYNC_BACKUP);
+   	restore     = new JRadioButtonMenuItem(this.ON_SYNC_RESTORE);
 
-   onSyncOptionsGroup = new ButtonGroup();
-   onSyncOptionsGroup.add(synchronize);
-   onSyncOptionsGroup.add(backup);
-   onSyncOptionsGroup.add(restore);
+      onSyncOptionsGroup = new ButtonGroup();
+      onSyncOptionsGroup.add(synchronize);
+      onSyncOptionsGroup.add(backup);
+      onSyncOptionsGroup.add(restore);
 
-   // Set "Standard Sync" as default
-   synchronize.setSelected(true);
+      // Set "Standard Sync" as default
+      synchronize.setSelected(true);
 
-   final JFrame temp = parentFrame;
+      final JFrame temp = parentFrame;
 
-   connection.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(java.awt.event.ActionEvent e) {
-         showSettingsDialog(SettingsDialog.CONNECTIONS_TAB);
-      }
-   });
+      connection.addActionListener(new java.awt.event.ActionListener() {
+         public void actionPerformed(java.awt.event.ActionEvent e) {
+            showSettingsDialog(SettingsDialog.CONNECTIONS_TAB);
+         }
+      });
 
-   jConduits.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(java.awt.event.ActionEvent e) {
-         showSettingsDialog(SettingsDialog.JCONDUITS_TAB);
-      }
-   });
+      jConduits.addActionListener(new java.awt.event.ActionListener() {
+         public void actionPerformed(java.awt.event.ActionEvent e) {
+            showSettingsDialog(SettingsDialog.JCONDUITS_TAB);
+         }
+      });
 
-   preferencesMenuItem.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(java.awt.event.ActionEvent e) {
-         showSettingsDialog(SettingsDialog.PREFERENCES_TAB);
-      }
-   });
+      preferencesMenuItem.addActionListener(new java.awt.event.ActionListener() {
+         public void actionPerformed(java.awt.event.ActionEvent e) {
+            showSettingsDialog(SettingsDialog.PREFERENCES_TAB);
+         }
+      });
 
 
-   logFrame = new LogJFrame(temp, getPreferences());
-   log.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(java.awt.event.ActionEvent e) {
-         logFrame.show();
-      }
-   });
+      logFrame = new LogJFrame(temp, getPreferences());
+      log.addActionListener(new java.awt.event.ActionListener() {
+         public void actionPerformed(java.awt.event.ActionEvent e) {
+            logFrame.show();
+         }
+      });
 
-   about.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(java.awt.event.ActionEvent e) {
-         JDialog d = new AboutDialog(temp);
-         d.pack();
-         d.setLocationRelativeTo(temp);
-         d.show();
-      }
-   });
+      about.addActionListener(new java.awt.event.ActionListener() {
+         public void actionPerformed(java.awt.event.ActionEvent e) {
+            JDialog d = new AboutDialog(temp);
+            d.pack();
+            d.setLocationRelativeTo(temp);
+            d.show();
+         }
+   	});
 
-   quit.addActionListener(new java.awt.event.ActionListener() {
-      public void actionPerformed(java.awt.event.ActionEvent e) {
-         try {
-            preferences.saveSettings();
-         } /* endtry */
-         catch (Throwable t) {
-            t.printStackTrace(System.err);
-         } /* endcatch */
-         System.exit(1);
-      }
-   });
+      quit.addActionListener(new java.awt.event.ActionListener() {
+         public void actionPerformed(java.awt.event.ActionEvent e) {
+            try {
+               preferences.saveSettings();
+            } /* endtry */
+            catch (Throwable t) {
+               t.printStackTrace(System.err);
+            } /* endcatch */
+            System.exit(1);
+         }
+      });
 
-   this.add(file);
-   this.add(settings);
-   this.add(help);
+      this.add(file);
+      this.add(settings);
+      this.add(help);
 
-   file.add(log);
-   file.addSeparator();
-   file.add(quit);
-   settings.add(connection);
-   settings.add(jConduits);
-   settings.add(preferencesMenuItem);
-   settings.addSeparator();
-   settings.add(onSync);
-   help.add(helpTopics);
-   help.add(about);
+      file.add(log);
+   	file.addSeparator();
+   	file.add(quit);
+   	settings.add(connection);
+   	settings.add(jConduits);
+   	settings.add(preferencesMenuItem);
+   	settings.addSeparator();
+   	settings.add(onSync);
+   	help.add(helpTopics);
+   	help.add(about);
 
-   onSync.add(synchronize);
-   onSync.add(backup);
-   onSync.add(restore);
+      onSync.add(synchronize);
+      onSync.add(backup);
+   	onSync.add(restore);
 
-   this.setBackground(java.awt.Color.black);
-   file.setBackground(java.awt.Color.black);
-   settings.setBackground(java.awt.Color.black);
-   help.setBackground(java.awt.Color.black);
-   file.setForeground(java.awt.Color.white);
-   settings.setForeground(java.awt.Color.white);
-   help.setForeground(java.awt.Color.white);
+      this.setBackground(java.awt.Color.black);
+   	file.setBackground(java.awt.Color.black);
+   	settings.setBackground(java.awt.Color.black);
+   	help.setBackground(java.awt.Color.black);
+   	file.setForeground(java.awt.Color.white);
+   	settings.setForeground(java.awt.Color.white);
+   	help.setForeground(java.awt.Color.white);
 
-   setPreferences(prefs);
-   settingsDialog = new SettingsDialog(parentFrame, this.getPreferences());
-} // end-constructor
+      setPreferences(prefs);
+      settingsDialog = new SettingsDialog(parentFrame, this.getPreferences());
+   } // end-constructor
 
 // ==========================================================================
 
-private void showSettingsDialog(String tab) {
-   //settingsDialog.pack();
-   settingsDialog.setLocationRelativeTo(parentFrame);
-   settingsDialog.setTab(tab);
-   settingsDialog.pack();
-   settingsDialog.show();
-} // end-method
+   private void showSettingsDialog(String tab) {
+      //settingsDialog.pack();
+      settingsDialog.setLocationRelativeTo(parentFrame);
+      settingsDialog.setTab(tab);
+      settingsDialog.pack();
+      settingsDialog.show();
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public RegistrationData getPreferences() {
-   return this.preferences;
-} // end-method
+   public RegistrationData getPreferences() {
+      return this.preferences;
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setPreferences(RegistrationData value) {
-   this.preferences = value;
-   this.updateValues();
-} // end-method
+   public void setPreferences(RegistrationData value) {
+      this.preferences = value;
+      this.updateValues();
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public void saveUserPreferences() {
-   try {
-      preferences.saveSettings();
-   } /* endtry */
-   catch (Exception e) {
-      e.printStackTrace(System.err);
-   } /* endcatch */
-} // end-method
+   public void saveUserPreferences() {
+      try {
+         preferences.saveSettings();
+      } /* endtry */
+      catch (Exception e) {
+         e.printStackTrace(System.err);
+      } /* endcatch */
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public void postToLog(String in) {
-   logFrame.appendText(in);
-} // end-method
+   public void postToLog(String in) {
+      logFrame.appendText(in);
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public int getSyncTypeSelection() {
-   if (backup.isSelected()) return Synchronizer.BACKUP_SYNC;
-   if (restore.isSelected()) return Synchronizer.RESTORE_SYNC;
-   return Synchronizer.NORMAL_SYNC;
-} // end-method
+   public int getSyncTypeSelection() {
+      if (backup.isSelected()) return Synchronizer.BACKUP_SYNC;
+      if (restore.isSelected()) return Synchronizer.RESTORE_SYNC;
+      return Synchronizer.NORMAL_SYNC;
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-/** This method will be called by the ApplicationJFrame when we need to disable or re-enable
-  * various menu items that we don't want accessable during a synchronization.
-  * @param state <b>true</b> if the menu items should be disabled, <b>false</b> if they should be re-enabled.
-  */
+   /** This method will be called by the ApplicationJFrame when we need to disable or re-enable
+     * various menu items that we don't want accessable during a synchronization.
+     * @param state <b>true</b> if the menu items should be disabled, <b>false</b> if they should be re-enabled.
+     */
 
-void changeMenuItemVisibility(boolean state) {
-   synchronize.setEnabled(state);
-   backup.setEnabled(state);
-   restore.setEnabled(state);
-   quit.setEnabled(state);
-   connection.setEnabled(state);
-   jConduits.setEnabled(state);
-   preferencesMenuItem.setEnabled(state);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Resets the sync type back to standard.
-  */
-void resetSyncType() {
-   synchronize.setSelected(true);
-} // end-method
+   void changeMenuItemVisibility(boolean state) {
+      synchronize.setEnabled(state);
+      backup.setEnabled(state);
+      restore.setEnabled(state);
+      quit.setEnabled(state);
+      connection.setEnabled(state);
+      jConduits.setEnabled(state);
+      preferencesMenuItem.setEnabled(state);
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-boolean isDateTimeSyncEnabled() {
-   return settingsDialog.isDateTimeSyncEnabled();
-} // end-method
+   /** Resets the sync type back to standard.
+     */
+   void resetSyncType() {
+      synchronize.setSelected(true);
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-void setTransportListener(TransportChangedListener listener) {
-   settingsDialog.setTransportListener(listener);
-
-   if (preferences.getTransport()==null) {
-      // Display the transport settings panel
-      showSettingsDialog(SettingsDialog.CONNECTIONS_TAB);
-   } /* endif */
-} // end-method
+   boolean isDateTimeSyncEnabled() {
+      return settingsDialog.isDateTimeSyncEnabled();
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-private void updateValues() {
-   // Setup the GUI to match the settings in the properties object.
-} // end-method
+   void setTransportListener(TransportChangedListener listener) {
+      settingsDialog.setTransportListener(listener);
+
+      if (preferences.getTransport()==null) {
+         // Display the transport settings panel
+         showSettingsDialog(SettingsDialog.CONNECTIONS_TAB);
+      } /* endif */
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   private void updateValues() {
+      // Setup the GUI to match the settings in the properties object.
+   } // end-method
 
 // ==========================================================================
 

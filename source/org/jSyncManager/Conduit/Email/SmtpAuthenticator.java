@@ -20,38 +20,44 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpAuthenticator.java,v 1.2 2003/03/24 04:37:48 yaztromo Exp $
+// $Id: SmtpAuthenticator.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
+
+package org.jSyncManager.Conduit.Email;
+
+// ==========================================================================
 
 /*
  * SmtpAuthenticator.java
  *
  * Created on March 19, 2003, 9:46 PM
- */
-
-package org.jSyncManager.Conduit.Email;
-
-/**
- *
  * @author  dingodave
  */
+
 public class SmtpAuthenticator extends javax.mail.Authenticator {
+   private String user = null;
+   private String pwd = null;
+
+// ==========================================================================
+
+   /** Creates a new instance of SmtpAuthenticator */
+   protected SmtpAuthenticator() {
+   } // end-method
+
+// --------------------------------------------------------------------------
     
-    private String user = null;
-    
-    private String pwd = null;
-    
-    /** Creates a new instance of SmtpAuthenticator */
-    protected SmtpAuthenticator() {
-    }
-    
-    public SmtpAuthenticator(String user, String pwd) {
-        this.user = user;
-        this.pwd = pwd;
-    }
-    
-    javax.mail.PasswordAuthentication getPasswordAuthenticator() {
-        return new javax.mail.PasswordAuthentication(user, pwd);
-    }
-    
-}
+   public SmtpAuthenticator(String user, String pwd) {
+      this.user = user;
+      this.pwd = pwd;
+   } // end-method
+
+// ==========================================================================
+
+   javax.mail.PasswordAuthentication getPasswordAuthenticator() {
+      return new javax.mail.PasswordAuthentication(user, pwd);
+   } // end-method
+
+// ==========================================================================
+
+} // end-class
+

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.10 2003/06/05 07:20:13 dingodave Exp $
+// $Id: SettingsDialog.java,v 1.11 2003/06/13 06:48:07 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,207 +37,208 @@ import java.util.ResourceBundle;
  * Parent dialog window that manages a tabbed pane with
  * UserPreferences, Connection, and jConduit settings panels.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/05 07:20:13 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/13 06:48:07 $.
+ * @version $Revision: 1.11 $
  */
 
 public class SettingsDialog extends JDialog {
+   private JTabbedPane tabbedPane;
+   private HashMap tabs;
+   private JButton ok;
+   private JButton cancel;
+   private JButton help;
     
-    private JTabbedPane tabbedPane;
-    private HashMap tabs;
-    private JButton ok;
-    private JButton cancel;
-    private JButton help;
+   private RegistrationData preferences = null;
+   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
     
-    private RegistrationData preferences = null;
-    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+   private ConnectionPanel connections = null;
+   private jConduitsPanel jconduits = null;
+   private UserPreferencesPanel preferencesPanel = null;
     
-    private ConnectionPanel connections = null;
-    private jConduitsPanel jconduits = null;
-    private UserPreferencesPanel preferencesPanel = null;
+   public static final String CONNECTIONS_TAB = rb.getString("connection_option");
+   public static final String JCONDUITS_TAB   = rb.getString("jconduits2");
+   public static final String PREFERENCES_TAB = rb.getString("preferences_option");
     
-    public static final String CONNECTIONS_TAB = rb.getString("connection_option");
-    public static final String JCONDUITS_TAB   = rb.getString("jconduits2");
-    public static final String PREFERENCES_TAB = rb.getString("preferences_option");
+// ==========================================================================
     
-    // ==========================================================================
-    
-    public SettingsDialog(Frame owner, RegistrationData preferences) {
-        super(owner);
-        java.awt.GridBagConstraints gridBagConstraints;
+   public SettingsDialog(Frame owner, RegistrationData preferences) {
+      super(owner);
+      java.awt.GridBagConstraints gridBagConstraints;
 
-        this.getContentPane().setLayout(new GridBagLayout());
-        this.preferences = preferences;
+      this.getContentPane().setLayout(new GridBagLayout());
+      this.preferences = preferences;
         
-        tabs = new HashMap();
+      tabs = new HashMap();
+      
+      tabbedPane = buildTabbedPane();
+      JPanel buttonPanel = buildButtonPanel();
         
-        tabbedPane = buildTabbedPane();
-        JPanel buttonPanel = buildButtonPanel();
-        
-        this.setModal(true);
-        this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        this.setTitle(rb.getString("settings_option"));
+      this.setModal(true);
+      this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+      this.setTitle(rb.getString("settings_option"));
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
-        this.getContentPane().add(tabbedPane, gridBagConstraints);
+      gridBagConstraints = new java.awt.GridBagConstraints();
+      gridBagConstraints.gridx = 0;
+      gridBagConstraints.gridy = 0;
+      gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+      gridBagConstraints.weightx = 1.0;
+      gridBagConstraints.weighty = 1.0;
+      gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
+      this.getContentPane().add(tabbedPane, gridBagConstraints);
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
-        this.getContentPane().add(buttonPanel, gridBagConstraints);
-    } // end-constructor
+      gridBagConstraints = new java.awt.GridBagConstraints();
+      gridBagConstraints.gridx = 0;
+      gridBagConstraints.gridy = 1;
+      gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+      gridBagConstraints.weightx = 1.0;
+      gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
+      this.getContentPane().add(buttonPanel, gridBagConstraints);
+   } // end-constructor
     
-    // ==========================================================================
+// ==========================================================================
     
-    public void setTab(String tab) {
-        this.tabbedPane.setSelectedComponent((JComponent)tabs.get(tab));
-    } // end-method
+   public void setTab(String tab) {
+      this.tabbedPane.setSelectedComponent((JComponent)tabs.get(tab));
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    private JTabbedPane buildTabbedPane() {
-        connections = new ConnectionPanel(preferences, this);
-        jconduits = new jConduitsPanel(preferences, this);
-        preferencesPanel = new UserPreferencesPanel(preferences, this);
+   private JTabbedPane buildTabbedPane() {
+      connections = new ConnectionPanel(preferences, this);
+      jconduits = new jConduitsPanel(preferences, this);
+      preferencesPanel = new UserPreferencesPanel(preferences, this);
         
-        /*************************************************************************************/
-        // Add code here to select the proper connection and jconduit based on the user's preferences
-        /*************************************************************************************/
+      tabs.put(CONNECTIONS_TAB, connections);
+      tabs.put(JCONDUITS_TAB, jconduits);
+      tabs.put(PREFERENCES_TAB, preferencesPanel);
         
-        tabs.put(CONNECTIONS_TAB, connections);
-        tabs.put(JCONDUITS_TAB, jconduits);
-        tabs.put(PREFERENCES_TAB, preferencesPanel);
+      JTabbedPane tabbedPane = new JTabbedPane();
+      tabbedPane.addTab(CONNECTIONS_TAB, (JComponent)tabs.get(CONNECTIONS_TAB));
+      tabbedPane.addTab(JCONDUITS_TAB, (JComponent)tabs.get(JCONDUITS_TAB));
+      tabbedPane.addTab(PREFERENCES_TAB, (JComponent)tabs.get(PREFERENCES_TAB));
         
-        JTabbedPane tabbedPane = new JTabbedPane();
-        tabbedPane.addTab(CONNECTIONS_TAB, (JComponent)tabs.get(CONNECTIONS_TAB));
-        tabbedPane.addTab(JCONDUITS_TAB, (JComponent)tabs.get(JCONDUITS_TAB));
-        tabbedPane.addTab(PREFERENCES_TAB, (JComponent)tabs.get(PREFERENCES_TAB));
-        
-        return tabbedPane;
-    } // end-method
+      return tabbedPane;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    private JPanel buildButtonPanel() {
-        java.awt.GridBagConstraints gridBagConstraints;
-        ok = new JButton(rb.getString("ok_button"));
-        cancel = new JButton(rb.getString("cancel_button"));
-        help = new JButton(rb.getString("help_option"));
+   private JPanel buildButtonPanel() {
+      java.awt.GridBagConstraints gridBagConstraints;
+      ok = new JButton(rb.getString("ok_button"));
+      cancel = new JButton(rb.getString("cancel_button"));
+      help = new JButton(rb.getString("help_option"));
         
-        final JDialog temp = this;
-        cancel.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                temp.hide();
-            }
-        });
+      final JDialog temp = this;
+      cancel.addActionListener(new ActionListener() {
+         public void actionPerformed(ActionEvent e) {
+            temp.hide();
+         }
+      });
         
-        ok.addActionListener(connections);
-        ok.addActionListener(jconduits);
-        ok.addActionListener(preferencesPanel);
-        ok.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                temp.hide();
-            }
-        });
+      ok.addActionListener(connections);
+      ok.addActionListener(jconduits);
+      ok.addActionListener(preferencesPanel);
+      ok.addActionListener(new ActionListener() {
+         public void actionPerformed(ActionEvent e) {
+            temp.hide();
+         }
+      });
         
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new GridBagLayout());
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
-        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
-        buttonPanel.add(ok, gridBagConstraints);
+      JPanel buttonPanel = new JPanel();
+      buttonPanel.setLayout(new GridBagLayout());
+      gridBagConstraints = new java.awt.GridBagConstraints();
+      gridBagConstraints.gridx = 0;
+      gridBagConstraints.gridy = 0;
+      gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
+      gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
+      buttonPanel.add(ok, gridBagConstraints);
         
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
-        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
-        buttonPanel.add(cancel, gridBagConstraints);
+      gridBagConstraints = new java.awt.GridBagConstraints();
+      gridBagConstraints.gridx = 1;
+      gridBagConstraints.gridy = 0;
+      gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
+      gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
+      buttonPanel.add(cancel, gridBagConstraints);
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
-        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
-        buttonPanel.add(help, gridBagConstraints);
-        buttonPanel.setOpaque(false);
+      gridBagConstraints = new java.awt.GridBagConstraints();
+      gridBagConstraints.gridx = 2;
+      gridBagConstraints.gridy = 0;
+      gridBagConstraints.fill = java.awt.GridBagConstraints.NONE;
+      gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 5);
+      buttonPanel.add(help, gridBagConstraints);
+      buttonPanel.setOpaque(false);
         
-        return buttonPanel;
-    } // end-method
+      return buttonPanel;
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    void setTransportListener(TransportChangedListener listener) {
-        connections.setTransportListener(listener);
-    } // end-method
+   void setTransportListener(TransportChangedListener listener) {
+      connections.setTransportListener(listener);
+   } // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    boolean isDateTimeSyncEnabled() {
-        return preferencesPanel.isDateTimeSyncEnabled();
-    }
+   boolean isDateTimeSyncEnabled() {
+      return preferencesPanel.isDateTimeSyncEnabled();
+   } // end-method
     
-    /** Getter for property ok.
+// --------------------------------------------------------------------------
+    
+   /** Getter for property ok.
      * @return Value of property ok.
-     *
      */
-    public javax.swing.JButton getOk() {
-        return ok;
-    }
+   public javax.swing.JButton getOk() {
+      return ok;
+   } // end-method
     
-    /** Setter for property ok.
+// --------------------------------------------------------------------------
+    
+   /** Setter for property ok.
      * @param ok New value of property ok.
      *
      */
-    public void setOk(javax.swing.JButton ok) {
-        this.ok = ok;
-    }
+   public void setOk(javax.swing.JButton ok) {
+      this.ok = ok;
+   } // end-method
     
-    /** Getter for property help.
+// --------------------------------------------------------------------------
+    
+   /** Getter for property help.
      * @return Value of property help.
      *
      */
-    public javax.swing.JButton getHelp() {
-        return help;
-    }
+   public javax.swing.JButton getHelp() {
+      return help;
+   } // end-method
     
-    /** Setter for property help.
+// --------------------------------------------------------------------------
+    
+   /** Setter for property help.
      * @param help New value of property help.
-     *
      */
-    public void setHelp(javax.swing.JButton help) {
-        this.help = help;
-    }
+   public void setHelp(javax.swing.JButton help) {
+      this.help = help;
+   } // end-method
     
-    /** Getter for property cancel.
+// --------------------------------------------------------------------------
+    
+   /** Getter for property cancel.
      * @return Value of property cancel.
-     *
      */
-    public javax.swing.JButton getCancel() {
-        return cancel;
-    }
+   public javax.swing.JButton getCancel() {
+      return cancel;
+   } // end-method
     
-    /** Setter for property cancel.
+// --------------------------------------------------------------------------
+    
+   /** Setter for property cancel.
      * @param cancel New value of property cancel.
-     *
      */
-    public void setCancel(javax.swing.JButton cancel) {
-        this.cancel = cancel;
-    }
+   public void setCancel(javax.swing.JButton cancel) {
+      this.cancel = cancel;
+   } // end-method
     
- // end-method
-    
-    // ==========================================================================
+// ==========================================================================
     
 } // end-class

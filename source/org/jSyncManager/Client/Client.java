@@ -20,32 +20,40 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Client.java,v 1.5 2003/05/29 05:32:32 yaztromo Exp $
+// $Id: Client.java,v 1.6 2003/06/05 06:31:37 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
+// ==========================================================================
+
 /** The Client class.
  * This class launched the Swing GUI client.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:32:32 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/05 06:31:37 $.
+ * @version $Revision: 1.6 $
  */
 
 public class Client {
+
+// ==========================================================================
     
-    private Client() {
-    }
+   private Client() {
+   } // end-constructor
+
+// ==========================================================================
     
-    public static void main(String[] args) {
-        try {
-            RegistrationData preferences=RegistrationData.loadRegistrationData();
-            new ApplicationJFrame(preferences).setVisible(true);
-        } /* endtry */
-        catch (Exception e) {
-            e.printStackTrace(System.err);
-            System.exit(1);
-        } /* endcatch */
-    }
+   public static void main(String[] args) {
+      try {
+         RegistrationData preferences=RegistrationData.loadRegistrationData();
+         new ApplicationJFrame(preferences).setVisible(true);
+      } /* endtry */
+      catch (Exception e) {
+         e.printStackTrace(System.err);
+         System.exit(1);
+      } /* endcatch */
+   } // end-static-method
+
+// ==========================================================================
     
-}
+} // end-class

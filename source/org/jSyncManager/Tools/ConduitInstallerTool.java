@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ConduitInstallerTool.java,v 1.1 2003/05/29 05:44:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,85 +38,84 @@ import java.util.ResourceBundle;
   * jConduits as a part of the installer, as this can then handle their addition to the jSyncManager
   * jConduit configuration file.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:44:49 $.
+  * @version $Revision: 1.1 $
   */
 
 public class ConduitInstallerTool {
-
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Tools.Resources.Text.ConduitInstallerToolResources");
 
 // ==========================================================================
 
-/** This class cannot be instantiated.
-  */
-private ConduitInstallerTool() {
-} // end-constructor
+   /** This class cannot be instantiated.
+     */
+   private ConduitInstallerTool() {
+   } // end-constructor
 
 // ==========================================================================
 
-/** Run the Conduit Installer Tool against the specified list of jConduits.
-  * Exit codes:
-  * <UL>
-  * <LI><B>0</B> - All jConduits installed without error.
-  * <LI><B>1</B> - No jConduits specified on command line.
-  * <LI><B>2</B> - One or more jConduits could not be installed.  Check stderr for messages.
-  * <LI><B>3</B> - An error was encountered saving the settings.  Check stderr for messages.
-  * </UL>
-  */
-public static final void main(String args[]) {
-   // Each argument should be a jConduit name.
-   if (args.length==0) System.exit(1);
-   RegistrationData reg=RegistrationData.loadRegistrationData();
-   AbstractConduit conduit = null;
-   int rc = 0;
+   /** Run the Conduit Installer Tool against the specified list of jConduits.
+     * Exit codes:
+     * <UL>
+     * <LI><B>0</B> - All jConduits installed without error.
+     * <LI><B>1</B> - No jConduits specified on command line.
+     * <LI><B>2</B> - One or more jConduits could not be installed.  Check stderr for messages.
+     * <LI><B>3</B> - An error was encountered saving the settings.  Check stderr for messages.
+     * </UL>
+     */
+   public static final void main(String args[]) {
+      // Each argument should be a jConduit name.
+      if (args.length==0) System.exit(1);
+      RegistrationData reg=RegistrationData.loadRegistrationData();
+      AbstractConduit conduit = null;
+      int rc = 0;
 
-   for (int i=0;i<args.length;i++) {
-      // Try to load the jConduit
+      for (int i=0;i<args.length;i++) {
+         // Try to load the jConduit
 
+         try {
+            Class cls = Class.forName("org.jSyncManager.Conduit." +args[i]+"."+args[i]);
+            conduit = (AbstractConduit)cls.newInstance();
+         } catch(Throwable t) {
+            rc = 2;
+            System.err.println(rb.getString("conduitinstaller.conduitnotfound")+args[i]+"\n"+t.toString());
+            continue;
+         } // end-try
+
+         if(!(conduit instanceof AbstractConduit)) {
+            // Error!
+            rc = 2;
+            System.err.println(rb.getString("conduitinstaller.conduitnotfound")+args[i]);
+            continue;
+         } /* endif */
+
+         // Make sure this jConduit isn't already installed.
+         try {
+            reg.getConduit(conduit.getConduitName());
+            rc = 2;
+            System.err.println(rb.getString("conduitinstaller.conduitnotfound")+args[i]);
+            continue;
+         } /* endtry */
+         catch (Throwable t) {
+            // If we get here, it's because the jConduit was /not/ found.
+         } /* endcatch */
+
+         // Install the jConduit
+         reg.registerConduit(conduit);
+
+         // Done!
+      } /* endfor */
+
+      // Save the RegistrationData object before exiting.
       try {
-         Class cls = Class.forName("org.jSyncManager.Conduit." +args[i]+"."+args[i]);
-         conduit = (AbstractConduit)cls.newInstance();
-      } catch(Throwable t) {
-         rc = 2;
-         System.err.println(rb.getString("conduitinstaller.conduitnotfound")+args[i]+"\n"+t.toString());
-         continue;
-      } // end-try
-   
-      if(!(conduit instanceof AbstractConduit)) {
-         // Error!
-         rc = 2;
-         System.err.println(rb.getString("conduitinstaller.conduitnotfound")+args[i]);
-         continue;
-      } /* endif */
-
-      // Make sure this jConduit isn't already installed.
-      try {
-         reg.getConduit(conduit.getConduitName());
-         rc = 2;
-         System.err.println(rb.getString("conduitinstaller.conduitnotfound")+args[i]);
-         continue;
+         reg.saveSettings();
       } /* endtry */
-      catch (Throwable t) {
-         // If we get here, it's because the jConduit was /not/ found.
+      catch (Exception e) {
+         rc = 2;
+         System.err.println(rb.getString("conduitinstaller.saveerror"));
       } /* endcatch */
-
-      // Install the jConduit
-      reg.registerConduit(conduit);
-
-      // Done!
-   } /* endfor */
-
-   // Save the RegistrationData object before exiting.
-   try {
-      reg.saveSettings();
-   } /* endtry */
-   catch (Exception e) {
-      rc = 2;
-      System.err.println(rb.getString("conduitinstaller.saveerror"));
-   } /* endcatch */
-   System.exit(rc);
-} // end-static-method
+      System.exit(rc);
+   } // end-static-method
 
 // ==========================================================================
 

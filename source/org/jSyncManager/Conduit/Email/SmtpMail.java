@@ -20,348 +20,186 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpMail.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: SmtpMail.java,v 1.5 2003/06/18 01:54:19 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
 
-
-
 import java.io.*;
-
 import java.util.*;
-
-
-
 import javax.mail.*;
-
 import javax.mail.internet.*;
-
 import javax.activation.*;
-
-
 
 import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
 
-
+// ==========================================================================
 
 public class SmtpMail extends Email_Base {
+   private static Session session = null;
+   private static Transport transport = null;
 
-    private static Session session = null;
+// ==========================================================================
 
-    private static Transport transport = null;
+   public SmtpMail() {
+   } // end-constructor
 
+// --------------------------------------------------------------------------
+
+   public SmtpMail(Email_Base base) throws NoSuchProviderException, MessagingException {
+      super(base);
+      setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
+      transport = getSession().getTransport("smtp");
+      transport.connect (base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
+   } // end-constructor
     
+// --------------------------------------------------------------------------
 
-    public SmtpMail() {
-
-    }
-
+   public SmtpMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException, IOException {
+      super(record, base);
+      setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
+      transport = getSession().getTransport("smtp");
+      transport.connect (base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
+   } // end-constructor
     
+// ==========================================================================
 
-    public SmtpMail(Email_Base base) throws NoSuchProviderException, MessagingException {
-
-        super(base);
-
-        setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
-
-        transport = getSession().getTransport("smtp");
-
-        transport.connect (base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
-
-    }
-
+   protected MimeMessage prepareHeader(String smtp_host, String from, String to, String subject) throws IOException, AddressException, MessagingException {
+      MimeMessage msg = new MimeMessage(getSession());
+        
+      InternetAddress addr = new InternetAddress(to);
+      msg.addRecipients(Message.RecipientType.TO,
+      new InternetAddress[] {addr });
+        
+      InternetAddress from_addr = new InternetAddress(from);
+      msg.setFrom(from_addr);
+        
+      msg.setSubject(subject);
+        
+      return msg;
+   } // end-method
     
+// --------------------------------------------------------------------------
 
-    public SmtpMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException, IOException {
-
-        super(record, base);
-
-        setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
-
-        transport = getSession().getTransport("smtp");
-
-        transport.connect (base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
-
-    }
-
+   public void sendMail() throws IOException, AddressException, MessagingException {
+      System.err.println("Sending: [" + getSubject() + "]");
+      MimeMessage msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
+      msg.setContent(getMessageBody(), "text/plain");
+      try {
+         transport.sendMessage(msg, msg.getAllRecipients());
+      } catch (SendFailedException exc) {
+         String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
+         System.err.println(tmpstr);
+      }
+   } // end-method
     
+// --------------------------------------------------------------------------
 
-    protected MimeMessage prepareHeader(String smtp_host, String from, String to, String subject) throws IOException, AddressException, MessagingException {
+   public void sendMailWithAttachments(Vector attach) throws IOException, AddressException, MessagingException {
+      Message msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
 
-        MimeMessage msg = new MimeMessage(getSession());
-
+      MimeMultipart mp = new MimeMultipart();
         
-
+      MimeBodyPart text = new MimeBodyPart();
+      text.setDisposition(Part.INLINE);
+      text.setContent(getMessageBody(), "text/plain");
+      mp.addBodyPart(text);
         
-
-        InternetAddress addr = new InternetAddress(to);
-
-        msg.addRecipients(Message.RecipientType.TO,
-
-        new InternetAddress[] {addr });
-
+      for (int i = 0; i < attach.size(); i++) {
+         MimeBodyPart file_part = new MimeBodyPart();
+         File file = (File) attach.elementAt(i);
+         FileDataSource fds = new FileDataSource(file);
+         DataHandler dh = new DataHandler(fds);
+         file_part.setFileName(file.getName());
+         file_part.setDisposition(Part.ATTACHMENT);
+         file_part.setDescription("Attached file: " + file.getName());
+         file_part.setDataHandler(dh);
+         mp.addBodyPart(file_part);
+      }
         
-
-        InternetAddress from_addr = new InternetAddress(from);
-
-        msg.setFrom(from_addr);
-
-        
-
-        msg.setSubject(subject);
-
-        
-
-        return msg;
-
-    }
-
+      msg.setContent(mp);
+      try {
+         transport.send(msg);
+      } catch (SendFailedException exc) {
+         String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
+         System.err.println(tmpstr);
+      }
+   } // end-method
     
+// --------------------------------------------------------------------------
 
-    public void sendMail() throws IOException, AddressException, MessagingException {
+   public static void main(String args[]) throws Exception {
+      // create some properties and get the default Session
+      MimeMessage message = new MimeMessage(session);
+        
+      // create a message
+      InternetAddress ia[] = new InternetAddress[1];
+      ia[0] = new InternetAddress("webmaster@edingo.net", "Webmaster");
+        
+      message.setFrom(new InternetAddress("dingodave@edingo.net", "Dave Bartmess"));
+      message.setRecipients(Message.RecipientType.TO, ia);
+      message.setSubject("Hello World");
+        
+      MimeBodyPart mbp1 = new MimeBodyPart();
+      mbp1.setText("Hello World!  This message was generated using JavaMail.");
+        
+      MimeMultipart mp1 = new MimeMultipart();
+      mp1.addBodyPart(mbp1);
+      message.setContent(mp1);
+      Transport transport = session.getTransport("smtp");
+      transport.connect(session.getProperty("mail.smtp.host"), Integer.parseInt(session.getProperty("mail.smtp.port")), session.getProperty("mail.smtp.user"), session.getProperty("mail.smtp.password"));
 
-        System.err.println("Sending: [" + getSubject() + "]");
-
-        MimeMessage msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
-
-        msg.setContent(getMessageBody(), "text/plain");
-
-        try {
-
-            transport.sendMessage(msg, msg.getAllRecipients());
-
-        }
-
-        catch (SendFailedException exc) {
-
-            String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
-
-            System.err.println(tmpstr);
-
-        }
-
-    }
-
+      try {
+         transport.send(message);
+      } catch (SendFailedException exc) {
+         System.err.println(exc.getMessage());
+         System.err.println(exc.getInvalidAddresses());
+      }
+   } // end-method
     
+// --------------------------------------------------------------------------
 
-    public void sendMailWithAttachments(Vector attach) throws IOException, AddressException, MessagingException {
+   public boolean equals(SmtpMail obj) {
+      if (obj instanceof SmtpMail &&
+          this.getHost().equalsIgnoreCase(obj.getHost()) &&
+          this.getPort() == obj.getPort() && 
+          this.getUserid().equals(obj.getUserid()) &&
+          this.getPwd().equals(obj.getPwd())) return true;
 
-        Message msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
+      return false;
+   } // end-method
 
+// --------------------------------------------------------------------------
 
-
-        MimeMultipart mp = new MimeMultipart();
-
-        
-
-        MimeBodyPart text = new MimeBodyPart();
-
-        text.setDisposition(Part.INLINE);
-
-        text.setContent(getMessageBody(), "text/plain");
-
-        mp.addBodyPart(text);
-
-        
-
-        for (int i = 0; i < attach.size(); i++) {
-
-            MimeBodyPart file_part = new MimeBodyPart();
-
-            File file = (File) attach.elementAt(i);
-
-            FileDataSource fds = new FileDataSource(file);
-
-            DataHandler dh = new DataHandler(fds);
-
-            file_part.setFileName(file.getName());
-
-            file_part.setDisposition(Part.ATTACHMENT);
-
-            file_part.setDescription("Attached file: " + file.getName());
-
-            file_part.setDataHandler(dh);
-
-            mp.addBodyPart(file_part);
-
-        }
-
-        
-
-        msg.setContent(mp);
-
-        try {
-
-            transport.send(msg);
-
-        }
-
-        catch (SendFailedException exc) {
-
-            String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
-
-            System.err.println(tmpstr);
-
-        }
-
-    }
-
-    
-
-    public static void main(String args[]) throws Exception {
-
-        
-
-        // create some properties and get the default Session
-
-        MimeMessage message = new MimeMessage(session);
-
-        
-
-        // create a message
-
-        InternetAddress ia[] = new InternetAddress[1];
-
-        ia[0] = new InternetAddress("webmaster@edingo.net", "Webmaster");
-
-        
-
-        message.setFrom(new InternetAddress("dingodave@edingo.net", "Dave Bartmess"));
-
-        message.setRecipients(Message.RecipientType.TO, ia);
-
-        message.setSubject("Hello World");
-
-        
-
-        MimeBodyPart mbp1 = new MimeBodyPart();
-
-        mbp1.setText("Hello World!  This message was generated using JavaMail.");
-
-        
-
-//        MimeBodyPart mbp2 = new MimeBodyPart();
-
-//        FileDataSource fds = new FileDataSource("e:\\development\\LostPasswordscript.zip");
-
-//        mbp2.setDataHandler(new DataHandler(fds));
-
-//        mbp2.setFileName(fds.getName());
-
-        
-
-        MimeMultipart mp1 = new MimeMultipart();
-
-        mp1.addBodyPart(mbp1);
-
-//        mp1.addBodyPart(mbp2);
-
-        
-
-        message.setContent(mp1);
-
-        
-
-        
-
-        Transport transport = session.getTransport("smtp");
-
-        transport.connect(session.getProperty("mail.smtp.host"), Integer.parseInt(session.getProperty("mail.smtp.port")), session.getProperty("mail.smtp.user"), session.getProperty("mail.smtp.password"));
-
-        try {
-
-            transport.send(message);
-
-        }
-
-        catch (SendFailedException exc) {
-
-            System.err.println(exc.getMessage());
-
-            System.err.println(exc.getInvalidAddresses());
-
-        }
-
-    }
-
-    
-
-    public boolean equals(SmtpMail obj) {
-
-        boolean retValue = false;
-
-        
-
-        if (obj instanceof SmtpMail &&
-
-            this.getHost().equalsIgnoreCase(obj.getHost()) &&
-
-            this.getPort() == obj.getPort() && 
-
-            this.getUserid().equals(obj.getUserid()) &&
-
-            this.getPwd().equals(obj.getPwd()));
-
-
-
-        return retValue;
-
-    }
-
-
-
-    /** Getter for property session.
-
+   /** Getter for property session.
      * @return Value of property session.
-
-     *
-
      */
+   public javax.mail.Session getSession() {
+      if (session == null) {
+         setSession(Session.getInstance(getProps(), new SmtpAuthenticator(getUserid(), getPwd())));
+      }
+      return session;
+   } // end-method
 
-    public javax.mail.Session getSession() {
+// --------------------------------------------------------------------------
 
-        if (session == null) {
-
-            setSession(Session.getInstance(getProps(), new SmtpAuthenticator(getUserid(), getPwd())));
-
-        }
-
-        return session;
-
-    }
-
-
-
-    /** Setter for property session.
-
+   /** Setter for property session.
      * Sets session from default
-
-     *
-
      */
-
-    public void setSession() {
-
-        getSession();
-
-    }
-
+   public void setSession() {
+      getSession();
+   } // end-method
     
+// --------------------------------------------------------------------------
 
-    /** Setter for property session.
-
+   /** Setter for property session.
      * @param session New value of property session.
-
-     *
-
      */
+   public void setSession(javax.mail.Session session) {
+      this.session = session;
+   } // end-method
 
-    public void setSession(javax.mail.Session session) {
+// ==========================================================================
 
-        this.session = session;
-
-    }
-
-}
+} // end-class
 

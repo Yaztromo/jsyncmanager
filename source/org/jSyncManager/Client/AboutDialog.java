@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AboutDialog.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: AboutDialog.java,v 1.5 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -31,45 +31,44 @@ import java.util.ResourceBundle;
 
 import org.jSyncManager.API.Threads.Synchronizer;
 
+// ==========================================================================
+
 /** The About Dialog.
   * This class contains the data from the jSyncManager About Dialog.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.5 $
   */
 
 public class AboutDialog extends JDialog {
+   private String LOGO_LARGE = "org/jSyncManager/Client/Resources/Images/logo_large.gif";
+   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
-  private String LOGO_LARGE = "org/jSyncManager/Client/Resources/Images/logo_large.gif";
-  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+// ==========================================================================
 
-  public AboutDialog(Frame frame) {
-    super(frame);
+   public AboutDialog(Frame frame) {
+      super(frame);
 
-    // load the icon
-    java.net.URL logoURL = AboutDialog.class.getClassLoader().getResource(LOGO_LARGE);
-    ImageIcon logo = new ImageIcon(logoURL);
-//    ImageIcon logo = new ImageIcon(this.LOGO_LARGE);
+      // load the icon
+      java.net.URL logoURL = AboutDialog.class.getClassLoader().getResource(LOGO_LARGE);
+      ImageIcon logo = new ImageIcon(logoURL);
 
-    JEditorPane textPane = new JEditorPane("text/html", "<html></html>");
-    textPane.setEditable(false);
-    textPane.setOpaque(false);
-    textPane.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+      JEditorPane textPane = new JEditorPane("text/html", "<html></html>");
+      textPane.setEditable(false);
+      textPane.setOpaque(false);
+      textPane.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
 
-//    JScrollPane scrollPane = new JScrollPane(textPane);
-//    scrollPane.setBorder(null);
-//    scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+      String aboutText = "jSyncManager, "+Synchronizer.getVersion()+rb.getString("version.info");
+      textPane.setText(aboutText);
 
-    String aboutText = "jSyncManager, "+Synchronizer.getVersion()+rb.getString("version.info");
-    textPane.setText(aboutText);
+      this.getContentPane().add(new JLabel(logo));
+      this.getContentPane().add(textPane, java.awt.BorderLayout.SOUTH);
 
-    this.getContentPane().add(new JLabel(logo));
-    this.getContentPane().add(textPane, java.awt.BorderLayout.SOUTH);
+      this.getContentPane().setBackground(java.awt.Color.white);
+      this.setTitle(rb.getString("jsyncman.about"));
+      pack();
+   } // end-constructor
 
-    this.getContentPane().setBackground(java.awt.Color.white);
-    this.setTitle(rb.getString("jsyncman.about"));
-    pack();
+// ==========================================================================
 
-  }
-
-}
+} // end-class

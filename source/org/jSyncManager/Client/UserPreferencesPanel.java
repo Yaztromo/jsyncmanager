@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.8 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.9 2003/06/17 21:04:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,48 +37,48 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The User Preferences Panel.
   * This class contains the user preferences panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 21:04:06 $.
+  * @version $Revision: 1.9 $
   */
 
 public class UserPreferencesPanel extends JPanel implements ActionListener {
-  private RegistrationData preferences;
-  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
-  private SettingsDialog parent;
-  private JCheckBox useDateTimeSync = null;
+   private RegistrationData preferences;
+   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+   private SettingsDialog parent;
+   private JCheckBox useDateTimeSync = null;
 
 // ==========================================================================
 
-  public UserPreferencesPanel(RegistrationData preferences, SettingsDialog parent) {
-    super();
-    this.preferences=preferences;
-    setLayout(new GridLayout(0, 1));
-    useDateTimeSync = new JCheckBox(rb.getString("use_date_time_sync"), preferences.getSyncTimeOption());
+   public UserPreferencesPanel(RegistrationData preferences, SettingsDialog parent) {
+      super();
+      this.preferences=preferences;
+      setLayout(new GridLayout(0, 1));
+      useDateTimeSync = new JCheckBox(rb.getString("use_date_time_sync"), preferences.getSyncTimeOption());
 
-    add(useDateTimeSync);
+      add(useDateTimeSync);
 
-    this.parent=parent;
-  }
+      this.parent=parent;
+   } // end-constructor
 
 // ==========================================================================
 
-  /** Saves changes to the UserPreferences object and calls UserPreferences.saveChanges(). */
-
-  public void save() {
-    preferences.setSyncTimeOption(isDateTimeSyncEnabled());
-  }
-
-// --------------------------------------------------------------------------
-
-public void actionPerformed(ActionEvent ae) {
-   save();
-} // end-method
+   /** Saves changes to the UserPreferences object and calls UserPreferences.saveChanges(). 
+     */
+   public void save() {
+      preferences.setSyncTimeOption(isDateTimeSyncEnabled());
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-boolean isDateTimeSyncEnabled() {
-   return useDateTimeSync.isSelected();
-} // end-method
+   public void actionPerformed(ActionEvent ae) {
+      save();
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   boolean isDateTimeSyncEnabled() {
+      return useDateTimeSync.isSelected();
+   } // end-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluginSettings.java,v 1.6 2003/06/13 06:48:07 dingodave Exp $
+// $Id: PluginSettings.java,v 1.7 2003/06/16 04:27:02 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,150 +32,157 @@ import javax.swing.*;
 /** Plugin Settings Panel.
  * Encapsulates all of the settings information for a plugin.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/13 06:48:07 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 04:27:02 $.
+ * @version $Revision: 1.7 $
  */
 
 public class PluginSettings {
-    int currentRow = 0;
-    private JPanel fieldsPanel;
-    private String name;
-    private String description;
-    private JPanel fieldsAndDescriptionPanel;
-    protected Object associatedObject = null;
+   int currentRow = 0;
+   private JPanel fieldsPanel;
+   private String name;
+   private String description;
+   private JPanel fieldsAndDescriptionPanel;
+   protected Object associatedObject = null;
 
 // ==========================================================================
 
-    public PluginSettings() {
-        this.fieldsPanel = new JPanel(new java.awt.GridBagLayout());
-        this.fieldsPanel.setBorder(BorderFactory.createLineBorder(java.awt.Color.orange));
-        this.fieldsPanel.setOpaque(false);
-    }
+   public PluginSettings() {
+      this.fieldsPanel = new JPanel(new java.awt.GridBagLayout());
+      this.fieldsPanel.setBorder(BorderFactory.createLineBorder(java.awt.Color.orange));
+      this.fieldsPanel.setOpaque(false);
+   } // end-constructor
     
 // --------------------------------------------------------------------------
     
-    /** Optional method intended for developers who wish to handle
+   /** Optional method intended for developers who wish to handle
      * the layout of individual fields themselves. Otherwise developers
-     * can use the addField() methods. */
-    public void setFieldsJPanel(JPanel panel) {
-        this.fieldsPanel = panel;
-    }
+     * can use the addField() methods. 
+     */
+   public void setFieldsJPanel(JPanel panel) {
+      this.fieldsPanel = panel;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    public JPanel getFieldsJPanel() {
-        fieldsPanel.validate();
-        return this.fieldsPanel;
-    }
+   public JPanel getFieldsJPanel() {
+      fieldsPanel.validate();
+      return this.fieldsPanel;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Returns the combined fields and description panel. */
-    protected JPanel getFieldsAndDescriptionJPanel() {
-        return fieldsAndDescriptionPanel;
-    }
+   /** Returns the combined fields and description panel. 
+     */
+   protected JPanel getFieldsAndDescriptionJPanel() {
+       return fieldsAndDescriptionPanel;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Returns the name of the plugin. */
-    public String getName() {
-        return name;
-    }
+   /** Returns the name of the plugin. 
+     */
+   public String getName() {
+      return name;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Sets the name of the plugin. */
-    public void setName(String value) {
-        this.name = value;
-    }
+   /** Sets the name of the plugin. 
+     */
+   public void setName(String value) {
+      this.name = value;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Returns a description of the plugin which may optionally be in HTML format. */
-    public String getDescription() {
-        return description;
-    }
+   /** Returns a description of the plugin which may optionally be in HTML format. 
+     */
+   public String getDescription() {
+      return description;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Sets a description of the plugin which may optionally be in HTML format. */
-    public void setDescription(String value) {
-        this.description = value;
-    }
+   /** Sets a description of the plugin which may optionally be in HTML format. 
+     */
+   public void setDescription(String value) {
+      this.description = value;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    public void addField(JComponent field) {
-        addField(field, new JLabel(""));
-    }
+   public void addField(JComponent field) {
+      addField(field, new JLabel(""));
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    public void addField(JComponent field, String labelText) {
-        addField(field, new JLabel(labelText));
-    }
+   public void addField(JComponent field, String labelText) {
+      addField(field, new JLabel(labelText));
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Adds the specified field to the JPanel. All fields will be
-     * arranged in columns with labels on the left and fields on the right. */
-    public void addField(JComponent field, JLabel label) {
-        java.awt.GridBagConstraints gridBagConstraints;
+   /** Adds the specified field to the JPanel. All fields will be
+     * arranged in columns with labels on the left and fields on the right. 
+     */
+   public void addField(JComponent field, JLabel label) {
+      java.awt.GridBagConstraints gridBagConstraints;
         
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = currentRow;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 0.5;
+      gridBagConstraints = new java.awt.GridBagConstraints();
+      gridBagConstraints.gridx = 0;
+      gridBagConstraints.gridy = currentRow;
+      gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+      gridBagConstraints.weightx = 0.5;
 
-        label.setBorder(BorderFactory.createEtchedBorder(java.awt.Color.orange, java.awt.Color.black));
-        fieldsPanel.add(label, gridBagConstraints);
+      label.setBorder(BorderFactory.createEtchedBorder(java.awt.Color.orange, java.awt.Color.black));
+      fieldsPanel.add(label, gridBagConstraints);
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = currentRow;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.weightx = 1.0;
+      gridBagConstraints = new java.awt.GridBagConstraints();
+      gridBagConstraints.gridx = 1;
+      gridBagConstraints.gridy = currentRow;
+      gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+      gridBagConstraints.weightx = 1.0;
 
-        field.setBorder(BorderFactory.createEtchedBorder(java.awt.Color.orange, java.awt.Color.black));
-        fieldsPanel.add(field, gridBagConstraints);
+      field.setBorder(BorderFactory.createEtchedBorder(java.awt.Color.orange, java.awt.Color.black));
+      fieldsPanel.add(field, gridBagConstraints);
         
-        currentRow++;
-    }
+      currentRow++;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Notifies that plugin that settings have been changed and accepted. */
-    public void saveChanges() {
-        
-    }
+   /** Notifies that plugin that settings have been changed and accepted. 
+     */
+   public void saveChanges() {
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Called when a user edits fields and decides to cancel their changes.
+   /** Called when a user edits fields and decides to cancel their changes.
      * Fields should revert to their state at the time of the last saveChanges()
-     * call. */
-    public void undoChanges() {
-        
-    }
+     * call. 
+     */
+   public void undoChanges() {
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Sets the object associated with this plugin settings.
+   /** Sets the object associated with this plugin settings.
      * @param obj the object to assciate with this PluginSettings object.
      */
-    public void setAssociation(Object obj) {
-        associatedObject = obj;
-    } // end-method
+   public void setAssociation(Object obj) {
+      associatedObject = obj;
+   } // end-method
     
 // --------------------------------------------------------------------------
     
-    /** Retreives the object associated with this plugin settings.
+   /** Retreives the object associated with this plugin settings.
      * @return the object associated with this plugin settings.
      */
-    public Object getAssociation() {
-        return associatedObject;
-    } // end-method
+   public Object getAssociation() {
+      return associatedObject;
+   } // end-method
     
 // ==========================================================================
     

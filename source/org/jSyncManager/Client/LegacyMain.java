@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LegacyMain.java,v 1.3 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: LegacyMain.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,40 +30,46 @@ import java.io.*;
 import java.util.Properties;
 import org.jSyncManager.API.Threads.Synchronizer;
 
+// ==========================================================================
+
 /**
  * An executable class for launching the jSyncManager end-user client.
  * This class launches the legacy client.  This is the old AWT-based client, and is completely deprecated.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+ * @version $Revision: 1.4 $
  */
 
 public class LegacyMain {
-	
-/**
- * Starts the jSyncMananger end-user GUI client.
- * Application parameters accepted:  none.
- */
 
-public static void main(java.lang.String[] args) {
-   // If available, load the properties file for later access.
-	String s = Synchronizer.getHomeDirectory();
-	String s1 = System.getProperty("file.separator");
-   if (!s.endsWith(s1)) s=s+s1;
+// ==========================================================================
    
-   File propFile=new File(s+"jsyncman_core.properties");
+   /** Starts the jSyncMananger end-user GUI client.
+     * Application parameters accepted:  none.
+     */
+   public static void main(java.lang.String[] args) {
+      // If available, load the properties file for later access.
+      String s = Synchronizer.getHomeDirectory();
+      String s1 = System.getProperty("file.separator");
+      if (!s.endsWith(s1)) s=s+s1;
+   
+      File propFile=new File(s+"jsyncman_core.properties");
 
-   if (propFile.exists()) {
-      try {
-         Properties props=System.getProperties();
-         FileInputStream fis=new FileInputStream(propFile);
-         props.load(fis);
-      } /* endtry */
-      catch (IOException e) {
-         // Do nothing
-      } /* endcatch */
-   } /* endif */
+      if (propFile.exists()) {
+         try {
+            Properties props=System.getProperties();
+            FileInputStream fis=new FileInputStream(propFile);
+            props.load(fis);
+         } /* endtry */
+         catch (IOException e) {
+            // Do nothing
+         } /* endcatch */
+      } /* endif */
 
-	JSyncManagerFrame jsFrame=new JSyncManagerFrame();
-}
-}
+      JSyncManagerFrame jsFrame=new JSyncManagerFrame();
+   } // end-static-method
+
+// ==========================================================================
+
+} // end-class
+

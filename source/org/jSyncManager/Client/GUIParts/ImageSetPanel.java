@@ -20,104 +20,119 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ImageSetPanel.java,v 1.5 2003/06/17 20:00:21 yaztromo Exp $
+// $Id: ImageSetPanel.java,v 1.6 2003/06/18 05:32:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
-/*
- * ImagePanel.java
- *
- * Created on April 22, 2003, 7:28 AM
- */
 
 package org.jSyncManager.Client.GUIParts;
 
 import java.awt.*;
 import javax.swing.*;
 
-/**
+// ==========================================================================
+
+/*
+ * ImagePanel.java
  *
+ * Created on April 22, 2003, 7:28 AM
  * @author  dingodave
  */
 public class ImageSetPanel extends javax.swing.JPanel {
-    private static final int START_NORM = 0;
-    private static final int START_DIM = 1;
-    private static final int MID_NORM = 2;
-    private static final int MID_DIM = 3;
-    private static final int END_NORM = 4;
-    private static final int END_DIM = 5;
+   private static final int START_NORM = 0;
+   private static final int START_DIM = 1;
+   private static final int MID_NORM = 2;
+   private static final int MID_DIM = 3;
+   private static final int END_NORM = 4;
+   private static final int END_DIM = 5;
 
-    private JButton startSyncButton = null;
-    private JButton midSyncButton = null;
-    private JButton endSyncButton = null;
-    private ImageIcon startSyncIcon = null;
-    private ImageIcon midSyncIcon = null;
-    private ImageIcon endSyncIcon = null;
+   private JButton startSyncButton = null;
+   private JButton midSyncButton = null;
+   private JButton endSyncButton = null;
+   private ImageIcon startSyncIcon = null;
+   private ImageIcon midSyncIcon = null;
+   private ImageIcon endSyncIcon = null;
     
-    /** Creates new form ImagePanel */
-    public ImageSetPanel() {
-        super();
-        initComponents();
-    }
+// ==========================================================================
+
+   /** Creates new form ImagePanel */
+   public ImageSetPanel() {
+      super();
+      initComponents();
+   } // end-constructor
     
-    /** This method is called from within the constructor to
+// ==========================================================================
+
+   /** This method is called from within the constructor to
      * initialize the form.
      */
-    private void initComponents() {
-        loadImages();
+   private void initComponents() {
+      loadImages();
 
-        startSyncButton = new JButton(startSyncIcon);
-        midSyncButton = new JButton(midSyncIcon);
-        endSyncButton = new JButton(endSyncIcon);
+      startSyncButton = new JButton(startSyncIcon);
+      midSyncButton = new JButton(midSyncIcon);
+      endSyncButton = new JButton(endSyncIcon);
 
-        startSyncButton.setBorderPainted(false);
-        midSyncButton.setBorderPainted(false);
-        endSyncButton.setBorderPainted(false);
+      startSyncButton.setBorderPainted(false);
+      midSyncButton.setBorderPainted(false);
+      endSyncButton.setBorderPainted(false);
         
-        add(startSyncButton);
-        add(midSyncButton);
-        add(endSyncButton);
-        setStartImages();
-    }
+      add(startSyncButton);
+      add(midSyncButton);
+      add(endSyncButton);
+      setStartImages();
+   } // end-constructor
 
-    private void loadImages() {
-        java.net.URL resURL=getClass().getResource("Resources/Images/start.gif");
-        if (resURL==null) {
-            System.err.println("*** start.gif not loaded!");
-            return;
-        }
-        startSyncIcon=new ImageIcon(resURL);
+// --------------------------------------------------------------------------
 
-        resURL=getClass().getResource("Resources/Images/sync.gif");
-        if (resURL==null) {
-            System.err.println("*** sync.gif not loaded!");
-            return;
-        }
-        midSyncIcon=new ImageIcon(resURL);
+   private void loadImages() {
+      java.net.URL resURL=getClass().getResource("Resources/Images/start.gif");
+      if (resURL==null) {
+         System.err.println("*** start.gif not loaded!");
+         return;
+      }
+      startSyncIcon=new ImageIcon(resURL);
 
-        resURL=getClass().getResource("Resources/Images/done.gif");
-        if (resURL==null) {
-            System.err.println("*** done.gif not loaded!");
-            return;
-        }
-        endSyncIcon=new ImageIcon(resURL);
-    }
+      resURL=getClass().getResource("Resources/Images/sync.gif");
+      if (resURL==null) {
+         System.err.println("*** sync.gif not loaded!");
+         return;
+      }
+      midSyncIcon=new ImageIcon(resURL);
 
-    public synchronized void setStartImages() {
-        startSyncButton.setEnabled(true);
-        midSyncButton.setEnabled(false);
-        endSyncButton.setEnabled(false);
-        repaint();
-    }
+      resURL=getClass().getResource("Resources/Images/done.gif");
+      if (resURL==null) {
+         System.err.println("*** done.gif not loaded!");
+         return;
+      }
+      endSyncIcon=new ImageIcon(resURL);
+   } // end-constructor
+
+// --------------------------------------------------------------------------
+
+   public synchronized void setStartImages() {
+      startSyncButton.setEnabled(true);
+      midSyncButton.setEnabled(false);
+      endSyncButton.setEnabled(false);
+      repaint();
+   } // end-constructor
     
-    public synchronized void setSyncImages() {
-        startSyncButton.setEnabled(false);
-        midSyncButton.setEnabled(true);
-        repaint();
-    }
+// --------------------------------------------------------------------------
+
+   public synchronized void setSyncImages() {
+      startSyncButton.setEnabled(false);
+      midSyncButton.setEnabled(true);
+      repaint();
+   } // end-constructor
     
-    public synchronized void setEndImages() {
-        midSyncButton.setEnabled(false);
-        endSyncButton.setEnabled(true);
-        repaint();
-    }
-}
+// --------------------------------------------------------------------------
+
+   public synchronized void setEndImages() {
+      midSyncButton.setEnabled(false);
+      endSyncButton.setEnabled(true);
+      repaint();
+   } // end-constructor
+
+// ==========================================================================
+
+} // end-class
+

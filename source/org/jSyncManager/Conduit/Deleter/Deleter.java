@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Deleter.java,v 1.2 2003/02/13 07:29:33 yaztromo Exp $
+// $Id: Deleter.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -45,126 +45,123 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:33 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.3 $
   */
 
 public class Deleter extends AbstractConduit implements ItemListener {
-	private transient boolean useNextSync;
-	private transient Object dbList[];
+   private transient boolean useNextSync;
+   private transient Object dbList[];
    private transient JCheckBox checkbox=null;
 
 // ==========================================================================
 
-public Deleter() {
-	useNextSync = false;
-	dbList = null;
-} // end-constructor
+   public Deleter() {
+      useNextSync = false;
+      dbList = null;
+   } // end-constructor
 
 // ==========================================================================
 
-/** Retrieves the name of the class to use as the Conduits Resource Bundle.
-  * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
-  */
-
-protected String getResourceBundleName() {
-   return "org.jSyncManager.Conduit.Resources.Text.DeleterConduitResources";
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Returns the Deleter jConduits priority byte (-126).
-  * @return the Deleter jConduits priority byte (-126).
-  */
-
-public byte getPriority() {
-	return (byte)-126;
-}
+   /** Retrieves the name of the class to use as the Conduits Resource Bundle.
+     * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
+     */
+   protected String getResourceBundleName() {
+      return "org.jSyncManager.Conduit.Resources.Text.DeleterConduitResources";
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setDbList(Object as[]) {
-	dbList = as;
-}
+   /** Returns the Deleter jConduits priority byte (-126).
+     * @return the Deleter jConduits priority byte (-126).
+     */
+   public byte getPriority() {
+      return (byte)-126;
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setState(boolean flag) {
-	useNextSync = flag;
-}
+   public void setDbList(Object as[]) {
+      dbList = as;
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-/** This method is called when this jConduit is given the opportunity to synchronize.
-  * @param conduithandler he handle to the active ConduitHandler to use for synchronization.
-  * @exception NotConnectedException thrown if the connection to the Palm is lost.
-  */
-
-public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws NotConnectedException {
-	// This jConduit does nothing if this is a modem sync - log it and exit.
-	if (conduithandler.isModemSync()) {
-		conduithandler.postToLog(getConduitResourceBundle().getString("deleter.bypassmodemsync"));
-		useNextSync=false;
-		return;
-	}
-	
-	DeleterSelectionFrame deleterselectionframe = null;
-	if(!useNextSync) return;
-	conduithandler.startTickles();
-	if(deleterselectionframe == null) {
-		deleterselectionframe = new DeleterSelectionFrame(conduithandler.getFrameHandle());
-	}
-
-	deleterselectionframe.setDeleter(this);
-
-	for(int i = 0; i < conduithandler.getDatabaseInfoList().size(); i++) {
-		if(!((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).checkDatabaseFlag('\002')) {
-			deleterselectionframe.addEntry(((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).getName());
-		}
-	}
-
-	deleterselectionframe.setVisible(true);
-	conduithandler.stopTickles();
-
-	if(deleterselectionframe.getState()) {
-		for(int j = 0; j < dbList.length; j++) {
-			try {
-				conduithandler.setStatus(getConduitResourceBundle().getString("deleter.deletedb") + (String)dbList[j]);
-				conduithandler.deleteDatabase((String)dbList[j]);
-			} catch(ConduitHandlerException ex) {}
-		}
-	}
-	setState(false);
-}
+   public void setState(boolean flag) {
+      useNextSync = flag;
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Constructs the configuration panel for this jConduit.
-  * @return a JPanel containing the configuration widgets for the Deleter jConduit.
-  */
+   /** This method is called when this jConduit is given the opportunity to synchronize.
+     * @param conduithandler he handle to the active ConduitHandler to use for synchronization.
+     * @exception NotConnectedException thrown if the connection to the Palm is lost.
+     */
+   public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws NotConnectedException {
+      // This jConduit does nothing if this is a modem sync - log it and exit.
+      if (conduithandler.isModemSync()) {
+         conduithandler.postToLog(getConduitResourceBundle().getString("deleter.bypassmodemsync"));
+         useNextSync=false;
+         return;
+      }
+   
+      DeleterSelectionFrame deleterselectionframe = null;
+      if(!useNextSync) return;
+      conduithandler.startTickles();
+      if(deleterselectionframe == null) {
+         deleterselectionframe = new DeleterSelectionFrame(conduithandler.getFrameHandle());
+      }
 
-protected JPanel constructConfigPanel() {
-   JPanel ret=new JPanel();
-   checkbox=new JCheckBox(getConduitResourceBundle().getString("deleter.onoff.text"));
-   checkbox.setSelected(false);
-   checkbox.addItemListener(this);
-   ret.setLayout(new BorderLayout());
-   ret.add(checkbox, BorderLayout.CENTER);
+      deleterselectionframe.setDeleter(this);
 
-   return ret;
-} // end-method
+      for(int i = 0; i < conduithandler.getDatabaseInfoList().size(); i++) {
+         if(!((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).checkDatabaseFlag('\002')) {
+            deleterselectionframe.addEntry(((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).getName());
+         }
+      }
+
+      deleterselectionframe.setVisible(true);
+      conduithandler.stopTickles();
+
+      if(deleterselectionframe.getState()) {
+         for(int j = 0; j < dbList.length; j++) {
+            try {
+               conduithandler.setStatus(getConduitResourceBundle().getString("deleter.deletedb") + (String)dbList[j]);
+               conduithandler.deleteDatabase((String)dbList[j]);
+            } catch(ConduitHandlerException ex) {}
+         }
+      }
+      setState(false);
+   } // end-method
 
 // --------------------------------------------------------------------------
 
-/** ItemListener interface method.
-  */
+   /** Constructs the configuration panel for this jConduit.
+     * @return a JPanel containing the configuration widgets for the Deleter jConduit.
+     */
 
-public void itemStateChanged(ItemEvent e) {
-   if (e.getItemSelectable()==checkbox) {
-      setState(checkbox.isSelected());
-   } /* endif */
-} // end-method
+   protected JPanel constructConfigPanel() {
+      JPanel ret=new JPanel();
+      checkbox=new JCheckBox(getConduitResourceBundle().getString("deleter.onoff.text"));
+      checkbox.setSelected(false);
+      checkbox.addItemListener(this);
+      ret.setLayout(new BorderLayout());
+      ret.add(checkbox, BorderLayout.CENTER);
+
+      return ret;
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** ItemListener interface method.
+     */
+   public void itemStateChanged(ItemEvent e) {
+      if (e.getItemSelectable()==checkbox) {
+         setState(checkbox.isSelected());
+      } /* endif */
+   } // end-method
 
 // ==========================================================================
 
 } // end-class
+
