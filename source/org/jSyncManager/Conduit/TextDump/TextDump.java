@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.7 2003/02/04 01:32:52 dingodave Exp $
+// $Id: TextDump.java,v 1.8 2003/02/13 07:29:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import javax.swing.border.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.7 $
+ * @author Last modified by: $Author: yaztromo $.
+ * @version $Revision: 1.8 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -103,7 +103,8 @@ public class TextDump extends AbstractConduit {
      */
     public TextDump() {
         super();
-        try {
+//        try {
+        if (toXML_CB.isSelected()) {
             addressxml = new AddressDBXML();
             datebookxml = new DateBookDBXML();
             todolistxml = new ToDoListDBXML();
@@ -111,18 +112,20 @@ public class TextDump extends AbstractConduit {
             expensexml = new ExpenseDBXML();
             mailxml = new MailDBXML();
         }
-        catch (javax.xml.parsers.ParserConfigurationException exc) {
-            exc.printStackTrace(System.err);
-        }
-        catch (org.xml.sax.SAXException exc) {
-            exc.printStackTrace(System.err);
-        }
+//        catch (javax.xml.parsers.ParserConfigurationException exc) {
+//            exc.printStackTrace(System.err);
+//        }
+//        catch (org.xml.sax.SAXException exc) {
+//            exc.printStackTrace(System.err);
+//        }
+        if (toCSV_CB.isSelected()) {
         addresscsv = new AddressDBCSV();
         datebookcsv = new DateBookDBCSV();
         todolistcsv = new ToDoListDBCSV();
         memocsv = new MemoDBCSV();
         expensecsv = new ExpenseDBCSV();
 //        mailcsv = new MailDBCSV();
+        }
     } // end-constructor
     
     // ==========================================================================
