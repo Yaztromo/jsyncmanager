@@ -9,7 +9,7 @@ import java.io.Serializable;
 
 public class JSyncManResources_pt_BR extends java.util.ListResourceBundle implements Serializable {
 	static final Object[][] contents = {
-		{"Language", "Portugu\u00EA;s"},  
+		{"Language", "Portugu\u00EAs"},  
 		{"Translator", "J\u00E9ferson Golfetto"}, 
 		{"Translator E-Mail", "jgolfetto@yahoo.com.br"}, 
 		{"jHotSyncTitle", "jSyncManager"}, 
