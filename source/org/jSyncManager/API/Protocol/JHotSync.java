@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.3 2003/01/04 16:16:46 dingodave Exp $
+// $Id: JHotSync.java,v 1.4 2003/02/12 23:12:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:46 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:32 $.
+  * @version $Revision: 1.4 $
   */
 
 public class JHotSync {
@@ -1029,7 +1029,6 @@ public void writeApplicationBlock(byte byte0, byte abyte0[]) throws DLPFunctionC
 	abyte1[0][j++] = 0;
 	abyte1[0][j++] = (byte)((i & 0xff00) / 256);
 	abyte1[0][j++] = (byte)(i & 0xff);
-	//for(int k = 0; k < i; k++) abyte1[0][j++] = abyte0[k];
 	System.arraycopy(abyte0, 0, abyte1[0], j, i);
 
 	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_APP_BLOCK, abyte1);
@@ -1261,6 +1260,24 @@ public void writeSortBlock(byte byte0, byte abyte0[]) throws DLPFunctionCallExce
 		throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getApplicationBlock()", dlperror.getErrorCode());
 	}
 }
+
+// --------------------------------------------------------------------------
+
+public byte[] processRPC(byte[] data) throws DLPFunctionCallException, NotConnectedException {
+	DLP_Packet dlp_packet1 = null;
+   byte[][] args=new byte[1][data.length];
+   System.arraycopy(data, 0, args[0], 0, data.length);
+	DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.PROCESS_RPC, args);
+	dlp_packet.hostSocket = 3;
+	dlp_packet.serverSocket = 3;
+
+	try {
+		dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
+	} catch(DLPError dlperror) {
+		throw new DLPFunctionCallException("*** Unable to process RPC: " + dlperror.toString(), dlperror.getErrorCode());
+	}
+	return dlp_packet1.readArgument(1);
+} // end-method
 
 // ==========================================================================
 

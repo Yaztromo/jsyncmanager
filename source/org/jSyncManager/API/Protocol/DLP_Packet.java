@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.2 2003/01/04 16:16:46 dingodave Exp $
+// $Id: DLP_Packet.java,v 1.3 2003/02/12 23:12:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,14 +28,18 @@ package org.jSyncManager.API.Protocol;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 
+// ==========================================================================
+
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:46 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:31 $.
+  * @version $Revision: 1.3 $
   */
 
 public class DLP_Packet implements Serializable {
+
+// ==========================================================================
 
 	// --- DLP Header Abstract Class begins
 	private abstract class DLPHeader implements Serializable {
@@ -62,6 +66,8 @@ public class DLP_Packet implements Serializable {
 	}
 	// --- DLP Header Abstract Class ends
 
+// --------------------------------------------------------------------------
+
 	// --- DLP Request Header Class begins
 	private class DLPRequestHeader extends DLPHeader implements Serializable {
 		DLPRequestHeader() { 
@@ -83,10 +89,6 @@ public class DLP_Packet implements Serializable {
 			if(args != null) {
 				for(int j = 0; j < argCount; j++) {
 					byte abyte1[] = args[j].arg2Bytes();
-					//for(int k = 0; k < abyte1.length; k++) {
-					//	abyte0[i] = abyte1[k];
-					//	if(i < abyte0.length) i++;
-					//}
 					System.arraycopy(abyte1, 0, abyte0, i, abyte1.length);
 				}
 			}
@@ -94,6 +96,8 @@ public class DLP_Packet implements Serializable {
 		}
 	}
 	// --- DLP Request Header Class ends
+
+// --------------------------------------------------------------------------
 
 	// --- DLP Response Header Class begins
 	private class DLPResponseHeader extends DLPHeader implements Serializable {
@@ -120,10 +124,6 @@ public class DLP_Packet implements Serializable {
 			if(args != null) {
 				for(int j = 0; j < argCount; j++) {
 					byte abyte1[] = args[j].arg2Bytes();
-					//for(int k = 0; k < abyte1.length; k++) {
-					//	abyte0[i] = abyte1[k];
-					//	if(i < abyte0.length) i++;
-					//}
 					System.arraycopy(abyte1, 0, abyte0, i, abyte1.length);
 				}
 			}
@@ -131,6 +131,8 @@ public class DLP_Packet implements Serializable {
 		}
 	}
 	// --- DLP Response Header Class ends
+
+// --------------------------------------------------------------------------
 
 	// --- DLP Argument Abstract Class begins
 	private abstract class Argument implements Serializable {
@@ -142,6 +144,34 @@ public class DLP_Packet implements Serializable {
 	}
 	// --- DLP Argument Abstract Class ends
 
+// --------------------------------------------------------------------------
+
+   // --- DLP RPC Argument Class Begins
+   private class RPCArgument extends Argument implements Serializable {
+      byte data[];      // RPC "arguments" are just one big array of bytes, with no other info.
+      RPCArgument() {
+         super();
+      }
+      Argument bytes2Arg(byte inData[]) {
+         RPCArgument ret=new RPCArgument();
+         System.arraycopy(inData, 0, ret.data, 0, inData.length);
+         return ret;
+      }
+		byte[] arg2Bytes() {
+         return data;
+      }
+		int getSize() {
+         return data.length;
+      }
+		byte[] getArgument() {
+         return data;
+      }
+   } // end-inner-class
+
+   // --- DLP RPC Argument Class Ends
+
+// --------------------------------------------------------------------------
+
 	// --- DLP Short Argument Class begins
 	private abstract class ShortArgument extends Argument implements Serializable {
 		byte argumentID;
@@ -152,6 +182,8 @@ public class DLP_Packet implements Serializable {
 		}
 	}
 	// --- DLP Short Argument Class ends
+
+// --------------------------------------------------------------------------
 
 	// --- DLP Tiny Argument Class begins
 	private class TinyArgument extends ShortArgument implements Serializable {
@@ -199,6 +231,8 @@ public class DLP_Packet implements Serializable {
 		}
 	}
 	// --- DLP Tiny Argument Class ends
+
+// --------------------------------------------------------------------------
 
 	// --- DLP Small Argument Class begins
 	private class SmallArgument extends ShortArgument implements Serializable {
@@ -253,6 +287,8 @@ public class DLP_Packet implements Serializable {
 	}
 	// --- DLP Small Argument Class ends
 
+// --------------------------------------------------------------------------
+
 	// --- DLP Long Argument Class begins
 	private class LongArgument extends Argument implements Serializable {
 		char argumentID;
@@ -269,7 +305,6 @@ public class DLP_Packet implements Serializable {
 			longargument.argumentID = UnsignedByte.unsignedBytes2Char(abyte0[0], abyte0[1]);
 			longargument.argumentSize = UnsignedByte.unsignedBytes2Int(abyte0[2], abyte0[3], abyte0[4], abyte0[5]);
 			longargument.data = new byte[abyte0.length - 6];
-			//for(int i = 6; i < abyte0.length; i++) longargument.data[i - 6] = abyte0[i];
 			System.arraycopy(abyte0, 6, longargument.data, 0, abyte0.length-6);
 			return longargument;
 		}
@@ -292,7 +327,6 @@ public class DLP_Packet implements Serializable {
 				abyte0[3] = (byte)((argumentSize & 0xff0000) / 0x10000);
 				abyte0[4] = (byte)((argumentSize & 0xff00) / 256);
 				abyte0[5] = (byte)(argumentSize & 0x100);
-				//for(int i = 6; i < abyte0.length; i++) abyte0[i] = data[i - 6];
 				System.arraycopy(data, 0, abyte0, 6, abyte0.length-6);
 			}
 			return abyte0;
@@ -310,6 +344,7 @@ public class DLP_Packet implements Serializable {
 	}
 	// --- DLP Long Argument Class ends
 
+// ==========================================================================
 
 	// DLP Function codes
 	public static final byte READ_USER_INFO = 16;
@@ -356,6 +391,7 @@ public class DLP_Packet implements Serializable {
 	public static final byte FIND_DB = 57;
 	public static final byte SET_DB_INFO = 58;
 
+// --------------------------------------------------------------------------
 
 	// Error codes
 	public static final char ERR_NONE = 0;
@@ -381,6 +417,8 @@ public class DLP_Packet implements Serializable {
 	public static final char ERR_ARG_MISSING = 20;
 	public static final char ERR_INVALID_ARG_SIZE = 21;
 
+// --------------------------------------------------------------------------
+
 	// Other
 	private static final byte DLP_RESPONSE_FLAG = -128;
 	private static final byte DLP_FUNCTION_ID_MASK = 127;
@@ -393,26 +431,42 @@ public class DLP_Packet implements Serializable {
 	private static final long MAX_SMALL_ARG_SIZE = 65535L;
 	private static final long MAX_LONG_ARG_SIZE = -1L;
 
+// --------------------------------------------------------------------------
+
 	// Variables
 	private DLPHeader packet;
 	public byte hostSocket;
 	public byte serverSocket;
+
+// ==========================================================================
+
 private DLP_Packet() {
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 private DLP_Packet(byte funcID, byte numArgs, byte args[]) {
 	packet = new DLPRequestHeader();
 	packet.functionID = funcID;
 	packet.argCount = numArgs;
-	packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
-}
+   if (packet.functionID==PROCESS_RPC) packet.args=parseRPCArguments(args);
+	else packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
 	packet = new DLPResponseHeader();
 	packet.functionID = (byte)(funcID | 0xffffff80);
 	((DLPResponseHeader)packet).errorCode = error;
 	packet.argCount = numArgs;
-	if(args != null) packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
+   if (packet.functionID==PROCESS_RPC) packet.args=parseRPCArguments(args);
+	else if(args != null) packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
 	else packet.args = null;
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 DLP_Packet(byte funcID, char error, byte args[][]) {
 	packet = new DLPResponseHeader();
 	packet.functionID = (byte)(funcID | 0xffffff80);
@@ -425,8 +479,14 @@ DLP_Packet(byte funcID, char error, byte args[][]) {
 	
 	packet.argCount = (byte)args.length;
 	packet.args = new Argument[args.length];
-	for(int i = 0; i < packet.argCount; i++) packet.args[i] = createArgument(args[i], i + 32);
-}
+	for(int i = 0; i < packet.argCount; i++) {
+      if (packet.functionID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
+      else packet.args[i] = createArgument(args[i], i + 32);
+   } /* endfor */
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 DLP_Packet(byte funcID, byte args[][]) {
 	packet = new DLPRequestHeader();
 	packet.functionID = funcID;
@@ -439,8 +499,14 @@ DLP_Packet(byte funcID, byte args[][]) {
 
 	packet.argCount = (byte)args.length;
 	packet.args = new Argument[args.length];
-	for(int i = 0; i < packet.argCount; i++) packet.args[i] = createArgument(args[i], i + 32);
-}
+	for(int i = 0; i < packet.argCount; i++) {
+      if (packet.functionID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
+      else packet.args[i] = createArgument(args[i], i + 32);
+   } /* endfor */
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 DLP_Packet(byte funcID, byte args[][], int i) {
 	packet = new DLPRequestHeader();
 	packet.functionID = funcID;
@@ -455,9 +521,13 @@ DLP_Packet(byte funcID, byte args[][], int i) {
 	packet.args = new Argument[args.length];
 
 	for(int j = 0; j < packet.argCount; j++) {
-		packet.args[j] = createArgument(args[j], j + i);
+      if (packet.functionID==PROCESS_RPC) packet.args[j] = parseRPCArgument(args[j]);
+		else packet.args[j] = createArgument(args[j], j + i);
 	}
-}
+} // end-constructor
+
+// ==========================================================================
+
 static DLP_Packet bytes2Packet(byte pkt[]) {
 	DLP_Packet dlp_packet = null;
 
@@ -467,17 +537,20 @@ static DLP_Packet bytes2Packet(byte pkt[]) {
 			temp = null;
 		} else {
 			temp = new byte[pkt.length - 4];
-			for(int i = 4; i < pkt.length; i++) temp[i - 4] = pkt[i];
+			//for(int i = 4; i < pkt.length; i++) temp[i - 4] = pkt[i];
+         System.arraycopy(pkt, 4, temp, 0, pkt.length-4);
 		}
 		dlp_packet = new DLP_Packet((byte)(pkt[0] & 0x7f), (char)(pkt[2] * 256 + pkt[3]), pkt[1], temp);
 	} else {
 		byte data[] = new byte[pkt.length - 2];
-		//for(int j = 2; j < pkt.length; j++) data[j - 2] = pkt[j];
 		System.arraycopy(pkt, 2, data, 0, pkt.length-2);
 		dlp_packet = new DLP_Packet((byte)(pkt[0] & 0x7f), pkt[1], data);
 	}
 	return dlp_packet;
-}
+} // end-static-method
+
+// --------------------------------------------------------------------------
+
 private Argument createArgument(byte abyte0[], int i) {
 	Object obj = null;
 
@@ -502,83 +575,127 @@ private Argument createArgument(byte abyte0[], int i) {
 		((LongArgument)obj).data = abyte0;
 	}
 	return ((Argument) (obj));
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 int getArgCount() {
 	return packet.countArgs();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 char getErrorCode() {
 	if(getPacketType()) return 0;
 	else return ((DLPResponseHeader)packet).errorCode;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 byte getFunctionID() {
 	return (byte)(packet.functionID & 0x7f);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 boolean getPacketType() {
 	return packet instanceof DLPRequestHeader;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 byte[] packet2Bytes() {
 	return packet.packet2Bytes();
-}
-private Argument parseArgument(byte abyte0[]) {
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private Argument parseArgument(byte inData[]) {
 	Object obj = null;
-	char c = UnsignedByte.unsignedBytes2Char(abyte0[0], abyte0[1]);
+	char c = UnsignedByte.unsignedBytes2Char(inData[0], inData[1]);
 	if((c & 0xc000) == 49152) {
 		obj = new LongArgument();
-		obj = ((Argument) (obj)).bytes2Arg(abyte0);
+		obj = ((Argument) (obj)).bytes2Arg(inData);
 	} else {
 
-		if((abyte0[0] & 0xffffff80) == -128) {
+		if((inData[0] & 0xffffff80) == -128) {
 			obj = new SmallArgument();
-			obj = ((Argument) (obj)).bytes2Arg(abyte0);
+			obj = ((Argument) (obj)).bytes2Arg(inData);
 		} else {
 			obj = new TinyArgument();
-			obj = ((Argument) (obj)).bytes2Arg(abyte0);
+			obj = ((Argument) (obj)).bytes2Arg(inData);
 		}
 	}
 	return ((Argument) (obj));
-}
-private Argument[] parseArguments(int i, byte abyte0[]) {
-	Argument aargument[] = new Argument[i];
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private Argument[] parseArguments(int i, byte data[]) {
+	Argument arg[] = new Argument[i];
 	int j = 0;
 	boolean flag = false;
 
 	for(int i1 = 0; i1 < i; i1++) {
 		int k = j;
-		byte byte0 = abyte0[j++];
-		byte byte1 = abyte0[j++];
+		byte byte0 = data[j++];
+		byte byte1 = data[j++];
 		char c = UnsignedByte.unsignedBytes2Char(byte0, byte1);
 		int l;
 		if((c & 0xc000) == 49152) {
-			l = UnsignedByte.unsignedBytes2Int(abyte0[j++], abyte0[j++], abyte0[j++], abyte0[j++]) + 6;
+			l = UnsignedByte.unsignedBytes2Int(data[j++], data[j++], data[j++], data[j++]) + 6;
 		} else {
 			if((byte0 & 0xffffff80) == -128) {
-				l = UnsignedByte.unsignedBytes2Char(abyte0[j++], abyte0[j++]) + 4;
+				l = UnsignedByte.unsignedBytes2Char(data[j++], data[j++]) + 4;
 			} else {
 				l = UnsignedByte.intValue(byte1) + 2;
 			}
 		}
 
 		j = k;
-		byte abyte1[] = new byte[l];
-		//for(int j1 = 0; j1 < l; j1++) abyte1[j1] = abyte0[j++];
-		System.arraycopy(abyte0, j, abyte1, 0, l);
-		aargument[i1] = parseArgument(abyte1);
+		byte argData[] = new byte[l];
+		System.arraycopy(data, j, argData, 0, l);
+		arg[i1] = parseArgument(argData);
 	}
-	return aargument;
-}
+	return arg;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private Argument parseRPCArgument(byte data[]) {
+   RPCArgument ret=new RPCArgument();
+	return ret.bytes2Arg(data);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private Argument[] parseRPCArguments(byte data[]) {
+   Argument[] ret=new Argument[1];
+   ret[0]=parseRPCArgument(data);
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 byte[] readArgument(int i) {
 	if((i > getArgCount()) | (i < 1)) return null;
 	else return packet.getArg(i).getArgument();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
-	byte abyte0[] = packet2Bytes();
+	byte data[] = packet2Bytes();
 
-	for(int i = 0; i < abyte0.length; i++) {
-		stringbuffer.append(UnsignedByte.toString(abyte0[i]));
+	for(int i = 0; i < data.length; i++) {
+		stringbuffer.append(UnsignedByte.toString(data[i]));
 		stringbuffer.append(" ");
 	}
 
 	return stringbuffer.toString();
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
