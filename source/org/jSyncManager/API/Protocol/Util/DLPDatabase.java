@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.13 2003/07/21 20:41:20 yaztromo Exp $
+// $Id: DLPDatabase.java,v 1.14 2003/09/04 19:27:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/21 20:41:20 $.
-  * @version $Revision: 1.13 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
+  * @version $Revision: 1.14 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -515,7 +515,6 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
          int nextOffset = (sortBlockOffset == 0 ? (numEntries == 0 ? buf.length : UnsignedByte.unsignedBytes2Int(buf[78], buf[79], buf[80], buf[81])) : sortBlockOffset);
          byte tempAppInfo[] = new byte[nextOffset - appInfoOffset];
          System.arraycopy(buf, appInfoOffset, tempAppInfo, 0, nextOffset - appInfoOffset);
-         System.out.println(org.jSyncManager.API.Tools.UnsignedByte.toString(tempAppInfo));
          db.setApplicationBlock(new DLPBlock(tempAppInfo, (char)tempAppInfo.length));
       }
       // Read the Sort Block
