@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.14 2003/08/04 00:33:12 dingodave Exp $
+// $Id: Email.java,v 1.15 2003/09/09 17:17:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,11 +45,11 @@ import javax.mail.internet.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br> Last modified by: $Author: dingodave $.
- * @version $Revision: 1.14 $
+ * <br> Last modified by: $Author: yaztromo $.
+ * @version $Revision: 1.15 $
  */
 
-public class Email extends AbstractConduit {
+public final class Email extends AbstractConduit {
    public static final String PROP_FILENAME = "jsync_email.properties";
    public static final String DBNAME = "MailDB";
    public static final String DUMP_DIRNAME = "Email";

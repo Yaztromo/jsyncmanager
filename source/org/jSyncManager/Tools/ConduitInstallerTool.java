@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitInstallerTool.java,v 1.1 2003/05/29 05:44:49 yaztromo Exp $
+// $Id: ConduitInstallerTool.java,v 1.2 2003/06/26 02:25:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,11 +38,11 @@ import java.util.ResourceBundle;
   * jConduits as a part of the installer, as this can then handle their addition to the jSyncManager
   * jConduit configuration file.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:44:49 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:24 $.
+  * @version $Revision: 1.2 $
   */
 
-public class ConduitInstallerTool {
+public final class ConduitInstallerTool {
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Tools.Resources.Text.ConduitInstallerToolResources");
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Alerter.java,v 1.4 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: Alerter.java,v 1.5 2003/07/15 21:35:34 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Alerter;
@@ -42,10 +42,10 @@ import java.awt.*;
   * available for download from our online website.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
 
-public class Alerter extends AbstractConduit {
+public final class Alerter extends AbstractConduit {
    /** The URL for the new version information.       */
    protected static final String versionInfoURLString = "http://www.jsyncmanager.org/versioninfo.txt";
 

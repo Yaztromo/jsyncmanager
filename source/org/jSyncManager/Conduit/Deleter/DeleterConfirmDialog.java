@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterConfirmDialog.java,v 1.6 2003/06/26 02:28:43 yaztromo Exp $
+// $Id: DeleterConfirmDialog.java,v 1.1 2003/07/18 04:34:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -33,11 +33,11 @@ import javax.swing.*;
 
 /** A simple dialog used by the Deleter jConduit to confirm the deletion of a given database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:28:43 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/18 04:34:45 $.
+  * @version $Revision: 1.1 $
   */
 
-class DeleterConfirmDialog extends JDialog implements ActionListener, WindowListener {
+final class DeleterConfirmDialog extends JDialog implements ActionListener, WindowListener {
 	private JLabel ivjLabel1 = null;
 	private JButton ivjNoButton = null;
 	private JPanel ivjPanel1 = null;

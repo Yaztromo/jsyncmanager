@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITester.java,v 1.2 2003/09/03 18:00:28 yaztromo Exp $
+// $Id: CommAPITester.java,v 1.3 2003/09/09 21:56:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,11 +38,11 @@ import javax.comm.*;
   * This class can be run to ensure that the Java Comm API is correctly installed on a users system.
   * This information may prove valuable when a user asks for Comm API related tech support.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/03 18:00:28 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 21:56:47 $.
+  * @version $Revision: 1.3 $
   */
 
-public class CommAPITester {
+public final class CommAPITester {
    /** An array containing the Gray Code Gn for n=1.                 */
    public static final int[] G1={0, 1};
 

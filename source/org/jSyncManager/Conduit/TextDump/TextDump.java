@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.15 2003/07/15 21:35:34 yaztromo Exp $
+// $Id: TextDump.java,v 1.16 2003/09/09 21:56:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,10 +43,10 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.15 $
+ * @version $Revision: 1.16 $
  */
 
-public class TextDump extends AbstractConduit {
+public final class TextDump extends AbstractConduit {
    private transient JCheckBox toHRF_CB = null;  // CheckBox for human-readable format
    private transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
    private transient JCheckBox toXML_CB = null;  // CheckBox for XML format

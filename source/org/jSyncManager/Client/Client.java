@@ -20,29 +20,34 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Client.java,v 1.8 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: Client.java,v 1.9 2003/07/15 21:14:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
 // ==========================================================================
 
-/** The Client class.
- * This class launched the Swing GUI client.
- * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
- * @version $Revision: 1.8 $
- */
+/** The jSyncManager Swing GUI entry point.
+  * This class launched the Swing GUI client.
+  * @author Ian DALLAS 
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:14:29 $.
+  * @version $Revision: 1.9 $
+  */
 
-public class Client {
+public final class Client {
 
 // ==========================================================================
-    
+
+   /** This class cannot be constructed.
+     */    
    private Client() {
    } // end-constructor
 
 // ==========================================================================
-    
+
+   /** Launches the jSyncManager Swing GUI application.
+     * @param args this executable class requires no arguments.
+     */
    public static void main(String[] args) {
       try {
          RegistrationData preferences=RegistrationData.loadRegistrationData();
@@ -57,3 +62,4 @@ public class Client {
 // ==========================================================================
     
 } // end-class
+

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferences.java,v 1.4 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: UserPreferences.java,v 1.5 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -33,11 +33,11 @@ import java.util.HashMap;
 /** The User Preferences class.
   * This class contains the user preferences.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+  * @version $Revision: 1.5 $
   */
 
-public class UserPreferences {
+public final class UserPreferences {
 
    private static HashMap loadedPreferences = new HashMap();
 

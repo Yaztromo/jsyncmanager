@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LegacyMain.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: LegacyMain.java,v 1.5 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,15 +32,14 @@ import org.jSyncManager.API.Threads.Synchronizer;
 
 // ==========================================================================
 
-/**
- * An executable class for launching the jSyncManager end-user client.
- * This class launches the legacy client.  This is the old AWT-based client, and is completely deprecated.
- * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
- * @version $Revision: 1.4 $
- */
+/** An executable class for launching the jSyncManager end-user client.
+  * This class launches the legacy client.  This is the old AWT-based client, and is completely deprecated.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.5 $
+  */
 
-public class LegacyMain {
+public final class LegacyMain {
 
 // ==========================================================================
    

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.19 2003/07/15 21:14:29 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.20 2003/07/17 02:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -43,11 +43,11 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:14:29 $.
-  * @version $Revision: 1.19 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:50 $.
+  * @version $Revision: 1.20 $
   */
 
-public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
+public final class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
 
    private final static String LOGO_ICON = "org/jSyncManager/Client/Resources/Images/logo_small.png";
    private final static String BACKGROUND_IMAGE = "org/jSyncManager/Client/Resources/Images/background.png";

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AboutDialog.java,v 1.6 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: AboutDialog.java,v 1.7 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,11 +36,11 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The About Dialog.
   * This class contains the data from the jSyncManager About Dialog.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+  * @version $Revision: 1.7 $
   */
 
-public class AboutDialog extends JDialog {
+public final class AboutDialog extends JDialog {
    private String LOGO_LARGE = "org/jSyncManager/Client/Resources/Images/logo_large.gif";
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 

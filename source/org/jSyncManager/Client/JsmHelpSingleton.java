@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JsmHelpSingleton.java,v 1.1 2003/08/12 22:28:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,11 +32,11 @@ import javax.help.*;
 
 /** A class for a singleton instance of the JavaHelp subsystem for use by the jSyncManager GUI classes.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/12 22:28:27 $.
+  * @version $Revision: 1.1 $
   */
 
-class JsmHelpSingleton {
+final class JsmHelpSingleton {
    private HelpSet jsmHelpSet = null;
    private HelpBroker jsmHelpBroker = null;
    private static JsmHelpSingleton helpSingleton = null;

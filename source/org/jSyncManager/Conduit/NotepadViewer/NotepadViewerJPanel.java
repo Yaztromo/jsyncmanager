@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewerJPanel.java,v 1.3 2003/06/17 21:04:06 yaztromo Exp $
+// $Id: NotepadViewerJPanel.java,v 1.4 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -37,10 +37,10 @@ import org.jSyncManager.API.Protocol.Util.StdApps.NotepadRecord;
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
 
-class NotepadViewerJPanel extends JPanel implements ActionListener {
+final class NotepadViewerJPanel extends JPanel implements ActionListener {
    private ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Conduit.Resources.Text.NotepadViewerConduitResources");
    private JButton nextButton = null;
    private JButton prevButton = null;

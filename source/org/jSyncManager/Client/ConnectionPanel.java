@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.14 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.15 2003/07/15 21:14:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,11 +41,11 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /** The Connection Panel.
  * This class handles the Connections (Transports) panel.
  * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
- * @version $Revision: 1.14 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:14:29 $.
+ * @version $Revision: 1.15 $
  */
 
-public class ConnectionPanel extends AbstractSettingsPanel {
+public final class ConnectionPanel extends AbstractSettingsPanel {
    private JComboBox connection;
    private SLPTransportInterface[] transports;
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
