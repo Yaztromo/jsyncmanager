@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/09/23 02:25:09 $
+Date:  $Date: 2004/10/15 04:26:10 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -206,6 +206,7 @@ getDeviceSerialNumber() method may cause a handheld device to crash, requiring a
 Due to the vaguirities and oddities as to how this information retreival 
 works, and the nearly non-existant information available to debug the issue, as well as the inability of the jSyncManager team to reproduce this crash, we highly recommend testing the use of this method against the specific handhelds you intend to use it with, whenever possible.  If not possible, we suggest avoiding using this method call until such time that a fix or work-around is available.
 
+Update:  The jSyncManager team has implemented a new class for handling RPC packet data.  We can now properly parse and reconstruct RPC packets, and the serial number querying method has been updated to use this new code.  Unfortunately, this new code generates the exact same request block as was previous hard-coded, and thus may still crash some handheld devices.  We will continue to investigate this issue, and a long-term solution for those having difficulties querying their devices serial number at sync time.
 
 2.8 -- Deprecated APIs
 ----------------------
@@ -272,3 +273,8 @@ This release sees some major additions over alpha 02, including:
    
  - Added a new interface to permit second- and third-party classes to handle user validation in 
    the MultiPort Server.
+
+ - Added the RPCPacket class for parsing and reconstructing RPC packets.
+ 
+ - Modified the ConduitHandler's getDeviceSerialNumber() method to use the new RPCPacket class.
+
