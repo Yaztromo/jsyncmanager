@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 3.2 2003/12/21 16:46:51 dingodave Exp $
+// $Id: DLPRecordXML.java,v 3.3 2004/05/06 02:38:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/21 16:46:51 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 02:38:39 $.
+ * @version $Revision: 3.3 $
  */
 public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocument {
    /** JSXMLElement document */
@@ -68,10 +68,8 @@ public DLPRecordXML(String name) {
     
 /** Create new DLPRecordXML from given DLPRecord.
  * @param rec DLPRecord to be parsed into element.
- * @exception javax.xml.parsers.ParserConfigurationException
- * @exception org.xml.sax.SAXException
  */
-public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+public DLPRecordXML(DLPRecord rec) {
    this.record = rec;
 } // end-constructor
     
