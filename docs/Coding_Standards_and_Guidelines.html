@@ -1,0 +1,449 @@
+<HTML>
+<HEAD>
+<META Name="Generator" Content="Lotus Word Pro"></META>
+<TITLE>Body</TITLE>
+
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF">
+
+
+
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P>
+<P ALIGN="CENTER"><FONT SIZE="5"><B><U>jSyncManager.org Coding Standards and Guidelines</U></B></FONT>
+<P ALIGN="CENTER">
+<P ALIGN="CENTER"><B>Initial Draft</B> <B>-- June 25th, 2003</B>
+<P ALIGN="CENTER">Written by Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+<P ALIGN="CENTER">
+<P ALIGN="CENTER">
+<P ALIGN="CENTER">
+<P ALIGN="CENTER"><B><U>TABLE OF CONTENTS</U></B>
+<P ALIGN="CENTER">
+<P ALIGN="CENTER">Section 0 -- Introduction
+<P ALIGN="CENTER">
+<P ALIGN="CENTER">Section 1 -- Java Source File Standards
+<P ALIGN="CENTER">
+<P ALIGN="CENTER">Section 2 -- Property File Standards
+<P ALIGN="CENTER">
+<P><FONT SIZE="4"><B><U>Section 0 -- Introduction</U></B></FONT>
+<P><FONT SIZE="4"><B><U></U></B></FONT>
+<P><FONT SIZE="4"><B><U></B></U></FONT><U>0.1: The Need for Coding Standards:</U>
+<P>
+<P>	When the jSyncManager was first developed, coding standards weren't an issue -- I coded everything, and I formatted it however I liked, and if someone else didn't like how I formatted my code, it was their problem.  The project was closed-source, and it was originally intended for few eyes to see it.  It had to be clean to make it maintainable, but otherwise how it was formatted was up to me.  And as an individual, I tended to do things my way -- but in a consistent manner.
+<P>
+<P>	Things have changed since making the jSyncManager Open Source.  There are now more than a dozen developers associated directly with the project, and an untold number of other people who are looking at and working with our code.  Many of these developers also have their own way of formatting their code in ways that they're used to, which is often quite different from the way I tend to format my code.  Left unchecked, this can quickly lead to code that is difficult to follow and harder to maintain.
+<P>
+<P>	Besides which, well-formatted, consistent code lets people know that we care about our project, and how we present it to the world.
+<P>
+<P>	As such, I've drawn up a pretty comprehensive set of coding guidelines.  These guidelines are neither better nor worse than any other system of formatting code -- it's simply the standard upon which the jSyncManager developers should strive to comply with.  Some of these guidelines are the result of agreement by the current jSyncManager developers, some are arbitrary, and some are executive decisions made by myself.
+<P>
+<P>	This document is digital, stored on magnetic and optical media.  It is not carved in stone, and thus is subject to change as the need arises.
+<P>
+<P><U>0.2: A Note on Indentation</U>
+<P>
+<P>	For the purposes of the specification, indentation is defined as being three spaces per level of indentation.  Please do not use tab characters for indentation, nor more or less than three spaces.  Three should be the number thou shalt count, and the number of the counting shall be three.  Four shalt thou not count, nor either count thou two, excepting that thou then proceed to three. Five is
+<P>right out.  If you're using a text editor, please ensure that it is set to insert three spaces whenever 'tab' is pressed.  If you're using an Integrated Development Environment, please set it now to three spaces per tab key press.
+<P>
+<P>
+<P><FONT SIZE="4"><B><U>Section 1 -- Java Source File Standards</U></B></FONT>
+<P>
+<P><U>1.0:  License Headers</U>
+<P>
+<P>	All Java source files <U>must</U> start with one of our two standard source headers.  The header used depends on the license for the package the source file is contained within -- either GNU General Public License (GPL) or GNU Lessor General Public License (LGPL).
+<P>
+<P>	The GPL header is as follows (and may be found in the jSyncManager CVS Repository as gpl_java_source_header.txt):
+<P>
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// The jSyncManager Project -- Source File.</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// Copyright (c) 1998 - 2003 Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// OSI Certified Open Source Software</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// This program is free software; you can redistribute it and/or modify it </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// under the terms of the GNU General Public License as published by the Free </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// Software Foundation; either version 2 of the License, or (at your option) </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// any later version.</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// This program is distributed in the hope that it will be useful, but WITHOUT</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// more details.</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// You should have received a copy of the GNU General Public License along </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// with this program; if not, write to the Free Software Foundation, Inc., </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// $Id$</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+<P><FONT SIZE="2" FACE="Courier"></FONT>	The LGPL header is as follows (and may be found in the jSyncManager CVS Repository as lgpl_java_source_header.txt):
+<P>
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// The jSyncManager Project -- Source File.</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// Copyright (c) 1998 - 2003 Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// OSI Certified Open Source Software</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// This library is free software; you can redistribute it and/or modify it</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// under the terms of the GNU Lesser General Public License as published </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// by the Free Software Foundation; either version 2.1 of the License, or </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// (at your option) any later version.</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// This library is distributed in the hope that it will be useful, but</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// WITHOUT ANY WARRANTY; without even the implied warranty of </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// Lesser General Public License for more details.</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// You should have received a copy of the GNU Lesser General Public </FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// License along with this library; if not, write to the Free Software</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">//</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// $Id$</FONT></UL>
+
+
+<UL><FONT SIZE="2" FACE="Courier">// --------------------------------------------------------------------------</FONT></UL>
+
+<P><FONT SIZE="2" FACE="Courier"></FONT>
+<P>	The correct header <I>must</I> be the first element of any Java source file.
+<P>
+<P><U>1.1: Package Declaration</U>
+<P>
+<P>	The next element in any Java source file should be a single line declaring what package the source file belongs to.  This statement should be aligned with column 0 of the source file.
+<P>
+<P><U>1.2:  Import Statements</U>
+<P>
+<P>	The third element in any Java source file should be a list of import statements, if necessary.  It is strongly recommended that import statements are grouped together based on their API set (i.e.:  jSyncManager API, core Java API, Java Communications API, etc.).  These statements, one per line, should be aligned with column 0.
+<P>
+<P><U>1.3: Major Section Separator</U>
+<P>
+<P>	The next element in any Java source file should be a <I>major section separator</I>.  The <I>major section separator</I> is a single line of text, defined as follows:
+<P>
+	<OL>
+		<LI>A pair of forward-slash characters, aligned at column 0, followed by
+		<LI>A single space, followed by
+		<LI>75 '=' (equals) characters
+	</OL>
+
+<P><U>1.4: Class or Interface JavaDoc Comment</U>
+<P>
+<P>	The next element in every Java source file must be a JavaDoc comment describing the purpose of the class, along with some information on the source.  The first line should be aligned at column 0, with subsequent lines aligned with their beginning '*' (asterix) character at column 2.
+<P>
+<P>	Source file JavaDoc comments should take the following form:
+<P>
+<P><FONT SIZE="3" FACE="Courier">/** {single sentence briefly describing the class or interface}.</FONT>
+<P><FONT SIZE="3" FACE="Courier">  * {Paragraph with more detail on what the class does}.</FONT>
+<P><FONT SIZE="3" FACE="Courier">  * @author {author NAME} &amp;lt;{author e-mail}&amp;gt;</FONT>
+<P><FONT SIZE="3" FACE="Courier">  * &lt;br&gt;Last modified by: $Author$ on $Date$.</FONT>
+<P><FONT SIZE="3" FACE="Courier">  * @version $Revision$</FONT>
+<P><FONT SIZE="3" FACE="Courier">  */</FONT>
+<P><FONT SIZE="3" FACE="Courier"></FONT>
+<P><FONT SIZE="3" FACE="Courier"></FONT>	Elements in curly braces should be filled in by the developer creating the class.  The developers name should be formatted such that their inherited (family) name is capitalized.  The authors e-mail address should be a valid e-mail address, with preference given to the developers <I>@jsyncmanager.org</I> address, if possible.
+<P>
+<P><U>1.5: Class or Interface Declaration</U>
+<P>
+<P>	The next element in the source file should be the class or interface declaration, as described in the <I>Java Language Specification</I> sections 8.1 and 9.1.
+<P>
+<P>	This statement should be aligned at column 0, and should comprise a single line, with data presented in the following order (as relevant):
+<P>
+<P ALIGN="CENTER"><FONT SIZE="2" FACE="Courier">{qualifier} class {Class name} extends {Parent Class) implements {Implemented Interfaces} {</FONT>
+<P><FONT SIZE="2" FACE="Courier"></FONT>
+<P><FONT SIZE="2" FACE="Courier"></FONT>	Note that the block-open character at the end of the statement ('{') should be on the same line as the class declaration.
+<P>
+<P><U>1.6: Class and Instance Variable Declarations</U>
+<P>
+<P>	Following the class or interface declaration, any and all class and interface variable declarations should follow.  Additionally, class-wide named inner classes should also be defined in this section, with an order defined by the developer of the class, as should any static initializers.  All statements should be indented by three spaces.
+<P>
+<P><U>1.7: Major Section Separator</U>
+<P>
+<P>	Following all field and class-wide named inner class declarations, a major section separator, as defined in s1.3 should be inserted, aligned at column 0.
+<P>
+<P><U>1.8 Instance Constructors</U>
+<P>
+<P>	Following the major separator, zero or more constructors may be specified.  Each constructor declaration should be indented by three spaces, with the contents indented using three spaces as necessary.
+<P>
+<P>	If multiple constructors are present in a source file, they should be separated by a <I>minor section separator</I>.  A <I>minor section separator</I> is defined as follows:
+<P>
+	<OL>
+		<LI>A pair of '/' (forward-slash) characters, followed by
+		<LI>A single space character, followed by
+		<LI>75 '-' (minus) characters.
+	</OL>
+
+<P>	All constructor declarations should be one a single line.  They should end with the following line, indented by three spaces:
+<P>
+<P><FONT  FACE="Courier">	} // end-constructor</FONT>
+<P>
+<P>
+<P><U>1.9: Major Section Separator</U>
+<P>
+<P>	Following all constructors, a major section separator, as defined in s1.3 should be inserted, aligned at column 0.
+<P>
+<P><U>1.10: Method Declarations</U>
+<P>
+<P>	Next, all static and non-static methods should be declared (and where necessary, implemented).  Declarations should be indented by three spaces, and should be proceeded with a full JavaDoc comment header, with references to all parameters, return information, and throwables.  As with constructors, the block opening character ('{') should be on the same line as the method declaration.
+<P>
+<P>	If multiple methods are present, each should be separated by a <I>minor section separator</I>, as defined in s1.8.
+<P>
+<P>	All static methods that contain an implementation should end with the following line, indented by three spaces:
+<P>
+<P><FONT  FACE="Courier">	} // end-static-method</FONT>
+<P>
+<P>
+<P>	All instance methods that contain an implementation should end with the following line, indented by three spaces:
+<P>
+<P><FONT  FACE="Courier">	} // end-method</FONT>
+<P>
+<P>
+<P><U>1.11: Major Section Separator</U>
+<P>
+<P>	Following all methods, a major section separator, as defined in s1.3 should be inserted, aligned at column 0.
+<P>
+<P>
+<P><U>1.12: End of Class Block</U>
+<P>
+<P>	All source files should end with the following line, aligned at column 0:
+<P>
+<P><FONT  FACE="Courier">	} // end-class</FONT>
+<P>
+<P>
+<P><U>1.13: Sub-minor Section Separator</U>
+<P>
+<P>	At the discretion of the developer, any exceedingly long section that would benefit from visible separation that wouldn't otherwise be separated by a <I>major</I> or <I>minor</I> separator may elect to use a <I>sub-minor section separator</I>, defined as follows:
+<P>
+	<OL>
+		<LI>A pair of forward-slash '/' characters, followed by
+		<LI>A single space, followed by
+		<LI>'.' (period) characters to column 78.
+	</OL>
+
+<P>	The alignment of the beginning of a <I>sub-minor</I> separator may either be at column 0, or at the level of indentation of the code surrounding it, at the developers discretion.
+<P>
+<P><U>1.14: Block Opening and Closing</U>
+<P>
+<P>	As should be noted, typically block opening is aligned to the end of the statement line that defines the block, while block closing characters are typically (excepting comments, or line terminators (';') as may be required by the <I>JLS</I>) the last character on their line.
+<P>
+<P>	There are, however, some exceptions to be noted.
+<P>
+<P>	If statements that define a multi-line &quot;else&quot; condition should imbed the &quot;else&quot; statement between the preceding block close character, and the proceeding block opening character, i.e.:
+<P>
+<P><FONT  FACE="Courier">		</FONT><FONT SIZE="3" FACE="Courier">if (<I>statement</I>) {</FONT>
+<P><FONT SIZE="3" FACE="Courier">			...code...</FONT>
+<P><FONT SIZE="3" FACE="Courier">		} <B>else</B> {</FONT>
+<P><FONT SIZE="3" FACE="Courier">			...code...</FONT>
+<P><FONT SIZE="3" FACE="Courier">		}</FONT>
+<P>
+<P>	Likewise, try...catch...finally statements should likewise be compacted, using:
+<P>
+<P><FONT  FACE="Courier">		</FONT><FONT SIZE="3" FACE="Courier">try {</FONT>
+<P><FONT SIZE="3" FACE="Courier">			...code...</FONT>
+<P><FONT SIZE="3" FACE="Courier">		} catch (type declaration) {</FONT>
+<P><FONT SIZE="3" FACE="Courier">			...code...</FONT>
+<P><FONT SIZE="3" FACE="Courier">		} finally {</FONT>
+<P><FONT SIZE="3" FACE="Courier">			...code...</FONT>
+<P><FONT SIZE="3" FACE="Courier">		}</FONT>
+<P><FONT SIZE="3" FACE="Courier"></FONT>
+<P>	Do...while blocks should likewise have the &quot;while&quot; statement on the same line as, and immediately following the block closure character, i.e.:
+<P>
+<P><FONT  FACE="Courier">		</FONT><FONT SIZE="3" FACE="Courier">do {</FONT>
+<P><FONT SIZE="3" FACE="Courier">			...code...</FONT>
+<P><FONT SIZE="3" FACE="Courier">		} while (statement);</FONT>
+<P><FONT SIZE="3" FACE="Courier"></FONT>
+<P><FONT SIZE="4"><B><U>Section 12-- Property File Standards</U></B></FONT>
+<P>
+<P><U>2.0:  License Headers</U>
+<P>
+<P>	All property files <U>must</U> start with one of our two standard source headers.  The header used depends on the license for the package the source file is contained within -- either GNU General Public License (GPL) or GNU Lessor General Public License (LGPL).
+<P>
+<P>	The GPL header is as follows (and may be found in the jSyncManager CVS Repository as gpl_property_file_header.txt):
+<P>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"># The jSyncManager Project -- Source File.</FONT>
+<P><FONT SIZE="2" FACE="Courier"># Copyright (c) 1998 - 2003 Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"># OSI Certified Open Source Software</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># This program is free software; you can redistribute it and/or modify it </FONT>
+<P><FONT SIZE="2" FACE="Courier"># under the terms of the GNU General Public License as published by the Free </FONT>
+<P><FONT SIZE="2" FACE="Courier"># Software Foundation; either version 2 of the License, or (at your option) </FONT>
+<P><FONT SIZE="2" FACE="Courier"># any later version.</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># This program is distributed in the hope that it will be useful, but WITHOUT</FONT>
+<P><FONT SIZE="2" FACE="Courier"># ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or </FONT>
+<P><FONT SIZE="2" FACE="Courier"># FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for </FONT>
+<P><FONT SIZE="2" FACE="Courier"># more details.</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># You should have received a copy of the GNU General Public License along </FONT>
+<P><FONT SIZE="2" FACE="Courier"># with this program; if not, write to the Free Software Foundation, Inc., </FONT>
+<P><FONT SIZE="2" FACE="Courier"># 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"># $Id$</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"></FONT>
+<P><FONT SIZE="2" FACE="Courier"></FONT>	The LGPL header is as follows (and may be found in the jSyncManager CVS Repository as lgpl_property_file_header.txt):
+<P>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"># The jSyncManager Project -- Source File.</FONT>
+<P><FONT SIZE="2" FACE="Courier"># Copyright (c) 1998 - 2003 Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"># OSI Certified Open Source Software</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># This library is free software; you can redistribute it and/or modify it</FONT>
+<P><FONT SIZE="2" FACE="Courier"># under the terms of the GNU Lesser General Public License as published </FONT>
+<P><FONT SIZE="2" FACE="Courier"># by the Free Software Foundation; either version 2.1 of the License, or </FONT>
+<P><FONT SIZE="2" FACE="Courier"># (at your option) any later version.</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># This library is distributed in the hope that it will be useful, but</FONT>
+<P><FONT SIZE="2" FACE="Courier"># WITHOUT ANY WARRANTY; without even the implied warranty of </FONT>
+<P><FONT SIZE="2" FACE="Courier"># MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU </FONT>
+<P><FONT SIZE="2" FACE="Courier"># Lesser General Public License for more details.</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># You should have received a copy of the GNU Lesser General Public </FONT>
+<P><FONT SIZE="2" FACE="Courier"># License along with this library; if not, write to the Free Software</FONT>
+<P><FONT SIZE="2" FACE="Courier"># Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA</FONT>
+<P><FONT SIZE="2" FACE="Courier">#</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"># $Id$</FONT>
+<P><FONT SIZE="2" FACE="Courier"># --------------------------------------------------------------------------</FONT>
+<P><FONT SIZE="2" FACE="Courier"></FONT>
+<P>	The correct header <I>must</I> be the first element of any property file.
+<P>
+<P>
+<P><U>2.1: Required Property File Comments</U>
+<P>
+<P>	The next element of the property file must be the following, aligned at column 0:
+<P>
+<P><FONT SIZE="3" FACE="Courier"># {Description of the property file}.</FONT>
+<P><FONT SIZE="3" FACE="Courier"># Author: {author NAME} &amp;lt;{authors e-mail address}&amp;gt;</FONT>
+<P><FONT SIZE="3" FACE="Courier"># Last modified by: $Author$ on $Date$.</FONT>
+<P><FONT SIZE="3" FACE="Courier"># Version: $Revision$</FONT>
+<P><FONT SIZE="3" FACE="Courier"></FONT>
+<P>	Information enclose above in curly braces should be filled in by the initial creator of the file.  The inherited (family) name of the author should be capitalized.  The authors e-mail address should be a valid e-mail address, preferably using their <I>@jsyncmanager.org</I> address, if available.
+<P>
+<P>
+<P><U>2.2: Required Properties</U>
+<P>
+<P>	Following the property file comment, the following properties <I>must</I> be defined:
+<P>
+<P><FONT SIZE="3" FACE="Courier">Language={Name of language}</FONT>
+<P><FONT SIZE="3" FACE="Courier">Translator={name of AUTHOR}</FONT>
+<P><FONT SIZE="3" FACE="Courier">Translator E-Mail={authors e-mail address}</FONT>
+<P><FONT SIZE="3" FACE="Courier"></FONT>
+<P>	The name of the language should be as it is <I>in</I> that language (i.e.: <I>fran</I><FONT  FACE="Courier"><I>&ccedil;</I></FONT><I>ais</I> for French), and it should match the language used by the resources in the file.  As with the preceding section, the inherited (family) name of the author should be capitalized.  A valid e-mail address should be used (with preference given to an <I>@jsyncmanager.org</I> address for the author, if available).
+<P>
+<P>
+
+
+</BODY>
+
+</HTML>
