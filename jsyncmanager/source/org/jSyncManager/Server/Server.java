@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.8 2004/08/16 03:10:40 yaztromo Exp $
+// $Id: Server.java,v 3.9 2004/09/23 02:25:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -45,8 +45,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:40 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:40 $.
+  * @version $Revision: 3.9 $
   */
 
 public class Server implements SynchronizerListener {
@@ -529,7 +529,7 @@ public class Server implements SynchronizerListener {
 
    /** Validates the specified user information.
      * The MultiPort server currently provides no user-validation security.
-     * @param userID the ID of the user to process.
+     * @param user the user information object to process.
      * @param s the synchronization engine making the request.
      * @return <b>true</b> if this user is allowed to synchronize, <b>false</b> otherwise.
      */
