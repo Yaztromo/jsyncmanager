@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.3 2002/12/17 07:55:02 yaztromo Exp $
+// $Id: JConduit.java,v 1.4 2002/12/17 08:07:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -53,7 +53,11 @@ public class JConduit extends AbstractConduit {
    protected transient JCheckBox toHex_CB = null;  // CheckBox for hex dump format
    protected transient JCheckBox clean_CB = null;  // CheckBox for cleanup database option.
    protected transient JCheckBox showDeleted_CB = null;  // CheckBox show deleted records option
-   protected transient JCheckBox showArchived_CB = null;  // CheckBox show archived records option
+   protected transient JCheckBox showArchived_CB = null; // CheckBox show archived records option
+   protected transient JCheckBox dirtyOnly_CB = null;    // CheckBox sync only dirty records option
+   protected transient JCheckBox includeSecret_CB = null;   // CheckBox include secret records
+   protected transient JCheckBox resetDirty_CB = null;      // CheckBox reset all dirty flags
+
    protected transient JList databaseList = null;  // A JList object to hold the databases for selection
 
    protected transient JPanel dumpTypePanel  = null;  // Used to hold the dump type checkboxes
@@ -109,8 +113,12 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 			conduitHandler.setStatus("Dumping "+(String)databases[x]);
          openStreams((String)databases[x]);
 
-         if (clean_CB.isSelected()) dbHandle=conduitHandler.openDatabase((String)databases[x], (byte)(DLPDatabase.READ_MODE | DLPDatabase.WRITE_MODE));
-			else dbHandle=conduitHandler.openDatabase((String)databases[x], DLPDatabase.READ_MODE);
+         byte mode=DLPDatabase.READ_MODE;
+         if (clean_CB.isSelected()) mode|=DLPDatabase.WRITE_MODE;
+         if (includeSecret_CB.isSelected()) mode|=DLPDatabase.SHOW_SECRET;
+
+			dbHandle=conduitHandler.openDatabase((String)databases[x], mode);
+         conduitHandler.openConduit();
 
 			int count=conduitHandler.getOpenDatabaseInfo(dbHandle);
          conduitHandler.postToLog("Database claims "+count+" records.");
@@ -148,6 +156,8 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
          closeStreams();
 
          if (clean_CB.isSelected()) conduitHandler.cleanupDatabase(dbHandle);
+         if (resetDirty_CB.isSelected()) conduitHandler.resetSyncFlags(dbHandle);
+
 			conduitHandler.closeDatabase(dbHandle);
 		} catch (ConduitHandlerException e) {
 			conduitHandler.postToLog("\n1> Caught exception: "+e.toString());
@@ -226,6 +236,9 @@ protected JPanel constructConfigPanel() {
    clean_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.cleanupdb"));
    showDeleted_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumpdeleted"));
    showArchived_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumparchived"));
+   dirtyOnly_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dirtyonly"));
+   includeSecret_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.incsecret"));
+   resetDirty_CB =  new JCheckBox(getConduitResourceBundle().getString("textdump.resetdirty"));
 
    dumpTypePanel  = new JPanel();
    listPanel      = new JPanel();
@@ -256,9 +269,12 @@ protected JPanel constructConfigPanel() {
    dumpTypePanel.add(toCSV_CB);
    dumpTypePanel.add(toXML_CB);
    dumpTypePanel.add(toHex_CB);
-   optionsPanel.add(clean_CB);
    optionsPanel.add(showDeleted_CB);
    optionsPanel.add(showArchived_CB);
+   optionsPanel.add(dirtyOnly_CB);
+   optionsPanel.add(includeSecret_CB);
+   optionsPanel.add(clean_CB);
+   optionsPanel.add(resetDirty_CB);
    optionsPanel.add(dirLabel);
    optionsPanel.add(dirField);
    listPanel.add(databaseList, BorderLayout.CENTER);
@@ -280,6 +296,9 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
    // Don't write the record if it has been deleted or is flagged as archived.
    if ((rawRecord.checkAttribute(DLPRecord.DELETED) && !showDeleted_CB.isSelected())
       ||(rawRecord.checkAttribute(DLPRecord.ARCHIVED) && !showArchived_CB.isSelected())) return;
+
+   // Skip this record if the user has selected to sync dirty records only, and this record isn't dirty.
+   if (dirtyOnly_CB.isSelected() && !rawRecord.checkAttribute(DLPRecord.DIRTY)) return;
 
    try {
       if (toHRF_CB.isSelected()) {
