@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractSettingsPanel.java,v 1.4 2003/04/07 22:56:37 yaztromo Exp $
+// $Id: AbstractSettingsPanel.java,v 1.5 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import java.awt.event.*;
 /** The Abstract Settings Panel.
   * This class is the abstract parent of all settings panels.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:37 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.5 $
   */
 
 public abstract class AbstractSettingsPanel extends JPanel implements ActionListener {
@@ -103,6 +103,7 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
   /** Once a plugin has been selected, show the settings for it. */
 
   public void showSelectedPluginSettings(Object pluginName) {
+    if (pluginName==null) return;
 
     this.previousSelectedPlugin = pluginName;
 
@@ -110,7 +111,7 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     JPanel fieldsPanel = settings.getFieldsJPanel();
 
     pluginSettingsPanel.removeAll();
-    pluginSettingsPanel.add(fieldsPanel);
+    pluginSettingsPanel.add(fieldsPanel, 0);
 
 
     setPluginDescription(settings.getDescription(), fieldsPanel.getPreferredSize().height, fieldsPanel.getMaximumSize().height);
@@ -149,9 +150,6 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     pluginDescription.setOpaque(false);
 
     JScrollPane scrollPane = new JScrollPane(pluginDescription);
-//    textArea.setBackground(new Color(248, 235, 195));
-//    textArea.setBackground(new Color(225, 225, 225));
-//    textArea.setBackground(Color.decode("#EEEEEE"));
     scrollPane.setBorder(null);
     scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
 
@@ -189,3 +187,4 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 public abstract void handleActionEvent(ActionEvent e);
 
 } // end-class
+

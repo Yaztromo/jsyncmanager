@@ -5,22 +5,22 @@
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
 //
-// This program is free software; you can redistribute it and/or modify it 
-// under the terms of the GNU General Public License as published by the Free 
-// Software Foundation; either version 2 of the License, or (at your option) 
+// This program is free software; you can redistribute it and/or modify it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation; either version 2 of the License, or (at your option)
 // any later version.
 //
 // This program is distributed in the hope that it will be useful, but WITHOUT
-// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
-// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
 // more details.
 //
-// You should have received a copy of the GNU General Public License along 
-// with this program; if not, write to the Free Software Foundation, Inc., 
+// You should have received a copy of the GNU General Public License along
+// with this program; if not, write to the Free Software Foundation, Inc.,
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.8 2003/04/11 03:38:56 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.9 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,218 +40,242 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 // ==========================================================================
 
 /** The Connection Panel.
-  * This class handles the Connections (Transports) panel.
-  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/11 03:38:56 $.
-  * @version $Revision: 1.8 $
-  */
+ * This class handles the Connections (Transports) panel.
+ * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+ * @version $Revision: 1.9 $
+ */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
-  private JComboBox connection;
-  private SLPTransportInterface[] transports;
-  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
-  private ResourceBundle resources=(ResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
-  private SLPTransportInterface transport = null;
-  private TransportChangedListener transListener = null;
-  private SettingsDialog parent;
-  private int index = 0;
-
+    private JComboBox connection;
+    private SLPTransportInterface[] transports;
+    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+    private ResourceBundle resources=(ResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
+    private SLPTransportInterface transport = null;
+    private TransportChangedListener transListener = null;
+    private SettingsDialog parent;
+    private int index = 0;
+    
 // ==========================================================================
-
-  public ConnectionPanel(RegistrationData preferences, SettingsDialog parent) {
-    super(preferences);
-    try {
-      populatePanel();
-      connection.setSelectedIndex(index);
-    } /* endtry */
-    catch (Exception e) {
-       e.printStackTrace(System.err);
-       System.exit(33);
-    } /* endcatch */
-    this.parent=parent;
-  }
-
-// ==========================================================================
-
-  protected Object getSelectedPlugin() {
-    return connection.getSelectedItem();
-  }
-
-// --------------------------------------------------------------------------
-
-  protected void addPluginSettings(PluginSettings settings) {
-    String name = settings.getName();
-    this.connection.addItem(name);
-    this.pluginSettingsHashMap.put(name, settings);
-    this.connection.addActionListener(this);
-  }
-
-// --------------------------------------------------------------------------
-
-  protected JPanel buildPluginSelectionPanel() {
-    JPanel panel = new JPanel();
-    int border = 10;
-    double[][] sizes = {
-      {border, TableLayout.PREFERRED, border, TableLayout.FILL, TableLayout.PREFERRED, 5, TableLayout.PREFERRED, border}, // columns
-      {border, TableLayout.PREFERRED, border} // rows
-      };
-    TableLayout table = new TableLayout(sizes);
-    panel.setLayout(table);
-
-    connection = new JComboBox();
-    connection.setOpaque(false);
-    connection.setBorder(BorderFactory.createLineBorder(Color.orange));
-
-    // Future extension
-    JButton install = new JButton(rb.getString("install"));
-    JButton remove = new JButton(rb.getString("remove"));
-    install.setVisible(false);
-    remove.setVisible(false);
-
-    panel.add(connection, "1, 1");
-    panel.add(install, "4, 1");
-    panel.add(remove, "6, 1");
-
-    panel.setBackground(Color.white);
-    return panel;
-  }
-
-// --------------------------------------------------------------------------
-
-protected void populatePanel() throws Exception {
-   // Query the transport list from the properties file
-   StringBuffer sb=new StringBuffer();
-  	String s = Synchronizer.getHomeDirectory();
-	String s1 = System.getProperty("file.separator");
-   SLPTransportInterface savedTransport=preferences.getTransport();
-
-   sb.append(s);
-	if(!s.endsWith(s1)) {
-		sb.append(s1);
-	} 
-
-   sb.append("jsyncman_transports.properties");
-   File transFile=new File(sb.toString());
-   if (!transFile.exists()) {
-      // Transports file doesn't exist.  Create a basic one.
-      FileWriter fw=new FileWriter(transFile);
-      PrintWriter pw=new PrintWriter(fw);
-      pw.println("# jSyncManager Transport Properties File\n");
-      pw.println("jsyncman.transport.0=CommAPITransport\n");
-      pw.println("jsyncman.transport.1=ModemTransport\n");
-      pw.println("jsyncman.transport.2=JUSBTransport\n");
-      pw.flush();fw.flush();
-      pw.close();fw.close();
-   } /* endif */
-
-   FileInputStream fis;
-   try {
-      fis=new FileInputStream(transFile);
-   } /* endtry */
-   catch (FileNotFoundException e) {
-      // Properties file not found!
-       JOptionPane.showMessageDialog(null, resources.getString("comselect.transpropfoferr"),
-         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
-       throw new Exception("File \"jsyncman_transports.properties\" not found!");
-   } /* endcatch */
-
-   Properties props=new Properties();
-   props.load(fis);
-
-   int i=0;
-   Vector values=new Vector();
-   String last=null;
-
-   do {
-      last=props.getProperty("jsyncman.transport."+i);
-      if (last==null) break;
-      values.addElement(last);
-      i++;
-   } while (true); /* enddo */
-
-   if (i==0) {
-       JOptionPane.showMessageDialog(null, resources.getString("comselect.notransports"),
-         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
-       throw new Exception("File \"jsyncman_transports.properties\" contains no transports!");
-   } /* endif */
-
-   // Load the transports
-   Vector v1=new Vector();
-   Class c;
-   for (int j=0;j<i;j++) {
-      try {
-         c=Class.forName("org.jSyncManager.Transport."+values.elementAt(j));
-         if (savedTransport!=null && savedTransport.getClass().equals(c)) {
-            v1.addElement(savedTransport);
-         } else {
-            v1.addElement(c.newInstance());
-         } /* endif */
-
-      } /* endtry */
-      catch (Throwable t) {
-         // Argh.  The user has a transport in their properties file that doesn't actually exist.
-         // We won't do anything here.  If it doesn't exist, it won't get added to the Vector.
-         System.err.println(t.toString());
-      } /* endcatch */
-   } /* endfor */
-
-   if (v1.size()==0) {
-      // We didn't find any Transports...
-       JOptionPane.showMessageDialog(null, resources.getString("comselect.notransportsfound"),
-         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
-       throw new Exception("Couldn't find any of the transports listed in file \"jsyncman_transports.properties\"!");
-   } /* endif */
-
-   PluginSettings ps = null;
-
-   transports=new SLPTransportInterface[v1.size()];
-
-   for (i=0;i<v1.size();i++) {
-      transports[i]=(SLPTransportInterface)v1.elementAt(i);
-      if (transports[i]==savedTransport) index=i;
-      ps=new PluginSettings();
-      ps.setName(transports[i].getTransportName());
-      ps.setDescription(transports[i].getTransportDescription());
-      ps.setFieldsJPanel(transports[i].getConfigPanel());
-      ps.setAssociation(transports[i]);
-      addPluginSettings(ps);      
-   } /* endfor */
-
-   transport=savedTransport;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-void setTransportListener(TransportChangedListener listener) {
-   transListener=listener;
-   if (transport!=null && listener!=null) transListener.changeTransport(transport);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-private SLPTransportInterface getSelectedTransport() {
-   return transports[connection.getSelectedIndex()];
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public void handleActionEvent(ActionEvent ae) {
-   if (parent!=null && ae.getSource()==parent.ok) {
-      if (transport!=getSelectedTransport()) {
-         transport=getSelectedTransport();
-         try {
-            transport.initialize();
-         } /* endtry */
-         catch (Exception e) {
-            System.err.println(e.toString());
+    
+    public ConnectionPanel(RegistrationData preferences, SettingsDialog parent) {
+        super(preferences);
+        try {
+            populatePanel();
+            connection.setSelectedIndex(index);
+        } /* endtry */
+        catch (Exception e) {
             e.printStackTrace(System.err);
-         } /* endcatch */
-         preferences.setTransport(transport);
-         transListener.changeTransport(transport);
-      } /* endif */
-   } /* endif */
-} // end-method
-
+            System.exit(33);
+        } /* endcatch */
+        this.parent=parent;
+    }
+    
 // ==========================================================================
+    
+    protected Object getSelectedPlugin() {
+        return connection.getSelectedItem();
+    }
+    
+// --------------------------------------------------------------------------
+    
+    protected void addPluginSettings(PluginSettings settings) {
+        String name = settings.getName();
+        this.connection.addItem(name);
+        this.pluginSettingsHashMap.put(name, settings);
+        this.connection.addActionListener(this);
+    }
+    
+// --------------------------------------------------------------------------
+    
+    protected JPanel buildPluginSelectionPanel() {
+        java.awt.GridBagConstraints gridBagConstraints;
+        JPanel panel = new JPanel();
+//        int border = 10;
+//        double[][] sizes = {
+//            {border, TableLayout.PREFERRED, border, TableLayout.FILL, TableLayout.PREFERRED, 5, TableLayout.PREFERRED, border}, // columns
+//            {border, TableLayout.PREFERRED, border} // rows
+//        };
+//        TableLayout table = new TableLayout(sizes);
+//        panel.setLayout(table);
+        panel.setLayout(new GridBagLayout());
+        
+        connection = new JComboBox();
+        connection.setOpaque(false);
+        connection.setBorder(BorderFactory.createLineBorder(Color.orange));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        panel.add(connection, gridBagConstraints);
+        
+        // Future extension
+        JButton install = new JButton(rb.getString("install"));
+        install.setVisible(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        panel.add(install, gridBagConstraints);
 
+        JButton remove = new JButton(rb.getString("remove"));
+        remove.setVisible(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        panel.add(remove, gridBagConstraints);
+        
+//        panel.add(connection, "1, 1");
+//        panel.add(install, "4, 1");
+//        panel.add(remove, "6, 1");
+        
+        panel.setBackground(Color.white);
+        return panel;
+    }
+    
+// --------------------------------------------------------------------------
+    
+    protected void populatePanel() throws Exception {
+        // Query the transport list from the properties file
+        StringBuffer sb=new StringBuffer();
+        String s = Synchronizer.getHomeDirectory();
+        String s1 = System.getProperty("file.separator");
+        SLPTransportInterface savedTransport=preferences.getTransport();
+        
+        sb.append(s);
+        if(!s.endsWith(s1)) {
+            sb.append(s1);
+        }
+        
+        sb.append("jsyncman_transports.properties");
+        File transFile=new File(sb.toString());
+        if (!transFile.exists()) {
+            // Transports file doesn't exist.  Create a basic one.
+            FileWriter fw=new FileWriter(transFile);
+            PrintWriter pw=new PrintWriter(fw);
+            pw.println("# jSyncManager Transport Properties File\n");
+            pw.println("jsyncman.transport.0=CommAPITransport\n");
+            pw.println("jsyncman.transport.1=ModemTransport\n");
+            pw.println("jsyncman.transport.2=JUSBTransport\n");
+            pw.flush();fw.flush();
+            pw.close();fw.close();
+        } /* endif */
+        
+        FileInputStream fis;
+        try {
+            fis=new FileInputStream(transFile);
+        } /* endtry */
+        catch (FileNotFoundException e) {
+            // Properties file not found!
+            JOptionPane.showMessageDialog(null, resources.getString("comselect.transpropfoferr"),
+            resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+            throw new Exception("File \"jsyncman_transports.properties\" not found!");
+        } /* endcatch */
+        
+        Properties props=new Properties();
+        props.load(fis);
+        
+        int i=0;
+        Vector values=new Vector();
+        String last=null;
+        
+        do {
+            last=props.getProperty("jsyncman.transport."+i);
+            if (last==null) break;
+            values.addElement(last);
+            i++;
+        } while (true); /* enddo */
+        
+        if (i==0) {
+            JOptionPane.showMessageDialog(null, resources.getString("comselect.notransports"),
+            resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+            throw new Exception("File \"jsyncman_transports.properties\" contains no transports!");
+        } /* endif */
+        
+        // Load the transports
+        Vector v1=new Vector();
+        Class c;
+        for (int j=0;j<i;j++) {
+            try {
+                c=Class.forName("org.jSyncManager.Transport."+values.elementAt(j));
+                if (savedTransport!=null && savedTransport.getClass().equals(c)) {
+                    v1.addElement(savedTransport);
+                } else {
+                    v1.addElement(c.newInstance());
+                } /* endif */
+                
+            } /* endtry */
+            catch (Throwable t) {
+                // Argh.  The user has a transport in their properties file that doesn't actually exist.
+                // We won't do anything here.  If it doesn't exist, it won't get added to the Vector.
+                System.err.println(t.toString());
+            } /* endcatch */
+        } /* endfor */
+        
+        if (v1.size()==0) {
+            // We didn't find any Transports...
+            JOptionPane.showMessageDialog(null, resources.getString("comselect.notransportsfound"),
+            resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+            throw new Exception("Couldn't find any of the transports listed in file \"jsyncman_transports.properties\"!");
+        } /* endif */
+        
+        PluginSettings ps = null;
+        
+        transports=new SLPTransportInterface[v1.size()];
+        
+        for (i=0;i<v1.size();i++) {
+            transports[i]=(SLPTransportInterface)v1.elementAt(i);
+            if (transports[i]==savedTransport) index=i;
+            ps=new PluginSettings();
+            ps.setName(transports[i].getTransportName());
+            ps.setDescription(transports[i].getTransportDescription());
+            ps.setFieldsJPanel(transports[i].getConfigPanel());
+            ps.setAssociation(transports[i]);
+            addPluginSettings(ps);
+        } /* endfor */
+        
+        transport=savedTransport;
+    } // end-method
+    
+// --------------------------------------------------------------------------
+    
+    void setTransportListener(TransportChangedListener listener) {
+        transListener=listener;
+        if (transport!=null && listener!=null) transListener.changeTransport(transport);
+    } // end-method
+    
+// --------------------------------------------------------------------------
+    
+    private SLPTransportInterface getSelectedTransport() {
+        return transports[connection.getSelectedIndex()];
+    } // end-method
+    
+// --------------------------------------------------------------------------
+    
+    public void handleActionEvent(ActionEvent ae) {
+        if (parent!=null && ae.getSource()==parent.getOk()) {
+            if (transport!=getSelectedTransport()) {
+                transport=getSelectedTransport();
+                try {
+                    transport.initialize();
+                } /* endtry */
+                catch (Exception e) {
+                    System.err.println(e.toString());
+                    e.printStackTrace(System.err);
+                } /* endcatch */
+                preferences.setTransport(transport);
+                transListener.changeTransport(transport);
+            } /* endif */
+        } /* endif */
+    } // end-method
+    
+// ==========================================================================
+    
 } // end-class
