@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP_Packet.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: PADP_Packet.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** PADP_Packet class.
   * This class provides the class representation of a PADP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.3 $
   */
 
 public class PADP_Packet implements Serializable {
@@ -67,14 +67,14 @@ public class PADP_Packet implements Serializable {
      * PADP breaks large packets into smaller fragments (of at most 1KB in size).
      * This flag is used to denote that the received packet is the first in a series.
      */
-   public static final byte FIRST_FRAGMENT = -128;
+   public static final byte FIRST_FRAGMENT = (byte)0x80;
 
    /** This flag identifies this packet as being the last fragment in a series.
      * Note that it is required for a packet that can fit within 
      * a single fragment to sport both the first and last fragment flags.
      * @see PADP_Packet#FIRST_FRAGMENT
      */
-   public static final byte LAST_FRAGMENT = 64;
+   public static final byte LAST_FRAGMENT = (byte)0x40;
 
    /** This flag denotes an error condition on the handheld signifying that it is out of memory.
      * It is forseeable that on a handheld where nearly all of the available memory is used
@@ -82,7 +82,7 @@ public class PADP_Packet implements Serializable {
      * an out of memory error occurs.  Note that this flag isn't intended be set for packets 
      * going <u>to</u> the handheld.
      */
-   public static final byte OUT_OF_MEMORY = 32;
+   public static final byte OUT_OF_MEMORY = (byte)0x20;
 
    /** A field to hold the packet type for this packet.                    */
    public byte packetType;
@@ -167,7 +167,7 @@ static PADP_Packet bytes2Packet(byte pkt[]) {
    padp_packet.packetType = pkt[i++];
    padp_packet.flags = pkt[i++];
    padp_packet.packetSize = UnsignedByte.unsignedBytes2Char(pkt[i++], pkt[i++]);
-   if(pkt.length - 4 == 0) return padp_packet;
+   if(pkt.length == 4) return padp_packet;
    byte data[] = new byte[pkt.length - 4];
    System.arraycopy(pkt, 4, data, 0, pkt.length-4);
 
@@ -192,6 +192,56 @@ byte[] packet2Bytes() {
 
    if(data != null) System.arraycopy(data, 0, pktdata, 4, data.length);
    return pktdata;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Tests wether ot not this packet has the specified flag set.
+  * @param flag the flag to be tested.
+  * @return <B>true</B> if this packet has the specified flag, <B>false</B> otherwise.
+  */
+boolean hasFlag(byte flag) {
+   return ((flags & flag) == flag);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts this packet to a human-readable segment of text.
+  * @return a String representation of this packet, suitable for use as a trace/debug aid.
+  */
+public String toString() {
+	StringBuffer stringbuffer = new StringBuffer("");
+	stringbuffer.append("PADP Packet - Begin: ---------------------------\n");
+	stringbuffer.append("  Transaction ID:     "+UnsignedByte.intValue(transactionID));
+	stringbuffer.append("\n  Destination Socket: "+destinationSocket);
+	stringbuffer.append("\n  Source Socket:      "+sourceSocket);
+
+	stringbuffer.append("\n  Flags:               ("+UnsignedByte.intValue(flags)+") ");   
+   if (hasFlag(FIRST_FRAGMENT)) stringbuffer.append("FIRST_FRAGMENT ");
+   if (hasFlag(LAST_FRAGMENT)) stringbuffer.append("LAST_FRAGMENT ");
+   if (hasFlag(OUT_OF_MEMORY)) stringbuffer.append("OUT_OF_MEMORY ");   
+   
+	stringbuffer.append("\n  Packet Type:        ");
+	switch (packetType) {
+		case DATA:     stringbuffer.append("Data Packet");
+							break;
+		case ACK:      stringbuffer.append("Acknowledgement Packet");
+							break;
+		case NACK:     stringbuffer.append("Negative Acknowledgement Packet (deprecated!)");
+							break;
+		case TICKLE:	stringbuffer.append("Tickle Packet");
+							break;
+		case ABORT:    stringbuffer.append("Abort Packet");
+							break;
+		default:			stringbuffer.append("Error -- unknown packet type "+packetType);
+	} // end-switch
+	stringbuffer.append("\n  Body Size:          "+(int)packetSize);
+
+   stringbuffer.append(UnsignedByte.toString(data, data.length));
+
+	stringbuffer.append("\n");
+	stringbuffer.append("PADP Packet - End:   ---------------------------\n\n");
+	return stringbuffer.toString();
 } // end-method
 
 // ==========================================================================

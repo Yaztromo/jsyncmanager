@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.5 2004/08/16 03:10:30 yaztromo Exp $
+// $Id: PADP.java,v 3.6 2004/09/28 20:36:57 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:30 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/28 20:36:57 $.
+  * @version $Revision: 3.6 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default queue length.                                           */
@@ -270,7 +270,7 @@ protected void handleData(PADP_Packet pkt) {
    interPktTimer.start();
    sendAck(pkt);
 
-   if((pkt.flags & PADP_Packet.FIRST_FRAGMENT) == PADP_Packet.FIRST_FRAGMENT) {
+   if(pkt.hasFlag(PADP_Packet.FIRST_FRAGMENT)) {
       if(inputQueue.getSize() == 0) {
          if(debugMode) out.println("[PADP] - Adding fragment to start of input queue...");
          inputQueue.addFragment(pkt);
@@ -293,10 +293,9 @@ protected void handleData(PADP_Packet pkt) {
       }
    }
 
-   if((pkt.flags & PADP_Packet.LAST_FRAGMENT) == PADP_Packet.LAST_FRAGMENT) {
+   if (pkt.hasFlag(PADP_Packet.LAST_FRAGMENT)) {
       try {
          if(debugMode) out.println("[PADP] - Rebuilding packet from " + inputQueue.getSize() + " fragments...");
-         //readyPackets[incReadyQueueEnd()] = inputQueue.rebuildPacket();
          readyPackets.addElement(inputQueue.rebuildPacket());
          inputQueue = new PADPFragmentSet();
          synchronized(this) {
@@ -474,16 +473,15 @@ public void run() {
          return;
       }
 
-      if(debugMode) out.println("[PADP] < Incoming Packet received from SLP with Transaction ID " + UnsignedByte.intValue(data.transactionID) + ":");
       connectState=STATE_CONNECTED;
       
       if(data.transactionID != transID) {
          if(debugMode) out.println("[PADP] < Received packet with transaction ID " + UnsignedByte.intValue(data.transactionID) + " while waiting for packet with transaction ID " + UnsignedByte.intValue(transID) + ".  Discarding packet...");
       } else {
+         if(debugMode) out.println("[PADP] < Received packet.");
          PADP_Packet pkt = parsePADPacket(data);
-         if(debugMode) out.println("[PADP] - Received packet contains " + data.data.length + " bytes of data.");
-         if(debugMode) out.println("[PADP] - Received packet size value: " + (int)pkt.packetSize + " bytes of data.");
-         more = !(((pkt.flags & PADP_Packet.LAST_FRAGMENT) == PADP_Packet.LAST_FRAGMENT) | (pkt.packetType == PADP_Packet.ACK));
+         if (debugMode) out.println(pkt.toString());
+         more = !(pkt.hasFlag(PADP_Packet.LAST_FRAGMENT) | (pkt.packetType == PADP_Packet.ACK));
          if(debugMode) out.println("[PADP] - Setting more to " + more + ".");
          processPacket(pkt);
       }
@@ -539,8 +537,8 @@ protected void sendAck(PADP_Packet pkt) {
   */
 protected void sendPacket(PADP_Packet pkt) throws NotConnectedException {
    if(pkt == null) return;
-   if(debugMode) out.println("[PADP] > Sending packet with transaction ID: " + (pkt.transactionID < 0 ? pkt.transactionID + 256 : pkt.transactionID));
-
+   if(debugMode) out.println("[PADP] > Sending packet...");
+   if(debugMode) out.println(pkt.toString());
    
    lastFragSent = pkt;
 
