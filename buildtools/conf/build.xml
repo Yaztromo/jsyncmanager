@@ -58,7 +58,7 @@
 		<javac	destdir="${build.classes.dir}" debug="${javac.debug}" 
 					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
 					includes="**/*.java" classpath="${compile.classpath}">
-			<exclude name="**/CDKJBridge.java"/>
+			<exclude name="**/CDKJBridge/*.java"/>
 			<exclude name="**/JSerialTransport.java"/>
 			<src path="${src.dir}"/>
 		</javac>
