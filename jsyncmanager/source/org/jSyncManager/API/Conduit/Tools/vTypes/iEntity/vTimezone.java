@@ -20,7 +20,7 @@
 //Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 //--------------------------------------------------------------------------
-//$Id: vTimezone.java,v 1.2 2004/10/13 03:16:41 yaztromo Exp $
+//$Id: vTimezone.java,v 1.3 2004/10/13 05:46:38 dingodave Exp $
 //--------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:16:41 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 05:46:38 $.
+ * @version $Revision: 1.3 $
  */
 public class vTimezone extends vObject {
 
@@ -71,8 +71,8 @@ public class vTimezone extends vObject {
       importRecord(rec);
    } //end-constructor
 
-// ==========================================================================
-    
+// --------------------------------------------------------------------------
+
    /** checkMandatory() checks for mandatory elements, mutually exclusive elements,
     *  or mutually mandatory elements. 
     */
@@ -84,12 +84,6 @@ public class vTimezone extends vObject {
       if (getProperties().getProperties("DTSTART") == null) {
          throw(new vParseException("DTSTART not found (Mandatory Property)", 0));
       }
-      if (getProperties().getProperty("TZOFFSETTO") == null) {
-         throw(new vParseException("TZOFFSETTO not found (Mandatory Property)", 0));
-      }
-      if (getProperties().getProperty("TZOFFSETFROM") == null) {
-         throw(new vParseException("TZOFFSETFROM not found (Mandatory Property)", 0));
-      }
       if (getProperties().getProperties("LAST-MODIFIED").size() > 1) {
          throw(new vParseException("LAST-MODIFIED is a mandatory singular entry", 0));
       }
@@ -98,10 +92,6 @@ public class vTimezone extends vObject {
       }
    }
 
-   public void importRecord(org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord rec) {
-      // TODO
-   }
-   
 // ==========================================================================
     
    public static void main(String args[]) {
