@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.2 2004/07/27 15:35:07 dingodave Exp $
+// $Id: vObject.java,v 1.3 2004/08/07 05:59:25 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  * 
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/27 15:35:07 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 05:59:25 $.
+ * @version $Revision: 1.3 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */   
@@ -67,6 +67,8 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    protected PropertyList properties = null;
    
    private int lineno = -1;
+   
+   private String group = null;
    
 // ==========================================================================
     
@@ -149,9 +151,11 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          Object paramobjs[] = {file, new Integer(lineno)};
 
          String tmpname = parseName(file.getLine(lineno));
-         tmpstr = this.resources.get(tmpname.toUpperCase(), "VOBJECT." + tmpname.toUpperCase());
-         if (tmpstr != null) {
-            obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
+         if (tmpname != null) {
+            tmpstr = this.resources.get(tmpname.toUpperCase(), "VOBJECT." + tmpname.toUpperCase());
+            if (tmpstr != null) {
+               obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
+            }
          }
       }
       catch (java.lang.ClassNotFoundException exc) {
@@ -176,28 +180,39 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
 
 // --------------------------------------------------------------------------
 
-   protected String parseName(String line) throws java.text.ParseException {
+   protected String parseName(String tmpline) throws java.text.ParseException {
       String tmpname = null;
-      if (line.indexOf(":") != -1) {
-          if (line.indexOf(";") > 0) {
-              /** Not doing grouping at this time */
-              if (line.indexOf(".") >= 0 && line.indexOf(".") < line.indexOf(":") && line.indexOf(".") < line.indexOf(";")) {
-                 line = line.substring(line.indexOf(".") + 1);
-              }
+      String line = tmpline;
+      
+      if (line.length() <= 0) {
+         tmpname = null;
+      }
+      else {
+         if ((line.indexOf(".") >= 0 && line.indexOf(".") < line.indexOf(";")) && line.indexOf(".") < line.indexOf(":")) {
+            setGroup(line.substring(0, line.indexOf(".")));
+            line = line.substring(line.indexOf(".") + 1);
+         }
+         if (line.indexOf(":") != -1) {
+             if (line.indexOf(";") > 0) {
+                 /** Not doing grouping at this time */
+                 if (line.indexOf(".") >= 0 && line.indexOf(".") < line.indexOf(":") && line.indexOf(".") < line.indexOf(";")) {
+                    line = line.substring(line.indexOf(".") + 1);
+                 }
 
-              if (line.indexOf(";") >= 0 && line.indexOf(";") < line.indexOf(":")) {
-                 tmpname = line.substring(0, line.indexOf(";"));
+                 if (line.indexOf(";") >= 0 && line.indexOf(";") < line.indexOf(":")) {
+                    tmpname = line.substring(0, line.indexOf(";"));
+                 }
+                 else {
+                    tmpname = line.substring(0, line.indexOf(":"));
+                 }
               }
               else {
                  tmpname = line.substring(0, line.indexOf(":"));
               }
-           }
-           else {
-              tmpname = line.substring(0, line.indexOf(":"));
-           }
-      }
-      else {
-         throw new java.text.ParseException("Error parsing line: Invalid format\n(" + line + ")", 0);
+         }
+         else {
+            throw new java.text.ParseException("Error parsing line: Invalid format\n(" + line + ")", 0);
+         }
       }
  
       return tmpname;
@@ -335,7 +350,16 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          }
          else if (tmpobj instanceof vObject) {
             vObject tmpvec = (vObject)tmpobj;
-            tmpstr += getResources().get("NAME." + tmpvec.getName().toUpperCase()) + CRLF;
+            if (getResources().get("NAME." + tmpvec.getName().toUpperCase()) == null) {
+               tmpstr += tmpvec.getName();
+            }
+            else {
+               tmpstr += getResources().get("NAME." + tmpvec.getName().toUpperCase());
+            }
+            if (getGroup() != null) {
+               tmpstr += " (Group: " + getGroup() + ")";
+            }
+            tmpstr += CRLF;
             for (int i = 0; i < tmpvec.getProperties().size(); i++) {
                tmpstr += ((vObject)tmpvec.getProperties().elementAt(i)).toString();
             }
@@ -473,7 +497,25 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
     */
    protected void setLineno(int lineno) {
       this.lineno = lineno;
-   } // end-method
+   }
+   
+   /**
+    * Getter for property group.
+    * @return Value of property group.
+    */
+   public java.lang.String getGroup() {
+      return group;
+   }
+   
+   /**
+    * Setter for property group.
+    * @param group New value of property group.
+    */
+   public void setGroup(java.lang.String group) {
+      this.group = group;
+   }
+   
+ // end-method
 
 // ==========================================================================
     

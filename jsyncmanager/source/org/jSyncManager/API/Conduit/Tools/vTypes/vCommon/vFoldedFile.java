@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCard.java,v 1.7 2004/07/06 17:53:35 dingodave Exp $
+// $Id: vFoldedFile.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -77,15 +77,16 @@ public class vFoldedFile extends java.util.LinkedList {
       
       for (int i = 0; i < size(); i++) {
          line = (String)get(i);
-         if (line.charAt(line.length()-2) == 0x0D && line.charAt(line.length() - 1) == 0x0A) {
+         if (line.endsWith(System.getProperty("line.separator")) || (line.charAt(line.length()-2) == 0x0D && line.charAt(line.length() - 1) == 0x0A)) {
             if ((i+1) < size()) {
                nextline = (String)get(i+1);
             }
             else {
+               this.set(i, line.trim());
                break;
             }
             while (nextline.charAt(0) == 0x20 || nextline.charAt(0) == 0x09) {
-               line = line.trim() + nextline.substring(1);
+               line = line.trim() + nextline.trim();
                this.remove(i+1);
                if ((i+1) < size()) {
                   nextline = (String)get(i+1);
@@ -110,7 +111,7 @@ public class vFoldedFile extends java.util.LinkedList {
       int tmpint = reader.read();
       while (tmpint != -1) {
          ch2 = (char)tmpint;
-         if (ch == 0x0D && ch2 == 0x0A) {
+         if ((ch == 0x0D && ch2 == 0x0A)) {
                 if (tmpstr == null) {
                    tmpstr = new String();
                 }
@@ -119,13 +120,20 @@ public class vFoldedFile extends java.util.LinkedList {
                 break;
          }
          else {
-            if (tmpstr == null) {
-               tmpstr = new String();
-            }
-            if (ch != '\0') {
+            if (ch2 == System.getProperty("line.separator").charAt(0)) {
                tmpstr += ch;
+               tmpstr += ch2;
+               break;
             }
-            ch = ch2;
+            else {
+               if (tmpstr == null) {
+                  tmpstr = new String();
+               }
+               if (ch != '\0') {
+                  tmpstr += ch;
+               }
+               ch = ch2;
+            }
          }
          tmpint = reader.read();
       }

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObjectSet.java,v 1.2 2004/07/27 15:35:07 dingodave Exp $
+// $Id: vObjectSet.java,v 1.3 2004/08/07 05:59:25 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -99,6 +99,7 @@ public class vObjectSet extends LinkedList {
          tmpstr = resources.get(tmpname, "VOBJECT." + tmpname.toUpperCase());
          if (tmpstr != null) {
             obj = (vObject)Class.forName(tmpstr).getConstructor(params).newInstance(paramobjs);
+//            System.out.println(obj.format());
          }
       }
       catch (java.lang.ClassNotFoundException exc) {

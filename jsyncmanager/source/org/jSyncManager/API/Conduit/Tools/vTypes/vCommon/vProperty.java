@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.2 2004/08/07 05:59:25 dingodave Exp $
+// $Id: vProperty.java,v 1.3 2004/08/07 17:12:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -37,8 +37,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 05:59:25 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/07 17:12:21 $.
+ * @version $Revision: 1.3 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -162,7 +162,15 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
       String tmpstr = new String();
       boolean params = false;
 
-      tmpstr += getResources().get("NAME." + getName());
+      if (getResources().get("NAME." + getName().toUpperCase()) == null) {
+         tmpstr += getName();
+      }
+      else {
+         tmpstr += getResources().get("NAME." + getName().toUpperCase());
+      }
+      if (getGroup() != null) {
+         tmpstr += " (Group: " + getGroup() + ")";
+      }
       java.util.Iterator iter = getParams().entrySet().iterator();
       if (iter.hasNext()) {
          tmpstr += "(";
