@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: PADP.java,v 3.2 2003/10/30 00:11:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/30 00:11:10 $.
+  * @version $Revision: 3.2 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
@@ -235,8 +235,8 @@ protected void handleACK(PADP_Packet pkt) {
       retries = 0;
       lastFragSent = null;
 
-      if((pkt.flags & 0x20) == 32) {
-         if(debugMode) out.println("[PADP] - PalmPilot out of memory error!  Disconnecting...");
+      if((pkt.flags & PADP_Packet.OUT_OF_MEMORY) == PADP_Packet.OUT_OF_MEMORY) {
+         if(debugMode) out.println("[PADP] - Handheld out of memory error!  Disconnecting...");
          disconnect();
       }
    }
@@ -273,7 +273,7 @@ protected void handleData(PADP_Packet pkt) {
    interPktTimer.start();
    sendAck(pkt);
 
-   if((pkt.flags & 0xffffff80) == -128) {
+   if((pkt.flags & PADP_Packet.FIRST_FRAGMENT) == PADP_Packet.FIRST_FRAGMENT) {
       if(inputQueue.getSize() == 0) {
          if(debugMode) out.println("[PADP] - Adding fragment to start of input queue...");
          inputQueue.addFragment(pkt);
@@ -296,7 +296,7 @@ protected void handleData(PADP_Packet pkt) {
       }
    }
 
-   if((pkt.flags & 0x40) == 64) {
+   if((pkt.flags & PADP_Packet.LAST_FRAGMENT) == PADP_Packet.LAST_FRAGMENT) {
       try {
          if(debugMode) out.println("[PADP] - Rebuilding packet from " + inputQueue.getSize() + " fragments...");
          //readyPackets[incReadyQueueEnd()] = inputQueue.rebuildPacket();
@@ -486,7 +486,7 @@ public void run() {
          PADP_Packet pkt = parsePADPacket(data);
          if(debugMode) out.println("[PADP] - Received packet contains " + data.data.length + " bytes of data.");
          if(debugMode) out.println("[PADP] - Received packet size value: " + (int)pkt.packetSize + " bytes of data.");
-         more = !(((pkt.flags & 0x40) == 64) | (pkt.packetType == 2));
+         more = !(((pkt.flags & PADP_Packet.LAST_FRAGMENT) == PADP_Packet.LAST_FRAGMENT) | (pkt.packetType == PADP_Packet.ACK));
          if(debugMode) out.println("[PADP] - Setting more to " + more + ".");
          processPacket(pkt);
       }
@@ -516,9 +516,9 @@ protected synchronized void selfDisconnect() {
   * @param pkt the packet that we wish to acknowledge.
   */
 protected void sendAck(PADP_Packet pkt) {
-   if(debugMode) out.println("[PADP] > Sending ACKnowledgement...");
+   if(debugMode) out.println("[PADP] > Sending ACKnowledgement with TID#"+(pkt.transactionID < 0 ? pkt.transactionID + 256 : pkt.transactionID)+"...");
    PADP_Packet pkt1 = new PADP_Packet();
-   pkt1.packetType = 2;
+   pkt1.packetType = PADP_Packet.ACK;
    pkt1.flags = pkt.flags;
    pkt1.packetSize = pkt.packetSize;
    pkt1.sourceSocket = pkt.destinationSocket;
@@ -543,6 +543,8 @@ protected void sendAck(PADP_Packet pkt) {
 protected void sendPacket(PADP_Packet pkt) throws NotConnectedException {
    if(pkt == null) return;
    if(debugMode) out.println("[PADP] > Sending packet with transaction ID: " + (pkt.transactionID < 0 ? pkt.transactionID + 256 : pkt.transactionID));
+
+   
    lastFragSent = pkt;
 
    try {
@@ -582,7 +584,7 @@ protected void sendPacket(PADP_Packet pkt) throws NotConnectedException {
 /** Sends a tickle packet.
   */
 protected void sendTickle() {
-   PADP_Packet pkt = new PADP_Packet((byte)4, (byte)-64, null, (byte)3, (byte)3, incTransID());
+   PADP_Packet pkt = new PADP_Packet(PADP_Packet.TICKLE, (byte)(PADP_Packet.FIRST_FRAGMENT | PADP_Packet.LAST_FRAGMENT) , null, (byte)3, (byte)3, incTransID());
    if(debugMode) out.println("[PADP] > Sending Tickle...");
    try {
       slpHandler.writePacket(pkt.packet2Bytes(), pkt.sourceSocket, pkt.destinationSocket, pkt.transactionID);
