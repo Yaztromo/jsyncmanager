@@ -118,16 +118,43 @@
 	
 	<!-- ======================================================================= -->
 	<!-- DOCUMENTATION TARGETS -->
-	<target name="javadoc" depends="init" description="Generates the JavaDoc">
+	<target name="javadoc.init">
 		<mkdir dir="${build.apidocs.dir}"/>
+		<property name="javadoc.windowtitle" value="jSyncManager API"/>
+		<property name="javadoc.doctitle" value="&lt;h1&gt;jSyncManager API Documentation&lt;/h1&gt;"/>
+		<property name="javadoc.header" value="jSyncManager"/>
+		<property name="javadoc.bottom" value="&lt;i&gt;Copyright &#169; 1999 - 2002 Brad BARCLAY and others. All Rights Reserved.&lt;/i&gt;"/>
+		<condition property="isOs2">
+			<os family="os/2"/>
+		</condition>
+	</target>
+	
+	<target name="javadoc" depends="init, javadoc.init" description="Generates the JavaDoc">
+		<antcall target="javadoc-regular"/>
+		<antcall target="javadoc-os2"/>
+	</target>
+	
+	<target name="javadoc-regular" unless="isOs2">
 		<javadoc	destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
 						author="true" version="true" access="package" use="true"
-						splitindex="true" nodeprecatedlist="true" windowtitle="jSyncManager API"
-						failonerror="true">
+						splitindex="true" nodeprecatedlist="true"
+						windowtitle="${javadoc.windowtitle}" failonerror="true">
 			<packageset dir="${src.dir}" defaultexcludes="yes"/>
-			<doctitle><![CDATA[<h1>jSyncManager API Documentation</h1>]]></doctitle>
-			<header>jSyncManager</header>
-			<bottom><![CDATA[<i>Copyright &#169; 1999 - 2002 Brad BARCLAY and others. All Rights Reserved.</i>]]></bottom>
+			<doctitle><![CDATA[${javadoc.doctitle}]]></doctitle>
+			<header>${javadoc.header}</header>
+			<bottom><![CDATA[${javadoc.bottom}]]></bottom>
+		</javadoc>
+	</target>
+
+	<target name="javadoc-os2" if="isOs2">
+		<javadoc	destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
+						author="true" version="true" access="package" use="true"
+						splitindex="true" nodeprecatedlist="true"
+						windowtitle="&quot;${javadoc.windowtitle}&quot;" failonerror="true">
+			<packageset dir="${src.dir}" defaultexcludes="yes"/>
+			<doctitle><![CDATA["${javadoc.doctitle}"]]></doctitle>
+			<header>${javadoc.header}</header>
+			<bottom><![CDATA["${javadoc.bottom}"]]></bottom>
 		</javadoc>
 	</target>
 	
