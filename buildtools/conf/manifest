@@ -1,291 +1,179 @@
-Manifest-Version: 1.0
+Manifest-Version: $Revision$
 Sealed: false
-Created-By: NetBeans IDE
-Specified-By: buildtools/conf/jSyncManager.jarContent
+Main-Class: org/jSyncManager/Client/LegacyMain
 
-Name: jSyncManager/Conduit/Installer/JConduit.class
+Name: org/jSyncManager/API/Conduit/AbstractConduit.class
+Name: org/jSyncManager/API/Conduit/AbstractInstaller.class
+Name: org/jSyncManager/API/Conduit/ConduitHandler.class
+Name: org/jSyncManager/API/Conduit/ConduitHandlerException.class
+Name: org/jSyncManager/API/Conduit/ConduitManager.class
+Name: org/jSyncManager/API/Conduit/ConduitNotFoundException.class
+Name: org/jSyncManager/API/Conduit/DatabaseNotFoundException.class
+Name: org/jSyncManager/API/Protocol/CMPDLPTransferInterface.class
+Name: org/jSyncManager/API/Protocol/CMP_DLP.class
+Name: org/jSyncManager/API/Protocol/CMP_Packet.class
+Name: org/jSyncManager/API/Protocol/DLPError.class
+Name: org/jSyncManager/API/Protocol/DLPFunctionCallException.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$Argument.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$DLPHeader.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$DLPRequestHeader.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$DLPResponseHeader.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$LongArgument.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$ShortArgument.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$SmallArgument.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet$TinyArgument.class
+Name: org/jSyncManager/API/Protocol/DLP_Packet.class
+Name: org/jSyncManager/API/Protocol/GenericPacket.class
+Name: org/jSyncManager/API/Protocol/JHotSync.class
+Name: org/jSyncManager/API/Protocol/NetCMP_DLP_Client$ReceiveThread.class
+Name: org/jSyncManager/API/Protocol/NetCMP_DLP_Client$SendThread.class
+Name: org/jSyncManager/API/Protocol/NetCMP_DLP_Client.class
+Name: org/jSyncManager/API/Protocol/NetCMP_DLP_Server.class
+Name: org/jSyncManager/API/Protocol/NotConnectedException.class
+Name: org/jSyncManager/API/Protocol/PacketTimer.class
+Name: org/jSyncManager/API/Protocol/PacketTimerInterface.class
+Name: org/jSyncManager/API/Protocol/PADP.class
+Name: org/jSyncManager/API/Protocol/PADPFragmentSet.class
+Name: org/jSyncManager/API/Protocol/PADP_Packet.class
+Name: org/jSyncManager/API/Protocol/PADP_PacketTooBigException.class
+Name: org/jSyncManager/API/Protocol/PADP_QueueOverrunException.class
+Name: org/jSyncManager/API/Protocol/SLP$InputHandler.class
+Name: org/jSyncManager/API/Protocol/SLP$OutputHandler.class
+Name: org/jSyncManager/API/Protocol/SLP.class
+Name: org/jSyncManager/API/Protocol/SLP_Packet.class
+Name: org/jSyncManager/API/Protocol/SLP_QueueOverrunException.class
+Name: org/jSyncManager/API/Protocol/USB.class
+Name: org/jSyncManager/API/Protocol/USB_Packet.class
+Name: org/jSyncManager/API/Protocol/Util/DatabaseFormatException.class
+Name: org/jSyncManager/API/Protocol/Util/DLPAppPreference.class
+Name: org/jSyncManager/API/Protocol/Util/DLPBlock.class
+Name: org/jSyncManager/API/Protocol/Util/DLPCardInfo.class
+Name: org/jSyncManager/API/Protocol/Util/DLPDatabase.class
+Name: org/jSyncManager/API/Protocol/Util/DLPDatabaseInfo.class
+Name: org/jSyncManager/API/Protocol/Util/DLPDatabaseListGroup.class
+Name: org/jSyncManager/API/Protocol/Util/DLPDatabaseSet.class
+Name: org/jSyncManager/API/Protocol/Util/DLPRecord.class
+Name: org/jSyncManager/API/Protocol/Util/DLPResource.class
+Name: org/jSyncManager/API/Protocol/Util/DLPStorageInfo.class
+Name: org/jSyncManager/API/Protocol/Util/DLPSystemInfo.class
+Name: org/jSyncManager/API/Protocol/Util/DLPUserInfo.class
+Name: org/jSyncManager/API/Protocol/Util/DLPVersion.class
+Name: org/jSyncManager/API/Protocol/Util/DLP_Date.class
+Name: org/jSyncManager/API/Protocol/Util/EncryptionNotSupportedException.class
+Name: org/jSyncManager/API/Protocol/Util/InvalidDLPDateException.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/AddressAppBlock.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/AddressRecord.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/CategoryInfo.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/DateBookAppBlock.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/DateBookRecord.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/DateBookRecordEntry.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/ExpenseAppBlock$CurrencyInfo.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/ExpenseAppBlock.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/ExpenseRecord.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/MailAppBlock.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/MailRecord.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/MemoAppBlock.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/MemoRecord.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/ToDoListAppBlock.class
+Name: org/jSyncManager/API/Protocol/Util/StdApps/ToDoListRecord.class
 
-Name: jSyncManager/Tools/StringManipulator.class
+Name: org/jSyncManager/API/Resources/Text/JSyncManAPIResources.properties
+Content-Type: text/plain
 
-Name: jSyncManager/Protocol/Util/StdApps/ExpenseRecord.class
+Name: org/jSyncManager/API/Threads/NetSynchronizer.class
+Name: org/jSyncManager/API/Threads/Synchronizer$ConduitList.class
+Name: org/jSyncManager/API/Threads/Synchronizer.class
+Name: org/jSyncManager/API/Threads/SynchronizerListener.class
+Name: org/jSyncManager/API/Tools/DatabaseExtractor.class
+Name: org/jSyncManager/API/Tools/StringManipulator.class
+Name: org/jSyncManager/API/Tools/UnsignedByte.class
+Name: org/jSyncManager/API/Transport/SerialTransportInterface.class
+Name: org/jSyncManager/API/Transport/SLPTransportInterface.class
+Name: org/jSyncManager/API/Transport/TransportException.class
+Name: org/jSyncManager/API/Transport/USBTransportInterface.class
+Name: org/jSyncManager/Client/LegacyMain.class
+Name: org/jSyncManager/Client/RegistrationData.class
+Name: org/jSyncManager/Client/GUIParts/DetailedErrorMessageDialog$1.class
+Name: org/jSyncManager/Client/GUIParts/DetailedErrorMessageDialog$2.class
+Name: org/jSyncManager/Client/GUIParts/DetailedErrorMessageDialog.class
+Name: org/jSyncManager/Client/LegacyClient/AddConduitDialog.class
+Name: org/jSyncManager/Client/LegacyClient/ComSelectDialog.class
+Name: org/jSyncManager/Client/LegacyClient/DatabaseViewer.class
+Name: org/jSyncManager/Client/LegacyClient/DBSetSelectDialog$IvjEventHandler.class
+Name: org/jSyncManager/Client/LegacyClient/DBSetSelectDialog.class
+Name: org/jSyncManager/Client/LegacyClient/DeleterConfirmDialog.class
+Name: org/jSyncManager/Client/LegacyClient/DeleterFrame.class
+Name: org/jSyncManager/Client/LegacyClient/DeleterSelectionFrame.class
+Name: org/jSyncManager/Client/LegacyClient/GetURLDialog.class
+Name: org/jSyncManager/Client/LegacyClient/ImageCanvas.class
+Name: org/jSyncManager/Client/LegacyClient/JSyncManagerFrame$LogStream.class
+Name: org/jSyncManager/Client/LegacyClient/JSyncManagerFrame.class
+Name: org/jSyncManager/Client/LegacyClient/LogFrame.class
+Name: org/jSyncManager/Client/LegacyClient/MessageDialog.class
+Name: org/jSyncManager/Client/LegacyClient/NoPortHandlerAvailableException.class
+Name: org/jSyncManager/Client/LegacyClient/RemoveConduitDialog.class
+Name: org/jSyncManager/Client/LegacyClient/RestoreDBVerifyDlg.class
+Name: org/jSyncManager/Client/LegacyClient/SecurityDialog.class
+Name: org/jSyncManager/Client/LegacyClient/SyncFrame.class
+Name: org/jSyncManager/Client/LegacyClient/SyncPanel.class
+Name: org/jSyncManager/Client/LegacyClient/SyncWindow.class
+Name: org/jSyncManager/Client/LegacyClient/UserNameEntryDialog.class
 
-Name: jSyncManager/Conduit/AbstractConduit.class
-
-Name: jSyncManager/GUIParts/DBSetSelectDialog$IvjEventHandler.class
-
-Name: jSyncManager/Protocol/Util/DLPAppPreference.class
-
-Name: jSyncManager/ConduitNotFoundException.class
-
-Name: jSyncManager/Protocol/PADP_PacketTooBigException.class
-
-Name: jSyncManager/Protocol/Util/StdApps/ToDoListRecord.class
-
-Name: jSyncManager/Protocol/Util/StdApps/MemoAppBlock.class
-
-Name: jSyncManager/Resources/Transport/CommAPITransportResources.class
-
-Name: jSyncManager/GUIParts/DeleterSelectionFrame.class
-
-Name: jSyncManager/Protocol/JHotSync.class
-
-Name: jSyncManager/GUIParts/DatabaseViewer.class
-
-Name: jSyncManager/Transport/ModemTransport.class
-
-Name: jSyncManager/Protocol/PacketTimerInterface.class
-
-Name: jSyncManager/Protocol/Util/StdApps/MemoRecord.class
-
-Name: jSyncManager/Protocol/GenericPacket.class
-
-Name: jSyncManager/Protocol/PADP_Packet.class
-
-Name: jSyncManager/GUIParts/sync-dim.gif
+Name: org/jSyncManager/Client/LegacyClient/Resources/Images/done-dim.gif
 Content-Type: image/gif
 
-Name: jSyncManager/Tools/LanguageViewer.class
-
-Name: jSyncManager/GUIParts/ComSelectDialog.class
-
-Name: jSyncManager/Protocol/Util/DLPDatabaseInfo.class
-
-Name: jSyncManager/GUIParts/SecurityDialog.class
-
-Name: jSyncManager/Protocol/SLP$OutputHandler.class
-
-Name: jSyncManager/Protocol/DLPError.class
-
-Name: jSyncManager/Resources/Conduit/InstallerConduitResources.class
-
-Name: jSyncManager/Transport/SerialTransportInterface.class
-
-Name: jSyncManager/Tools/UnsignedByte.class
-
-Name: jSyncManager/Protocol/Util/DLPSystemInfo.class
-
-Name: jSyncManager/GUIParts/AddConduitDialog.class
-
-Name: jSyncManager/Protocol/DLP_Packet$TinyArgument.class
-
-Name: jSyncManager/GUIParts/MessageDialog.class
-
-Name: jSyncManager/Protocol/DLP_Packet$DLPRequestHeader.class
-
-Name: jSyncManager/Resources/JSyncManResources.class
-
-Name: jSyncManager/GUIParts/icon1.gif
+Name: org/jSyncManager/Client/LegacyClient/Resources/Images/done.gif
 Content-Type: image/gif
 
-Name: jSyncManager/GUIParts/SyncWindow.class
-
-Name: jSyncManager/Protocol/PADPFragmentSet.class
-
-Name: jSyncManager/Transport/CommAPITransport.class
-
-Name: jSyncManager/Server$ExitThread.class
-
-Name: jSyncManager/Tools/DatabaseExtractor.class
-
-Name: jSyncManager/Protocol/Util/StdApps/ExpenseAppBlock.class
-
-Name: jSyncManager/Protocol/Util/DLPRecord.class
-
-Name: jSyncManager/Protocol/PacketTimer.class
-
-Name: jSyncManager/Protocol/Util/DLPVersion.class
-
-Name: jSyncManager/Protocol/NetCMP_DLP_Client$SendThread.class
-
-Name: jSyncManager/RegistrationData.class
-
-Name: jSyncManager/GUIParts/NoPortHandlerAvailableException.class
-
-Name: jSyncManager/Protocol/NetCMP_DLP_Client$ReceiveThread.class
-
-Name: jSyncManager/GUIParts/sync.gif
+Name: org/jSyncManager/Client/LegacyClient/Resources/Images/icon1.gif
 Content-Type: image/gif
 
-Name: jSyncManager/ConduitHandlerException.class
-
-Name: jSyncManager/GUIParts/start.gif
+Name: org/jSyncManager/Client/LegacyClient/Resources/Images/start-dim.gif
 Content-Type: image/gif
 
-Name: jSyncManager/Protocol/DLP_Packet.class
-
-Name: jSyncManager/Protocol/Util/StdApps/MailAppBlock.class
-
-Name: jSyncManager/Protocol/Util/DLPStorageInfo.class
-
-Name: jSyncManager/GUIParts/RestoreDBVerifyDlg.class
-
-Name: jSyncManager/Protocol/Util/StdApps/ToDoListAppBlock.class
-
-Name: jSyncManager/RemoteManagementListener.class
-
-Name: jSyncManager/Tools/LanguageViewerTable.class
-
-Name: jSyncManager/GUIParts/DetailedErrorMessageDialog$2.class
-
-Name: jSyncManager/Transport/SLPTransportInterface.class
-
-Name: jSyncManager/Protocol/SLP_QueueOverrunException.class
-
-Name: jSyncManager/Protocol/Util/DLPDatabaseListGroup.class
-
-Name: jSyncManager/Protocol/Util/DLPResource.class
-
-Name: jSyncManager/Protocol/Util/DLP_Date.class
-
-Name: jSyncManager/Protocol/SLP_Packet.class
-
-Name: jSyncManager/Protocol/Util/StdApps/DateBookAppBlock.class
-
-Name: jSyncManager/Client.class
-
-Name: jSyncManager/Protocol/DLP_Packet$Argument.class
-
-Name: jSyncManager/GUIParts/start-dim.gif
+Name: org/jSyncManager/Client/LegacyClient/Resources/Images/start.gif
 Content-Type: image/gif
 
-Name: jSyncManager/Resources/JSyncManResources_eo.class
-
-Name: jSyncManager/Resources/Conduit/DeleterConduitResources.class
-
-Name: jSyncManager/Protocol/Util/DLPCardInfo.class
-
-Name: jSyncManager/GUIParts/SyncFrame.class
-
-Name: jSyncManager/Server$LogPrintStream.class
-
-Name: jSyncManager/Protocol/NetCMP_DLP_Client.class
-
-Name: jSyncManager/Protocol/Util/StdApps/DateBookRecordEntry.class
-
-Name: jSyncManager/Protocol/CMP_Packet.class
-
-Name: jSyncManager/Protocol/DLP_Packet$DLPHeader.class
-
-Name: jSyncManager/Resources/JSyncManResources_pt_BR.class
-
-Name: jSyncManager/NetSyncServer.class
-
-Name: jSyncManager/GUIParts/DetailedErrorMessageDialog$1.class
-
-Name: jSyncManager/Server.class
-
-Name: jSyncManager/Protocol/Util/StdApps/AddressRecord.class
-
-Name: jSyncManager/GUIParts/DetailedErrorMessageDialog.class
-
-Name: jSyncManager/GUIParts/JSyncManagerFrame.class
-
-Name: jSyncManager/Protocol/SLP$InputHandler.class
-
-Name: jSyncManager/Protocol/Util/StdApps/MailRecord.class
-
-Name: jSyncManager/Threads/Synchronizer$ConduitList.class
-
-Name: jSyncManager/GUIParts/JSyncManagerFrame$LogStream.class
-
-Name: jSyncManager/GUIParts/SyncPanel.class
-
-Name: jSyncManager/GUIParts/DeleterFrame.class
-
-Name: jSyncManager/Transport/TransportException.class
-
-Name: jSyncManager/ConduitHandler.class
-
-Name: jSyncManager/Protocol/NetCMP_DLP_Server.class
-
-Name: jSyncManager/Protocol/Util/DLPDatabase.class
-
-Name: jSyncManager/Protocol/Util/StdApps/ExpenseAppBlock$CurrencyInfo.
- class
-
-Name: jSyncManager/Conduit/DefaultConduit.class
-
-Name: jSyncManager/Resources/Conduit/DefaultConduitResources.class
-
-Name: jSyncManager/GUIParts/DBSetSelectDialog.class
-
-Name: jSyncManager/Protocol/Util/DLPDatabaseSet.class
-
-Name: jSyncManager/Transport/USBTransport.class
-
-Name: jSyncManager/Protocol/Util/DLPBlock.class
-
-Name: jSyncManager/DatabaseNotFoundException.class
-
-Name: jSyncManager/ConduitManager.class
-
-Name: jSyncManager/Protocol/Util/DatabaseFormatException.class
-
-Name: jSyncManager/Protocol/DLP_Packet$ShortArgument.class
-
-Name: jSyncManager/Resources/Transport/USBTransportResources.class
-
-Name: jSyncManager/Threads/NetSynchronizer.class
-
-Name: jSyncManager/Protocol/DLP_Packet$LongArgument.class
-
-Name: jSyncManager/Protocol/NotConnectedException.class
-
-Name: jSyncManager/Conduit/Deleter/JConduit.class
-
-Name: jSyncManager/Protocol/DLP_Packet$SmallArgument.class
-
-Name: jSyncManager/Protocol/Util/DLPUserInfo.class
-
-Name: jSyncManager/Protocol/DLPFunctionCallException.class
-
-Name: jSyncManager/Conduit/Installer/JConduit$DatabaseFileFilter.class
-
-Name: jSyncManager/Protocol/SLP.class
-
-Name: jSyncManager/Protocol/DLP_Packet$DLPResponseHeader.class
-
-Name: jSyncManager/GUIParts/GetURLDialog.class
-
-Name: jSyncManager/Protocol/Util/EncryptionNotSupportedException.class
-
-Name: jSyncManager/Protocol/Util/StdApps/DateBookRecord.class
-
-Name: osi-certified-60x50.gif
+Name: org/jSyncManager/Client/LegacyClient/Resources/Images/sync-dim.gif
 Content-Type: image/gif
 
-Name: jSyncManager/Threads/SynchronizerListener.class
-
-Name: jSyncManager/GUIParts/LogFrame.class
-
-Name: jSyncManager/Protocol/PADP_QueueOverrunException.class
-
-Name: jSyncManager/GUIParts/DeleterConfirmDialog.class
-
-Name: jSyncManager/GUIParts/UserNameEntryDialog.class
-
-Name: jSyncManager/GUIParts/RemoveConduitDialog.class
-
-Name: jSyncManager/Tools/LanguageViewer$WindowCloseMonitor.class
-
-Name: jSyncManager/GUIParts/done-dim.gif
+Name: org/jSyncManager/Client/LegacyClient/Resources/Images/sync.gif
 Content-Type: image/gif
 
-Name: jSyncManager/Threads/Synchronizer.class
+Name: org/jSyncManager/Client/LegacyClient/Resources/Text/JSyncManLegacyClientResources.properties
+Content-Type: text/plain
 
-Name: jSyncManager/Protocol/Util/InvalidDLPDateException.class
-
-Name: jSyncManager/Protocol/PADP.class
-
-Name: jSyncManager/Protocol/Util/StdApps/AddressAppBlock.class
-
-Name: jSyncManager/GUIParts/ImageCanvas.class
-
-Name: jSyncManager/Resources/JSyncManResources_de.class
-
-Name: jSyncManager/Protocol/Util/StdApps/CategoryInfo.class
-
-Name: jSyncManager/Protocol/CMP_DLP.class
-
-Name: jSyncManager/GUIParts/done.gif
+Name: org/jSyncManager/Client/Resources/Images/osi-certified-60x50.gif
 Content-Type: image/gif
+
+Name: org/jSyncManager/Client/Resources/Text/JSyncManClientResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Conduit/DefaultConduit.class
+Name: org/jSyncManager/Conduit/Deleter/JConduit.class
+Name: org/jSyncManager/Conduit/Installer/JConduit$DatabaseFileFilter.class
+Name: org/jSyncManager/Conduit/Installer/JConduit.class
+Name: org/jSyncManager/Conduit/Resources/Text/DefaultConduitResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Conduit/Resources/Text/DeleterConduitResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Conduit/Resources/Text/InstallerConduitResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Server/NetSyncServer.class
+Name: org/jSyncManager/Server/RemoteManagementListener.class
+Name: org/jSyncManager/Server/Server$ExitThread.class
+Name: org/jSyncManager/Server/Server$LogPrintStream.class
+Name: org/jSyncManager/Server/Server.class
+Name: org/jSyncManager/Transport/CommAPITransport.class
+Name: org/jSyncManager/Transport/DebugTransport.class
+Name: org/jSyncManager/Transport/JUSBTransport.class
+Name: org/jSyncManager/Transport/ModemTransport.class
+
+Name: org/jSyncManager/Transport/Resources/Text/CommAPITransportResources.properties
+Content-Type: text/plain
+
+Name: org/jSyncManager/Transport/Resources/Text/JUSBTransportResources.properties
+Content-Type: text/plain
