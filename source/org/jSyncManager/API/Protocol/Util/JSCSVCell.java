@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.4 2003/01/26 04:36:04 dingodave Exp $
+// $Id: JSCSVCell.java,v 1.5 2003/02/03 13:15:04 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,8 +41,8 @@ import java.util.Vector;
  * &nbsp;&nbsp;the value will be the concatenation of the encoded string values
  * for all the data items.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/26 04:36:04 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/02/03 13:15:04 $.
+ * @version $Revision: 1.5 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {
@@ -131,7 +131,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
      * @param value - Value of JSCSVCell instance (encoded if binary)
      */
     public JSCSVCell(byte value) {
-        setValue(escape(value));
+        setValue(Byte.toString(value));
         setType(BYTE);
     } // end-constructor
     
@@ -142,7 +142,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
      * @param value - Value of JSCSVCell instance (encoded if binary)
      */
     public JSCSVCell(int value) {
-        setValue(escape(value));
+        setValue(Integer.toString(value));
         setType(INT);
     } // end-constructor
     
@@ -153,7 +153,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
      * @param value - Value of JSCSVCell instance (encoded if binary)
      */
     public JSCSVCell( long value) {
-        setValue(escape(value));
+        setValue(Long.toString(value));
         setType(LONG);
     } // end-constructor
     
@@ -164,7 +164,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
      * @param value - Value of JSCSVCell instance (encoded if binary)
      */
     public JSCSVCell( float value) {
-        setValue(escape(value));
+        setValue(Float.toString(value));
         setType(FLOAT);
     } // end-constructor
     
@@ -175,7 +175,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
      * @param value - Value of JSCSVCell instance (encoded if binary)
      */
     public JSCSVCell( double value) {
-        setValue(escape(value));
+        setValue(Double.toString(value));
         setType(DOUBLE);
     } // end-constructor
     
@@ -259,8 +259,9 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     public String escape(char in) {
         String out = new String();
         
-        if (in < 32 || in > 126) {
-            out += "0x" + Integer.toString(in, 16) + ";";
+        if ((in < 32 || in > 126) &&
+            !(in == 10 || in == 9 || in == 12)) {
+            out += Integer.toString(in);
         }
         else {
             out += in;
