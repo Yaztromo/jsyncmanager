@@ -19,7 +19,7 @@
 	<property name="build.apidocs.dir"		value="${build.dir}/${apidocs.dir}"/>
 	<property name="src.jar"						value="${ant.project.name}-src.jar"/>
 	<property name="doc.jar"						value="${ant.project.name}-docs.jar"/>
-	<property name="bin.jar"						value="${ant.project.name}-bin.jar"/>
+	<property name="bin.jar"						value="${ant.project.name}.jar"/>
 	<property name="dist.zip"					value="${ant.project.name}.zip"/>
 
 	<!-- ======================================================================= -->
@@ -168,7 +168,7 @@
 	<!-- AUTOBUILD TARGETS -->
 	<target name="daily.init" description="Initializes the auto-build process">
 		<tstamp>
-			<format property="datestamp" pattern="yyyy-MM-dd"/>
+			<format property="datestamp" pattern="yyyyMMdd"/>
 		</tstamp>
 		<property name="target.root.dir" value="${basedir}/${datestamp}"/>
 		<property name="compile.msg" value="Compile FAILED"/>
