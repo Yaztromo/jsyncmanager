@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.3 2003/01/26 02:34:23 dingodave Exp $
+// $Id: JSCSVCell.java,v 1.4 2003/01/26 04:36:04 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,8 +41,8 @@ import java.util.Vector;
  * &nbsp;&nbsp;the value will be the concatenation of the encoded string values
  * for all the data items.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/26 02:34:23 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/26 04:36:04 $.
+ * @version $Revision: 1.4 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {
@@ -64,7 +64,8 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     public final static int LONGARRAY = 11;
     public final static int FLOATARRAY = 12;
     public final static int DOUBLEARRAY = 13;
-    public final static int DATE = 14;
+    public final static int BOOLEAN = 14;
+    public final static int DATE = 15;
     
     /**
      * Data type description array
@@ -72,7 +73,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
      */
     private final static String data_descr[] = {
         "String", "char", "byte", "int", "long", "double",
-        "String[]", "char[]", "byte[]", "int[]", "long[]", "double[]", "Date"
+        "String[]", "char[]", "byte[]", "int[]", "long[]", "double[]", "boolean", "Date"
     };
     
     // name is effectively the title when the JSCSVDocument requires a title row at the
@@ -176,6 +177,17 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     public JSCSVCell( double value) {
         setValue(escape(value));
         setType(DOUBLE);
+    } // end-constructor
+    
+    // --------------------------------------------------------------------------
+    
+    /** Creates a new instance of JSCSVCell
+     *
+     * @param value - Value of JSCSVCell instance (encoded if binary)
+     */
+    public JSCSVCell( boolean value) {
+        setValue(value == true ? "true" : "false");
+        setType(BOOLEAN);
     } // end-constructor
     
     // --------------------------------------------------------------------------
@@ -307,6 +319,18 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     // --------------------------------------------------------------------------
     
+    /**
+     * Escapes any html characters in the input boolean.
+     *
+     * @param in
+     * @return StringBuffer
+     */
+    public String escape(boolean in) {
+        return (in == true ? "true" : "false");
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
     public String unescapeString() {
         return new String(unescapeString(getValue()));
     } // end-method
@@ -370,7 +394,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
         }
         
         return tmp;
-    } // end-method
+    } // end-method 
     
     // --------------------------------------------------------------------------
     
@@ -485,6 +509,28 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
      */
     public static double unescapeDouble(String input) throws NumberFormatException {
         return Double.valueOf(input).doubleValue();
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    /**
+     * Converts the input String to a boolean.
+     *
+     * @param in
+     * @return boolean
+     */
+    public boolean unescapeBoolean() throws IllegalArgumentException {
+        boolean tmpbool = false;
+        if (!getValue().equalsIgnoreCase("true") && !getValue().equalsIgnoreCase("false")) {
+            throw(new IllegalArgumentException("Value is not equal to a boolean argument"));
+        }
+        if (getValue().equalsIgnoreCase("true")) {
+            tmpbool = true;
+        }
+        else {
+            tmpbool = false;
+        }
+        return tmpbool;
     } // end-method
     
     // --------------------------------------------------------------------------
