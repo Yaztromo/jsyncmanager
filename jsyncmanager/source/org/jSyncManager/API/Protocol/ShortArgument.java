@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ShortArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: ShortArgument.java,v 3.2 2004/08/10 23:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,6 +33,9 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** The short argument abstract class.
   * This argument type is used as a parent to all "short" arguments.  Short arguments
   * all contain an argument ID, and can have multiple representations.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 08:11:47 $.
+  * @version $Revision: 3.4 $
   */
 abstract class ShortArgument extends Argument implements Serializable {
    /** A field to hold this arguments ID number.            */

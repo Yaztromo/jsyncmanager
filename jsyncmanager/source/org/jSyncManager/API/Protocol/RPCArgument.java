@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: RPCArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,6 +33,9 @@ import java.io.Serializable;
   * Remote Procedure Call (RPC) responses from the handheld are as one big
   * byte array, all of which is data.  There are no headers.  As our DLP implementation
   * will only hold "arguments", this class is provided as a sort of headerless argument type.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 08:11:47 $.
+  * @version $Revision: 3.4 $
   */
 class RPCArgument extends Argument implements Serializable {
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TinyArgument.java,v 3.2 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: TinyArgument.java,v 3.3 2004/08/10 23:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,6 +32,9 @@ import java.io.Serializable;
 
 /** The Tiny Argument type.
   * This argument type is used for arguments no more than 256 bytes in length.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 08:11:47 $.
+  * @version $Revision: 3.4 $
   */
 class TinyArgument extends ShortArgument implements Serializable {
    /** The unsigned size of the argument.                               */
