@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetInstaller.java,v 1.5 2005/03/03 22:47:38 yaztromo Exp $
+// $Id: NetInstaller.java,v 1.6 2005/03/07 03:45:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NetInstaller;
@@ -47,7 +47,7 @@ import java.awt.*;
   * version of the database available.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.5 $
+  * @version $Revision: 1.6 $
   */
 
 public class NetInstaller extends AbstractInstaller implements ActionListener {
@@ -168,7 +168,11 @@ protected void installingDatabase(DLPDatabase db, ConduitHandler handler) throws
   */
 
 protected void skippingDatabase(DLPDatabase db, ConduitHandler handler) throws NotConnectedException {
-   handler.postToLog(getConduitResourceBundle().getString("netinstall.sync.skipping")+" "+db.getDatabaseInfo().getName());
+   try {
+      handler.postToLog(getConduitResourceBundle().getString("netinstall.sync.skipping")+" "+db.getDatabaseInfo().getName());
+   } catch (NullPointerException e) {
+      handler.postToLog(getConduitResourceBundle().getString("netinstall.sync.skipping")+" \"????\"\n"+e.toString());
+   } // end-catch
 } // end-method
 
 // --------------------------------------------------------------------------
