@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBCSV.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
+// $Id: AddressDBCSV.java,v 1.1 2003/01/07 06:06:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,11 +31,11 @@ import org.jSyncManager.API.Protocol.Util.DLPRecordCSV;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
 /**
- * This is a scanner of the AddressDB DOM tree.
+ * This is a scanner of the AddressDB CSV tree.
  *
- * @see org.w3c.dom.Document
- * @see org.w3c.dom.JSCSVCell
- * @see org.w3c.dom.NamedNodeMap
+ * @see org.jSyncManager.API.Protocol.Util.JSCSVCell
+ * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  *
  */
 public class AddressDBCSV extends DLPRecordCSV {
@@ -151,7 +151,7 @@ public class AddressDBCSV extends DLPRecordCSV {
     public void insertRecord(AddressRecord rec) {
         this.record = rec;
         int col = 0;
-        int row = getDocument().size();
+        int row = getDocument().size() - getHeaderrows();
 
         insertTitles(record);
         insertTypes(record);
