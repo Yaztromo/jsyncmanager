@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.12 2003/04/18 13:15:11 dingodave Exp $
+// $Id: ApplicationJFrame.java,v 1.13 2003/04/23 16:59:34 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -29,10 +29,10 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
 import java.io.*;
-import java.util.Vector;
 
 import org.jSyncManager.API.Threads.*;
 import org.jSyncManager.Conduit.DefaultConduit;
+import org.jSyncManager.API.Conduit.AbstractConduit;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.SLPTransportInterface;
 import org.jSyncManager.Client.GUIParts.StatusDialog;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.StatusDialog;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/04/18 13:15:11 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/04/23 16:59:34 $.
+  * @version $Revision: 1.13 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
@@ -215,7 +215,7 @@ public java.util.Vector getConduits(Synchronizer s) {
  * @return the DefaultConduit object to be used at the end of a standard sync.
  * @param s a reference to the Synchronizer that has completed a sync job.
  */
-public DefaultConduit getDefaultConduit(Synchronizer s) {
+public AbstractConduit getDefaultConduit(Synchronizer s) {
    if (defConduit==null) defConduit=new DefaultConduit();
    return defConduit;
 } // end-method

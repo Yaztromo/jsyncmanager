@@ -20,18 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.6 2003/04/03 20:56:42 yaztromo Exp $
+// $Id: Server.java,v 1.7 2003/04/13 22:48:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
 
-import java.net.*;
-import org.jSyncManager.Conduit.*;
 import org.jSyncManager.API.Conduit.*;
 import org.jSyncManager.API.Threads.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.*;
-import org.jSyncManager.Transport.*;
 import java.util.*;
 import java.io.*;
 import java.util.zip.*;
@@ -41,8 +38,8 @@ import java.util.zip.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:42 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
+ * @version $Revision: 1.7 $
  */
 
 public class Server implements SynchronizerListener {
@@ -290,7 +287,7 @@ public synchronized Vector getConduits(Synchronizer s) {
  * Creation date: (05/03/00 4:03:33 AM)
  * @return org.jSyncManager.Conduit.DefaultConduit
  */
-public DefaultConduit getDefaultConduit(Synchronizer s) {
+public AbstractConduit getDefaultConduit(Synchronizer s) {
 	return null;
 } // end-method
 

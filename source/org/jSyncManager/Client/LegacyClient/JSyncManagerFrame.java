@@ -20,23 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.7 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.8 2003/04/23 03:20:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
 
-import org.jSyncManager.API.Protocol.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.Transport.*;
 import org.jSyncManager.API.Conduit.AbstractConduit;
-import org.jSyncManager.Conduit.DefaultConduit;
 import org.jSyncManager.API.Threads.*;
 import org.jSyncManager.Client.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
-import java.lang.reflect.Constructor;
 import java.util.*;
 import javax.swing.*;
 import org.jSyncManager.API.Threads.Synchronizer;
@@ -45,8 +42,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:24 $.
+  * @version $Revision: 1.8 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -580,7 +577,7 @@ private DatabaseViewer getdbViewer() {
  * @return the Default jConduit to be used.
  */
 
-public DefaultConduit getDefaultConduit(Synchronizer s) {
+public AbstractConduit getDefaultConduit(Synchronizer s) {
 	return registry.getDefaultConduit();
 }
 private CheckboxMenuItem getdisablePopups() {

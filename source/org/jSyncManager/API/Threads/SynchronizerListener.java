@@ -20,14 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SynchronizerListener.java,v 1.5 2003/04/03 20:56:36 yaztromo Exp $
+// $Id: SynchronizerListener.java,v 1.6 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
 
-import java.awt.*;
 import java.io.File;
-import org.jSyncManager.Conduit.*;
 import org.jSyncManager.API.Conduit.*;
 import org.jSyncManager.API.Protocol.Util.*;
 
@@ -43,8 +41,8 @@ import org.jSyncManager.API.Protocol.Util.*;
   * Note that every call provides as a parameter the Synchronizer that generated the call.
   * Applications that implement multiple Synchronizers should use this to differentiate between them.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:36 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.6 $
   */
 
 public interface SynchronizerListener {
@@ -75,7 +73,7 @@ java.util.Vector getConduits(Synchronizer s);
  * @return the DefaultConduit object to be used at the end of a standard sync.
  * @param s a reference to the Synchronizer that has completed a sync job.
  */
-DefaultConduit getDefaultConduit(Synchronizer s);
+AbstractConduit getDefaultConduit(Synchronizer s);
 
 // --------------------------------------------------------------------------
 
