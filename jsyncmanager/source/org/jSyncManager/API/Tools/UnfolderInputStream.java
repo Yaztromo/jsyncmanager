@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnfolderInputStream.java,v 1.1 2004/12/05 07:42:55 yaztromo Exp $
+// $Id: UnfolderInputStream.java,v 1.2 2004/12/07 02:13:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -41,8 +41,8 @@ import java.io.IOException;
   * Mozilla Sunfire (see <A HREF="https://bugzilla.mozilla.org/show_bug.cgi?id=273039">Mozilla Bugzilla bug #273039</A> 
   * for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/05 07:42:55 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/07 02:13:55 $.
+  * @version $Revision: 1.2 $
   */
 
 public class UnfolderInputStream extends InputStream {
@@ -50,13 +50,6 @@ public class UnfolderInputStream extends InputStream {
    /** A field to store the reference to the underlying Input Stream to read from.  */
    protected InputStream is = null;
    
-   /** A field used to store the next two characters to be returned, if necessary.  */
-   protected int[] nextChars = new int[2];
-   
-   /** A field used to flag how many characters in the nextChars buffer need to be returned.
-     */
-   protected int numChars = 0;
-      
 // ==========================================================================
 
 /** Constructs a new UnfolderInputStream using the provided underlying stream for data input.
@@ -75,19 +68,20 @@ public UnfolderInputStream(InputStream is) {
   */
 public int read() throws IOException {
    if (is==null) throw new IOException("Underlying stream is null!!!");
-   
-   if (numChars > 0) return nextChars[(numChars--)%2];
-   
+   if (!is.markSupported()) throw new IOException("Stream doesn't support marking!");
+
    int val = is.read();
    if (val != (int)'\r' && val != (int)'\n') return val;
+   is.mark(2);
 
    // Val is the first character of a fold ('\r').  Record it and check the next character.
+   int[] nextChars = new int[2];
    nextChars[0]=is.read();
    
    if (nextChars[0]!=(int)'\n' && nextChars[0]!=(int)'\r') {
       // We have a CR, but no LF.  This is technically an error, but we won't touch it.
-      numChars = 1;
-      return (int)'\r';
+      is.reset();
+      return val;
    } // end-if
    
    // If we get here, we're received a CR and LF.  Get the next character.
@@ -95,8 +89,8 @@ public int read() throws IOException {
    
    if(nextChars[1]!=(int)' ' && nextChars[1]!=(int)'\t') {
       // This is just a regular CRLF, with no fold.
-      numChars = 2;
-      return (int)'\r';
+      is.reset();
+      return val;
    } // end-if
 
    // If we get here, we've just read in a fold.  Return the next character in the stream.
