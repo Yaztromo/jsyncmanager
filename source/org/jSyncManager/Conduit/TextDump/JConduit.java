@@ -5,22 +5,22 @@
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
 //
-// This program is free software; you can redistribute it and/or modify it 
-// under the terms of the GNU General Public License as published by the Free 
-// Software Foundation; either version 2 of the License, or (at your option) 
+// This program is free software; you can redistribute it and/or modify it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation; either version 2 of the License, or (at your option)
 // any later version.
 //
 // This program is distributed in the hope that it will be useful, but WITHOUT
-// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
-// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
 // more details.
 //
-// You should have received a copy of the GNU General Public License along 
-// with this program; if not, write to the Free Software Foundation, Inc., 
+// You should have received a copy of the GNU General Public License along
+// with this program; if not, write to the Free Software Foundation, Inc.,
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.9 2002/12/21 17:34:10 dingodave Exp $
+// $Id: JConduit.java,v 1.10 2002/12/21 19:23:29 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -40,415 +40,477 @@ import javax.swing.border.*;
 // ==========================================================================
 
 /** This jConduit simply dumps the contents of the standard Palm application
-  * databases to nicely formatted text files in the users home directory.
-  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: dingodave $.
-  * @version $Revision: 1.9 $
-  */
- 
-public class JConduit extends AbstractConduit {
-   protected transient JCheckBox toHRF_CB = null;  // CheckBox for human-readable format
-   protected transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
-   protected transient JCheckBox toXML_CB = null;  // CheckBox for XML format
-   protected transient JCheckBox toHex_CB = null;  // CheckBox for hex dump format
-   protected transient JCheckBox clean_CB = null;  // CheckBox for cleanup database option.
-   protected transient JCheckBox showDeleted_CB = null;  // CheckBox show deleted records option
-   protected transient JCheckBox showArchived_CB = null; // CheckBox show archived records option
-   protected transient JCheckBox dirtyOnly_CB = null;    // CheckBox sync only dirty records option
-   protected transient JCheckBox includeSecret_CB = null;   // CheckBox include secret records
-   protected transient JCheckBox resetDirty_CB = null;      // CheckBox reset all dirty flags
-
-   protected transient JList databaseList = null;  // A JList object to hold the databases for selection
-
-   protected transient JPanel dumpTypePanel  = null;  // Used to hold the dump type checkboxes
-   protected transient JPanel listPanel      = null;  // Used to hold the database list
-   protected transient JPanel optionsPanel   = null;  // Used to hold the sync options
-
-   protected transient TitledBorder dumpPanelBorder = null;
-   protected transient TitledBorder listPanelBorder = null;
-   protected transient TitledBorder optionsPanelBorder = null;
-
-   protected transient FileWriter hrffos = null;
-   protected transient PrintWriter hrfdos = null;
-   protected transient FileWriter csvfos = null;
-   protected transient PrintWriter csvdos = null;
-   protected transient FileWriter xmlfos = null;
-   protected transient XMLWriter xmldos = null;
-   protected transient FileWriter hexfos = null;
-   protected transient PrintWriter hexdos = null;
-   public static final String DUMP_DIRNAME = "TextDump";
-  	protected static String[] databases={"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"};
-    
-   private transient boolean xmlheader = true;
-   private transient boolean xmltrailer = false;
-// ==========================================================================
-
-/**
- * Create a new AddressTextDump object.
+ * databases to nicely formatted text files in the users home directory.
+ * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+ * @author Last modified by: $Author: dingodave $.
+ * @version $Revision: 1.10 $
  */
-public JConduit() {
-	super();
-} // end-constructor
 
-// ==========================================================================
-
-/** This method is called when this jConduit is given the opportunity to synchronize.
-  * @param conduitHandler he handle to the active ConduitHandler to use for synchronization.
-  * @exception NotConnectedException thrown if the connection to the Palm is lost.
-  */
-
-public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
-   Object[] databases=databaseList.getSelectedValues();
-	AddressAppBlock addrAppBlock=null;
-	DLPRecord dlpRec=null;
-	byte dbHandle=0;
-   int pos;
-   StringWriter sw=new StringWriter();
-   PrintWriter pw=new PrintWriter(sw, true);
-
-   (new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME)).mkdirs();
-
-	for(int x=0;x<databases.length;x++) {
-		try {
-			dlpRec=null;
-			conduitHandler.postToLog("\n");
-			conduitHandler.setStatus("Dumping "+(String)databases[x]);
-         openStreams((String)databases[x]);
-
-         byte mode=DLPDatabase.READ_MODE;
-         if (clean_CB.isSelected()) mode|=DLPDatabase.WRITE_MODE;
-         if (includeSecret_CB.isSelected()) mode|=DLPDatabase.SHOW_SECRET;
-
-			dbHandle=conduitHandler.openDatabase((String)databases[x], mode);
-         conduitHandler.openConduit();
-
-			int count=conduitHandler.getOpenDatabaseInfo(dbHandle);
-         conduitHandler.postToLog("Database claims "+count+" records.");
-
-			DLPBlock appBlock=conduitHandler.getApplicationBlock(dbHandle);
-
-         pos=getDBNamePos((String)databases[x]);
-			if (pos==0) addrAppBlock=new AddressAppBlock(appBlock);
-
-         if (toXML_CB.isSelected()) {
-             xmlheader = true;
-         }
-         
-			for(int i=0;i<count;i++) {
-                dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
-                if (i == count-1) {
-                    xmltrailer = true;
+public class JConduit extends AbstractConduit {
+    protected transient JCheckBox toHRF_CB = null;  // CheckBox for human-readable format
+    protected transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
+    protected transient JCheckBox toXML_CB = null;  // CheckBox for XML format
+    protected transient JCheckBox toHex_CB = null;  // CheckBox for hex dump format
+    protected transient JCheckBox clean_CB = null;  // CheckBox for cleanup database option.
+    protected transient JCheckBox showDeleted_CB = null;  // CheckBox show deleted records option
+    protected transient JCheckBox showArchived_CB = null; // CheckBox show archived records option
+    protected transient JCheckBox dirtyOnly_CB = null;    // CheckBox sync only dirty records option
+    protected transient JCheckBox includeSecret_CB = null;   // CheckBox include secret records
+    protected transient JCheckBox resetDirty_CB = null;      // CheckBox reset all dirty flags
+    
+    protected transient JList databaseList = null;  // A JList object to hold the databases for selection
+    
+    protected transient JPanel dumpTypePanel  = null;  // Used to hold the dump type checkboxes
+    protected transient JPanel listPanel      = null;  // Used to hold the database list
+    protected transient JPanel optionsPanel   = null;  // Used to hold the sync options
+    
+    protected transient TitledBorder dumpPanelBorder = null;
+    protected transient TitledBorder listPanelBorder = null;
+    protected transient TitledBorder optionsPanelBorder = null;
+    
+    protected transient FileWriter hrffos = null;
+    protected transient PrintWriter hrfdos = null;
+    protected transient FileWriter csvfos = null;
+    protected transient PrintWriter csvdos = null;
+    protected transient FileWriter xmlfos = null;
+    //   protected transient XMLWriter xmldos = null;
+    protected transient OutputStreamWriter xmldos = null;
+    protected transient FileWriter hexfos = null;
+    protected transient PrintWriter hexdos = null;
+    public static final String DUMP_DIRNAME = "TextDump";
+    protected static String[] databases={"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"};
+    
+    private transient boolean xmlheader = true;
+    private transient boolean xmltrailer = false;
+    AddressDBXML addressxml = null;
+    DateBookDBXML datebookxml = null;
+    ToDoListDBXML todolistxml = null;
+    MemoDBXML memoxml = null;
+    // ==========================================================================
+    
+    /**
+     * Create a new AddressTextDump object.
+     */
+    public JConduit() {
+        super();
+        try {
+            addressxml = new AddressDBXML();
+            datebookxml = new DateBookDBXML();
+            todolistxml = new ToDoListDBXML();
+            memoxml = new MemoDBXML();
+        }
+        catch (javax.xml.parsers.ParserConfigurationException exc) {
+            exc.printStackTrace(System.err);
+        }
+        catch (org.xml.sax.SAXException exc) {
+            exc.printStackTrace(System.err);
+        }
+    } // end-constructor
+    
+    // ==========================================================================
+    
+    /** This method is called when this jConduit is given the opportunity to synchronize.
+     * @param conduitHandler he handle to the active ConduitHandler to use for synchronization.
+     * @exception NotConnectedException thrown if the connection to the Palm is lost.
+     */
+    
+    public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
+        Object[] databases=databaseList.getSelectedValues();
+        AddressAppBlock addrAppBlock=null;
+        DLPRecord dlpRec=null;
+        byte dbHandle=0;
+        int pos;
+        StringWriter sw=new StringWriter();
+        PrintWriter pw=new PrintWriter(sw, true);
+        
+        (new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME)).mkdirs();
+        
+        for(int x=0;x<databases.length;x++) {
+            try {
+                dlpRec=null;
+                conduitHandler.postToLog("\n");
+                conduitHandler.setStatus("Dumping "+(String)databases[x]);
+                openStreams((String)databases[x]);
+                
+                byte mode=DLPDatabase.READ_MODE;
+                if (clean_CB.isSelected()) mode|=DLPDatabase.WRITE_MODE;
+                if (includeSecret_CB.isSelected()) mode|=DLPDatabase.SHOW_SECRET;
+                
+                dbHandle=conduitHandler.openDatabase((String)databases[x], mode);
+                conduitHandler.openConduit();
+                
+                int count=conduitHandler.getOpenDatabaseInfo(dbHandle);
+                conduitHandler.postToLog("Database claims "+count+" records.");
+                
+                DLPBlock appBlock=conduitHandler.getApplicationBlock(dbHandle);
+                
+                pos=getDBNamePos((String)databases[x]);
+                if (pos==0) addrAppBlock=new AddressAppBlock(appBlock);
+                
+                if (toXML_CB.isSelected()) {
+                    xmlheader = true;
                 }
-
-				switch(pos) {
-					case 0: AddressRecord addrRec=new AddressRecord(dlpRec);
-                       writeRecord(addrRec, dlpRec);
-							  break;
-               case 1: DateBookRecord dbRec=new DateBookRecord(dlpRec);
-                       writeRecord(dbRec, dlpRec);
-                       break;
-					case 2: ExpenseRecord expRec=new ExpenseRecord(dlpRec);
-                       writeRecord(expRec, dlpRec);
-							  break;
-               case 3: MailRecord mailRec=new MailRecord(dlpRec);
-                       writeRecord(mailRec, dlpRec);
-                       break;
-					case 4: MemoRecord memoRec=new MemoRecord(dlpRec);
-                       writeRecord(memoRec, dlpRec);
-							  break;
-					case 5: ToDoListRecord todoRec=new ToDoListRecord(dlpRec);
-                       writeRecord(todoRec, dlpRec);
-							  break;
-					default:break;
-				}
-//                xmlheader = false;
-			}
-         
-         closeStreams();
-
-         if (clean_CB.isSelected()) conduitHandler.cleanupDatabase(dbHandle);
-         if (resetDirty_CB.isSelected()) conduitHandler.resetSyncFlags(dbHandle);
-
-			conduitHandler.closeDatabase(dbHandle);
-		} catch (ConduitHandlerException e) {
-			conduitHandler.postToLog("\n1> Caught exception: "+e.toString());
-			if (dlpRec!=null) {
-				conduitHandler.postToLog("Failed on record: \n"+dlpRec.toString()+"\n");
-				conduitHandler.postToLog("Record size: "+dlpRec.getData().length+"\n\n");
-            e.printStackTrace();
-			}
-			try {
-				conduitHandler.closeDatabase(dbHandle);
-			} catch (Exception e1) {
-				// Ignore
-			}
-			continue;
-		} catch (Throwable e) {
-         e.printStackTrace(pw);
-			conduitHandler.postToLog("\nTextDump 2>Caught exception: "+e.toString());
-         conduitHandler.postToLog(sw.toString());
-			if (dlpRec!=null) {
-				conduitHandler.postToLog("Failed on record: \n"+dlpRec.toString()+"\n");
-				conduitHandler.postToLog("Record size: "+dlpRec.getData().length+"\n\n");
-            e.printStackTrace();
-			}
-			try {
-				conduitHandler.closeDatabase(dbHandle);
-			} catch (Exception e1) {
-				// Ignore
-			}
-			continue;
-		}			
-	}
-
-   try {
-      pw.close();
-      sw.close();
-   } /* endtry */
-   catch (IOException e) {
-      // Ignore.
-   } /* endcatch */
-} // end-method
-
-// --------------------------------------------------------------------------
-/** Retrieves the name of the class to use as the Conduits Resource Bundle.
-  * This method should return a String containing the fully-qualified classname
-  * of the class to use for this jConduits textual resources.
-  * You may return null from this method, however if you do so you're expected to 
-  * override the getConduitName and getConduitDescription methods to return suitable data.
-  * We suggest using Resource Bundles to ensure that your jConduits can be translated to other 
-  * languages.
-  * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
-  */
-
-protected String getResourceBundleName() {
-   return "org.jSyncManager.Conduit.Resources.Text.TextDumpConduitResources";
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Constructs a configuration panel for this jConduit.
-  * If your jConduit requires user supplied configuration information, you may
-  * construct a JPanel here to be associated with your jConduit, which GUI applications can use
-  * to display to the user prior to synchronization.  How this panel is accessed will be
-  * application specific.  You may return null here to signify that no setting panel is required.
-  * @return a JPanel containing whatever configuration widgets your jConduit requires.
-  */
-
-protected JPanel constructConfigPanel() {
-   JPanel ret = new JPanel();
-   JLabel dirLabel = new JLabel(getConduitResourceBundle().getString("textdump.dirlabel"));
-   JTextField dirField = new JTextField(Synchronizer.getHomeDirectory());
-
-   toHRF_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tohrf"));
-   toCSV_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tocsv"));
-   toXML_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.toxml"));
-   toHex_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tohex"));
-   clean_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.cleanupdb"));
-   showDeleted_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumpdeleted"));
-   showArchived_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumparchived"));
-   dirtyOnly_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dirtyonly"));
-   includeSecret_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.incsecret"));
-   resetDirty_CB =  new JCheckBox(getConduitResourceBundle().getString("textdump.resetdirty"));
-
-   dumpTypePanel  = new JPanel();
-   listPanel      = new JPanel();
-   optionsPanel   = new JPanel();
-   
-   dumpPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.dumpPanelBorder"));
-   listPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.listPanelBorder"));
-   optionsPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.optionsPanelBorder"));
-
-   dumpTypePanel.setBorder(dumpPanelBorder);
-   listPanel.setBorder(listPanelBorder);
-   optionsPanel.setBorder(optionsPanelBorder);
-
-   databaseList = new JList(databases);
-
-   dumpTypePanel.setLayout(new GridLayout(0, 1));
-   optionsPanel.setLayout(new GridLayout(0, 1));
-   listPanel.setLayout(new BorderLayout());
-   ret.setLayout(new BorderLayout());
-
-   dirField.setEditable(false);
-
-   // Not implemented yet -- disable these two options.
-   toCSV_CB.setEnabled(false);
-
-   // Setup the panel
-   dumpTypePanel.add(toHRF_CB);
-   dumpTypePanel.add(toCSV_CB);
-   dumpTypePanel.add(toXML_CB);
-   dumpTypePanel.add(toHex_CB);
-   optionsPanel.add(showDeleted_CB);
-   optionsPanel.add(showArchived_CB);
-   optionsPanel.add(dirtyOnly_CB);
-   optionsPanel.add(includeSecret_CB);
-   optionsPanel.add(clean_CB);
-   optionsPanel.add(resetDirty_CB);
-   optionsPanel.add(dirLabel);
-   optionsPanel.add(dirField);
-   listPanel.add(databaseList, BorderLayout.CENTER);
-
-   ret.add(dumpTypePanel, BorderLayout.CENTER);
-   ret.add(listPanel, BorderLayout.EAST);
-   ret.add(optionsPanel, BorderLayout.SOUTH);
-
-   return ret;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
-   String seperator = "-----------------------------------------------------------------------------\n";
-
-   // Don't write the record if it has been deleted or is flagged as archived.
-   if ((rawRecord.checkAttribute(DLPRecord.DELETED) && !showDeleted_CB.isSelected())
-      ||(rawRecord.checkAttribute(DLPRecord.ARCHIVED) && !showArchived_CB.isSelected())) return;
-
-   // Skip this record if the user has selected to sync dirty records only, and this record isn't dirty.
-   if (dirtyOnly_CB.isSelected() && !rawRecord.checkAttribute(DLPRecord.DIRTY)) return;
-
-   try {
-      if (toHRF_CB.isSelected()) {
-         hrfdos.println(seperator);
-         hrfdos.println(record.toString());
-         hrfdos.flush();
-      } /* endif */
-   } /* endtry */
-   catch (Throwable e) {
-      hrfdos.println(e.toString()+"\n");
-      e.printStackTrace(hrfdos);
-   } /* endcatch */
-
-   if (toCSV_CB.isSelected()) {
-      // Not implemented yet
-   } /* endif */
-
-   try {
-      if (toXML_CB.isSelected()) {
-         xmldos.setRecord(record);
-         xmldos.write(record.getXML());
-         if (xmltrailer) {
-             xmldos.write(record.getXMLTrailer());
-         }
-         xmldos.flush();
-      } /* endif */
-   } /* endtry */
-   catch (Throwable e) {
-       try {
-           xmldos.write(e.toString()+"\n");
-       }
-       catch (IOException exc) {
-           // do nothing
-       }
-      e.printStackTrace(new java.io.PrintWriter(xmldos));
-   } /* endcatch */
-
-   try {
-      if (toHex_CB.isSelected()) {
-         hexdos.println(seperator);
-         hexdos.println(rawRecord.toString());
-         hexdos.flush();
-      } /* endif */
-   } /* endtry */
-   catch (Throwable e) {
-      hexdos.println(e.toString()+"\n");
-      e.printStackTrace(hexdos);
-   } /* endcatch */
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected void openStreams(String rootName) throws IOException {
-	String s1 = System.getProperty("file.separator");
-
-   if (toHRF_CB.isSelected()) {
-      hrffos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".TXT");
-      hrfdos=new PrintWriter(hrffos);
-   } /* endif */
-
-   if (toCSV_CB.isSelected()) {
-      csvfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".CSV");
-      csvdos=new PrintWriter(csvfos);
-   } /* endif */
-
-   if (toXML_CB.isSelected()) {
-      xmlfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".XML");
-      xmldos=new XMLWriter(xmlfos);
-   } /* endif */
-
-   if (toHex_CB.isSelected()) {
-      hexfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".HEX");
-      hexdos=new PrintWriter(hexfos);
-   } /* endif */
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected void openStreams(OutputStreamWriter out) throws FileNotFoundException {
-   if (toHRF_CB.isSelected()) {
-      hrfdos=new PrintWriter(out);
-   } /* endif */
-
-   if (toCSV_CB.isSelected()) {
-      csvdos=new PrintWriter(out);
-   } /* endif */
-
-   if (toXML_CB.isSelected()) {
-      xmldos=new XMLWriter(out);
-   } /* endif */
-
-   if (toHex_CB.isSelected()) {
-      hexdos=new PrintWriter(out);
-   } /* endif */
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected void closeStreams() throws IOException {
-   if (toHRF_CB.isSelected()) {
-      hrfdos.close();
-//      hrffos.close();
-      hrfdos=null;
-//      hrffos=null;
-   } /* endif */
-
-   if (toCSV_CB.isSelected()) {
-      csvdos.close();
-//      csvfos.close();
-      csvdos=null;
-//      csvfos=null;
-   } /* endif */
-
-   if (toXML_CB.isSelected()) {
-      xmldos.close();
-//      xmlfos.close();
-      xmldos=null;
-//      xmlfos=null;
-   } /* endif */
-
-   if (toHex_CB.isSelected()) {
-      hexdos.flush();
-      hexdos.close();
-//      hexfos.close();
-      hexdos=null;
-//      hexfos=null;
-   } /* endif */
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** This method returns the integer position for the specified database in the database array.
-  * @param dbName the name of the database.
-  * @return the databases position in the databases array.
-  */
-
-private int getDBNamePos(String dbName) {
-   for (int i=0;i<databases.length;i++) if (databases[i].equals(dbName)) return i;
-   return -1;
-} // end-method
-
-// ==========================================================================
-
+                
+                for(int i=0;i<count;i++) {
+                    dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
+                    if (i == count-1) {
+                        xmltrailer = true;
+                    }
+                    
+                    switch(pos) {
+                        case 0: AddressRecord addrRec=new AddressRecord(dlpRec);
+                        writeRecord(addrRec, dlpRec);
+                        break;
+                        case 1: DateBookRecord dbRec=new DateBookRecord(dlpRec);
+                        writeRecord(dbRec, dlpRec);
+                        break;
+                        case 2: ExpenseRecord expRec=new ExpenseRecord(dlpRec);
+                        writeRecord(expRec, dlpRec);
+                        break;
+                        case 3: MailRecord mailRec=new MailRecord(dlpRec);
+                        writeRecord(mailRec, dlpRec);
+                        break;
+                        case 4: MemoRecord memoRec=new MemoRecord(dlpRec);
+                        writeRecord(memoRec, dlpRec);
+                        break;
+                        case 5: ToDoListRecord todoRec=new ToDoListRecord(dlpRec);
+                        writeRecord(todoRec, dlpRec);
+                        break;
+                        default:break;
+                    }
+                }
+                    
+                switch (pos) {
+                    case 0:
+                        if (addressxml != null) {
+                            addressxml.writeDocument(xmldos);
+                        }
+                        break;
+                    case 1:
+                        if (datebookxml != null) {
+                            datebookxml.writeDocument(xmldos);
+                        }
+                        break;
+                    case 4:
+                        if (memoxml != null) {
+                            memoxml.writeDocument(xmldos);
+                        }
+                        break;
+                    case 5:
+                        if (todolistxml != null) {
+                            todolistxml.writeDocument(xmldos);
+                        }
+                        break;
+                }
+                
+                closeStreams();
+                
+                if (clean_CB.isSelected()) conduitHandler.cleanupDatabase(dbHandle);
+                if (resetDirty_CB.isSelected()) conduitHandler.resetSyncFlags(dbHandle);
+                
+                conduitHandler.closeDatabase(dbHandle);
+            } catch (ConduitHandlerException e) {
+                conduitHandler.postToLog("\n1> Caught exception: "+e.toString());
+                if (dlpRec!=null) {
+                    conduitHandler.postToLog("Failed on record: \n"+dlpRec.toString()+"\n");
+                    conduitHandler.postToLog("Record size: "+dlpRec.getData().length+"\n\n");
+                    e.printStackTrace();
+                }
+                try {
+                    conduitHandler.closeDatabase(dbHandle);
+                } catch (Exception e1) {
+                    // Ignore
+                }
+                continue;
+            } catch (Throwable e) {
+                e.printStackTrace(pw);
+                conduitHandler.postToLog("\nTextDump 2>Caught exception: "+e.toString());
+                conduitHandler.postToLog(sw.toString());
+                if (dlpRec!=null) {
+                    conduitHandler.postToLog("Failed on record: \n"+dlpRec.toString()+"\n");
+                    conduitHandler.postToLog("Record size: "+dlpRec.getData().length+"\n\n");
+                    e.printStackTrace();
+                }
+                try {
+                    conduitHandler.closeDatabase(dbHandle);
+                } catch (Exception e1) {
+                    // Ignore
+                }
+                continue;
+            }
+        }
+        
+        try {
+            pw.close();
+            sw.close();
+        } /* endtry */
+        catch (IOException e) {
+            // Ignore.
+        } /* endcatch */
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    /** Retrieves the name of the class to use as the Conduits Resource Bundle.
+     * This method should return a String containing the fully-qualified classname
+     * of the class to use for this jConduits textual resources.
+     * You may return null from this method, however if you do so you're expected to
+     * override the getConduitName and getConduitDescription methods to return suitable data.
+     * We suggest using Resource Bundles to ensure that your jConduits can be translated to other
+     * languages.
+     * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
+     */
+    
+    protected String getResourceBundleName() {
+        return "org.jSyncManager.Conduit.Resources.Text.TextDumpConduitResources";
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    /** Constructs a configuration panel for this jConduit.
+     * If your jConduit requires user supplied configuration information, you may
+     * construct a JPanel here to be associated with your jConduit, which GUI applications can use
+     * to display to the user prior to synchronization.  How this panel is accessed will be
+     * application specific.  You may return null here to signify that no setting panel is required.
+     * @return a JPanel containing whatever configuration widgets your jConduit requires.
+     */
+    
+    protected JPanel constructConfigPanel() {
+        JPanel ret = new JPanel();
+        JLabel dirLabel = new JLabel(getConduitResourceBundle().getString("textdump.dirlabel"));
+        JTextField dirField = new JTextField(Synchronizer.getHomeDirectory());
+        
+        toHRF_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tohrf"));
+        toCSV_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tocsv"));
+        toXML_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.toxml"));
+        toHex_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tohex"));
+        clean_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.cleanupdb"));
+        showDeleted_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumpdeleted"));
+        showArchived_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumparchived"));
+        dirtyOnly_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dirtyonly"));
+        includeSecret_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.incsecret"));
+        resetDirty_CB =  new JCheckBox(getConduitResourceBundle().getString("textdump.resetdirty"));
+        
+        dumpTypePanel  = new JPanel();
+        listPanel      = new JPanel();
+        optionsPanel   = new JPanel();
+        
+        dumpPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.dumpPanelBorder"));
+        listPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.listPanelBorder"));
+        optionsPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.optionsPanelBorder"));
+        
+        dumpTypePanel.setBorder(dumpPanelBorder);
+        listPanel.setBorder(listPanelBorder);
+        optionsPanel.setBorder(optionsPanelBorder);
+        
+        databaseList = new JList(databases);
+        
+        dumpTypePanel.setLayout(new GridLayout(0, 1));
+        optionsPanel.setLayout(new GridLayout(0, 1));
+        listPanel.setLayout(new BorderLayout());
+        ret.setLayout(new BorderLayout());
+        
+        dirField.setEditable(false);
+        
+        // Not implemented yet -- disable these two options.
+        toCSV_CB.setEnabled(false);
+        
+        // Setup the panel
+        dumpTypePanel.add(toHRF_CB);
+        dumpTypePanel.add(toCSV_CB);
+        dumpTypePanel.add(toXML_CB);
+        dumpTypePanel.add(toHex_CB);
+        optionsPanel.add(showDeleted_CB);
+        optionsPanel.add(showArchived_CB);
+        optionsPanel.add(dirtyOnly_CB);
+        optionsPanel.add(includeSecret_CB);
+        optionsPanel.add(clean_CB);
+        optionsPanel.add(resetDirty_CB);
+        optionsPanel.add(dirLabel);
+        optionsPanel.add(dirField);
+        listPanel.add(databaseList, BorderLayout.CENTER);
+        
+        ret.add(dumpTypePanel, BorderLayout.CENTER);
+        ret.add(listPanel, BorderLayout.EAST);
+        ret.add(optionsPanel, BorderLayout.SOUTH);
+        
+        return ret;
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
+        String seperator = "-----------------------------------------------------------------------------\n";
+        
+        // Don't write the record if it has been deleted or is flagged as archived.
+        if ((rawRecord.checkAttribute(DLPRecord.DELETED) && !showDeleted_CB.isSelected())
+        ||(rawRecord.checkAttribute(DLPRecord.ARCHIVED) && !showArchived_CB.isSelected())) return;
+        
+        // Skip this record if the user has selected to sync dirty records only, and this record isn't dirty.
+        if (dirtyOnly_CB.isSelected() && !rawRecord.checkAttribute(DLPRecord.DIRTY)) return;
+        
+        try {
+            if (toHRF_CB.isSelected()) {
+                hrfdos.println(seperator);
+                hrfdos.println(record.toString());
+                hrfdos.flush();
+            } /* endif */
+        } /* endtry */
+        catch (Throwable e) {
+            hrfdos.println(e.toString()+"\n");
+            e.printStackTrace(hrfdos);
+        } /* endcatch */
+        
+        if (toCSV_CB.isSelected()) {
+            // Not implemented yet
+        } /* endif */
+        
+        try {
+            if (toXML_CB.isSelected()) {
+                if (record.getClass().getName().endsWith("AddressRecord")) {
+                    if (addressxml == null) {
+                        addressxml = new AddressDBXML();
+                    }
+                    addressxml.insertRecord((AddressRecord)record);
+                }
+                if (record.getClass().getName().endsWith("MemoRecord")) {
+                    if (memoxml == null) {
+                        memoxml = new MemoDBXML();
+                    }
+                    datebookxml.insertRecord((DateBookRecord)record);
+                }
+                if (record.getClass().getName().endsWith("DateBookRecord")) {
+                    if (datebookxml == null) {
+                        datebookxml = new DateBookDBXML();
+                    }
+                    datebookxml.insertRecord((DateBookRecord)record);
+                }
+                if (record.getClass().getName().endsWith("ToDoListRecord")) {
+                    if (todolistxml == null) {
+                        todolistxml = new ToDoListDBXML();
+                    }
+                    todolistxml.insertRecord((ToDoListRecord)record);
+                }
+                
+                xmldos.flush();
+            } /* endif */
+        } /* endtry */
+        catch (Throwable e) {
+            try {
+                xmldos.write(e.toString()+"\n");
+            }
+            catch (IOException exc) {
+                // do nothing
+            }
+            e.printStackTrace(new java.io.PrintWriter(xmldos));
+        } /* endcatch */
+        
+        try {
+            if (toHex_CB.isSelected()) {
+                hexdos.println(seperator);
+                hexdos.println(rawRecord.toString());
+                hexdos.flush();
+            } /* endif */
+        } /* endtry */
+        catch (Throwable e) {
+            hexdos.println(e.toString()+"\n");
+            e.printStackTrace(hexdos);
+        } /* endcatch */
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    protected void openStreams(String rootName) throws IOException {
+        String s1 = System.getProperty("file.separator");
+        
+        if (toHRF_CB.isSelected()) {
+            hrffos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".TXT");
+            hrfdos=new PrintWriter(hrffos);
+        } /* endif */
+        
+        if (toCSV_CB.isSelected()) {
+            csvfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".CSV");
+            csvdos=new PrintWriter(csvfos);
+        } /* endif */
+        
+        if (toXML_CB.isSelected()) {
+            xmlfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".XML");
+            //      xmldos=new XMLWriter(xmlfos);
+            xmldos = new OutputStreamWriter(new FileOutputStream(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".XML"));
+        } /* endif */
+        
+        if (toHex_CB.isSelected()) {
+            hexfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".HEX");
+            hexdos=new PrintWriter(hexfos);
+        } /* endif */
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    //protected void openStreams(XMLWriter out) throws FileNotFoundException {
+    protected void openStreams(OutputStreamWriter out) throws FileNotFoundException {
+        if (toHRF_CB.isSelected()) {
+            hrfdos=new PrintWriter(out);
+        } /* endif */
+        
+        if (toCSV_CB.isSelected()) {
+            csvdos=new PrintWriter(out);
+        } /* endif */
+        
+        if (toXML_CB.isSelected()) {
+            //      xmldos=new XMLWriter(out);
+            xmldos = out;
+        } /* endif */
+        
+        if (toHex_CB.isSelected()) {
+            hexdos=new PrintWriter(out);
+        } /* endif */
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    protected void closeStreams() throws IOException {
+        if (toHRF_CB.isSelected()) {
+            hrfdos.close();
+            //      hrffos.close();
+            hrfdos=null;
+            //      hrffos=null;
+        } /* endif */
+        
+        if (toCSV_CB.isSelected()) {
+            csvdos.close();
+            //      csvfos.close();
+            csvdos=null;
+            //      csvfos=null;
+        } /* endif */
+        
+        if (toXML_CB.isSelected()) {
+            xmldos.close();
+            //      xmlfos.close();
+            xmldos=null;
+            //      xmlfos=null;
+        } /* endif */
+        
+        if (toHex_CB.isSelected()) {
+            hexdos.flush();
+            hexdos.close();
+            //      hexfos.close();
+            hexdos=null;
+            //      hexfos=null;
+        } /* endif */
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    /** This method returns the integer position for the specified database in the database array.
+     * @param dbName the name of the database.
+     * @return the databases position in the databases array.
+     */
+    
+    private int getDBNamePos(String dbName) {
+        for (int i=0;i<databases.length;i++) if (databases[i].equals(dbName)) return i;
+        return -1;
+    } // end-method
+    
+    // ==========================================================================
+    
 } // end-class
