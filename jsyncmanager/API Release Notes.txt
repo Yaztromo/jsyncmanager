@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/09/03 02:09:41 $
+Date:  $Date: 2004/09/23 02:25:09 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -26,6 +26,7 @@ CONTENTS
    2.5   -- CVS tags for this library
    2.6   -- Dependencies
    2.7   -- Warning concerning retreival of handheld serial numbers
+   2.8   -- Deprecated APIs.
 
 A.0      -- APPENDICES
    A.1   -- Appendix 1 -- Acknowledgements
@@ -204,6 +205,21 @@ getDeviceSerialNumber() method may cause a handheld device to crash, requiring a
 
 Due to the vaguirities and oddities as to how this information retreival 
 works, and the nearly non-existant information available to debug the issue, as well as the inability of the jSyncManager team to reproduce this crash, we highly recommend testing the use of this method against the specific handhelds you intend to use it with, whenever possible.  If not possible, we suggest avoiding using this method call until such time that a fix or work-around is available.
+
+
+2.8 -- Deprecated APIs
+----------------------
+
+The jSyncManager API v3.2 contains a number of deprecated APIs you should be aware of.
+
+Of particular note, all of the CVS and XML classes in the following packages have been relocated to the org.jSyncManager.API.Conduit.Tools package:
+
+         org.jSyncManager.API.Protocol.Util
+         org.jSyncManager.API.Protocol.Util.StdApps
+         
+These classes have been moved in an effort to clean up the existing package structure.
+
+Please note that the deprecated copies of these classes will be removed in a future release.  Developers using these APIs should switch to their replacements in order to be compatible with future releases.
 
 
 A.0 -- APPENDICES
