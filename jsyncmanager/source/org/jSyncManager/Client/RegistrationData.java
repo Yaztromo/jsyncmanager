@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: RegistrationData.java,v 3.4 2004/08/12 21:43:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitNotFoundException;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 21:43:48 $.
+  * @version $Revision: 3.4 $
   */
 
 public final class RegistrationData implements Serializable {
@@ -65,11 +65,17 @@ public final class RegistrationData implements Serializable {
    private boolean useFrameFlag=false;
    private SLPTransportInterface transport=null;
    
-   /** The name of the default jConduit storage file.       */
+   /** The name of the default jConduit storage file.                */
    public static String JCONDUIT_FILE = "jsyncman.jconduits";
 
-   /** The name off the ddefault preferences file.          */
+   /** The name off the ddefault preferences file.                   */
    public static String PREFERENCES_FILE = "jsyncman.prefs";
+   
+   /** The name of the jConduit file being used by this instance.    */
+   private transient String jConduitFile = JCONDUIT_FILE;
+
+   /** The fixed serial version for this class.                      */
+   static final long serialVersionUID = 1060745276708352687L;
 
 // ==========================================================================
 
@@ -235,12 +241,17 @@ public final class RegistrationData implements Serializable {
 // --------------------------------------------------------------------------
 
    /** Loads an existing RegistrationData instance from disk.
+     * @param server <B>true</B> if we should work with the server jConduit file, <B>false</B> otherwise.
      * @return the loaded RegistrationData instance.
      */
-   public static RegistrationData loadRegistrationData() {
+   public static RegistrationData loadRegistrationData(boolean server) {
       RegistrationData registrationdata = null;
       String s = Synchronizer.getHomeDirectory();
       String s1 = System.getProperty("file.separator");
+      
+      String jConduitFile;
+      if (server) jConduitFile = org.jSyncManager.Server.Server.JCONDUIT_FILE;
+      else jConduitFile = RegistrationData.JCONDUIT_FILE;
    
       try {
          FileInputStream fis1 = new FileInputStream(s + s1 + PREFERENCES_FILE);
@@ -254,8 +265,10 @@ public final class RegistrationData implements Serializable {
          registrationdata=new RegistrationData();
       }
 
+      if (server) registrationdata.jConduitFile = RegistrationData.JCONDUIT_FILE;
+
       try {
-         FileInputStream fis2 = new FileInputStream(s + s1 + JCONDUIT_FILE);
+         FileInputStream fis2 = new FileInputStream(s + s1 + jConduitFile);
          InflaterInputStream inflaterinputstream = new InflaterInputStream(fis2);
          ObjectInputStream objectinputstream = new ObjectInputStream(inflaterinputstream);
          registrationdata.conduits = (Vector)objectinputstream.readObject();
@@ -315,7 +328,7 @@ public final class RegistrationData implements Serializable {
       deflateroutputstream.close();
       fis1.close();
 
-      FileOutputStream fis2 = new FileOutputStream(s + s1 + JCONDUIT_FILE);
+      FileOutputStream fis2 = new FileOutputStream(s + s1 + jConduitFile);
       deflateroutputstream = new DeflaterOutputStream(fis2);
       objectoutputstream = new ObjectOutputStream(deflateroutputstream);
       objectoutputstream.writeObject(conduits);

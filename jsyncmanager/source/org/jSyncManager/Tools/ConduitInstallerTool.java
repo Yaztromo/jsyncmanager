@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitInstallerTool.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: ConduitInstallerTool.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,8 +38,8 @@ import java.util.ResourceBundle;
   * jConduits as a part of the installer, as this can then handle their addition to the jSyncManager
   * jConduit configuration file.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public final class ConduitInstallerTool {
@@ -55,6 +55,7 @@ public final class ConduitInstallerTool {
 // ==========================================================================
 
    /** Run the Conduit Installer Tool against the specified list of jConduits.
+     * This method accepts the "--server" parameter to add jConduits to the MultiPort Server instead of the GUI application.
      * Exit codes:
      * <UL>
      * <LI><B>0</B> - All jConduits installed without error.
@@ -66,11 +67,22 @@ public final class ConduitInstallerTool {
    public static final void main(String args[]) {
       // Each argument should be a jConduit name.
       if (args.length==0) System.exit(1);
-      RegistrationData reg=RegistrationData.loadRegistrationData();
+
+      int i;
+      boolean server = false;;
+      
+      if (args[0].equalsIgnoreCase("--server")) {
+         server = true;
+         i=1;
+      } else {
+         i=0;
+      } // end-if
+
+      RegistrationData reg=RegistrationData.loadRegistrationData(server);
       AbstractConduit conduit = null;
       int rc = 0;
 
-      for (int i=0;i<args.length;i++) {
+      for (;i<args.length;i++) {
          // Try to load the jConduit
 
          try {
