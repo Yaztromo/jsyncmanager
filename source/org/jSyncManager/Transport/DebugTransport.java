@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DebugTransport.java,v 1.1.1.1 2002/11/27 17:28:46 yaztromo Exp $
+// $Id: DebugTransport.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -36,8 +36,8 @@ import javax.swing.JPanel;
   * routines to dump the incoming and outgoing byte data to stdout.
   * Note that applications shouldn't try to instantiate this class -- it won't work.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:46 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DebugTransport extends SLPTransportInterface {
@@ -187,6 +187,18 @@ public String getTransportExceptionText(TransportException ex) {
 
 public String getResourceBundleName() {
    return "org.jSyncManager.Transport.Resources.Text.CommAPITransport";
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the description for this Transport Interface. 
+  * This method will return a string containing the description for
+  * this transport interface.
+  * @return the description for this transport interface.
+  */
+
+public String getTransportDescription() {
+	return realTransport.getTransportDescription();
 } // end-method
 
 // ==========================================================================

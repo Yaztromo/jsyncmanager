@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLPTransportInterface.java,v 1.1.1.1 2002/11/27 17:28:22 yaztromo Exp $
+// $Id: SLPTransportInterface.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -38,8 +38,8 @@ import java.util.*;
   * serial interfaces, and potentially through the embedding of SLP into
   * other protocols.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:22 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.2 $
   */
 
 public abstract class SLPTransportInterface implements Serializable {
@@ -235,6 +235,16 @@ public boolean isConnected() {
 protected void setConnected(boolean connected) {
 	this.connected = connected;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the description for this Transport Interface. 
+  * This method will return a string containing the description for
+  * this transport interface.
+  * @return the description for this transport interface.
+  */
+
+public abstract String getTransportDescription();
 
 // ==========================================================================
 

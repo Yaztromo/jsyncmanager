@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.7 2003/01/09 22:30:41 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.8 2003/01/13 06:04:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/09 22:30:41 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/13 06:04:58 $.
+  * @version $Revision: 1.8 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -532,6 +532,18 @@ public String toString() {
    sb.append("  Init String:  ");sb.append(initString);sb.append("\n");
    sb.append("====================================\n\n");
    return sb.toString();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the description for this Transport Interface. 
+  * This method will return a string containing the description for
+  * this transport interface.
+  * @return the description for this transport interface.
+  */
+
+public String getTransportDescription() {
+	return resBundle.getString("transport.modemapi.description");
 } // end-method
 
 // ==========================================================================
