@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: DateBookRecord.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 /** Datebook database record abstraction/parser class.
   * This class represents a Palm Datebook database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -120,6 +120,7 @@ protected synchronized void generateData() {
    // Add in the repeating record info, if it's present
    if (firstEntry.isRepeating()) {
       data[i++]=firstEntry.getRepeatType();
+      data[i++]=(byte)0;		// Alignment byte
       byte[] repeatEndDate=DateBookRecordEntry.getDateBytesFromCalendar(firstEntry.getRepeatEndDate());
       data[i++]=repeatEndDate[2];
       data[i++]=repeatEndDate[3];
