@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: NotepadRecord.java,v 1.1 2003/01/17 10:12:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -38,7 +38,7 @@ import java.awt.image.*;
   * Notepad records are RLE compressed bitmapped images.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by$.
-  * @version $Revision$
+  * @version $Revision: 1.1 $
   */
 
 public class NotepadRecord extends DLPRecord {
@@ -95,7 +95,7 @@ public NotepadRecord(DLPRecord record) {
 
 // ==========================================================================
 
-private void generateData() {
+protected void generateData() {
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -111,7 +111,7 @@ public byte[] getData() {
 
 // --------------------------------------------------------------------------
 
-private void parseFields() {
+protected void parseFields() {
    int second, minute, hour, day, month, year;
    int i=0;
    

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.15 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: DLPRecord.java,v 1.16 2003/03/09 06:31:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/09 06:31:50 $.
+  * @version $Revision: 1.16 $
   */
   
 public class DLPRecord implements Serializable {
@@ -118,7 +118,7 @@ public boolean checkAttribute(byte value) {
   * reconstruct the data byte array from their object fields so it can be written back
   * to the handheld.  In this class, this method has a null implementation.
   */
-private void generateData() {
+protected void generateData() {
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -136,6 +136,7 @@ public byte getCategory() {
 // --------------------------------------------------------------------------
 
 public byte[] getData() {
+   generateData();
    return data;
 } // end-method
 
@@ -171,7 +172,7 @@ public char getRecordSize() {
   * This method should be implemented by subclasses.  For this class, it uses
   * a null implementation, as we don't have anything to parse.
   */
-private void parseFields() {
+protected void parseFields() {
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.14 2003/01/15 05:01:13 yaztromo Exp $
+// $Id: DateBookRecord.java,v 1.15 2003/03/08 18:40:58 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.*;
 /** Datebook database record abstraction/parser class.
   * This class reprenests a Palm Datebook database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/15 05:01:13 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/08 18:40:58 $.
+  * @version $Revision: 1.15 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -77,7 +77,7 @@ public DateBookRecord(DLPRecord record) {
 /**
  * 
  */
-private synchronized void generateData() {
+protected synchronized void generateData() {
    // First, check to see if there is anything to parse.
    if (firstEntry==null) return;
 
@@ -238,7 +238,7 @@ public Object nextElement() {
 /** Parses the data byte array into Datebook Record fields.
   */
 
-private void parseFields() {
+protected void parseFields() {
    firstEntry=new DateBookRecordEntry();
    int i=0;
 

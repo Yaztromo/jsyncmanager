@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.11 2003/01/04 16:16:47 dingodave Exp $
+// $Id: ExpenseRecord.java,v 1.12 2003/02/13 07:24:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:31 $.
+  * @version $Revision: 1.12 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -114,7 +114,7 @@ public ExpenseRecord(DLPRecord record) {
 	this.data=record.getData();
 	parseFields();
 }
-private void generateData() {
+protected synchronized void generateData() {
 	int i = 10 + getExpenseAmount().length() + getExpenseVendor().length() + getExpenseCity().length() + getExpenseAttendees().length() + getExpenseNote().length();
 	data = new byte[i];
 	char c = DLP_Date.calendar2DateType(getExpenseDate());
@@ -275,7 +275,7 @@ public String getPaymentTypeAsString() {
 		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
 	}	
 }
-private void parseFields() {
+protected void parseFields() {
 	int i = 2;
 	expenseDate=DLP_Date.dateType2Calendar(data, 0);
 	expenseType=data[i++];

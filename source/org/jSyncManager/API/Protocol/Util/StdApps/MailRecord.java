@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.13 2003/02/21 05:58:29 dingodave Exp $
+// $Id: MailRecord.java,v 1.14 2003/03/17 06:40:12 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/02/21 05:58:29 $.
-  * @version $Revision: 1.13 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/17 06:40:12 $.
+  * @version $Revision: 1.14 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -112,10 +112,13 @@ public void setRecord(MailRecord record) {
 	this.category=record.getCategory();
 	this.data=record.getData();
 	parseFields();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
   */
-private void parseFields() {
+protected void parseFields() {
    int i=0;int j;
 
    // Check to ensure there is something to parse first.
@@ -164,7 +167,7 @@ private void parseFields() {
 
 // --------------------------------------------------------------------------
 
-public void generateData() {
+protected synchronized void generateData() {
    // Calculate the new size for the record
    int size=14;                // Date, Time, and Flags, plus the null terminations for the char array fields.
    if (subject!=null)   size+=subject.length();

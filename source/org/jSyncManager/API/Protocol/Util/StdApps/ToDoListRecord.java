@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.11 2003/01/04 16:16:48 dingodave Exp $
+// $Id: ToDoListRecord.java,v 1.12 2003/02/13 07:24:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:31 $.
+  * @version $Revision: 1.12 $
   */
 
 public class ToDoListRecord extends DLPRecord {
@@ -75,7 +75,7 @@ public ToDoListRecord(DLPRecord record) {
 
 // ==========================================================================
 
-private void generateData() {
+protected synchronized void generateData() {
    data = new byte[6 + description.length() + note.length()];
    int k = 0;
    int l = 65535;
@@ -149,7 +149,7 @@ public void noDueDate() {
 
 // --------------------------------------------------------------------------
 
-private void parseFields() {
+protected void parseFields() {
    int j = 2;
 
    // Check to ensure there is something to parse first.

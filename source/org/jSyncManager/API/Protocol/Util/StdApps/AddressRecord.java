@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.14 2003/01/04 16:16:47 dingodave Exp $
+// $Id: AddressRecord.java,v 1.15 2003/02/13 07:24:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
+  * @version $Revision: 1.15 $
   */
 
 public class AddressRecord extends DLPRecord {
@@ -133,7 +133,7 @@ public boolean checkFlags(int flags) {
 
 // --------------------------------------------------------------------------
 
-private void generateData() {
+protected synchronized void generateData() {
 	// Generate the byte data array from the data contained within this class
 	// First, determine the size of the byte array
 	int size=9;		// 9 bytes for the header data
@@ -510,7 +510,7 @@ public String getTitle() {
 
 // --------------------------------------------------------------------------
 
-private void parseFields() {
+protected void parseFields() {
 	// Parse out the record data from an array of bytes
 	int i=0;
 	byte[] temp;
