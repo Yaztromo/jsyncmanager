@@ -50,10 +50,11 @@
 		<mkdir dir="${build.lib.dir}"/>
 	</target>
 	
-	<target name="copy.img">
+	<target name="copy.resources">
 		<copy todir="${build.classes.dir}">
 			<fileset dir="${src.dir}">
 				<include name="**/*.gif"/>
+				<include name="**/*.properties"/>
 			</fileset>
 		</copy>
 	</target>
@@ -71,8 +72,7 @@
 	<target name="compile.init" depends="init">
 		<!-- Create the build directory structure used by compile -->
 		<mkdir dir="${build.classes.dir}"/>
-		<antcall target="copy.img"/>
-		<antcall target="copy.conf"/>
+		<antcall target="copy.resources"/>
 		<available classname="usb.core.USBListener" classpath="${compile.classpath}"
 						property="usb.exists" value="true"/>
 		<available classname="javax.comm.CommPort" classpath="${compile.classpath}"
