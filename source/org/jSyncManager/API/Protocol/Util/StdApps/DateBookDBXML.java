@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 1.8 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DateBookDBXML.java,v 1.9 2003/04/23 00:22:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,12 +36,16 @@ import org.jSyncManager.API.Protocol.Util.JSXMLDate;
 
 // ==========================================================================
     
-/**
- * This is a scanner of the DateBookDB JDOM tree.
+/** This is a synchronization JConduit for a XML document from the DateBookDB database.
+ * Each element in the records will be a double-quoted String, escaped if necessary.
  *
  * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
  * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.10 $
  */
 public class DateBookDBXML extends DLPRecordXML {
    public static String XMLNAME = "jSyncManagerDateBookDB";

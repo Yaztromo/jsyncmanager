@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DLPRecordXML.java,v 1.8 2003/04/23 00:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,11 +34,15 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 // ==========================================================================
 
 /**
- * This is a scanner of the AddressDB JDOM tree.
+ * A container for the XML representation of the DLPRecord.
  *
- * @see JSXMLDocument
- * @see JSXMLElement
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
+ * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.10 $
  */
 public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocument {
    /** JSXMLElement document */
@@ -48,35 +52,49 @@ public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocume
     
 // ==========================================================================
     
-/** Create new AddressDBScanner with JSXMLElement. */
+/** Create new DLPRecordXML with default name. */
 public DLPRecordXML() {
    super(XMLNAME);
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLElement. */
+/** Create new DLPRecordXML with given name.
+ * @param name String to be used as DLPRecordXML element name.
+ */
 public DLPRecordXML(String name) {
    super(name);
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLElement. */
+/** Create new DLPRecordXML from given DLPRecord.
+ * @param rec DLPRecord to be parsed into element.
+ * @throws javax.xml.parsers.ParserConfigurationException
+ * @throws org.xml.sax.SAXException
+ */
 public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
    this.record = rec;
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLElement. */
+/** Create new DLPRecordXML from given InputStreamReader stream input.
+ * @param inputfile InputStreamReader stream to be parsed into element.
+ * @throws org.jdom.JDOMException
+ * @throws java.io.IOException
+ */
 public DLPRecordXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    super(inputfile);
    readDocument(inputfile);
 } // end-constructor
     
 // ==========================================================================
-    
+
+/* Insert DLPRecord contents into parent element.
+ * @param rec DLPRecord to be inserted.
+ * @param elem JSXMLElement parent of inserted element.
+ */
 public void insertRecord(DLPRecord rec, JSXMLElement elem) {
    record = rec;
         
@@ -93,6 +111,9 @@ public void insertRecord(DLPRecord rec, JSXMLElement elem) {
     
 // --------------------------------------------------------------------------
     
+/** Retrieve the DTD for the current element.
+ * @return String DTD statement.
+ */
 public String getDTD() {
    String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
    dtd += "\t<!ELEMENT " + RECORDNAME + " (recordID, index, recordSize, attributes, category)>\n";
@@ -107,7 +128,10 @@ public String getDTD() {
 
 // --------------------------------------------------------------------------
     
-/** Scan through JSXMLElement document. */
+/** Read document from an JSXMLElement  and parse.
+ * @param elem JSXMLElement to parse document from.
+ * @throws IOException
+ */
 public void readDocument(JSXMLElement elem) throws IOException{
    if ((elem != null) && elem.getName().equals(RECORDNAME)) {
       List nodes = elem.getChildren();

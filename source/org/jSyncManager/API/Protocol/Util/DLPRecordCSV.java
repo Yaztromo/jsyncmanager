@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.5 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DLPRecordCSV.java,v 1.6 2003/04/23 16:34:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -33,15 +33,22 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 // ==========================================================================
 
 /**
- * This is a scanner of the AddressDB DOM tree.
+ * A container for the XML representation of the DLPRecord.
  *
+ * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
+ * @see org.jSyncManager.API.Protocol.Util.JSCSVElement
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/Document.html">org.w3c.dom.Document</A>
- * @see JSCSVCell
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
+ *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.10 $
  */
 public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocument {
     private transient DLPRecord record = null;
-    
+
+    /** Array of DLPRecord types for columns */
     private final static int dlprecordtypes[] = {
         JSCSVCell.INT,
         JSCSVCell.CHAR,
@@ -50,6 +57,7 @@ public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocume
         JSCSVCell.BYTE
     };
 
+    /** Array of DLPRecord column titles */
     private final static String dlprecordtitles[] = {
         "DLPRecord_RecordID", 
         "DLPRecord_Index", 
@@ -61,14 +69,16 @@ public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocume
 
 // ==========================================================================
 
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
+/** Create new DLPRecordXML with default name. */
 public DLPRecordCSV()  {
    super();
 } // end-constructor
     
 // --------------------------------------------------------------------------
 
-/** Create new DLPRecordCSV with java.io.File. */
+/** Create new DLPRecordXML from given DLPRecord.
+ * @param rec DLPRecord to be parsed into element.
+ */
 public DLPRecordCSV(DLPRecord rec)  {
    this.record = rec;
    insertRecord(record);
@@ -76,28 +86,40 @@ public DLPRecordCSV(DLPRecord rec)  {
     
 // --------------------------------------------------------------------------
 
-/** Create new DLPRecordCSV with java.io.File. */
+/** Create new DLPRecordXML from given java.io.File input.
+ * @param document java.io.File object to be parsed into element.
+ * @throws java.io.IOException
+ */
 public DLPRecordCSV(File document) throws java.io.IOException {
    super(document);
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
+/** Create new DLPRecordXML from given InputStreamReader stream input.
+ * @param inputfile InputStreamReader stream to be parsed into element.
+ * @throws java.io.IOException
+ */
 public DLPRecordCSV(InputStreamReader inputfile) throws java.io.IOException {
    super(inputfile);
 } // end-constructor
 
 // ==========================================================================
 
-/** Scan through JSCSVDocument document. */
+/** Read document from an InputStreamReader stream and parse.
+ * @param inputfile InputStreamReader to parse document from.
+ * @throws IOException
+ */
 public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
    super.readDocument(inputfile);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Scan through CSV document. */
+/** Read document from the given row number.
+ * @param int Row number to parse into DLPRecord.
+ * @throws IOException
+ */
 public void readDocument(int row) {
    record.setRecordID(((JSCSVCell)elementAt(row, 0)).unescapeInt());
    record.setIndex(((JSCSVCell)elementAt(row, 0)).unescapeChar());
@@ -108,6 +130,10 @@ public void readDocument(int row) {
 
 // --------------------------------------------------------------------------
 
+/* Insert DLPRecord contents into document.
+ * @param rec DLPRecord to be inserted.
+ * @return int Number of columns in record.
+ */
 public int insertRecord(DLPRecord rec) {
    record = rec;
    int col = 0;
@@ -132,6 +158,10 @@ public int insertRecord(DLPRecord rec) {
 
 // --------------------------------------------------------------------------
 
+/** Insert DATATYPE_ROW into document from DLPRecordCSX.dlprecordtypes.
+ * @param rec DLPRecord to be inserted.
+ * @return int number of columns inserted.
+ */
 public int insertTypes(DLPRecord rec) {
    record = rec;
    int col = 0;
@@ -144,6 +174,10 @@ public int insertTypes(DLPRecord rec) {
 
 // --------------------------------------------------------------------------
 
+/** Insert TITLE_ROW into document from DLPRecordCSX.dlprecordtitles.
+ * @param rec DLPRecord to be inserted.
+ * @return int number of columns inserted.
+ */
 public int insertTitles(DLPRecord rec) {
    record = rec;
    int col = 0;

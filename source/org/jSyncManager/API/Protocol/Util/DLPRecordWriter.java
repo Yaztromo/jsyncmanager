@@ -20,26 +20,26 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordWriter.java,v 1.2 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLPRecordWriter.java,v 1.3 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
-
-/*
- * DLPRecordOutputStream.java
- *
- * Created on December 18, 2002, 9:18 PM
- */
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.io.*;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 
-
 // ==========================================================================
 
 /**
+ * A convenience class for writing a DLPRecord to an OutputStreamWriter stream or Writer stream.
  *
- * @author  dingodave
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecord
+ * @see java.io.Writer
+ * @see java.io.OutputStreamWriter
+ *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.10 $
  */
 public class DLPRecordWriter extends Writer {
     
@@ -48,21 +48,28 @@ public class DLPRecordWriter extends Writer {
 
 // ==========================================================================
 
-/** Creates a new instance of DLPRecordOutputStream */
+/** Creates a new instance of DLPRecordWriter.
+ */
 public DLPRecordWriter() {
    super();
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/** Creates a new instance of DLPRecordOutputStream */
+/** Creates a new instance of DLPRecordWriter from an OutputStreamWriter instance.
+ * @param out OutputStreamWriter to be written to.
+ */
 public DLPRecordWriter(OutputStreamWriter out) {
    os = out;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/** Creates a new instance of DLPRecordOutputStream */
+/** Creates a new instance of DLPRecordWriter using the given DLPRecord and 
+ * OutputStreamWriter instance.
+ * @param dlprec DLPRecord to be written.
+ * @param out OutputStreamWriter to be written to.
+ */
 public DLPRecordWriter(DLPRecord dlprec, OutputStreamWriter out) {
    this(out);
    dlprecord = dlprec;
@@ -70,6 +77,9 @@ public DLPRecordWriter(DLPRecord dlprec, OutputStreamWriter out) {
 
 // ==========================================================================
 
+/** Close the Writer stream.
+ * @throws java.io.IOException
+ */
 public void close() throws java.io.IOException {
    if (os != null) {
       flush();
@@ -79,6 +89,9 @@ public void close() throws java.io.IOException {
 
 // --------------------------------------------------------------------------
 
+/** Flush the Writer stream.
+ * @throws java.io.IOException
+ */
 public void flush() throws java.io.IOException {
    if (os != null) {
       os.flush();
@@ -87,12 +100,19 @@ public void flush() throws java.io.IOException {
 
 // --------------------------------------------------------------------------
 
+/** Create a String representation of the class
+ * @return String String representation
+ */
 public String toString() {
-   return super.toString() + ":DLPRecordOutputStream: " + (dlprecord != null ? dlprecord.toString() : "");
+   return super.toString() + ":DLPRecordWriter: " + (dlprecord != null ? dlprecord.toString() : "");
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/* Write a char array to the output stream
+ * @param values char array of values
+ * @throws java.io.IOException
+ */
 public void write(char[] values) throws java.io.IOException {
    if (os != null) {
       os.write(values, 0, values.length);
@@ -101,6 +121,10 @@ public void write(char[] values) throws java.io.IOException {
 
 // --------------------------------------------------------------------------
 
+/* Write an int to the output stream
+ * @param param int value to be written
+ * @throws java.io.IOException
+ */
 public void write(int param) throws java.io.IOException {
    if (os != null) {
       os.write(param);
@@ -110,17 +134,14 @@ public void write(int param) throws java.io.IOException {
 // --------------------------------------------------------------------------
 
 /** Write a portion of an array of characters.
-  *
   * @param  cbuf  Array of characters
   * @param  off   Offset from which to start writing characters
   * @param  len   Number of characters to write
-  *
   * @exception  IOException  If an I/O error occurs
-  *
   */
 public void write(char[] values, int offset, int length) throws java.io.IOException {
    if (length < 0 || values.length < (length + offset)) {
-      throw(new IndexOutOfBoundsException("DLPRecordOutputStream.write(byte[], int, int)"));
+      throw(new IndexOutOfBoundsException("DLPRecordWriter.write(byte[], int, int)"));
    }
    if (os != null) {
       os.write(values, offset, length);
@@ -129,6 +150,10 @@ public void write(char[] values, int offset, int length) throws java.io.IOExcept
 
 // --------------------------------------------------------------------------
 
+/** Write a StringBuffer to the output stream.
+  * @param  buff  StringBuffer to be written.
+  * @throws java.io.IOException  If an I/O error occurs
+  */
 public void write(StringBuffer buff) throws java.io.IOException {
    for (int i = 0; i < buff.length(); i++) {
       getOs().write(buff.charAt(i));
@@ -137,6 +162,10 @@ public void write(StringBuffer buff) throws java.io.IOException {
 
 // --------------------------------------------------------------------------
 
+/** Write a String to the output stream.
+  * @param  buff  String to be written.
+  * @throws java.io.IOException  If an I/O error occurs
+  */
 public void write(String buff) throws java.io.IOException {
    getOs().write(buff);
 } // end-method
@@ -163,8 +192,8 @@ public void setRecord(org.jSyncManager.API.Protocol.Util.DLPRecord dlprecord) th
 
 // --------------------------------------------------------------------------
 
-/** Getter for property os.
-  * @return Value of property os.
+/** Getter for property OutputStreamWriter os.
+  * @return OutputStreamWriter Value of property os.
   *
   */
 public java.io.OutputStreamWriter getOs() {
@@ -173,8 +202,8 @@ public java.io.OutputStreamWriter getOs() {
 
 // --------------------------------------------------------------------------
 
-/** Setter for property os.
-  * @param os New value of property os.
+/** Setter for property OutputStreamWriter os.
+  * @param os New OutputStreamWriter value of property os.
   *
   */
 public void setOs(java.io.OutputStreamWriter os) {

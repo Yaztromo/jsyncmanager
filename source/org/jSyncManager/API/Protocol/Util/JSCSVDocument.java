@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.9 2003/05/02 16:24:02 dingodave Exp $
+// $Id: JSCSVDocument.java,v 1.10 2003/05/02 16:30:20 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,9 +35,13 @@ import java.util.Vector;
 
 /** A JSCSVDocument class to hold a CSV delimited document for use.
  * Each "cell" in the record will be a double-quoted String, escaped if necessary.
+ *
+ * @see org.jSyncManager.API.Protocol.Util.JSCSVCell
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
+ *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:24:02 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.10 $
  */
 public class JSCSVDocument extends java.lang.Object {
     private Vector document = null;

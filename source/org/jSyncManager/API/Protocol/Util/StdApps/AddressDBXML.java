@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.8 2003/04/23 00:22:51 yaztromo Exp $
+// $Id: AddressDBXML.java,v 1.9 2003/04/29 03:59:17 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,9 +36,15 @@ import org.jdom.*;
 
 // ==========================================================================
     
-/** This is a synchronization JConduit for the AddressDB database.
+/** This is a synchronization JConduit for a CSV document from the AddressDB database.
+ * Each element in the record will be a double-quoted String, escaped if necessary.
  * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
  * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
+ * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
+ *
+ * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.13 $
  */
 public class AddressDBXML extends DLPRecordXML {
     /** XML Database name. */    
@@ -52,7 +58,7 @@ public class AddressDBXML extends DLPRecordXML {
     
 // ==========================================================================
     
-/** Create new AddressDBScanner with JSXMLDocument. */
+/** Create new JSXMLDocument with default name and AddressDB DTD entity. */
 public AddressDBXML() {
    super(XMLNAME);
    setDTD(XMLNAME);
@@ -60,7 +66,7 @@ public AddressDBXML() {
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLDocument and given AddressRecord.
+/** Create new JSXMLDocument with given AddressRecord.
  * @param rec AddressRecord
  */
 public AddressDBXML(AddressRecord rec) {
@@ -70,7 +76,7 @@ public AddressDBXML(AddressRecord rec) {
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLDocument.
+/** Create new JSXMLDocument with given JSXMLDocument.
  * @param document The JSXMLDocument to be read and input.
  */
 public AddressDBXML(JSXMLDocument document) {
@@ -91,7 +97,7 @@ public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, 
     
 // ==========================================================================
     
-/** Insert AddressRecord into database.
+/** Insert AddressRecord into XML Document.
  * @param rec AddressRecord input.
  * @return Return the AddressRecord for further processing.
  */
@@ -172,7 +178,7 @@ public AddressRecord insertRecord(AddressRecord rec) {
     
 // --------------------------------------------------------------------------
     
-/** Get the complete DTD for this database.
+/** Get the complete DTD for this database type.
  * @return String containing complete DTD, delimited by System.Properties.line.separator
  */
 public String getDTD() {
@@ -202,7 +208,7 @@ public String getDTD() {
 
 // --------------------------------------------------------------------------
     
-/** Read JSXMLDocument through InputStreamReader.
+/** Read JSXMLDocument through InputStreamReader and parse into XML Document.
  * @param inputfile InputStreamReader input.
  * @throws JDOMException JDOMException thrown.
  * @throws IOException IOException thrown.
@@ -226,8 +232,10 @@ public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMExcept
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSXMLElement named jSyncManagerAddressRecord. */
-void readJSXMLElement_jSyncManagerAddressRecord(JSXMLElement element) { // <jSyncManagerAddressRecord>
+/** Parse JSXMLElement element into Document
+ * @param element JSXMLElement to be parsed and inserted.
+ */
+void readJSXMLElement_jSyncManagerAddressRecord(JSXMLElement element) {
    // element.getValue();
    List nodes = element.getChildren();
    for (int i = 0; i < nodes.size(); i++) {

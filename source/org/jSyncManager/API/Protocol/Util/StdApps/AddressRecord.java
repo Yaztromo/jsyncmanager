@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.19 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.20 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.19 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
+  * @version $Revision: 1.20 $
   */
 
 public class AddressRecord extends DLPRecord {
@@ -118,9 +118,9 @@ public AddressRecord(DLPRecord record) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @return boolean
+/** Check flags input integer and return whether the flags are set or not.
  * @param flags int
+ * @return boolean
  */
 public boolean checkFlags(int flags) {
 	return (contentFlags&flags) > 0;
@@ -134,7 +134,7 @@ public boolean checkFlags(int flags) {
  * they are are set to 0 (false).
  *    
  * @param flags the flags which should be set / reset
- * @param value true -> set, false -> reset.
+ * @param value Boolean value of flags to be set / reset. (true -> set, false -> reset).
  */
 public void setFlags(int flags, boolean value) {
 	if (value) { 
