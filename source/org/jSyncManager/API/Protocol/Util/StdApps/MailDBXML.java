@@ -20,13 +20,14 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailDBXML.java,v 1.1 2003/01/02 06:51:56 dingodave Exp $
+// $Id: MailDBXML.java,v 1.2 2003/02/13 07:24:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import java.io.*;
 import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
+import org.jSyncManager.API.Protocol.Util.JSXMLDate;
 
 import org.w3c.dom.*;
 
@@ -66,8 +67,23 @@ public class MailDBXML extends DLPRecordXML {
         super(inputfile);
         readDocument(inputfile);
     }
-    
-    public MailRecord insertRecord(MailRecord rec) {
+/**
+ * Format of a PalmOS mail record
+ *
+ *        Message Date/time 
+ *        (2 bytes for date, one for hours, and one for minutes)
+ *        Flags (1 byte)
+ *        Subject (optional)
+ *        From (optional)
+ *        To (optional)
+ *        CC (optional)
+ *        BCC (optional)
+ *        ReplyTo (optional)
+ *        SentTo (optional)
+ *        Message Body
+ *
+ */
+    public MailRecord insertRecord(MailRecord rec) throws javax.xml.parsers.ParserConfigurationException,org.xml.sax.SAXException {
         Element elem = getDocument().getDocumentElement();
         Element tmpelem = null;
 
@@ -78,6 +94,39 @@ public class MailDBXML extends DLPRecordXML {
         // Insert DLPRecord
         super.insertRecord(this.record, tmpelem);
 
+        JSXMLDate dateelem = new JSXMLDate();
+        dateelem.insertRecord(record.getTime(), tmpelem);
+
+        createElem("flags", tmpelem, record.getFlags());
+        
+        if (record.getSubject() != null) {
+            createElem("subject", tmpelem, record.getSubject());
+        }
+        
+        if (record.getFrom() != null) {
+            createElem("from", tmpelem, record.getFrom());
+        }
+        
+        if (record.getTo() != null) {
+            createElem("to", tmpelem, record.getTo());
+        }
+        
+        if (record.getCC() != null) {
+            createElem("cc", tmpelem, record.getCC());
+        }
+        
+        if (record.getBCC() != null) {
+            createElem("bcc", tmpelem, record.getBCC());
+        }
+        
+        if (record.getReplyTo() != null) {
+            createElem("replyto", tmpelem, record.getReplyTo());
+        }
+        
+        if (record.getSentTo() != null) {
+            createElem("sentto", tmpelem, record.getSentTo());
+        }
+        
         return record;
     }
     
@@ -117,11 +166,156 @@ public class MailDBXML extends DLPRecordXML {
             if  (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
                 org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
                 if (element != null) {
-//                    if (nodeElement.getTagName().equals("memotext")) {
-//                        record.setMailText(readStringElement(nodeElement));
-//                    }
+                    if (nodeElement.getTagName().equals("maildate")) {
+                        readElement_Time(nodeElement);
+                    }
+                    if (nodeElement.getTagName().equals("flags")) {
+                        readElement_flags(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("subject")) {
+                        readElement_subject(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("from")) {
+                        readElement_from(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("to")) {
+                        readElement_to(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("cc")) {
+                        readElement_cc(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("bcc")) {
+                        readElement_bcc(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("replyto")) {
+                        readElement_replyto(nodeElement);
+                    }                    
+                    if (nodeElement.getTagName().equals("sentto")) {
+                        readElement_sentto(nodeElement);
+                    }                    
                 }
             }
         }
     }
+    
+    /** Scan through org.w3c.dom.Element named time. */
+    void readElement_Time(org.w3c.dom.Element element) { // <start>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        try {
+            for (int i = 0; i < nodes.getLength(); i++) {
+                org.w3c.dom.Node node = nodes.item(i);
+                if (node != null && node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
+                    org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
+                    if (nodeElement.getTagName().equals("JSXMLDate")) {
+                        JSXMLDate dateelem = new JSXMLDate();
+                        dateelem.readElement(nodeElement);
+                        record.setTime(dateelem.getDate());
+                    }
+                }
+            }
+        }
+        catch (javax.xml.parsers.ParserConfigurationException exc) {
+            exc.printStackTrace(System.err);
+        }
+        catch (org.xml.sax.SAXException exc) {
+            exc.printStackTrace(System.err);
+        }
+    }
+    /** Scan through org.w3c.dom.Element named flags. */
+    void readElement_flags(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setFlags(Byte.parseByte(((org.w3c.dom.Text)node).getData()));
+            }
+        }
+    }
+    
+    /** Scan through org.w3c.dom.Element named subject. */
+    void readElement_subject(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setSubject(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
+    
+    /** Scan through org.w3c.dom.Element named from. */
+    void readElement_from(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setFrom(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
+    
+    /** Scan through org.w3c.dom.Element named to. */
+    void readElement_to(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setTo(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
+    
+    /** Scan through org.w3c.dom.Element named cc. */
+    void readElement_cc(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setCC(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
+    
+    /** Scan through org.w3c.dom.Element named bcc. */
+    void readElement_bcc(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setBCC(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
+    
+    /** Scan through org.w3c.dom.Element named replyto. */
+    void readElement_replyto(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setReplyTo(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
+    
+    /** Scan through org.w3c.dom.Element named sentto. */
+    void readElement_sentto(org.w3c.dom.Element element) { // <description>
+        // element.getValue();
+        org.w3c.dom.NodeList nodes = element.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            org.w3c.dom.Node node = nodes.item(i);
+            if (node != null && node.getNodeType() == org.w3c.dom.Node.TEXT_NODE) {
+                record.setSentTo(((org.w3c.dom.Text)node).getData());
+            }
+        }
+    }
+    
 }
