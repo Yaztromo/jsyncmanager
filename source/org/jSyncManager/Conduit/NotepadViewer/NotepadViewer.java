@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewer.java,v 1.1 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: NotepadViewer.java,v 1.2 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -43,7 +43,7 @@ import java.awt.image.*;
   * in a standard graphic format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.1 $
+  * @version $Revision: 1.2 $
   */
 
 public class NotepadViewer extends AbstractConduit {
@@ -105,6 +105,7 @@ protected String getResourceBundleName() {
 public void startSync(ConduitHandler ch, DLPUserInfo user) throws NotConnectedException {
    try {
       byte dbID=ch.openDatabase("npadDB", (byte)(DLPDatabase.READ_MODE | DLPDatabase.WRITE_MODE));
+
       int c=ch.getOpenDatabaseInfo(dbID);
       DLPRecord temp;
       File outputDir=new File(Synchronizer.getHomeDirectory()+File.separator+"NotepadDump");

@@ -20,18 +20,21 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoAppBlock.java,v 1.3 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: MemoAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
-import org.jSyncManager.API.Tools.StringManipulator;
+import org.jSyncManager.API.Tools.*;
 
-/**
+// ==========================================================================
+
+/** This class parses and generates the application block information 
+  * for the MemoPad application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:31 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
 
 public class MemoAppBlock extends DLPBlock {
@@ -41,27 +44,48 @@ public class MemoAppBlock extends DLPBlock {
 	public static final byte UNSORTED = 0;
 	public static final byte ALHPA_ORDER = 1;
 	private int numCategories = 0;
+
+// ==========================================================================
+
+/** Constructs an empty application block.
+  */
+
 public MemoAppBlock() {
 	categories = new CategoryInfo[16];
-}
-/**
- * This method was created in VisualAge.
- * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
- */
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+/** Constructs an application block based on the block information passed.
+  * @param block the DLPBlock containing the MemoPad application block to parse.
+  */
 public MemoAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
+/** Retreives the category index for the category with the specified category ID, if available.
+  * @param i the category ID of the information to retreive.
+  * @return the category index of the category with the specified ID, or -1 if the cotegory is not found.
+  */
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
 			return j;
 		}
 	}
-	return 0;
-}
-private void generateData() {
+	return -1;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Takes this classes fields and uses them to generate a byte 
+  * array representation of the App Block.
+  */
+protected void generateData() {
 	data = new byte[392];
 	int l = 0;
 	data[l++] = 0;
@@ -85,42 +109,72 @@ private void generateData() {
 	data[l++] = 0;
 	data[l++] = 0;
 	data[l++] = 0;
+	data[l++] = 0;
+	data[l++] = 0;
 	data[l++] = sortOrder;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retreives the category info for the category with the specified index number.
+  * @return CateroryInfo the requested category information.
+  */
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
 	} catch(Throwable ex) {
 		return null;
 	}
-}
-/**
- * This method was created in VisualAge.
- * @return byte[]
- */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retreives the data array for this application block object.
+  * @return the data array for this application block object.
+  */
 public byte[] getData() {
 	generateData();
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retreives the last unique category ID number.
+  * @return the last unique category ID number.
+  */
 public byte getLastUniqueID() {
 	return lastUniqueID;
-}
-/**
- * This method was created in VisualAge.
- * @return int
- */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retreives the number of categories held in this application block.
+  * @return the number of categories held in this application block.
+  */
 public int getNumCategories() {
 	return numCategories;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retreives the sort order in use by this application block.
+  * @return the sort order in use by this application block.
+  */
 public byte getSortOrder() {
 	return sortOrder;
-}
-private void parseFields() {
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Parses the data array into a set of class fields.
+  */
+protected void parseFields() {
 	int counter = 0;
+   int flags=(int)UnsignedByte.unsignedBytes2Char(data[counter++], data[counter++]);
 
 	for(int i = 0; i < 16; i++) {
 		categories[i] = new CategoryInfo();
-		categories[i].setModifiedFlag((data[counter++] >> i & 0x1) != 0);
+		categories[i].setModifiedFlag((flags >> i & 0x1) != 0);
 	} 
 	
 	for(int j = 0; j < 16; j++) {
@@ -133,20 +187,39 @@ private void parseFields() {
 	for(int k = 0; k < 16; k++) categories[k].setCategoryID(data[counter++]);
 
 	lastUniqueID = data[counter++];
-	counter += 3;
+	counter += 5;
 	sortOrder = data[counter++];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the category information for the specified category index.
+  * @param CategoryInfo the category information.
+  * @param i the index in which to store this category information.
+  */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
-}
-/**
- * This method was created in VisualAge.
- * @param newValue int
- */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the number of categories.
+  * @param newValue the number of categories.
+  */
 private void setNumCategories(int newValue) {
 	this.numCategories = newValue;
-}
-public void setSortOrder(byte byte0) {
-	sortOrder = byte0;
-}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the sort order.
+  * @so the sort order to bet set.
+  */
+public void setSortOrder(byte so) {
+	sortOrder = so;
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

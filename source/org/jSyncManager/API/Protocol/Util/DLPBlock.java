@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPBlock.java,v 1.4 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: DLPBlock.java,v 1.5 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,24 +32,33 @@ import java.io.Serializable;
 // ==========================================================================
 
 /** DLPBlock class.
-  * This class stores a data block.
+  * This class stores a data block.  This is typically used in 
+  * Palm databases to store the application block and the sort block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DLPBlock implements Serializable {
+   /** Holds the size of the block.                   */
 	protected int blockSize;
+   /** Holds the data array representing this block.  */
 	protected byte data[];
 
 // ==========================================================================
 
+/** Creates an empty block, with size 0.
+  */
 public DLPBlock() {
 	blockSize = 0;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
+/** Creates a new block based on the input byte array.
+  * @param inputData the input byte array to be parsed.
+  * @exception DLPFunctionCallException thrown if any parsing problem is encountered.
+  */
 public DLPBlock(byte inputData[]) throws DLPFunctionCallException {
 	blockSize = 0;
 	data = new byte[inputData.length - 2];
@@ -65,44 +74,71 @@ public DLPBlock(byte inputData[]) throws DLPFunctionCallException {
 
 // ==========================================================================
 
-private void generateData() {
+/** Generates the data block from a set of class fields.
+  * This method is called to take the input fields in the block class, and
+  * to form a byte array representation of the block.
+  * This method is intended for implementation by subclasses.  In this class,
+  * its implementation is null.
+  */
+protected void generateData() {
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Returns the size of this block.
+  * This is the size of the block as reported by the Palm at generation time.  To get the
+  * actual number of bytes in the current data array, you should instead use getData().length.
+  * @return the size of this block.
+  */
 public int getBlockSize() {
 	return blockSize;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the byte array containing the data in this block.
+  * @return the byte array containing the data in this block.
+  */
 public byte[] getData() {
+   generateData();
 	return data;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-private void parseFields() {
+/** Parses the data block into a set of fields.
+  * This method is called to take the input byte array in the block class, and
+  * to parse it into its representitive fields.
+  * This method is intended for implementation by subclasses.  In this class,
+  * its implementation is null.
+  */
+protected void parseFields() {
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the size of this block.
+  * @param i the size of this block.
+  */
 private void setBlockSize(int i) {
 	blockSize = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-private void setData(byte data[]) {
+/** Sets the data byte array for this block.
+  * @param data the byte array containing block information.
+  */
+public void setData(byte data[]) {
 	this.data = data;
+   parseFields();
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * This method was created in VisualAge.
- * @return java.lang.String
- */
+/** Returns a human-readable hex representation of the block data.
+  * @return java.lang.String
+  */
 public String toString() {
    StringBuffer sb=new StringBuffer();
 
