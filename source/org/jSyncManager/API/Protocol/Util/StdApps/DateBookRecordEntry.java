@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.2 2002/12/12 12:54:09 dingodave Exp $
+// $Id: DateBookRecordEntry.java,v 1.3 2002/12/15 18:36:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Tools.UnsignedByte;
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:09 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 18:36:50 $.
+  * @version $Revision: 1.3 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable, DLP_XMLDTD_Interface {
@@ -376,10 +376,10 @@ public String getDTD(int indent, boolean needHeader) {
 	
 	//Set up the DTD code embedded in the XML output
 	if (needHeader) {
-		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+		xmlstr = "<!DOCTYPE jSyncManagerDateBookRecordEntry [\n";
 	}
 	
-	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerDateBookRecordEntry ";
 	xmlstr += " (start, end, alarm)>\n";
 
 	xmlstr += getIndent(indent + 1) + "<!ELEMENT start (Date)>\n";
@@ -409,11 +409,11 @@ public String getXML(int indent)
 {
 	String xmlstr = new String();
 	
-	xmlstr += "<jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += "<jSyncManagerDateBookRecordEntry>\n";
 	xmlstr += "<start>" + getDateXML(indent + 1, getStartTime()) + "</start>\n";
 	xmlstr += "<end>" + getDateXML(indent + 1, getEndTime()) + "</end>\n";
 	xmlstr += "<alarm>" + getDateXML(indent + 1, getAlarmTime()) + "</alarm>\n";
-	xmlstr += "</jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += "</jSyncManagerDateBookRecordEntry >\n";
 	
 	return xmlstr;
 }
