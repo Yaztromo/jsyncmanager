@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head>
+<!--
+
+# --------------------------------------------------------------------------
+# The jSyncManager Project -- Documentation File.
+# Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+# --------------------------------------------------------------------------
+# $Id: package.html,v 3.2 2004/07/14 04:39:35 yaztromo Exp $
+# --------------------------------------------------------------------------
+
+-->
+</head>
+<body bgcolor="white">
+
+The jSyncManager CDK-J Bridge Package.
+
+
+<h2><U>Package Information:</U></h2>
+
+<P> This package contains the re-implementations of some of PalmSource's Conduit Development Kit for Java (CDKJ) classes in order to permit them to retrieve their information through the jSyncManager instead of the Windows HotSync Manager.
+<P>The classes in this package require PalmSource's CDKJ (recently renamed JSync) JAR file, as this package doesn't contain all of the classes required by conduits developed under the PalmSource specification.  This package only contains those classes that have been re-implemented in order to connect these conduits with the jSyncManagers ConduitHandler class.
+<P> In order to use the classes in this package, be sure to place it in your CLASSPATH somewhere <B><I>before</I></B> PalmSource's CDKJ/JSync JAR.  This is necessary in order to ensure the CDKJ Bridge's replacement classes are loaded when requested, instead of the original Windows-only HotSync Manager implementation.
+<h2><U>Related Documentation:</U></h2>
+<P>For more details on the PalmSource Conduit Development Kit for Java, visit:
+<UL><LI><A HREF="http://www.palmos.com">http://www.palmos.com</A></LI></UL>
+
+<!-- Put @see and @since tags down here. -->
+
+</body>
+</html>
+
