@@ -20,13 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractCDKJBridge.java,v 1.3 2004/05/06 03:28:49 yaztromo Exp $
+// $Id: AbstractCDKJBridge.java,v 1.4 2004/05/06 03:47:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
 
 import palm.conduit.*;
-import java.io.Serializable;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
@@ -46,8 +45,8 @@ import java.awt.event.*;
   * specification, and those conduits written to Palm's CDK-Java 
   * specification.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 03:28:49 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 03:47:04 $.
+  * @version $Revision: 1.4 $
   */
 
 public abstract class AbstractCDKJBridge extends AbstractConduit implements ActionListener {
@@ -255,7 +254,7 @@ protected JPanel constructConfigPanel() {
 /** Retreives the name of this jConduits core resource bundle.
   * @return the name of this jConduits core resource bundle.
   */
-private final String getCDKJBridgeResourceBundle() {
+private final ResourceBundle getCDKJBridgeResourceBundle() throws MissingResourceException {
    if (cdkjResources==null) cdkjResources=ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Resources.Text.AbstractCDKJBridgeResources");
    return cdkjResources;
 } // end-method
