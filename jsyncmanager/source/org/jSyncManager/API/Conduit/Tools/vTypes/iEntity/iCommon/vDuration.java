@@ -20,11 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPeriod.java,v 1.1 2004/08/14 16:56:08 dingodave Exp $
+// $Id: vDuration.java,v 1.1 2004/09/03 05:33:24 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
+import java.util.GregorianCalendar;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vProperty;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile;
@@ -32,7 +33,7 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/14 16:56:08 $.
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 05:33:24 $.
  * @version $Revision: 1.1 $
  */
 public class vDuration extends vProperty {
@@ -218,6 +219,9 @@ public class vDuration extends vProperty {
     * @return Value of property endDate.
     */
    public org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon.vDate getEndDate() {
+      if (endDate == null) {
+         endDate = convertDuration().getEndDate();
+      }
       return endDate;
    } //end-method
    
@@ -231,8 +235,33 @@ public class vDuration extends vProperty {
       this.endDate = endDate;
    } //end-method
    
-// ==========================================================================
+// --------------------------------------------------------------------------
 
+   /** Convert start date plus duration into explicit end date.
+    * @return Value of start date plus the duration in vDuration format.
+    */
+   public vDuration convertDuration() {
+      GregorianCalendar cal = getStartDate().getCal();
+      vDuration newdur = this;
+      if (!this.isExplicit()) {
+         cal.add(GregorianCalendar.SECOND, getDuration().getSeconds());
+         cal.add(GregorianCalendar.MINUTE, getDuration().getMinutes());
+         cal.add(GregorianCalendar.HOUR_OF_DAY, getDuration().getHours());
+         cal.add(GregorianCalendar.DAY_OF_MONTH, getDuration().getDays());
+         cal.add(GregorianCalendar.MONTH, getDuration().getMonths());
+         cal.add(GregorianCalendar.YEAR, getDuration().getYears());
+
+         vDate tmpdate = new vDate();
+         tmpdate.setCal(cal);
+         newdur = new vDuration();
+         newdur.setStartDate(getStartDate());
+         newdur.setEndDate(tmpdate);
+         newdur.setExplicit(true);
+      }
+      
+      return newdur;
+   } //end-method
+   
 // ==========================================================================
 
     public static void main(String args[]) {
@@ -247,6 +276,12 @@ public class vDuration extends vProperty {
          System.out.println("vDuration: " + vperiod);
          System.out.println("format(): " + vperiod.format());
          System.out.println("toString(): " + vperiod.toString());
+         System.out.println("****Convert to Explicit****");
+         vperiod = new vDuration("20040831T1230Z/P4Y08M13DT12H03M30S");
+         vDuration tmp = vperiod.convertDuration();
+         System.out.println("vDuration: " + tmp);
+         System.out.println("format(): " + tmp.format());
+         System.out.println("toString(): " + tmp.toString());
       }
       catch (java.text.ParseException exc) {
          exc.printStackTrace(System.out);
