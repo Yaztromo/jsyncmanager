@@ -1,0 +1,291 @@
+Manifest-Version: 1.0
+Sealed: false
+Created-By: NetBeans IDE
+Specified-By: buildtools/conf/jSyncManager.jarContent
+
+Name: jSyncManager/Conduit/Installer/JConduit.class
+
+Name: jSyncManager/Tools/StringManipulator.class
+
+Name: jSyncManager/Protocol/Util/StdApps/ExpenseRecord.class
+
+Name: jSyncManager/Conduit/AbstractConduit.class
+
+Name: jSyncManager/GUIParts/DBSetSelectDialog$IvjEventHandler.class
+
+Name: jSyncManager/Protocol/Util/DLPAppPreference.class
+
+Name: jSyncManager/ConduitNotFoundException.class
+
+Name: jSyncManager/Protocol/PADP_PacketTooBigException.class
+
+Name: jSyncManager/Protocol/Util/StdApps/ToDoListRecord.class
+
+Name: jSyncManager/Protocol/Util/StdApps/MemoAppBlock.class
+
+Name: jSyncManager/Resources/Transport/CommAPITransportResources.class
+
+Name: jSyncManager/GUIParts/DeleterSelectionFrame.class
+
+Name: jSyncManager/Protocol/JHotSync.class
+
+Name: jSyncManager/GUIParts/DatabaseViewer.class
+
+Name: jSyncManager/Transport/ModemTransport.class
+
+Name: jSyncManager/Protocol/PacketTimerInterface.class
+
+Name: jSyncManager/Protocol/Util/StdApps/MemoRecord.class
+
+Name: jSyncManager/Protocol/GenericPacket.class
+
+Name: jSyncManager/Protocol/PADP_Packet.class
+
+Name: jSyncManager/GUIParts/sync-dim.gif
+Content-Type: image/gif
+
+Name: jSyncManager/Tools/LanguageViewer.class
+
+Name: jSyncManager/GUIParts/ComSelectDialog.class
+
+Name: jSyncManager/Protocol/Util/DLPDatabaseInfo.class
+
+Name: jSyncManager/GUIParts/SecurityDialog.class
+
+Name: jSyncManager/Protocol/SLP$OutputHandler.class
+
+Name: jSyncManager/Protocol/DLPError.class
+
+Name: jSyncManager/Resources/Conduit/InstallerConduitResources.class
+
+Name: jSyncManager/Transport/SerialTransportInterface.class
+
+Name: jSyncManager/Tools/UnsignedByte.class
+
+Name: jSyncManager/Protocol/Util/DLPSystemInfo.class
+
+Name: jSyncManager/GUIParts/AddConduitDialog.class
+
+Name: jSyncManager/Protocol/DLP_Packet$TinyArgument.class
+
+Name: jSyncManager/GUIParts/MessageDialog.class
+
+Name: jSyncManager/Protocol/DLP_Packet$DLPRequestHeader.class
+
+Name: jSyncManager/Resources/JSyncManResources.class
+
+Name: jSyncManager/GUIParts/icon1.gif
+Content-Type: image/gif
+
+Name: jSyncManager/GUIParts/SyncWindow.class
+
+Name: jSyncManager/Protocol/PADPFragmentSet.class
+
+Name: jSyncManager/Transport/CommAPITransport.class
+
+Name: jSyncManager/Server$ExitThread.class
+
+Name: jSyncManager/Tools/DatabaseExtractor.class
+
+Name: jSyncManager/Protocol/Util/StdApps/ExpenseAppBlock.class
+
+Name: jSyncManager/Protocol/Util/DLPRecord.class
+
+Name: jSyncManager/Protocol/PacketTimer.class
+
+Name: jSyncManager/Protocol/Util/DLPVersion.class
+
+Name: jSyncManager/Protocol/NetCMP_DLP_Client$SendThread.class
+
+Name: jSyncManager/RegistrationData.class
+
+Name: jSyncManager/GUIParts/NoPortHandlerAvailableException.class
+
+Name: jSyncManager/Protocol/NetCMP_DLP_Client$ReceiveThread.class
+
+Name: jSyncManager/GUIParts/sync.gif
+Content-Type: image/gif
+
+Name: jSyncManager/ConduitHandlerException.class
+
+Name: jSyncManager/GUIParts/start.gif
+Content-Type: image/gif
+
+Name: jSyncManager/Protocol/DLP_Packet.class
+
+Name: jSyncManager/Protocol/Util/StdApps/MailAppBlock.class
+
+Name: jSyncManager/Protocol/Util/DLPStorageInfo.class
+
+Name: jSyncManager/GUIParts/RestoreDBVerifyDlg.class
+
+Name: jSyncManager/Protocol/Util/StdApps/ToDoListAppBlock.class
+
+Name: jSyncManager/RemoteManagementListener.class
+
+Name: jSyncManager/Tools/LanguageViewerTable.class
+
+Name: jSyncManager/GUIParts/DetailedErrorMessageDialog$2.class
+
+Name: jSyncManager/Transport/SLPTransportInterface.class
+
+Name: jSyncManager/Protocol/SLP_QueueOverrunException.class
+
+Name: jSyncManager/Protocol/Util/DLPDatabaseListGroup.class
+
+Name: jSyncManager/Protocol/Util/DLPResource.class
+
+Name: jSyncManager/Protocol/Util/DLP_Date.class
+
+Name: jSyncManager/Protocol/SLP_Packet.class
+
+Name: jSyncManager/Protocol/Util/StdApps/DateBookAppBlock.class
+
+Name: jSyncManager/Client.class
+
+Name: jSyncManager/Protocol/DLP_Packet$Argument.class
+
+Name: jSyncManager/GUIParts/start-dim.gif
+Content-Type: image/gif
+
+Name: jSyncManager/Resources/JSyncManResources_eo.class
+
+Name: jSyncManager/Resources/Conduit/DeleterConduitResources.class
+
+Name: jSyncManager/Protocol/Util/DLPCardInfo.class
+
+Name: jSyncManager/GUIParts/SyncFrame.class
+
+Name: jSyncManager/Server$LogPrintStream.class
+
+Name: jSyncManager/Protocol/NetCMP_DLP_Client.class
+
+Name: jSyncManager/Protocol/Util/StdApps/DateBookRecordEntry.class
+
+Name: jSyncManager/Protocol/CMP_Packet.class
+
+Name: jSyncManager/Protocol/DLP_Packet$DLPHeader.class
+
+Name: jSyncManager/Resources/JSyncManResources_pt_BR.class
+
+Name: jSyncManager/NetSyncServer.class
+
+Name: jSyncManager/GUIParts/DetailedErrorMessageDialog$1.class
+
+Name: jSyncManager/Server.class
+
+Name: jSyncManager/Protocol/Util/StdApps/AddressRecord.class
+
+Name: jSyncManager/GUIParts/DetailedErrorMessageDialog.class
+
+Name: jSyncManager/GUIParts/JSyncManagerFrame.class
+
+Name: jSyncManager/Protocol/SLP$InputHandler.class
+
+Name: jSyncManager/Protocol/Util/StdApps/MailRecord.class
+
+Name: jSyncManager/Threads/Synchronizer$ConduitList.class
+
+Name: jSyncManager/GUIParts/JSyncManagerFrame$LogStream.class
+
+Name: jSyncManager/GUIParts/SyncPanel.class
+
+Name: jSyncManager/GUIParts/DeleterFrame.class
+
+Name: jSyncManager/Transport/TransportException.class
+
+Name: jSyncManager/ConduitHandler.class
+
+Name: jSyncManager/Protocol/NetCMP_DLP_Server.class
+
+Name: jSyncManager/Protocol/Util/DLPDatabase.class
+
+Name: jSyncManager/Protocol/Util/StdApps/ExpenseAppBlock$CurrencyInfo.
+ class
+
+Name: jSyncManager/Conduit/DefaultConduit.class
+
+Name: jSyncManager/Resources/Conduit/DefaultConduitResources.class
+
+Name: jSyncManager/GUIParts/DBSetSelectDialog.class
+
+Name: jSyncManager/Protocol/Util/DLPDatabaseSet.class
+
+Name: jSyncManager/Transport/USBTransport.class
+
+Name: jSyncManager/Protocol/Util/DLPBlock.class
+
+Name: jSyncManager/DatabaseNotFoundException.class
+
+Name: jSyncManager/ConduitManager.class
+
+Name: jSyncManager/Protocol/Util/DatabaseFormatException.class
+
+Name: jSyncManager/Protocol/DLP_Packet$ShortArgument.class
+
+Name: jSyncManager/Resources/Transport/USBTransportResources.class
+
+Name: jSyncManager/Threads/NetSynchronizer.class
+
+Name: jSyncManager/Protocol/DLP_Packet$LongArgument.class
+
+Name: jSyncManager/Protocol/NotConnectedException.class
+
+Name: jSyncManager/Conduit/Deleter/JConduit.class
+
+Name: jSyncManager/Protocol/DLP_Packet$SmallArgument.class
+
+Name: jSyncManager/Protocol/Util/DLPUserInfo.class
+
+Name: jSyncManager/Protocol/DLPFunctionCallException.class
+
+Name: jSyncManager/Conduit/Installer/JConduit$DatabaseFileFilter.class
+
+Name: jSyncManager/Protocol/SLP.class
+
+Name: jSyncManager/Protocol/DLP_Packet$DLPResponseHeader.class
+
+Name: jSyncManager/GUIParts/GetURLDialog.class
+
+Name: jSyncManager/Protocol/Util/EncryptionNotSupportedException.class
+
+Name: jSyncManager/Protocol/Util/StdApps/DateBookRecord.class
+
+Name: osi-certified-60x50.gif
+Content-Type: image/gif
+
+Name: jSyncManager/Threads/SynchronizerListener.class
+
+Name: jSyncManager/GUIParts/LogFrame.class
+
+Name: jSyncManager/Protocol/PADP_QueueOverrunException.class
+
+Name: jSyncManager/GUIParts/DeleterConfirmDialog.class
+
+Name: jSyncManager/GUIParts/UserNameEntryDialog.class
+
+Name: jSyncManager/GUIParts/RemoveConduitDialog.class
+
+Name: jSyncManager/Tools/LanguageViewer$WindowCloseMonitor.class
+
+Name: jSyncManager/GUIParts/done-dim.gif
+Content-Type: image/gif
+
+Name: jSyncManager/Threads/Synchronizer.class
+
+Name: jSyncManager/Protocol/Util/InvalidDLPDateException.class
+
+Name: jSyncManager/Protocol/PADP.class
+
+Name: jSyncManager/Protocol/Util/StdApps/AddressAppBlock.class
+
+Name: jSyncManager/GUIParts/ImageCanvas.class
+
+Name: jSyncManager/Resources/JSyncManResources_de.class
+
+Name: jSyncManager/Protocol/Util/StdApps/CategoryInfo.class
+
+Name: jSyncManager/Protocol/CMP_DLP.class
+
+Name: jSyncManager/GUIParts/done.gif
+Content-Type: image/gif
