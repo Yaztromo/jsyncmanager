@@ -149,7 +149,7 @@
       <property name="javadoc.windowtitle" value="jSyncManager API"/>
       <property name="javadoc.doctitle" value="&lt;h1&gt;jSyncManager API Documentation&lt;/h1&gt;"/>
       <property name="javadoc.header" value="jSyncManager"/>
-      <property name="javadoc.bottom" value="&lt;i&gt;Copyright (c) 1999 - 2003 Brad BARCLAY and others. All Rights Reserved.&lt;/i&gt;"/>
+      <property name="javadoc.bottom" value="&lt;i&gt;Copyright (c) 1999 - 2004 Brad BARCLAY and others. All Rights Reserved.&lt;/i&gt;"/>
       <condition property="isOs2">
          <os family="os/2"/>
       </condition>
