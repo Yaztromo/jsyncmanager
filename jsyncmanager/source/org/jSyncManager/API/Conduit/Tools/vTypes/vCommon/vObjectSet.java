@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.8 2004/07/06 17:53:35 dingodave Exp $
+// $Id: vObjectSet.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -58,19 +58,19 @@ public class vObjectSet extends LinkedList {
       line = (String)file.get(lineno);
       while (lineno < file.size() && line != null) {
          if (line.startsWith(vObject.BEGIN + ":")) {
-            System.err.println(lineno + ": " + line);
+//            System.err.println(lineno + ": " + line);
             vObject obj = getVObjectClass(file, lineno);
             lineno = obj.getLineno();
             this.add(obj);
          }
          else {
             if (line.startsWith(vObject.END + ":")) {
-               System.err.println(lineno + line);
+//               System.err.println(lineno + line);
                throw new java.text.ParseException("Invalid END line outside of vObject in vObjectSet", 0);
             }
             else {
                if (line.length() > 0) {
-                  System.err.println(lineno + line);
+//                  System.err.println(lineno + line);
                   throw new java.text.ParseException("Invalid line outside of vObject in vObjectSet", 0);
                }
             }

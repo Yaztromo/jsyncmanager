@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.8 2004/07/06 17:53:35 dingodave Exp $
+// $Id: vObject.java,v 1.1 2004/07/26 21:36:50 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  * 
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 17:53:35 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/26 21:36:50 $.
+ * @version $Revision: 1.1 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */   
@@ -127,6 +127,9 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
 
          line = (String)file.get(getLineno());
       }
+      if (!checkMandatory()) {
+         throw(new ParseException("Mandatory properties not found", 0));
+      }
    } // end-method
 
 // --------------------------------------------------------------------------
@@ -194,6 +197,32 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       return tmpname;
    } // end-method
 
+// --------------------------------------------------------------------------
+    
+   protected boolean checkMandatory() {
+      boolean result = true;
+      
+      HashMap res = getResources().getAll("MANDATORY");
+      if  (res != null && res.size() > 0) {
+         Iterator iter = res.entrySet().iterator();
+         while (iter.hasNext()) {
+            Map.Entry entry = (Map.Entry)iter.next();
+            String tmpname = (String)res.get((String)entry.getValue());
+            boolean found = false;
+            
+            for (int i = 0; !found && i < this.getProperties().size(); i++) {
+               vObject tmpobj = (vObject)getProperties().elementAt(i);
+               found = tmpobj.getName().equals(tmpname);
+            }
+            if (!found) {
+               result = false;
+               break;
+            }
+         }
+      }
+      
+      return result;
+   }
 // --------------------------------------------------------------------------
     
    public String format() {
