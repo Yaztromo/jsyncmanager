@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDuration.java,v 1.2 2004/09/03 23:24:00 dingodave Exp $
+// $Id: vPeriod.java,v 1.3 2004/10/08 05:41:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vFoldedFile;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 23:24:00 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
+ * @version $Revision: 1.3 $
  */
 public class vPeriod extends vProperty {
    private boolean explicit = false;
@@ -62,12 +62,11 @@ public class vPeriod extends vProperty {
    /**
     * Creates a new instance of vProperty
     * @param file a vFoldedFile instance.
-    * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vPeriod(vFoldedFile file, Integer lineno) throws java.text.ParseException {
+   public vPeriod(vFoldedFile file) throws java.text.ParseException {
       this();
-      parse(file, lineno.intValue());
+      parse(file);
    } // end-constructor
    
 // ==========================================================================
@@ -75,11 +74,10 @@ public class vPeriod extends vProperty {
    /**
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
-    * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   public void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
-      super.parse(file, lineno);
+   public void parse(vFoldedFile file) throws java.text.ParseException {
+      super.parse(file);
 
       String periodstr = (String)getValue();
       parse(periodstr);

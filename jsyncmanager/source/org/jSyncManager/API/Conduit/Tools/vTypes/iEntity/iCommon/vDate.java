@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.4 2004/09/26 20:23:04 dingodave Exp $
+// $Id: vDate.java,v 1.5 2004/10/08 05:41:46 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/26 20:23:04 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
+ * @version $Revision: 1.5 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -65,12 +65,11 @@ public class vDate extends vProperty {
    /**
     * Creates a new instance of vProperty
     * @param file a vFoldedFile instance.
-    * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vDate(vFoldedFile file, Integer lineno) throws java.text.ParseException {
+   public vDate(vFoldedFile file) throws java.text.ParseException {
       this();
-      parse(file, lineno.intValue());
+      parse(file);
    } // end-constructor
 
 // ==========================================================================
@@ -78,14 +77,13 @@ public class vDate extends vProperty {
    /**
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
-    * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   public void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
+   public void parse(vFoldedFile file) throws java.text.ParseException {
       int pos = 0;
       int value = 0;
       
-      super.parse(file, lineno);
+      super.parse(file);
 
       String datestr = (String)getValue();
       parse(datestr);
@@ -96,7 +94,6 @@ public class vDate extends vProperty {
    /**
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
-    * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
    public void parse(String datestr) throws java.text.ParseException {

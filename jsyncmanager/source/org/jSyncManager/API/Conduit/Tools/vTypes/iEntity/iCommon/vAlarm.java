@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vAlarm.java,v 1.1 2004/09/03 05:33:41 dingodave Exp $
+// $Id: vAlarm.java,v 1.2 2004/10/08 05:41:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Implements the ALARM type for the vCalendar class, according to 
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 05:33:41 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
+ * @version $Revision: 1.2 $
  */
 public class vAlarm extends vObject {
    private static java.util.ResourceBundle vEventResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vAlarmResources");
@@ -56,9 +56,9 @@ public class vAlarm extends vObject {
    
 // --------------------------------------------------------------------------
     
-   public vAlarm(vFoldedFile file, Integer lineno) throws ParseException, IOException {
+   public vAlarm(vFoldedFile file) throws ParseException, IOException {
       this();
-      parse(file, lineno.intValue());
+      parse(file);
    } // end-constructor
    
 // --------------------------------------------------------------------------
@@ -75,8 +75,8 @@ public class vAlarm extends vObject {
     * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   public void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
-      super.parse(file, lineno);
+   public void parse(vFoldedFile file) throws java.text.ParseException {
+      super.parse(file);
    } // end-method
    
 // --------------------------------------------------------------------------
@@ -122,49 +122,49 @@ public class vAlarm extends vObject {
       HashMap res = getResources().getAll(getName().toUpperCase() + ".PROPERTY");
 
       if (getProperties().getProperty("TRIGGER") == null) {
-         throw(new ParseException("Bad format: TRIGGER must be included", this.getLineno()));
+         throw(new ParseException("Bad format: TRIGGER must be included", 0));
       }
       if (getProperties().getProperties("TRIGGER").size() > 1) {
-         throw(new ParseException("Bad format: TRIGGER can only be included once", this.getLineno()));
+         throw(new ParseException("Bad format: TRIGGER can only be included once", 0));
       }
       if (getProperties().getProperty("ACTION") == null) {
-         throw(new ParseException("Bad format: ACTION must be included", this.getLineno()));
+         throw(new ParseException("Bad format: ACTION must be included", 0));
       }
       if (getProperties().getProperties("ACTION").size() > 1) {
-         throw(new ParseException("Bad format: ACTION canm only be included once", this.getLineno()));
+         throw(new ParseException("Bad format: ACTION canm only be included once", 0));
       }
          
       if ((getProperties().getProperty("DURATION") != null && getProperties().getProperty("REPEAT") == null) ||
          (getProperties().getProperty("DURATION") == null && getProperties().getProperty("REPEAT") != null)) {
-            throw(new ParseException("DURATION and REPEAT must be included together", this.getLineno()));
+            throw(new ParseException("DURATION and REPEAT must be included together", 0));
       }
       
       vProperty action = getProperties().getProperty("ACTION");
       if (action.equals("AUDIO")) {
          if (getProperties().getProperties("ATTACH").size() > 1) {
-            throw(new ParseException("Only one attachment may be included", this.getLineno()));
+            throw(new ParseException("Only one attachment may be included", 0));
          }
       }
       if (action.equals("DISPLAY") && getProperties().getProperty("DESCRIPTION") == null) {
-         throw(new ParseException("Bad format: DESCRIPTION must be included", this.getLineno()));
+         throw(new ParseException("Bad format: DESCRIPTION must be included", 0));
       }
       if (action.equals("EMAIL")) {
          if (getProperties().getProperty("DESCRIPTION") == null) {
-            throw(new ParseException("Bad format: DESCRIPTION must be included", this.getLineno()));
+            throw(new ParseException("Bad format: DESCRIPTION must be included", 0));
          }
          if (getProperties().getProperty("SUMMARY") == null) {
-            throw(new ParseException("Bad format: SUMMARY must be included", this.getLineno()));
+            throw(new ParseException("Bad format: SUMMARY must be included", 0));
          }
          if (getProperties().getProperty("ATTENDEE") == null) {
-            throw(new ParseException("Bad format: ATTENDEE must be included", this.getLineno()));
+            throw(new ParseException("Bad format: ATTENDEE must be included", 0));
          }
       }
       if (action.equals("PROCEDURE")) {
          if (getProperties().getProperty("ATTACH") == null) {
-            throw(new ParseException("Bad format: ATTACH must be included", this.getLineno()));
+            throw(new ParseException("Bad format: ATTACH must be included", 0));
          }
          if (getProperties().getProperties("ATTACH").size() > 1) {
-            throw(new ParseException("Only one attachment may be included", this.getLineno()));
+            throw(new ParseException("Only one attachment may be included", 0));
          }
       }
    }

@@ -20,12 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDaylight.java,v 1.1 2004/08/14 19:55:27 dingodave Exp $
+// $Id: vDstStdComponent.java,v 1.1 2004/09/03 05:33:33 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.util.GregorianCalendar;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.ResourceBundle;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
@@ -37,10 +39,10 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * Specifies daylight savings time settings.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/14 19:55:27 $.
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 05:33:33 $.
  * @version $Revision: 1.1 $
  */
-public class vDstStdComponent extends vProperty {
+public class vDstStdComponent extends vObject {
 
 // ==========================================================================
 
@@ -59,9 +61,9 @@ public class vDstStdComponent extends vProperty {
     * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vDstStdComponent(vFoldedFile file, Integer lineno) throws java.text.ParseException {
+   public vDstStdComponent(vFoldedFile file) throws java.text.ParseException {
       this();
-      parse(file, lineno.intValue());
+      parse(file);
    } // end-constructor
 
 // ==========================================================================
@@ -79,6 +81,27 @@ public class vDstStdComponent extends vProperty {
       return new String(tmpstr);
    } // end-method
    
+// --------------------------------------------------------------------------
+    
+   /** checkMandatory() checks for mandatory elements, mutually exclusive elements,
+    *  or mutually mandatory elements. 
+    */
+   protected void checkMandatory() throws ParseException {
+      super.checkMandatory();
+
+      HashMap res = getResources().getAll(getName().toUpperCase() + ".PROPERTY");
+      
+      if (getProperties().getProperty("DTSTART") == null) {
+         throw(new ParseException("DTSTART not found (Mandatory Property)", 0));
+      }
+      if (getProperties().getProperty("TZOFFSETTO") == null) {
+         throw(new ParseException("TZOFFSETTO not found (Mandatory Property)", 0));
+      }
+      if (getProperties().getProperty("TZOFFSETFROM") == null) {
+         throw(new ParseException("TZOFFSETFROM not found (Mandatory Property)", 0));
+      }
+   }
+
 // ==========================================================================
     
 }

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPeriod.java,v 1.2 2004/09/03 05:35:07 dingodave Exp $
+// $Id: vDuration.java,v 1.3 2004/10/08 05:41:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -30,8 +30,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for iCalendar date/time durations.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 05:35:07 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
+ * @version $Revision: 1.3 $
  */
 public class vDuration extends vProperty {
    int years = 0;
@@ -68,9 +68,9 @@ public class vDuration extends vProperty {
     * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vDuration(vFoldedFile file, Integer lineno) throws java.text.ParseException {
+   public vDuration(vFoldedFile file) throws java.text.ParseException {
       this();
-      parse(file, lineno.intValue());
+      parse(file);
    } // end-constructor
    
    // ==========================================================================
@@ -81,8 +81,8 @@ public class vDuration extends vProperty {
     * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public void parse(vFoldedFile file, int lineno) throws java.text.ParseException {
-      super.parse(file, lineno);
+   public void parse(vFoldedFile file) throws java.text.ParseException {
+      super.parse(file);
       
       String periodstr = (String)getValue();
       parse(periodstr);
