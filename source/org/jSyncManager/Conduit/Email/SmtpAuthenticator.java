@@ -20,40 +20,35 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpAuthenticator.java,v 1.4 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: SmtpAuthenticator.java,v 1.5 2003/09/15 12:05:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
 
 // ==========================================================================
 
-/*
- * SmtpAuthenticator.java
- *
- * Created on March 19, 2003, 9:46 PM
- * @author  dingodave
- */
-
-/**
- * Authenticates the SMTP user.
- */
+/** A class to authenticate the SMTP user.
+  * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 public class SmtpAuthenticator extends javax.mail.Authenticator {
    private String user = null;
    private String pwd = null;
 
 // ==========================================================================
 
-   /** Creates a new instance of SmtpAuthenticator */
+   /** Creates a new instance of SmtpAuthenticator.
+     */
    protected SmtpAuthenticator() {
    } // end-method
 
 // --------------------------------------------------------------------------
     
-   /**
-    * Creates a new instance of SmtpAuthenticator with given userid and password.
-    * @param user User ID to be used in SMTP authentication.
-    * @param pwd Password to be used in SMTP authentication.
-    */   
+   /** Creates a new instance of SmtpAuthenticator with given userid and password.
+     * @param user User ID to be used in SMTP authentication.
+     * @param pwd Password to be used in SMTP authentication.
+     */   
    public SmtpAuthenticator(String user, String pwd) {
       this.user = user;
       this.pwd = pwd;
@@ -61,6 +56,9 @@ public class SmtpAuthenticator extends javax.mail.Authenticator {
 
 // ==========================================================================
 
+   /** Retrieves the password authentication object.
+     * @return the password authentication object.
+     */
    javax.mail.PasswordAuthentication getPasswordAuthenticator() {
       return new javax.mail.PasswordAuthentication(user, pwd);
    } // end-method

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.19 2003/09/13 19:08:29 yaztromo Exp $
+// $Id: Email.java,v 1.20 2003/09/15 12:05:08 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -41,62 +41,46 @@ import javax.mail.internet.*;
 
 // ==========================================================================
 
-/** This jConduit simply dumps the contents of the standard Palm application
- * databases to nicely formatted text files in the users home directory.
- * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br> Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.19 $
- */
-
+/** The Email jConduit class.
+  * This jConduit simply dumps the contents of the standard Palm application
+  * databases to nicely formatted text files in the users home directory.
+  * @author David Bartmess &lt;dingodave@edingo.net&gt;
+  * <br> Last modified by: $Author: dingodave $.
+  * @version $Revision: 1.20 $
+  */
 public final class Email extends AbstractConduit {
-   /**
-    * Properties file name.
-    */   
+   /** Properties file name.                          */
    public static final String PROP_FILENAME = "jsync_email.properties";
-   /**
-    * Database name.
-    */   
+
+   /** Database name.                                 */
    public static final String DBNAME = "MailDB";
-   /**
-    * Name of directory to place output into.
-    */   
+
+   /** Name of directory to place output into.        */
    public static final String DUMP_DIRNAME = "Email";
-   /**
-    * Configuration properties object.
-    */   
-   protected transient Properties config = null;
+
+   /** Configuration properties object.               */
+   private transient Properties config = null;
     
-   /**
-    * Hashmap of message IDs.
-    */   
-   protected transient HashMap map = null;
+   /** Hashmap of message IDs.                        */
+   private transient HashMap map = null;
     
-   /**
-    * Connections Panel object.
-    */   
-   protected transient ConnectionsPanel configPanel = null;
+   /** Connections Panel object.                      */
+   private transient ConnectionsPanel configPanel = null;
     
-   /**
-    * Vector of ALL email connections in database.
-    */   
-   protected transient Vector emailConns = null;
-   /**
-    * Vector of ALL emails in database
-    */   
-   protected transient Vector vEmails = null;
+   /** Vector of ALL email connections in database.   */
+   private transient Vector emailConns = null;
+
+   /** Vector of ALL emails in database.              */
+   private transient Vector vEmails = null;
     
-   /**
-    * outbox category id
-    */   
-   protected transient byte outbox = -1;
-   /**
-    * inbox category id.
-    */   
-   protected transient byte inbox = -1;
-   /**
-    * sent category id.
-    */   
-   protected transient byte sent = -1;
+   /** Outbox category id.                            */
+   private transient byte outbox = -1;
+
+   /** Inbox category id.                             */   
+   private transient byte inbox = -1;
+
+   /** Sent category id.                              */   
+   private transient byte sent = -1;
 
    private static final long serialVersionUID = 5668195204890920577L;
 
@@ -104,23 +88,21 @@ public final class Email extends AbstractConduit {
     
 // ==========================================================================
 
-   /**
-    * Creates a new instance of Email
-    * @throws MessagingException Messaging Exception.
-    * @throws NoSuchProviderException Invalid or missing Provider.
-    * @throws IOException I/O Exception in stream output.
-    */
+   /** Creates a new instance of Email.
+     * @throws MessagingException Messaging Exception.
+     * @throws NoSuchProviderException Invalid or missing Provider.
+     * @throws IOException I/O Exception in stream output.
+     */
    public Email() throws javax.mail.MessagingException, javax.mail.NoSuchProviderException, IOException {
       super();
    } // end-constructor
     
 // ==========================================================================
 
-   /**
-    * Create and return the Configuration Panel for this class.
-    * @return Returns the Configuration Panel object.
-    */   
-   protected JPanel constructConfigPanel() {
+   /** Create and return the Configuration Panel for this class.
+     * @return Returns the Configuration Panel object.
+     */   
+   private JPanel constructConfigPanel() {
       if (configPanel == null) {
          configPanel = new ConnectionsPanel();
       }
@@ -130,22 +112,20 @@ public final class Email extends AbstractConduit {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * Retrieve resource bundle file name.
-    * @return Returns the name of the resource bundle file.
-    */   
-   protected String getResourceBundleName() {
+   /** Retrieve resource bundle file name.
+     * @return Returns the name of the resource bundle file.
+     */   
+   private String getResourceBundleName() {
       return "org.jSyncManager.Conduit.Resources.Text.EmailConduitResources";
    } // end-method
     
 // --------------------------------------------------------------------------
 
-   /**
-    * This method is called when this jConduit is given the opportunity to synchronize.
-    * @param user DLP User Info block.
-    * @param conduitHandler he handle to the active ConduitHandler to use for synchronization.
-    * @exception NotConnectedException thrown if the connection to the Palm is lost.
-    */
+   /** This method is called when this jConduit is given the opportunity to synchronize.
+     * @param user DLP User Info block.
+     * @param conduitHandler he handle to the active ConduitHandler to use for synchronization.
+     * @exception NotConnectedException thrown if the connection to the Palm is lost.
+     */
    public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
       MailAppBlock mailAppBlock=null;
       MailRecord mailRec=null;
@@ -354,14 +334,13 @@ public final class Email extends AbstractConduit {
 
 // --------------------------------------------------------------------------
 
-   /**
-    * Fetch all pending email from connections.
-    * @param handler Conduit handler for logging.
-    * @throws NoSuchProviderException Invalid provider.
-    * @throws MessagingException Errors occured in message processing.
-    * @throws IOException I/O Errors occurred in stream processing.
-    */   
-   protected void fetch(ConduitHandler handler) throws javax.mail.NoSuchProviderException, MessagingException, IOException {
+   /** Fetch all pending email from connections.
+     * @param handler Conduit handler for logging.
+     * @throws NoSuchProviderException Invalid provider.
+     * @throws MessagingException Errors occured in message processing.
+     * @throws IOException I/O Errors occurred in stream processing.
+     */   
+   private void fetch(ConduitHandler handler) throws javax.mail.NoSuchProviderException, MessagingException, IOException {
       Vector tmpvec = new Vector(1,1);
       for (int i = 0; i < getEmailConns().size(); i++) {
          if (getEmailConns().elementAt(i) instanceof PopMail) {
@@ -390,15 +369,14 @@ public final class Email extends AbstractConduit {
     
 // --------------------------------------------------------------------------
     
-   /**
-    * Retrieve email connections from properties file.
-    * @param handler Conduit handler for logging.
-    * @throws MessagingException Messaging error.
-    * @throws NoSuchProviderException Invalid or missing provider.
-    * @throws IOException I/O error in stream output.
-    * @return Vector of EmailBase types.
-    */   
-   protected Vector getEmail_connections(ConduitHandler handler) throws javax.mail.MessagingException, javax.mail.NoSuchProviderException, IOException {
+   /** Retrieve email connections from properties file.
+     * @param handler Conduit handler for logging.
+     * @throws MessagingException Messaging error.
+     * @throws NoSuchProviderException Invalid or missing provider.
+     * @throws IOException I/O error in stream output.
+     * @return Vector of EmailBase types.
+     */   
+   private Vector getEmail_connections(ConduitHandler handler) throws javax.mail.MessagingException, javax.mail.NoSuchProviderException, IOException {
       String name = Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + PROP_FILENAME;
       if (getEmailConns().size() <= 0) {
          try {
@@ -600,10 +578,9 @@ public final class Email extends AbstractConduit {
 
 // --------------------------------------------------------------------------
 
-   /**
-    * Get Hashmap of email IDs from properties.
-    * @throws IOException I/O Exception in stream handling.
-    */   
+   /** Get Hashmap of email IDs from properties.
+     * @throws IOException I/O Exception in stream handling.
+     */   
    public void readMap() throws java.io.IOException {
       String name = Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME+System.getProperty("file.separator")+"Inbox.ndx";
       try {
@@ -618,10 +595,9 @@ public final class Email extends AbstractConduit {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * Write hashmap of email IDs to properties file.
-    * @throws IOException I/O Exception in stream handling.
-    */   
+   /** Write hashmap of email IDs to properties file.
+     * @throws IOException I/O Exception in stream handling.
+     */   
    public void writeMap() throws java.io.IOException {
       String filepath = Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME+System.getProperty("file.separator");
       String filename = "Inbox.ndx";
@@ -639,11 +615,10 @@ public final class Email extends AbstractConduit {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * Check whether the given message ID already exists in the hashmap.
-    * @param msgid message id to check against hashmap for existence.
-    * @return Returns 1 if message id is found, 0 if not.
-    */   
+   /** Check whether the given message ID already exists in the hashmap.
+     * @param msgid message id to check against hashmap for existence.
+     * @return Returns 1 if message id is found, 0 if not.
+     */   
    public boolean exists(String msgid) {
       return getMap().containsValue(msgid);
    } // end-method

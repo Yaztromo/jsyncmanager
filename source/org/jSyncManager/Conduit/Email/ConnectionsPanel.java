@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.12 2003/09/13 19:08:28 yaztromo Exp $
+// $Id: ConnectionsPanel.java,v 1.13 2003/09/15 12:05:07 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -32,9 +32,11 @@ import java.util.*;
 
 // ==========================================================================
 
-/** ConnectionsPanel.java
-  *
-  * @author  dingodave
+/** The GUI configuration panel class for the Email jConduit.
+  * This class provides the panel for configuring the Email jConduit.
+  * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
   */
 public class ConnectionsPanel extends javax.swing.JPanel {
    private javax.swing.JTextField txtHost;
@@ -67,7 +69,7 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // ==========================================================================
 
-   /** Creates new form ConnectionsPanel.
+   /** Creates a new ConnectionsPanel panel object.
      */
    public ConnectionsPanel() {
       initComponents();
@@ -76,10 +78,9 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * Create new ConnectionsPanel with Vector of EmailBase types.
-    * @param connections Vector of EmailBase types for inclusion into connections list.
-    */   
+   /** Create a new ConnectionsPanel with Vector of EmailBase types.
+     * @param connections Vector of EmailBase types for inclusion into connections list.
+     */   
    public ConnectionsPanel(Vector connections) {
       this();
       setConns(connections);
@@ -976,10 +977,9 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * Checks whether this is a Pop3Mail object.
-    * @return 1 if this is a Pop3Mail object, 0 if not.
-    */   
+   /** Checks whether this is a Pop3Mail object.
+     * @return <b>true</b> if this is a Pop3Mail object, <b>false</b> otherwise.
+     */   
    public boolean isPop3() {
       boolean ret = false;
       if (getRbPop3().isSelected()) {
@@ -991,10 +991,9 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * Getter for property conns, with SMTP set.
-    * @return SmtpMail connection, or null if none exists.
-    */
+   /** Getter for property conns, with SMTP set.
+     * @return SmtpMail connection, or null if none exists.
+     */
    public SmtpMail getSMTPConn() {
       SmtpMail smtp = null;
       int size = ((javax.swing.DefaultListModel)getConnList().getModel()).size();
@@ -1010,12 +1009,11 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * Writer for property email_connections properties.
-    * @return the name of the file we saved to.
-    * @throws FileNotFoundException if the properties file cannot be found or written.
-    * @throws IOException in case of I/O exception in the stream output.
-    */
+   /** Writer for property email_connections properties.
+     * @return the name of the file we saved to.
+     * @throws FileNotFoundException if the properties file cannot be found or written.
+     * @throws IOException in case of I/O exception in the stream output.
+     */
    public String writeEmailProperties() throws FileNotFoundException, IOException {
       int count = getConns().size();
       String filename = org.jSyncManager.API.Threads.Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + ResourceBundle.getBundle(getResourceBundleName()).getString("properties.file");
@@ -1048,12 +1046,6 @@ public class ConnectionsPanel extends javax.swing.JPanel {
 // --------------------------------------------------------------------------
 
    /** Retrieves the name of the class to use as the Conduits Resource Bundle.
-     * This method should return a String containing the fully-qualified classname
-     * of the class to use for this jConduits textual resources.
-     * You may return null from this method, however if you do so you're expected to
-     * override the getConduitName and getConduitDescription methods to return suitable data.
-     * We suggest using Resource Bundles to ensure that your jConduits can be translated to other
-     * languages.
      * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
      */
    protected String getResourceBundleName() {
@@ -1062,10 +1054,9 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /**
-    * main test function.
-    * @param args No arguments necessary.
-    */   
+   /** Main test function.
+     * @param args No arguments necessary.
+     */   
    public static void main(String args[]) {
       javax.swing.JFrame frame = new javax.swing.JFrame("Test");
       frame.getContentPane().add(new ConnectionsPanel());
