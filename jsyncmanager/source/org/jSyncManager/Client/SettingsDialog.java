@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 3.2 2004/05/06 15:08:59 yaztromo Exp $
+// $Id: SettingsDialog.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import java.util.ResourceBundle;
   * Parent dialog window that manages a tabbed pane with
   * UserPreferences, Connection, and jConduit settings panels.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 15:08:59 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.3 $
   */
 
 public class SettingsDialog extends JDialog {
@@ -121,6 +121,8 @@ public class SettingsDialog extends JDialog {
       gridBagConstraints.weightx = 1.0;
       gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
       this.getContentPane().add(buttonPanel, gridBagConstraints);
+      
+      setLocationRelativeTo(null);
    } // end-constructor
     
 // ==========================================================================
@@ -316,6 +318,18 @@ public class SettingsDialog extends JDialog {
       this.cancel = cancel;
    } // end-method
     
+// --------------------------------------------------------------------------
+
+   /** Sets the visibility of this dialog.
+     * @param b <b>true</b> if this dialog should be visible, <b>false</b> otherwise.
+     */
+   public void show() {
+      java.awt.Rectangle rect=getBounds();
+      java.awt.Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+      setBounds((dimension.width - rect.width) / 2, (dimension.height - rect.height) / 2, rect.width, rect.height);
+      super.show();
+   } // end-method
+
 // ==========================================================================
     
 } // end-class
