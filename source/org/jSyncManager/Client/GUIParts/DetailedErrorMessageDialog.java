@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 1.6 2003/06/16 07:01:05 dingodave Exp $
+// $Id: DetailedErrorMessageDialog.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -32,9 +32,9 @@ import java.util.*;
 // ==========================================================================
 
 /** A class to provide an error dialog that can contain a detailed error message.
-  * @author Ian Dallas &lt;occupant@iandallas.com&gt;
-  * @author Last modified by: $Author: dingodave $ on $Date: 2003/06/16 07:01:05 $.
-  * @version $Revision: 1.6 $
+  * @author Ian Dallas 
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {

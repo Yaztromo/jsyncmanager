@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractSettingsPanel.java,v 1.10 2003/06/16 23:14:18 dingodave Exp $
+// $Id: AbstractSettingsPanel.java,v 1.11 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,9 +36,9 @@ import java.awt.event.*;
 
 /** The Abstract Settings Panel.
   * This class is the abstract parent of all settings panels.
-  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 23:14:18 $.
-  * @version $Revision: 1.10 $
+  * @author Ian DALLAS 
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.11 $
   */
 
 public abstract class AbstractSettingsPanel extends JPanel implements ActionListener {

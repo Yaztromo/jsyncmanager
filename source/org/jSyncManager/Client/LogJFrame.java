@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.8 2003/06/17 21:04:06 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.9 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,9 +42,9 @@ import org.jSyncManager.API.Threads.Synchronizer;
 
 /** The Log Frame.
   * This class contains the frame for the sync log.
-  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 21:04:06 $.
-  * @version $Revision: 1.8 $
+  * @author Ian DALLAS 
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.9 $
   */
 
 public class LogJFrame extends JFrame {

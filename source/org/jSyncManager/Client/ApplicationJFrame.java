@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.16 2003/06/17 20:00:20 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.17 2003/07/09 09:09:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,9 +41,9 @@ import org.jSyncManager.Client.GUIParts.*;
 
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
-  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 20:00:20 $.
-  * @version $Revision: 1.16 $
+  * @author Ian DALLAS
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/09 09:09:39 $.
+  * @version $Revision: 1.17 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {

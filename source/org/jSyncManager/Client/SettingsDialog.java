@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.11 2003/06/13 06:48:07 dingodave Exp $
+// $Id: SettingsDialog.java,v 1.12 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,9 +36,9 @@ import java.util.ResourceBundle;
 /** The Settings dialog.
  * Parent dialog window that manages a tabbed pane with
  * UserPreferences, Connection, and jConduit settings panels.
- * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/13 06:48:07 $.
- * @version $Revision: 1.11 $
+ * @author Ian DALLAS 
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+ * @version $Revision: 1.12 $
  */
 
 public class SettingsDialog extends JDialog {

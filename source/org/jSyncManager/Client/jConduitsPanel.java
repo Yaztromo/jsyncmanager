@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.16 2003/06/17 04:47:40 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.17 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -39,9 +39,9 @@ import org.jSyncManager.Client.GUIParts.*;
 
 /** The jConduits Panel.
  * This class handles the jConduits panel.
- * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 04:47:40 $.
- * @version $Revision: 1.16 $
+ * @author Ian DALLAS 
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+ * @version $Revision: 1.17 $
  */
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
    protected JList jConduitList;
