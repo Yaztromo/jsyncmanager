@@ -20,12 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAppBlock.java,v 1.4 2004/12/15 11:23:12 yaztromo Exp $
+// $Id: PluckerAppBlock.java,v 1.5 2005/01/06 04:02:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
 
-import org.jSyncManager.API.Tools.PalmDataTypes.AbstractBitmap;
+import org.jSyncManager.API.Tools.PalmDataTypes.Bitmaps.Bitmap;
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
 import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.UnsignedByte;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A class to represent a Plucker application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 11:23:12 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/06 04:02:56 $.
+  * @version $Revision: 1.5 $
   */
 
 public class PluckerAppBlock extends DLPBlock {
@@ -47,8 +47,8 @@ public class PluckerAppBlock extends DLPBlock {
    private String versionInfoString;
    private String titleString;
    
-   private AbstractBitmap primaryIcon;
-   private AbstractBitmap smallIcon;
+   private Bitmap primaryIcon;
+   private Bitmap smallIcon;
 
 // ==========================================================================
 
@@ -80,8 +80,8 @@ protected void generateData() {
    size+=versionInfoString.length()+(versionInfoString.length()%2==0?2:1);
    size+=titleString.length()+(titleString.length()%2==0?2:1);
 
-   byte[] primaryIconData = primaryIcon.getData();
-   byte[] smallIconData = smallIcon.getData();
+   byte[] primaryIconData = primaryIcon.toByteArray();
+   byte[] smallIconData = smallIcon.toByteArray();
    size+=primaryIconData.length;
    size+=smallIconData.length;
    
@@ -180,14 +180,14 @@ protected void parseFields() throws ParseException {
    System.arraycopy(data, i, buffer, 0, numBytes);
    i+=numBytes;
    
-   primaryIcon = AbstractBitmap.parseData(buffer);
+   primaryIcon = new Bitmap(buffer);
    
    numBytes = (int)UnsignedByte.unsignedBytes2Char(data[i++], data[i++]) * 2;
    buffer = new byte[numBytes];
    System.arraycopy(data, i, buffer, 0, numBytes);
    i+=numBytes;
    
-   smallIcon = AbstractBitmap.parseData(buffer);
+   smallIcon = new Bitmap(buffer);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -240,7 +240,7 @@ public void setTitle(String title) {
 /** Retrieves the primary icon for this app block.
   * @return the primary icon for this app block.
   */
-public AbstractBitmap getPrimaryIcon() {
+public Bitmap getPrimaryIcon() {
    return primaryIcon;
 } // end-method
 
@@ -249,7 +249,7 @@ public AbstractBitmap getPrimaryIcon() {
 /** Sets the primary icon for this app block.
   * @param icon primary icon for this app block.
   */
-public void setPrimaryIcon(AbstractBitmap icon) {
+public void setPrimaryIcon(Bitmap icon) {
    primaryIcon = icon;
 } // end-method
 
@@ -258,7 +258,7 @@ public void setPrimaryIcon(AbstractBitmap icon) {
 /** Retrieves the small icon for this app block.
   * @return the small icon for this app block.
   */
-public AbstractBitmap getSmallIcon() {
+public Bitmap getSmallIcon() {
    return smallIcon;
 } // end-method
 
@@ -267,7 +267,7 @@ public AbstractBitmap getSmallIcon() {
 /** Sets the small icon for this app block.
   * @param icon small icon for this app block.
   */
-public void setSmallIcon(AbstractBitmap icon) {
+public void setSmallIcon(Bitmap icon) {
    smallIcon = icon;
 } // end-method
 

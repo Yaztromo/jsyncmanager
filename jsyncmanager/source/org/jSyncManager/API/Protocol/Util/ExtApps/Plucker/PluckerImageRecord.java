@@ -20,14 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerImageRecord.java,v 1.5 2004/12/16 03:21:01 yaztromo Exp $
+// $Id: PluckerImageRecord.java,v 1.6 2005/01/02 10:08:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.ParseException;
-import org.jSyncManager.API.Tools.PalmDataTypes.AbstractBitmap;
+import org.jSyncManager.API.Tools.PalmDataTypes.Bitmaps.Bitmap;
 
 import java.util.*;
 
@@ -35,14 +35,14 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/16 03:21:01 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
+  * @version $Revision: 1.6 $
   */
 
 public class PluckerImageRecord extends PluckerAbstractDataRecord {
 
    /** A handle to the bitmap object.                       */
-   protected AbstractBitmap bitmap = null;
+   protected Bitmap bitmap = null;
 
 // ==========================================================================
 
@@ -77,7 +77,7 @@ public PluckerImageRecord(DLPRecord record, PluckerIndexRecord indexRec) throws 
   * @return the data block for the subclass's data.
   */
 protected byte[] generateDataBlock() {
-   return bitmap.getData();
+   return bitmap.toByteArray();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -117,7 +117,7 @@ protected void parseFields() throws ParseException {
    } // end-if
 
    // Start parsing this object.
-   bitmap = AbstractBitmap.parseData(workingData);
+   bitmap = new Bitmap(workingData);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -154,9 +154,9 @@ protected byte getRecordType(boolean compressed) {
 // --------------------------------------------------------------------------
 
 /** Retrieves the bitmap contained within this record.
-  * @return the bitmap contained within this record, as an AbstractBitmap instance.
+  * @return the bitmap contained within this record, as an Bitmap instance.
   */
-public AbstractBitmap getBitmap() {
+public Bitmap getBitmap() {
    return bitmap;
 } // end-method
 
@@ -165,7 +165,7 @@ public AbstractBitmap getBitmap() {
 /** Sets the bitmapped data in this record.
   * @param img the bitmapped image for this record.
   */
-public void setBitmap(AbstractBitmap img) {
+public void setBitmap(Bitmap img) {
    bitmap = img;
 } // end-method
  

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDatabase.java,v 1.3 2005/01/02 10:08:37 yaztromo Exp $
+// $Id: PluckerDatabase.java,v 1.4 2005/01/10 20:29:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -30,10 +30,13 @@ import org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.UnsignedByte;
-import org.jSyncManager.API.Tools.PalmDataTypes.AbstractBitmap;
+import org.jSyncManager.API.Tools.PalmDataTypes.Bitmaps.*;
 
 import java.net.*;
 import java.util.Vector;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
 
 import javax.xml.parsers.*;
 import org.w3c.dom.*;
@@ -42,8 +45,8 @@ import org.w3c.dom.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/02 10:08:37 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/10 20:29:27 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PluckerDatabase extends DLPDatabase {
@@ -52,6 +55,8 @@ public class PluckerDatabase extends DLPDatabase {
    private PluckerURLHandlerRecord urlHandler = null;
    private PluckerExternalBookmarkRecord extBookmarks = null;
    private PluckerIndexRecord index = null;
+   private int nextRecordIndex = 0;
+   private int nextUniqueID = 0;
 
 // ==========================================================================
 
@@ -141,7 +146,7 @@ public PluckerDatabase(URL home, int depth, PluckerAppBlock appBlock, String[] d
   * @param compressionType the type from PluckerIndexRecord denoting the type of compression to use for compressable records.
   * @exception Exception thrown if we run into something we can't otherwise deal with.
   */
-public PluckerDatabase(URL home, int depth, String title, String version, AbstractBitmap primaryIcon, AbstractBitmap smallIcon, String[] defaultCategories, char compressionType) throws Exception {
+public PluckerDatabase(URL home, int depth, String title, String version, Bitmap primaryIcon, Bitmap smallIcon, String[] defaultCategories, char compressionType) throws Exception {
    // Put together all of the record objects we're going to need.
    PluckerAppBlock appBlock = new PluckerAppBlock();
    appBlock.setTitle(title);
@@ -191,7 +196,7 @@ public PluckerDatabase(URL home, int depth, PluckerAppBlock appBlock, String[] d
   * @param defaultCategories the default categories to use for this database.
   * @exception Exception thrown if we run into something we can't otherwise deal with.
   */
-public PluckerDatabase(URL home, int depth, String title, String version, AbstractBitmap primaryIcon, AbstractBitmap smallIcon, String[] defaultCategories) throws Exception {
+public PluckerDatabase(URL home, int depth, String title, String version, Bitmap primaryIcon, Bitmap smallIcon, String[] defaultCategories) throws Exception {
    this(home, depth, title, version, primaryIcon, smallIcon, defaultCategories, PluckerIndexRecord.ZLIB_COMPRESSION);
 } // end-constructor
 
@@ -236,7 +241,7 @@ private static PluckerAbstractDataRecord parseRecord(DLPRecord rec, PluckerIndex
 public static void main(String args[]) throws Exception {
    String[] cats = { "Test" };
    byte[] iconData = new byte[16*16];
-   AbstractBitmap icon = new AbstractBitmap(iconData);
+   Bitmap icon = new Bitmap(iconData);
 
    PluckerDatabase pdb = new PluckerDatabase(new URL("http://sjs.sourceforge.net"), 0, "TestDoc", "1.0", icon, icon, cats);
    pdb.exportDatabase("TestDoc.pdb");
@@ -272,9 +277,8 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    
    DLPDatabaseInfo dbInfo = new DLPDatabaseInfo();
    
-   char nextRecordID = 0;
    int currDepth = 0;
-   char id = 2;
+   nextUniqueID = 2;
 
 // ..........................................................................
 
@@ -318,7 +322,7 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    categories.setIndex((char)1);
    categories.setDefaultCategories(defaultCategories);
    categories.setIndexRecord(index);
-   categories.setUniqueID(id++);
+   categories.setUniqueID((char)nextUniqueID++);
    addElement(categories);
 
 // ..........................................................................
@@ -333,7 +337,7 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    TitleSubrecord title = new TitleSubrecord();
    
    metadata.setIndexRecord(index);
-   metadata.setUniqueID(id++);
+   metadata.setUniqueID((char)nextUniqueID++);
    addElement(metadata);
 
 // ..........................................................................
@@ -342,7 +346,7 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    urlHandler.setIndex((char)3);
 
    urlHandler.setIndexRecord(index);
-   urlHandler.setUniqueID(id++);
+   urlHandler.setUniqueID((char)nextUniqueID++);
    addElement(urlHandler);
 
 // ..........................................................................
@@ -351,26 +355,28 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
    extBookmarks.setIndex((char)4);
 
    extBookmarks.setIndexRecord(index);
-   extBookmarks.setUniqueID(id++);
+   extBookmarks.setUniqueID((char)nextUniqueID++);
    addElement(extBookmarks);
 
 // ..........................................................................
    
    // Set the next available record ID.
-   nextRecordID = (char)6;
+   nextRecordIndex = (char)6;
 
 // ..........................................................................
 
    // Set-up our root plucker document
    PluckerTextRecord homeRoot = new PluckerTextRecord(index);
    homeRoot.setIndex((char)5);
-   homeRoot.setUniqueID(id++);
+   homeRoot.setUniqueID((char)nextUniqueID++);
    addElement(homeRoot);
 
 // ..........................................................................
 
-   parseXHTMLData(home, homeRoot, nextRecordID, id, depth);
+   parseXHTMLData(home, homeRoot, nextRecordIndex, nextUniqueID, depth);
 
+   System.out.println(UnsignedByte.toString(extBookmarks.getData()));
+   System.out.println("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&");
    System.out.println(extBookmarks.toString());
 
 } // end-method
@@ -549,8 +555,9 @@ protected void handleA(Node n, ParagraphData pd, int index, int id, int depth, i
 
    if (depth == 0) {
       // Add this as an external bookmark
-      System.out.println("*** Adding external bookmark with data \""+hrefNode.getNodeValue()+"\", id = "+id+", paraNum = "+paragraphNum);
+      System.out.print("*** Adding external bookmark with data \""+hrefNode.getNodeValue()+"\", id = "+id+", paraNum = "+paragraphNum);
       myID = extBookmarks.addBookmark(hrefNode.getNodeValue(), (char)id, (char)paragraphNum); // para#
+      System.out.println(", to index "+myID);
    } else {
       // Parse this URL
       // Set-up our root plucker document
@@ -572,10 +579,47 @@ protected void handleA(Node n, ParagraphData pd, int index, int id, int depth, i
 
 // --------------------------------------------------------------------------
 
-protected void handleImg(Node n, ParagraphData pd) {
-   char recID = 0;
+protected void handleImg(Node n, ParagraphData pd, URL url) throws Exception {
+   char recID = (char)nextUniqueID++;
    EmbedImageFunction ret = new EmbedImageFunction(recID);
    pd.addFunction(ret);
+
+   // Parse apart the HTML data
+   NamedNodeMap attribs = n.getAttributes();
+   Node srcNode;
+   srcNode = attribs.getNamedItem("SRC");
+   if(srcNode == null) srcNode = attribs.getNamedItem("src");
+
+   String addrStr = srcNode.getNodeValue();
+   URL addr;
+   
+   try {
+      addr = new URL(addrStr);
+   } catch (MalformedURLException e) {
+      // Try to build the full URL
+      if (url.getPort()==-1) {
+         addr = new URL(url.getProtocol(), url.getHost(), url.getFile().concat(addrStr));
+      }  else {
+         addr = new URL(url.getProtocol(), url.getHost(), url.getPort(), url.getFile().concat(addrStr));
+      } // end-if
+   } // end-catch
+   
+   // Now, load and add in the image itself
+   BufferedImage image = null;
+   try {
+      image = ImageIO.read(addr);
+   } catch (IOException e) {
+      System.out.println( "image missing" );
+      return;
+   } // end-catch
+
+   PluckerImageRecord imgRec = new PluckerImageRecord();
+   imgRec.setBitmap(ImageConverter.convert(image, 16));
+   imgRec.setIndex((char)nextRecordIndex++);
+   imgRec.setUniqueID(recID);
+   imgRec.setIndexRecord(index);
+   addElement(imgRec);
+   
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -714,7 +758,7 @@ protected void handleNode(Node n, ParagraphData pd, int index, int id, int depth
    } // end-if
    
    if (n.getNodeName().toUpperCase().equals("IMG")) {
-      //handleImg(n, pd);
+      handleImg(n, pd, url);
       handleSubNode(n, pd, index, id, depth, paragraphNum, url);
       return;
    } // end-if
