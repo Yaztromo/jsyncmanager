@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.9 2004/09/29 18:10:22 yaztromo Exp $
+// $Id: PADP.java,v 3.10 2004/10/07 06:30:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.*;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/29 18:10:22 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/07 06:30:26 $.
+  * @version $Revision: 3.10 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default queue length.                                           */
@@ -208,7 +208,7 @@ public void enableDebugMode() {
       String debugOutFilename = System.getProperty("jsyncman.debugoutfile");
    if (debugOutFilename!=null) {
       try {
-         FileOutputStream fos = new FileOutputStream(debugOutFilename);
+         FileOutputStream fos = new FileOutputStream(debugOutFilename+"_padp");
          out = new PrintStream(fos);
       } catch (FileNotFoundException e) {
          out = System.out;
@@ -216,7 +216,7 @@ public void enableDebugMode() {
       } // end-catch
    } // end-if
 
-   out.println("[PADP] - PADP Debugging Mode enabled.  Build $Date: 2004/09/29 18:10:22 $");
+   out.println("[PADP] - PADP Debugging Mode enabled.  Build $Date: 2004/10/07 06:30:26 $");
    debugMode = true;
 } // end-method
 
@@ -275,7 +275,7 @@ protected void handleACK(PADP_Packet pkt) {
   * @param pkt the packet that was received.
   */
 protected void handleData(PADP_Packet pkt) {
-   if(debugMode) out.println("[PADP] < Received Data Packet...");
+   if(debugMode) out.println("[PADP] < Received Data Packet.");
    if(interPktTimer != null && interPktTimer.isAlive()) interPktTimer.interrupt();
    interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
    interPktTimer.start();
@@ -283,7 +283,7 @@ protected void handleData(PADP_Packet pkt) {
 
    if(pkt.hasFlag(PADP_Packet.FIRST_FRAGMENT)) {
       if(inputQueue.getSize() == 0) {
-         if(debugMode) out.println("[PADP] - Adding fragment to start of input queue...");
+         if(debugMode) out.println("[PADP] - Adding fragment to start of input queue.");
          inputQueue.addFragment(pkt);
          if(ackTimer != null && ackTimer.isAlive()) ackTimer.interrupt();
          ackTimer = new PacketTimer(2000L, this, debugMode);
@@ -294,7 +294,7 @@ protected void handleData(PADP_Packet pkt) {
       }
    } else {
       if(inputQueue.bytesReceived() == pkt.packetSize) {
-         if(debugMode) out.println("[PADP] - Adding fragment " + (int)pkt.packetSize + " to input queue...");
+         if(debugMode) out.println("[PADP] - Adding fragment " + (int)pkt.packetSize + " to input queue.");
          inputQueue.addFragment(pkt);
          if(ackTimer != null && ackTimer.isAlive()) ackTimer.interrupt();
          ackTimer = new PacketTimer(2000L, this, debugMode);
@@ -306,7 +306,7 @@ protected void handleData(PADP_Packet pkt) {
 
    if (pkt.hasFlag(PADP_Packet.LAST_FRAGMENT)) {
       try {
-         if(debugMode) out.println("[PADP] - Rebuilding packet from " + inputQueue.getSize() + " fragments...");
+         if(debugMode) out.println("[PADP] - Rebuilding packet from " + inputQueue.getSize() + " fragments.");
          readyPackets.addElement(inputQueue.rebuildPacket());
          inputQueue = new PADPFragmentSet();
          synchronized(this) {
@@ -382,7 +382,7 @@ public boolean isConnected() {
   * @return the PADP_Packet object representing the data from the GenericPacket object.
   */
 protected PADP_Packet parsePADPacket(GenericPacket data) {
-   if(debugMode) out.println("[PADP] - Parsing incoming PAD Packet...");
+   if(debugMode) out.println("[PADP] - Parsing incoming PAD Packet.");
    PADP_Packet pkt = PADP_Packet.bytes2Packet(data.data);
    pkt.sourceSocket = data.source;
    pkt.destinationSocket = data.destination;
@@ -444,10 +444,9 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
    GenericPacket data;
 
    try {
-      //data = readyPackets[incReadyQueueStart()];
       data = (GenericPacket)readyPackets.getNextElement();
    } catch(CircularQueueUnderrunException ex) {
-      if(debugMode) out.println("[PADP] - Queue overrun reading from the Ready Packet queue.");
+      if(debugMode) out.println("[PADP] - Queue underrun reading from the Ready Packet queue.");
       data = null;
    }
    return data;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 3.7 2004/09/29 18:10:22 yaztromo Exp $
+// $Id: SLP.java,v 3.8 2004/10/07 06:30:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.*;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/29 18:10:22 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/07 06:30:26 $.
+  * @version $Revision: 3.8 $
   */
 
 public class SLP {
@@ -373,7 +373,7 @@ public synchronized void enableDebugMode() {
    String debugOutFilename = System.getProperty("jsyncman.debugoutfile");
    if (debugOutFilename!=null) {
       try {
-         FileOutputStream fos = new FileOutputStream(debugOutFilename);
+         FileOutputStream fos = new FileOutputStream(debugOutFilename+"_slp");
          out = new PrintStream(fos);
       } catch (FileNotFoundException e) {
          out = System.out;
@@ -381,7 +381,7 @@ public synchronized void enableDebugMode() {
       } // end-catch
    } // end-if
 
-	out.println("[SLP]  - SLP Debugging Mode enabled.  Build $Date: 2004/09/29 18:10:22 $");
+	out.println("[SLP]  - SLP Debugging Mode enabled.  Build $Date: 2004/10/07 06:30:26 $");
 	debugMode = true;
 } // end-method
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.20 2004/08/12 21:03:12 yaztromo Exp $
+// $Id: JHotSync.java,v 3.21 2004/08/16 03:10:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.io.*;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 21:03:12 $.
-  * @version $Revision: 3.20 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:29 $.
+  * @version $Revision: 3.21 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -599,8 +599,8 @@ public DLPSystemInfo getSystemInfo() throws DLPFunctionCallException, NotConnect
       respPkt = cmpDlpHandler.getDLPPacket(dlp_packet);
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getSystemInfo()", dlperror.getErrorCode());
-   }
-   respPkt.readArgument(1);
+   } // end-catch
+
    return new DLPSystemInfo(respPkt.readArgument(1), respPkt.readArgument(2));
 } //end-method
 

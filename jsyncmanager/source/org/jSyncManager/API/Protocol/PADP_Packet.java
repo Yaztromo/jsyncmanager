@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP_Packet.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: PADP_Packet.java,v 3.4 2004/09/28 23:04:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** PADP_Packet class.
   * This class provides the class representation of a PADP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/28 23:04:46 $.
+  * @version $Revision: 3.4 $
   */
 
 public class PADP_Packet implements Serializable {
@@ -216,7 +216,7 @@ public String toString() {
 	stringbuffer.append("\n  Destination Socket: "+destinationSocket);
 	stringbuffer.append("\n  Source Socket:      "+sourceSocket);
 
-	stringbuffer.append("\n  Flags:               ("+UnsignedByte.intValue(flags)+") ");   
+	stringbuffer.append("\n  Flags:              ("+UnsignedByte.intValue(flags)+") ");   
    if (hasFlag(FIRST_FRAGMENT)) stringbuffer.append("FIRST_FRAGMENT ");
    if (hasFlag(LAST_FRAGMENT)) stringbuffer.append("LAST_FRAGMENT ");
    if (hasFlag(OUT_OF_MEMORY)) stringbuffer.append("OUT_OF_MEMORY ");   
@@ -235,7 +235,7 @@ public String toString() {
 							break;
 		default:			stringbuffer.append("Error -- unknown packet type "+packetType);
 	} // end-switch
-	stringbuffer.append("\n  Body Size:          "+(int)packetSize);
+	stringbuffer.append("\n  Body Size:          "+(int)packetSize).append("\n\n");
 
    stringbuffer.append(UnsignedByte.toString(data, data.length));
 
