@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: LogStreamInterface.java,v 1.1 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,8 +30,8 @@ package org.jSyncManager.Client;
 /** The Log Stream Interface.
   * This interface must be implemented by classes that wish to use the LogStream class.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 01:17:20 $.
+  * @version $Revision: 1.1 $
   */
 
 interface LogStreamInterface {
@@ -42,7 +42,7 @@ interface LogStreamInterface {
   * @param in the line to be logged.
   */
 
-public void postToLog(String in);
+void postToLog(String in);
 
 // ==========================================================================
 

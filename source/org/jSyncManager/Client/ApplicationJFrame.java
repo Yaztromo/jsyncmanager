@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.3 2003/03/01 01:35:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -45,6 +45,7 @@ public class ApplicationJFrame extends JFrame implements WindowListener {
 
   private final static String LOGO_ICON = "org/jSyncManager/Client/Resources/Images/logo_small.png";
   private final static String BACKGROUND_IMAGE = "org/jSyncManager/Client/Resources/Images/background.png";
+  private PrintWriter log = null;
 
   public ApplicationJFrame(UserPreferences preferences) throws Exception {
     addWindowListener(this);
@@ -74,6 +75,10 @@ public class ApplicationJFrame extends JFrame implements WindowListener {
 
     ApplicationJMenuBar menuBar = new ApplicationJMenuBar(this);
     menuBar.setPreferences(preferences);
+
+    // Pass this log object to the Synchronization engine once it's setup
+    // to allow the Log TextArea to accept logging messages.
+    log = new PrintWriter(new LogStream(menuBar), true);
 
     this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     this.setTitle("jSyncManager "+Synchronizer.getVersion());

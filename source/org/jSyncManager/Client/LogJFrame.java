@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -48,7 +48,8 @@ import org.jSyncManager.Client.GUIParts.*;
 
 public class LogJFrame extends JFrame {
 
-  private JEditorPane textArea;
+  //private JEditorPane textArea;
+  private JTextArea textArea;
   private UserPreferences preferences;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
@@ -56,7 +57,9 @@ public class LogJFrame extends JFrame {
 
     this.preferences = preferences;
 
-    textArea = new JEditorPane("text/html", "");
+    //textArea = new JEditorPane("text/html", "");
+    textArea = new JTextArea();
+    textArea.setLineWrap(true);
     textArea.setEditable(false);
     JScrollPane scrollPane = new JScrollPane(textArea);
     scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
@@ -70,6 +73,9 @@ public class LogJFrame extends JFrame {
     this.setIconImage(parent.getIconImage());
     this.setTitle(rb.getString("sync_log"));
 //    this.setLocationRelativeTo(parent);
+    textArea.setColumns(40);
+    textArea.setRows(16);
+    pack();
 
   }
 
@@ -121,8 +127,8 @@ public class LogJFrame extends JFrame {
     menuBar.add(file);
     menuBar.add(edit);
 
-    file.add(exitAction);
     file.add(saveAction);
+    file.add(exitAction);
     edit.add(copyAction);
 
     menuBar.setBackground(java.awt.Color.black);
@@ -161,4 +167,9 @@ public class LogJFrame extends JFrame {
     }
 
   }
+
+public void appendText(String s) {
+   textArea.append(s);
+} // end-method
+
 }

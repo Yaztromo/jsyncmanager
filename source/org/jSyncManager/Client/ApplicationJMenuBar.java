@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,12 +37,13 @@ package org.jSyncManager.Client;
 import javax.swing.*;
 import java.util.ResourceBundle;
 
-public class ApplicationJMenuBar extends JMenuBar {
+public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
 
   private ApplicationJFrame parentFrame;
   private SettingsDialog settingsDialog;
   private UserPreferences preferences;
   private ButtonGroup onSyncOptionsGroup;
+  private LogJFrame logFrame = null;
 
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
@@ -101,9 +102,9 @@ public class ApplicationJMenuBar extends JMenuBar {
     });
 
 
+    logFrame = new LogJFrame(temp, getPreferences());
     log.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent e) {
-        LogJFrame logFrame = new LogJFrame(temp, getPreferences());
         logFrame.show();
       }
     });
@@ -208,5 +209,9 @@ public class ApplicationJMenuBar extends JMenuBar {
       }
     }
   }
+
+public void postToLog(String in) {
+   logFrame.appendText(in);
+} // end-method
 
 }
