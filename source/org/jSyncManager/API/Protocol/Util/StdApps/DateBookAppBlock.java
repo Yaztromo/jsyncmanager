@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 1.3 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: DateBookAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,8 +30,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DateBookAppBlock extends DLPBlock {
@@ -68,7 +68,7 @@ public int findCategoryInfo(int i) {
  * This method was created in VisualAge.
  */
 
-private void generateData() {
+protected void generateData() {
 	data = new byte[392];
 	int l = 0;
 	data[l++] = 0;
@@ -130,7 +130,7 @@ public byte getStartOfWeek() {
 /**
  * This method was created in VisualAge.
  */
-private void parseFields() {
+protected void parseFields() {
 	int counter = 0;
 
 	for(int i = 0; i < 16; i++) {

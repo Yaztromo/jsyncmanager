@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 1.3 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,8 +30,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
 
 public class AddressAppBlock extends DLPBlock {
@@ -112,7 +112,7 @@ public AddressAppBlock(DLPBlock block) {
 private int convertBitmapToOffset(int value) {
 	return (int)(Math.log((double)value)/Math.log(2.0d));
 }
-private void generateData() 	{
+protected void generateData() 	{
 	// Determine the size of the data array
 	int size=0, i=0;
 
@@ -258,7 +258,7 @@ public boolean getViewByCompany() {
 public boolean isFieldModified(int category) {
 	return (modifiedFieldLabelBitmap&category)>0;
 }
-private void parseFields() 	{
+protected void parseFields() 	{
 	// Convert from a byte array to an AddressAppBlock object.
 	char renamedCatsBitmap;
 	String[] catNames=new String[CategoryInfo.MAX_CATEGORIES];
