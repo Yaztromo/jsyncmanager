@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.5 2004/09/03 03:52:51 dingodave Exp $
+// $Id: vObject.java,v 1.6 2004/10/09 16:29:38 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  *
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/09/03 03:52:51 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 16:29:38 $.
+ * @version $Revision: 1.6 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */
@@ -216,12 +216,20 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       return tmpname;
    } // end-method
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
    
    protected void checkMandatory() throws ParseException {
    }
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
+
+   public void checkSingleEntry(String entry) {
+      if (getProperties().getProperties(entry).size() > 1) {
+         throw(new ParseException(entry + " is a mandatory singular entry", 0));
+      }
+   }
+   
+// --------------------------------------------------------------------------
    
    public String format() {
       String tmpstr = BEGIN + ":" + getName().toUpperCase() + CRLF;
@@ -236,7 +244,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       return tmpstr;
    } // end-method
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
    
    /**
     * Convert to String output format
@@ -276,7 +284,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       return tmpstr;
    } // end-method
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
    
    /* Insert DLPRecord contents into parent element.
     * @param rec DLPRecord to be inserted.
@@ -289,7 +297,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       this.setRecordID(rec.getCategory());
    } // end-method
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
    
    /**
     * Getter for property getname.
@@ -299,7 +307,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       return name;
    } // end-method
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
    
    /**
     * Setter for property name.
@@ -309,7 +317,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       this.name = name;
    } // end-method
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
    
    /**
     * Getter for property properties.
@@ -322,7 +330,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
       return properties;
    } // end-method
    
-   // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
    
    /**
     * Setter for property properties.
