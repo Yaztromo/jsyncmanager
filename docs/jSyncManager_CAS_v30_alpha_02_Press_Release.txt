@@ -1,25 +1,50 @@
 PRESS RELEASE
 
-jSyncManager.org announces the second alpha release of the jSyncManager 3.0 Palm Hand-held Synchronization Core Application Set for Java, and the third beta release of the jSyncManager 3.0 API for Java.
+jSyncManager.org announces the second alpha release of the jSyncManager 3.0
+Palm Hand-held Synchronization Core Application Set for Java, and the third
+beta release of the jSyncManager 3.0 API for Java.
 
-TORONTO, CANADA, July 9th, 2003 - The jSyncManager.org Development Team is pleased to announce the latest release of their Java tool for synchronizing PalmOS-based hand held computers the jSyncManager v3.0 Core Application Set alpha 02.  This release builds upon the previous alpha release by improving jConduit plug-in installation, and through a myriad of bug fixes and performance enhancements.
+TORONTO, CANADA, July 9th, 2003 - The jSyncManager.org Development Team is
+pleased to announce the latest release of their Java tool for synchronizing
+PalmOS-based hand held computers the jSyncManager v3.0 Core Application Set
+alpha 02.  This release builds upon the previous alpha release by improving
+jConduit plug-in installation, and through a myriad of bug fixes and
+performance enhancements.
 
-"We're hoping that this will be our last alpha release of the jSyncManager v3.0 Core Application Set", said Brad Barclay, Lead Developer and Project Administrator for jSyncManager.org.  "Once the online help subsystem is in place, the jSyncManager v3.0 Core Application Set will be feature-complete, and ready for beta testing.  We need users to download and test thin release, so we can produce a solid beta".
+"We're hoping that this will be our last alpha release of the jSyncManager
+v3.0 Core Application Set", said Brad Barclay, Lead Developer and Project
+Administrator for jSyncManager.org.  "Once the online help subsystem is in
+place, the jSyncManager v3.0 Core Application Set will be feature-complete,
+and ready for beta testing.  We need users to download and test thin release,
+so we can produce a solid beta".
 
-Also announced today was the simultaneous release of the jSyncManager v3.0 API beta 03.  This release brings the jSyncManager v3.0 API up to the same code level as the API files contained in the jSyncManager v3.0 Core Application Set alpha 02.
+Also announced today was the simultaneous release of the jSyncManager v3.0 API
+beta 03.  This release brings the jSyncManager v3.0 API up to the same code
+level as the API files contained in the jSyncManager v3.0 Core Application Set
+alpha 02.
 
-The jSyncManager v3.0 Core Application Set is licensed under the GNU General Public License (GPL).  The jSyncManager v3.0 API is licensed under the GNU Lesser General Public License (LGPL).  Both are available, along with full source code, for immediate download through the jSyncManager.org web site.
+The jSyncManager v3.0 Core Application Set is licensed under the GNU General
+Public License (GPL).  The jSyncManager v3.0 API is licensed under the GNU
+Lesser General Public License (LGPL).  Both are available, along with full
+source code, for immediate download through the jSyncManager.org web site.
 
 About jSyncManager.org
 
-jSyncManager.org is an Open Source project lead by Brad Barclay and supported by globally dispersed contributors. Since its inception in 1997, The jSyncManager.org Project has sought to bring high-quality, cross platform data synchronization solutions to individual and enterprise users. Since 2002, the project has been available as Open Source, and has received contributions and support from dozens of individuals and major corporations. For more information, please visit the jSyncManager.org Project web site at http://www.jsyncmanager.org.
+jSyncManager.org is an Open Source project lead by Brad Barclay and supported
+by globally dispersed contributors.  Since its inception in 1997, The
+jSyncManager.org Project has sought to bring high-quality, cross platform data
+synchronization solutions to individual and enterprise users.  Since 2002, the
+project has been available as Open Source, and has received contributions and
+support from dozens of individuals and major corporations.  For more
+information, please visit the jSyncManager.org Project web site at
+http://www.jsyncmanager.org.
 
 
 For further information, please contact:
 
-Brad Barclay
-E-mail: bbarclay@jsyncmanager.org
-Phone: +1 416-750-9078 (Canada)
- http://www.jsyncmanager.org
+Brad Barclay 
+E-mail:  bbarclay@jsyncmanager.org 
+Phone:  +1 416-750-9078 (Canada) 
+Web: http://www.jsyncmanager.org
 
 
