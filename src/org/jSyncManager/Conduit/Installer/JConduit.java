@@ -20,20 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JConduit.java,v 1.4 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Conduit.Installer;
+package org.jSyncManager.Conduit.Installer;
 
-import jSyncManager.Protocol.Util.*;
-import jSyncManager.ConduitHandler;
-import jSyncManager.ConduitHandlerException;
+import org.jSyncManager.Protocol.Util.*;
+import org.jSyncManager.ConduitHandler;
+import org.jSyncManager.ConduitHandlerException;
 import java.awt.Component;
 import java.io.*;
 import java.net.URL;
 import java.util.Vector;
-import jSyncManager.Protocol.NotConnectedException;
-import jSyncManager.Conduit.AbstractConduit;
+import org.jSyncManager.Protocol.NotConnectedException;
+import org.jSyncManager.Conduit.AbstractConduit;
 import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
@@ -43,8 +43,8 @@ import javax.swing.filechooser.FileFilter;
   * This jConduit allows the user to install PRC and PDB files from
   * either a local or network filesystem, or via a specified URL.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:32 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.4 $
   */
 
 // ==========================================================================
@@ -157,7 +157,7 @@ public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws No
   */
 
 protected String getResourceBundleName() {
-   return "jSyncManager.Resources.Conduit.InstallerConduitResources";
+   return "org.jSyncManager.Resources.Conduit.InstallerConduitResources";
 } // end-method
 
 // --------------------------------------------------------------------------

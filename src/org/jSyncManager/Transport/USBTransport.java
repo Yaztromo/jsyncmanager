@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransport.java,v 1.7 2002/11/16 16:38:09 dingodave Exp $
+// $Id: USBTransport.java,v 1.8 2002/11/16 18:01:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Transport;
+package org.jSyncManager.Transport;
 
 import java.io.*;
 import java.util.*;
@@ -35,6 +35,8 @@ import usb.core.*;
 import usb.devices.*;
 import usb.remote.*;
 
+import org.jSyncManager.GUIParts.DetailedErrorMessageDialog;
+
 // ==========================================================================
 
 /**
@@ -43,11 +45,11 @@ import usb.remote.*;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 16:38:09 $.
- * @version $Revision: 1.7 $
+ * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 18:01:46 $.
+ * @version $Revision: 1.8 $
  */
 
-public class USBTransport extends jSyncManager.Transport.SLPTransportInterface implements USBListener, ActionListener
+public class USBTransport extends SLPTransportInterface implements USBListener, ActionListener
 {
 	private static final int HANDSPRING_VENDOR_ID = 0x082d;
 	private static final int PALM_VENDOR_ID = 0x0830;
@@ -141,7 +143,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 	 */
 	public String getResourceBundleName()
 	{
-		return "jSyncManager.Resources.Transport.USBTransportResources";
+		return "org.jSyncManager.Resources.Transport.USBTransportResources";
 	}
 	
 	/** Retrieves error information for a given TransportInitException.
@@ -679,7 +681,7 @@ public class USBTransport extends jSyncManager.Transport.SLPTransportInterface i
 				catch (TransportException ex)
 				{
 					// Display a dialog warning the user of the error.
-					jSyncManager.GUIParts.DetailedErrorMessageDialog errdlg = new jSyncManager.GUIParts.DetailedErrorMessageDialog("Transport Exception");
+					DetailedErrorMessageDialog errdlg = new DetailedErrorMessageDialog("Transport Exception");
 				}
 			}
 		}

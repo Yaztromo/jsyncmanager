@@ -20,21 +20,21 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: NetCMP_DLP_Server.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Protocol;
+package org.jSyncManager.Protocol;
 
 import java.net.*;
 import java.io.*;
-import jSyncManager.Tools.*;
+import org.jSyncManager.Tools.*;
 
 /** NetCMP_DLP_Server class.
   * This class provides the server functionality for
   * the remote handling of CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.3 $
   */
   
 public class NetCMP_DLP_Server extends CMP_DLP {

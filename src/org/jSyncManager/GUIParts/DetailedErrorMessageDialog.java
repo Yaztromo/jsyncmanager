@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DetailedErrorMessageDialog.java,v 1.2 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
 import javax.swing.*;
 import java.awt.*;
@@ -33,12 +33,12 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas &lt;occupant@iandallas.com&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/11 06:44:02 $.
-  * @version $Revision: 1.1 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
-  private ListResourceBundle resources=(ListResourceBundle)ResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+  private ListResourceBundle resources=(ListResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
 
   private String descriptionName = resources.getString("detailederror.description");   //"Description: ";
   private String errorName       = resources.getString("detailederror.error");         // "Error: ";

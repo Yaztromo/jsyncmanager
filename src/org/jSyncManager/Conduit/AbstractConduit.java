@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AbstractConduit.java,v 1.2 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Conduit;
+package org.jSyncManager.Conduit;
 
-import jSyncManager.ConduitHandler;
+import org.jSyncManager.ConduitHandler;
 import java.io.Serializable;
-import jSyncManager.Protocol.NotConnectedException;
-import jSyncManager.Protocol.Util.DLPUserInfo;
+import org.jSyncManager.Protocol.NotConnectedException;
+import org.jSyncManager.Protocol.Util.DLPUserInfo;
 import java.util.*;
 import javax.swing.JPanel;
 
@@ -36,8 +36,8 @@ import javax.swing.JPanel;
 
 /** The abstract class representing a jConduit. All jConduits are derived from this class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:32 $.
-  * @version $Revision: 1.1 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+  * @version $Revision: 1.2 $
   */
 
 public abstract class AbstractConduit implements Serializable {

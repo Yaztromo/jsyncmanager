@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManResources_de.java,v 1.5 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Resources;
+package org.jSyncManager.Resources;
 
 /** The German language resources file for the jSyncManager.
   * @author F.v.S &lt;F.v.S@GMX.NET&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 18:19:06 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.5 $
   */
 
 public class JSyncManResources_de extends java.util.ListResourceBundle {

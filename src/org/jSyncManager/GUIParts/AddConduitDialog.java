@@ -20,12 +20,12 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AddConduitDialog.java,v 1.6 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
-import jSyncManager.Conduit.AbstractConduit;
+import org.jSyncManager.Conduit.AbstractConduit;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
@@ -33,8 +33,8 @@ import java.util.ListResourceBundle;
 
 /** This class is a simple dialog used for accepting user input for user-installed Conduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/11 06:44:02 $.
-  * @version $Revision: 1.5 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.6 $
   */
 
 public class AddConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -200,7 +200,7 @@ private Label getpackageLabel() {
 			ivjpackageLabel = new Label();
 			ivjpackageLabel.setName("packageLabel");
 			ivjpackageLabel.setAlignment(1);
-			ivjpackageLabel.setText("jSyncManager.Conduit.");
+			ivjpackageLabel.setText("org.jSyncManager.Conduit.");
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
@@ -245,7 +245,7 @@ private void okButton_ActionPerformed(ActionEvent actionevent) {
 	dispose();
 
 	try {
-		Class class1 = Class.forName("jSyncManager.Conduit." +s+".JConduit");
+		Class class1 = Class.forName("org.jSyncManager.Conduit." +s+".JConduit");
 		conduit = (AbstractConduit)class1.newInstance();
 	} catch(Exception exception) {
 		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "Unable to load class " + s + "\n due to exception: " + exception.toString());

@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ComSelectDialog.java,v 1.5 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
 import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.*;
-import jSyncManager.Transport.*;
+import org.jSyncManager.Transport.*;
 import java.awt.*;
 import java.util.*;
 import java.io.*;
@@ -38,14 +38,14 @@ import java.io.*;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.5 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
    private JRadioButton[] transportRadioBtns;
    private JPanel[] transportPanels;
-   private ListResourceBundle resources=(ListResourceBundle)ResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+   private ListResourceBundle resources=(ListResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
    private CardLayout transPanelLayout=new CardLayout();
    private TitledBorder border1=BorderFactory.createTitledBorder(resources.getString("transportDlgMsg"));
    private TitledBorder border2=BorderFactory.createTitledBorder(resources.getString("transportSelection"));
@@ -115,7 +115,7 @@ public ComSelectDialog(Frame owner) throws Exception {
    Class c;
    for (int j=0;j<i;j++) {
       try {
-         c=Class.forName("jSyncManager.Transport."+values.elementAt(j));
+         c=Class.forName("org.jSyncManager.Transport."+values.elementAt(j));
          v1.add(c.newInstance());
       } /* endtry */
       catch (Throwable t) {

@@ -20,14 +20,14 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JHotSync.java,v 1.5 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Protocol;
+package org.jSyncManager.Protocol;
 
-import jSyncManager.Protocol.Util.*;
-import jSyncManager.Transport.*;
-import jSyncManager.Tools.UnsignedByte;
+import org.jSyncManager.Protocol.Util.*;
+import org.jSyncManager.Transport.*;
+import org.jSyncManager.Tools.UnsignedByte;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.Calendar;
@@ -35,8 +35,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.5 $
   */
 
 public class JHotSync {

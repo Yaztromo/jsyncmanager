@@ -20,13 +20,13 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ConduitManager.java,v 1.3 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager;
+package org.jSyncManager;
 
 import java.util.Vector;
-import jSyncManager.Protocol.Util.*;
+import org.jSyncManager.Protocol.Util.*;
 
 /**
  * An interface for applications that wish to manage Conduit access.
@@ -36,8 +36,8 @@ import jSyncManager.Protocol.Util.*;
  * a mechanism for the ConduitHandler to ruquest this information from the
  * underlying synchronization application.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
- * @version $Revision: 1.2 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+ * @version $Revision: 1.3 $
  */
 
 public interface ConduitManager {

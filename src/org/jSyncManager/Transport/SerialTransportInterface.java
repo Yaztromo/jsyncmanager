@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SerialTransportInterface.java,v 1.2 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Transport;
+package org.jSyncManager.Transport;
 
 import java.util.*;
 
@@ -36,8 +36,8 @@ import java.util.*;
   * an additional method over the standard SLPTransportInterface class.
   * see SLPTransportInterface
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:49 $.
-  * @version $Revision: 1.1 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.2 $
   */
 
 public abstract class SerialTransportInterface extends SLPTransportInterface {

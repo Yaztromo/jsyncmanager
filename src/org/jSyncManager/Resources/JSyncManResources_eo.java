@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManResources_eo.java,v 1.5 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Resources;
+package org.jSyncManager.Resources;
 
 /** The Esperanto language resources file for the jSyncManager.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 18:19:06 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.5 $
   */
 
 public class JSyncManResources_eo extends java.util.ListResourceBundle {

@@ -20,17 +20,17 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: Synchronizer.java,v 2.8 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Threads;
+package org.jSyncManager.Threads;
 
-import jSyncManager.*;
-import jSyncManager.GUIParts.*;
-import jSyncManager.Conduit.*;
-import jSyncManager.Protocol.*;
-import jSyncManager.Protocol.Util.*;
-import jSyncManager.Transport.*;
+import org.jSyncManager.*;
+import org.jSyncManager.GUIParts.*;
+import org.jSyncManager.Conduit.*;
+import org.jSyncManager.Protocol.*;
+import org.jSyncManager.Protocol.Util.*;
+import org.jSyncManager.Transport.*;
 import java.util.*;
 import java.io.*;
 
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
-  * @version $Revision: 2.7 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 2.8 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.7 $";
+   protected static final String version = "$Revision: 2.8 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 

@@ -20,20 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManagerFrame.java,v 1.7 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
-import jSyncManager.GUIParts.*;
-import jSyncManager.Protocol.*;
-import jSyncManager.Protocol.Util.*;
-import jSyncManager.Transport.*;
-import jSyncManager.Conduit.AbstractConduit;
-import jSyncManager.Conduit.DefaultConduit;
-import jSyncManager.Resources.*;
-import jSyncManager.Threads.*;
-import jSyncManager.*;
+import org.jSyncManager.GUIParts.*;
+import org.jSyncManager.Protocol.*;
+import org.jSyncManager.Protocol.Util.*;
+import org.jSyncManager.Transport.*;
+import org.jSyncManager.Conduit.AbstractConduit;
+import org.jSyncManager.Conduit.DefaultConduit;
+import org.jSyncManager.Resources.*;
+import org.jSyncManager.Threads.*;
+import org.jSyncManager.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
@@ -44,8 +44,8 @@ import javax.swing.*;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.7 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -64,7 +64,7 @@ public final class JSyncManagerFrame extends Frame implements ActionListener, It
 	private Menu ivjMenu3;
 	private MenuItem ivjMenuSeparator1;
 	private CheckboxMenuItem ivjautoHidePopups;
-	private ListResourceBundle resEnglishStrings = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+	private ListResourceBundle resEnglishStrings = (ListResourceBundle)ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
 	private RegistrationData registry;
 	private SyncWindow ivjSyncWindow;
 	private SyncFrame ivjSyncFrame;

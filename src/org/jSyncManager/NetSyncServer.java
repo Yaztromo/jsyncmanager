@@ -20,19 +20,19 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: NetSyncServer.java,v 1.3 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager;
+package org.jSyncManager;
 
-import jSyncManager.Threads.*;
+import org.jSyncManager.Threads.*;
 import java.net.*;
 
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
- * @version $Revision: 1.2 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+ * @version $Revision: 1.3 $
  */
 
 public class NetSyncServer extends Thread {

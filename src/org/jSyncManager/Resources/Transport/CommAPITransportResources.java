@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: CommAPITransportResources.java,v 1.2 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Resources.Transport;
+package org.jSyncManager.Resources.Transport;
 
 /** The default (English) language resources file for the CommAPITransport class.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 18:19:06 $.
-  * @version $Revision: 1.1 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.2 $
   */
 
 public class CommAPITransportResources extends java.util.ListResourceBundle {

@@ -20,28 +20,28 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.6 2002/11/15 14:47:44 yaztromo Exp $
+// $Id: Server.java,v 1.7 2002/11/18 22:03:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager;
+package org.jSyncManager;
 
 import java.net.*;
-import jSyncManager.Conduit.*;
-import jSyncManager.Threads.*;
-import jSyncManager.Protocol.Util.*;
-import jSyncManager.Transport.*;
+import org.jSyncManager.Conduit.*;
+import org.jSyncManager.Threads.*;
+import org.jSyncManager.Protocol.Util.*;
+import org.jSyncManager.Transport.*;
 import java.util.*;
 import java.io.*;
 import java.util.zip.*;
-import jSyncManager.GUIParts.JSyncManagerFrame;
+import org.jSyncManager.GUIParts.JSyncManagerFrame;
 import java.rmi.server.*;
 import java.rmi.*;
 
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
- * @version $Revision: 1.6 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/18 22:03:35 $.
+ * @version $Revision: 1.7 $
  */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
@@ -206,7 +206,7 @@ private void configTransport(int num) {
 		
 	// Initialize the transport
 	try {
-      transports[num]=(SLPTransportInterface)Class.forName("jSyncManager.Transport."+type).newInstance();
+      transports[num]=(SLPTransportInterface)Class.forName("org.jSyncManager.Transport."+type).newInstance();
       transports[num].initialize(props, num);
 	} catch (Exception e) {
 		System.err.println("*** Caught exception initializing transport "+num+".");

@@ -20,19 +20,19 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: RegistrationData.java,v 1.5 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager;
+package org.jSyncManager;
 
-import jSyncManager.Conduit.AbstractConduit;
-import jSyncManager.Conduit.DefaultConduit;
+import org.jSyncManager.Conduit.AbstractConduit;
+import org.jSyncManager.Conduit.DefaultConduit;
 import java.awt.Rectangle;
 import java.io.*;
 import java.util.Vector;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
-import jSyncManager.Transport.*;
+import org.jSyncManager.Transport.*;
 
 // ==========================================================================
 
@@ -42,8 +42,8 @@ import jSyncManager.Transport.*;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:48 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+  * @version $Revision: 1.5 $
   */
 
 public final class RegistrationData implements Serializable {

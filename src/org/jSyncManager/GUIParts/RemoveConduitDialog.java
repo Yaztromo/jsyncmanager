@@ -20,21 +20,21 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: RemoveConduitDialog.java,v 1.4 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
-import jSyncManager.Resources.*;
-import jSyncManager.Conduit.*;
+import org.jSyncManager.Resources.*;
+import org.jSyncManager.Conduit.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 
 /** A simple dialog to allow the user to select a jConduit for removal.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:33 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.4 $
   */
 
 public class RemoveConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -210,7 +210,7 @@ private Label getpackageLabel() {
 			ivjpackageLabel = new Label();
 			ivjpackageLabel.setName("packageLabel");
 			ivjpackageLabel.setAlignment(1);
-			ivjpackageLabel.setText("jSyncManager.Conduit.");
+			ivjpackageLabel.setText("org.jSyncManager.Conduit.");
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}

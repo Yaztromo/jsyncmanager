@@ -20,16 +20,16 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: PADP_QueueOverrunException.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Protocol;
+package org.jSyncManager.Protocol;
 
 /** The PADP_QueueOverrunException class.
   * This exeception is generated when the PADP packet incoming queue is overrun.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PADP_QueueOverrunException extends Exception {

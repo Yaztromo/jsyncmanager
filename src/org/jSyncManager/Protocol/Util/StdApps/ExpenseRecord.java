@@ -20,25 +20,25 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ExpenseRecord.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Protocol.Util.StdApps;
+package org.jSyncManager.Protocol.Util.StdApps;
 
-import jSyncManager.Protocol.Util.DLPRecord;
-import jSyncManager.Protocol.Util.DLP_Date;
+import org.jSyncManager.Protocol.Util.DLPRecord;
+import org.jSyncManager.Protocol.Util.DLP_Date;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
-import jSyncManager.Tools.StringManipulator;
+import org.jSyncManager.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.4 $
   */
 
 public class ExpenseRecord extends DLPRecord {
-	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");  //$NON-NLS-1$
+	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");  //$NON-NLS-1$
 	private Calendar expenseDate;
 	private byte expenseType;
 	private byte paymentType;

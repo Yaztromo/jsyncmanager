@@ -20,17 +20,17 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DLPFunctionCallException.java,v 1.3 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Protocol;
+package org.jSyncManager.Protocol;
 
 /** The DLPFunctionCallException class.
   * This exception is thrown by methods in the JHotSync class
   * whenever a DLP error is reported by the Palm.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.3 $
   */
 
 public class DLPFunctionCallException extends Exception {

@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DeleterSelectionFrame.java,v 1.5 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -32,8 +32,8 @@ import java.util.ListResourceBundle;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DeleterSelectionFrame extends Dialog implements ActionListener, WindowListener {
@@ -43,11 +43,11 @@ public class DeleterSelectionFrame extends Dialog implements ActionListener, Win
 	private Panel ivjContentsPane = null;
 	private Button ivjDeleteSelected = null;
 	private List ivjList1 = null;
-	private jSyncManager.Conduit.Deleter.JConduit deleter = null;
+	private org.jSyncManager.Conduit.Deleter.JConduit deleter = null;
 	private boolean state=false;
 	private Frame parent = null;
 	private DeleterConfirmDialog ivjConfirmDlg = null;
-	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
 /** Creates a new DeleterFrame object.
  * @param frame the frame object this dialog will use as it's parent.
  */
@@ -179,7 +179,7 @@ private Panel getContentsPane() {
 	}
 	return ivjContentsPane;
 }
-private jSyncManager.Conduit.Deleter.JConduit getDeleter() {
+private org.jSyncManager.Conduit.Deleter.JConduit getDeleter() {
 	return deleter;
 }
 private Button getDeleteSelected() {
@@ -239,7 +239,7 @@ private void initialize() {
  * @param deleter the Deleter jConduit object used to delete the databases.
  */
 
-public void setDeleter(jSyncManager.Conduit.Deleter.JConduit deleter) {
+public void setDeleter(org.jSyncManager.Conduit.Deleter.JConduit deleter) {
 	this.deleter = deleter;
 }
 /** A method to specify when the user has finished making their deletion selections.

@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ModemTransport.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Transport;
+package org.jSyncManager.Transport;
 
 import java.io.*;
 import java.util.*;
 import javax.comm.*;
-import jSyncManager.Tools.UnsignedByte;
+import org.jSyncManager.Tools.UnsignedByte;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -41,8 +41,8 @@ import java.awt.event.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 22:50:49 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.4 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -511,7 +511,7 @@ public String getTransportExceptionText(TransportException ex) {
   */
 
 public String getResourceBundleName() {
-   return "jSyncManager.Resources.Transport.CommAPITransportResources";
+   return "org.jSyncManager.Resources.Transport.CommAPITransportResources";
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,13 +20,13 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DLPUserInfo.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Protocol.Util;
+package org.jSyncManager.Protocol.Util;
 
-import jSyncManager.Protocol.DLPFunctionCallException;
-import jSyncManager.Tools.UnsignedByte;
+import org.jSyncManager.Protocol.DLPFunctionCallException;
+import org.jSyncManager.Tools.UnsignedByte;
 import java.io.Serializable;
 import java.util.Calendar;
 import java.util.Date;
@@ -35,8 +35,8 @@ import java.security.*;
 /** DLPUserInfo class.
   * This class holds the user information.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DLPUserInfo implements Serializable {

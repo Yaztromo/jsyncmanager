@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLPTransportInterface.java,v 1.5 2002/11/16 16:29:02 dingodave Exp $
+// $Id: SLPTransportInterface.java,v 1.6 2002/11/18 19:09:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Transport;
+package org.jSyncManager.Transport;
 
 import java.io.IOException;
 import javax.swing.JPanel;
@@ -38,8 +38,8 @@ import java.util.*;
   * serial interfaces, and potentially through the embedding of SLP into
   * other protocols.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 16:29:02 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/18 19:09:22 $.
+  * @version $Revision: 1.6 $
   */
 
 public abstract class SLPTransportInterface implements Serializable {

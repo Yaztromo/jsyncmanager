@@ -20,12 +20,12 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: LanguageViewer.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Tools;
+package org.jSyncManager.Tools;
 
-import jSyncManager.Resources.*;
+import org.jSyncManager.Resources.*;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -35,8 +35,8 @@ import javax.swing.*;
 /**
   * A class to view resource bundles in a bunch of languages at once.
   * @author anonymous
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.3 $
   */
 
 public class LanguageViewer {
@@ -75,7 +75,7 @@ public class LanguageViewer {
     /*
      * English!
      */
-    JSyncManResources resStrings = (JSyncManResources)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+    JSyncManResources resStrings = (JSyncManResources)ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
     LanguageViewerTable englishTable = new LanguageViewerTable(resStrings.getContents(),cols);
     englishTable.setPreferredScrollableViewportSize(new Dimension(550,300));
     englishTable.setCellSelectionEnabled(false);
@@ -88,7 +88,7 @@ public class LanguageViewer {
     /*
      * German!
      */
-    JSyncManResources_de deStrings = (JSyncManResources_de)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources_de");
+    JSyncManResources_de deStrings = (JSyncManResources_de)ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources_de");
     JTable deTable = new JTable(deStrings.getContents(),cols);
     deTable.setPreferredScrollableViewportSize(new Dimension(550,300));
     deTable.setCellSelectionEnabled(false);
@@ -100,7 +100,7 @@ public class LanguageViewer {
     /*
      * Esperanto!
      */
-    JSyncManResources_eo eoStrings = (JSyncManResources_eo)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources_eo");
+    JSyncManResources_eo eoStrings = (JSyncManResources_eo)ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources_eo");
     JTable eoTable = new JTable(eoStrings.getContents(),cols);
     eoTable.setPreferredScrollableViewportSize(new Dimension(550,300));
     eoTable.setCellSelectionEnabled(false);
@@ -112,7 +112,7 @@ public class LanguageViewer {
     /*
      * Brazilian Portugese!
      */
-    JSyncManResources_pt_BR pt_BRStrings = (JSyncManResources_pt_BR)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources_pt_BR");
+    JSyncManResources_pt_BR pt_BRStrings = (JSyncManResources_pt_BR)ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources_pt_BR");
     JTable pt_BRTable = new JTable(pt_BRStrings.getContents(),cols);
     pt_BRTable.setPreferredScrollableViewportSize(new Dimension(550,300));
     pt_BRTable.setCellSelectionEnabled(false);

@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: RestoreDBVerifyDlg.java,v 1.4 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -32,8 +32,8 @@ import java.util.*;
 
 /** A simple dialog to verify a restore procedure from the Default Conduit.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.4 $
   */
 
 public class RestoreDBVerifyDlg extends Frame implements ActionListener {
@@ -46,7 +46,7 @@ public class RestoreDBVerifyDlg extends Frame implements ActionListener {
 	private Label ivjQuestionLabel = null;
 	private Button ivjRemoveButton = null;
 	private Button ivjYesButton = null;
-	private static ListResourceBundle resEnglish = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+	private static ListResourceBundle resEnglish = (ListResourceBundle)ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
 	private int resultCode=0;
 /** Creates a new Restore Database Verification Dialog.
  */

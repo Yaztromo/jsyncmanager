@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManResources.java,v 1.7 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Resources;
+package org.jSyncManager.Resources;
 
 /** The default (English) language resources file for the jSyncManager.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/11 06:44:02 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.7 $
   */
 
 public class JSyncManResources extends java.util.ListResourceBundle {

@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: USBTransportResources.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Resources.Transport;
+package org.jSyncManager.Resources.Transport;
 
 /** The default (English) language resources file for the usbTransport class.
   * @author David Bartmess &lt;dingodave@edingo.net&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/13 03:40:57 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.3 $
   */
 
 public class USBTransportResources extends java.util.ListResourceBundle {

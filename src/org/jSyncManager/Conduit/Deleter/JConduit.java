@@ -20,19 +20,19 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JConduit.java,v 1.4 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Conduit.Deleter;
+package org.jSyncManager.Conduit.Deleter;
 
-import jSyncManager.GUIParts.DeleterFrame;
-import jSyncManager.GUIParts.DeleterSelectionFrame;
-import jSyncManager.Protocol.Util.*;
-import jSyncManager.ConduitHandler;
-import jSyncManager.ConduitHandlerException;
+import org.jSyncManager.GUIParts.DeleterFrame;
+import org.jSyncManager.GUIParts.DeleterSelectionFrame;
+import org.jSyncManager.Protocol.Util.*;
+import org.jSyncManager.ConduitHandler;
+import org.jSyncManager.ConduitHandlerException;
 import java.util.Vector;
-import jSyncManager.Protocol.NotConnectedException;
-import jSyncManager.Conduit.AbstractConduit;
+import org.jSyncManager.Protocol.NotConnectedException;
+import org.jSyncManager.Conduit.AbstractConduit;
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.BorderLayout;
@@ -44,8 +44,8 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:32 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+  * @version $Revision: 1.4 $
   */
 
 public class JConduit extends AbstractConduit implements ItemListener {
@@ -67,7 +67,7 @@ public JConduit() {
   */
 
 protected String getResourceBundleName() {
-   return "jSyncManager.Resources.Conduit.DeleterConduitResources";
+   return "org.jSyncManager.Resources.Conduit.DeleterConduitResources";
 } // end-method
 
 // --------------------------------------------------------------------------

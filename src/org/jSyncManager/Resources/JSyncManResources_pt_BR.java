@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JSyncManResources_pt_BR.java,v 1.7 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Resources;
+package org.jSyncManager.Resources;
 
 /** Arquivo de Idioma em Portugues Brasileiro para o  jSyncManager.
   * @author Jeferson Golfetto &lt;jgolfetto@yahoo.com.br&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 18:19:06 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.7 $
   */
 
 public class JSyncManResources_pt_BR extends java.util.ListResourceBundle {

@@ -20,20 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ConduitHandlerException.java,v 1.3 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager;
+package org.jSyncManager;
 
-import jSyncManager.Protocol.DLPFunctionCallException;
+import org.jSyncManager.Protocol.DLPFunctionCallException;
 
 /** The Conduit Handler Exception class.
  * This exception is thrown by the ConduitHandler whenever any of its
  * methods encounters a problem or failure.  The exeception which
  * causes the ConduitHandlerException is passed with this exception.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
- * @version $Revision: 1.2 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+ * @version $Revision: 1.3 $
  */
 
 public class ConduitHandlerException extends Exception {
@@ -63,15 +63,15 @@ public ConduitHandlerException(DLPFunctionCallException ex) {
  * @return the DLPFunctionCallException which caused this exception to be thrown.
  */
 
-public jSyncManager.Protocol.DLPFunctionCallException getDlpException() {
+public org.jSyncManager.Protocol.DLPFunctionCallException getDlpException() {
 	return dlpException;
 }
 /**
  * Sets the DLPFunctionCallException that generated this exception object.
- * @param newValue jSyncManager.PalmPilot.Protocol.DLPFunctionCallException
+ * @param newValue org.jSyncManager.Protocol.DLPFunctionCallException
  */
 
-private void setDlpException(jSyncManager.Protocol.DLPFunctionCallException newValue) {
+private void setDlpException(org.jSyncManager.Protocol.DLPFunctionCallException newValue) {
 	this.dlpException = newValue;
 }
 }

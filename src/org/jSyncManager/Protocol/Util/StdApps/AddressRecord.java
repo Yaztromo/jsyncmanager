@@ -20,23 +20,23 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AddressRecord.java,v 1.4 2002/11/15 14:47:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Protocol.Util.StdApps;
+package org.jSyncManager.Protocol.Util.StdApps;
 
-import jSyncManager.Protocol.DLPFunctionCallException;
-import jSyncManager.Protocol.Util.DLPRecord;
-import jSyncManager.Tools.*;
+import org.jSyncManager.Protocol.DLPFunctionCallException;
+import org.jSyncManager.Protocol.Util.DLPRecord;
+import org.jSyncManager.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
+  * @version $Revision: 1.4 $
   */
 
 public class AddressRecord extends DLPRecord {
-	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");  //$NON-NLS-1$
+	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");  //$NON-NLS-1$
 	private String surname = null;
 	private String givenName = null;
 	private String title = null;

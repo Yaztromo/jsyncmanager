@@ -20,26 +20,26 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DefaultConduit.java,v 1.4 2002/11/15 14:47:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.Conduit;
+package org.jSyncManager.Conduit;
 
-import jSyncManager.GUIParts.RestoreDBVerifyDlg;
-import jSyncManager.Protocol.Util.*;
-import jSyncManager.ConduitHandler;
-import jSyncManager.ConduitHandlerException;
+import org.jSyncManager.GUIParts.RestoreDBVerifyDlg;
+import org.jSyncManager.Protocol.Util.*;
+import org.jSyncManager.ConduitHandler;
+import org.jSyncManager.ConduitHandlerException;
 import java.io.IOException;
 import java.util.Vector;
-import jSyncManager.Protocol.NotConnectedException;
+import org.jSyncManager.Protocol.NotConnectedException;
 import javax.swing.*;
 
 /** The default jConduit.  This jConduit is always used during synchronization.
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:32 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
+  * @version $Revision: 1.4 $
   */
 
 // ==========================================================================
@@ -67,7 +67,7 @@ public DefaultConduit() {
   */
 
 protected String getResourceBundleName() {
-   return "jSyncManager.Resources.Conduit.DefaultConduitResources";
+   return "org.jSyncManager.Resources.Conduit.DefaultConduitResources";
 } // end-method
 
 // --------------------------------------------------------------------------

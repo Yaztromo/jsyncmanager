@@ -20,20 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Client.java,v 1.3 2002/11/15 14:47:44 yaztromo Exp $
+// $Id: Client.java,v 1.4 2002/11/18 22:29:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager;
+package org.jSyncManager;
 
-import jSyncManager.GUIParts.JSyncManagerFrame;
+import org.jSyncManager.GUIParts.JSyncManagerFrame;
 import java.io.*;
 import java.util.Properties;
 
 /**
  * An executable class for launching the jSyncManager end-user client.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
- * @version $Revision: 1.3 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/18 22:29:03 $.
+ * @version $Revision: 1.4 $
  */
 
 public class Client {

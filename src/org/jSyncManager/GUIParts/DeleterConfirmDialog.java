@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DeleterConfirmDialog.java,v 1.4 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -32,8 +32,8 @@ import java.util.ListResourceBundle;
 
 /** A simple dialog used by the Deleter jConduit to confirm the deletion of a given database.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DeleterConfirmDialog extends Dialog implements ActionListener, WindowListener {
@@ -44,7 +44,7 @@ public class DeleterConfirmDialog extends Dialog implements ActionListener, Wind
 	private GridLayout ivjPanel1GridLayout = null;
 	private List ivjSelectedList = null;
 	private Button ivjYesButton = null;
-	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
 	private boolean endState=false;
 /** Creates a new Deleter jConduit Confirm Dialog.
   * @param parent the parent frame.

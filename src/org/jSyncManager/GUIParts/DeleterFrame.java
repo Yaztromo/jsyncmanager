@@ -20,10 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DeleterFrame.java,v 1.5 2002/11/15 14:47:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package jSyncManager.GUIParts;
+package org.jSyncManager.GUIParts;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -32,15 +32,15 @@ import java.util.ListResourceBundle;
 
 /** Creates a frame used by the Deleter jConduit's menu item actions.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DeleterFrame extends Frame implements ActionListener, WindowListener {
 	private Panel ivjContentsPane = null;
 	private Checkbox ivjEnabledCB = null;
 	private Button ivjOkButton = null;
-	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
+	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("org.jSyncManager.Resources.JSyncManResources");
 	private jSyncManager.Conduit.Deleter.JConduit deleter = null;
 /** Creates a new deleter frame object.
   */
@@ -160,7 +160,7 @@ public void setActiveState(boolean flag) {
   * @see com.ibm.jSyncManager.Conduit.Deleter
   */
 
-public void setDeleter(jSyncManager.Conduit.Deleter.JConduit deleter) {
+public void setDeleter(org.jSyncManager.Conduit.Deleter.JConduit deleter) {
 	this.deleter = deleter;
 }
 /** Method to handle events for the WindowListener interface. 
