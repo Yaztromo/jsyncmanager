@@ -20,12 +20,13 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.1 2003/01/07 06:05:40 dingodave Exp $
+// $Id: JSCSVCell.java,v 1.2 2003/01/17 10:12:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.lang.*;
+import java.io.*;
 import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -40,8 +41,8 @@ import java.util.Vector;
  * &nbsp;&nbsp;the value will be the concatenation of the encoded string values 
  * for all the data items.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/07 06:05:40 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
+ * @version $Revision: 1.2 $
  */
   
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {
@@ -76,7 +77,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     // name is effectively the title when the JSCSVDocument requires a title row at the 
     // beginning of the document
-    // All binary values will be encoded using the "&#0x<hex>;" XML-compatible encoding
+    // All binary values will be encoded using the "0x<hex>;" XML-compatible encoding
     private String value = null;
     private static String valueseparator = "\n";
     private int type = 0;
@@ -293,10 +294,11 @@ public JSCSVCell(GregorianCalendar dateentry) {
   *
   * @param output - BufferedOutput stream to be written to
   */
-public void write(java.io.BufferedWriter output) {
+public void write(java.io.BufferedWriter output) throws IOException {
    String tmpstr = new String("\"");
    tmpstr += getValue();
    tmpstr += "\"";
+   output.write(tmpstr);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -327,7 +329,7 @@ public String escape(String in) {
   * @return StringBuffer
   */
 public String escape(byte in) {
-   return "&#0x" + Integer.toString(in, 16) + ";";
+   return "0x" + Integer.toString(in, 16) + ";";
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -359,14 +361,14 @@ public String escape(char in) {
    String out = new String();
 
    if (in < 32 || in > 126) {
-      out += "&#0x" + Integer.toString(in, 16) + ";";
+      out += "0x" + Integer.toString(in, 16) + ";";
    } else {
       switch (in) {
          case '(':
-            out += "&#0x0028;";
+            out += "0x0028;";
             break;
          case ')':
-            out += "&#0x0029;";
+            out += "0x0029;";
             break;
          case '<':
             out += "&lt;";
@@ -415,7 +417,7 @@ public String[] escape(char in[]) {
   * @return StringBuffer
   */
 public String escape(int in) {
-   return "&#0x" + Integer.toString(in, 16) + ";";
+   return "0x" + Integer.toString(in, 16) + ";";
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -429,7 +431,7 @@ public String escape(int in) {
 public String[] escape(int in[]) {
    String tmp[] = new String[in.length];
    for (int i = 0; i < tmp.length; i++) {
-      tmp[i] = "&#0x" + Integer.toString(in[i], 16) + ";";
+      tmp[i] = "0x" + Integer.toString(in[i], 16) + ";";
    }
         
    return tmp;
@@ -444,7 +446,7 @@ public String[] escape(int in[]) {
   * @return StringBuffer
   */
 public String escape(long in) {
-   return "&#0x" + Long.toString(in, 16) + ";";
+   return "0x" + Long.toString(in, 16) + ";";
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -458,7 +460,7 @@ public String escape(long in) {
 public String[] escape(long in[]) {
    String tmp[] = new String[in.length];
    for (int i = 0; i < tmp.length; i++) {
-      tmp[i] = "&#0x" + Long.toString(in[i], 16) + ";";
+      tmp[i] = "0x" + Long.toString(in[i], 16) + ";";
    }
         
    return tmp;
@@ -473,7 +475,7 @@ public String[] escape(long in[]) {
   * @return StringBuffer
   */
 public String escape(float in) {
-  return "&#0x" + Float.toString(in) + ";";
+  return "0x" + Float.toString(in) + ";";
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -487,7 +489,7 @@ public String escape(float in) {
 public String[] escape(float in[]) {
    String tmp[] = new String[in.length];
    for (int i = 0; i < tmp.length; i++) {
-      tmp[i] = "&#0x" + Float.toString(in[i]) + ";";
+      tmp[i] = "0x" + Float.toString(in[i]) + ";";
    }
         
    return tmp;
@@ -502,7 +504,7 @@ public String[] escape(float in[]) {
   * @return StringBuffer
   */
 public String escape(double in) {
-  return "&#0x" + Double.toString(in) + ";";
+  return "0x" + Double.toString(in) + ";";
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -516,7 +518,7 @@ public String escape(double in) {
 public String[] escape(double in[]) {
    String tmp[] = new String[in.length];
    for (int i = 0; i < tmp.length; i++) {
-      tmp[i] = "&#0x" + Double.toString(in[i]) + ";";
+      tmp[i] = "0x" + Double.toString(in[i]) + ";";
    }
         
    return tmp;
@@ -560,8 +562,8 @@ public String[] unescapeStringArray() {
   * @return byte
   */
 public byte unescapeByte() throws NumberFormatException {
-   if (!getValue().substring(0, 4).equalsIgnoreCase("&#0x") || getValue().indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeByte(String) should be in the format \"&#0x<hex>;\""));
+   if (!getValue().substring(0, 4).equalsIgnoreCase("0x") || getValue().indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeByte(String) should be in the format \"0x<hex>;\""));
    }
    return Byte.valueOf(getValue().substring(4, getValue().length() - 1), 16).byteValue();
 } // end-method
@@ -575,8 +577,8 @@ public byte unescapeByte() throws NumberFormatException {
   * @return byte
   */
 public static byte unescapeByte(String input) throws NumberFormatException {
-   if (!input.substring(0, 4).equalsIgnoreCase("&#0x") || input.indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeByte(String) should be in the format \"&#0x<hex>;\""));
+   if (!input.substring(0, 4).equalsIgnoreCase("0x") || input.indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeByte(String) should be in the format \"0x<hex>;\""));
    }
    return Byte.valueOf(input.substring(4, input.length() - 1), 16).byteValue();
 } // end-method
@@ -611,7 +613,7 @@ public byte[] unescapeByteArray() throws NumberFormatException {
   */
 public char unescapeChar() {
    char tmp = (char)0;
-   if (!getValue().substring(0, 4).equalsIgnoreCase("&#0x") || getValue().indexOf(";", 4) == -1) {
+   if (!getValue().substring(0, 4).equalsIgnoreCase("0x") || getValue().indexOf(";", 4) == -1) {
       tmp = (char)Integer.parseInt(getValue().substring(4, getValue().length() - 1), 16);
    } else {
       tmp = getValue().charAt(0);
@@ -630,7 +632,7 @@ public char unescapeChar() {
   */
 public static char unescapeChar(String input) {
    char tmp = (char)0;
-   if (!input.substring(0, 4).equalsIgnoreCase("&#0x") || input.indexOf(";", 4) == -1) {
+   if (!input.substring(0, 4).equalsIgnoreCase("0x") || input.indexOf(";", 4) == -1) {
       tmp = (char)Integer.parseInt(input.substring(4, input.length() - 1), 16);
    } else {
       tmp = input.charAt(0);
@@ -688,8 +690,8 @@ public static char[] unescapeCharArray(String input) throws NumberFormatExceptio
   * @return int
   */
 public int unescapeInt() throws NumberFormatException {
-   if (!getValue().substring(0, 4).equalsIgnoreCase("&#0x") || getValue().indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeInt(String) should be in the format \"&#0x<hex>;\""));
+   if (!getValue().substring(0, 4).equalsIgnoreCase("0x") || getValue().indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeInt(String) should be in the format \"0x<hex>;\""));
    }
   return Integer.valueOf(getValue().substring(4, getValue().length() - 1), 16).intValue();
 } // end-method
@@ -703,8 +705,8 @@ public int unescapeInt() throws NumberFormatException {
   * @return int
   */
 public static int unescapeInt(String input) throws NumberFormatException {
-   if (!input.substring(0, 4).equalsIgnoreCase("&#0x") || input.indexOf(";", 4) == -1) {
-     throw (new NumberFormatException("Input to JSCSVDocument.unescapeInt(String) should be in the format \"&#0x<hex>;\""));
+   if (!input.substring(0, 4).equalsIgnoreCase("0x") || input.indexOf(";", 4) == -1) {
+     throw (new NumberFormatException("Input to JSCSVDocument.unescapeInt(String) should be in the format \"0x<hex>;\""));
    }
    return Integer.valueOf(input.substring(4, input.length() - 1), 16).intValue();
 } // end-method
@@ -738,8 +740,8 @@ public int[] unescapeIntArray() throws NumberFormatException {
   * @return long
   */
 public long unescapeLong() throws NumberFormatException {
-   if (!getValue().substring(0, 4).equalsIgnoreCase("&#0x") || getValue().indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeLong(String) should be in the format \"&#0x<hex>;\""));
+   if (!getValue().substring(0, 4).equalsIgnoreCase("0x") || getValue().indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeLong(String) should be in the format \"0x<hex>;\""));
    }
    return Long.valueOf(getValue().substring(4, getValue().length() - 1), 16).longValue();
 } // end-method
@@ -753,8 +755,8 @@ public long unescapeLong() throws NumberFormatException {
   * @return long
   */
 public static long unescapeLong(String input) throws NumberFormatException {
-   if (!input.substring(0, 4).equalsIgnoreCase("&#0x") || input.indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeLong(String) should be in the format \"&#0x<hex>;\""));
+   if (!input.substring(0, 4).equalsIgnoreCase("0x") || input.indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeLong(String) should be in the format \"0x<hex>;\""));
    }
    return Long.valueOf(input.substring(4, input.length() - 1), 16).longValue();
 } // end-method
@@ -788,8 +790,8 @@ public long[] unescapeLongArray() throws NumberFormatException {
   * @return float
   */
 public float unescapeFloat() throws NumberFormatException {
-   if (!getValue().substring(0, 4).equalsIgnoreCase("&#0x") || getValue().indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeFloat(String) should be in the format \"&#0x<hex>;\""));
+   if (!getValue().substring(0, 4).equalsIgnoreCase("0x") || getValue().indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeFloat(String) should be in the format \"0x<hex>;\""));
    }
    return Float.valueOf(getValue().substring(4, getValue().length() - 1)).floatValue();
 } // end-method
@@ -803,8 +805,8 @@ public float unescapeFloat() throws NumberFormatException {
   * @return float
   */
 public static float unescapeFloat(String input) throws NumberFormatException {
-   if (!input.substring(0, 4).equalsIgnoreCase("&#0x") || input.indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeFloat(String) should be in the format \"&#0x<hex>;\""));
+   if (!input.substring(0, 4).equalsIgnoreCase("0x") || input.indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeFloat(String) should be in the format \"0x<hex>;\""));
    }
    return Float.valueOf(input.substring(4, input.length() - 1)).floatValue();
 } // end-method
@@ -838,8 +840,8 @@ public float[] unescapeFloatArray() throws NumberFormatException {
   * @return double
   */
 public double unescapeDouble() throws NumberFormatException {
-   if (!getValue().substring(0, 4).equalsIgnoreCase("&#0x") || getValue().indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeDouble(String) should be in the format \"&#0x<hex>;\""));
+   if (!getValue().substring(0, 4).equalsIgnoreCase("0x") || getValue().indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeDouble(String) should be in the format \"0x<hex>;\""));
    }
   return Double.valueOf(getValue().substring(4, getValue().length() - 1)).doubleValue();
 } // end-method
@@ -853,8 +855,8 @@ public double unescapeDouble() throws NumberFormatException {
   * @return double
   */
 public static double unescapeDouble(String input) throws NumberFormatException {
-   if (!input.substring(0, 4).equalsIgnoreCase("&#0x") || input.indexOf(";", 4) == -1) {
-      throw (new NumberFormatException("Input to JSCSVDocument.unescapeDouble(String) should be in the format \"&#0x<hex>;\""));
+   if (!input.substring(0, 4).equalsIgnoreCase("0x") || input.indexOf(";", 4) == -1) {
+      throw (new NumberFormatException("Input to JSCSVDocument.unescapeDouble(String) should be in the format \"0x<hex>;\""));
    }
    return Double.valueOf(input.substring(4, input.length() - 1)).doubleValue();
 } // end-method
