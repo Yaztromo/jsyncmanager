@@ -20,7 +20,7 @@ if ! test $JRE_HOME; then
  exit 0
 fi
 
-if ! test $ANT_HOME, then
+if ! test $ANT_HOME; then
  echo "ERROR: ANT_HOME not found in your environment."
  echo "Please, set the ANT_HOME variable in your environment to match the"
  echo "location of the Jakarta ANT installation you want to use."
