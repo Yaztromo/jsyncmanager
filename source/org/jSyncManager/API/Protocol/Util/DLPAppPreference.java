@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPAppPreference.java,v 1.6 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: DLPAppPreference.java,v 1.7 2003/04/23 03:20:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -33,23 +33,32 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 /** DLPAppPreference class.
   * This class stores application preference data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:18 $.
+  * @version $Revision: 1.7 $
   */
   
 public class DLPAppPreference {
+   /** The bytes representing this application preference.                 */
 	private byte[] preference;
+
+   /** The actual size of this application preference.                     */
 	private char actualSize;
+
+   /** The version of this application preference.                         */
 	private char version;
 
 	// Statics
+   /** Used when specifying the number of bytes to return when requesting an app preference,
+     * this value will return all the bytes in the application preference.
+     */
 	public final static char READ_ACTUAL_SIZE = 0xFFFF;
+
+   /** A flag to request a backup preference.                              */
 	public final static byte REQUEST_BACKUP_PREF = (byte)0x80;
 
 // ==========================================================================
 
-/**
-  * 
+/** Create a new, empty application preference object.
   */
 public DLPAppPreference() {
 	super();
@@ -57,9 +66,9 @@ public DLPAppPreference() {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @param data byte[]
+/** Create an application preference object from the provided byte representation.
+  * @param data the byte representation of an app preference, as read from the handheld.
+  * @exception DLPFunctionCallException thrown in the event of any errors with the preference data.
   */
 
 public DLPAppPreference(byte[] data) throws DLPFunctionCallException {
@@ -69,7 +78,6 @@ public DLPAppPreference(byte[] data) throws DLPFunctionCallException {
 		setVersion(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
 		setActualSize(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
 		preference=new byte[(int)UnsignedByte.unsignedBytes2Char(data[i++], data[i++])];
-		//while (i<data.length) preference[j++]=data[i++];
 		System.arraycopy(data, i, preference, j, data.length-i);
 	} catch (Throwable t) {
 		throw new DLPFunctionCallException("*** Unable to parse Preference: "+t.toString(), DLPFunctionCallException.NO_DLP_ERROR);
@@ -78,9 +86,11 @@ public DLPAppPreference(byte[] data) throws DLPFunctionCallException {
 
 // ==========================================================================
 
-/**
-  * 
-  * @return char
+/** Return the actual reported size of the app preference.
+  * In order to satisfy packet byte alignment issues, the handheld may return
+  * more bytes than are actually in the preference.  This value may thus be slightly
+  * smaller than the number of bytes in the preference data.
+  * @return the actual reported size of the app preference.
   */
 public char getActualSize() {
 	return actualSize;
@@ -88,9 +98,8 @@ public char getActualSize() {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @return byte[]
+/** Get the application preference as a byte array.
+  * @return the application preference as a byte array.
   */
 public byte[] getPreference() {
 	return preference;
@@ -98,9 +107,8 @@ public byte[] getPreference() {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @return char
+/** Get the version of the app preference.
+  * @return the version of the app preference.
   */
 public char getVersion() {
 	return version;
@@ -108,9 +116,8 @@ public char getVersion() {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @param newValue char
+/** Set the actual size of the app preference.
+  * @param newValue the actual size of the app preference.
   */
 public void setActualSize(char newValue) {
 	this.actualSize = newValue;
@@ -118,9 +125,8 @@ public void setActualSize(char newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @param newValue byte[]
+/** Set the preference data.
+  * @param newValue the new preference data.
   */
 public void setPreference(byte[] newValue) {
 	this.preference = newValue;
@@ -128,9 +134,8 @@ public void setPreference(byte[] newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @param newValue char
+/** Set the version for this application preference.
+  * @param newValue the version for this application preference.
   */
 public void setVersion(char newValue) {
 	this.version = newValue;
@@ -138,9 +143,9 @@ public void setVersion(char newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Convert the application preference to human-readable text.
+  * @return this app preference as a String of human-readable text.
+  */
 public String toString() {
    StringBuffer sb=new StringBuffer();
 

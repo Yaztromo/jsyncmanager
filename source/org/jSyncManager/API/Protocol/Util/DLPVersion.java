@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPVersion.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DLPVersion.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,21 +29,25 @@ import java.io.Serializable;
 
 // ==========================================================================
 
-/** DLPVersion class.
-  * This class holds version information.
+/** A class for handling DLP's Version information block format.
+  * This class holds version information, and can convert to and from 
+  * DLP version information and Java primitive types.
+  * The Palm uses a four byte format for storing version information in a
+  * [major version].[minor version] format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
+  * @version $Revision: 1.5 $
   */
-
 public class DLPVersion implements Serializable {
+   /** The major version.                             */
 	private int majorVersion=1;
+
+   /** The minor version.                             */
 	private int minorVersion=0;
 
 // ==========================================================================
 
-/**
-  * 
+/** Construct a new DLPVersion object as version "1.0".
   */
 DLPVersion() {
    super();
@@ -51,52 +55,74 @@ DLPVersion() {
 
 // --------------------------------------------------------------------------
 
-public DLPVersion(int i, int j) {
-	majorVersion = i;
-	minorVersion = j;
+/** Construct a new DLPVersion object using the specified version information.
+  * @param major the major version number.
+  * @param minor the minor version number.
+  */
+public DLPVersion(int major, int minor) {
+	majorVersion = major;
+	minorVersion = minor;
 } // end-constructor
 
 // ==========================================================================
 
+/** Retreives the major version number.
+  * @return the major version number.
+  */
 public int getMajorVersion() {
 	return majorVersion;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the minor version number.
+  * @return the minor version number.
+  */
 public int getMinorVersion() {
 	return minorVersion;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return float
- */
+/** Get the version number as a float.
+  * @return the version number as a float.
+  */
 public float getVersion() {
 	return (float)majorVersion+((float)minorVersion/10.0f);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setMajorVersion(int i) {
-	majorVersion = i;
+/** Set the major version number.
+  * @param major the major version number.
+  */
+public void setMajorVersion(int major) {
+	majorVersion = major;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the minor version number.
+  * @param minor the major version number.
+  */
 public void setMinorVersion(int i) {
 	minorVersion = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Convert this version information to human-readable text.
+  * @return a human-readable String representing this object.
+  */
 public String toString() {
 	return new String("Major Version: " + majorVersion + "\nMinor Version: " + minorVersion + "\n");
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Convert this version object to a series of DLP version bytes.
+  * @return the byte representation of this object.
+  */
 public byte[] versionAsBytes() {
    byte[] ret=new byte[4];
    ret[0] = (byte)(getMajorVersion() / 256);

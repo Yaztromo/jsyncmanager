@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLP_Date.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,20 +35,33 @@ import java.util.*;
 /** DLP_Date class.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
   
 public class DLP_Date implements Serializable {
+   /** The year this date represents.                       */
 	private char year;
+
+   /** The month this date represents.                      */
 	private byte month;
+
+   /** The day this date represents.                        */
 	private byte day;
+
+   /** The hour this date represents.                       */
 	private byte hour;
+
+   /** The minute this date represents.                     */
 	private byte minute;
+
+   /** The second this date represents.                     */
 	private byte second;
 
 // ==========================================================================
 
+/** Creates a new DLP date object using the current date and time.
+  */
 public DLP_Date() {
 	GregorianCalendar gregoriancalendar = new GregorianCalendar();
 	gregoriancalendar.setTime(new Date());
@@ -63,6 +76,10 @@ public DLP_Date() {
 
 // --------------------------------------------------------------------------
 
+/** Create a new DLP date object using the specified date and time
+  * @param calendar the date and time you want to set this date object to.
+  * @exception InvalidDLPDateException thrown if the provided calendar contains invalid information, or is null.
+  */
 public DLP_Date(Calendar calendar) throws InvalidDLPDateException {
 	if(calendar == null) throw new InvalidDLPDateException("Calendar object is null.");
 	year = (char)calendar.get(1);
@@ -76,6 +93,10 @@ public DLP_Date(Calendar calendar) throws InvalidDLPDateException {
 
 // --------------------------------------------------------------------------
 
+/** Create a new DLP date object with the specified DLP formatted date bytes.
+  * @param data the date and time data you want to set this date object to.
+  * @exception InvalidDLPDateException thrown if the provided data contains invalid information, or is null.
+  */
 public DLP_Date(byte data[]) throws InvalidDLPDateException {
 	if(data.length != 8) throw new InvalidDLPDateException("This is not a date array!");
 	year = (char)(UnsignedByte.intValue(data[0]) * 256 + UnsignedByte.intValue(data[1]));
@@ -105,6 +126,10 @@ public DLP_Date(byte data[]) throws InvalidDLPDateException {
 
 // ==========================================================================
 
+/** Converts the provided Calendar object to a DLP two-byte Date representation.
+  * @param calendar the date to convert.
+  * @return a char representing the date portion of the provided calendar object.
+  */
 public static char calendar2DateType(Calendar calendar) {
 	int i = 0;
 	int j = calendar.get(1) - 1904;
@@ -118,7 +143,10 @@ public static char calendar2DateType(Calendar calendar) {
 
 // --------------------------------------------------------------------------
 
-public byte[] convertToBytes() throws InvalidDLPDateException {
+/** Convert this date/time object to a series of DLP date/time bytes.
+  * @return a series of bytes representing this date object.
+  */
+public byte[] convertToBytes() {
 	byte data[] = new byte[8];
 	data[0] = (byte)(year / 256);
 	data[1] = (byte)(year % 256);
@@ -133,7 +161,12 @@ public byte[] convertToBytes() throws InvalidDLPDateException {
 
 // --------------------------------------------------------------------------
 
-public Calendar convertToCalendar() throws InvalidDLPDateException {
+/** Converts this date object to a Calendar object.
+  * The current implementation will actually create a GregorianCalendar object,
+  * and will return it as a Calendar object.
+  * @return this date object represented as a Calendar object.
+  */
+public Calendar convertToCalendar() {
 	GregorianCalendar gregoriancalendar = new GregorianCalendar();
 	gregoriancalendar.set(year, month - 1, day, hour, minute, second);
 	return gregoriancalendar;
@@ -141,6 +174,9 @@ public Calendar convertToCalendar() throws InvalidDLPDateException {
 
 // --------------------------------------------------------------------------
 
+/** Convert this date object to the number of seconds since Jan 1st, 1904 @ 0000.
+  * @return the  number of seconds since Jan 1st, 1904 @ 0000.
+  */
 public int convertToSeconds() {
 	long l;
 
@@ -159,6 +195,11 @@ public int convertToSeconds() {
 
 // --------------------------------------------------------------------------
 
+/** Convert the provided date byte array into a Calendar object.
+  * @param data an array containing DLP date information.
+  * @param i the offset into the array where the date information starts.
+  * @return the provided date byte array as a Calendar object.
+  */
 public static Calendar dateType2Calendar(byte data[], int i) {
 	char c = UnsignedByte.unsignedBytes2Char(data[i], data[i + 1]);
 	int j = 1904;
@@ -171,6 +212,10 @@ public static Calendar dateType2Calendar(byte data[], int i) {
 
 // --------------------------------------------------------------------------
 
+/** Convert a value representing seconds since Jan 1st 1904 @ 0000 to a Calendar object.
+  * @param i a value representing seconds since Jan 1st 1904 @ 0000.
+  * @return a Calendar object containing the date and time represented by the input.
+  */
 static Calendar seconds2Calendar(int i) {
 	GregorianCalendar gregoriancalendar = new GregorianCalendar(1904, 0, 1, 0, 0, 0);
 	GregorianCalendar gregoriancalendar1 = new GregorianCalendar();
@@ -182,6 +227,9 @@ static Calendar seconds2Calendar(int i) {
 
 // --------------------------------------------------------------------------
 
+/** Retreive this object as human-readable text.
+  * @return  this object as human-readable text.
+  */
 public String toString() {
 	if(year != 0) {
 		try {
@@ -197,3 +245,4 @@ public String toString() {
 // ==========================================================================
 
 } // end-class
+
