@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.10 2004/10/16 04:20:55 dingodave Exp $
+// $Id: vProperty.java,v 1.11 2004/10/22 05:24:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/16 04:20:55 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/22 05:24:46 $.
+ * @version $Revision: 1.11 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -167,16 +167,17 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     * @return RFC2445 specification-formatted String.
     */   
    public String format() {
-      StringBuffer tmpstr = new StringBuffer();
+      StringBuffer tmpstr = new StringBuffer("");
 
-      tmpstr.append(getName());
+      if (getName() != null) {
+         tmpstr.append(getName());
+      }
       java.util.Iterator iter = getParams().entrySet().iterator();
       while (iter.hasNext()) {
          java.util.Map.Entry entry = (java.util.Map.Entry)iter.next();
-         tmpstr.append(";");tmpstr.append(entry.getKey());
+         tmpstr.append(";" + entry.getKey());
          if (entry.getValue() != null && ((String)entry.getValue()).length() > 0) {
-            tmpstr.append("=");
-            tmpstr.append(entry.getValue());
+            tmpstr.append("="+ entry.getValue());
          }
       }
       tmpstr.append(":");
