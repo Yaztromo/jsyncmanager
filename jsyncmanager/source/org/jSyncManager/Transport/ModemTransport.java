@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 3.2 2004/05/06 02:52:37 yaztromo Exp $
+// $Id: ModemTransport.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 02:52:37 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.3 $
   */
 
 public class ModemTransport extends SerialTransportInterface implements ActionListener {
@@ -241,8 +241,10 @@ public void open() throws TransportException {
 
 /** Read a single byte from the Java COMM API port.
   * @return the byte read from the data input stream attached to the serial port.
+  * @exception TransportException this class won't throw any exceptions, but maintains the superclasses
+  * exception signature.
   */
-public byte readByte() {
+public byte readByte() throws TransportException {
    waitForModemConnection();
    
    try {
@@ -305,9 +307,10 @@ private void waitForModemConnection() {
 
 /** Writes an array of bytes to the Java COMM API port.
   * @param data the bytes to be written to the serial port.
+  * @exception TransportException this class won't throw any exceptions, but maintains the superclasses
+  * exception signature.
   */
-
-public void writeBytes(byte data[]) {
+public void writeBytes(byte data[]) throws TransportException {
    try {
       dos.write(data, 0, data.length);
    } catch(IOException ex) {}

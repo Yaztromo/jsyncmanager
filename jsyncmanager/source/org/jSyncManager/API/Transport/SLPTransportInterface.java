@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLPTransportInterface.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: SLPTransportInterface.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -37,8 +37,8 @@ import java.util.*;
   * serial interfaces, and potentially through the embedding of SLP into
   * other protocols.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public abstract class SLPTransportInterface implements Serializable {
@@ -106,11 +106,14 @@ public abstract void open() throws TransportException;
 
 /** Read a single byte from the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to read a single byte from the stream.
-  * This method shouldn't throw any exceptions.  Instead, if you can't read data, return 0.  The protocol
-  * stack will eventually detect that no valid data is being transmitted and will time-out automatically.
+  * A note for transports intended for use with the serial protocol stack.  Typically if an I/O error
+  * occurs, implementations of this method should return 0 as opposed to throwing an exception.
+  * This is because the serial protocol stack can handle I/O errors of this type itself, through CRC
+  * checks and discarded packets.  TCP or USB implementations should (re)throw exceptions.
+  * @exception TransportException thrown if a serious I/O error occurs.
   */
 
-public abstract byte readByte(); 
+public abstract byte readByte() throws TransportException; 
 
 // --------------------------------------------------------------------------
 
@@ -120,9 +123,10 @@ public abstract byte readByte();
   * The protocol stack will eventually detect that its transmissions are no longer acknowledged,
   * and will time out automatically.
   * @param data the bytes to be written to the underlying stream.
+  * @exception TransportException thrown if a serious I/O error occurs.
   */
 
-public abstract void writeBytes(byte data[]);
+public abstract void writeBytes(byte data[]) throws TransportException;
 
 // --------------------------------------------------------------------------
 

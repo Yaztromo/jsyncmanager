@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 3.9 2004/10/12 20:37:30 yaztromo Exp $
+// $Id: SLP.java,v 3.10 2004/10/20 08:58:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.*;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 20:37:30 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/20 08:58:44 $.
+  * @version $Revision: 3.10 $
   */
 
 public class SLP {
@@ -68,7 +68,12 @@ public class SLP {
                   // This thread has been interrupted -- abort output.
                   continue;
                } /* endif */
-               transport.writeBytes(nextPkt);
+
+               try {
+                  transport.writeBytes(nextPkt);
+               } catch (TransportException e) {
+               } // end-catch
+
                if(debugMode) out.println("[SLP]  > Output Handler wrote packet containing " + nextPkt.length + " bytes.");
             } catch(CircularQueueUnderrunException ex) {
                if(debugMode) out.println("[SLP]  > Output handler suspending...");
@@ -99,6 +104,12 @@ public class SLP {
         * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/Thread.html#run()">java.lang.Thread.run()</A>
         */
       public void run() {
+         byte byte0 = 0;
+         byte byte1 = 0;
+         byte byte2 = 0;
+         byte byte3 = 0;
+         byte byte4 = 0;
+         
          while(connected) {
             boolean flag1 = false;
             boolean flag2 = false;
@@ -106,7 +117,12 @@ public class SLP {
             SLP_Packet slp_packet = new SLP_Packet();
             while(!((flag1 & flag2) & flag3)) {
                boolean flag4 = false;
-               byte byte0 = transport.readByte();
+               
+               try {
+                  byte0 = transport.readByte();
+               } catch (TransportException e) {
+               } // end-catch
+                  
                if(byte0 == SLP_Packet.PREAMBLE[0]) {
                   flag1 = true;
                   flag4 = true;
@@ -138,15 +154,25 @@ public class SLP {
             } // end-while
 
             if(debugMode) out.println("[SLP]  < Found valid preamble (Receiving Packet).");
-            slp_packet.destinationSocket = transport.readByte();
-            slp_packet.sourceSocket = transport.readByte();
-            slp_packet.packetType = transport.readByte();
-            byte byte1 = transport.readByte();
-            byte byte3 = transport.readByte();
+            
+            try {
+               slp_packet.destinationSocket = transport.readByte();
+               slp_packet.sourceSocket = transport.readByte();
+               slp_packet.packetType = transport.readByte();
+               byte1 = transport.readByte();
+               byte3 = transport.readByte();
+            } catch (TransportException e) {
+            } // end-catch
+
             slp_packet.bodySize = UnsignedByte.unsignedBytes2Char(byte1, byte3);
             if(debugMode) out.println("[SLP]  - Header says this packet contains " + (int)slp_packet.bodySize + " bytes of data. (Size bytes: " + byte1 + ", " + byte3 + ")");
-            slp_packet.transactionID = transport.readByte();
-            slp_packet.checksum = transport.readByte();
+            
+            try {
+               slp_packet.transactionID = transport.readByte();
+               slp_packet.checksum = transport.readByte();
+            } catch (TransportException e) {
+            } // end-catch
+
             if(!slp_packet.checkHeaderChecksum()) {
                if(debugMode) out.println("[SLP]  - Received packet with checksum mismatch error. (Expecting " + slp_packet.calcHeaderChecksum() + ", but got " + slp_packet.checksum + ").");
                if(debugMode) out.println("[SLP]  - Header data follows: ");
@@ -159,9 +185,14 @@ public class SLP {
                if(debugMode) out.println("[SLP]  -\tChecksum:\t\t" + slp_packet.checksum);
             } else {
                slp_packet.data = new byte[slp_packet.bodySize];
-               for(char c = 0; c < slp_packet.bodySize; c++) slp_packet.data[c] = transport.readByte();
-               byte byte2 = transport.readByte();
-               byte byte4 = transport.readByte();
+               
+               try {
+                  for(char c = 0; c < slp_packet.bodySize; c++) slp_packet.data[c] = transport.readByte();
+                  byte2 = transport.readByte();
+                  byte4 = transport.readByte();
+               } catch (TransportException e) {
+               } // end-catch
+
                slp_packet.CRC = UnsignedByte.unsignedBytes2Char(byte2, byte4);
                if(!slp_packet.checkCRC()) {
                   if(debugMode) {
@@ -381,7 +412,7 @@ public synchronized void enableDebugMode() {
       } // end-catch
    } // end-if
 
-   out.println("[SLP]  - SLP Debugging Mode enabled.  Build $Date: 2004/10/12 20:37:30 $");
+   out.println("[SLP]  - SLP Debugging Mode enabled.  Build $Date: 2004/10/20 08:58:44 $");
    debugMode = true;
 } // end-method
 

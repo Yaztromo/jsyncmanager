@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.9 2004/10/12 20:37:30 yaztromo Exp $
+// $Id: USB.java,v 3.10 2004/11/08 17:08:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,7 +36,7 @@ import java.io.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.9 $
+  * @version $Revision: 3.10 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -113,7 +113,7 @@ public synchronized void enableDebugMode() {
       } // end-catch
    } // end-if
 
-	out.println("[USB]  - USB Debugging Mode enabled.  Build $Date: 2004/10/12 20:37:30 $");
+	out.println("[USB]  - USB Debugging Mode enabled.  Build $Date: 2004/11/08 17:08:45 $");
 	debugMode = true;
 
 } // end-method
@@ -132,7 +132,11 @@ public GenericPacket readPacket() throws NotConnectedException {
 
    // Read 6 bytes to get the packet header
    for (i=0;i<6;i++) {
-      header[i]=transport.readByte();
+      try {
+         header[i]=transport.readByte();
+      } catch (TransportException e) {
+         throw new NotConnectedException();
+      } // end-catch
    } /* endfor */
 
    // Create a new USB_Packet instance
@@ -142,7 +146,11 @@ public GenericPacket readPacket() throws NotConnectedException {
    data=new byte[pkt.packetSize];
 
    for (i=0;i<pkt.packetSize;i++) {
-      data[i]=transport.readByte();
+      try {
+         data[i]=transport.readByte();
+      } catch (TransportException e) {
+         throw new NotConnectedException();
+      } // end-catch
    } /* endfor */
    pkt.data=data;
 
@@ -166,7 +174,11 @@ public void transmitPacket(byte[] data, byte srcSocket, byte destSocket)  throws
 
    USB_Packet pkt=new USB_Packet(USB_Packet.DATA, transactionID++, data);
    byte[] pktData=pkt.packet2Bytes();
-   transport.writeBytes(pktData);
+   try {
+      transport.writeBytes(pktData);
+   } catch (TransportException e) {
+      throw new NotConnectedException();
+   } // end-catch
 
    if (debugMode) {
       out.println("[USB] > ---------------------------------------------------------------------");

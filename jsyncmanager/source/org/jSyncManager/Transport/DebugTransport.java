@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DebugTransport.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: DebugTransport.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -36,8 +36,8 @@ import javax.swing.JPanel;
   * routines to dump the incoming and outgoing byte data to stdout.
   * Note that applications shouldn't try to instantiate this class -- it won't work.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public class DebugTransport extends SLPTransportInterface {
@@ -105,24 +105,21 @@ public void open() throws TransportException {
 /** Read a single byte from the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to read a single byte from the stream.
   * @return the byte that was read from the underlying transport.
+  * @exception TransportException thrown if the underlying transport throws this exception.
   */
 
-public byte readByte() {
+public byte readByte() throws TransportException {
 	byte nextByte = 0;
 
-	try {
-      nextByte = realTransport.readByte();
-      System.err.print(org.jSyncManager.API.Tools.UnsignedByte.toString(nextByte));
-      System.err.print(" ");
-      count++;
-      if(count%8==0 && count%16!=0) System.err.print("| ");
-      if(count%16==0) { 
-         System.err.print("\n");
-         System.err.flush();
-      } // end-if
-	} catch (NullPointerException exc) {
-		System.err.println("NPE thrown: " + exc.toString());
-	}
+   nextByte = realTransport.readByte();
+   System.err.print(org.jSyncManager.API.Tools.UnsignedByte.toString(nextByte));
+   System.err.print(" ");
+   count++;
+   if(count%8==0 && count%16!=0) System.err.print("| ");
+   if(count%16==0) { 
+      System.err.print("\n");
+      System.err.flush();
+   } // end-if
    return nextByte;
 } // end-method
 
@@ -131,9 +128,9 @@ public byte readByte() {
 /** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
   * @param data the bytes to be written to the underlying stream.
+  * @exception TransportException thrown if the underlying transport throws this exception.
   */
-
-public void writeBytes(byte data[]) {
+public void writeBytes(byte data[]) throws TransportException {
    realTransport.writeBytes(data);
 } // end-method
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JavaxUSBTransport.java,v 1.2 2004/09/03 01:06:46 yaztromo Exp $
+// $Id: JavaxUSBTransport.java,v 1.3 2004/11/30 17:19:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Transport.*;
  * This class provides a bridge between the JavaX USB API
  * and the USB Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/03 01:06:46 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/30 17:19:32 $.
+ * @version $Revision: 1.3 $
  */
 
 public class JavaxUSBTransport extends USBTransportInterface implements UsbServicesListener, UsbInterfacePolicy {
@@ -218,8 +218,9 @@ public void flush() throws TransportException {
 
 /** Read a single byte from the underlying data stream. This method call should abstract the underlying
  * data connection stream to allow the SLP protocol to read a single byte from the stream.
+ * @exception TransportException thrown in the event that the connection to the remote device is lost.
  */
-public byte readByte() {
+public byte readByte() throws TransportException {
    if (!isConnected()) {
       synchronized(this) {
          try {
@@ -250,7 +251,7 @@ public byte readByte() {
       return inputBuffer[bufferPtr++];
    } catch(Throwable exc) {
       System.err.println("USB < readByte > "+exc);
-      return 0;
+      throw new TransportException(exc);
    }
 } // end-method
    
@@ -259,13 +260,15 @@ public byte readByte() {
 /** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
  * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
  * @param data the bytes to be written to the underlying stream.
+ * @exception TransportException thrown in the event that the connection to the remote device is lost.
  */
-public void writeBytes(byte[] data) {
+public void writeBytes(byte[] data) throws TransportException {
    if (!isConnected()) return;
    try {
       int c=outPipe.syncSubmit(data);
    } catch (Throwable exc) {
       System.err.println("[USBTransport] - Failed to write data bytes!");
+      throw new TransportException(exc);
    }
 } // end-method
    

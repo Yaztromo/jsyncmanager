@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 3.4 2004/08/03 02:35:11 yaztromo Exp $
+// $Id: CommAPITransport.java,v 3.5 2004/11/08 14:25:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:11 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/08 14:25:43 $.
+  * @version $Revision: 3.5 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -199,9 +199,11 @@ public void open() throws TransportException {
 // --------------------------------------------------------------------------
 
 /** Read a single byte from the Java COMM API port.
+  * @exception TransportException this class won't throw any exceptions, but maintains the superclasses
+  * exception signature.
   */
 
-public byte readByte() {
+public byte readByte()  throws TransportException {
 	try {
 		return dis.readByte();
 	} catch(IOException ex) {
@@ -243,9 +245,11 @@ protected void setSpeed(int speed) throws TransportException {
 
 /** Writes an array of bytes to the Java COMM API port.
   * @param data the bytes to be written to the serial port.
+  * @exception TransportException this class won't throw any exceptions, but maintains the superclasses
+  * exception signature.
   */
 
-public void writeBytes(byte data[]) {
+public void writeBytes(byte data[]) throws TransportException {
 	try {
 		dos.write(data, 0, data.length);
 	} catch(IOException ex) {}

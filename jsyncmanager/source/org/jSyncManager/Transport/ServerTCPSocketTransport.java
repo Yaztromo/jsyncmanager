@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ServerTCPSocketTransport.java,v 1.1 2004/06/11 06:30:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -41,8 +41,8 @@ import java.awt.GridLayout;
   * In this way, a single ServerSocket can be used to initialize create multiple instances of this class
   * as necessary to provide a multi-user TCP/IP synchronization service.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.1 $
   */
 public final class ServerTCPSocketTransport extends USBTransportInterface {
    private transient Socket socket = null;
@@ -118,13 +118,11 @@ public void open() throws TransportException {
 
 // --------------------------------------------------------------------------
 
-/** Read a single byte from the underlying data stream. This method call should abstract the underlying
-  * data connection stream to allow the SLP protocol to read a single byte from the stream.
-  * This method shouldn't throw any exceptions.  Instead, if you can't read data, return 0.  The protocol
-  * stack will eventually detect that no valid data is being transmitted and will time-out automatically.
+/** Read a single byte from the underlying data stream.
+  * @exception TransportException thrown in the event that the connection to the remote device is lost.
+  * @return the byte read from the underlying transport.
   */
-
-public byte readByte() {
+public byte readByte() throws TransportException {
    if (socket==null) {
       return 0;
    } /* endif */
@@ -133,26 +131,24 @@ public byte readByte() {
       return dis.readByte();
    } catch(IOException exc) {
       System.err.println("TCPSocket > readByte > "+exc);
-      return 0;
+      throw new TransportException(exc);
    }
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
-  * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
-  * This method shouldn't throw any exceptions.  If the data cannot be written, it should be discarded.
-  * The protocol stack will eventually detect that its transmissions are no longer acknowledged,
-  * and will time out automatically.
+/** Write an array of bytes to the underlying data stream.
   * @param data the bytes to be written to the underlying stream.
+  * @exception TransportException thrown in the event that the connection to the remote device is lost.
   */
 
-public void writeBytes(byte data[]) {
+public void writeBytes(byte data[]) throws TransportException {
    if (!isConnected()) return;
 	try {
 		dos.write(data, 0, data.length);
 	} catch(IOException ex) {
       ex.printStackTrace(System.err);
+      throw new TransportException(ex);
    }
 } // end-method
 
