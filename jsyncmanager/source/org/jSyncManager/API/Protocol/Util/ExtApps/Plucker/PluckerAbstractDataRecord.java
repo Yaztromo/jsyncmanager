@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.3 2004/11/03 09:56:46 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.4 2004/11/03 10:13:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -69,23 +69,23 @@ import java.util.zip.*;
 /** An abstract parent class for all Plucker data record types.
   * This abstract class contains all of the code common to Plucker Data records.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/03 09:56:46 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/03 10:13:11 $.
+  * @version $Revision: 1.4 $
   */
 
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
  
    public static final byte DATATYPE_PHTML               = 0;
    public static final byte DATATYPE_PHTML_COMPRESSED 	= 1;
-   public static final byte DATATYPE_TBMP         = 2;
+   public static final byte DATATYPE_TBMP                = 2;
    public static final byte DATATYPE_TBMP_COMPRESSED     = 3;
    public static final byte DATATYPE_MAILTO              = 4;
    public static final byte DATATYPE_LINK_INDEX          = 5;
    public static final byte DATATYPE_LINKS               = 6;
    public static final byte DATATYPE_LINKS_COMPRESSED    = 7;
    public static final byte DATATYPE_BOOKMARKS           = 8;
-   public static final byte DATATYPE_CATEGORY      = 9;
-   public static final byte DATATYPE_METADATA      = 10;
+   public static final byte DATATYPE_CATEGORY            = 9;
+   public static final byte DATATYPE_METADATA            = 10;
    public static final byte DATATYPE_STYLE_SHEET         = 11;
    public static final byte DATATYPE_FONT_PAGE           = 12;
    public static final byte DATATYPE_TABLE               = 13;
@@ -160,26 +160,32 @@ protected final synchronized void generateData() {
    byte[] temp = generateDataBlock();
    
    // Store the uncompressed size of the data
-   int uncompressedSize = temp.length;
+   int uncompressedSize = 0;
+   int compressedSize = 0;
+   boolean needNull = false;
    
-   // Compress the data if necessary
-   switch (indexRecord.getCompressionType()) {
-      case PluckerIndexRecord.ZLIB_COMPRESSED:  temp = PluckerAbstractDataRecord.zlibCompress(temp);
-                                                break;
+   if (temp!=null) {
+      uncompressedSize = temp.length;
+   
+      // Compress the data if necessary
+      switch (indexRecord.getCompressionType()) {
+         case PluckerIndexRecord.ZLIB_COMPRESSED:  temp = PluckerAbstractDataRecord.zlibCompress(temp);
+                                                   break;
                                                 
-      case PluckerIndexRecord.DOC_COMPRESSION:   temp = PluckerAbstractDataRecord.docCompress(temp);
-                                                break;
+         case PluckerIndexRecord.DOC_COMPRESSION:   temp = PluckerAbstractDataRecord.docCompress(temp);
+                                                   break;
                                                 
-      case PluckerIndexRecord.NO_COMPRESSION:   //Do nothing
-                                                break;
+         case PluckerIndexRecord.NO_COMPRESSION:   //Do nothing
+                                                   break;
                                                 
-      default:                                  throw new RuntimeException("Unknown compression type: "+indexRecord.getCompressionType());
-   } // end-switch
+         default:                                  throw new RuntimeException("Unknown compression type: "+indexRecord.getCompressionType());
+      } // end-switch
 
-   // Store the compressed size.
-   int compressedSize = temp.length;
-   boolean needNull = (compressedSize%2) == 1;
-
+      // Store the compressed size.
+      compressedSize = temp.length;
+      needNull = (compressedSize%2) == 1;
+   } // end-if
+      
    data = new byte[PACKET_HEADER_SIZE+header.length+compressedSize+(needNull?1:0)];
    int i=0;
    
@@ -193,8 +199,8 @@ protected final synchronized void generateData() {
    System.arraycopy(header, 0, data, i, header.length);
    i+=header.length;
    
-   // Copy in the data
-   System.arraycopy(temp, 0, data, i, temp.length);
+   // Copy in the data, if any.
+   if (temp!=null) System.arraycopy(temp, 0, data, i, temp.length);
 
    // Ensure we end on an even offset, and add a byte if necessary.
    if (needNull) data[data.length-1]=0;
