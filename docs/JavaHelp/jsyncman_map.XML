@@ -22,5 +22,6 @@
    <mapID target="usb_dock_setup" url="usb_dock_setup.html" />
    <mapID target="view_sync_log" url="view_sync_log.html" />
    <mapID target="warranty" url="warranty.html" />
+   <mapID target="credits" url="credits.html" />
 </map>
 
