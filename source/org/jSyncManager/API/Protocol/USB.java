@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 1.2 2003/02/13 07:27:24 yaztromo Exp $
+// $Id: USB.java,v 1.3 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,14 +35,28 @@ import org.jSyncManager.API.Transport.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 public class USB implements CMPDLPTransferInterface {
+   /** The initial transaction ID for packets.                    */
    public static final byte INITIAL_TRANSACTION_ID = (byte)0xFF;
+
+   /** The transaction ID of this packet.                         */
    protected byte transactionID = (byte)0;
+
+   /** The transport to use for data I/O.                         */
    protected USBTransportInterface transport = null;
+
+   /** The connection state.
+     * Set to <b>true</b> if we're connected to the transport, <b>false</b> otherwise.
+     */
    protected boolean connected=false;
+
+   /** A field to enable or disable debugging output.
+     * Set to <b>true</b> if you want debugging output,
+     * otherwise sot to <b>false</b> <i>(default)</i>.
+     */
    protected boolean debugMode = false;
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.15 2003/03/24 04:19:37 yaztromo Exp $
+// $Id: DateBookRecordEntry.java,v 1.16 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/24 04:19:37 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.16 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {
@@ -170,7 +170,6 @@ protected DateBookRecordEntry(DateBookRecordEntry original) {
 
 /** Getter for property hasNote.
  * @return Value of property hasNote.
- *
  */
 public boolean hasNote() {
    return hasFlag(HAS_NOTE);
@@ -191,7 +190,6 @@ public void setHasNote(boolean hasNote) {
 
 /** Getter for property hasDescription.
  * @return Value of property hasDescription.
- *
  */
 public boolean hasDescription() {
    return hasFlag(HAS_DESCRIPTION);
@@ -201,7 +199,6 @@ public boolean hasDescription() {
 
 /** Setter for property hasDescription.
  * @param hasDescription New value of property hasDescription.
- *
  */
 public void setHasDescription(boolean hasDescription) {
    if (hasDescription) apptFlags|=HAS_DESCRIPTION;
@@ -232,7 +229,6 @@ public void setWhenInfoChanged(boolean whenInfoChanged) {
 
 /** Getter for property repeating.
  * @return Value of property repeating.
- *
  */
 public boolean isRepeating() {
    return hasFlag(HAS_REPEAT_INFO);
@@ -242,7 +238,6 @@ public boolean isRepeating() {
 
 /** Setter for property repeating.
  * @param repeating New value of property repeating.
- *
  */
 public void setRepeating(boolean repeating) {
    if (repeating) apptFlags|=HAS_REPEAT_INFO;
@@ -253,7 +248,6 @@ public void setRepeating(boolean repeating) {
 
 /** Getter for property alarmSet.
  * @return Value of property alarmSet.
- *
  */
 public boolean hasAlarmSet() {
    return hasFlag(HAS_ALARM_INFO);
@@ -263,7 +257,6 @@ public boolean hasAlarmSet() {
 
 /** Setter for property alarmSet.
  * @param alarmSet New value of property alarmSet.
- *
  */
 public void setAlarmSet(boolean alarmSet) {
    if (alarmSet) apptFlags|=HAS_ALARM_INFO;
@@ -274,7 +267,6 @@ public void setAlarmSet(boolean alarmSet) {
 
 /** Getter for Exception List Flag.
  * @return Value of property exceptionList.
- *
  */
 public boolean hasExceptionList() {
    return hasFlag(HAS_EXCEPTION_INFO);
@@ -362,7 +354,6 @@ public void setStartTime(Calendar newValue) {
 
 /** Getter for property alarmUnitType.
  * @return Value of property alarmUnitType.
- *
  */
 public byte getAlarmUnitType() {
    return alarmUnitType;
@@ -372,7 +363,6 @@ public byte getAlarmUnitType() {
 
 /** Setter for property alarmUnitType.
  * @param alarmUnitType New value of property alarmUnitType.
- *
  */
 public void setAlarmUnitType(byte alarmUnitType) {
    this.alarmUnitType = alarmUnitType;
@@ -382,7 +372,6 @@ public void setAlarmUnitType(byte alarmUnitType) {
 
 /** Getter for property apptFlags.
  * @return Value of property apptFlags.
- *
  */
 public byte getApptFlags() {
    return apptFlags;
@@ -392,7 +381,6 @@ public byte getApptFlags() {
 
 /** Setter for property apptFlags.
  * @param apptFlags New value of property apptFlags.
- *
  */
 public void setApptFlags(byte apptFlags) {
    this.apptFlags = apptFlags;
@@ -402,7 +390,6 @@ public void setApptFlags(byte apptFlags) {
 
 /** Getter for property repeatEndDate.
  * @return Value of property repeatEndDate.
- *
  */
 public Calendar getRepeatEndDate() {
    return repeatEndDate;
@@ -412,7 +399,6 @@ public Calendar getRepeatEndDate() {
 
 /** Setter for property repeatEndDate.
  * @param repeatEndDate New value of property repeatEndDate.
- *
  */
 public void setRepeatEndDate(Calendar repeatEndDate) {
    this.repeatEndDate = repeatEndDate;
@@ -422,7 +408,6 @@ public void setRepeatEndDate(Calendar repeatEndDate) {
 
 /** Getter for property repeatFrequency.
  * @return Value of property repeatFrequency.
- *
  */
 public byte getRepeatFrequency() {
    return repeatFrequency;
@@ -432,7 +417,6 @@ public byte getRepeatFrequency() {
 
 /** Setter for property repeatFrequency.
  * @param repeatFrequency New value of property repeatFrequency.
- *
  */
 public void setRepeatFrequency(byte repeatFrequency) {
    this.repeatFrequency = repeatFrequency;
@@ -442,7 +426,6 @@ public void setRepeatFrequency(byte repeatFrequency) {
 
 /** Getter for property repeatOn.
  * @return Value of property repeatOn.
- *
  */
 public byte getRepeatOn() {
    return repeatOn;
@@ -452,7 +435,6 @@ public byte getRepeatOn() {
 
 /** Setter for property repeatOn.
  * @param repeatOn New value of property repeatOn.
- *
  */
 public void setRepeatOn(byte repeatOn) {
    this.repeatOn = repeatOn;
@@ -462,7 +444,6 @@ public void setRepeatOn(byte repeatOn) {
 
 /** Getter for property repeatStartOfWeek.
  * @return Value of property repeatStartOfWeek.
- *
  */
 public byte getRepeatStartOfWeek() {
    return repeatStartOfWeek;
@@ -472,7 +453,6 @@ public byte getRepeatStartOfWeek() {
 
 /** Setter for property repeatStartOfWeek.
  * @param repeatStartOfWeek New value of property repeatStartOfWeek.
- *
  */
 public void setRepeatStartOfWeek(byte repeatStartOfWeek) {
    this.repeatStartOfWeek = repeatStartOfWeek;
@@ -482,7 +462,6 @@ public void setRepeatStartOfWeek(byte repeatStartOfWeek) {
 
 /** Getter for property repeatType.
  * @return Value of property repeatType.
- *
  */
 public byte getRepeatType() {
    return repeatType;
@@ -492,7 +471,6 @@ public byte getRepeatType() {
 
 /** Setter for property repeatType.
  * @param repeatType New value of property repeatType.
- *
  */
 public void setRepeatType(byte repeatType) {
    this.repeatType = repeatType;
@@ -502,7 +480,6 @@ public void setRepeatType(byte repeatType) {
 
 /** Getter for property alarmAdvance.
  * @return Value of property alarmAdvance.
- *
  */
 public byte getAlarmAdvance() {
    return alarmAdvance;
@@ -512,7 +489,6 @@ public byte getAlarmAdvance() {
 
 /** Setter for property alarmAdvance.
  * @param alarmAdvance New value of property alarmAdvance.
- *
  */
 public void setAlarmAdvance(byte alarmAdvance) {
    this.alarmAdvance = alarmAdvance;
@@ -707,3 +683,4 @@ public static byte[] getDateBytesFromCalendar(Calendar c) {
 // ==========================================================================
 
 } // end-class
+

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PacketTimer.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: PacketTimer.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,14 +35,22 @@ import java.io.PrintStream;
   * Additional classes wishing to use this timer should implement
   * the PacketTimerInterface.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
+  * @version $Revision: 1.5 $
   * @see PacketTimerInterface
   */
 
 public class PacketTimer extends Thread {
+   /** Holds the timeout value for this timer, in milliseconds.   */
 	private long timeout;
+
+   /** The object to alert when the timer expires.                */
 	private PacketTimerInterface timerWatcher;
+
+   /** The state of the debugging information dump.
+     * Set this field to <b>true</b> if you want to output debugging information,
+     * <b>false</b> otherwise.
+     */
 	private volatile boolean debugMode=false;
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.6 2003/04/03 20:56:40 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.7 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:40 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.7 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -246,7 +246,6 @@ void addConduit(AbstractConduit conduit) {
 	}
 }
 /**
- * This method was created in VisualAge.
  * @param text java.lang.String
  */
 void appendToPalmSyncLog(String text) {
@@ -346,7 +345,6 @@ private void connEtoM9(ItemEvent itemevent) {
 	}
 }
 /**
- * This method was created in VisualAge.
  */
 private void displayTransportError() {
 	messageDlg.getOkButton().addActionListener(this);
@@ -835,7 +833,6 @@ private Menu getOptionsMenu() {
 	return ivjMenu3;
 }
 /**
- * This method was created in VisualAge.
  * @return boolean
  */
 boolean getPopupState() {
@@ -1353,7 +1350,6 @@ public void midSync(Synchronizer s) {
 	}
 }
 /**
- * This method was created in VisualAge.
  * @param s java.lang.String
  */
 

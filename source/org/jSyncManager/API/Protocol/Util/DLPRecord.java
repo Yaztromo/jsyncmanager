@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.18 2003/03/21 17:19:00 yaztromo Exp $
+// $Id: DLPRecord.java,v 1.19 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:19:00 $.
-  * @version $Revision: 1.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.19 $
   */
   
 public class DLPRecord implements Serializable {
@@ -215,7 +215,6 @@ public void setRecordSize(char c) {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String toString() {

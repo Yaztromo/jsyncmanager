@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: NotepadAppBlock.java,v 1.1 2003/04/15 19:34:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,16 +34,31 @@ import java.util.*;
 
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by $Author$.
-  * @version $Revision$
+  * <br>Last modified by $Author: yaztromo $.
+  * @version $Revision: 1.1 $
   */
 
 public class NotepadAppBlock extends DLPBlock {
+   /** The Category objects associated with this database.              */
 	private CategoryInfo categories[];
+
+   /** The last unique ID used in this database.                        */
 	private byte lastUniqueID;
+
+   /** The sort order used for the records in this database.            */
 	private byte sortOrder;
+
+   /** A constant used to denote that the records are unsorted.
+     * @see sortOrder.
+     */
 	public static final byte UNSORTED = 0;
+
+   /** A constant used to denote that the records are sorted alphabetically.
+     * @see sortOrder.
+     */
 	public static final byte ALHPA_ORDER = 1;
+
+   /** The number of categories defined in this application block.      */
 	private int numCategories = 0;
 
 // ==========================================================================

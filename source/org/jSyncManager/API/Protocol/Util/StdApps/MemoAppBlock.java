@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: MemoAppBlock.java,v 1.5 2003/04/15 19:34:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,21 +33,36 @@ import org.jSyncManager.API.Tools.*;
 /** This class parses and generates the application block information 
   * for the MemoPad application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/15 19:34:58 $.
+  * @version $Revision: 1.5 $
   */
 
 public class MemoAppBlock extends DLPBlock {
+   /** An array of Category objects associated with this database app block.  */
 	private CategoryInfo categories[];
+
+   /** The last unique ID used in this database.                              */
 	private byte lastUniqueID;
+
+   /** The sort order to apply to this database.                              */
 	private byte sortOrder;
+
+   /** A constant denoting that the records should be unsorted.
+     * @see sortOrder
+     */
 	public static final byte UNSORTED = 0;
+
+   /** A constant denoting that the records should be alphabetical.
+     * @see sortOrder
+     */
 	public static final byte ALHPA_ORDER = 1;
+
+   /** The number of categories retreived.                                    */
 	private int numCategories = 0;
 
 // ==========================================================================
 
-/** Constructs an empty application block.
+/** Constructs an empty Memo application block.
   */
 
 public MemoAppBlock() {
@@ -117,6 +132,7 @@ protected void generateData() {
 // --------------------------------------------------------------------------
 
 /** Retreives the category info for the category with the specified index number.
+  * @param i the index number of the category to retreive.
   * @return CateroryInfo the requested category information.
   */
 public CategoryInfo getCategoryInfo(int i) {
@@ -213,7 +229,7 @@ private void setNumCategories(int newValue) {
 // --------------------------------------------------------------------------
 
 /** Sets the sort order.
-  * @so the sort order to bet set.
+  * @param so the sort order to bet set.
   */
 public void setSortOrder(byte so) {
 	sortOrder = so;
