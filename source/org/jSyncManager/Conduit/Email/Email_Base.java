@@ -1,0 +1,207 @@
+package org.jSyncManager.Conduit.Email;
+
+import java.io.*;
+import java.util.*;
+import javax.mail.*;
+import javax.mail.internet.*;
+
+import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
+import org.jSyncManager.API.Threads.Synchronizer;
+
+/**
+ *  Base type of Email Record 
+ *  Creation date: (3/3/2002 5:36:09 PM)
+ *  @author: David A. Bartmess &lt;dingodave@edingo.net&gt;
+ *  @see: SmtpMail
+ *  @see: PopMail
+ */
+public class Email_Base extends MailRecord implements java.io.Serializable {
+    private transient java.lang.String name = null;
+    private transient java.lang.String host = null;
+    private transient int port = -1;
+    private transient java.lang.String userid = null;
+    private transient java.lang.String pwd = null;
+    
+    private Properties props = null;
+    
+    /**
+     * Email_Base constructor comment.
+     */
+    public Email_Base() {
+        super();
+    }
+    
+    /**
+     * Email_Base constructor comment.
+     */
+    public Email_Base(String newname, String address, int port, String user, String passwd) {
+        super();
+        this.setName(newname);
+        this.setHost(address);
+        this.setPort(Integer.toString(port));
+        this.setUserid(user);
+        this.setPwd(passwd);
+        getProps().setProperty("mail.smtp.host", getHost());
+        getProps().setProperty("mail.smtp.port", Integer.toString(getPort()));
+        getProps().setProperty("mail.smtp.user", getUserid());
+        getProps().setProperty("mail.smtp.password", getPwd());
+     }
+    
+    /**
+     * Email_Base constructor comment.
+     */
+    public Email_Base(String name, String address, String port, String user, String passwd) {
+        this(name, address, Integer.parseInt(port), user, passwd);
+    }
+    
+    /**
+     * Email_Base constructor comment.
+     */
+    public Email_Base(MailRecord record, String newname, String address, int port, String user, String passwd) {
+        super(record);
+        this.setName(newname);
+        this.setHost(address);
+        this.setPort(Integer.toString(port));
+        this.setUserid(user);
+        this.setPwd(passwd);
+    }
+    
+    /**
+     * Email_Base constructor comment.
+     */
+    public Email_Base(Email_Base base) {
+        this(base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
+    }
+    
+    /**
+     * Email_Base constructor comment.
+     */
+    public Email_Base(MailRecord record, Email_Base base) {
+        this(record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
+    }
+    
+    /**
+     * Email_Base constructor comment.
+     */
+    public Email_Base(MailRecord record, String name, String address, String port, String user, String passwd) {
+        this(record, name, address, Integer.parseInt(port), user, passwd);
+    }
+    
+    /** Getter for property pwd.
+     * @return Value of property pwd.
+     *
+     */
+    public java.lang.String getPwd() {
+        return pwd;
+    }
+    
+    /** Setter for property pwd.
+     * @param pwd New value of property pwd.
+     *
+     */
+    public void setPwd(java.lang.String pwd) {
+        this.pwd = pwd;
+    }
+    
+    /** Getter for property host.
+     * @return Value of property host.
+     *
+     */
+    public java.lang.String getHost() {
+        return this.host;
+    }
+    
+    /** Setter for property host.
+     * @param host New value of property host.
+     *
+     */
+    public void setHost(java.lang.String host) {
+        this.host = host;
+    }
+    
+    /** Getter for property port.
+     * @return Value of property port.
+     *
+     */
+    public int getPort() {
+        return this.port;
+    }
+    
+    /** Setter for property port.
+     * @param port New value of property port.
+     *
+     */
+    public void setPort(int port) {
+        this.port = port;
+    }
+    
+    /** Setter for property port.
+     * @param port New value of property port.
+     *
+     */
+    public void setPort(String port) {
+        this.port = Integer.parseInt(port);
+    }
+    
+    /** Getter for property userid.
+     * @return Value of property userid.
+     *
+     */
+    public java.lang.String getUserid() {
+        return this.userid;
+    }
+    
+    /** Setter for property userid.
+     * @param userid New value of property userid.
+     *
+     */
+    public void setUserid(java.lang.String userid) {
+        this.userid = userid;
+    }
+    
+    /** Getter for property name.
+     * @return Value of property name.
+     *
+     */
+    public java.lang.String getName() {
+        return name;
+    }
+    
+    /** Setter for property name.
+     * @param name New value of property name.
+     *
+     */
+    public void setName(java.lang.String name) {
+        this.name = name;
+    }
+
+    public String toString() {
+        return this.getName();
+    }
+    
+    /** Getter for property props.
+     * @return Value of property props.
+     *
+     */
+    public java.util.Properties getProps() {
+        if (props == null) {
+            props = new Properties();
+        }
+        return props;
+    }
+    
+    /** Setter for property props.
+     * @param props New value of property props.
+     *
+     */
+    public void setProps(java.util.Properties props) {
+        this.props = props;
+    }
+    
+    /** Setter for parent class MailRecord.
+     * @param mailrec MailRecord
+     */
+    public void setMailRecord(MailRecord record) {
+        super.setRecord(record);
+    }
+}
