@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: FileReference.java,v 1.4 2004/07/28 08:40:50 yaztromo Exp $
+// $Id: FileReference.java,v 1.5 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.VFS;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
   * This class is used by nearly all VFS functions that do any sort of file I/O.
   * It provides a mechanism for identifying the file being worked on.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/28 08:40:50 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 1.5 $
   */
 
 public class FileReference {
@@ -52,7 +52,7 @@ public class FileReference {
 
    /** A flag to denote that the file should be opened for Read/Write access. */
    public static final char OPEN_READ_WRITE_MODE_FLAG = OPEN_READ_MODE_FLAG | OPEN_WRITE_MODE_FLAG;
-
+   
 // ==========================================================================
 
 /** Constructs a new file reference object.

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.11 2004/07/28 08:40:49 yaztromo Exp $
+// $Id: JHotSync.java,v 3.12 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/28 08:40:49 $.
-  * @version $Revision: 3.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.12 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -2269,23 +2269,20 @@ public void setVFSFileAttributes(FileReference file, int attributes) throws DLPF
 
 // --------------------------------------------------------------------------
 
-/** Retrieves a date attribute for the specified file.
-  * Calls to this method only return one date element per call.  Thus you need to make seperate
-  * calls to this function to get the day, month, year, etc.  Higher level implementations should
-  * probably take care of calling this method multiple times to get the necessary elements,
-  * and return them back as a Calendar object.
-  * TODO:  Find out what values correpond to what date elements for the 
-  * element ID parameter and create statics for them.
+/** Retrieves a file date for the specified file.
+  * This method can return three possible file dates:  the creation date, modified date, and last accessed date.
+  * To specify which to return, use one of the date constants in the FileReference class.
+  * @see org.jSyncManager.API.Protocol.Util.FileReference
   * @param file the file reference of the file to query.
-  * @param elementID the ID for the date element to manipulate.
-  * @return an integer containing the requested date element.
+  * @param dateType the date type to return.
+  * @return a long containing the requested date.
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
-public int getVFSFileDateElement(FileReference file, char elementID) throws DLPFunctionCallException, NotConnectedException {
+public long getVFSFileDate(FileReference file, char dateType) throws DLPFunctionCallException, NotConnectedException {
    byte[][] pktData = new byte[1][6];
    file.putToByteArray(pktData[0]);
-   UnsignedByte.copyCharToByteArray(elementID, pktData[0], 4);
+   UnsignedByte.copyCharToByteArray(dateType, pktData[0], 4);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_GET_DATES, pktData);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
@@ -2294,31 +2291,29 @@ public int getVFSFileDateElement(FileReference file, char elementID) throws DLPF
    try {
       DLP_Packet tempPacket=cmpDlpHandler.getDLPPacket(dlp_packet);
       byte ret[] = tempPacket.readArgument(1);
-      return UnsignedByte.unsignedBytes2Int(ret[0], ret[1], ret[2], ret[3]);
+      return UnsignedByte.unsignedBytes2Long4(ret[0], ret[1], ret[2], ret[3]);
    } catch(DLPError dlperror) {
-      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSFileDateElement()", dlperror.getErrorCode());
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSFileDate()", dlperror.getErrorCode());
    }
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Sets the specified date attribute for the specified file.
-  * Calls to this method only set one date element per call.  Thus you need to make seperate
-  * calls to this function to set the day, month, year, etc.  Higher level implementations should
-  * probably take care of calling this method multiple times to set the necessary elements.
-  * TODO:  Find out what values correpond to what date elements for the 
-  * element ID parameter and create statics for them.
+/** Sets the specified date for the specified file.
+  * This method can set three possible file dates:  the creation date, modified date, and last accessed date.
+  * To specify which to set, use one of the date constants in the FileReference class.
+  * @see org.jSyncManager.API.Protocol.Util.FileReference
   * @param file the file reference of the file to query.
-  * @param elementID the ID for the date element to manipulate.
-  * @param newValue the new value for the specified date element.
+  * @param dateType the date type to be set.
+  * @param newValue the new value for the specified date.
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
-public void setVFSFileDateElement(FileReference file, char elementID, int newValue) throws DLPFunctionCallException, NotConnectedException {
+public void setVFSFileDate(FileReference file, char dateType, long newValue) throws DLPFunctionCallException, NotConnectedException {
    byte[][] pktData = new byte[1][8];
    file.putToByteArray(pktData[0]);
-   UnsignedByte.copyCharToByteArray(elementID, pktData[0], 4);
-   UnsignedByte.copyIntToByteArray(newValue, pktData[0], 6);
+   UnsignedByte.copyCharToByteArray(dateType, pktData[0], 4);
+   UnsignedByte.copyLongToByteArray4(newValue, pktData[0], 6);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_SET_DATES, pktData);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
@@ -2392,14 +2387,14 @@ public void createVFSDirectory(char volRef, String pathname) throws DLPFunctionC
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
-public void formatVFSVolume(char filesystemRefNum, byte flags, byte[] mountParams) throws DLPFunctionCallException, NotConnectedException {
-   byte[][] pktData = new byte[1][6+mountParams.length];
+public void formatVFSVolume(char filesystemRefNum, byte flags, MountParameters mountParams) throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][6+mountParams.getSize()];
    UnsignedByte.copyCharToByteArray(filesystemRefNum, pktData[0], 0);
-   UnsignedByte.copyCharToByteArray((char)mountParams.length, pktData[0], 2);
+   UnsignedByte.copyCharToByteArray((char)mountParams.getSize(), pktData[0], 2);
    pktData[0][4] = flags;
    pktData[0][5] = (byte)0;
 
-   System.arraycopy(mountParams, 0, pktData[0], 6, mountParams.length);
+   mountParams.putToByteArray(pktData[0], 6);
   
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_VOLUME_FORMAT, pktData);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.10 2004/07/27 08:11:14 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.11 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -30,8 +30,7 @@ import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.Util.VFS.*;
 
 import java.awt.Frame;
-import java.util.Hashtable;
-import java.util.Vector;
+import java.util.*;
 
 // ==========================================================================
 
@@ -41,8 +40,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/27 08:11:14 $.
- * @version $Revision: 3.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+ * @version $Revision: 3.11 $
  */
 
 public final class ConduitHandler {
@@ -1786,6 +1785,63 @@ public void setVFSVolumeLabel(char volRef, String newLabel) throws ConduitHandle
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves a file date for the specified file.
+  * This method can return three possible file dates:  the creation date, modified date, and last accessed date.
+  * To specify which to return, use one of the VFS date constants in the DLP_Date class.
+  * @see org.jSyncManager.API.Protocol.Util.DLP_Date
+  * @param file the file reference of the file to query.
+  * @param dateType the date type to return.
+  * @return a Calendar object containing the requested date data.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public Calendar getVFSFileDate(FileReference file, char dateType) throws ConduitHandlerException, NotConnectedException {
+   try {
+      return DLP_Date.seconds2Calendar(jHotSync.getVFSFileDate(file, dateType));
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the specified date for the specified file.
+  * This method can set three possible file dates:  the creation date, modified date, and last accessed date.
+  * To specify which to set, use one of the VFS date constants in the DLP_Date class.
+  * @see org.jSyncManager.API.Protocol.Util.DLP_Date
+  * @param file the file reference of the file to query.
+  * @param dateType the date type to be set.
+  * @param newValue the new value for the specified date.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public void setVFSFileDate(FileReference file, char dateType, Calendar newValue) throws ConduitHandlerException, NotConnectedException {
+   try {
+      jHotSync.setVFSFileDate(file, dateType, new DLP_Date(newValue).convertToSeconds());
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	} catch (InvalidDLPDateException e1) {
+      throw new ConduitHandlerException(e1.toString(), null);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Formats the specified VFS volume.
+  * @param filesystemRefNum the filesystem reference number to use to do the formatting.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */  
+public void formatVFSVolume(MountParameters mountParams) throws ConduitHandlerException, NotConnectedException {
+   try {
+      jHotSync.formatVFSVolume((char)0, (byte)0, mountParams);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
 } // end-method
 
 // ==========================================================================

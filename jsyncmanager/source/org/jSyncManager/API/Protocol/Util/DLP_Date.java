@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DLP_Date.java,v 3.4 2004/08/03 05:00:05 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:00:05 $.
+  * @version $Revision: 3.4 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -61,6 +61,20 @@ public class DLP_Date implements Serializable {
 
    public static final long JAN1_1904_MS_FROM_EPOCH = -2082844800000L;
 
+   /** A value for use when calling get/setVFSFileDate in order to specify
+     * that you wish to request the files creation date.
+     */
+   public static final char VFS_CREATION_DATE = (char)1;
+   
+   /** A value for use when calling get/setVFSFileDate in order to specify
+     * that you wish to request the files modification date.
+     */
+   public static final char VFS_MODIFICATION_DATE = (char)2;
+   
+   /** A value for use when calling get/setVFSFileDate in order to specify
+     * that you wish to request the files last acccess date.
+     */
+   public static final char VFS_LAST_ACCESSED_DATE = (char)3;
 
 // ==========================================================================
 
@@ -216,7 +230,7 @@ public static Calendar dateType2Calendar(byte data[], int i) {
   * @param i a value representing seconds since Jan 1st 1904 @ 0000.
   * @return a Calendar object containing the date and time represented by the input.
   */
-static Calendar seconds2Calendar(long i) {
+public static Calendar seconds2Calendar(long i) {
    GregorianCalendar ret = new GregorianCalendar();
    Date date = new Date((i * 1000L) + JAN1_1904_MS_FROM_EPOCH);
    ret.setTime(date);
