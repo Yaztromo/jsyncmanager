@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.4 2002/11/02 09:28:16 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.5 2002/11/03 11:48:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.GUIParts;
@@ -30,8 +30,8 @@ import javax.swing.*;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 09:28:16 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:33 $.
+  * @version $Revision: 1.5 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -79,15 +79,9 @@ public final class JSyncManagerFrame extends Frame implements ActionListener, It
 	private MenuItem ivjInstallLanguageMenuItem;
 	private MenuItem ivjMenuSeparator2;
 	private MenuItem ivjRemoveConduitMenuItem;
-	private Menu ivjHighSpeedMenuItem;
 	private AddConduitDialog ivjAddConduit;
 	private RemoveConduitDialog ivjRemoveConduit;
 	private MessageDialog messageDlg=new MessageDialog(this, resEnglishStrings);
-	private CheckboxMenuItem ivj9600bps;
-	private CheckboxMenuItem ivj19200bps;
-	private CheckboxMenuItem ivj38400bps;
-	private CheckboxMenuItem ivj57600bps;
-	private CheckboxMenuItem ivj115200bps;
 	private MenuItem ivjExtractDatabasesMenuItem;
 	private FileDialog fileDlg;
 	private String userPath;
@@ -202,16 +196,6 @@ public void actionPerformed(ActionEvent actionevent) {
 		return;
 	}
 
-	if(actionevent.getSource() == getcommSelectDlg().getCancelButton()) {
-		getcommSelectDlg().setVisible(false);
-		return;
-	}
-
-	if(actionevent.getSource() == getcommSelectDlg().getOkButton()) {
-		connEtoM12(actionevent);
-		return;
-	}
-
 	if(actionevent.getSource() == messageDlg.getOkButton()) {
 		connEtoM13(actionevent);
 		return;
@@ -291,59 +275,7 @@ private void connEtoM11(ActionEvent actionevent) {
 		handleException(throwable);
 	}
 }
-/**
- * Insert the method's description here.
- * Creation date: (13/05/00 2:39:25 AM)
- * @param actionevent java.awt.event.ActionEvent
- */
 
-private void connEtoM12(ActionEvent actionevent) {
-	SLPTransportInterface oldTrans=transport, newTransport=null;
-	getcommSelectDlg().setVisible(false);
-
-	try {
-		if (!getcommSelectDlg().getConnectionType()) {
-			newTransport=new CommAPITransport(getcommSelectDlg().getSelectedPort());
-		} else {
-			newTransport=new ModemTransport(getcommSelectDlg().getSelectedPort(), getcommSelectDlg().getModemInitString());
-			registry.setModemFlag(true);
-		}
-	} catch (Exception e) {
-		System.out.println("1> "+e.toString()+"\n"+getcommSelectDlg().getSelectedPort());
-		displayTransportError();
-		return;
-	}
-
-
-	try {
-		if(newTransport!=null) {
-			if (oldTrans!=null) {
-				sync.stopSync();
-				syncThread.interrupt();
-
-				synchronized(syncThread) {
-					syncThread.join();
-				}
-			}
-			transport=newTransport;
-
-			sync=new Synchronizer(transport, registry.getSpeed(), this);
-			sync.setLogStream(logStream);
-			sync.setStatusStream(statusStream);
-			syncThread=new Thread(sync);
-			syncThread.start();
-		} else {
-			System.out.println("2> New Transport == null");
-			displayTransportError();
-			return;
-		}
-	} catch(Throwable throwable) {
-		handleException(throwable);
-	}	
-
-	
-	if (oldTrans==null) setVisible(true);	
-}
 /**
  * Insert the method's description here.
  * Creation date: (13/05/00 2:39:25 AM)
@@ -356,6 +288,7 @@ private void connEtoM13(ActionEvent actionevent) {
 }
 private void connEtoM2(ActionEvent actionevent) {
 	getcommSelectDlg().show();
+   transport=getcommSelectDlg().getSelectedTransport();
 }
 private void connEtoM3(ActionEvent actionevent) {
 	try {
@@ -432,27 +365,14 @@ public void dispose() {
 		exitFlag=true;
 		registry.setDisablePopups(getdisablePopups().getState());
 		registry.setManualHide(getautoHidePopups().getState());
-		registry.setSerialPort(transport.getSelectedPortName());
 		registry.setSyncTimeOption(getTimeSyncMenuItem().getState());
 		registry.setFrameFlag(getUseSyncFrameMenuItem().getState());
 
-		// Store the serial speed
-		if (get9600bps().getState()) registry.setSpeed(9600);
-		if (get19200bps().getState()) registry.setSpeed(19200);
-		if (get38400bps().getState()) registry.setSpeed(38400);
-		if (get57600bps().getState()) registry.setSpeed(57600);
-		if (get115200bps().getState()) registry.setSpeed(115200);
-		
 		registry.setWindowPosition(getBounds());
 		registry.setAllowedIDs(getSecurityDlg().getIDList());
 		registry.setSecurityEnabled(getSecurityDlg().isSecurityEnabled());
+      registry.setTransport(transport);
 
-		// Set the modem state
-		if(transport instanceof ModemTransport) {
-			registry.setModemFlag(true);
-			registry.setModemInit(((ModemTransport)transport).getInitString());
-		}
-		
 		registry.saveSettings();
 	} catch(Exception exception) {
 		//System.out.println("*** Error saving preferences: " + exception.toString());
@@ -518,66 +438,6 @@ private void expandDBSet(File file) {
 		dlpdatabaseset.getDatabase(i).exportDatabase(s + System.getProperty("file.separator") + "Extracted");
 	}
 }
-private CheckboxMenuItem get115200bps() {
-	if(ivj115200bps == null) {
-		try {
-			ivj115200bps = new CheckboxMenuItem();
-			ivj115200bps.setLabel("115 200");
-			ivj115200bps.setState(false);
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivj115200bps;
-}
-private CheckboxMenuItem get19200bps() {
-	if(ivj19200bps == null) {
-		try {
-			ivj19200bps = new CheckboxMenuItem();
-			ivj19200bps.setLabel("19 200");
-			ivj19200bps.setState(false);
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivj19200bps;
-}
-private CheckboxMenuItem get38400bps() {
-	if(ivj38400bps == null) {
-		try {
-			ivj38400bps = new CheckboxMenuItem();
-			ivj38400bps.setLabel("38 400");
-			ivj38400bps.setState(false);
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivj38400bps;
-}
-private CheckboxMenuItem get57600bps() {
-	if(ivj57600bps == null) {
-		try {
-			ivj57600bps = new CheckboxMenuItem();
-			ivj57600bps.setLabel("57 600");
-			ivj57600bps.setState(false);
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivj57600bps;
-}
-private CheckboxMenuItem get9600bps() {
-	if(ivj9600bps == null) {
-		try {
-			ivj9600bps = new CheckboxMenuItem();
-			ivj9600bps.setLabel("9 600");
-			ivj9600bps.setState(false);
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivj9600bps;
-}
 private AddConduitDialog getAddConduit() {
 	if(ivjAddConduit == null) {
 		try {
@@ -642,12 +502,18 @@ private CheckboxMenuItem getBackupMenuItem() {
 	return ivjBackupMenuItem;
 }
 private ComSelectDialog getcommSelectDlg() {
-	if(ivjcommSelectDlg == null) {
-		ivjcommSelectDlg = new ComSelectDialog(this);
-		ivjcommSelectDlg.setName("commSelectDlg");
-		//ivjcommSelectDlg.setActionListener(this);
+   if(ivjcommSelectDlg == null) {
+   try {
+      ivjcommSelectDlg = new ComSelectDialog(this);
+   } /* endtry */
+   catch (Exception e) {
+      System.out.println(e.toString());
+      System.exit(7);
+   } /* endcatch */
+      ivjcommSelectDlg.setModal(true);
+      ivjcommSelectDlg.setName("commSelectDlg");
 	}
-	return ivjcommSelectDlg;
+   return ivjcommSelectDlg;
 }
 /**
  * Insert the method's description here.
@@ -759,22 +625,6 @@ private MenuBar getGetUserInfoMenuBar() {
 		}
 	}
 	return ivjGetUserInfoMenuBar;
-}
-private Menu getHighSpeedMenuItem() {
-	if(ivjHighSpeedMenuItem == null) {
-		try {
-			ivjHighSpeedMenuItem = new Menu();
-			ivjHighSpeedMenuItem.setLabel(resEnglishStrings.getString("highspeedMenuItem"));
-			ivjHighSpeedMenuItem.add(get9600bps());
-			ivjHighSpeedMenuItem.add(get19200bps());
-			ivjHighSpeedMenuItem.add(get38400bps());
-			ivjHighSpeedMenuItem.add(get57600bps());
-			ivjHighSpeedMenuItem.add(get115200bps());
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivjHighSpeedMenuItem;
 }
 private Menu getInfoMenu() {
 	if(ivjInfoMenu == null) {
@@ -985,7 +835,6 @@ private Menu getOptionsMenu() {
 			ivjMenu3.add(getautoHidePopups());
 			ivjMenu3.add(getUseSyncFrameMenuItem());
 			ivjMenu3.add(getTimeSyncMenuItem());
-			ivjMenu3.add(getHighSpeedMenuItem());
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
@@ -1396,14 +1245,8 @@ private void initConnections() {
 	getBackupMenuItem().addItemListener(this);
 	getInstallConduitMenuItem().addActionListener(this);
 	getRemoveConduitMenuItem().addActionListener(this);
-	getHighSpeedMenuItem().addActionListener(this);
 	getExtractDatabasesMenuItem().addActionListener(this);
 	getSecurityDialogMenuItem().addActionListener(this);
-	get9600bps().addItemListener(this);
-	get19200bps().addItemListener(this);
-	get38400bps().addItemListener(this);
-	get57600bps().addItemListener(this);
-	get115200bps().addItemListener(this);
 	getUseSyncFrameMenuItem().addItemListener(this);
 	getLogFrameMenuItem().addActionListener(this);
 	messageDlg.getOkButton().addActionListener(this);
@@ -1440,19 +1283,6 @@ private void initialize() {
 		pack();
 	}
 	
-	if(registry.getSerialPort() != null) {
-		try {
-			if (!registry.getModemFlag()) {
-				transport = new CommAPITransport(registry.getSerialPort());
-			} else {
-				transport = new ModemTransport(registry.getSerialPort(), registry.getModemInit());
-			}
-		} catch(Exception exception) {
-			System.out.println("Caught exception: " + exception.toString());
-			transport = null;
-		}
-	}
-	
 	getdisablePopups().setState(registry.getDisablePopups());
 	getautoHidePopups().setState(registry.getManualHide());
 	getUseSyncFrameMenuItem().setState(registry.useFrame());
@@ -1470,56 +1300,29 @@ private void initialize() {
 	if(conduitMenuItems.size() > 0) getConduitsMenu().setEnabled(true);
 	if(registry.getSyncTimeOption()) getTimeSyncMenuItem().setState(true);
 
-	switch(registry.getSpeed()) {
-		case 19200: 
-			get19200bps().setState(true);
-			break;
-
-		case 38400: 
-			get38400bps().setState(true);
-			break;
-
-		case 57600: 
-			get57600bps().setState(true);
-			break;
-
-		case 115200: 
-			get115200bps().setState(true);
-			break;
-
-		default:
-			get9600bps().setState(true);
-			break;
-	}
-
 	log=new LogFrame(resEnglishStrings);
 		
 	for(int j = 0; j < registry.getNumAllowedIDs(); j++) getSecurityDlg().addNewID(registry.getAllowedIDs()[j]);
 
 	getSecurityDlg().setSecurityOption(registry.getSecurityEnabled());
 
-	if(registry.getModemFlag()) getHighSpeedMenuItem().setEnabled(false);
-
 	ConduitHandler.setFrameHandle(this);
 
+   transport=registry.getTransport();
 	if(transport == null) {
-		try {
-			getcommSelectDlg().show();
-		} catch (Throwable t) {
-			System.out.println("Caught transport selection exception: "+t.toString());
-			displayTransportError();
-			return;
-		}
-	} else {
-		sync=new Synchronizer(transport, registry.getSpeed(), this);
-		sync.setLogStream(logStream);
-		sync.setStatusStream(statusStream);
+      getcommSelectDlg().show();
+      transport=getcommSelectDlg().getSelectedTransport();
+	} 
+
+	sync=new Synchronizer(transport, this);
+	sync.setLogStream(logStream);
+	sync.setStatusStream(statusStream);
 	
-		syncThread=new Thread(sync);
-		syncThread.start();
-		if (System.getProperty("jsyncman.hide")==null ||  !System.getProperty("jsyncman.hide").equals("true")) setVisible(true);	
-	}
+	syncThread=new Thread(sync);
+	syncThread.start();
+	if (System.getProperty("jsyncman.hide")==null ||  !System.getProperty("jsyncman.hide").equals("true")) setVisible(true);	
 }
+
 /**
  * This method is used to determine if this jSyncManager instance
  * is listening to a serial port with a cradle, or a serial port with
@@ -1542,64 +1345,8 @@ public void itemStateChanged(ItemEvent itemevent) {
 		switchSyncPanelType=true;
 		return;
 	}
-	
-	if(itemevent.getSource() == get9600bps()) {
-		sync.setSpeed(9600);
-		registry.setSpeed(9600);
-		get9600bps().setState(true);
-		get19200bps().setState(false);
-		get38400bps().setState(false);
-		get57600bps().setState(false);
-		get115200bps().setState(false);
-		return;
-	}
-	
-	if(itemevent.getSource() == get19200bps()) {
-		sync.setSpeed(19200);
-		registry.setSpeed(19200);
-		get9600bps().setState(false);
-		get19200bps().setState(true);
-		get38400bps().setState(false);
-		get57600bps().setState(false);
-		get115200bps().setState(false);
-		return;
-	}
-
-	if(itemevent.getSource() == get38400bps()) {
-		sync.setSpeed(38400);
-		registry.setSpeed(38400);
-		get9600bps().setState(false);
-		get19200bps().setState(false);
-		get38400bps().setState(true);
-		get57600bps().setState(false);
-		get115200bps().setState(false);
-		return;
-	}
-
-	if(itemevent.getSource() == get57600bps()) {
-		sync.setSpeed(57600);
-		registry.setSpeed(57600);
-		get9600bps().setState(false);
-		get19200bps().setState(false);
-		get38400bps().setState(false);
-		get57600bps().setState(true);
-		get115200bps().setState(false);
-		return;
-	}
-
-	if(itemevent.getSource() == get115200bps()) {
-		sync.setSpeed(115200);
-		registry.setSpeed(115200);
-		get9600bps().setState(false);
-		get19200bps().setState(false);
-		get38400bps().setState(false);
-		get57600bps().setState(false);
-		get115200bps().setState(true);
-		return;
-	} else {
-		return;
-	}
 }
+
 /**
  * Routine to handle midpoint sync duties.
  * @param s the Synchronizer object requesting the mid sync processing.

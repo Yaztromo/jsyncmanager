@@ -6,15 +6,15 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: JSyncManResources.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
+// $Id: JSyncManResources.java,v 1.4 2002/11/10 18:19:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Resources;
 
 /** The default (English) language resources file for the jSyncManager.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/10 18:19:06 $.
+  * @version $Revision: 1.4 $
   */
 
 public class JSyncManResources extends java.util.ListResourceBundle {
@@ -48,10 +48,9 @@ public class JSyncManResources extends java.util.ListResourceBundle {
 		{"syncHideBtnString", "Hide"}, 
 		{"uinfoPressHSMsgString", "Please Press HotSync"}, 
 		{"installDBDlgString", "Select Database to Install"}, 
-		{"transportDlgTitle", "Select Transport Dialog"}, 
-		{"transportDlgMsg", "Please Select a Transport and Port to Use:"}, 
-		{"jSerialTransport", "JSerial Transport:"}, 
-		{"commAPITransport", "Comm API Transport:"}, 
+		{"transportDlgTitle", "Transport Selection Dialog"}, 
+		{"transportDlgMsg", "Please Select a Transport:"}, 
+      {"transportSelection", "Selected Transport Settings:"},
 		{"SyncWindowConnecting", "Connecting"}, 
 		{"WelcomeString", "Welcome to jSyncManager!"}, 
 		{"conduitsMenu", "Conduits"}, 
@@ -175,6 +174,10 @@ public class JSyncManResources extends java.util.ListResourceBundle {
 		{"dbLoader_Restore", "Please Select the Database Set to Restore:"}, 
 		{"dbLoader_Expand", "Please Select the Database Set to Expand:"}, 
 		{"dblist_Title", "Database Set Selection"}, 
+      {"comselect.transpropfoferr", "Transport Properties File Not Found!"},
+      {"comselect.transpropfoftitle", "Transport Selection Dialog Error"},
+      {"comselect.notransports", "Transport Properties file was found, but it contains no data."},
+      {"comselect.notransportsfound", "We were unable to find any of the transports listed in the transport properties file."},
 	};
 
 /** Returns the contents of this ListBundleResources class.

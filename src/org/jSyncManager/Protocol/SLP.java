@@ -6,20 +6,21 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SLP.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Protocol;
 
 import jSyncManager.Transport.SLPTransportInterface;
+import jSyncManager.Transport.TransportException;
 import jSyncManager.Tools.UnsignedByte;
 import java.io.PrintStream;
 
 /** SLP class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.3 $
   */
 
 public class SLP {
@@ -225,8 +226,8 @@ public synchronized void connect() {
 		inputQueueEnd = 0;
 		transport.open();
 		connected = true;
-	} catch(Exception ex) {
-		out.println("[SLP]  - Unable to open connection to the transport interface!");
+	} catch(TransportException ex) {
+		out.println("[SLP]  - Unable to open connection to the transport interface!\n"+ex.toString());
 		out.println("[SLP]  - Aborting SLP read thread...");
 		return;
 	}

@@ -6,12 +6,17 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SLPTransportInterface.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Transport;
 
 import java.io.IOException;
+import javax.swing.JPanel;
+import java.io.Serializable;
+import java.util.*;
+
+// ==========================================================================
 
 /** SLP Transport Abstract Class. 
   * This abstract class provides a standardized manner in which to define
@@ -19,78 +24,178 @@ import java.io.IOException;
   * serial interfaces, and potentially through the embedding of SLP into
   * other protocols.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.2 $
   */
 
-public abstract class SLPTransportInterface {
-	/** The name of the selected serial port, in device-dependent format. */
-	protected String portName=null;
+public abstract class SLPTransportInterface implements Serializable {
+
+   /** A handle to the transports configuration panel.            */
+   protected transient JPanel configPanel = null;
+
+   /** A handle to the transport resources file.                  */
+   protected transient ResourceBundle resBundle=null;   
+
+// ==========================================================================
+
 /** Creates a new SLPTransportInterface.
  * @param portName the device-dependent name of the port to open.
  */
 
-public SLPTransportInterface(String portName) {
-	this.portName = portName;
-}
+public SLPTransportInterface() throws TransportException {
+   super();
+   loadResourceBundle();
+} // end-constructor
+
+// ==========================================================================
+
 /** Closes the implemented transport. This method should close the transport device being implemented.
-  * @exception Exception throws any required exception.
+  * @exception TransportException throws any required exception.
   */
 
-public abstract void close() throws Exception;
+public abstract void close() throws TransportException;
+
+// --------------------------------------------------------------------------
+
 /** Flushes the input buffer of any remaining data. 
   * @exception thrown when a problem occurs with flushing the stream.
   */
 
-public abstract void flush() throws IOException;
+public abstract void flush() throws TransportException;
+
+// --------------------------------------------------------------------------
+
 /** Returns the name of this Transport Interface. This method will return a string containing the name of
   * this transport interface. This is used when searching for and selecting from one of many available
   * transport interfaces that are installed on the system.
   * @return the name of this transport interface.
   */
 
-public static String getName() {
-	return "Abstract port class.";
-}
-/** Returns an array of Strings representing the names of available ports. This method will return to the
-  * caller an array of strings representing the serial ports available on this system. 
-  * @return an array of String representing the names of the available ports. 
-  */
-  
-public static String[] getPortNames() {
-	return null;
-}
-/** Retrieves the port name for the active serial port. 
-  * @return the port ID name of the active serial port.
-  */
+public abstract String getTransportName();
 
-public String getSelectedPortName() {
-	return portName;
-}
+// --------------------------------------------------------------------------
+
 /** Opens a read/write connection to the implemented transport. This method should open the transport
   * device being implemented using default parameters.
-  * @exception Exception any exception the underlying code may throw.
+  * @exception TransportException any exception the underlying code may throw.
   */
 
-public abstract void open() throws Exception;
+public abstract void open() throws TransportException;
+
+// --------------------------------------------------------------------------
+
 /** Read a single byte from the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to read a single byte from the stream.
   */
 
 public abstract byte readByte(); 
-/** Changes the speed of the underlying transport mechanism. This method should allow the protocol stack
-  * to set the speed for communications, if the underlying transport supports speed changing. This is
-  * implemented for speed negotiation for serial line transports, other transports should present a null
-  * implementation if speed negotiation is not supported (ie: for a TCP/IP based transport) 
-  * @param speed - The speed to set the transport to.
-  * @exception Exception any exception the underlying code may throw.
-  */
 
-public abstract void setSpeed(int speed) throws Exception;
+// --------------------------------------------------------------------------
+
 /** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
   * @param data the bytes to be written to the underlying stream.
   */
 
 public abstract void writeBytes(byte data[]);
-}
+
+// --------------------------------------------------------------------------
+
+/** Gets a handle to this transports configuration panel.
+  * @return a javax.swing.JPanel containing the transports settings panel.
+  */
+
+public final JPanel getConfigPanel() {
+   if (configPanel==null) configPanel=constructConfigPanel();
+   return configPanel;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Constructs this transports configuration panel.
+  * This method will be called the first time a transports configuration panel is requested.
+  * It is up to the specific transport implementation to handle its own configuration via
+  * a configuration JPanel.  This JPanel may contain whatever controls you require.
+  * @return a javax.swing.JPanel containing the transports settings panel.
+  */
+
+protected abstract JPanel constructConfigPanel();
+
+// --------------------------------------------------------------------------
+
+/** Initialize the port.
+  * This method is called to initialize this transport using the objects stored settings.
+  * You should perform whatever setup you require here.  These objects may be serialized,
+  * however it isn't guaranteed that the underlying API classes are also serializable.
+  * As such you should store any user settings as non-transient fields, and setup the transport
+  * based on those settings here.  This method will be called whenever the port requires initialization.
+  * Note you may also call this method in your event handlers for when the user changes the 
+  * transport settings.
+  * Your implementation should throw a TransportInitException if there isn't sufficient information
+  * to setup the transport.  Applications can catch this exception and use it to display the necessary
+  * settings dialog to the use.
+  * @exception TransportException thrown if there isn't sufficient info to setup the transport,
+  * or if another exception has occurred.
+  */
+
+public abstract void initialize() throws TransportException;
+
+// --------------------------------------------------------------------------
+
+/** Initialize the port.
+  * This initializer is called when the port needs to be configured from a properties
+  * file.  This is necessary for when the jConduit is constructed in a text-only or daemon application,
+  * which is unable to display the GUI configuration panel.  The method accepts a transport ID number 'id',
+  * which should be used to differentiate the different ports defined in the properties file by using keys 
+  * of the form "header.property.<id>".  This is necessary as such a property file may contain 
+  * multiple sets of properties for different ports.
+  * Once the properties have been loaded, it is acceptable to call the initialize() method from within
+  * this method to initialize the connection, so long as the initialize() method contains no GUI code.
+  * @param properties a reference to the properties file containing configuration information.
+  * @param id the transport ID number to load data for.
+  * @exception TransportException if there is a problem initializing the transport.
+  */
+
+public abstract void initialize(Properties properties, int id) throws TransportException;
+
+// --------------------------------------------------------------------------
+
+/** Retrieves error information for a given TransportInitException.
+  * To ensure that we can keep code that uses the transport subclasses as generic as possible,
+  * this method should take a TransportInitException instance, inspect it, and provide a plaintext
+  * explaination for the error that can be shown to the user.
+  * @param ex the TransportInitException to be inspected.
+  * @return a String object containing a text explaination for the exception.
+  */
+
+public abstract String getTransportExceptionText(TransportException ex);
+
+// --------------------------------------------------------------------------
+
+/** Returns the fully-qualified classname for the resources package to use for this transport.
+  * Your Transport implementation should return a String containing the name of your ResourceBundle
+  * class here.
+  * @return a String object containing the fully qualified classname for a ResoureBundle 
+  * class to use for this transport.
+  */
+
+public abstract String getResourceBundleName();
+
+// --------------------------------------------------------------------------
+
+/** Loads the resources class returned by getResourceBundleName().
+  * @see getResourceBundleName
+  */
+
+public final void loadResourceBundle() throws TransportException {
+   try {
+      if (resBundle==null) resBundle=ResourceBundle.getBundle(getResourceBundleName());
+   } /* endtry */
+   catch (MissingResourceException e) {
+      throw new TransportException(e);
+   } /* endcatch */
+} // end-method
+
+// ==========================================================================
+
+} // end-class

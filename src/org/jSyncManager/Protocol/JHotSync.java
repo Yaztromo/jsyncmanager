@@ -6,13 +6,13 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JHotSync.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Protocol;
 
 import jSyncManager.Protocol.Util.*;
-import jSyncManager.Transport.SLPTransportInterface;
+import jSyncManager.Transport.*;
 import jSyncManager.Tools.UnsignedByte;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -21,8 +21,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.3 $
   */
 
 public class JHotSync {
@@ -103,15 +103,17 @@ public void closeDatabase(byte byte0) throws DLPFunctionCallException, NotConnec
 public void connect() throws NotConnectedException {
 	try {
 		transport.flush();
-	} catch(IOException ex) {
+	} catch(TransportException ex) {
 		throw new NotConnectedException("Unable to flush serial buffer.");
 	} catch(NullPointerException ex) {}
 	
 	cmpDlpHandler.connect();
 
 	try {
-		transport.setSpeed(getSpeed());
-	} catch(Exception exception) {
+      if (transport instanceof SerialTransportInterface) {
+         ((SerialTransportInterface)transport).setSpeed(getSpeed());
+      } /* endif */
+	} catch(TransportException exception) {
 		throw new NotConnectedException("Unable to change speed to " + getSpeed() + " because:\n" + exception.toString());
 	}
 }
@@ -806,8 +808,10 @@ public void suspend() throws NotConnectedException {
 	} catch (InterruptedException e) {}
 	
 	try {
-		transport.setSpeed(9600);
-	} catch(Exception ex) {
+      if (transport instanceof SerialTransportInterface) {
+         ((SerialTransportInterface)transport).setSpeed(9600);
+      } /* endif */
+	} catch(TransportException ex) {
 		System.out.println("[JHS]  > Unable to reset speed for suspend!");
 	}
 }

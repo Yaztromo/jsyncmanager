@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.5 2002/11/02 09:27:03 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.6 2002/11/03 11:48:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Threads;
@@ -27,8 +27,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 09:27:03 $.
-  * @version $Revision: 2.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:33 $.
+  * @version $Revision: 2.6 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -40,7 +40,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.5 $";
+   protected static final String version = "$Revision: 2.6 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 
@@ -102,14 +102,15 @@ protected Synchronizer() {
  * @param syncSpeed the synchronization speed to use (for dock and modem sync).
  * @param listener a handle to the class that implements SynchronizationListener.
  */
-public Synchronizer(SLPTransportInterface transport, int syncSpeed, SynchronizerListener listener) {
+public Synchronizer(SLPTransportInterface transport, SynchronizerListener listener) {
    this();
 	
 	this.transport=transport;
 	parent=listener;
 
 	jhsHandler=new JHotSync(transport);
-	jhsHandler.setSpeed(syncSpeed);
+   if (transport instanceof SerialTransportInterface) 
+      jhsHandler.setSpeed(((SerialTransportInterface)transport).getPreferredSyncSpeed());
 } /* end-constructor */
 
 // ==========================================================================

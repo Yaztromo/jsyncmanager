@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
+// $Id: RegistrationData.java,v 1.3 2002/11/03 11:48:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager;
@@ -18,6 +18,9 @@ import java.io.*;
 import java.util.Vector;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
+import jSyncManager.Transport.*;
+
+// ==========================================================================
 
 /** The RegistrationData class.
   * This persistent, serializable class stores and manages the user-specified
@@ -25,31 +28,33 @@ import java.util.zip.InflaterInputStream;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/03 11:48:32 $.
+  * @version $Revision: 1.3 $
   */
 
 public final class RegistrationData implements Serializable {
 	private String userName = null;
 	private int userID = 0;
-	private String serialPort = null;
 	private boolean disablePopups = false;
 	private boolean manualHide = false;
 	private transient Vector conduits = new Vector();
 	private Rectangle windowPosition = null;
-	private boolean serialPortType = false;
 	private boolean syncTimeOption = false;
 	private DefaultConduit defaultConduit = new DefaultConduit();
-	private int speed = 9600;
 	private int allowedIDs[] = new int[64];
 	private boolean securityEnabled = false;
 	private int numAllowedIDs = 0;
 	private boolean configured = false;
-	private boolean modemFlag = false;
-	private String modemInit = new String("ATZ");
 	private boolean useFrameFlag=false;
+   private SLPTransportInterface transport=null;
+
+// ==========================================================================
+
 public RegistrationData() {
-}
+} // end-constructor
+
+// ==========================================================================
+
 protected void finalize() throws Throwable {
 	String s = System.getProperty("jsyncman.home");
 	if(s == null) s = System.getProperty("user.home");
@@ -62,13 +67,22 @@ protected void finalize() throws Throwable {
 	deflateroutputstream.close();
 	fileoutputstream.close();
 	super.finalize();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int[] getAllowedIDs() {
 	return allowedIDs;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public AbstractConduit getConduit(int i) {
 	return (AbstractConduit)getConduits().elementAt(i);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public AbstractConduit getConduit(String s) throws ConduitNotFoundException {
 	for (int i = 0; i < getConduits().size(); i++) {
 		if (s.equals(((AbstractConduit) getConduits().elementAt(i)).getConduitName())) {
@@ -76,65 +90,88 @@ public AbstractConduit getConduit(String s) throws ConduitNotFoundException {
 		}
 	}
 	throw new ConduitNotFoundException("Conduit \"" + s + "\" not found.");
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getConduitCount() {
 	return getConduits().size();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  */
 
 public synchronized java.util.Vector getConduits() {
 	return conduits;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DefaultConduit getDefaultConduit() {
 	return defaultConduit;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean getDisablePopups() {
 	return disablePopups;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean getManualHide() {
 	return manualHide;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @return boolean
  */
 public boolean getModemFlag() {
-	return modemFlag;
-}
-/**
- * This method was created in VisualAge.
- * @return java.lang.String
- */
-public String getModemInit() {
-	return modemInit;
-}
+	return (transport instanceof ModemTransport);
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getNumAllowedIDs() {
 	return numAllowedIDs;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean getSecurityEnabled() {
 	return securityEnabled;
-}
-public String getSerialPort() {
-	return serialPort;
-}
-public int getSpeed() {
-	return speed;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean getSyncTimeOption() {
 	return syncTimeOption;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public Rectangle getWindowPosition() {
 	return windowPosition;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @return boolean
  */
 public boolean isConfigured() {
 	return configured;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public static RegistrationData loadRegistrationData() {
 	RegistrationData registrationdata = null;
 	String s = System.getProperty("jsyncman.home");
@@ -166,16 +203,28 @@ public static RegistrationData loadRegistrationData() {
 	}
 
 	return registrationdata;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void registerConduit(AbstractConduit conduit) {
 	conduits.addElement(conduit);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void removeConduit(int i) {
 	conduits.removeElementAt(i);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void removeConduit(AbstractConduit conduit) {
 	conduits.removeElement(conduit);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void saveSettings() throws Exception {
 	configured=true;
 	String s = System.getProperty("jsyncman.home");
@@ -196,14 +245,23 @@ public void saveSettings() throws Exception {
 	objectoutputstream.flush();
 	deflateroutputstream.close();
 	fis2.close();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setAllowedIDs(int ai[]) {
 	allowedIDs = ai;
 	setNumAllowedIDs(ai.length);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setDisablePopups(boolean flag) {
 	disablePopups = flag;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (14/05/00 12:52:21 AM)
@@ -211,45 +269,40 @@ public void setDisablePopups(boolean flag) {
  */
 public void setFrameFlag(boolean b) {
 	useFrameFlag=b;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setManualHide(boolean flag) {
 	manualHide = flag;
-}
-/**
- * This method was created in VisualAge.
- * @param newValue boolean
- */
+} // end-method
 
-public void setModemFlag(boolean newValue) {
-	this.modemFlag = newValue;
-}
-/**
- * This method was created in VisualAge.
- * @param newValue java.lang.String
- */
- 
-public void setModemInit(String newValue) {
-	if(newValue==null) return;
-	this.modemInit = newValue;
-}
+// --------------------------------------------------------------------------
+
 private void setNumAllowedIDs(int i) {
 	numAllowedIDs = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setSecurityEnabled(boolean flag) {
 	securityEnabled = flag;
-}
-public void setSerialPort(String s) {
-	serialPort = s;
-}
-public void setSpeed(int i) {
-	speed = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setSyncTimeOption(boolean flag) {
 	syncTimeOption = flag;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setWindowPosition(Rectangle rectangle) {
 	windowPosition = rectangle;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (14/05/00 12:51:52 AM)
@@ -257,5 +310,20 @@ public void setWindowPosition(Rectangle rectangle) {
  */
 public boolean useFrame() {
 	return useFrameFlag;
-}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public SLPTransportInterface getTransport() {
+   return transport;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setTransport(SLPTransportInterface t) {
+   transport=t;
+} // end-method
+
+// ==========================================================================
+
+} // end-class
