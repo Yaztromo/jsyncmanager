@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.8 2004/10/13 00:20:56 dingodave Exp $
+// $Id: vProperty.java,v 1.9 2004/10/13 03:16:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:20:56 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:16:35 $.
+ * @version $Revision: 1.9 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -69,7 +69,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
    /**
     * Creates a new instance of vProperty
     * @param file a vFoldedFile instance.
-    * @throws ParseException in case of String parsing not containing valid content.
+    * @throws vParseException in case of String parsing not containing valid content.
     */
    public vProperty(vFoldedFile file) throws vParseException {
       this();
@@ -81,7 +81,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
    /**
     * Parses a String for property values and parameters.
     * @param file a vFoldedFile instance.
-    * @throws ParseException in case of String parsing not containing valid content.
+    * @throws vParseException in case of String parsing not containing valid content.
     */   
    protected void parse(vFoldedFile file) throws vParseException {
       try {
