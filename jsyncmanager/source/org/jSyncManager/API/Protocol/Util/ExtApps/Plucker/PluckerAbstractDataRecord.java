@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.2 2004/10/30 23:24:00 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.3 2004/11/03 09:56:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -69,8 +69,8 @@ import java.util.zip.*;
 /** An abstract parent class for all Plucker data record types.
   * This abstract class contains all of the code common to Plucker Data records.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/30 23:24:00 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/03 09:56:46 $.
+  * @version $Revision: 1.3 $
   */
 
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
@@ -133,8 +133,8 @@ public PluckerAbstractDataRecord(PluckerIndexRecord indexRec) {
 
 // --------------------------------------------------------------------------
 
-/** Construct a new Memo Record object from the contents of the specified DLPBlock object.
-  * @param record a DLPBlork object as read from the handheld Memo database.
+/** Construct a new Plucker Abstract Data Record object from the contents of the specified DLPBlock object.
+  * @param record a DLPBlock object as read from a Plucker database.
   * @param indexRec the Index Record associated with this record.
   */
 public PluckerAbstractDataRecord(DLPRecord record, PluckerIndexRecord indexRec) throws ParseException {
