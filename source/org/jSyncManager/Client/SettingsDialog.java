@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.13 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: SettingsDialog.java,v 1.14 2003/08/12 23:24:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import java.util.ResourceBundle;
  * Parent dialog window that manages a tabbed pane with
  * UserPreferences, Connection, and jConduit settings panels.
  * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/12 23:24:54 $.
+ * @version $Revision: 1.14 $
  */
 
 public class SettingsDialog extends JDialog {
@@ -145,13 +145,27 @@ public class SettingsDialog extends JDialog {
          }
       });
 
-      JsmHelpSingleton helpSingleton = JsmHelpSingleton.getHelpSingleton();
-      helpSingleton.getHelpBroker().enableHelp(help, "jsm_welcome", helpSingleton.getHelpSet());
-      help.addActionListener(new CSH.DisplayHelpFromSource(helpSingleton.getHelpBroker()));
+      try {
+         JsmHelpSingleton helpSingleton = JsmHelpSingleton.getHelpSingleton();
+         helpSingleton.getHelpBroker().enableHelp(help, "jsm_welcome", helpSingleton.getHelpSet());
+         help.addActionListener(new CSH.DisplayHelpFromSource(helpSingleton.getHelpBroker()));
+      } /* endtry */
+      catch (NoClassDefFoundError e) {
+         // JavaHelp is not available.  Disable the help button.
+         help.setEnabled(false);
+      } /* endcatch */
 
       help.addActionListener(new ActionListener() {
          public void actionPerformed(ActionEvent e) {
-            JsmHelpSingleton hs = JsmHelpSingleton.getHelpSingleton();
+            JsmHelpSingleton hs;
+            try {
+               hs = JsmHelpSingleton.getHelpSingleton();
+            } /* endtry */
+            catch (NoClassDefFoundError err) {
+               // If we get here, JavaHelp is unavailable, so we'll just return.
+               return;
+            } /* endcatch */
+
             if (tabbedPane.getSelectedComponent()==connections) {
                // Show the Transports TOC
                hs.getHelpBroker().setCurrentView("transport_toc");

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.12 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.13 2003/08/12 22:28:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/12 22:28:27 $.
+  * @version $Revision: 1.13 $
   */
 
 public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
@@ -150,9 +150,17 @@ public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface 
          }
       });
 
-      helpSingleton = JsmHelpSingleton.getHelpSingleton();
-      helpSingleton.getHelpBroker().enableHelp(helpTopics, "jsm_welcome", helpSingleton.getHelpSet());
-      helpTopics.addActionListener(new CSH.DisplayHelpFromSource(helpSingleton.getHelpBroker()));
+      try {
+         helpSingleton = JsmHelpSingleton.getHelpSingleton();
+         helpSingleton.getHelpBroker().enableHelp(helpTopics, "jsm_welcome", helpSingleton.getHelpSet());
+         helpTopics.addActionListener(new CSH.DisplayHelpFromSource(helpSingleton.getHelpBroker()));
+      } /* endtry */
+      catch (NoClassDefFoundError e) {
+         // JavaHelp is not available.  Disable the help button.
+         helpSingleton=null;
+         helpTopics.setEnabled(false);
+      } /* endcatch */
+
 
       this.add(file);
       this.add(settings);
