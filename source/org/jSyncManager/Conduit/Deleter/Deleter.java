@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Deleter.java,v 1.8 2003/08/09 18:36:13 yaztromo Exp $
+// $Id: Deleter.java,v 1.9 2003/09/09 21:56:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -43,8 +43,8 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/09 18:36:13 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 21:56:47 $.
+  * @version $Revision: 1.9 $
   */
 
 public class Deleter extends AbstractConduit implements ItemListener {
@@ -143,6 +143,15 @@ public class Deleter extends AbstractConduit implements ItemListener {
       ret.add(checkbox, BorderLayout.CENTER);
 
       return ret;
+   } // end-method
+
+// --------------------------------------------------------------------------
+
+   /** Sets the database list set for use during synchronization.
+     * @param as the database list set to use during synchronization.
+     */
+   void setDbList(Object as[]) {
+      dbList = as;
    } // end-method
 
 // --------------------------------------------------------------------------
