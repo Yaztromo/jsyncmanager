@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.5 2002/12/18 12:14:10 yaztromo Exp $
+// $Id: DateBookRecordEntry.java,v 1.6 2002/12/18 14:25:42 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/18 12:14:10 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
+  * @version $Revision: 1.6 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable, DLP_XMLDTD_Interface {
@@ -597,11 +597,11 @@ public StringBuffer getXMLTrailer() {
 	return new StringBuffer("</jSyncManagerDateBookRecordEntry>\n");
 }
 
-protected static String getIndent(int newlevel) {
-   String tmpstr = new String();
+protected static StringBuffer getIndent(int newlevel) {
+   StringBuffer tmpstr = new StringBuffer();
 
    for (int ind = 0; ind < newlevel; ind++) {
-      tmpstr += "\t";
+      tmpstr.append("\t");
    }
 
    return tmpstr;
@@ -712,6 +712,9 @@ protected boolean isExceptionEntry(Calendar date) {
 // --------------------------------------------------------------------------
 
 public void addExceptionEntry(Calendar date) {
+    if (exceptionArray == null) {
+        exceptionArray = new Vector(1,1);
+    }
    exceptionArray.addElement(date);
 } // end-method
 
@@ -730,7 +733,11 @@ public Calendar getExceptionEntry(int i) {
 // --------------------------------------------------------------------------
 
 public int getExceptionEntryCount() {
-   return exceptionArray.size();
+    int count = 0;
+    if (exceptionArray != null) {
+        count = exceptionArray.size();
+    }
+   return count;
 } // end-method
 
 // --------------------------------------------------------------------------
