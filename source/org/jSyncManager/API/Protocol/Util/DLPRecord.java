@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.22 2003/05/14 03:51:27 yaztromo Exp $
+// $Id: DLPRecord.java,v 1.23 2003/07/15 21:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to hold a handheld record of information.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
-  * @version $Revision: 1.22 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
+  * @version $Revision: 1.23 $
   */
 public class DLPRecord implements Serializable {
    /** A byte array to hold the input data array.                       */
@@ -106,6 +106,7 @@ public DLPRecord() {
 // --------------------------------------------------------------------------
 
 /** Create a new DLPRecord object from another DLPRecord type.
+  * @param dlp the DLP record to make a copy object of.
   */
 public DLPRecord(DLPRecord dlp) {
     setRecordID(dlp.getRecordID());
@@ -252,7 +253,7 @@ public void setCategory(byte categoryID) {
   * @param inputData the data byte array for this record.
   */
 public void setData(byte inputData[]) {
-    data = new byte[inputData.length];
+   data = new byte[inputData.length];
    System.arraycopy(inputData, 0, data, 0, inputData.length);
 } // end-method
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.14 2003/09/04 19:27:20 yaztromo Exp $
+// $Id: DLPDatabase.java,v 1.15 2003/09/04 22:33:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 22:33:03 $.
+  * @version $Revision: 1.15 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -127,6 +127,7 @@ public DLPDatabase(boolean flag, DLPDatabaseInfo dlpdatabaseinfo) {
   * @param dlprecord DLPRecord to be inserted.
   */
 public void addElement(DLPRecord dlprecord) {
+   if (isResourceDB() || dlprecord==null) return;
    data.addElement(dlprecord);
 } // end-method
 
@@ -136,6 +137,7 @@ public void addElement(DLPRecord dlprecord) {
   * @param dlpresource DLPResource to be inserted.
   */
 public void addElement(DLPResource dlpresource) {
+   if (!isResourceDB() || dlpresource==null) return;
    data.addElement(dlpresource);
 } // end-method
 
@@ -250,7 +252,7 @@ private void exportPDB(String s) {
       output[k++] = (byte)((j3 & 0xff0000) >> 16);
       output[k++] = (byte)((j3 & 0xff00) >> 8);
       output[k++] = (byte)((j3 & 0xff));
-      output[k++] = dlprecord.getAttributes();
+      output[k++] = (byte)(dlprecord.getAttributes() | dlprecord.getCategory());
       char c1 = (char)dlprecord.getRecordID();
       output[k++] = 0;
       output[k++] = (byte)((c1 & 0xff00) >> 8);
