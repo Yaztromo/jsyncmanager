@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DebugTransport.java,v 1.7 2002/11/18 19:09:19 yaztromo Exp $
+// $Id: DebugTransport.java,v 1.8 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -35,8 +35,8 @@ import javax.swing.JPanel;
   * routines to dump the incoming and outgoing byte data to stdout.
   * Note that applications shouldn't try to instantiate this class -- it won't work.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/18 19:09:19 $.
-  * @version $Revision: 1.7 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DebugTransport extends SLPTransportInterface {
@@ -108,8 +108,9 @@ public byte readByte() {
 	try {
       nextByte = realTransport.readByte();
       System.out.print(org.jSyncManager.Tools.UnsignedByte.toString(nextByte));
+      System.out.print(" ");
       count++;
-      if(count%8==0 && count%16!=0) System.out.print(" | ");
+      if(count%8==0 && count%16!=0) System.out.print("| ");
       if(count%16==0) { 
          System.out.print("\n");
          System.out.flush();

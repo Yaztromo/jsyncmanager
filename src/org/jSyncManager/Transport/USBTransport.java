@@ -34,6 +34,7 @@ import java.awt.event.*;
 import usb.core.*;
 import usb.devices.*;
 import usb.remote.*;
+import usb.util.*;
 
 import org.jSyncManager.GUIParts.DetailedErrorMessageDialog;
 
@@ -470,7 +471,9 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 
                Configuration conf=dev.getConfiguration();
                int numInterfaces = conf.getNumInterfaces();
-               for (int i = 0; i < conf.getInterface(0,0).getNumEndpoints(); i++) {
+               Interface intf=conf.getInterface(0,0);
+               if (!intf.claim()) System.err.println("[USB] > deviceAdded > unable to claim port!");
+               for (int i = 0; i < intf.getNumEndpoints(); i++) {
                   Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(i);
                   if (USBdebug == true) {
                      System.err.print("Endpoint (" + i + ") type: " + end_tmp.getType());
@@ -479,17 +482,18 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
                      }
                      System.err.println(" Max Packet Size: " + end_tmp.getMaxPacketSize());
                   }
-                  //if (end_tmp.getType().equalsIgnoreCase("bulk") && end_tmp.getMaxPacketSize()==16) {
                   if (end_tmp.getType().equalsIgnoreCase("bulk") && end_tmp.getMaxPacketSize()==64) {
                      if (end_tmp.isInput()) {
                         if (dis == null) {
-                           dis = new DataInputStream(end_tmp.getInputStream());
-                           System.err.println("\nSocket input streams created");
+                           BufferedInputStream bis=new BufferedInputStream(end_tmp.getInputStream(), 64);
+                           dis = new DataInputStream(bis);
+                           System.err.println("Socket input streams created\n");
                         }
                      } else {
                         if (dos == null) {
-                           dos = new DataOutputStream(end_tmp.getOutputStream());
-                           System.err.println("\nSocket output streams created");
+                           BufferedOutputStream bos=new BufferedOutputStream(end_tmp.getOutputStream(), 64);
+                           dos = new DataOutputStream(bos);
+                           System.err.println("Socket output streams created\n");
                         }
                      }
                      end_tmp.clearHalt();
