@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.1 2003/10/29 18:11:10 yaztromo Exp $
+// $Id: TextDump.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import java.util.Properties;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.1 $
+ * @version $Revision: 3.0001 $
  */
 
 public final class TextDump extends AbstractConduit {
@@ -99,6 +99,8 @@ public final class TextDump extends AbstractConduit {
 
    private transient Properties props = null;
    
+   private transient String outputdir = null;
+   
    private static final long serialVersionUID = 2124995205542701392L;
 
    /** The name for the dump directory.               */
@@ -110,6 +112,7 @@ public final class TextDump extends AbstractConduit {
      */
    public TextDump() {
       super();
+      getProperties();
    } // end-constructor
     
 // ==========================================================================
@@ -127,7 +130,7 @@ public final class TextDump extends AbstractConduit {
       StringWriter sw=new StringWriter();
       PrintWriter pw=new PrintWriter(sw, true);
         
-      (new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME)).mkdirs();
+      (new File(getOutputdir())).mkdirs();
         
       for(int x=0;x<databases.length;x++) {
          try {
@@ -306,7 +309,8 @@ public final class TextDump extends AbstractConduit {
       JLabel dirLabel = new JLabel(getConduitResourceBundle().getString("textdump.dirlabel"));
       Properties props = getProperties();
       if (props.getProperty("textdump.outputdir") == null) {
-         dirField = new JTextField(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME);
+         setOutputdir(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME);
+         dirField = new JTextField(getOutputdir());
       }
       else {
          dirField = new JTextField(props.getProperty("textdump.outputdir"));
@@ -454,9 +458,10 @@ public final class TextDump extends AbstractConduit {
          int result = filechoice.showOpenDialog(ret);
          if (result == JFileChooser.APPROVE_OPTION) {
             try {
-               getProperties().setProperty("textdump.outputdir", filechoice.getSelectedFile().getCanonicalPath());
+               setOutputdir(filechoice.getSelectedFile().getCanonicalPath());
+               getProperties().setProperty("textdump.outputdir", getOutputdir());
                getProperties().store(new FileOutputStream(new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+"jsyncman_"+DUMP_DIRNAME+".properties")), "TextDump JConduit properties");
-               dirField.setText(filechoice.getSelectedFile().getCanonicalPath());
+               dirField.setText(getOutputdir());
             }
             catch (IOException exc) {
                JOptionPane.showMessageDialog(null, "Exception thrown while accessing selected file:\n" + exc.getMessage(), "Error accessing output directory", JOptionPane.ERROR_MESSAGE);
@@ -607,22 +612,22 @@ public final class TextDump extends AbstractConduit {
       String s1 = System.getProperty("file.separator");
         
       if (toHRF_CB.isSelected()) {
-         hrffos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".TXT");
+         hrffos=new FileWriter(getOutputdir() +s1+rootName+".TXT");
          hrfdos=new PrintWriter(hrffos);
       } /* endif */
         
       if (toCSV_CB.isSelected()) {
-         csvfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".CSV");
+         csvfos=new FileWriter(getOutputdir() +s1+rootName+".CSV");
          csvdos=new BufferedWriter(csvfos);
       } /* endif */
         
       if (toXML_CB.isSelected()) {
-         xmlfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".XML");
-         xmldos = new OutputStreamWriter(new FileOutputStream(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".XML"));
+         xmlfos=new FileWriter(getOutputdir() +s1+rootName+".XML");
+         xmldos = new OutputStreamWriter(new FileOutputStream(getOutputdir() + rootName + ".XML"));
       } /* endif */
         
       if (toHex_CB.isSelected()) {
-         hexfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".HEX");
+         hexfos=new FileWriter(getOutputdir() +s1+rootName+".HEX");
          hexdos=new PrintWriter(hexfos);
       } /* endif */
    } // end-method
@@ -695,7 +700,12 @@ public final class TextDump extends AbstractConduit {
             props.load(new FileInputStream(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+"jsyncman_"+DUMP_DIRNAME+".properties"));
          }
          catch (IOException exc) {
-            props.setProperty("textdump.outputdir", Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME);
+            if (getOutputdir() == null) {
+               props.setProperty("textdump.outputdir", Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME);
+            }
+            else {
+               props.setProperty("textdump.outputdir", getOutputdir());
+            }
             try {
                props.store(new FileOutputStream(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+"jsyncman_"+DUMP_DIRNAME+".properties"), "TextDump JConduit properties");
             }
@@ -710,6 +720,26 @@ public final class TextDump extends AbstractConduit {
       
       return props;
    }
+   
+   /** Getter for property outputdir.
+    * @return Value of property outputdir.
+    *
+    */
+   public java.lang.String getOutputdir() {
+      if (outputdir == null) {
+         outputdir = getProperties().getProperty("textdump.outputdir");
+      }
+      return outputdir;
+   }
+   
+   /** Setter for property outputdir.
+    * @param outputdir New value of property outputdir.
+    *
+    */
+   public void setOutputdir(java.lang.String outputdir) {
+      this.outputdir = outputdir;
+   }
+   
 // ==========================================================================
     
 } // end-class
