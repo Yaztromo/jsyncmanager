@@ -86,7 +86,7 @@ public class PopMail extends Email_Base {
         
         // Process each message
         for (int i = 0; i < messages.length; i++) {
-            process(messages[i]);
+            process((MimeMessage)messages[i]);
         }
         
         folder.close(true);
@@ -95,10 +95,12 @@ public class PopMail extends Email_Base {
         return getEmails();
     }
     
-    private void process(Message message) throws IOException, MessagingException {
+    private void process(MimeMessage message) throws IOException, MessagingException {
         MailRecord mailrec = new MailRecord();
         Object genContent = message.getContent();
-        
+
+        mailrec.setSubject(message.getSubject());
+        System.out.println("Recv: " + message.getSubject());
         mailrec.setFrom(((Address)message.getFrom()[0]).toString());
         
         Address sentTo[] = message.getRecipients(Message.RecipientType.TO);

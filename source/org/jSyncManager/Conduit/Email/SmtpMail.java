@@ -11,24 +11,27 @@ import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
 
 public class SmtpMail extends Email_Base {
     private static Session session = null;
-    private static Store store = null;
+    private static Transport transport = null;
     
     public SmtpMail() {
-        setSession(Session.getDefaultInstance(getProps()));
     }
     
-    public SmtpMail(Email_Base base) throws NoSuchProviderException {
+    public SmtpMail(Email_Base base) throws NoSuchProviderException, MessagingException {
         super(base);
-        setStore(getSession().getStore("smtp"));
+        setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
+        transport = getSession().getTransport("smtp");
+        transport.connect (base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
     }
     
-    public SmtpMail(MailRecord record, Email_Base base) throws NoSuchProviderException, IOException {
+    public SmtpMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException, IOException {
         super(record, base);
-        setStore(getSession().getStore("smtp"));
+        setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
+        transport = getSession().getTransport("smtp");
+        transport.connect (base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
     }
     
-    protected Message prepareHeader(String smtp_host, String from, String to, String subject) throws IOException, AddressException, MessagingException {
-        Message msg = new MimeMessage(getSession());
+    protected MimeMessage prepareHeader(String smtp_host, String from, String to, String subject) throws IOException, AddressException, MessagingException {
+        MimeMessage msg = new MimeMessage(getSession());
         
         
         InternetAddress addr = new InternetAddress(to);
@@ -43,20 +46,27 @@ public class SmtpMail extends Email_Base {
         return msg;
     }
     
-    public void sendMail(String from, String to, String subject, String message) throws IOException, AddressException, MessagingException {
-        Message msg = prepareHeader(getHost(), from, to, subject);
-        msg.setContent(message, "text/plain");
-        Transport.send(msg);
+    public void sendMail() throws IOException, AddressException, MessagingException {
+        System.out.println("Sending: [" + getSubject() + "]");
+        MimeMessage msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
+        msg.setContent(getMessageBody(), "text/plain");
+        try {
+            transport.sendMessage(msg, msg.getAllRecipients());
+        }
+        catch (SendFailedException exc) {
+            String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
+            System.out.println(tmpstr);
+        }
     }
     
-    public void sendMailWithAttachments(String smtp_host, String from, String to, String subject, String message, Vector attach) throws IOException, AddressException, MessagingException {
-        Message msg = prepareHeader(smtp_host, from, to, subject);
+    public void sendMailWithAttachments(Vector attach) throws IOException, AddressException, MessagingException {
+        Message msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
 
         MimeMultipart mp = new MimeMultipart();
         
         MimeBodyPart text = new MimeBodyPart();
         text.setDisposition(Part.INLINE);
-        text.setContent(message, "text/plain");
+        text.setContent(getMessageBody(), "text/plain");
         mp.addBodyPart(text);
         
         for (int i = 0; i < attach.size(); i++) {
@@ -72,7 +82,13 @@ public class SmtpMail extends Email_Base {
         }
         
         msg.setContent(mp);
-        Transport.send(msg);
+        try {
+            transport.send(msg);
+        }
+        catch (SendFailedException exc) {
+            String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
+            System.out.println(tmpstr);
+        }
     }
     
     public static void main(String args[]) throws Exception {
@@ -104,7 +120,7 @@ public class SmtpMail extends Email_Base {
         
         
         Transport transport = session.getTransport("smtp");
-        transport.connect(session.getProperty("mail.smtp.host"), Integer.parseInt(session.getProperty("mail.smtp.port")), session.getProperty("mail.smtp.user"), session.getProperty("mail.smt.password"));
+        transport.connect(session.getProperty("mail.smtp.host"), Integer.parseInt(session.getProperty("mail.smtp.port")), session.getProperty("mail.smtp.user"), session.getProperty("mail.smtp.password"));
         try {
             transport.send(message);
         }
@@ -126,40 +142,13 @@ public class SmtpMail extends Email_Base {
         return retValue;
     }
 
-    /** Getter for property store.
-     * @return Value of property store.
-     *
-     */
-    public javax.mail.Store getStore() throws NoSuchProviderException {
-        if (store == null) {
-            setStore();
-        }
-        return store;
-    }
-    
-    /** Setter for property store.
-     * Gets store from session
-     *
-     */
-    public void setStore() throws NoSuchProviderException {
-        setStore(getSession().getStore("pop3"));
-    }
-    
-    /** Setter for property store.
-     * @param store New value of property store.
-     *
-     */
-    public void setStore(javax.mail.Store store) {
-        this.store = store;
-    }
-    
     /** Getter for property session.
      * @return Value of property session.
      *
      */
     public javax.mail.Session getSession() {
         if (session == null) {
-            setSession(Session.getDefaultInstance(getProps()));
+            setSession(Session.getInstance(getProps(), new SmtpAuthenticator(getUserid(), getPwd())));
         }
         return session;
     }

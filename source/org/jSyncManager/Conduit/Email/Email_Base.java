@@ -21,6 +21,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
     private transient int port = -1;
     private transient java.lang.String userid = null;
     private transient java.lang.String pwd = null;
+    private transient java.lang.String from = null;
     
     private Properties props = null;
     
@@ -34,57 +35,61 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
     /**
      * Email_Base constructor comment.
      */
-    public Email_Base(String newname, String address, int port, String user, String passwd) {
+    public Email_Base(String newname, String address, int port, String user, String passwd, String from) {
         super();
         this.setName(newname);
         this.setHost(address);
         this.setPort(Integer.toString(port));
         this.setUserid(user);
         this.setPwd(passwd);
+        this.setFrom(from);
         getProps().setProperty("mail.smtp.host", getHost());
         getProps().setProperty("mail.smtp.port", Integer.toString(getPort()));
         getProps().setProperty("mail.smtp.user", getUserid());
         getProps().setProperty("mail.smtp.password", getPwd());
+        getProps().setProperty("mail.smtp.from", getFrom());
+        getProps().setProperty("mail.smtp.auth", "true");
      }
     
     /**
      * Email_Base constructor comment.
      */
-    public Email_Base(String name, String address, String port, String user, String passwd) {
-        this(name, address, Integer.parseInt(port), user, passwd);
+    public Email_Base(String name, String address, String port, String user, String passwd, String from) {
+        this(name, address, Integer.parseInt(port), user, passwd, from);
     }
     
     /**
      * Email_Base constructor comment.
      */
-    public Email_Base(MailRecord record, String newname, String address, int port, String user, String passwd) {
+    public Email_Base(MailRecord record, String newname, String address, int port, String user, String passwd, String from) {
         super(record);
         this.setName(newname);
         this.setHost(address);
         this.setPort(Integer.toString(port));
         this.setUserid(user);
         this.setPwd(passwd);
+        this.setFrom(from);
     }
     
     /**
      * Email_Base constructor comment.
      */
     public Email_Base(Email_Base base) {
-        this(base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
+        this(base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
     }
     
     /**
      * Email_Base constructor comment.
      */
     public Email_Base(MailRecord record, Email_Base base) {
-        this(record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd());
+        this(record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
     }
     
     /**
      * Email_Base constructor comment.
      */
-    public Email_Base(MailRecord record, String name, String address, String port, String user, String passwd) {
-        this(record, name, address, Integer.parseInt(port), user, passwd);
+    public Email_Base(MailRecord record, String name, String address, String port, String user, String passwd, String from) {
+        this(record, name, address, Integer.parseInt(port), user, passwd, from);
     }
     
     /** Getter for property pwd.
@@ -204,4 +209,21 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
     public void setMailRecord(MailRecord record) {
         super.setRecord(record);
     }
+    
+    /** Getter for property from.
+     * @return Value of property from.
+     *
+     */
+    public java.lang.String getFrom() {
+        return from;
+    }
+    
+    /** Setter for property from.
+     * @param from New value of property from.
+     *
+     */
+    public void setFrom(java.lang.String from) {
+        this.from = from;
+    }
+    
 }

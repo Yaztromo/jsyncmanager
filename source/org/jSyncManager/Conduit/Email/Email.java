@@ -26,7 +26,7 @@ import javax.mail.*;
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
  * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.10 $
+ * @version $Revision: 1.1 $
  */
 
 public class Email extends AbstractConduit {
@@ -82,6 +82,8 @@ public class Email extends AbstractConduit {
         PrintWriter pw=new PrintWriter(sw, true);
         ConduitHandler conduitHdlr = null;
         String propname = Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+PROP_FILENAME;
+        Email_Base smtpbase = null;
+        Email_Base popbase = null;
 
         emailConns = getConfigPanel().getConns();
         if (emailConns == null || emailConns.size() == 0) {
@@ -148,7 +150,7 @@ public class Email extends AbstractConduit {
                     inbox = mailcats[i].getCategoryID();
                     inbox_no++;
                 }
-                if (mailcats[i].getCategoryName().equalsIgnoreCase("sent")) {
+                if (mailcats[i].getCategoryName().equalsIgnoreCase("filed")) {
                     sent = mailcats[i].getCategoryID();
                     sent_no++;
                 }
@@ -158,34 +160,79 @@ public class Email extends AbstractConduit {
             conduitHdlr.postToLog("INBOX: "+inbox_no+" records:");
             conduitHdlr.postToLog("SENT: "+sent_no+" records:");
 
-            // First, send all email pending in OUTBOX
-            for(int i=0;i<count;i++) {
-                mailRec = new MailRecord(conduitHdlr.readRecordByIndex(dbHandle, (char)i));
-                getVEmails().addElement(mailRec);
-            }
-
             // Fetch all email
             Vector inboxEmails = new Vector(1,1);
-/** Commented out until completed
-            fetch(conduitHdlr);
 
             for (int i = 0; i < getEmail_connections().size(); i++) {
-                if (getEmail_connections().elementAt(i) instanceof PopMail) {
+                if (getEmail_connections().elementAt(i) instanceof SmtpMail) {
                     try {
-                        inboxEmails.addAll(((PopMail)getEmail_connections().elementAt(i)).fetch());
+                        smtpbase = (SmtpMail)getEmail_connections().elementAt(i);
                     }
                     catch (NoSuchProviderException exc) {
                         conduitHdlr.postToLog("Unable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n");
                     }
                     catch (MessagingException exc) {
-                        conduitHdlr.postToLog("Unable to fetch email from " + ((PopMail)getEmailConns().elementAt(i)).getHost() + ". Please make sure your connection parameters are correct\n" + exc.getMessage() + "\n");
+                        conduitHdlr.postToLog("Unable to send email to " + ((PopMail)getEmailConns().elementAt(i)).getHost() + ". Please make sure your connection parameters are correct\n" + exc.getMessage() + "\n");
+                    }
+                    catch (IOException exc) {
+                        conduitHdlr.postToLog("Unable to write file" + exc.getMessage() + "\n");
+                    }
+                    break;
+                }
+            }
+            
+            // First, send all email pending in OUTBOX
+            conduitHdlr.startTickles();
+            for(int i=0;i<count;i++) {
+                mailRec = new MailRecord(conduitHdlr.readRecordByIndex(dbHandle, (char)i));
+                if (mailRec.getCategory() == outbox) {
+                    if (!mailRec.checkAttribute(DLPRecord.DELETED)) {
+                        SmtpMail tmp = new SmtpMail(mailRec, smtpbase);
+                        tmp.sendMail();
+                        tmp.setCategory(sent);
+                        getVEmails().addElement(tmp);
+                    }
+                }
+/** IF all records have to be re-written
+                else {
+                    getVEmails().addElement(mailRec);
+                }
+ */
+            }
+            conduitHdlr.stopTickles();
+            
+            for (int i = 0; i < getEmail_connections().size(); i++) {
+                if (getEmail_connections().elementAt(i) instanceof PopMail) {
+                    try {
+                        popbase = (PopMail)getEmail_connections().elementAt(i);
+                        conduitHdlr.startTickles();
+                        Vector tmpvec = new Vector(1,1);
+                        tmpvec.addAll(((PopMail)getEmail_connections().elementAt(i)).fetch());
+                        for (int k = 0; k < tmpvec.size(); k++) {
+                            PopMail tmpmail = new PopMail((MailRecord)tmpvec.elementAt(k), popbase);
+                            tmpmail.setAttributes(DLPRecord.DIRTY);
+                            getVEmails().addElement(tmpmail);
+                        }
+                        conduitHdlr.stopTickles();
+                    }
+                    catch (NoSuchProviderException exc) {
+                        conduitHdlr.postToLog("Unable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n");
+                    }
+                    catch (MessagingException exc) {
+                        conduitHdlr.postToLog("Unable to send email to " + ((PopMail)getEmailConns().elementAt(i)).getHost() + ". Please make sure your connection parameters are correct\n" + exc.getMessage() + "\n");
                     }
                     catch (IOException exc) {
                         conduitHdlr.postToLog("Unable to write file" + exc.getMessage() + "\n");
                     }
                 }
             }
-*/            
+
+            for (int rec_ct = 0; rec_ct < getVEmails().size(); rec_ct++) {
+                conduitHdlr.writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)getVEmails().elementAt(rec_ct));
+            }
+
+            conduitHdlr.cleanupDatabase(dbHandle);
+            
             conduitHdlr.closeDatabase(dbHandle);
         } catch (ConduitHandlerException e) {
             conduitHdlr.postToLog("\nEmail 1> Caught exception: "+e.toString());
@@ -224,10 +271,6 @@ public class Email extends AbstractConduit {
         } /* endcatch */
     } // end-method
 
-    protected void send(MailRecord record) {
-
-    }
-    
     protected void fetch(ConduitHandler handler) throws javax.mail.NoSuchProviderException, MessagingException, IOException {
         Vector tmpvec = new Vector(1,1);
         for (int i = 0; i < getEmailConns().size(); i++) {
@@ -262,43 +305,48 @@ public class Email extends AbstractConduit {
     
     protected Vector getEmail_connections() throws javax.mail.MessagingException, javax.mail.NoSuchProviderException, IOException {
         String name = Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + PROP_FILENAME;
-        try {
-            getConfig().load(new java.io.FileInputStream(name));
-        }
-        catch (FileNotFoundException exc) {
-            System.out.println("No Connection Properties file found:\n\t" + name + "\n");
-            return new Vector(1,1);
-        }
-        
-        int count = 0;
-        try {
-            count = Integer.parseInt(getConfig().getProperty("connection.count"));
-        }
-        catch (NumberFormatException exc) {
-            count = 0;
-        }
-        for (int i = 0; i < count; i++) {
-            String type = getConfig().getProperty("conntype." + i);
-            if (type.equals("pop3")) {
-                PopMail pop = new PopMail(
-                    new Email_Base(getConfig().getProperty("name." + i), 
-                                    getConfig().getProperty("host." + i), 
-                                    getConfig().getProperty("port." + i), 
-                                    getConfig().getProperty("userid." + i), 
-                                    getConfig().getProperty("pwd." + i)));
-                addEmail_connection(pop);
+        if (getEmailConns().size() <= 0) {
+            try {
+                getConfig().load(new java.io.FileInputStream(name));
             }
-            else if (type.equals("smtp")) {
-                SmtpMail smtp = new SmtpMail(
-                    new Email_Base(getConfig().getProperty("name." + i), 
-                                    getConfig().getProperty("host." + i), 
-                                    getConfig().getProperty("port." + i), 
-                                    getConfig().getProperty("userid." + i), 
-                                    getConfig().getProperty("pwd." + i)));
-                addEmail_connection(smtp);
+            catch (FileNotFoundException exc) {
+                System.out.println("No Connection Properties file found:\n\t" + name + "\n");
+                return new Vector(1,1);
             }
-            else {
-                System.out.println("Invalid connection type in properties file");
+
+            int count = 0;
+            try {
+                count = Integer.parseInt(getConfig().getProperty("connection.count"));
+            }
+            catch (NumberFormatException exc) {
+                count = 0;
+            }
+            for (int i = 0; i < count; i++) {
+                String type = getConfig().getProperty("conntype." + i);
+                if (type.equals("pop3")) {
+                    PopMail pop = new PopMail(
+                        new Email_Base(getConfig().getProperty("name." + i), 
+                                        getConfig().getProperty("host." + i), 
+                                        getConfig().getProperty("port." + i), 
+                                        getConfig().getProperty("userid." + i), 
+                                        getConfig().getProperty("pwd." + i),
+                                        getConfig().getProperty("from." + i)));
+                    addEmail_connection(pop);
+                }
+                else if (type.equals("smtp")) {
+                    SmtpMail smtp = new SmtpMail(
+                        new Email_Base(getConfig().getProperty("name." + i), 
+                                        getConfig().getProperty("host." + i), 
+                                        getConfig().getProperty("port." + i), 
+                                        getConfig().getProperty("userid." + i), 
+                                        getConfig().getProperty("pwd." + i),
+                                        getConfig().getProperty("from." + i)));
+                    
+                    addEmail_connection(smtp);
+                }
+                else {
+                    System.out.println("Invalid connection type in properties file");
+                }
             }
         }
         

@@ -16,12 +16,13 @@ import java.util.*;
  *
  * @author  dingodave
  */
-public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.event.ActionListener, javax.swing.event.ListSelectionListener, java.awt.event.KeyListener {
+public class ConnectionsPanel extends javax.swing.JPanel {
     Vector conns = null;
     
     /** Creates new form ConnectionsPanel */
     public ConnectionsPanel() {
         initComponents();
+        setConnsFromProperties();
 //        setConns(ResourceBundle.getBundle(getResourceBundleName()).getString("properties.file"));
     }
     
@@ -40,7 +41,6 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
         connSettings = new javax.swing.JPanel();
         connSettingsPanel = new javax.swing.JPanel();
         connList = new JList(new DefaultListModel());
-        setConnsFromProperties();
         SettingsPanel = new javax.swing.JPanel();
         lblName = new javax.swing.JLabel();
         txtName = new javax.swing.JTextField();
@@ -56,33 +56,39 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
         txtUser = new javax.swing.JTextField();
         lblPwd = new javax.swing.JLabel();
         txtPwd = new javax.swing.JPasswordField();
+        lblFrom = new javax.swing.JLabel();
+        txtFrom = new javax.swing.JTextField();
         ButtonPanel = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnMod = new javax.swing.JButton();
         btnRem = new javax.swing.JButton();
-        
-        
+
         setLayout(new java.awt.BorderLayout());
-        
-        setMinimumSize(new java.awt.Dimension(575, 275));
-        setPreferredSize(new java.awt.Dimension(575, 275));
+
+        setMinimumSize(new java.awt.Dimension(575, 285));
+        setPreferredSize(new java.awt.Dimension(575, 285));
         connSettings.setLayout(new java.awt.BorderLayout());
-        
+
         connSettings.setMinimumSize(new java.awt.Dimension(510, 300));
         connSettings.setPreferredSize(new java.awt.Dimension(485, 290));
         connSettingsPanel.setLayout(new java.awt.BorderLayout());
-        
+
         connSettingsPanel.setMinimumSize(new java.awt.Dimension(500, 500));
         connSettingsPanel.setPreferredSize(new java.awt.Dimension(600, 300));
         connList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        connList.setToolTipText("List of Email Connections");
         connList.setMaximumSize(new java.awt.Dimension(32767, 32767));
         connList.setMinimumSize(new java.awt.Dimension(100, 0));
         connList.setPreferredSize(new java.awt.Dimension(200, 390));
         connList.setSelectionModel(connList.getSelectionModel());
-        connList.addListSelectionListener(this);
-        
+        connList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
+                ConnectionsPanel.this.connListValueChanged(evt);
+            }
+        });
+
         connSettingsPanel.add(connList, java.awt.BorderLayout.WEST);
-        
+
         SettingsPanel.setFocusTraversalPolicy(getFocusTraversalPolicy());
         SettingsPanel.setMaximumSize(new java.awt.Dimension(300, 300));
         SettingsPanel.setMinimumSize(new java.awt.Dimension(275, 54));
@@ -91,148 +97,174 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
         lblName.setMinimumSize(new java.awt.Dimension(73, 22));
         lblName.setPreferredSize(new java.awt.Dimension(150, 24));
         SettingsPanel.add(lblName);
-        
+
+        txtName.setToolTipText("Name to list connection by");
         txtName.setMinimumSize(new java.awt.Dimension(73, 22));
         txtName.setPreferredSize(new java.awt.Dimension(200, 28));
         SettingsPanel.add(txtName);
-        
+
         lblConnType.setText("Connection Type");
         lblConnType.setMaximumSize(new java.awt.Dimension(105, 22));
         lblConnType.setMinimumSize(new java.awt.Dimension(73, 22));
         lblConnType.setPreferredSize(new java.awt.Dimension(150, 24));
         SettingsPanel.add(lblConnType);
-        
+
         ConnTypePanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 5));
-        
+
         ConnTypePanel.setMinimumSize(new java.awt.Dimension(200, 32));
         ConnTypePanel.setPreferredSize(new java.awt.Dimension(200, 32));
         rbPop3.setText("POP3");
+        rbPop3.setToolTipText("Select to set as POP3 connection");
+        bgConnType.add(rbPop3);
         rbPop3.setMargin(new java.awt.Insets(0, 0, 0, 0));
         rbPop3.setMaximumSize(new java.awt.Dimension(75, 22));
         rbPop3.setMinimumSize(new java.awt.Dimension(75, 22));
         rbPop3.setPreferredSize(new java.awt.Dimension(75, 22));
+        rbPop3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnectionsPanel.this.rbPop3ActionPerformed(evt);
+            }
+        });
+
         ConnTypePanel.add(rbPop3);
-        
+
         rbSmtp.setText("SMTP");
+        rbSmtp.setToolTipText("Select to set as SMTP connection");
+        bgConnType.add(rbSmtp);
         rbSmtp.setMaximumSize(new java.awt.Dimension(75, 22));
         rbSmtp.setMinimumSize(new java.awt.Dimension(75, 22));
         rbSmtp.setPreferredSize(new java.awt.Dimension(75, 22));
+        rbSmtp.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnectionsPanel.this.rbSmtpActionPerformed(evt);
+            }
+        });
+
         ConnTypePanel.add(rbSmtp);
-        
+
         SettingsPanel.add(ConnTypePanel);
-        
+
         lblHost.setLabelFor(txtHost);
         lblHost.setText("Host Address");
         lblHost.setPreferredSize(new java.awt.Dimension(150, 24));
         SettingsPanel.add(lblHost);
-        
+
+        txtHost.setToolTipText("Address (site name or IP) of mail server");
         txtHost.setMinimumSize(new java.awt.Dimension(73, 22));
         txtHost.setPreferredSize(new java.awt.Dimension(200, 28));
-        txtHost.addActionListener(this);
-        
+        txtHost.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnectionsPanel.this.txtHostActionPerformed(evt);
+            }
+        });
+
         SettingsPanel.add(txtHost);
-        
+
         lblPort.setLabelFor(txtPort);
         lblPort.setText("Port Number");
         lblPort.setMinimumSize(new java.awt.Dimension(73, 22));
         lblPort.setPreferredSize(new java.awt.Dimension(150, 24));
         SettingsPanel.add(lblPort);
-        
+
+        txtPort.setToolTipText("Port number (POP3 default = 110, SMTP default = 25)");
         txtPort.setMinimumSize(new java.awt.Dimension(73, 22));
         txtPort.setPreferredSize(new java.awt.Dimension(200, 28));
-        txtPort.addKeyListener(this);
-        
+        txtPort.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                ConnectionsPanel.this.txtPortKeyTyped(evt);
+            }
+        });
+
         SettingsPanel.add(txtPort);
-        
+
         lblUser.setText("User Name");
         lblUser.setMinimumSize(new java.awt.Dimension(73, 22));
         lblUser.setPreferredSize(new java.awt.Dimension(150, 24));
         SettingsPanel.add(lblUser);
-        
+
+        txtUser.setToolTipText("User ID of Email Server login");
         txtUser.setMinimumSize(new java.awt.Dimension(73, 22));
         txtUser.setPreferredSize(new java.awt.Dimension(200, 28));
-        txtUser.addActionListener(this);
-        
+        txtUser.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnectionsPanel.this.txtUserActionPerformed(evt);
+            }
+        });
+
         SettingsPanel.add(txtUser);
-        
+
         lblPwd.setText("User Password");
         lblPwd.setMinimumSize(new java.awt.Dimension(73, 22));
         lblPwd.setPreferredSize(new java.awt.Dimension(150, 24));
         SettingsPanel.add(lblPwd);
-        
+
+        txtPwd.setToolTipText("Password of Email Server login");
         txtPwd.setMinimumSize(new java.awt.Dimension(73, 22));
         txtPwd.setPreferredSize(new java.awt.Dimension(200, 28));
         SettingsPanel.add(txtPwd);
-        
+
+        lblFrom.setText("Email Address");
+        lblFrom.setPreferredSize(new java.awt.Dimension(150, 24));
+        SettingsPanel.add(lblFrom);
+
+        txtFrom.setToolTipText("Email address to show as \"From\" in sent message");
+        txtFrom.setMinimumSize(new java.awt.Dimension(73, 22));
+        txtFrom.setPreferredSize(new java.awt.Dimension(200, 28));
+        SettingsPanel.add(txtFrom);
+
         btnAdd.setText("Add");
         btnAdd.setMaximumSize(new java.awt.Dimension(83, 34));
         btnAdd.setMinimumSize(new java.awt.Dimension(83, 34));
         btnAdd.setPreferredSize(new java.awt.Dimension(83, 34));
-        btnAdd.addActionListener(this);
-        
+        btnAdd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnectionsPanel.this.btnAddActionPerformed(evt);
+            }
+        });
+
         ButtonPanel.add(btnAdd);
-        
+
         btnMod.setText("Modify");
         btnMod.setMaximumSize(new java.awt.Dimension(83, 34));
         btnMod.setMinimumSize(new java.awt.Dimension(83, 34));
         btnMod.setPreferredSize(new java.awt.Dimension(83, 34));
-        btnMod.addActionListener(this);
-        
+        btnMod.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnectionsPanel.this.btnModActionPerformed(evt);
+            }
+        });
+
         ButtonPanel.add(btnMod);
-        
+
         btnRem.setText("Remove");
         btnRem.setMinimumSize(new java.awt.Dimension(70, 34));
-        btnRem.addActionListener(this);
-        
+        btnRem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ConnectionsPanel.this.btnRemActionPerformed(evt);
+            }
+        });
+
         ButtonPanel.add(btnRem);
-        
+
         SettingsPanel.add(ButtonPanel);
-        
+
         connSettingsPanel.add(SettingsPanel, java.awt.BorderLayout.CENTER);
-        
+
         connSettings.add(connSettingsPanel, java.awt.BorderLayout.CENTER);
-        
+
         add(connSettings, java.awt.BorderLayout.CENTER);
-        
-    }
-    
-    // Code for dispatching events from components to event handlers.
-    
-    public void actionPerformed(java.awt.event.ActionEvent evt) {
-        if (evt.getSource() == txtHost) {
-            ConnectionsPanel.this.txtHostActionPerformed(evt);
-        }
-        else if (evt.getSource() == txtUser) {
-            ConnectionsPanel.this.txtUserActionPerformed(evt);
-        }
-        else if (evt.getSource() == btnAdd) {
-            ConnectionsPanel.this.btnAddActionPerformed(evt);
-        }
-        else if (evt.getSource() == btnRem) {
-            ConnectionsPanel.this.btnRemActionPerformed(evt);
-        }
-        else if (evt.getSource() == btnMod) {
-            ConnectionsPanel.this.btnModActionPerformed(evt);
-        }
-    }
-    
-    public void keyPressed(java.awt.event.KeyEvent evt) {
-    }
-    
-    public void keyReleased(java.awt.event.KeyEvent evt) {
-    }
-    
-    public void keyTyped(java.awt.event.KeyEvent evt) {
-        if (evt.getSource() == txtPort) {
-            ConnectionsPanel.this.txtPortKeyTyped(evt);
-        }
-    }
-    
-    public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
-        if (evt.getSource() == connList) {
-            ConnectionsPanel.this.connListValueChanged(evt);
-        }
+
     }//GEN-END:initComponents
+
+    private void rbSmtpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbSmtpActionPerformed
+        // Add your handling code here:
+        getTxtPort().setText("25");
+    }//GEN-LAST:event_rbSmtpActionPerformed
+
+    private void rbPop3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbPop3ActionPerformed
+        // Add your handling code here:
+        getTxtPort().setText("110");
+    }//GEN-LAST:event_rbPop3ActionPerformed
 
     private void btnModActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModActionPerformed
         // Add your handling code here:
@@ -240,28 +272,18 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
         if (getConnList().getComponentCount() > 0 && tmp >= 0) {
             try {
                 if ( isPop3()) {
-                    PopMail popmail = new PopMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword())));
-                    popmail.setName(getTxtName().getText());
-                    popmail.setHost(getTxtHost().getText());
-                    popmail.setPort(getTxtPort().getText());
-                    popmail.setUserid(getTxtUser().getText());
-                    popmail.setPwd(new String(getTxtPwd().getPassword()));
+                    PopMail popmail = new PopMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword()), getTxtFrom().getText()));
                     ((DefaultListModel)getConnList().getModel()).setElementAt(popmail.getName(), tmp);
                     getConns().setElementAt(popmail, tmp);
                 }
                 else {
-                    SmtpMail smtpmail = new SmtpMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword())));
-                    smtpmail.setName(getTxtName().getText());
-                    smtpmail.setHost(getTxtHost().getText());
-                    smtpmail.setPort(getTxtPort().getText());
-                    smtpmail.setUserid(getTxtUser().getText());
-                    smtpmail.setPwd(new String(getTxtPwd().getPassword()));
+                    SmtpMail smtpmail = new SmtpMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword()), getTxtFrom().getText()));
                     ((DefaultListModel)getConnList().getModel()).setElementAt(smtpmail.getName(), tmp);
                     getConns().setElementAt(smtpmail, tmp);
                 }
             }
             catch (javax.mail.NoSuchProviderException exc) {
-                String message = new String("The activation.jar file is missing, or not in the CLASSPATH environment variable.\nPlease check to make sure the activation.jar is in $JRE_HOME/lib");
+                String message = new String("The activation.jar file is missing, or not in the CLASSPATH environment variable.\nPlease check to make sure the activation.jar is in $JRE_HOME/lib\n" + exc.getMessage());
                 JOptionPane.showMessageDialog(null, message, "Missing ACTIVATION.JAR file", JOptionPane.ERROR_MESSAGE);
             }
             catch (javax.mail.MessagingException exc) {
@@ -293,9 +315,9 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
         boolean found = false;
         try {
             if ( isPop3()) {
-                PopMail popmail = new PopMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword())));
+                PopMail popmail = new PopMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword()), getTxtFrom().getText()));
                 for (int i = 0; i < getConns().size(); i++) {
-                    if (((PopMail)getConns().elementAt(i)).getName().equals(popmail.getName())) {
+                    if (getConns().elementAt(i) instanceof PopMail && ((PopMail)getConns().elementAt(i)).getName().equals(popmail.getName())) {
                         found = true;
                     }
                 }
@@ -305,9 +327,9 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
                 }
             }
             else {
-                SmtpMail smtpmail = new SmtpMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword())));
+                SmtpMail smtpmail = new SmtpMail(new Email_Base(getTxtName().getText(), getTxtHost().getText(), getTxtPort().getText(), getTxtUser().getText(), new String(getTxtPwd().getPassword()), getTxtFrom().getText()));
                 for (int i = 0; i < getConns().size(); i++) {
-                    if (((SmtpMail)getConns().elementAt(i)).getName().equals(smtpmail.getName())) {
+                    if (getConns().elementAt(i) instanceof SmtpMail && ((SmtpMail)getConns().elementAt(i)).getName().equals(smtpmail.getName())) {
                         found = true;
                     }
                 }
@@ -351,6 +373,7 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
             getTxtPort().setText(Integer.toString(tmpbase.getPort()));
             getTxtUser().setText(tmpbase.getUserid());
             getTxtPwd().setText(tmpbase.getPwd());
+            getTxtFrom().setText(tmpbase.getFrom());
         }
         else {
             getTxtName().setText("");
@@ -359,6 +382,7 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
             getTxtPort().setText("110");
             getTxtUser().setText("");
             getTxtPwd().setText("");
+            getTxtFrom().setText("");
         }
         getConnList().setSelectedIndex(0);
         String outputfile = null;
@@ -392,7 +416,9 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
             getTxtHost().setText(tmpbase.getHost());
             getTxtPort().setText(Integer.toString(tmpbase.getPort()));
             getTxtUser().setText(tmpbase.getUserid());
-            getTxtPwd().setText(tmpbase.getPwd());        }
+            getTxtPwd().setText(tmpbase.getPwd());
+            getTxtFrom().setText(tmpbase.getFrom());
+        }
         else {
             getTxtName().setText("");
             getRbPop3().setSelected(true);
@@ -400,6 +426,7 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
             getTxtPort().setText("110");
             getTxtUser().setText("");
             getTxtPwd().setText("");
+            getTxtFrom().setText("");
         }
 
     }//GEN-LAST:event_connListValueChanged
@@ -797,7 +824,8 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
                                         props.getProperty("host." + i), 
                                         props.getProperty("port." + i), 
                                         props.getProperty("userid." + i), 
-                                        props.getProperty("pwd." + i)));
+                                        props.getProperty("pwd." + i),
+                                        props.getProperty("from." + i)));
                 }
                 catch (NoSuchProviderException exc) {
                     System.out.println("No Such Provider. Please ensure your ACTIVATION.JAR file is installed properly:\n" + exc.getMessage());
@@ -807,7 +835,7 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
                     System.out.println("Messaging Error: \n" + exc.getMessage());
                     continue;
                 }
-                        
+
                 tmpvec.add(pop);
             }
             else if (type.equals("smtp")) {
@@ -818,10 +846,15 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
                                         props.getProperty("host." + i), 
                                         props.getProperty("port." + i), 
                                         props.getProperty("userid." + i), 
-                                        props.getProperty("pwd." + i)));
+                                        props.getProperty("pwd." + i),
+                                        props.getProperty("from." + i)));
                 }
                 catch (NoSuchProviderException exc) {
-                    System.out.println("No Such Provider. Please ensure your ACTIVATION.JAR file is installed properly");
+                    System.out.println("No Such Provider. Please ensure your ACTIVATION.JAR file is installed properly: \n" + exc.getMessage());
+                    continue;
+                }
+                catch (MessagingException exc) {
+                    System.out.println("Messaging error: \n" + exc.getMessage());
                     continue;
                 }
 
@@ -909,6 +942,7 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
             props.setProperty("port." + i, Integer.toString(base.getPort()));
             props.setProperty("userid." + i, base.getUserid());
             props.setProperty("pwd." + i, base.getPwd());
+            props.setProperty("from." + i, base.getFrom());
         }
         props.store(new FileOutputStream(filename), null);
         
@@ -937,8 +971,39 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
         frame.setVisible(true);
         frame.setDefaultCloseOperation(frame.DISPOSE_ON_CLOSE);
     }
-    
 
+    /** Getter for property lblFrom.
+     * @return Value of property lblFrom.
+     *
+     */
+    public javax.swing.JLabel getLblFrom() {
+        return lblFrom;
+    }
+    
+    /** Setter for property lblFrom.
+     * @param lblFrom New value of property lblFrom.
+     *
+     */
+    public void setLblFrom(javax.swing.JLabel lblFrom) {
+        this.lblFrom = lblFrom;
+    }
+    
+    /** Getter for property txtFrom.
+     * @return Value of property txtFrom.
+     *
+     */
+    public javax.swing.JTextField getTxtFrom() {
+        return txtFrom;
+    }
+    
+    /** Setter for property txtFrom.
+     * @param txtFrom New value of property txtFrom.
+     *
+     */
+    public void setTxtFrom(javax.swing.JTextField txtFrom) {
+        this.txtFrom = txtFrom;
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField txtHost;
     private javax.swing.JTextField txtPort;
@@ -960,9 +1025,11 @@ public class ConnectionsPanel extends javax.swing.JPanel implements java.awt.eve
     private javax.swing.JTextField txtName;
     private javax.swing.JPanel ConnTypePanel;
     private javax.swing.ButtonGroup bgConnType;
+    private javax.swing.JLabel lblFrom;
     private javax.swing.JRadioButton rbSmtp;
     private javax.swing.JRadioButton rbPop3;
     private javax.swing.JLabel lblConnType;
+    private javax.swing.JTextField txtFrom;
     // End of variables declaration//GEN-END:variables
     
 }
