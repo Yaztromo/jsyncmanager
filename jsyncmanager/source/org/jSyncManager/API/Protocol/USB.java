@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.0 2003/10/18 04:17:42 yaztromo Rel $
+// $Id: USB.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,7 +35,7 @@ import org.jSyncManager.API.Transport.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.0 $
+  * @version $Revision: 1.1 $
   */
 
 public class USB implements CMPDLPTransferInterface {

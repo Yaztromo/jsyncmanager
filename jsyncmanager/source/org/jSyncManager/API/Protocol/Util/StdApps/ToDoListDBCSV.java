@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBCSV.java,v 3.0 2003/10/18 04:17:43 yaztromo Rel $
+// $Id: ToDoListDBCSV.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/18 04:17:43 $.
- * @version $Revision: 3.0 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
+ * @version $Revision: 1.1 $
  */
 public class ToDoListDBCSV extends DLPRecordCSV {
     /** org.w3c.dom.Document document */

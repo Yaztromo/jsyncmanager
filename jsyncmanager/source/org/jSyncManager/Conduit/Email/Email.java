@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 3.0 2003/10/18 04:17:43 yaztromo Rel $
+// $Id: Email.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -46,7 +46,7 @@ import javax.mail.internet.*;
   * databases to nicely formatted text files in the users home directory.
   * @author David Bartmess &lt;dingodave@edingo.net&gt;
   * <br> Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.0 $
+  * @version $Revision: 1.1 $
   */
 public final class Email extends AbstractConduit {
    /** Properties file name.                          */

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.0 2003/10/18 04:17:42 yaztromo Rel $
+// $Id: DLPDatabase.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/18 04:17:42 $.
-  * @version $Revision: 3.0 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
+  * @version $Revision: 1.1 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 3.0 2003/10/18 04:17:42 yaztromo Rel $
+// $Id: Launcher.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -48,7 +48,7 @@ import java.util.ResourceBundle;
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.0 $
+  * @version $Revision: 1.1 $
   */
 
 public final class Launcher {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 3.0 2003/10/18 04:17:44 yaztromo Rel $
+// $Id: JUSBTransport.java,v 1.1 2003/10/29 18:11:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -48,8 +48,8 @@ import org.jSyncManager.API.Transport.*;
  * For information on the jUSB API or to download it or its sources, please see:
  * <A HREF="http://jusb.sourceforge.net">http://jusb.sourceforge.net</A>
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/18 04:17:44 $.
- * @version $Revision: 3.0 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:10 $.
+ * @version $Revision: 1.1 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener {
