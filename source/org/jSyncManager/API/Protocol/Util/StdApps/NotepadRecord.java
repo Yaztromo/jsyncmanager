@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadRecord.java,v 1.3 2003/03/21 17:19:02 yaztromo Exp $
+// $Id: NotepadRecord.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -38,7 +38,7 @@ import java.awt.image.*;
   * Notepad records are RLE compressed bitmapped images.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by$.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
 
 public class NotepadRecord extends DLPRecord {
@@ -71,17 +71,17 @@ public class NotepadRecord extends DLPRecord {
    public static final char NOTEPAD_HAS_ALARM   = (char)0x0004;
 
 // ==========================================================================
-
+/** NotepadRecord default constructor.
+ */
 public NotepadRecord() {
    super();
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
-  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
-  */
+/** Create a NotepadRecord using the given DLPRecord.
+ * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
+ */
 
 public NotepadRecord(DLPRecord record) {
    this.recordID=record.getRecordID();
@@ -95,11 +95,15 @@ public NotepadRecord(DLPRecord record) {
 
 // ==========================================================================
 
+/** Generate the raw data block from the existing fields.
+ */
 protected void generateData() {
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Parse the data fields.
+ */
 protected void parseFields() {
    int second, minute, hour, day, month, year;
    int i=0;
@@ -178,7 +182,9 @@ protected void parseFields() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Parse the recordset data and return an ImageProducer image set.
+ * @return ImageProducer
+ */
 public ImageProducer getImage() {
    //BufferedImage ret=new BufferedImage(width+8, height, BufferedImage.TYPE_BYTE_BINARY);
 
@@ -213,37 +219,50 @@ public ImageProducer getImage() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the creation time of this Notepad record.
+ * @return Calendar Calendar time value.
+ */
 public Calendar getCreationTime() {
    return creationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the modification time of this Notepad record.
+ * @return Calendar Calendar time value.
+ */
 public Calendar getModificationTime() {
    return modificationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the alarm time of this Notepad record.
+ * @return Calendar Calendar time value.
+ */
 public Calendar getAlarmTime() {
    return alarmTime;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the title string of this Notepad record.
+ * @return String Title String value.
+ */
 public String getTitle() {
    return title;
 } // end-method
          
 // --------------------------------------------------------------------------
-
+/** Get the width of the Notepad record image buffer.
+ * @return int Width of the Notepad image.
+ */
 public int getWidth() {
    return width+8;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the height of the Notepad record image buffer.
+ * @return int height of the Notepad image.
+ */
 public int getHeight() {
    return height;
 } // end-method

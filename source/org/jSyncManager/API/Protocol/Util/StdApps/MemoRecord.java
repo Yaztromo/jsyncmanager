@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoRecord.java,v 1.14 2003/03/21 17:19:01 yaztromo Exp $
+// $Id: MemoRecord.java,v 1.15 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,10 +32,10 @@ import java.util.*;
 
 // ==========================================================================
 
-/**
+/** Record parser/generater for the Memo Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:19:01 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.15 $
   */
 
 public class MemoRecord extends DLPRecord {
@@ -43,15 +43,15 @@ public class MemoRecord extends DLPRecord {
    protected static ResourceBundle rb=ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
 
 // ==========================================================================
-
+/** MemoRecord default constructor.
+ */
 public MemoRecord() {
    memoText = "";
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/**
-  * 
+/** MemoRecord constructor with given DLPRecord.
   * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
   */
 
@@ -67,6 +67,8 @@ public MemoRecord(DLPRecord record) {
 
 // ==========================================================================
 
+/** Generate the raw data block from the existing fields.
+ */
 protected synchronized void generateData() {
    data = new byte[memoText.length() + 1];
    byte abyte0[] = memoText.getBytes();
@@ -76,26 +78,33 @@ protected synchronized void generateData() {
 
 // --------------------------------------------------------------------------
 
+/** Return memo text contents in a String value.
+ * @return String
+ */
 public String getMemoText() {
    return memoText;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Parse the data fields.
+ */
 protected void parseFields() {
    memoText = StringManipulator.strip(new String(data));
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the memo text contents with a String value.
+ * @param s String contents of memo text.
+ */
 public void setMemoText(String s) {
    memoText = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * 
+/** Return a String representation of this memo record.
  * @return java.lang.String
  */
 public String toString() {
