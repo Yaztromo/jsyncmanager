@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.12 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 1.13 2003/03/21 17:11:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:31 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:11:13 $.
+  * @version $Revision: 1.13 $
   */
 
 public class ToDoListRecord extends DLPRecord {
@@ -92,17 +92,6 @@ protected synchronized void generateData() {
    for(int j = 0; j < abyte0.length; j++) data[k++] = abyte0[j];
 
    data[k++] = 0;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/**
- * This method was created in VisualAge.
- * @return byte[]
- */
-public byte[] getData() {
-   generateData();
-   return data;
 } // end-method
 
 // --------------------------------------------------------------------------

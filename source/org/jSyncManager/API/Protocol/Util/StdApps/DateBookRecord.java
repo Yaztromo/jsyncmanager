@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.15 2003/03/08 18:40:58 dingodave Exp $
+// $Id: DateBookRecord.java,v 1.16 2003/03/21 17:11:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.*;
 /** Datebook database record abstraction/parser class.
   * This class reprenests a Palm Datebook database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/08 18:40:58 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:11:13 $.
+  * @version $Revision: 1.16 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -167,18 +167,6 @@ protected synchronized void generateData() {
    } /* endif */
 
    // Done!
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/**
- * 
- * @return byte[]
- */
-
-public byte[] getData() {
-	generateData();
-	return data;
 } // end-method
 
 // --------------------------------------------------------------------------

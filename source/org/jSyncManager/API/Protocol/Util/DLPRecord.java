@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.16 2003/03/09 06:31:50 dingodave Exp $
+// $Id: DLPRecord.java,v 1.17 2003/03/21 17:11:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/09 06:31:50 $.
-  * @version $Revision: 1.16 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:11:13 $.
+  * @version $Revision: 1.17 $
   */
   
 public class DLPRecord implements Serializable {
@@ -135,7 +135,7 @@ public byte getCategory() {
 
 // --------------------------------------------------------------------------
 
-public byte[] getData() {
+public final byte[] getData() {
    generateData();
    return data;
 } // end-method

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.15 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.16 2003/03/21 17:11:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:11:13 $.
+  * @version $Revision: 1.16 $
   */
 
 public class AddressRecord extends DLPRecord {
@@ -352,17 +352,6 @@ public java.lang.String getCustomField(int i) {
  */
 public java.lang.String[] getCustomFields() {
 	return customFields;
-} //end-method
-
-// --------------------------------------------------------------------------
-
-/**
- * This method was created in VisualAge.
- * @return byte[]
- */
-public byte[] getData() {
-	generateData();
-	return data;
 } //end-method
 
 // --------------------------------------------------------------------------

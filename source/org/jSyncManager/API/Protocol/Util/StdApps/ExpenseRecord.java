@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.12 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.13 2003/03/21 17:11:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:31 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:11:13 $.
+  * @version $Revision: 1.13 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -182,14 +182,7 @@ public String getCurrencyTypeAsString() {
 		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
 	}
 }
-/**
- * This method was created in VisualAge.
- * @return byte[]
- */
-public byte[] getData() {
-	generateData();
-	return data;
-}
+
 public String getExpenseAmount() {
 	return expenseAmount;
 }
