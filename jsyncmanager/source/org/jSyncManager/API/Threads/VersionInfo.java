@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: VersionInfo.java,v 3.2 2004/10/08 05:51:09 yaztromo Exp $
+// $Id: VersionInfo.java,v 3.3 2004/10/08 06:12:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -35,7 +35,7 @@ import org.w3c.dom.Element;
   * If you do a build from CVS sources, this class will show the revision number of the last
   * official jSyncManager file release.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:51:09 $.
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 06:12:38 $.
   * @version 1.0
   */
 
@@ -59,7 +59,7 @@ public final class VersionInfo {
    private static final int MAJOR_VERSION = 3;
    private static final int MINOR_VERSION = 2;
    private static final int RELEASE_TYPE = ALPHA_RELEASE;
-   private static final int SUBMINOR = 2;
+   private static final int SUBMINOR = 3;
 
    /** A field to store the major release version.       */
    private int majorVersion = MAJOR_VERSION;
