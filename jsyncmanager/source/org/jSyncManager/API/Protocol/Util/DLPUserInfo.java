@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 3.4 2004/08/10 14:18:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 14:18:23 $.
+  * @version $Revision: 3.4 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */
@@ -531,12 +531,18 @@ public boolean validatePassword(String passwd) throws EncryptionNotSupportedExce
 
 // --------------------------------------------------------------------------
 
-public static final void main(String args[]) {
+public static final void main(String args[]) throws EncryptionNotSupportedException {
    // Tests password generation.
    if (args.length == 0) return;
    System.out.println("Got arg: "+args[0]);
+   System.out.println("Password encoded using V1 encoding mechanism:");
    byte[] encodedPasswd= encodePasswordV1(args[0]);
    System.out.println(UnsignedByte.toString(encodedPasswd));
+   
+   System.out.println("Password encoded using V4 encoding mechanism:");
+   encodedPasswd = encryptPasswordV4(args[0]);
+   System.out.println(UnsignedByte.toString(encodedPasswd));
+   
    System.exit(0);
 } // end-method
 
