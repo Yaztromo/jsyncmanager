@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.1 2004/06/11 18:53:35 dingodave Exp $
+// $Id: vPeriod.java,v 1.3 2004/07/06 02:04:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
@@ -28,8 +28,8 @@ package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
- * @version $Revision: 3.0001 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 02:04:16 $.
+ * @version $Revision: 1.3 $
  */
 class vPeriod extends vProperty {
    int years = 0;
@@ -46,7 +46,7 @@ class vPeriod extends vProperty {
       parse(str);
    }
    
-   protected void parse(String str) {
+   protected void parse(String str) throws java.text.ParseException {
       StringBuffer buffer = new StringBuffer(str);
       int pos = 0;
 

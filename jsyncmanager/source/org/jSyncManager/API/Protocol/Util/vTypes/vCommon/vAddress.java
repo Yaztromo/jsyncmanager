@@ -12,7 +12,7 @@ import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
  *
  * @author  dingodave
  */
-public class vAddress extends org.jSyncManager.API.Protocol.Util.vTypes.vEntity.vProperty {
+public class vAddress extends org.jSyncManager.API.Protocol.Util.vTypes.vCommon.vProperty {
    private String poAddress = null;
    private String extAddress = null;
    private String street = null;

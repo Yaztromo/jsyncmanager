@@ -4,7 +4,7 @@
  * Created on June 24, 2004, 7:17 AM
  */
 
-package org.jSyncManager.API.Protocol.Util.vTypes.util;
+package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
 
 import java.util.GregorianCalendar;
 

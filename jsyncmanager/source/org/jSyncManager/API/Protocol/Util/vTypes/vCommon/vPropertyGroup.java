@@ -8,6 +8,8 @@ package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
 
 import org.jSyncManager.API.Protocol.Util.JSXMLElement;
 
+import org.jSyncManager.API.Protocol.Util.vTypes.vEntity.*;
+
 /**
  *
  * @author  dingodave
