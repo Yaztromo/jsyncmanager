@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 3.3 2003/12/21 00:59:11 yaztromo Exp $
+// $Id: DefaultConduit.java,v 3.4 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -41,8 +41,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 00:59:11 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.4 $
   */
 
 public class DefaultConduit extends AbstractConduit {
@@ -99,6 +99,11 @@ public class DefaultConduit extends AbstractConduit {
 
    private void restoreDatabase(ConduitHandler conduithandler, DLPDatabase dlpdatabase) throws ConduitHandlerException, NotConnectedException {
       conduithandler.setStatus(getConduitResourceBundle().getString("conduit.restore.message.prefix")+" " + dlpdatabase.getDatabaseInfo().getName());
+      
+      // Extra steps to perform if we're restoring the Graffiti Shortcuts database.
+      DLPDatabaseInfo dbInfo = dlpdatabase.getDatabaseInfo();
+      if (dbInfo.getCreatorID().equals("graf")) dbInfo.setupToInstallNewer();
+      
       conduithandler.writeDatabase(dlpdatabase);
    } // end-method
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.9 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: JHotSync.java,v 3.10 2004/07/27 08:11:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/27 08:11:14 $.
+  * @version $Revision: 3.10 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -2051,6 +2051,57 @@ public String getVFSDefaultDirectory(char volRef, String fileType) throws DLPFun
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSDefaultDirectory()", dlperror.getErrorCode());
    }   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Creates a file on the specified VFS volume.
+  * @param volRef the volume reference number of the volume to query.
+  * @param filename a String containing the files path and filename.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */  
+public void createVFSFile(char volRef, String filename) throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][2+filename.length()+1];
+   pktData[0][0]=(byte)((volRef & 0xFF00)>>8);
+   pktData[0][1]=(byte)((volRef & 0x00FF));
+   byte[] fname = filename.getBytes();
+   System.arraycopy(fname, 0, pktData[0], 2, fname.length);
+   pktData[0][filename.length()+2] = (byte)0;
+  
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_CREATE, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+       
+   try {
+      cmpDlpHandler.getDLPPacket(dlp_packet);
+      return;
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.createVFSFile()", dlperror.getErrorCode());
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Closess the specified file reference on a VFS volume.
+  * @param file the file reference of the file to close.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */  
+public void closeVFSFile(FileReference file) throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][2];
+   file.putToByteArray(pktData[0]);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_CLOSE, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+          
+   try {
+      cmpDlpHandler.getDLPPacket(dlp_packet);
+      return;
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.closeVFSFile()", dlperror.getErrorCode());
+   }
 } // end-method
 
 // ==========================================================================

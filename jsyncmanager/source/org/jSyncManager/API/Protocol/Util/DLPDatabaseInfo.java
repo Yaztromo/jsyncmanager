@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 3.5 2003/12/23 05:47:59 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 3.6 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** A class to store information on a handheld database.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/23 05:47:59 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.6 $
   */
 public class DLPDatabaseInfo implements Serializable {
    /** A flag to denote that this database should be excluded from synchronization.    */
@@ -176,6 +176,7 @@ public String getCreatorID() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /* Return the database flags as a char value.
  * @return char databaseFlags.
  */
@@ -315,10 +316,10 @@ void setDatabaseIndex(char c) {
 // --------------------------------------------------------------------------
 
 /** Set the misc flags from a byte value.
- * @param byte0 byte value of misc flags.
+ * @param flags byte value of misc flags.
  */
-void setMiscFlags(byte byte0) {
-	miscFlags = byte0;
+void setMiscFlags(byte flags) {
+	miscFlags = flags;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -364,6 +365,18 @@ void setType(int i) {
  */
 void setVersion(int i) {
 	version = i;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Prepares this database info object to be used when writing a database that is already open.
+  * If this database is already open on the handheld, set its write flags to install newer,
+  * and modify its name by either adding or removing a space from the end.
+  */
+public void setupToInstallNewer() {
+   setDatabaseFlags((char)(getDatabaseFlags() | DLPDatabase.INSTALL_NEWER));
+   if (getName().endsWith(" ")) setName(getName().trim());
+   else setName(getName()+" ");
 } // end-method
 
 // --------------------------------------------------------------------------
