@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vFoldedFile.java,v 1.4 2004/10/23 06:07:46 dingodave Exp $
+// $Id: vFoldedFile.java,v 1.5 2004/11/05 16:06:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -45,15 +45,21 @@ public class vFoldedFile extends java.util.LinkedList {
    public vFoldedFile() {
    }
    
+// --------------------------------------------------------------------------
+   
    /** Creates a new instance of vFoldedLine */
    public vFoldedFile(String filepath) throws java.io.IOException {
       this(new BufferedReader(new FileReader(filepath)));
    }
 
+// --------------------------------------------------------------------------
+   
    /** Creates a new instance of vFoldedLine */
    public vFoldedFile(InputStreamReader inputfile) throws java.io.IOException {
       this(new BufferedReader(inputfile));
    }   
+
+// --------------------------------------------------------------------------   
    
    /** Creates a new instance of vFoldedLine.
     * @param reader java.io.BufferedReader
@@ -77,6 +83,16 @@ public class vFoldedFile extends java.util.LinkedList {
 
       parseFoldedLines();
    }
+
+// --------------------------------------------------------------------------
+   
+   /** Creates a new vFoldedFile from the specified InputStream.
+     * @param stream the InputStream object to use for input.
+     * @exception java.io.IOException if an IO exception occurs.
+     */
+   public vFoldedFile(InputStream stream) throws java.io.IOException {
+      this(new InputStreamReader(stream));
+   } // end-constructor
    
 // ==========================================================================
    
