@@ -28,6 +28,7 @@ REM Notice override of CLASSPATH
 SET CLASSPATH=
 SET CLASSPATH=%ANT_HOME%\lib\ant.jar
 SET CLASSPATH=%CLASSPATH%;%ANT_HOME%\lib\optional.jar
+SET CLASSPATH=%CLASSPATH%;%ANT_HOME%\lib\ant-launcher.jar
 SET CLASSPATH=%CLASSPATH%;%TOOLS_HOME%\lib\mail.jar
 SET CLASSPATH=%CLASSPATH%;%TOOLS_HOME%\lib\activation.jar
 
