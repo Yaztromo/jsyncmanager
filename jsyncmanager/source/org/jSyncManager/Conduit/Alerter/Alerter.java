@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Alerter.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: Alerter.java,v 3.3 2004/10/08 05:24:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Alerter;
@@ -42,12 +42,12 @@ import java.awt.*;
   * available for download from our online website.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.2 $
+  * @version $Revision: 3.3 $
   */
 
 public final class Alerter extends AbstractConduit {
    /** The URL for the new version information.       */
-   protected static final String versionInfoURLString = "http://www.jsyncmanager.org/versioninfo.txt";
+   protected static final String versionInfoURLString = "http://www.jsyncmanager.org/releases.xml";
 
    private static final long serialVersionUID = 4540396673719071129L;
 
@@ -99,7 +99,7 @@ public final class Alerter extends AbstractConduit {
          String version=br.readLine();
          br.close();
 
-         if (version.compareTo(VersionInfo.versionString())>0) {
+         if (version.compareTo(VersionInfo.getCurrentVersion().toString())>0) {
             // A new version is available -- alert the user.
             conduitHandler.setStatus(getConduitResourceBundle().getString("alerter.newversionavailable"));
             conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
