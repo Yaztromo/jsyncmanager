@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.17 2004/11/23 04:05:05 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.18 2004/12/03 02:20:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 04:05:05 $.
-  * @version $Revision: 3.17 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/03 02:20:14 $.
+  * @version $Revision: 3.18 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -817,10 +817,9 @@ private void startHotSync() {
                } else {
                   setStatus(rb.getString("engine.sync.initerror")+" " + exception.toString());
                }
-            } finally {
-               endHotSync(true);
-               continue;
-            } // end-finally
+            } // end-catch
+            endHotSync(true);
+            continue;
          } // end-if
 
          if (Thread.currentThread().isInterrupted()) {
