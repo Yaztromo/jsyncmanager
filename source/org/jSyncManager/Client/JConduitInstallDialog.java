@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.6 2003/06/18 01:42:58 dingodave Exp $
+// $Id: JConduitInstallDialog.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 01:42:58 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+ * @version $Revision: 1.7 $
  */
 
 public class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
@@ -132,7 +132,7 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
             cp.add(conduitbuttons[i], constraints);
          }
       } catch (NullPointerException exc) {
-         System.err.println("No Standard Conduits found\n" + exc);
+         //System.err.println("No Standard Conduits found\n" + exc);
          constraints.gridx = 0;
          constraints.gridy = row++;
          constraints.gridwidth = 2;
@@ -205,7 +205,7 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
       boolean result = false;
       try {
          Class testclass = Class.forName(name);
-         System.err.println("Loading " + name);
+         //System.err.println("Loading " + name);
          result = true;
       } catch (ExceptionInInitializerError err) {
          System.err.println("Error in Initializer for " + name);
