@@ -15,7 +15,7 @@ performance enhancements.
 v3.0 Core Application Set", said Brad Barclay, Lead Developer and Project
 Administrator for jSyncManager.org.  "Once the online help subsystem is in
 place, the jSyncManager v3.0 Core Application Set will be feature-complete,
-and ready for beta testing.  We need users to download and test thin release,
+and ready for beta testing.  We need users to download and test this release,
 so we can produce a solid beta".
 
 Also announced today was the simultaneous release of the jSyncManager v3.0 API
