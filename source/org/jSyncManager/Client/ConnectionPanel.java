@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.5 2003/03/03 06:15:21 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.6 2003/04/07 22:56:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:21 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:37 $.
+  * @version $Revision: 1.6 $
   */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
@@ -210,6 +210,7 @@ protected void populatePanel() throws Exception {
       ps.setName(transports[i].getTransportName());
       ps.setDescription(transports[i].getTransportDescription());
       ps.setFieldsJPanel(transports[i].getConfigPanel());
+      ps.setAssociation(transports[i]);
       addPluginSettings(ps);      
    } /* endfor */
 

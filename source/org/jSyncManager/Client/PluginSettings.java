@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluginSettings.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: PluginSettings.java,v 1.2 2003/03/01 09:18:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -33,8 +33,8 @@ import org.jSyncManager.Client.Layout.TableLayout;
 /** Plugin Settings Panel.
   * Encapsulates all of the settings information for a plugin. 
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluginSettings {
@@ -44,6 +44,7 @@ public class PluginSettings {
   private String name;
   private String description;
   private JPanel fieldsAndDescriptionPanel;
+  protected Object associatedObject = null; 
 
   public PluginSettings() {
 
@@ -142,4 +143,20 @@ public class PluginSettings {
 
   }
 
-}
+/** Sets the object associated with this plugin settings.
+  * @param obj the object to assciate with this PluginSettings object.
+  */
+
+public void setAssociation(Object obj) {
+   associatedObject = obj;
+} // end-method
+
+/** Retreives the object associated with this plugin settings.
+  * @return the object associated with this plugin settings.
+  */
+
+public Object getAssociation() {
+   return associatedObject;
+} // end-method
+
+} // end-class
