@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/12 15:45:14 $
+Date:  $Date: 2004/11/14 19:34:22 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -332,3 +332,10 @@ This release sees some major additions over alpha 03, including:
    
  - The Synchronizer will now attempt to query the device serial number, and will pass it to the
    SynchronizerListener's validateUser method to permit device-based validation.
+   
+ - Modified the DateBookRecord so that records with the same start and end times get flagged as having no assigned time.
+ 
+ - Fixed a bug which caused the jConduit storage routine to save the jConduits to a file called "null".
+ 
+ - Fixed a bug in the MultiPort Server which reported an exception if a security validation plug-in wasn't specified.
+ 
