@@ -1,0 +1,2500 @@
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Launcher.java,v
+Working file: Launcher.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 7;	selected revisions: 2
+description:
+----------------------------
+revision 1.7
+date: 2003/08/13 06:20:46;  author: yaztromo;  state: Exp;  lines: +9 -5
+Added a helper app to test to see if a specified class is available on the system.
+----------------------------
+revision 1.6
+date: 2003/07/24 18:24:47;  author: yaztromo;  state: Exp;  lines: +4 -4
+Modified the Launcher to output its data to System.out (as it's intended to be a command-line driven utility).
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/LauncherResources.properties,v
+Working file: LauncherResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 4;	selected revisions: 1
+description:
+----------------------------
+revision 1.4
+date: 2003/08/13 06:20:47;  author: yaztromo;  state: Exp;  lines: +8 -7
+Added a helper app to test to see if a specified class is available on the system.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/AboutDialog.java,v
+Working file: Client/AboutDialog.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.7
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/AbstractSettingsPanel.java,v
+Working file: Client/AbstractSettingsPanel.java
+head: 1.15
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+keyword substitution: kv
+total revisions: 15;	selected revisions: 4
+description:
+----------------------------
+revision 1.15
+date: 2003/08/01 04:17:33;  author: yaztromo;  state: Exp;  lines: +5 -5
+Updated the ratios for the settings panel.
+----------------------------
+revision 1.14
+date: 2003/08/01 04:07:41;  author: yaztromo;  state: Exp;  lines: +3 -10
+Removed an obsolete block of commented code.
+----------------------------
+revision 1.13
+date: 2003/08/01 04:06:43;  author: yaztromo;  state: Exp;  lines: +18 -11
+Fixed some of the layout issues with the settings dialogs.
+----------------------------
+revision 1.12
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/ApplicationJFrame.java,v
+Working file: Client/ApplicationJFrame.java
+head: 1.20
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.20
+	JSYNCMAN_CAS_3-0_alpha_02: 1.17
+	JSYNCMAN_CAS_3-0_alpha01: 1.15
+keyword substitution: kv
+total revisions: 20;	selected revisions: 4
+description:
+----------------------------
+revision 1.20
+date: 2003/07/17 02:22:50;  author: yaztromo;  state: Exp;  lines: +9 -4
+All sorts of bug fixes and additions:
+
+  - Added the dialog to query the user name if one isn't present
+  - Changed CMP_DLP to throw DLPError instead of NotConnectedException if a null packet is received
+  - Fixed a resources bug in the DebugTransport
+  - Fixed logic problems with changing the user name
+  - A bunch of other stuff.
+----------------------------
+revision 1.19
+date: 2003/07/15 21:14:29;  author: yaztromo;  state: Exp;  lines: +5 -15
+User-friendliness updates and modifications:
+  - Hid more console debug messages
+  - Modified the code so that the main frame displays along with the
+    settings dialog if there are no existing settings
+----------------------------
+revision 1.18
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+----------------------------
+revision 1.17
+date: 2003/07/09 09:09:39;  author: yaztromo;  state: Exp;  lines: +24 -6
+Added the ability to select a backup set to restore from.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/ApplicationJMenuBar.java,v
+Working file: Client/ApplicationJMenuBar.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.14
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+keyword substitution: kv
+total revisions: 14;	selected revisions: 4
+description:
+----------------------------
+revision 1.14
+date: 2003/08/13 02:01:50;  author: yaztromo;  state: Exp;  lines: +14 -6
+Added support to disable the help widgets if JavaHelp isn't present.
+----------------------------
+revision 1.13
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;  lines: +9 -3
+Initial implementation of the JavaHelp subsystem.
+----------------------------
+revision 1.12
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+----------------------------
+revision 1.11
+date: 2003/07/09 09:09:39;  author: yaztromo;  state: Exp;  lines: +5 -4
+Added the ability to select a backup set to restore from.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Client.java,v
+Working file: Client/Client.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.9
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+keyword substitution: kv
+total revisions: 9;	selected revisions: 2
+description:
+----------------------------
+revision 1.9
+date: 2003/07/15 21:14:29;  author: yaztromo;  state: Exp;  lines: +4 -4
+User-friendliness updates and modifications:
+  - Hid more console debug messages
+  - Modified the code so that the main frame displays along with the
+    settings dialog if there are no existing settings
+----------------------------
+revision 1.8
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/ConnectionPanel.java,v
+Working file: Client/ConnectionPanel.java
+head: 1.15
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.13
+	JSYNCMAN_CAS_3-0_alpha01: 1.11
+keyword substitution: kv
+total revisions: 15;	selected revisions: 2
+description:
+----------------------------
+revision 1.15
+date: 2003/07/15 21:14:29;  author: yaztromo;  state: Exp;  lines: +4 -4
+User-friendliness updates and modifications:
+  - Hid more console debug messages
+  - Modified the code so that the main frame displays along with the
+    settings dialog if there are no existing settings
+----------------------------
+revision 1.14
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/JConduitInstallDialog.java,v
+Working file: Client/JConduitInstallDialog.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.9
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/07/15 21:14:29;  author: yaztromo;  state: Exp;  lines: +6 -6
+User-friendliness updates and modifications:
+  - Hid more console debug messages
+  - Modified the code so that the main frame displays along with the
+    settings dialog if there are no existing settings
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/JsmHelpSingleton.java,v
+Working file: Client/JsmHelpSingleton.java
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyMain.java,v
+Working file: Client/LegacyMain.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LogJFrame.java,v
+Working file: Client/LogJFrame.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.9
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+keyword substitution: kv
+total revisions: 11;	selected revisions: 2
+description:
+----------------------------
+revision 1.11
+date: 2003/08/03 18:20:31;  author: yaztromo;  state: Exp;  lines: +12 -6
+Modified the Log frame to auto-scroll as new data is posted.
+----------------------------
+revision 1.10
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LogStream.java,v
+Working file: Client/LogStream.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LogStreamInterface.java,v
+Working file: Client/LogStreamInterface.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/PluginSettings.java,v
+Working file: Client/PluginSettings.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.9
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/RegistrationData.java,v
+Working file: Client/RegistrationData.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/SettingsDialog.java,v
+Working file: Client/SettingsDialog.java
+head: 1.15
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.12
+	JSYNCMAN_CAS_3-0_alpha01: 1.10
+keyword substitution: kv
+total revisions: 15;	selected revisions: 3
+description:
+----------------------------
+revision 1.15
+date: 2003/08/13 02:01:50;  author: yaztromo;  state: Exp;  lines: +21 -7
+Added support to disable the help widgets if JavaHelp isn't present.
+----------------------------
+revision 1.14
+date: 2003/08/12 23:24:54;  author: yaztromo;  state: Exp;  lines: +30 -4
+More JavaHelp integration.
+----------------------------
+revision 1.13
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/TransportChangedListener.java,v
+Working file: Client/TransportChangedListener.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.2
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/UserPreferences.java,v
+Working file: Client/UserPreferences.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 5;	selected revisions: 1
+description:
+----------------------------
+revision 1.5
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/UserPreferencesPanel.java,v
+Working file: Client/UserPreferencesPanel.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.8
+keyword substitution: kv
+total revisions: 11;	selected revisions: 1
+description:
+----------------------------
+revision 1.11
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/jConduitsPanel.java,v
+Working file: Client/jConduitsPanel.java
+head: 1.19
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.19
+	JSYNCMAN_CAS_3-0_alpha_02: 1.17
+	JSYNCMAN_CAS_3-0_alpha01: 1.11
+keyword substitution: kv
+total revisions: 19;	selected revisions: 2
+description:
+----------------------------
+revision 1.19
+date: 2003/08/01 04:06:43;  author: yaztromo;  state: Exp;  lines: +6 -3
+Fixed some of the layout issues with the settings dialogs.
+----------------------------
+revision 1.18
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Attic/out,v
+Working file: Client/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/DetailedErrorMessageDialog.java,v
+Working file: Client/GUIParts/DetailedErrorMessageDialog.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/07/15 17:19:22;  author: yaztromo;  state: Exp;  lines: +4 -4
+Removed Ian Dallas's e-mail address at his request.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Attic/ImagePanel.java,v
+Working file: Client/GUIParts/ImagePanel.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.2
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/ImageSetPanel.java,v
+Working file: Client/GUIParts/ImageSetPanel.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/RestoreDialog.java,v
+Working file: Client/GUIParts/RestoreDialog.java
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/07/09 09:09:39;  author: yaztromo;  state: Exp;
+Added the ability to select a backup set to restore from.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Attic/StatusDialog.form,v
+Working file: Client/GUIParts/StatusDialog.form
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/StatusDialog.java,v
+Working file: Client/GUIParts/StatusDialog.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Attic/out,v
+Working file: Client/GUIParts/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/done-dim.gif,v
+Working file: Client/GUIParts/Resources/Images/done-dim.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/done.gif,v
+Working file: Client/GUIParts/Resources/Images/done.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/start-dim.gif,v
+Working file: Client/GUIParts/Resources/Images/start-dim.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/start.gif,v
+Working file: Client/GUIParts/Resources/Images/start.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/sync-dim.gif,v
+Working file: Client/GUIParts/Resources/Images/sync-dim.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Images/sync.gif,v
+Working file: Client/GUIParts/Resources/Images/sync.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources.properties,v
+Working file: Client/GUIParts/Resources/Text/StatusDialogResources.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/AddConduitDialog.java,v
+Working file: Client/LegacyClient/AddConduitDialog.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/ComSelectDialog.java,v
+Working file: Client/LegacyClient/ComSelectDialog.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/DBSetSelectDialog.java,v
+Working file: Client/LegacyClient/DBSetSelectDialog.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/DatabaseViewer.java,v
+Working file: Client/LegacyClient/DatabaseViewer.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/DeleterConfirmDialog.java,v
+Working file: Client/LegacyClient/DeleterConfirmDialog.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 8;	selected revisions: 1
+description:
+----------------------------
+revision 1.7
+date: 2003/07/18 04:34:45;  author: yaztromo;  state: dead;  lines: +3 -3
+Moved the Deleter GUI components from LegacyClient to the Deleter jConduit package.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/DeleterFrame.java,v
+Working file: Client/LegacyClient/DeleterFrame.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/07/18 04:39:07;  author: yaztromo;  state: dead;  lines: +3 -3
+Removed the unused DeleterFrame class.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/DeleterSelectionFrame.java,v
+Working file: Client/LegacyClient/DeleterSelectionFrame.java
+head: 1.9
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 10;	selected revisions: 1
+description:
+----------------------------
+revision 1.9
+date: 2003/07/18 04:34:45;  author: yaztromo;  state: dead;  lines: +3 -3
+Moved the Deleter GUI components from LegacyClient to the Deleter jConduit package.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/GetURLDialog.java,v
+Working file: Client/LegacyClient/GetURLDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/ImageCanvas.java,v
+Working file: Client/LegacyClient/ImageCanvas.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/JSyncManagerFrame.java,v
+Working file: Client/LegacyClient/JSyncManagerFrame.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/LogFrame.java,v
+Working file: Client/LegacyClient/LogFrame.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/MessageDialog.java,v
+Working file: Client/LegacyClient/MessageDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/NoPortHandlerAvailableException.java,v
+Working file: Client/LegacyClient/NoPortHandlerAvailableException.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/RemoveConduitDialog.java,v
+Working file: Client/LegacyClient/RemoveConduitDialog.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/RestoreDBVerifyDlg.java,v
+Working file: Client/LegacyClient/RestoreDBVerifyDlg.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SecurityDialog.java,v
+Working file: Client/LegacyClient/SecurityDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SyncFrame.java,v
+Working file: Client/LegacyClient/SyncFrame.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SyncPanel.java,v
+Working file: Client/LegacyClient/SyncPanel.java
+head: 1.6
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.6
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/SyncWindow.java,v
+Working file: Client/LegacyClient/SyncWindow.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/UserNameEntryDialog.java,v
+Working file: Client/LegacyClient/UserNameEntryDialog.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Attic/out,v
+Working file: Client/LegacyClient/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/done-dim.gif,v
+Working file: Client/LegacyClient/Resources/Images/done-dim.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/done.gif,v
+Working file: Client/LegacyClient/Resources/Images/done.gif
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/icon1.gif,v
+Working file: Client/LegacyClient/Resources/Images/icon1.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/start-dim.gif,v
+Working file: Client/LegacyClient/Resources/Images/start-dim.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/start.gif,v
+Working file: Client/LegacyClient/Resources/Images/start.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/sync-dim.gif,v
+Working file: Client/LegacyClient/Resources/Images/sync-dim.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Images/sync.gif,v
+Working file: Client/LegacyClient/Resources/Images/sync.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/LegacyClient/Resources/Text/JSyncManLegacyClientResources.properties,v
+Working file: Client/LegacyClient/Resources/Text/JSyncManLegacyClientResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/background.png,v
+Working file: Client/Resources/Images/background.png
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon16.gif,v
+Working file: Client/Resources/Images/icon16.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon20.gif,v
+Working file: Client/Resources/Images/icon20.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon32.gif,v
+Working file: Client/Resources/Images/icon32.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/icon40.gif,v
+Working file: Client/Resources/Images/icon40.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/logo_large.gif,v
+Working file: Client/Resources/Images/logo_large.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/logo_small.png,v
+Working file: Client/Resources/Images/logo_small.png
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Images/osi-certified-60x50.gif,v
+Working file: Client/Resources/Images/osi-certified-60x50.gif
+head: 1.1
+branch: 1.1.1
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1.1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1.1.1
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: b
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Client/Resources/Text/JSyncManClientResources.properties,v
+Working file: Client/Resources/Text/JSyncManClientResources.properties
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 12;	selected revisions: 2
+description:
+----------------------------
+revision 1.11
+date: 2003/07/17 02:22:50;  author: yaztromo;  state: Exp;  lines: +6 -3
+All sorts of bug fixes and additions:
+
+  - Added the dialog to query the user name if one isn't present
+  - Changed CMP_DLP to throw DLPError instead of NotConnectedException if a null packet is received
+  - Fixed a resources bug in the DebugTransport
+  - Fixed logic problems with changing the user name
+  - A bunch of other stuff.
+----------------------------
+revision 1.10
+date: 2003/07/09 09:09:39;  author: yaztromo;  state: Exp;  lines: +10 -4
+Added the ability to select a backup set to restore from.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/DefaultConduit.java,v
+Working file: Conduit/DefaultConduit.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.6
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 9;	selected revisions: 1
+description:
+----------------------------
+revision 1.8
+date: 2003/08/09 18:36:13;  author: yaztromo;  state: Exp;  lines: +70 -18
+Replaced the AWT-based DefaultConduit restore dialog with a Swing-based version.
+Also ensured the Default jConduit is properly internationalized, and fixed a
+minor issue with the Deleter jConduit where it wouldn't reset the state of its
+checkbox at the end of sync.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Attic/out,v
+Working file: Conduit/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Alerter/Alerter.java,v
+Working file: Conduit/Alerter/Alerter.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 5;	selected revisions: 1
+description:
+----------------------------
+revision 1.5
+date: 2003/07/15 21:35:34;  author: yaztromo;  state: Exp;  lines: +4 -2
+Added fixed serialization values to the jConduit classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/Deleter.java,v
+Working file: Conduit/Deleter/Deleter.java
+head: 1.8
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.8
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 8;	selected revisions: 4
+description:
+----------------------------
+revision 1.8
+date: 2003/08/09 18:36:13;  author: yaztromo;  state: Exp;  lines: +4 -3
+Replaced the AWT-based DefaultConduit restore dialog with a Swing-based version.
+Also ensured the Default jConduit is properly internationalized, and fixed a
+minor issue with the Deleter jConduit where it wouldn't reset the state of its
+checkbox at the end of sync.
+----------------------------
+revision 1.7
+date: 2003/07/18 04:34:45;  author: yaztromo;  state: Exp;  lines: +3 -4
+Moved the Deleter GUI components from LegacyClient to the Deleter jConduit package.
+----------------------------
+revision 1.6
+date: 2003/07/17 02:22:50;  author: yaztromo;  state: Exp;  lines: +3 -4
+All sorts of bug fixes and additions:
+
+  - Added the dialog to query the user name if one isn't present
+  - Changed CMP_DLP to throw DLPError instead of NotConnectedException if a null packet is received
+  - Fixed a resources bug in the DebugTransport
+  - Fixed logic problems with changing the user name
+  - A bunch of other stuff.
+----------------------------
+revision 1.5
+date: 2003/07/15 21:35:34;  author: yaztromo;  state: Exp;  lines: +7 -7
+Added fixed serialization values to the jConduit classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/DeleterConfirmDialog.java,v
+Working file: Conduit/Deleter/DeleterConfirmDialog.java
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/07/18 04:34:45;  author: yaztromo;  state: Exp;
+Moved the Deleter GUI components from LegacyClient to the Deleter jConduit package.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/DeleterSelectionFrame.java,v
+Working file: Conduit/Deleter/DeleterSelectionFrame.java
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 2;	selected revisions: 2
+description:
+----------------------------
+revision 1.2
+date: 2003/07/18 04:39:07;  author: yaztromo;  state: Exp;  lines: +5 -5
+Removed the unused DeleterFrame class.
+----------------------------
+revision 1.1
+date: 2003/07/18 04:34:45;  author: yaztromo;  state: Exp;
+Moved the Deleter GUI components from LegacyClient to the Deleter jConduit package.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/Attic/JConduit.java,v
+Working file: Conduit/Deleter/JConduit.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Deleter/Attic/out,v
+Working file: Conduit/Deleter/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/Attic/ConnectionsPanel.form,v
+Working file: Conduit/Email/ConnectionsPanel.form
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/ConnectionsPanel.java,v
+Working file: Conduit/Email/ConnectionsPanel.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 11;	selected revisions: 1
+description:
+----------------------------
+revision 1.11
+date: 2003/07/15 21:14:29;  author: yaztromo;  state: Exp;  lines: +2 -2
+User-friendliness updates and modifications:
+  - Hid more console debug messages
+  - Modified the code so that the main frame displays along with the
+    settings dialog if there are no existing settings
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/Email.java,v
+Working file: Conduit/Email/Email.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.14
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.7
+keyword substitution: kv
+total revisions: 14;	selected revisions: 3
+description:
+----------------------------
+revision 1.14
+date: 2003/08/04 00:33:12;  author: dingodave;  state: Exp;  lines: +54 -57
+Fixed ConduitHandler missing problem.
+----------------------------
+revision 1.13
+date: 2003/08/04 00:13:49;  author: dingodave;  state: Exp;  lines: +9 -7
+Fixed Email_Base constructor to include ConduitHandler as needed by logging output
+----------------------------
+revision 1.12
+date: 2003/07/15 21:35:34;  author: yaztromo;  state: Exp;  lines: +4 -2
+Added fixed serialization values to the jConduit classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/Email_Base.java,v
+Working file: Conduit/Email/Email_Base.java
+head: 1.14
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.14
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.9
+keyword substitution: kv
+total revisions: 14;	selected revisions: 3
+description:
+----------------------------
+revision 1.14
+date: 2003/08/04 00:37:42;  author: dingodave;  state: Exp;  lines: +23 -3
+Fixed a problem I caused in the last version... ARGHHHH
+----------------------------
+revision 1.13
+date: 2003/08/04 00:33:12;  author: dingodave;  state: Exp;  lines: +28 -12
+Fixed ConduitHandler missing problem.
+----------------------------
+revision 1.12
+date: 2003/08/04 00:13:49;  author: dingodave;  state: Exp;  lines: +11 -10
+Fixed Email_Base constructor to include ConduitHandler as needed by logging output
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/PopMail.java,v
+Working file: Conduit/Email/PopMail.java
+head: 1.11
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.11
+	JSYNCMAN_CAS_3-0_alpha_02: 1.11
+	JSYNCMAN_CAS_3-0_alpha01: 1.8
+keyword substitution: kv
+total revisions: 11;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/SmtpAuthenticator.java,v
+Working file: Conduit/Email/SmtpAuthenticator.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Email/SmtpMail.java,v
+Working file: Conduit/Email/SmtpMail.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.7
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 7;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Installer/Installer.java,v
+Working file: Conduit/Installer/Installer.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.10
+	JSYNCMAN_CAS_3-0_alpha_02: 1.8
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 10;	selected revisions: 2
+description:
+----------------------------
+revision 1.10
+date: 2003/07/31 05:45:06;  author: yaztromo;  state: Exp;  lines: +6 -5
+Made the Installer jConduit's file selection dialog multi-select enabled.
+----------------------------
+revision 1.9
+date: 2003/07/15 21:35:34;  author: yaztromo;  state: Exp;  lines: +5 -3
+Added fixed serialization values to the jConduit classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Installer/Attic/JConduit.java,v
+Working file: Conduit/Installer/JConduit.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Installer/Attic/out,v
+Working file: Conduit/Installer/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/NotepadViewer/ImagePanel.java,v
+Working file: Conduit/NotepadViewer/ImagePanel.java
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/NotepadViewer/NotepadViewer.java,v
+Working file: Conduit/NotepadViewer/NotepadViewer.java
+head: 1.7
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.7
+	JSYNCMAN_CAS_3-0_alpha_02: 1.6
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 7;	selected revisions: 1
+description:
+----------------------------
+revision 1.7
+date: 2003/07/15 21:35:34;  author: yaztromo;  state: Exp;  lines: +4 -2
+Added fixed serialization values to the jConduit classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/NotepadViewer/NotepadViewerJPanel.java,v
+Working file: Conduit/NotepadViewer/NotepadViewerJPanel.java
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.2
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/AlerterConduitResources.properties,v
+Working file: Conduit/Resources/Text/AlerterConduitResources.properties
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/DefaultConduitResources.properties,v
+Working file: Conduit/Resources/Text/DefaultConduitResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 5;	selected revisions: 1
+description:
+----------------------------
+revision 1.4
+date: 2003/08/09 18:36:13;  author: yaztromo;  state: Exp;  lines: +10 -3
+Replaced the AWT-based DefaultConduit restore dialog with a Swing-based version.
+Also ensured the Default jConduit is properly internationalized, and fixed a
+minor issue with the Deleter jConduit where it wouldn't reset the state of its
+checkbox at the end of sync.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/DeleterConduitResources.properties,v
+Working file: Conduit/Resources/Text/DeleterConduitResources.properties
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/EmailConduitResources.properties,v
+Working file: Conduit/Resources/Text/EmailConduitResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/InstallerConduitResources.properties,v
+Working file: Conduit/Resources/Text/InstallerConduitResources.properties
+head: 1.3
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.3
+	JSYNCMAN_CAS_3-0_alpha_02: 1.3
+	JSYNCMAN_CAS_3-0_alpha01: 1.3
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/NotepadViewerConduitResources.properties,v
+Working file: Conduit/Resources/Text/NotepadViewerConduitResources.properties
+head: 1.4
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.4
+	JSYNCMAN_CAS_3-0_alpha_02: 1.4
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+keyword substitution: kv
+total revisions: 4;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/Resources/Text/TextDumpConduitResources.properties,v
+Working file: Conduit/Resources/Text/TextDumpConduitResources.properties
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.5
+	JSYNCMAN_CAS_3-0_alpha_02: 1.5
+	JSYNCMAN_CAS_3-0_alpha01: 1.5
+keyword substitution: kv
+total revisions: 5;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/TextDump/Attic/JConduit.java,v
+Working file: Conduit/TextDump/JConduit.java
+head: 1.13
+branch:
+locks: strict
+access list:
+symbolic names:
+keyword substitution: kv
+total revisions: 13;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Conduit/TextDump/TextDump.java,v
+Working file: Conduit/TextDump/TextDump.java
+head: 1.15
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.15
+	JSYNCMAN_CAS_3-0_alpha_02: 1.14
+	JSYNCMAN_CAS_3-0_alpha01: 1.11
+keyword substitution: kv
+total revisions: 15;	selected revisions: 1
+description:
+----------------------------
+revision 1.15
+date: 2003/07/15 21:35:34;  author: yaztromo;  state: Exp;  lines: +5 -3
+Added fixed serialization values to the jConduit classes.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/conditions.html,v
+Working file: Help/conditions.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/credits.html,v
+Working file: Help/credits.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_backup.html,v
+Working file: Help/howto_backup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_export.html,v
+Working file: Help/howto_export.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_restore.html,v
+Working file: Help/howto_restore.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/howto_toc.XML,v
+Working file: Help/howto_toc.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/infrared_setup.html,v
+Working file: Help/infrared_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/installer_use.html,v
+Working file: Help/installer_use.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_configure.html,v
+Working file: Help/jconduit_configure.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_create.html,v
+Working file: Help/jconduit_create.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_install.html,v
+Working file: Help/jconduit_install.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_remove.html,v
+Working file: Help/jconduit_remove.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jconduit_toc.XML,v
+Working file: Help/jconduit_toc.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsm_welcome.html,v
+Working file: Help/jsm_welcome.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsyncman.hs,v
+Working file: Help/jsyncman.hs
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 2;	selected revisions: 2
+description:
+----------------------------
+revision 1.2
+date: 2003/08/12 23:24:54;  author: yaztromo;  state: Exp;  lines: +7 -0
+More JavaHelp integration.
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsyncman_index.XML,v
+Working file: Help/jsyncman_index.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/jsyncman_map.XML,v
+Working file: Help/jsyncman_map.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/licensing_toc.XML,v
+Working file: Help/licensing_toc.XML
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/logo_large.gif,v
+Working file: Help/logo_large.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/open_source.html,v
+Working file: Help/open_source.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/osi-certified-60x50.gif,v
+Working file: Help/osi-certified-60x50.gif
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: b
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/preferences_toc.XML,v
+Working file: Help/preferences_toc.XML
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 2;	selected revisions: 2
+description:
+----------------------------
+revision 1.2
+date: 2003/08/12 23:24:54;  author: yaztromo;  state: Exp;  lines: +1 -4
+More JavaHelp integration.
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/serial_dock_setup.html,v
+Working file: Help/serial_dock_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/serial_modem_setup.html,v
+Working file: Help/serial_modem_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/time_sync_setup.html,v
+Working file: Help/time_sync_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/transport_toc.XML,v
+Working file: Help/transport_toc.XML
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+keyword substitution: kv
+total revisions: 2;	selected revisions: 2
+description:
+----------------------------
+revision 1.2
+date: 2003/08/12 23:24:54;  author: yaztromo;  state: Exp;  lines: +4 -1
+More JavaHelp integration.
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/usb_dock_setup.html,v
+Working file: Help/usb_dock_setup.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/view_sync_log.html,v
+Working file: Help/view_sync_log.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Help/warranty.html,v
+Working file: Help/warranty.html
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/12 22:28:27;  author: yaztromo;  state: Exp;
+Initial implementation of the JavaHelp subsystem.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Attic/NetSyncServer.java,v
+Working file: Server/NetSyncServer.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Attic/RemoteManagementListener.java,v
+Working file: Server/RemoteManagementListener.java
+head: 1.5
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_alpha01: 1.4
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 6;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Server.java,v
+Working file: Server/Server.java
+head: 1.10
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.10
+	JSYNCMAN_CAS_3-0_alpha_02: 1.10
+	JSYNCMAN_CAS_3-0_alpha01: 1.8
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 11;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Server/Attic/out,v
+Working file: Server/out
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSM_2_9: 1.1.1.1
+	PACKAGE_REORG: 1.1.1
+keyword substitution: kv
+total revisions: 3;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/ConduitInstallerTool.java,v
+Working file: Tools/ConduitInstallerTool.java
+head: 1.2
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.2
+	JSYNCMAN_CAS_3-0_alpha_02: 1.2
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 2;	selected revisions: 0
+description:
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/TestIfClassExists.java,v
+Working file: Tools/TestIfClassExists.java
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 1
+description:
+----------------------------
+revision 1.1
+date: 2003/08/13 06:20:47;  author: yaztromo;  state: Exp;
+Added a helper app to test to see if a specified class is available on the system.
+=============================================================================
+
+RCS file: /cvsroot/jsyncmanager/source/org/jSyncManager/Tools/Resources/Text/ConduitInstallerToolResources.properties,v
+Working file: Tools/Resources/Text/ConduitInstallerToolResources.properties
+head: 1.1
+branch:
+locks: strict
+access list:
+symbolic names:
+	JSYNCMAN_CAS_3-0_beta_01: 1.1
+	JSYNCMAN_CAS_3-0_alpha_02: 1.1
+	JSYNCMAN_CAS_3-0_alpha01: 1.1
+keyword substitution: kv
+total revisions: 1;	selected revisions: 0
+description:
+=============================================================================
