@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP_Packet.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: PADP_Packet.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Protocol;
@@ -28,11 +28,13 @@ package org.jSyncManager.Protocol;
 import org.jSyncManager.Tools.UnsignedByte;
 import java.io.Serializable;
 
+// ==========================================================================
+
 /** PADP_Packet class.
   * This class provides the class representation of a PADP packet.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PADP_Packet implements Serializable {
@@ -52,24 +54,33 @@ public class PADP_Packet implements Serializable {
 	public byte sourceSocket;
 	public byte transactionID;
 	public boolean sent;
+
+// ==========================================================================
+
 PADP_Packet() {
 	flags = 0;
 	sent = false;
-}
-PADP_Packet(byte byte0, byte byte1, byte abyte0[], byte byte2, byte byte3, byte byte4) {
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+PADP_Packet(byte type, byte flags, byte data[], byte destSocket, byte srcSocket, byte transID) {
 	flags = 0;
 	sent = false;
-	packetType = byte0;
-	flags = byte1;
-	data = abyte0;
+	packetType = type;
+	this.flags = flags;
+	this.data = data;
 
-	if(abyte0 != null) packetSize = (char)abyte0.length;
+	if(data != null) packetSize = (char)data.length;
 	else packetSize = 0;
 	
-	destinationSocket = byte2;
-	sourceSocket = byte3;
-	transactionID = byte4;
-}
+	destinationSocket = destSocket;
+	sourceSocket = srcSocket;
+	transactionID = transID;
+} // end-constructor
+
+// ==========================================================================
+
 static PADP_Packet bytes2Packet(byte pkt[]) {
 	PADP_Packet padp_packet = new PADP_Packet();
 	int i = 0;
@@ -83,7 +94,10 @@ static PADP_Packet bytes2Packet(byte pkt[]) {
 
 	padp_packet.data = data;
 	return padp_packet;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 byte[] packet2Bytes() {
 	byte pktdata[];
 
@@ -100,13 +114,8 @@ byte[] packet2Bytes() {
 		System.arraycopy(data, 0, pktdata, 4, data.length);
 	}
 	return pktdata;
-}
-/**
- * Insert the method's description here.
- * Creation date: (00-09-20 21:01:13)
- * @return java.lang.String
- */
-public String toString() {
-	return null;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
