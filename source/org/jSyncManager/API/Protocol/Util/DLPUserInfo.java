@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,72 +34,110 @@ import java.security.*;
 
 // ==========================================================================
 
-/** DLPUserInfo class.
-  * This class holds the user information.
+/** The DLP User Information class.
+  * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
-
 public class DLPUserInfo implements Serializable {
+   /** The user ID for the handheld user.                                     */
 	private int userID;
-	private int viewerID;
-	private int lastSyncHostID;
-	private Calendar lastGoodSync;
-	private Calendar lastSync;
-	private String userName;
-	private byte[] password;
-	private boolean uidChanged;
-	private boolean vidChanged;
-	private boolean lastPCIDChanged;
-	private boolean uNameChanged;
-	private boolean lastSyncDateChanged;
 
+   /** The viewer ID for the handheld.                                        */
+	private int viewerID;
+
+   /** The last HotSync host ID for the handheld.                             */
+	private int lastSyncHostID;
+
+   /** The date/time of the last good (completed) synchronization operation.  */
+	private Calendar lastGoodSync;
+
+   /** The date/time of the last synchronization attempt.                     */
+	private Calendar lastSync;
+
+   /** The name of the handheld user.                                         */
+	private String userName;
+
+   /** The encrypted password for the handheld user.                          */
+	private byte[] password;
+
+   /** A flag denoting wether or not the user ID has been changed.
+     * This is set to <b>true</b> if the user ID has been changed, <b>false</b> otherwise.
+     */
+	private boolean uidChanged = false;
+
+   /** A flag denoting wether or not the viewer ID has been changed.
+     * This is set to <b>true</b> if the viewer ID has been changed, <b>false</b> otherwise.
+     */
+	private boolean vidChanged = false;
+
+   /** A flag denoting wether or not the last PC sync ID has been changed.
+     * This is set to <b>true</b> if the last PC sync ID has been changed, <b>false</b> otherwise.
+     */
+	private boolean lastPCIDChanged = false;
+
+   /** A flag denoting wether or not the user name has been changed.
+     * This is set to <b>true</b> if the user name has been changed, <b>false</b> otherwise.
+     */
+	private boolean uNameChanged = false;
+
+   /** A flag denoting wether or not the last sync date has been changed.
+     * This is set to <b>true</b> if the last sync date has been changed, <b>false</b> otherwise.
+     */
+	private boolean lastSyncDateChanged = false;
+
+   /** A flag denoting that the user ID has changed.                             */
 	private static final byte CHANGE_USER_ID = -128;
+
+   /** A flag denoting that the sync PC ID has changed.                          */
 	private static final byte CHANGE_PC_ID = 64;
+
+   /** A flag denoting that the sync date/time has changed.                      */
 	private static final byte CHANGE_SYNC_DATE = 32;
+
+   /** A flag denoting that the user name has changed.                           */
 	private static final byte CHANGE_USERNAME = 16;
+
+   /** A flag denoting that the viewer ID has changed.                           */
 	private static final byte CHANGE_VIEWER_ID = 8;
 
 // ==========================================================================
 
+/** Construct a new DLP User Info object using default/null settings.
+  */
 private DLPUserInfo() {
-	uidChanged = false;
-	vidChanged = false;
-	lastPCIDChanged = false;
-	uNameChanged = false;
-	lastSyncDateChanged = false;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-public DLPUserInfo(int i, int j, int k, String s) {
-	uidChanged = false;
-	vidChanged = false;
-	lastPCIDChanged = false;
-	uNameChanged = false;
-	lastSyncDateChanged = false;
-	setUserID(i);
-	setViewerID(j);
-	setLastHostID(k);
+/** Construct a new DLP User Info object using the specified information.
+  * @param uid the user ID.
+  * @param vid the viewer ID.
+  * @param hostID the host PC ID.
+  * @param userName the user name to create.
+  */
+public DLPUserInfo(int uid, int vid, int hostID, String userName) {
+	setUserID(uid);
+	setViewerID(vid);
+	setLastHostID(hostID);
 
 	try {
-		setUserName(s);
+		setUserName(userName);
 	} catch(Exception ex) {
 		try {
-			setUserName(s.substring(0, 40));
+			setUserName(userName.substring(0, 40));
 		} catch(Exception ex2) {}
 	}
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
+/** Create a new DLP User Info object based on the data queried from the handheld.
+  * @param userBlock the user info byte array to parse.
+  * @exception DLPFunctionCallException thrown if any parsing errors occur.
+  */
 public DLPUserInfo(byte userBlock[]) throws DLPFunctionCallException {
-	uidChanged = false;
-	vidChanged = false;
-	lastPCIDChanged = false;
-	uNameChanged = false;
-	lastSyncDateChanged = false;
 	int i = 0;
 	boolean flag = false;
 	boolean flag1 = false;
@@ -111,13 +149,11 @@ public DLPUserInfo(byte userBlock[]) throws DLPFunctionCallException {
 		lastSyncHostID = UnsignedByte.unsignedBytes2Int(userBlock[i++], userBlock[i++], userBlock[i++], userBlock[i++]);
 		byte temp[] = new byte[8];
 		int j1 = 12;
-		//for(int j = 0; j < 8; j++) temp[j] = userBlock[j1++];
 		System.arraycopy(userBlock, j1, temp, 0, 8);
 		j1+=8;
 
 		lastGoodSync = new DLP_Date(temp).convertToCalendar();
 		temp = new byte[8];
-		//for(int k = 0; k < 8; k++) temp[k] = userBlock[j1++];
 		System.arraycopy(userBlock, j1, temp, 0, 8);
 		j1+=8;
 
@@ -147,48 +183,72 @@ public DLPUserInfo(byte userBlock[]) throws DLPFunctionCallException {
 
 // ==========================================================================
 
+/** Retreives the encrypted password for this user.
+  * @return the encrypted password for this user, as a byte array.
+  */
 public byte[] getEncryptedPassword() {
 	return password;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the last sync host ID.
+  * @return the last sync host ID.
+  */
 public int getLastHostID() {
 	return lastSyncHostID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the last successful sync date.
+  * @return the last successful sync date.
+  */
 public Calendar getLastSuccessfulSyncDate() {
 	return lastGoodSync;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the last sync date.
+  * @return the last sync date.
+  */
 public Calendar getLastSyncDate() {
 	return lastSync;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the user ID for this user object.
+  * @return the user ID for this user object.
+  */
 public int getUserID() {
 	return userID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the user name for this user object.
+  * @return the user name for this user object.
+  */
 public String getUserName() {
 	return userName;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the viewer ID for this user object.
+  * @return the viewer ID for this user object.
+  */
 public int getViewerID() {
 	return viewerID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Convert this object to a byte array suitable for writing to the handheld.
+  * @return a byte array representing the data in this object.
+  */
 public byte[] object2Bytes() {
 	byte data[] = new byte[22 + userName.length() + 1];
 	int i = 0;
@@ -215,7 +275,6 @@ public byte[] object2Bytes() {
 	i++;
 	data[i++] = (byte)(userName.length() + 1);
 	byte temp[] = userName.getBytes();
-	//for(int k = 0; k < temp.length; k++) data[i++] = temp[k];
 	System.arraycopy(temp, 0, data, i, temp.length);
 	i+=temp.length;
 
@@ -225,6 +284,9 @@ public byte[] object2Bytes() {
 
 // --------------------------------------------------------------------------
 
+/** Set the last sync host ID.
+  * @param i the last sync host ID.
+  */
 public void setLastHostID(int i) {
 	lastSyncHostID = i;
 	lastPCIDChanged = true;
@@ -232,13 +294,19 @@ public void setLastHostID(int i) {
 
 // --------------------------------------------------------------------------
 
-public void setLastSyncDate(Calendar calendar) {
-	lastSync = calendar;
+/** Set the last sync date.
+  * @param date the last sync date.
+  */
+public void setLastSyncDate(Calendar date) {
+	lastSync = date;
 	lastSyncDateChanged = true;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the user ID.
+  * @param i the user ID.
+  */
 public void setUserID(int i) {
 	userID = i;
 	uidChanged = true;
@@ -246,6 +314,10 @@ public void setUserID(int i) {
 
 // --------------------------------------------------------------------------
 
+/** Set the user name.
+  * @param s the user name to set.
+  * @exception DLPFunctionCallException thrown if the user name is too long.
+  */
 public void setUserName(String s) throws DLPFunctionCallException {
 	if(s.length() > 41) {
 		throw new DLPFunctionCallException("User Name is too long (" + s.length() + " > 41)", DLPFunctionCallException.NO_DLP_ERROR);
@@ -258,6 +330,9 @@ public void setUserName(String s) throws DLPFunctionCallException {
 
 // --------------------------------------------------------------------------
 
+/** Set the viewer ID.
+  * @param i the viewer ID.
+  */
 public void setViewerID(int i) {
 	viewerID = i;
 	vidChanged = true;
@@ -265,6 +340,9 @@ public void setViewerID(int i) {
 
 // --------------------------------------------------------------------------
 
+/** Create a human-readable String representation of this object.
+  * @return a human-readable String representation of this object.
+  */
 public String toString() {
 	String s;
 
@@ -332,3 +410,4 @@ public boolean verifyPassword(String passwd) throws EncryptionNotSupportedExcept
 // ==========================================================================
 
 } // end-class
+
