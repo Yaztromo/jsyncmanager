@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 3.2 2003/11/20 18:58:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 /** AddAppBlock record abstraction/parser class.
   * This class reprenests a Palm Address Application database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:58:21 $.
+  * @version $Revision: 3.2 $
   */
 
 public class AddressAppBlock extends AbstractAppBlock {
@@ -166,7 +166,7 @@ public class AddressAppBlock extends AbstractAppBlock {
    public static final int NUM_FIELD_LABELS= 22;
 
    private int modifiedFieldLabelBitmap = 0;
-   private java.lang.String[] fieldLabels = new String[NUM_FIELD_LABELS];
+   private java.lang.String[] fieldLabels;
    private byte countryCode = 0;
    private boolean viewByCompany = false;
 
@@ -178,6 +178,7 @@ public class AddressAppBlock extends AbstractAppBlock {
 
 public AddressAppBlock() {
    super();
+   fieldLabels = new String[NUM_FIELD_LABELS];
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -335,7 +336,7 @@ public boolean isFieldModified(int category) {
 
 /** Parse the byte array data block to the AddressAppBlock data fields. 
  */
-protected void parseFields()    {
+protected void parseFields() {
    // Convert from a byte array to an AddressAppBlock object.
    char renamedCatsBitmap;
    String[] catNames=new String[CategoryInfo.MAX_CATEGORIES];
@@ -376,6 +377,7 @@ protected void parseFields()    {
    // Next, parse the modified fields bitmap
    modifiedFieldLabelBitmap=UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]);
 
+   if (fieldLabels==null) fieldLabels = new String[NUM_FIELD_LABELS];
    // Next, grab the field labels
    for (int j=0;j<NUM_FIELD_LABELS;j++) {
       byte[] tempName=new byte[CategoryInfo.MAX_NAME_LENGTH];
