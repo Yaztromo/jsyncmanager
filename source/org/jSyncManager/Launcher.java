@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: Launcher.java,v 1.1 2003/02/21 06:34:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -43,8 +43,8 @@ import java.util.ResourceBundle;
   * <DT>Lists the possible targets.</DT>
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.1 $
   */
 
 public class Launcher {
@@ -68,11 +68,13 @@ public static final void main(String args[]) {
       if (args[0].equals("--legacy-gui")) {
          // Launch the legacy GUI
          org.jSyncManager.Client.LegacyMain.main(getParams(args));
+         return;
       } /* endif */
 
       if (args[0].equals("--server")) {
          // Launch the multiport server
          org.jSyncManager.Server.Server.main(getParams(args));
+         return;
       } /* endif */
 
       if (args[0].equals("--help")) {

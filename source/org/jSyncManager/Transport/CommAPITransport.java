@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.10 2003/01/21 05:11:52 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.11 2003/02/13 07:30:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/21 05:11:52 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:30:24 $.
+  * @version $Revision: 1.11 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -377,7 +377,7 @@ public void initialize(Properties properties, int id) throws TransportException 
    int i=0;
 
    // First, get the port name.
-   String portName=properties.getProperty("jsyncman.server.port."+id);
+   portName=properties.getProperty("jsyncman.server.port."+id);
 
    try {
       serialSpeed = Integer.parseInt(properties.getProperty("jsyncman.server.speed."+id));

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
+// $Id: Server.java,v 1.4 2003/02/13 07:29:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -35,17 +35,17 @@ import org.jSyncManager.Transport.*;
 import java.util.*;
 import java.io.*;
 import java.util.zip.*;
-import java.rmi.server.*;
-import java.rmi.*;
+
+// ==========================================================================
 
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:56 $.
+ * @version $Revision: 1.4 $
  */
 
-public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
+public class Server implements SynchronizerListener {
 	private Vector conduits=new Vector();
 	private Thread threads[];
 	private Synchronizer synchronizers[];
@@ -58,6 +58,8 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
 
 	public static final int NETSYNC_DEFAULT_PORT = 22373;
 	public static final int NETSYNC_DEFAULT_NUMLISTENERS = 8;
+
+// --------------------------------------------------------------------------
 
 	class LogPrintStream extends PrintWriter {
 		int synchronizerNum;
@@ -76,8 +78,12 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
 		}
 	}
 
+// ..........................................................................
+
 	private LogPrintStream logStreams[];
 	private FileOutputStream fos=null;
+
+// ..........................................................................
 
 	class ExitThread extends Thread {
 		public void run() {
@@ -91,41 +97,52 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
 			System.exit(0);
 		}
 	}
+
+// ==========================================================================
+
 /**
  * JSyncManagerServer constructor comment.
  */
-public Server() throws RemoteException {
+public Server() {
 	super();
 	// Display copyright notice.
 	System.out.println("\njSyncManager Multiport Server "+Synchronizer.getVersion()+".");
-	System.out.println("Copyright (c) 1999, 2000 "+Synchronizer.author);
-	System.out.println("============================================================\n");
+	System.out.println("Copyright (c) 1999 - 2003 "+Synchronizer.author);
+	System.out.println("=============================================================================\n");
 	
+// ..........................................................................
+
 	// Determine settings
 	int numListeners=0;
 	FileInputStream fis=null;
-	String userHome=System.getProperty("jsyncman.server.home");
-	String seperator=System.getProperty("file.separator");
-	if(userHome==null) userHome=System.getProperty("user.home");
+	String userHome=Synchronizer.getHomeDirectory();
+
+// ..........................................................................
 
 	try {
-		fis=new FileInputStream(userHome+seperator+"jsyncmanserver.properties");
+		fis=new FileInputStream(userHome+File.separator+"jsyncmanserver.properties");
 	} catch (Exception e) {
 		// File not found - abort
-		System.out.println("*** Properties file \"jsyncmanserver.properties\" not found in "+userHome);
-		System.out.println("Please set the jsyncman.server.home property to point to the directory containing your server properties file,");
-		System.out.println("or place a copy of your jsyncmanserver.properties file into "+userHome);
+		System.out.println("*** Properties file \"jsyncmanserver.properties\"\nnot found in "+userHome);
+		System.out.println("Please set the jsyncman.server.home property to point to the directory");
+      System.out.println("containing your server properties file, or place a copy of your ");
+		System.out.println("jsyncmanserver.properties file into "+userHome);
 		System.exit(1);
 	}
+
+// ..........................................................................
 
 	try {
 		props.load(fis);
 	} catch (IOException e) {
 		System.out.println("*** Unable to load the properties file!");
 		System.out.println("The properties file has been found, but cannot be opened or parsed.");
-		System.out.println("Please check that the file is not locked and in use by another process, and that it is correctly formatted.");
+		System.out.println("Please check that the file is not locked and in use by another process,");
+      System.out.println("and that it is correctly formatted.");
 		System.exit(2);
 	}
+
+// ..........................................................................
 
 	try {
 		numListeners=Integer.parseInt(props.getProperty("jsyncman.server.numListeners").trim());
@@ -136,23 +153,29 @@ public Server() throws RemoteException {
 		System.exit(3);
 	}
 
+// ..........................................................................
+
 	String logFile=props.getProperty("jsyncman.server.logFile").trim();
 	if(logFile!=null) {
 		if(!logFile.toUpperCase().equals("CONSOLE")) {
 			try {
-				fos=new FileOutputStream(userHome+seperator+logFile);
+				fos=new FileOutputStream(userHome+File.separator+logFile);
 			} catch (Exception e) {
 				System.out.println("*** Unable to open the log file");
-				System.out.println("The log file may be locked or in use.  The server will continue with logging disabled.");
+				System.out.println("The log file may be locked or in use.  The server will \ncontinue with logging disabled.");
 				fos=null;
 			}
 		}
 	}
 	
+// ..........................................................................
+
 	transports=new SLPTransportInterface[numListeners];
 	synchronizers=new Synchronizer[numListeners];
 	threads=new Thread[numListeners];
 	logStreams=new LogPrintStream[numListeners];
+
+// ..........................................................................
 
 	// Initialize transports, synchronizers, logs and threads.	
 	for(int i=0;i<numListeners;i++) {	
@@ -170,15 +193,22 @@ public Server() throws RemoteException {
 		threads[i]=new Thread(synchronizers[i]);
 	}
 
+// ..........................................................................
+
 	// Get the time sync option property
 	String timeSyncOpt=props.getProperty("jsyncman.server.timeSyncOption").trim();
 	if(timeSyncOpt!=null && timeSyncOpt.toLowerCase().equals("true")) {
 		timeSync=true;
 	}
 	
+// ..........................................................................
+
 	// Load the jConduits file
-	loadConduits(userHome+seperator);
-}
+	loadConduits(userHome+File.separator);
+} // end-constructor
+
+// ==========================================================================
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 2:14:12 AM)
@@ -195,7 +225,10 @@ private void configSynchronizer(int num) {
 		System.out.println("Please make sure that the property is a positive integer and retry.");
 		System.exit(7);
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 2:13:56 AM)
@@ -203,7 +236,7 @@ private void configSynchronizer(int num) {
  */
 private void configTransport(int num) {
 	// First get the transport type
-	String type=props.getProperty("jsyncman.server.type."+num).trim().toLowerCase();
+	String type=props.getProperty("jsyncman.server.type."+num).trim();
 		
 	// Initialize the transport
 	try {
@@ -212,17 +245,24 @@ private void configTransport(int num) {
 	} catch (Exception e) {
 		System.err.println("*** Caught exception initializing transport "+num+".");
 		System.err.println("The server encountered an exception while attempting to create a Transport.");
-		System.err.println(transports[num].toString());
+		//System.err.println(transports[num].toString());
 		System.out.println("   Exception: "+e.toString());
+      e.printStackTrace(System.out);
 		System.exit(6);
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * endOfSync method comment.
  */
 public synchronized void endOfSync(Synchronizer s) {
 	// Do any cleanup here.
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 1:38:56 AM)
@@ -232,13 +272,19 @@ protected void finalize() throws Throwable {
 	// Finalize here - should at least shut down the Synchronizers,
 	// and close the transports.
 	return;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * getConduits method comment.
  */
-public synchronized java.util.Vector getConduits(Synchronizer s) {
+public synchronized Vector getConduits(Synchronizer s) {
 	return conduits;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 4:03:33 AM)
@@ -246,28 +292,30 @@ public synchronized java.util.Vector getConduits(Synchronizer s) {
  */
 public DefaultConduit getDefaultConduit(Synchronizer s) {
 	return null;
-}
-/**
- * getLanguageBundle method comment.
- */
-public synchronized java.util.ListResourceBundle getLanguageBundle() {
-	// Language bundles are not used by this class - return null.
-	return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * getNewUserInfo method comment.
  */
 public synchronized DLPUserInfo getNewUserInfo(Synchronizer s) {
 	// This class doesn't provide for adding new users - just return null.
 	return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * getSyncType method comment.
  */
 public int getSyncType(Synchronizer s) {
 	// Returns the Normal Sync type.
 	return Synchronizer.NORMAL_SYNC;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 2:31:17 AM)
@@ -289,7 +337,10 @@ private boolean hasPort(String type, String port) {
 		if(portNames[i].toUpperCase().equals(port.toUpperCase())) return true;
 	}
 	return false; */
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 2:17:45 AM)
@@ -306,57 +357,37 @@ private void loadConduits(String path) {
 	} catch(Exception ex) {
 		conduits=new Vector();
 	}	
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Starts the application.
  * @param args an array of command-line arguments
  */
 public static void main(java.lang.String[] args) {
-	//Runtime.runFinalizersOnExit(true);
-	String ourHostName;
-	String rmiName;
-
 	try {
-		ourHostName=java.net.InetAddress.getLocalHost().getHostName();
-	} catch (java.net.UnknownHostException e) {
-		// This system doesn't have a host address, so we just disable RMI
-		ourHostName=null;
-	}
-
-	String rmiState=System.getProperty("jsyncman.server.noadmin");
-	if(rmiState!=null && rmiState.toLowerCase().equals("true")) {
-		// Don't use the RMI admin stervices
-		ourHostName=null;
-	}
-	
-	if (ourHostName!=null && System.getSecurityManager() == null) {
-		System.setSecurityManager(new RMISecurityManager());
-	}
-
-	try {
-		RemoteManagementListener server=(RemoteManagementListener)new Server();
-		if(ourHostName!=null) {
-			rmiName=new String("//"+ourHostName+"/JSyncManServer");
-			Naming.rebind(rmiName, server);
-		}
-
-		((Server)server).startServer();
-	} catch (RemoteException e) {
+		Server server=new Server();
+		server.startServer();
+	} catch (Exception e) {
 		// This should never happen
 		System.out.println("Exception encountered starting server: \n"+e.toString());
 		System.exit(99);
-	} catch (MalformedURLException e1) {
-		System.out.println("Exception encountered starting server: \n"+e1.toString());
-		System.exit(99);
-	}
-}
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * midSync method comment.
  */
 public synchronized void midSync(Synchronizer s) {
 	// Perform mid-sync tasks here.
 	return;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 3:05:23 AM)
@@ -365,20 +396,29 @@ public synchronized void midSync(Synchronizer s) {
  */
 private void printLineToLog(int syncNum, String x) {
 	logStreams[syncNum].printlnToSuper("["+syncNum+"] "+x);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * processUser method comment.
  */
 public synchronized void processUser(DLPUserInfo userInfo, Synchronizer s) {
 	// Process the sync user here.
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * startOfSync method comment.
  */
 public synchronized void startOfSync(Synchronizer s) {
 	// Provide synchronization startup configuration here.
 	return;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (05/03/00 12:57:59 AM)
@@ -392,7 +432,10 @@ public void startServer() {
 		threads[i].start();
 	}
 	System.out.println("Done!");
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Informs the server to shutdown all operations.
  * @param the remote administration password.
@@ -401,7 +444,7 @@ public void startServer() {
  * @exception java.rmi.RemoteException Any exception thrown while processing the request.
  */
 
-public Boolean stopServer(String password) throws java.rmi.RemoteException {
+public Boolean stopServer(String password) throws Exception {
 	if(!password.toLowerCase().equals(props.getProperty("jsyncman.server.admin.password"))) return new Boolean(false);
 	System.out.print("*** Received stop server request from remote administration client. \nShutting down...");
 	for(int i=0;i<threads.length;i++) {
@@ -414,26 +457,35 @@ public Boolean stopServer(String password) throws java.rmi.RemoteException {
 	ExitThread et=new ExitThread();
 	et.start();
 	return new Boolean(true);
-	//System.exit(0);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * useTimeSync method comment.
  */
 public synchronized boolean useTimeSync(Synchronizer s) {
 	// Return the time sync setting here.
 	return timeSync;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * validateUser method comment.
  */
 public synchronized boolean validateUser(int userID, Synchronizer s) {
 	// Security validate the user ID here.
 	return true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public DLPDatabaseSet getRestoreDatabaseSet() {
    // Server doesn't support restore sync.
    return null;
 } // end-method
 
-}
+// ==========================================================================
+
+} // end-class
