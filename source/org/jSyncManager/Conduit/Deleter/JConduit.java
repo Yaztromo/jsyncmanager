@@ -1,0 +1,171 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: JConduit.java,v 1.6 2002/11/19 18:17:56 yaztromo Exp $
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.Conduit.Deleter;
+
+import org.jSyncManager.API.Conduit.*;
+import org.jSyncManager.Client.LegacyClient.DeleterFrame;
+import org.jSyncManager.Client.LegacyClient.DeleterSelectionFrame;
+import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Conduit.ConduitHandler;
+import org.jSyncManager.API.Conduit.ConduitHandlerException;
+import java.util.Vector;
+import org.jSyncManager.API.Protocol.NotConnectedException;
+import org.jSyncManager.API.Conduit.AbstractConduit;
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.BorderLayout;
+
+// ==========================================================================
+
+/** The Deleter jConduit.  This jConduit allows the user to delete 
+  * selected databases.  It is particularily useful in deleting the
+  * data databases for ROM based application, which are otherwise
+  * non-deletable.
+  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:17:56 $.
+  * @version $Revision: 1.6 $
+  */
+
+public class JConduit extends AbstractConduit implements ItemListener {
+	private transient boolean useNextSync;
+	private transient String dbList[];
+   private transient JCheckBox checkbox=null;
+
+// ==========================================================================
+
+public JConduit() {
+	useNextSync = false;
+	dbList = null;
+} // end-constructor
+
+// ==========================================================================
+
+/** Retrieves the name of the class to use as the Conduits Resource Bundle.
+  * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
+  */
+
+protected String getResourceBundleName() {
+   return "org.jSyncManager.Conduit.Resources.Text.DeleterConduitResources";
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the Deleter jConduits priority byte (-126).
+  * @return the Deleter jConduits priority byte (-126).
+  */
+
+public byte getPriority() {
+	return (byte)-126;
+}
+
+// --------------------------------------------------------------------------
+
+public void setDbList(String as[]) {
+	dbList = as;
+}
+
+// --------------------------------------------------------------------------
+
+public void setState(boolean flag) {
+	useNextSync = flag;
+}
+
+// --------------------------------------------------------------------------
+
+/** This method is called when this jConduit is given the opportunity to synchronize.
+  * @param conduithandler he handle to the active ConduitHandler to use for synchronization.
+  * @exception NotConnectedException thrown if the connection to the Palm is lost.
+  */
+
+public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws NotConnectedException {
+	// This jConduit does nothing if this is a modem sync - log it and exit.
+	if (conduithandler.isModemSync()) {
+		conduithandler.postToLog(getConduitResourceBundle().getString("deleter.bypassmodemsync"));
+		useNextSync=false;
+		return;
+	}
+	
+	DeleterSelectionFrame deleterselectionframe = null;
+	if(!useNextSync) return;
+	conduithandler.startTickles();
+	if(deleterselectionframe == null) {
+		deleterselectionframe = new DeleterSelectionFrame(conduithandler.getFrameHandle());
+	}
+
+	deleterselectionframe.setDeleter(this);
+
+	for(int i = 0; i < conduithandler.getDatabaseInfoList().size(); i++) {
+		if(!((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).checkDatabaseFlag('\002')) {
+			deleterselectionframe.addEntry(((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).getName());
+		}
+	}
+
+	deleterselectionframe.setVisible(true);
+	conduithandler.stopTickles();
+
+	if(deleterselectionframe.getState()) {
+		String as[] = dbList;
+		for(int j = 0; j < as.length; j++) {
+			try {
+				conduithandler.setStatus(getConduitResourceBundle().getString("deleter.deletedb") + as[j]);
+				conduithandler.deleteDatabase(as[j]);
+			} catch(ConduitHandlerException ex) {}
+		}
+	}
+	setState(false);
+}
+
+// --------------------------------------------------------------------------
+
+/** Constructs the configuration panel for this jConduit.
+  * @return a JPanel containing the configuration widgets for the Deleter jConduit.
+  */
+
+protected JPanel constructConfigPanel() {
+   JPanel ret=new JPanel();
+   checkbox=new JCheckBox(getConduitResourceBundle().getString("deleter.onoff.text"));
+   checkbox.setSelected(false);
+   checkbox.addItemListener(this);
+   ret.setLayout(new BorderLayout());
+   ret.add(checkbox, BorderLayout.CENTER);
+
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** ItemListener interface method.
+  */
+
+public void itemStateChanged(ItemEvent e) {
+   if (e.getItemSelectable()==checkbox) {
+      setState(checkbox.isSelected());
+   } /* endif */
+} // end-method
+
+// ==========================================================================
+
+} // end-class
