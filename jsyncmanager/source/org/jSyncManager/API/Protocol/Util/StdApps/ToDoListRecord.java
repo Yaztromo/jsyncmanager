@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /** This class represents a ToDoList record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.3 $
   */
 public class ToDoListRecord extends DLPRecord {
    private Calendar dueDate;
@@ -82,7 +82,6 @@ protected synchronized void generateData() {
    int l = 65535;
    if(hasDueDate()) l = DLP_Date.calendar2DateType(dueDate);
    k = UnsignedByte.copyCharToByteArray((char)l, data, k);
-   data[k++] = (byte)0;
    data[k++] = priority;
    
    byte temp[] = description.getBytes();
@@ -130,7 +129,7 @@ public String getNote() {
  * @return the Priority byte value for this record.
  */
 public byte getPriority() {
-   return (byte)(priority & 0xffffff7f);
+   return priority;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -235,10 +234,10 @@ public void setNote(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the priority field of this record.
-  * @param c the priority field of this record.
+  * @param prio the priority field of this record.
   */
-public void setPriority(char c) {
-   priority = (byte)(c |(isCompleted()?0x80:0));
+public void setPriority(byte prio) {
+   priority = (byte)(prio |(isCompleted()?0x80:0));
 } // end-method
 
 // --------------------------------------------------------------------------
