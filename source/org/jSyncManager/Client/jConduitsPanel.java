@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.21 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.22 2003/09/12 07:25:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
   * This class handles the jConduits panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
-  * @version $Revision: 1.21 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/12 07:25:06 $.
+  * @version $Revision: 1.22 $
   */
 public final class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
    private JList jConduitList;
@@ -53,7 +53,11 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
    private JConduitInstallDialog instDlg = null;
     
 // ==========================================================================
-    
+
+   /** Constructs a new jConduits Panel instance.
+     * @param preferences the user application preferences object to use.
+     * @param parent the parent SettingsDialog object.
+     */    
    public jConduitsPanel(RegistrationData preferences, SettingsDialog parent) {
       super(preferences);
         
@@ -79,12 +83,18 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
     
 // ==========================================================================
     
+   /** Retreives a handle to the selected plug-in.
+     * @return a handle to the selected plug-in.
+     */
    protected Object getSelectedPlugin() {
       return jConduitList.getSelectedValue();
    } // end-method
     
 // --------------------------------------------------------------------------
     
+   /** Add the specified plug-in settings object to this panel.
+     * @param settings the PluginSettings object to add to this panel.
+     */
    protected void addPluginSettings(PluginSettings settings) {
       String name = settings.getName();
       this.pluginSettingsHashMap.put(name, settings);
@@ -95,6 +105,9 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
     
 // --------------------------------------------------------------------------
     
+   /** Builds the plug-in selection panel.
+     * @return the constructed plug-in selection panel.
+     */
    protected JPanel buildPluginSelectionPanel() {
       if (listModel==null) listModel=new DefaultListModel();
       jConduitList = new JList(listModel);
@@ -143,7 +156,10 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** An event handler to manage when a list has had its value changed.
+     * @param e the ListSelectionEvent that triggered this method call.
+     */    
    public void valueChanged(javax.swing.event.ListSelectionEvent e) {
       if (jConduitList.getSelectedValue()==null) return;
       String name = jConduitList.getSelectedValue().toString();
@@ -152,6 +168,9 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
     
 // --------------------------------------------------------------------------
     
+   /** An method to handle the processing of action events from the parent class.
+     * @param a the Action Event that needs to be processed.
+     */
    public void handleActionEvent(ActionEvent ae) {
       if (ae.getSource()==install) {
          // Install button was pressed here
@@ -206,7 +225,7 @@ public final class jConduitsPanel extends AbstractSettingsPanel implements javax
     
 // --------------------------------------------------------------------------
     
-   protected PluginSettings createPluginSettings(AbstractConduit conduit) {
+   private PluginSettings createPluginSettings(AbstractConduit conduit) {
       if (conduit==null) return null;
       PluginSettings ret = new PluginSettings();
         

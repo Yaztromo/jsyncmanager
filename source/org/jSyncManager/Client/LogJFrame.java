@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.12 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.13 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The Log Frame.
   * This class contains the frame for the sync log.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.13 $
   */
 
 public final class LogJFrame extends JFrame {
@@ -55,6 +55,10 @@ public final class LogJFrame extends JFrame {
 
 // ==========================================================================
 
+   /** Creates a new Log Frame instance.
+     * @param parent the parent JFrame class for this frame.
+     * @param preferences the user application preferences object.
+     */
    public LogJFrame(JFrame parent, RegistrationData preferences) {
       this.preferences = preferences;
       textArea = new JTextArea();
@@ -88,12 +92,18 @@ public final class LogJFrame extends JFrame {
 
 // --------------------------------------------------------------------------
 
+   /** Sets the text for this log frame's display.
+     * @param text the text to display.
+     */
    public void setText(String text) {
       textArea.setText(text);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the text contained in this log.
+     * @return the text contained in this log.
+     */
    public String getText() {
       return textArea.getText();
    } // end-method
@@ -154,8 +164,7 @@ public final class LogJFrame extends JFrame {
 
 // --------------------------------------------------------------------------
 
-   protected void save() {
-      //JFileChooser chooser = new JFileChooser(preferences.getLogExportFile());
+   private void save() {
       JFileChooser chooser = new JFileChooser(new File(Synchronizer.getHomeDirectory()));
       chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
       int returnValue = chooser.showSaveDialog(this);
@@ -176,6 +185,9 @@ public final class LogJFrame extends JFrame {
 
 // --------------------------------------------------------------------------
 
+   /** Appends the specified text to the end of this log display.
+     * @param s the text to append to the log.
+     */
    public void appendText(String s) {
       textArea.append(s+"\n");
 
@@ -187,7 +199,7 @@ public final class LogJFrame extends JFrame {
 
 // --------------------------------------------------------------------------
 
-   protected void clear() {
+   private void clear() {
       // Clear the text area
       textArea.setText("");
    } // end-method
@@ -195,3 +207,4 @@ public final class LogJFrame extends JFrame {
 // ==========================================================================
 
 } // end-class
+
