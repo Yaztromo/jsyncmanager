@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: OS2USBTransport.java,v 1.1 2003/10/31 05:26:25 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -36,27 +36,20 @@ import java.awt.GridLayout;
 /** OS/2 USB Transport.
   * This class provides the transport code for OS/2 USB port access.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:26:25 $.
+  * @version $Revision: 1.1 $
   */
 
 public final class OS2USBTransport extends USBTransportInterface implements OS2USBListenerInterface {
 
    private transient OS2UsbIOHandler usbHandler = null;
    private transient DataInputStream dis = null;
-   private transient DataOutputStream dos = null;
    private transient boolean initialized = false;
 
 // ==========================================================================
 
 public OS2USBTransport() throws TransportException {
    super();
-   try {
-      usbHandler = new OS2UsbIOHandler(this);
-   } /* endtry */
-   catch (Throwable t) {
-      throw new TransportException(t);
-   } /* endcatch */
 } // end-constructor
 
 // ==========================================================================
@@ -81,12 +74,7 @@ public void close() throws TransportException {
   */
 
 public void flush() throws TransportException {
-   try {
-      dos.flush();
-   } /* endtry */
-   catch (Exception e) {
-      throw new TransportException(e);
-   } /* endcatch */
+   // Do nothing
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -156,12 +144,7 @@ public byte readByte() {
 
 public void writeBytes(byte data[]) {
    if (!isConnected()) return;
-   try {
-      dos.write(data);
-      dos.flush();
-   } catch (IOException exc) {
-      System.err.println("[OS2USBTransport] - Failed to write data bytes!");
-   }
+   usbHandler.writeBytes(data);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -205,7 +188,9 @@ protected JPanel constructConfigPanel() {
 
 public void initialize() throws TransportException {
    if (initialized) return;
+
    try {
+      usbHandler = new OS2UsbIOHandler(this);
       usbHandler.listenForDevices();
       initialized=true;
    } catch (Throwable e) {
@@ -283,8 +268,6 @@ public void usbDeviceAdded(int vendorID, int product) {
             usbHandler.open(vendorID, product);
             BufferedInputStream bis = new BufferedInputStream(usbHandler.getInputStream());
             dis = new DataInputStream(bis);
-            BufferedOutputStream bos = new BufferedOutputStream(usbHandler.getOutputStream());
-            dos = new DataOutputStream(bos);
 
             // Notify the readByte method to wake up.
             synchronized(this) {

@@ -2,7 +2,7 @@
 // The jSyncManager Project -- Source File.
 // Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: jsync_usb_native.c,v 1.1 2003/10/31 05:26:25 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 #define INCL_DOSERRORS
@@ -507,11 +507,22 @@ JNIEXPORT void JNICALL Java_org_jSyncManager_Transport_OS2UsbIOHandler_writeByte
    USBHANDLE hnd = (USBHANDLE)usbHandle;
    APIRET rc;
    jsize numBytes = (*env)->GetArrayLength(env, data);
-   jbyte* dataBytes = (*env)->GetByteArrayElements(env, data, NULL);   
+   jbyte* dataBytes = (*env)->GetByteArrayElements(env, data, NULL);
+   UCHAR* writableBytes;
+   UINT numBytes2;
 
    printf("USBJNI> Attempting to write %d bytes...\n", numBytes);
 
-   rc = UsbBulkWrite(hnd, 0x02, 0x00, numBytes, (UCHAR*)dataBytes, 0);
+   //if (numBytes%64==0) numBytes2=numBytes;
+   //else numBytes2=(((numBytes/64)+1)*64);
+
+   numBytes2 = 4096;
+
+   writableBytes=malloc(numBytes2);
+   memset(writableBytes, 0, numBytes2);
+   memcpy(writableBytes, dataBytes, numBytes);
+
+   rc = UsbBulkWrite(hnd, 0x02, 0x00, numBytes2, writableBytes, 0);
    if (rc!=0) printf("USBJNI> Bulk write failed with RC = %d\n", rc);
 
    (*env)->ReleaseByteArrayElements(env, data, dataBytes, JNI_ABORT);

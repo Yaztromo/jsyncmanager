@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: OS2UsbIOHandler.java,v 1.1 2003/10/31 05:26:25 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -31,8 +31,8 @@ import java.io.*;
 
 /** The native interface class for the OS/2 USB transport.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:26:25 $.
+  * @version $Revision: 1.1 $
   */
 
 class OS2UsbIOHandler {
@@ -47,14 +47,6 @@ class OS2UsbIOHandler {
    private class UsbInputStream extends InputStream {
       public int read() {
          return readByte();
-      }
-   };
-
-// ..........................................................................
-
-   private class UsbOutputStream extends OutputStream {
-      public void write(int b) {
-         writeByte(b);
       }
    };
 
@@ -103,20 +95,13 @@ InputStream getInputStream() {
 
 // --------------------------------------------------------------------------
 
-OutputStream getOutputStream() {
-   if (out==null) out = new UsbOutputStream(); 
-   return out;
-} // end-method
-
-// --------------------------------------------------------------------------
-
 int readByte() {
    return readByte(usbHandle);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void writeByte(int b) {
+void writeBytes(byte[] b) {
    writeByte(b, usbHandle);
 } // end-method
 
@@ -126,7 +111,7 @@ private native int readByte(int usbHandle);
 
 // --------------------------------------------------------------------------
 
-private native void writeByte(int b, int usbHandle);
+private native void writeByte(byte[] b, int usbHandle);
 
 // --------------------------------------------------------------------------
 
