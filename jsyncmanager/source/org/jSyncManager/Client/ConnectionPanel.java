@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 3.6 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 3.7 2004/09/03 01:31:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Transport.*;
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/03 01:31:35 $.
+  * @version $Revision: 3.7 $
   */
 
 public final class ConnectionPanel extends AbstractSettingsPanel {
@@ -165,8 +165,8 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
          pw.println("# jSyncManager Transport Properties File\n");
          pw.println("jsyncman.transport.0=CommAPITransport");
          pw.println("jsyncman.transport.1=ModemTransport");
-         pw.println("jsyncman.transport.2=JUSBTransport");
-         pw.println("jsyncman.transport.3=JavaxUSBTransport");
+         pw.println("jsyncman.transport.2=JavaxUSBTransport");
+         pw.println("jsyncman.transport.3=JUSBTransport");
          pw.println("jsyncman.transport.4=TCPSocketTransport");
          pw.println("jsyncman.transport.5=JSerialTransport");
          pw.flush();fw.flush();
