@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.16 2004/08/11 05:21:45 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.17 2004/08/11 16:20:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/11 05:21:45 $.
- * @version $Revision: 3.16 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/11 16:20:16 $.
+ * @version $Revision: 3.17 $
  */
 
 public final class ConduitHandler {
@@ -1925,6 +1925,41 @@ public int writeVFSFile(FileReference file, byte[] data)  throws ConduitHandlerE
 public void seekVFSFile(FileReference file, char origin, int offset)  throws ConduitHandlerException, NotConnectedException {
    try {
       jHotSync.seekVFSFile(file, origin, offset);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Write the specified data stream to a VFS file.
+  * @param file the file reference to write to.
+  * @param stream the data stream to be written from.
+  * @param length the number of bytes to be written.
+  * @return the response from the handheld write proccess.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public int writeVFSFileFromStream(FileReference file, InputStream stream, int length)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.writeVFSFileFromStream(file, stream, length);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves an enumeration of the entries in the specified directory.
+  * @param file the file reference of the directory to enumerate.
+  * @param iterator the directory entry iterator (pass 0 to start the enumeration).
+  * @return the enumeration of the directory entries.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public int enumerateDirectory(FileReference file, int iterator)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.enumerateDirectory(file, iterator);
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
    } // end-catch

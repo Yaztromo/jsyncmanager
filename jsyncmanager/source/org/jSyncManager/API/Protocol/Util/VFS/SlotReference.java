@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: slotreference.java,v 1.6 2004/08/05 15:50:13 yaztromo Exp $
+// $Id: SlotReference.java,v 1.1 2004/08/11 05:21:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.VFS;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
   * This class is used by nearly all expansion manager functions.
   * It provides a mechanism for identifying the slot being worked on.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:13 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/11 05:21:52 $.
+  * @version $Revision: 1.1 $
   */
 
 public class SlotReference {
@@ -42,31 +42,31 @@ public class SlotReference {
    private char slotref = 0;
 
    /** A type to denote the wildcard media matching type ('wild').            */
-   public static final int MEDIA_TYPE_WILDCARD = UnsignedByte.unsignedBytes2Int((byte)'w', (byte)'i', (byte)'l', (byte)'d'); 
+   public static final int MEDIA_TYPE_WILDCARD = 'w' << 24 | 'i' << 16 | 'l' << 8 | 'd'; 
    
    /** A type to denote the Memory Stick media matching type ('mstk').        */
-   public static final int MEDIA_TYPE_MEMORY_STICK = UnsignedByte.unsignedBytes2Int((byte)'m', (byte)'s', (byte)'t', (byte)'k');
+   public static final int MEDIA_TYPE_MEMORY_STICK = 'm' << 24 | 's' << 16 | 't' << 8 | 'k';
 
-   /** A type to denote the Conpact Flash media matching type ('mstk').       */
-   public static final int MEDIA_TYPE_COMPACT_FLASH = UnsignedByte.unsignedBytes2Int((byte)'c', (byte)'f', (byte)'s', (byte)'h');
+   /** A type to denote the Conpact Flash media matching type ('cfsh').       */
+   public static final int MEDIA_TYPE_COMPACT_FLASH = 'c' << 24 | 'f' << 16 | 's' << 8 | 'h';
 
    /** A type to denote the Secure Digital (SD) media matching type ('sdig'). */
-   public static final int MEDIA_TYPE_SECURE_DIGITAL = UnsignedByte.unsignedBytes2Int((byte)'s', (byte)'d', (byte)'i', (byte)'g');
+   public static final int MEDIA_TYPE_SECURE_DIGITAL = 's' << 24 | 'd' << 16 | 'i' << 8 | 'g';
 
    /** A type to denote the MultiMedia Card media matching type ('mmcd').     */
-   public static final int MEDIA_TYPE_MULTIMEDIA_CARD = UnsignedByte.unsignedBytes2Int((byte)'m', (byte)'m', (byte)'c', (byte)'d');
+   public static final int MEDIA_TYPE_MULTIMEDIA_CARD = 'm' << 24 | 'm' << 16 | 't' << 8 | 'd';
 
    /** A type to denote the Smart Media media matching type ('smed').         */
-   public static final int MEDIA_TYPE_SMART_MEDIA = UnsignedByte.unsignedBytes2Int((byte)'s', (byte)'m', (byte)'e', (byte)'d');
+   public static final int MEDIA_TYPE_SMART_MEDIA = 's' << 24 | 'm' << 16 | 'e' << 8 | 'd';
 
    /** A type to denote the RAM Disk media matching type ('ramd').            */
-   public static final int MEDIA_TYPE_RAM_DISK = UnsignedByte.unsignedBytes2Int((byte)'r', (byte)'a', (byte)'m', (byte)'d');
+   public static final int MEDIA_TYPE_RAM_DISK = 'r' << 24 | 'a' << 16 | 'm' << 8 | 'd';
 
    /** A type to denote the POSE Emulator media matching type ('pose').       */
-   public static final int MEDIA_TYPE_POSE_HOST = UnsignedByte.unsignedBytes2Int((byte)'p', (byte)'o', (byte)'s', (byte)'e');
+   public static final int MEDIA_TYPE_POSE_HOST = 'p' << 24 | 'o' << 16 | 's' << 8 | 'e';
 
    /** A type to denote the Plug and Play connector media matching type ('pnps').   */
-   public static final int MEDIA_TYPE_PLUG_AND_PLAY = UnsignedByte.unsignedBytes2Int((byte)'p', (byte)'n', (byte)'p', (byte)'s');
+   public static final int MEDIA_TYPE_PLUG_AND_PLAY = 'p' << 24 | 'n' << 16 | 'p' << 8 | 's';
 
 // ==========================================================================
 
