@@ -10,7 +10,7 @@
    <mapID target="howto_export" url="howto_export.html" />
    <mapID target="howto_restore" url="howto_restore.html" />
    <mapID target="infrared_setup" url="infrared_setup.html" />
-   <mapID target="installer_user" url="installer_use.html" />
+   <mapID target="installer_use" url="installer_use.html" />
    <mapID target="jconduit_configure" url="jconduit_configure.html" />
    <mapID target="jconduit_create" url="jconduit_create.html" />
    <mapID target="jconduit_install" url="jconduit_install.html" />

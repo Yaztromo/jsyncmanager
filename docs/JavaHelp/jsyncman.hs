@@ -41,5 +41,13 @@
       <type>javax.help.TOCView</type>
       <data>preferences_toc.XML</data>
    </view>
+
+  <view>
+    <name>Index</name>
+    <label>Index</label>
+    <type>javax.help.IndexView</type>
+    <data>jsyncman_index.XML</data>
+  </view>
+
 </helpset>
 
