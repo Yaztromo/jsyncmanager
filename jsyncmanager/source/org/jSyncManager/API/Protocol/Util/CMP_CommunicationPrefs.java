@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: CMP_CommunicationPrefs.java,v 1.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** This class provides acces to a CMP Communication Preferences block.
   * CMP Communications Blocks are used by CMP Extended packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 1.1 $
   */
 
 public class CMP_CommunicationPrefs {
@@ -189,35 +189,12 @@ public int getVersion() {
 public byte[] object2Bytes() {
    byte ret[] = new byte[32];
    int i=0;
-   ret[i++] = (byte)((maximumPacketSize & 0xFF000000) >> 24);
-   ret[i++] = (byte)((maximumPacketSize & 0x00FF0000) >> 16);
-   ret[i++] = (byte)((maximumPacketSize & 0x0000FF00) >> 8);
-   ret[i++] = (byte)(maximumPacketSize & 0x000000FF);
-
-   ret[i++] = (byte)((maximumDataBlockSize & 0xFF000000) >> 24);
-   ret[i++] = (byte)((maximumDataBlockSize & 0x00FF0000) >> 16);
-   ret[i++] = (byte)((maximumDataBlockSize & 0x0000FF00) >> 8);
-   ret[i++] = (byte)(maximumDataBlockSize & 0x000000FF);
-
-   ret[i++] = (byte)((maximumBaudRate & 0xFF000000) >> 24);
-   ret[i++] = (byte)((maximumBaudRate & 0x00FF0000) >> 16);
-   ret[i++] = (byte)((maximumBaudRate & 0x0000FF00) >> 8);
-   ret[i++] = (byte)(maximumBaudRate & 0x000000FF);
-
-   ret[i++] = (byte)((hardwareHandshakeAboveSpeed & 0xFF000000) >> 24);
-   ret[i++] = (byte)((hardwareHandshakeAboveSpeed & 0x00FF0000) >> 16);
-   ret[i++] = (byte)((hardwareHandshakeAboveSpeed & 0x0000FF00) >> 8);
-   ret[i++] = (byte)(hardwareHandshakeAboveSpeed & 0x000000FF);
-
-   ret[i++] = (byte)((flags & 0xFF000000) >> 24);
-   ret[i++] = (byte)((flags & 0x00FF0000) >> 16);
-   ret[i++] = (byte)((flags & 0x0000FF00) >> 8);
-   ret[i++] = (byte)(flags & 0x000000FF);
-
-   ret[i++] = (byte)((version & 0xFF000000) >> 24);
-   ret[i++] = (byte)((version & 0x00FF0000) >> 16);
-   ret[i++] = (byte)((version & 0x0000FF00) >> 8);
-   ret[i++] = (byte)(version & 0x000000FF);
+   i = UnsignedByte.copyIntToByteArray(maximumPacketSize, ret, i);
+   i = UnsignedByte.copyIntToByteArray(maximumDataBlockSize, ret, i);
+   i = UnsignedByte.copyIntToByteArray(maximumBaudRate, ret, i);
+   i = UnsignedByte.copyIntToByteArray(hardwareHandshakeAboveSpeed, ret, i);
+   i = UnsignedByte.copyIntToByteArray(flags, ret, i);
+   i = UnsignedByte.copyIntToByteArray(version, ret, i);
 
    // 8 reserved bytes -- set all to null.
    ret[i++] = 0;ret[i++] = 0;ret[i++] = 0;ret[i++] = 0;

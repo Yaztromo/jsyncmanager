@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 3.7 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.8 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 3.8 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -162,8 +162,7 @@ public class DLP_Packet implements Serializable {
          int i = 0;
          ret[i++] = functionID;
          ret[i++] = argCount;
-         ret[i++] = (byte)(errorCode >> 8);
-         ret[i++] = (byte)(errorCode & 0x00FF);
+         i = UnsignedByte.copyCharToByteArray(errorCode, ret, i);
          if(args != null) {
             for(int j = 0; j < argCount; j++) {
                byte temp[] = args[j].arg2Bytes();
@@ -256,9 +255,11 @@ public class DLP_Packet implements Serializable {
    /** DLP function code to reset all the synchronization flags.           */
    public static final byte RESET_SYNC_FLAGS = 39;
 
-   /** DLP function code to call a handheld application.                   */
+   /** DLP function code to call a handheld application.
+     * This method isn't implemented by the jSyncManager, as it is no longer in use after
+     * PalmOS v2.0.  It is presented here for the sake of completeness.
+     */
    public static final byte CALL_APPLICATION = 40;
-
 
    /** DLP function code to force a handheld soft reset after the synchronization.
      */
@@ -340,96 +341,102 @@ public class DLP_Packet implements Serializable {
 
    /** DLP function code to import a database from a file.                 */
    public static final byte VFS_IMPORT_DB_FROM_FILE = 65;
+   
+   /** FLP function code to export a database to a file.                   */
+   public static final byte VFS_EXPORT_DB_TO_FILE = 66;
 
    /** DLP function code to create a file.                                 */
-   public static final byte VFS_FILE_CREATE = 66;
+   public static final byte VFS_FILE_CREATE = 67;
 
    /** DLP function code to open a file.                                   */
-   public static final byte VFS_FILE_OPEN = 67;
+   public static final byte VFS_FILE_OPEN = 68;
 
    /** DLP function code to close a file.                                  */
-   public static final byte VFS_FILE_CLOSE = 68;
+   public static final byte VFS_FILE_CLOSE = 69;
 
    /** DLP function code to write a file.                                  */
-   public static final byte VFS_FILE_WRITE = 69;
+   public static final byte VFS_FILE_WRITE = 70;
 
    /** DLP function code to read a file.                                   */
-   public static final byte VFS_FILE_READ = 70;
+   public static final byte VFS_FILE_READ = 71;
 
    /** DLP function code to delete a file.                                 */
-   public static final byte VFS_FILE_DELETE = 71;
+   public static final byte VFS_FILE_DELETE = 72;
 
    /** DLP function code to rename a file.                                 */
-   public static final byte VFS_FILE_RENAME = 72;
+   public static final byte VFS_FILE_RENAME = 73;
 
    /** DLP function code to test end-of-file.                              */
-   public static final byte VFS_FILE_EOF = 73;
+   public static final byte VFS_FILE_EOF = 74;
 
    /** DLP function code to get a files current offset position.           */
-   public static final byte VFS_FILE_TELL = 74;
+   public static final byte VFS_FILE_TELL = 75;
 
    /** DLP function code to get the file attributes.                       */
-   public static final byte VFS_FILE_GET_ATTRS = 75;
+   public static final byte VFS_FILE_GET_ATTRS = 76;
 
    /** DLP function code to set the file attributes.                       */
-   public static final byte VFS_FILE_SET_ATTRS = 76;
+   public static final byte VFS_FILE_SET_ATTRS = 77;
 
    /** DLP function code to get the file dates.                            */
-   public static final byte VFS_FILE_GET_DATES = 77;
+   public static final byte VFS_FILE_GET_DATES = 78;
 
    /** DLP function code to set the file dates.                            */
-   public static final byte VFS_FILE_SET_DATES = 78;
+   public static final byte VFS_FILE_SET_DATES = 79;
 
    /** DLP function code to create a directory.                            */
-   public static final byte VFS_DIR_CREATE = 79;
+   public static final byte VFS_DIR_CREATE = 80;
+   
+   /** DLP function code the enumerate a directory entry.                  */
+   public static final byte VFS_DIR_ENTRY_ENUMERATE = 81;
 
    /** DLP function code to get a file.                                    */
-   public static final byte VFS_GET_FILE = 80;
+   public static final byte VFS_GET_FILE = 82;
 
    /** DLP function code to put a file.                                    */
-   public static final byte VFS_PUT_FILE = 81;
+   public static final byte VFS_PUT_FILE = 83;
 
    /** DLP function code to format a volume.                               */
-   public static final byte VFS_VOLUME_FORMAT = 82;
+   public static final byte VFS_VOLUME_FORMAT = 84;
 
    /** DLP function code to enumerate volumes.                             */
-   public static final byte VFS_VOLUME_ENUMERATE = 83;
+   public static final byte VFS_VOLUME_ENUMERATE = 85;
 
    /** DLP function code to get a volumes info.                            */
-   public static final byte VFS_VOLUME_INFO = 84;
+   public static final byte VFS_VOLUME_INFO = 86;
 
    /** DLP function code to get a volumes label.                           */
-   public static final byte VFS_VOLUME_GET_LABEL = 85;
+   public static final byte VFS_VOLUME_GET_LABEL= 87;
 
    /** DLP function code to set a volumes label.                           */
-   public static final byte VFS_VOLUME_SET_LABEL = 86;
+   public static final byte VFS_VOLUME_SET_LABEL = 88;
 
    /** DLP function code to get a volumes size.                            */
-   public static final byte VFS_VOLUME_SIZE = 87;
+   public static final byte VFS_VOLUME_SIZE = 89;
 
    /** DLP function code to seek a file.                                   */
-   public static final byte VFS_FILE_SEEK = 88;
+   public static final byte VFS_FILE_SEEK = 90;
 
    /** DLP function code to resize a file.                                 */
-   public static final byte VFS_FILE_RESIZE = 89;
+   public static final byte VFS_FILE_RESIZE = 91;
 
    /** DLP function code to get the file size.                             */
-   public static final byte VFS_FILE_SIZE = 90;
+   public static final byte VFS_FILE_SIZE = 92;
 
    /** DLP function code to check the expansion media type.                */
-   public static final byte EXPANSION_SLOT_MEDIA_TYPE = 91;
+   public static final byte EXPANSION_SLOT_MEDIA_TYPE = 93;
 
    /** DLP function code to write a resource as a stream.                  */
-   public static final byte WRITE_RESOURCE_STREAM = 92;
+   public static final byte WRITE_RESOURCE_STREAM = 94;
 
    /** DLP function code to write a record as a stream.                    */
-   public static final byte WRITE_RECORD_STREAM = 93;
+   public static final byte WRITE_RECORD_STREAM = 95;
 
    /** DLP function code to read a resource as a stream.                   */
-   public static final byte READ_RESOURCE_STREAM = 94;
+   public static final byte READ_RESOURCE_STREAM = 96;
 
    /** DLP function code to read a record as a stream.                     */
-   public static final byte READ_RECORD_STREAM = 95;
+   public static final byte READ_RECORD_STREAM = 97;
 
 // --------------------------------------------------------------------------
 

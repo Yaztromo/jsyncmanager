@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP_Packet.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: SLP_Packet.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** SLP_Packet class.
   * This class provides the class representation of an SLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
   
 public class SLP_Packet implements Serializable {
@@ -188,17 +188,13 @@ byte[] packet2Bytes(boolean flag) {
 	pkt[j++] = destinationSocket;
 	pkt[j++] = sourceSocket;
 	pkt[j++] = packetType;
-	pkt[j++] = (byte)(bodySize >> 8);
-	pkt[j++] = (byte)(bodySize & 0xff);
+   j = UnsignedByte.copyCharToByteArray(bodySize, pkt, j);
 	pkt[j++] = transactionID;
 	pkt[j++] = checksum;
 	System.arraycopy(data, 0, pkt, j, data.length);
 	j+=data.length;
 
-	if(flag) {
-		pkt[j++] = (byte)(CRC >> 8);
-		pkt[j++] = (byte)(CRC & 0x00FF);
-	} /* endif */
+	if(flag) j = UnsignedByte.copyCharToByteArray(CRC, pkt, j);
 
 	return pkt;
 } // end-method
@@ -242,4 +238,3 @@ public String toString() {
 // ==========================================================================
 
 } // end-class
-

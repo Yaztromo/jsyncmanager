@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DateBookRecordEntry.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A single entry record for a DateBookRecord.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {
@@ -733,9 +733,7 @@ public static byte[] getDateBytesFromCalendar(Calendar c) {
    date|=(char)((c.get(Calendar.MONTH)+1)<<MONTH_ROTATE);
    date|=(char)(c.get(Calendar.DAY_OF_MONTH)<<DAY_ROTATE);
 
-   ret[i++]=(byte)((date&0xFF00)>>8);
-   ret[i++]=(byte)(date&0x00FF);
-
+   i = UnsignedByte.copyCharToByteArray(date, ret, i);
    return ret;
 } // end-method
 

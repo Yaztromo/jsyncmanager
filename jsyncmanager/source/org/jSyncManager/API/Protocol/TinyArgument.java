@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: TinyArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -69,10 +69,12 @@ class TinyArgument extends ShortArgument implements Serializable {
          ret[0] = argumentID;
          ret[1] = argumentSize;
       } else {
-         ret = new byte[data.length + 2];
+         boolean oddData = (data.length % 2 == 1);
+         ret = new byte[data.length + 2 + (oddData?1:0)];
          ret[0] = argumentID;
          ret[1] = argumentSize;
-         System.arraycopy(data, 0, ret, 2, ret.length-2);
+         System.arraycopy(data, 0, ret, 2, data.length);
+         if (oddData) ret[ret.length-1] = (byte)0;
       }
       return ret;
    } // end-method
@@ -84,7 +86,7 @@ class TinyArgument extends ShortArgument implements Serializable {
      */
    int getSize() {
       if(data == null) return 2;
-      else return data.length + 2;
+      else return data.length + 2 + ((data.length % 2 == 1)?1:0);
    } // end-method
 
 // --------------------------------------------------------------------------

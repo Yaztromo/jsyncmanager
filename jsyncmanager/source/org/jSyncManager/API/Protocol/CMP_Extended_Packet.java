@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Extended_Packet.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: CMP_Extended_Packet.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Protocol.Util.*;
 /** CMP_Extended Packet class.
   * This class provides the class representation of a CMP Extended packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 3.1 $
   */
 public class CMP_Extended_Packet implements Serializable {
 
@@ -167,8 +167,7 @@ byte[] packet2Bytes() {
    // Generate the packet headder
    ret[i++] = packetType;
    ret[i++] = command;
-   ret[i++] = (byte)((errorCode & 0xFF00) >> 8);
-   ret[i++] = (byte)(errorCode & 0xFF);
+   i = UnsignedByte.copyCharToByteArray(errorCode, ret, i);
    for (int k=0;k<5;k++) ret[i++]=0;
    
    // Now add in the arguments

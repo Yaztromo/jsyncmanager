@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPVersion.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DLPVersion.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.io.Serializable;
+import org.jSyncManager.API.Tools.UnsignedByte;
 
 // ==========================================================================
 
@@ -35,8 +36,8 @@ import java.io.Serializable;
   * The Palm uses a four byte format for storing version information in a
   * [major version].[minor version] format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 public class DLPVersion implements Serializable {
    /** The major version.                             */
@@ -127,10 +128,8 @@ public String toString() {
   */
 public byte[] versionAsBytes() {
    byte[] ret=new byte[4];
-   ret[0] = (byte)(getMajorVersion() >> 8);
-   ret[1] = (byte)(getMajorVersion() & 0xFF);
-   ret[2] = (byte)(getMinorVersion() >> 8);
-   ret[3] = (byte)(getMinorVersion() & 0xFF);
+   UnsignedByte.copyCharToByteArray((char)getMajorVersion(), ret, 0);
+   UnsignedByte.copyCharToByteArray((char)getMinorVersion(), ret, 2);
    return ret;
 } // end-method
 

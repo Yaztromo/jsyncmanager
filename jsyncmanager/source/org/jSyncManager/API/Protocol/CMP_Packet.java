@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Packet.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: CMP_Packet.java,v 3.5 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_Packet class.
   * This class provides the class representation of a CMP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 3.5 $
   */
 
 public class CMP_Packet implements Serializable {
@@ -166,10 +166,7 @@ byte[] packet2Bytes() {
 	data[3] = minorVersion;
 	data[4] = 0;
 	data[5] = 0;
-	data[6] = (byte)((baudRate & 0xff000000) >> 24);
-	data[7] = (byte)((baudRate & 0xff0000) >> 16);
-	data[8] = (byte)((baudRate & 0xff00) >> 8);
-	data[9] = (byte)(baudRate & 0xff);
+   UnsignedByte.copyIntToByteArray(baudRate, data, 6);
 	return data;
 } // end-method
 

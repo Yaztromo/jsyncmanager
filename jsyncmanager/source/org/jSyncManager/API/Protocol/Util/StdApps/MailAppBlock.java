@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 3.2 2003/11/20 18:58:21 yaztromo Exp $
+// $Id: MailAppBlock.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:58:21 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.3 $
   */
 
 public class MailAppBlock extends AbstractAppBlock {
@@ -120,8 +120,7 @@ protected void generateData() {
 	data[i++]=0;
 
    // Next, add the two bytes for the dirty app info
-   data[i++]=(byte)((dirtyAppInfo & 0xFF00)>>8);
-   data[i++]=(byte)(dirtyAppInfo & 0x00FF);
+   i = UnsignedByte.copyCharToByteArray(dirtyAppInfo, data, i);
 
    //Next, add in the sort order byte
    data[i++]=sortOrder;
@@ -135,8 +134,7 @@ protected void generateData() {
    data[i++]=(byte)(unsentMessage & 0x00000000000000FFL);
 
    // Lastly, add in the signature offset
-   data[i++]=(byte)((signatureOffset & 0xFF00)>>8);
-   data[i++]=(byte)(signatureOffset & 0x00FF);
+   i = UnsignedByte.copyCharToByteArray(signatureOffset, data, i);
 
    // Done!
 } // end-method

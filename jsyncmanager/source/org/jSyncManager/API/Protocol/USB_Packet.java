@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB_Packet.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: USB_Packet.java,v 3.3 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** USB_Packet class.
   * This class holds a USB packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 3.3 $
   */
 
 public class USB_Packet implements Serializable {
@@ -162,10 +162,7 @@ public byte[] packet2Bytes() {
 
 	pktdata[0] = packetType;
 	pktdata[1] = transactionID;
-	pktdata[2] = (byte)((packetSize & 0xFF000000) / 0x01000000);
-	pktdata[3] = (byte)((packetSize & 0x00FF0000) / 0x00010000);
-	pktdata[4] = (byte)((packetSize & 0x0000FF00) / 0x00000100);
-	pktdata[5] = (byte)(packetSize & 0x000000FF);
+   UnsignedByte.copyIntToByteArray(packetSize, pktdata, 2);
 
 	if(data != null) System.arraycopy(data, 0, pktdata, 6, data.length);
 	return pktdata;

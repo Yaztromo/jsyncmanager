@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.4 2003/12/21 21:48:09 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.5 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 21:48:09 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.5 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -59,45 +59,45 @@ public class DLPDatabase implements Serializable {
    public static final byte READ_MULTI_FLAG = (byte)0x20;
 
    /** A flag to denote that this is a resource (application) database.       */
-   public static final char RESOURCE_DATABASE = 1;
+   public static final char RESOURCE_DATABASE = 0x0001;
 
    /** A flag to denote that this database is flagged as read-only.           */
-   public static final char READ_ONLY = 2;
+   public static final char READ_ONLY = 0x0002;
 
    /** A flag to denote that the app info block is dirty (modified).          */
-   public static final char APP_INFO_DIRTY = 4;
+   public static final char APP_INFO_DIRTY = 0x0004;
 
    /** A flag to denote that this database should be backed up at sync time.  */
-   public static final char BACKUP_FLAG = 8;
+   public static final char BACKUP_FLAG = 0x0008;
 
    /** A flag to denote that it's okay to write a newer version of this database
      * with a different name if this database is currently open.
      */
-   public static final char INSTALL_NEWER = 16;
+   public static final char INSTALL_NEWER = 0x0010;
 
    /** A flag to denote that the handheld should be reset after the installation of this database.
      */
-   public static final char RESET_AFTER_INSTALL = 32;
+   public static final char RESET_AFTER_INSTALL = 0x0020;
 
    /** A flag to denote that this database should employ copy protection.
      * Copy protection is typically used to prevent IR beaming of the database.
      */
-   public static final char COPY_PREVENTION = 128;
+   public static final char COPY_PREVENTION = 0x0040;
 
    /** A flag to denote that the database is open.                            */
-   public static final char DB_OPEN = 32768;
+   public static final char DB_OPEN = 0x8000;
 
    /** A flag to denote that the database should be opened in read mode.      */
-   public static final byte READ_MODE = -128;
+   public static final byte READ_MODE = (byte)0x80;
 
    /** A flag to denote that the database should be opened in write mode.     */
-   public static final byte WRITE_MODE = 64;
+   public static final byte WRITE_MODE = (byte)0x40;
 
    /** A flag to denote that the database should be opened in exclusive mode. */
-   public static final byte EXCLUSIVE_MODE = 32;
+   public static final byte EXCLUSIVE_MODE = (byte)0x20;
 
    /** A flag to denote that secret records should be shown.                  */
-   public static final byte SHOW_SECRET = 16;
+   public static final byte SHOW_SECRET = (byte)0x10;
 
    /** A flag used when calling JHotSync.setDatabaseInfo() to denote that no version change should be made.
      */
@@ -180,42 +180,30 @@ private void exportPDB(String s) {
    for(int i1 = dbName.length; i1 < 32; i1++) output[k++] = 0;
 
    char c = getDatabaseInfo().getDatabaseFlags();
-   output[k++] = (byte)((c & 0xff00) >> 8);
-   output[k++] = (byte)((c & 0xff));
+   k = UnsignedByte.copyCharToByteArray(c, output, k);
    c = (char)getDatabaseInfo().getVersion();
-   output[k++] = (byte)((c & 0xff00) >> 8);
-   output[k++] = (byte)((c & 0xff));
+   k = UnsignedByte.copyCharToByteArray(c, output, k);
+   
    DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
    int temp = dlp_date.convertToSeconds();
-   output[k++] = (byte)((temp & 0xff000000) >> 24);
-   output[k++] = (byte)((temp & 0xff0000) >> 16);
-   output[k++] = (byte)((temp & 0xff00) >> 8);
-   output[k++] = (byte)((temp & 0xff));
+   k = UnsignedByte.copyIntToByteArray(temp, output, k);
+
    dlp_date = getDatabaseInfo().getModificationTime();
    temp = dlp_date.convertToSeconds();
-   output[k++] = (byte)((temp & 0xff000000) >> 24);
-   output[k++] = (byte)((temp & 0xff0000) >> 16);
-   output[k++] = (byte)((temp & 0xff00) >> 8);
-   output[k++] = (byte)((temp & 0xff));
+   k = UnsignedByte.copyIntToByteArray(temp, output, k);
+
    dlp_date = getDatabaseInfo().getBackupTime();
    temp = dlp_date.convertToSeconds();
-   output[k++] = (byte)((temp & 0xff000000) >> 24);
-   output[k++] = (byte)((temp & 0xff0000) >> 16);
-   output[k++] = (byte)((temp & 0xff00) >> 8);
-   output[k++] = (byte)((temp & 0xff));
+   k = UnsignedByte.copyIntToByteArray(temp, output, k);
+
    temp = getDatabaseInfo().getModificationNumber();
-   output[k++] = (byte)((temp & 0xff000000) >> 24);
-   output[k++] = (byte)((temp & 0xff0000) >> 16);
-   output[k++] = (byte)((temp & 0xff00) >> 8);
-   output[k++] = (byte)((temp & 0xff));
+   k = UnsignedByte.copyIntToByteArray(temp, output, k);
+
    int nextPtr = 80 + numElements * 8;
 
    if(getApplicationBlock() != null) {
       temp = nextPtr;
-      output[k++] = (byte)((temp & 0xff000000) >> 24);
-      output[k++] = (byte)((temp & 0xff0000) >> 16);
-      output[k++] = (byte)((temp & 0xff00) >> 8);
-      output[k++] = (byte)((temp & 0xff));
+      k = UnsignedByte.copyIntToByteArray(temp, output, k);
       nextPtr += getApplicationBlock().getData().length;
    } else {
     for (int z=0;z<4;z++) output[k++]=0;
@@ -223,38 +211,27 @@ private void exportPDB(String s) {
 
    if(getSortBlock() != null) {
       temp = nextPtr;
-      output[k++] = (byte)((temp & 0xff000000) >> 24);
-      output[k++] = (byte)((temp & 0xff0000) >> 16);
-      output[k++] = (byte)((temp & 0xff00) >> 8);
-      output[k++] = (byte)((temp & 0xff));
+      k = UnsignedByte.copyIntToByteArray(temp, output, k);
       nextPtr += getSortBlock().getData().length;
    } else {
     for (int z=0;z<4;z++) output[k++]=0;
    } /* endif */
 
    temp = getDatabaseInfo().getType();
-   output[k++] = (byte)((temp & 0xff000000) >> 24);
-   output[k++] = (byte)((temp & 0xff0000) >> 16);
-   output[k++] = (byte)((temp & 0xff00) >> 8);
-   output[k++] = (byte)((temp & 0xff));
+   k = UnsignedByte.copyIntToByteArray(temp, output, k);
+
    temp = getDatabaseInfo().getCreator();
-   output[k++] = (byte)((temp & 0xff000000) >> 24);
-   output[k++] = (byte)((temp & 0xff0000) >> 16);
-   output[k++] = (byte)((temp & 0xff00) >> 8);
-   output[k++] = (byte)((temp & 0xff));
+   k = UnsignedByte.copyIntToByteArray(temp, output, k);
+
    for(int j1 = 0; j1 < 8; j1++) output[k++] = 0;
 
    c = (char)numElements;
-   output[k++] = (byte)((c & 0xff00) >> 8);
-   output[k++] = (byte)((c & 0xff));
+   k = UnsignedByte.copyCharToByteArray(c, output, k);
 
    for(int k1 = 0; k1 < numElements; k1++) {
       DLPRecord dlprecord = (DLPRecord)getElement(k1);
       int j3 = nextPtr;
-      output[k++] = (byte)((j3 & 0xff000000) >> 24);
-      output[k++] = (byte)((j3 & 0xff0000) >> 16);
-      output[k++] = (byte)((j3 & 0xff00) >> 8);
-      output[k++] = (byte)((j3 & 0xff));
+      k = UnsignedByte.copyIntToByteArray(j3, output, k);
       output[k++] = (byte)(dlprecord.getAttributes() | dlprecord.getCategory());
       int uniqueID = dlprecord.getRecordID();
       output[k++] = (byte)((uniqueID & 0x00FF0000) >>16);
@@ -323,68 +300,50 @@ private void exportPRC(String s) {
    for(int i1 = dbName.length; i1 < 32; i1++) output[k++] = 0;
 
    char c = getDatabaseInfo().getDatabaseFlags();
-   output[k++] = (byte)((c & 0xff00) >> 8);
-   output[k++] = (byte)((c & 0xff));
+   k = UnsignedByte.copyCharToByteArray(c, output, k);
+
    c = (char)getDatabaseInfo().getVersion();
-   output[k++] = (byte)((c & 0xff00) >> 8);
-   output[k++] = (byte)((c & 0xff));
+   k = UnsignedByte.copyCharToByteArray(c, output, k);
+
    DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
    int l2 = dlp_date.convertToSeconds();
-   output[k++] = (byte)((l2 & 0xff000000) >> 24);
-   output[k++] = (byte)((l2 & 0xff0000) >> 16);
-   output[k++] = (byte)((l2 & 0xff00) >> 8);
-   output[k++] = (byte)((l2 & 0xff));
+   k = UnsignedByte.copyIntToByteArray(l2, output, k);
+
    dlp_date = getDatabaseInfo().getModificationTime();
    l2 = dlp_date.convertToSeconds();
-   output[k++] = (byte)((l2 & 0xff000000) >> 24);
-   output[k++] = (byte)((l2 & 0xff0000) >> 16);
-   output[k++] = (byte)((l2 & 0xff00) >> 8);
-   output[k++] = (byte)((l2 & 0xff));
+   k = UnsignedByte.copyIntToByteArray(l2, output, k);
+
    dlp_date = getDatabaseInfo().getBackupTime();
    l2 = dlp_date.convertToSeconds();
-   output[k++] = (byte)((l2 & 0xff000000) >> 24);
-   output[k++] = (byte)((l2 & 0xff0000) >> 16);
-   output[k++] = (byte)((l2 & 0xff00) >> 8);
-   output[k++] = (byte)((l2 & 0xff));
+   k = UnsignedByte.copyIntToByteArray(l2, output, k);
+
    l2 = getDatabaseInfo().getModificationNumber();
-   output[k++] = (byte)((l2 & 0xff000000) >> 24);
-   output[k++] = (byte)((l2 & 0xff0000) >> 16);
-   output[k++] = (byte)((l2 & 0xff00) >> 8);
-   output[k++] = (byte)((l2 & 0xff));
+   k = UnsignedByte.copyIntToByteArray(l2, output, k);
+
    for(int j1 = 0; j1 < 8; j1++) output[k++] = 0;
 
    l2 = getDatabaseInfo().getType();
-   output[k++] = (byte)((l2 & 0xff000000) >> 24);
-   output[k++] = (byte)((l2 & 0xff0000) >> 16);
-   output[k++] = (byte)((l2 & 0xff00) >> 8);
-   output[k++] = (byte)((l2 & 0xff));
+   k = UnsignedByte.copyIntToByteArray(l2, output, k);
+
    l2 = getDatabaseInfo().getCreator();
-   output[k++] = (byte)((l2 & 0xff000000) >> 24);
-   output[k++] = (byte)((l2 & 0xff0000) >> 16);
-   output[k++] = (byte)((l2 & 0xff00) >> 8);
-   output[k++] = (byte)((l2 & 0xff));
+   k = UnsignedByte.copyIntToByteArray(l2, output, k);
+
    for(int k1 = 0; k1 < 8; k1++) output[k++] = 0;
 
    c = (char)numElements;
-   output[k++] = (byte)((c & 0xff00) >> 8);
-   output[k++] = (byte)((c & 0xff));
+   k = UnsignedByte.copyCharToByteArray(c, output, k);
    int nextPtr = k + 2 + numElements * 10;
 
    for(int l1 = 0; l1 < numElements; l1++) {
       DLPResource dlpresource = (DLPResource)getElement(l1);
       int i3 = dlpresource.getResourceType();
-      output[k++] = (byte)((i3 & 0xff000000) >> 24);
-      output[k++] = (byte)((i3 & 0xff0000) >> 16);
-      output[k++] = (byte)((i3 & 0xff00) >> 8);
-      output[k++] = (byte)((i3 & 0xff));
+      k = UnsignedByte.copyIntToByteArray(i3, output, k);
+
       char c1 = dlpresource.getResourceID();
-      output[k++] = (byte)((c1 & 0xff00) >> 8);
-      output[k++] = (byte)((c1 & 0xff));
+      k = UnsignedByte.copyCharToByteArray(c1, output, k);
+
       i3 = nextPtr;
-      output[k++] = (byte)((i3 & 0xff000000) >> 24);
-      output[k++] = (byte)((i3 & 0xff0000) >> 16);
-      output[k++] = (byte)((i3 & 0xff00) >> 8);
-      output[k++] = (byte)((i3 & 0xff));
+      k = UnsignedByte.copyIntToByteArray(i3, output, k);
       nextPtr += dlpresource.getData().length;
    }
 
@@ -488,8 +447,7 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
 
       // Read the database name
       byte temp[] = new byte[32];
-      while (buf[i] != 0)
-         temp[i] = buf[i++];
+      while (buf[i] != 0) temp[i] = buf[i++];
       dbinfo.setName(new String(temp));
 
       // Read the database header
@@ -545,6 +503,14 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
                nextRecOffset = UnsignedByte.unsignedBytes2Int(buf[i + 6], buf[i + 7], buf[i + 8], buf[i + 9]);
             else
                nextRecOffset = buf.length;
+               
+            if (nextRecOffset <= recordOffset) {
+               System.err.println("[DLPDatabase] - Next record offset <= current record offset!!!");
+               System.err.println("[DLPDatabase] -   nextRecOffset = "+nextRecOffset);
+               System.err.println("[DLPDatabase] -   recordOffset = "+recordOffset);
+               System.err.println("[DLPDatabase] -   j = "+j);
+               System.err.println("[DLPDatabase] -   numEntries = "+numEntries);
+            } // end-method
             byte tempResource[] = new byte[nextRecOffset - recordOffset];
             resource.setResourceSize((char) tempResource.length);
             System.arraycopy(buf, recordOffset, tempResource, 0, nextRecOffset - recordOffset);
@@ -607,7 +573,7 @@ public static DLPDatabase importFromFile(File filename) throws DatabaseFormatExc
       inputStream = new FileInputStream(filename);
    } catch (IOException ioexception) {
       throw new DatabaseFormatException(ioexception.toString());
-   }
+   } // end-catch
 
    // Import the database
    try {
@@ -618,7 +584,9 @@ public static DLPDatabase importFromFile(File filename) throws DatabaseFormatExc
       try {
          inputStream.close();
       } catch (Exception ex) {
+         System.out.println("[DLPDatabase] - Exception closing the stream.  Ignoring...");
       }
+      System.err.println("[DLPDatabase] -   Filename: "+filename);
       throw new DatabaseFormatException(throwable.toString());
    }
 } // end-method

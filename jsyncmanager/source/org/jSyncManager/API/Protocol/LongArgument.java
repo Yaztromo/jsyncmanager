@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: LongArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -70,21 +70,15 @@ class LongArgument extends Argument implements Serializable {
       byte ret[];
       if(data == null) {
          ret = new byte[6];
-         ret[0] = (byte)(argumentID >> 8);
-         ret[1] = (byte)(argumentID & 0x00FF);
-         ret[2] = (byte)(argumentSize >> 24);
-         ret[3] = (byte)((argumentSize & 0xff0000) >> 16);
-         ret[4] = (byte)((argumentSize & 0xff00) >> 8);
-         ret[5] = (byte)(argumentSize & 0xff);
+         UnsignedByte.copyCharToByteArray(argumentID, ret, 0);
+         UnsignedByte.copyIntToByteArray(argumentSize, ret, 2);
       } else {
-         ret = new byte[data.length + 6];
-         ret[0] = (byte)(argumentID >> 8);
-         ret[1] = (byte)(argumentID & 0x00FF);
-         ret[2] = (byte)(argumentSize >> 24);
-         ret[3] = (byte)((argumentSize & 0xff0000) >> 16);
-         ret[4] = (byte)((argumentSize & 0xff00) >> 8);
-         ret[5] = (byte)(argumentSize & 0x100);
-         System.arraycopy(data, 0, ret, 6, ret.length-6);
+         boolean oddData = (data.length % 2 == 1);
+         ret = new byte[data.length + 6 + (oddData?1:0)];
+         UnsignedByte.copyCharToByteArray(argumentID, ret, 0);
+         UnsignedByte.copyIntToByteArray(argumentSize, ret, 2);
+         System.arraycopy(data, 0, ret, 6, data.length);
+         if (oddData) ret[ret.length-1] = (byte)0;
       }
       return ret;
    } // end-method
@@ -95,8 +89,9 @@ class LongArgument extends Argument implements Serializable {
      * @return the size of this argument.
      */
    int getSize() {
+      int size;
       if(data == null) return 6;
-      else return data.length + 6;
+      else return data.length + 6 + ((data.length % 2 == 1)?1:0);
    } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 3.6 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 3.7 2004/07/28 08:40:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** A class to store information on a handheld database.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/28 08:40:50 $.
+  * @version $Revision: 3.7 $
   */
 public class DLPDatabaseInfo implements Serializable {
    /** A flag to denote that this database should be excluded from synchronization.    */
@@ -171,7 +171,7 @@ public int getCreator() {
 public String getCreatorID() {
 	byte data[] = new byte[4];
 	int i = 0;
-	for(int j = 0x1000000; j > 0; j /= 256) data[i++] = (byte)((creator & j * 255) / j);
+   UnsignedByte.copyIntToByteArray(creator, data, 0);
 	return new String(data);
 } // end-method
 
@@ -244,10 +244,10 @@ public int getType() {
  * @return java.lang.String type ID.
  */
 public String getTypeID() {
-	byte abyte0[] = new byte[4];
+	byte data[] = new byte[4];
 	int i = 0;
-	for(int j = 0x1000000; j > 0; j /= 256) abyte0[i++] = (byte)((type & j * 255) / j);
-	return new String(abyte0);
+   UnsignedByte.copyIntToByteArray(type, data, 0);
+	return new String(data);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -381,25 +381,48 @@ public void setupToInstallNewer() {
 
 // --------------------------------------------------------------------------
 
+/** Tests to see wether or not this DLPDatabaseInfo object has the specified database flag(s) set.
+  * @param testFlag the flag(s) to test.
+  * @return <B>true</B> if the specified flag(s) are set, <B>false</B> otherwise.
+  */
+public boolean hasDatabaseFlag(char testFlag) {
+   return (databaseFlags & testFlag) == testFlag;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Tests to see wether or not this DLPDatabaseInfo object has the specified misc flag(s) set.
+  * @param testFlag the flag(s) to test.
+  * @return <B>true</B> if the specified flag(s) are set, <B>false</B> otherwise.
+  */
+public boolean hasMiscFlag(byte testFlag) {
+   return (miscFlags & testFlag) == testFlag;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+
 /** Return a String representation of this database info object.
  * @return String.
  */
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	stringbuffer.append("  Database Flags:      ");
-	if((databaseFlags & '\001') == 1) stringbuffer.append("RESOURCE_DATABASE ");
-	if((databaseFlags & 0x2) == 2) stringbuffer.append("READ_ONLY ");
-	if((databaseFlags & 0x4) == 4) stringbuffer.append("APP_INFO_DIRTY ");
-	if((databaseFlags & 0x8) == 8) stringbuffer.append("BACKUP_FLAG ");
-	if((databaseFlags & 0x10) == 16) stringbuffer.append("INSTALL_NEWER ");
-	if((databaseFlags & 0x20) == 32) stringbuffer.append("RESET_AFTER_INSTALL ");
-	if((databaseFlags & 0x80) == 128) stringbuffer.append("COPY_PREVENTION ");
-	if((databaseFlags & 0x8000) == 32768) stringbuffer.append("DB_OPEN ");
+	if(hasDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)) stringbuffer.append("RESOURCE_DATABASE ");
+	if(hasDatabaseFlag(DLPDatabase.READ_ONLY)) stringbuffer.append("READ_ONLY ");
+	if(hasDatabaseFlag(DLPDatabase.APP_INFO_DIRTY)) stringbuffer.append("APP_INFO_DIRTY ");
+	if(hasDatabaseFlag(DLPDatabase.BACKUP_FLAG)) stringbuffer.append("BACKUP_FLAG ");
+	if(hasDatabaseFlag(DLPDatabase.INSTALL_NEWER)) stringbuffer.append("INSTALL_NEWER ");
+	if(hasDatabaseFlag( DLPDatabase.RESET_AFTER_INSTALL)) stringbuffer.append("RESET_AFTER_INSTALL ");
+	if(hasDatabaseFlag(DLPDatabase.COPY_PREVENTION)) stringbuffer.append("COPY_PREVENTION ");
+	if(hasDatabaseFlag(DLPDatabase.DB_OPEN)) stringbuffer.append("DB_OPEN ");
 	if(databaseFlags == 0) stringbuffer.append("NONE");
 	stringbuffer.append("\n");
 	stringbuffer.append("  Misc. Flags:         ");
-	if((miscFlags & 0xffffff80) == -128) stringbuffer.append("EXCLUDE_FROM_SYNC ");
-	if((miscFlags & 0x40) == 64) stringbuffer.append("RAM_BASED ");
+
+	if(hasMiscFlag(EXCLUDE_FROM_SYNC)) stringbuffer.append("EXCLUDE_FROM_SYNC ");
+	if(hasMiscFlag(DLPDatabase.RAM_BASED_DB_FLAG)) stringbuffer.append("RAM_BASED ");
+   if(hasMiscFlag(DLPDatabase.ROM_BASED_DB_FLAG)) stringbuffer.append("ROM_BASED ");
 	if(miscFlags == 0) stringbuffer.append("NONE");
 	stringbuffer.append("\n");
 	stringbuffer.append("  Database Name:       " + name.trim() + "\n");

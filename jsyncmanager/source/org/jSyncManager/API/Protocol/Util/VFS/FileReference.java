@@ -20,10 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: FileReference.java,v 1.3 2004/07/20 01:22:49 yaztromo Exp $
+// $Id: FileReference.java,v 1.4 2004/07/28 08:40:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.VFS;
+
+import org.jSyncManager.API.Tools.UnsignedByte;
 
 // ==========================================================================
 
@@ -31,8 +33,8 @@ package org.jSyncManager.API.Protocol.Util.VFS;
   * This class is used by nearly all VFS functions that do any sort of file I/O.
   * It provides a mechanism for identifying the file being worked on.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:49 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/28 08:40:50 $.
+  * @version $Revision: 1.4 $
   */
 
 public class FileReference {
@@ -76,10 +78,7 @@ public int getFileReferenceAsInt() {
   * @param position the location to write to in the array.
   */
 public void putToByteArray(byte[] buffer, int position) {
-   buffer[0]=(byte)((fileref & 0xFF000000)>>24);
-   buffer[1]=(byte)((fileref & 0x00FF0000)>>16);
-   buffer[2]=(byte)((fileref & 0x0000FF00)>>8);
-   buffer[3]=(byte)((fileref & 0x000000FF));
+   UnsignedByte.copyIntToByteArray(fileref, buffer, position);
 } // end-method
 
 // --------------------------------------------------------------------------

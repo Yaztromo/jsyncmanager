@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SmallArgument.java,v 3.1 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -71,16 +71,16 @@ class SmallArgument extends ShortArgument implements Serializable {
          ret = new byte[4];
          ret[0] = argumentID;
          ret[1] = 0;
-         ret[2] = (byte)(argumentSize >> 8);
-         ret[3] = (byte)(argumentSize & 0x00FF);
+         UnsignedByte.copyCharToByteArray(argumentSize, ret, 2);
       } else {
-         ret = new byte[data.length + 4];
+         boolean oddData = (data.length % 2 == 1);
+         ret = new byte[data.length + 4 + (oddData?1:0)];
          ret[0] = argumentID;
          ret[1] = 0;
-         ret[2] = (byte)(argumentSize >> 8);
-         ret[3] = (byte)(argumentSize & 0x00FF);
-         System.arraycopy(data, 0, ret, 4, ret.length-4);
-      }
+         UnsignedByte.copyCharToByteArray(argumentSize, ret, 2);
+         System.arraycopy(data, 0, ret, 4, data.length);
+         if (oddData) ret[ret.length-1] = (byte)0;
+     }
       return ret;
    } // end-method
 
@@ -91,7 +91,7 @@ class SmallArgument extends ShortArgument implements Serializable {
      */
    int getSize() {
       if(data == null) return 4;
-      else return data.length + 4;
+      else return data.length + 4 + ((data.length % 2 == 1)?1:0);
    } // end-method
 
 // --------------------------------------------------------------------------

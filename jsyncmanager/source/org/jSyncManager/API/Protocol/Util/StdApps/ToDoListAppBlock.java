@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 3.2 2003/11/20 18:58:21 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:58:21 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.3 $
   */
 public class ToDoListAppBlock extends AbstractAppBlock {
 	private int dirtyAppInfo;
@@ -102,10 +102,8 @@ protected void generateData() {
 	data[l++] = 0;
 	data[l++] = 0;
 	data[l++] = 0;
-	data[l++] = (byte)((dirtyAppInfo & 0xff000000) >> 24);
-	data[l++] = (byte)((dirtyAppInfo & 0xff0000) >> 16);
-	data[l++] = (byte)((dirtyAppInfo & 0xff00) >> 8);
-	data[l++] = (byte)(dirtyAppInfo & 0xff);
+
+   l = UnsignedByte.copyIntToByteArray(dirtyAppInfo, data, l);
 	data[l++] = sortOrder;
 } // end-method
 

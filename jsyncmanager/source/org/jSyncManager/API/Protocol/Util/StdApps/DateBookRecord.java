@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 3.2 2004/03/03 22:44:03 yaztromo Exp $
+// $Id: DateBookRecord.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 /** Datebook database record abstraction/parser class.
   * This class represents a Palm Datebook database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/03/03 22:44:03 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.3 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -133,8 +133,7 @@ protected synchronized void generateData() {
    // Add in the exception info, if it's present
    if (firstEntry.hasExceptionList()) {
       int count=firstEntry.getExceptionEntryCount();
-      data[i++]=(byte)((count&0xFF00)>>8);
-      data[i++]=(byte)(count&0x00FF);
+      i = UnsignedByte.copyCharToByteArray((char)count, data, i);
 
       Calendar nextEntry;
       for (j=0;j<count;j++) {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /** This class represents a ToDoList record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 public class ToDoListRecord extends DLPRecord {
    private Calendar dueDate;
@@ -81,16 +81,18 @@ protected synchronized void generateData() {
    int k = 0;
    int l = 65535;
    if(hasDueDate()) l = DLP_Date.calendar2DateType(dueDate);
-   data[k++] = (byte)((l & 0xff00) >> 8);
-   data[k++] = (byte)(l & 0xff);
-   data[k++] = (byte)((priority & 0xff00) >> 8);
-   data[k++] = (byte)(priority & 0xff);
-   byte abyte0[] = description.getBytes();
-   for(int i = 0; i < abyte0.length; i++) data[k++] = abyte0[i];
+   k = UnsignedByte.copyCharToByteArray((char)l, data, k);
+   data[k++] = (byte)0;
+   data[k++] = priority;
+   
+   byte temp[] = description.getBytes();
+   System.arraycopy(temp, 0, data, k, temp.length);
+   k+=temp.length;
 
    data[k++] = 0;
-   abyte0 = note.getBytes();
-   for(int j = 0; j < abyte0.length; j++) data[k++] = abyte0[j];
+   temp = note.getBytes();
+   System.arraycopy(temp, 0, data, k, temp.length);
+   k+=temp.length;
 
    data[k++] = 0;
 } // end-method

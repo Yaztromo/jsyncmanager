@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.6 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: AddressRecord.java,v 3.7 2004/07/26 07:13:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/26 07:13:56 $.
+  * @version $Revision: 3.7 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -243,10 +243,7 @@ protected synchronized void generateData() {
    data[i++]=(byte)((phoneFieldOrders[3] << 3) & phoneFieldOrders[2]);
    data[i++]=(byte)((phoneFieldOrders[1] << 3) & phoneFieldOrders[0]);
 
-   data[i++]=(byte)((contentFlags&0xFF000000)>>24);
-   data[i++]=(byte)((contentFlags&0x00FF0000)>>16);
-   data[i++]=(byte)((contentFlags&0x0000FF00)>>8);
-   data[i++]=(byte)((contentFlags&0x000000FF));
+   i = UnsignedByte.copyIntToByteArray(contentFlags, data, i);
 
    // Add in a null (for byte alignment)
    data[i++]=0;
@@ -254,116 +251,135 @@ protected synchronized void generateData() {
    // Finally, add in the fields
    if (checkFlags(SURNAME_FLAG)) {
       byte[] temp=surname.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
       
    if (checkFlags(GIVENNAME_FLAG)) {
       byte[] temp=givenName.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(COMPANY_FLAG)) {
       data[8]=(byte)i;         // Offset to the company field
       byte[] temp=company.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(PHONE1_FLAG)) {
       byte[] temp=phones[0].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(PHONE2_FLAG)) {
       byte[] temp=phones[1].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(PHONE3_FLAG)) {
       byte[] temp=phones[2].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(PHONE4_FLAG)) {
       byte[] temp=phones[3].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(PHONE5_FLAG)) {
       byte[] temp=phones[4].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(ADDRESS_FLAG)) {
       byte[] temp=address.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(CITY_FLAG)) {
       byte[] temp=city.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(PROVINCE_FLAG)) {
       byte[] temp=province.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(POSTALCODE_FLAG)) {
       byte[] temp=postalCode.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(COUNTRY_FLAG)) {
       byte[] temp=country.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(TITLE_FLAG)) {
       byte[] temp=title.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(CUSTOM1_FLAG)) {
       byte[] temp=customFields[0].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(CUSTOM2_FLAG)) {
       byte[] temp=customFields[1].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(CUSTOM3_FLAG)) {
       byte[] temp=customFields[2].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(CUSTOM4_FLAG)) {
       byte[] temp=customFields[3].getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
 
    if (checkFlags(NOTE_FLAG)) {
       byte[] temp=note.getBytes();
-      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      System.arraycopy(temp, 0, data, i, temp.length);
+      i+=temp.length;
       data[i++]=0;
    }
    
@@ -1101,8 +1117,8 @@ public String toString() {
       if(getPhones(i)!=null) {
          String temp=getPhoneFieldTitle(getPhoneField(i));
          buf.append(temp+":");
-         for (int j=temp.length();j<25;j++) buf.append(" ");
-         buf.append(temp+getPhones(i)+"\n");
+         for (int j=temp.length();j<24;j++) buf.append(" ");
+         buf.append(getPhones(i)+"\n");
       }
    }
    
@@ -1140,7 +1156,7 @@ public String toString(AddressAppBlock appBlock) {
       if(getPhones(i)!=null) {
          String temp=getPhoneFieldTitle(getPhoneField(i));
          buf.append(temp+":");
-         for (int j=temp.length();j<25;j++) buf.append(" ");
+         for (int j=temp.length();j<24;j++) buf.append(" ");
          buf.append(getPhones(i)+"\n");
       }
    }

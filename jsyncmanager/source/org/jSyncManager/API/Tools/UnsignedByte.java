@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.3 2004/07/26 07:14:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/26 07:14:56 $.
+  * @version $Revision: 3.3 $
   */
 
 public final class UnsignedByte {
@@ -214,6 +214,37 @@ public static char[] unsignedByteArrayToCharArray(byte[] inBuffer) {
 
 public static String toString(byte[] b) {
    return UnsignedByte.toString(b, b.length);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Copies a char to the specified byte array, placing its byte values at the specified index.
+  * @param value the char to copy into the byte array.
+  * @param dest the byte array to copy into.
+  * @param index the index in the byte array to copy into.
+  * @return the index of the next byte after the last byte in the copied char.
+  */
+public static int copyCharToByteArray(char value, byte[] dest, int index) {
+   dest[index] = (byte)((value & 0xFF00) >> 8);
+   dest[index+1] = (byte)(value & 0x00FF);
+   return index+2;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Copies an int to the specified byte array, placing its byte values at the specified index.
+  * @param value the int to copy into the byte array.
+  * @param dest the byte array to copy into.
+  * @param index the index in the byte array to copy into.
+  * @return the index of the next byte after the last byte in the copied int.
+  */
+public static int copyIntToByteArray(int value, byte[] dest, int index) {
+   dest[index]   = (byte)((value & 0xFF000000) >> 24);
+   dest[index+1] = (byte)((value & 0x00FF0000) >> 16);
+   dest[index+2] = (byte)((value & 0x0000FF00) >> 8);
+   dest[index+3] = (byte)((value & 0x000000FF));
+   
+   return index+4;
 } // end-method
 
 // ==========================================================================

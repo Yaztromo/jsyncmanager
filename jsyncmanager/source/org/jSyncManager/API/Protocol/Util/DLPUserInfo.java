@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */
@@ -248,18 +248,9 @@ public int getViewerID() {
 public byte[] object2Bytes() {
 	byte data[] = new byte[22 + userName.length() + 1];
 	int i = 0;
-	data[i++] = (byte)(userID >> 24);
-	data[i++] = (byte)((userID & 0xff0000) >> 16);
-	data[i++] = (byte)((userID & 0xff00) >> 8);
-	data[i++] = (byte)(userID & 0xff);
-	data[i++] = (byte)(viewerID >> 24);
-	data[i++] = (byte)((viewerID & 0xff0000) >> 16);
-	data[i++] = (byte)((viewerID & 0xff00) >> 8);
-	data[i++] = (byte)(viewerID & 0xff);
-	data[i++] = (byte)(lastSyncHostID >> 24);
-	data[i++] = (byte)((lastSyncHostID & 0xff0000) >> 16);
-	data[i++] = (byte)((lastSyncHostID & 0xff00) >> 8);
-	data[i++] = (byte)(lastSyncHostID & 0xff);
+   i = UnsignedByte.copyIntToByteArray(userID, data, i);
+   i = UnsignedByte.copyIntToByteArray(viewerID, data, i);
+   i = UnsignedByte.copyIntToByteArray(lastSyncHostID, data, i);
 	for(int j = 0; j < 8; j++) data[i++] = 0;
 
 	if(uidChanged) data[i] |= CHANGE_USER_ID;

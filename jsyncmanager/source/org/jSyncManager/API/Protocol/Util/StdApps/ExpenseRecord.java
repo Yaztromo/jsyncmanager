@@ -20,14 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
-import org.jSyncManager.API.Tools.StringManipulator;
+import org.jSyncManager.API.Tools.*;
 
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -36,8 +36,8 @@ import java.util.GregorianCalendar;
 
 /** Expense Record for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -195,31 +195,36 @@ protected synchronized void generateData() {
    data = new byte[i];
    char c = DLP_Date.calendar2DateType(getExpenseDate());
    int j = 0;
-   data[j++] = (byte)((c & 0xff00) >> 8);
-   data[j++] = (byte)(c & 0xff);
+
+   j = UnsignedByte.copyCharToByteArray(c, data, j);
    data[j++] = getExpenseType();
    data[j++] = getPaymentType();
    data[j++] = getCurrencyType();
-   byte abyte0[] = getExpenseAmount().getBytes();
-   for(int k = 0; k < abyte0.length; k++) data[j++] = abyte0[k];
 
+   byte temp[] = getExpenseAmount().getBytes();
+   System.arraycopy(temp, 0, data, j, temp.length);
+   j+=temp.length;
    data[j++] = 0;
-   abyte0 = getExpenseVendor().getBytes();
-   for(int l = 0; l < abyte0.length; l++) data[j++] = abyte0[l];
-
+   
+   temp = getExpenseVendor().getBytes();
+   System.arraycopy(temp, 0, data, j, temp.length);
+   j+=temp.length;
    data[j++] = 0;
-   abyte0 = getExpenseCity().getBytes();
-   for(int i1 = 0; i1 < abyte0.length; i1++) data[j++] = abyte0[i1];
-
+   
+   temp = getExpenseCity().getBytes();
+   System.arraycopy(temp, 0, data, j, temp.length);
+   j+=temp.length;
    data[j++] = 0;
-   abyte0 = getExpenseAttendees().getBytes();
-   for(int j1 = 0; j1 < abyte0.length; j1++) data[j++] = abyte0[j1];
-
+   
+   temp = getExpenseAttendees().getBytes();
+   System.arraycopy(temp, 0, data, j, temp.length);
+   j+=temp.length;
    data[j++] = 0;
-   abyte0 = getExpenseNote().getBytes();
-   for(int k1 = 0; k1 < abyte0.length; k1++) data[j++] = abyte0[k1];
-
-   data[j++] = 0;
+   
+   temp = getExpenseNote().getBytes();
+   System.arraycopy(temp, 0, data, j, temp.length);
+   j+=temp.length;
+   data[j] = 0;
 } // end-method
 
 // --------------------------------------------------------------------------
