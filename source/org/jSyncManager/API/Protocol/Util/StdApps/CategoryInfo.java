@@ -20,20 +20,18 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 1.4 2002/12/18 14:25:42 dingodave Exp $
+// $Id: CategoryInfo.java,v 1.5 2002/12/20 06:00:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
-import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
-
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:53 $.
+  * @version $Revision: 1.5 $
   */
 
-public class CategoryInfo implements DLP_XMLDTD_Interface {
+public class CategoryInfo {
 	private String categoryName;
 	private byte categoryID;
 	private boolean modifiedFlag;
@@ -63,76 +61,4 @@ void setModifiedFlag(boolean flag) {
 	modifiedFlag = flag;
 }
 
-/** Get DTD String to embed in the XML file from fields in class
- * @return DTD code String
- */
-public StringBuffer getDTD() {
-    return getDTD(0, true);
-}
-
-/** Get DTD String to embed in the XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return DTD code String
- */
-public StringBuffer getDTD(int indent, boolean needHeader) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-	//Set up the DTD code embedded in the XML output
-	if (needHeader) {
-		xmlstr.append(getIndent(indent)).append("<!DOCTYPE jSyncManagerCategoryInfo [\n");
-        xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT jSyncManagerCategoryInfo");
-	}
-	xmlstr.append(" (categoryname, categoryid, modifiedflag)>\n");
-	
-	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT categoryname (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ATTLIST MAX_CATEGORIES #REQUIRED>\n");
-    xmlstr.append(getIndent(indent + 2)).append("<!ATTLIST MAX_NAME_LENGTH #REQUIRED>\n");
-    xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT categoryid (#PCDATA)>\n");
-    xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT modifiedflag (#PCDATA)>\n");
-	
-	if (needHeader) {
-		xmlstr.append(getIndent(indent)).append("]>\n");
-	}
-	
-	return xmlstr;
-}
-
-/** Get XML String to create XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return XML code String
- */
-public StringBuffer getXML(int indent) {
-	StringBuffer xmlstr = new StringBuffer();
-
-	xmlstr.append(getIndent(indent)).append("<jSyncManagerCategoryInfo");
-	xmlstr.append(" MAX_CATEGORIES=").append(MAX_CATEGORIES);
-	xmlstr.append(" MAX_NAME_LENGTH=").append(MAX_NAME_LENGTH).append(">\n");
-	xmlstr.append(getIndent(indent + 1)).append("<categoryname>").append(getCategoryName()).append("</categoryname>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<categoryID>").append(getCategoryID()).append("</categoryID>\n");
-	xmlstr.append(getIndent(indent + 1)).append("<modifiedflag>").append(getModifiedFlag()).append("</modifiedflag>\n");
-	
-	return xmlstr;
-}
-
-public StringBuffer getXMLHeader() {
-    StringBuffer xmlstr = getDTD();
-    xmlstr.append("<jSyncManagerCategoryInfo>\n");
-    return xmlstr;
-}
-
-public StringBuffer getXMLTrailer() {
-	return new StringBuffer("</jSyncManagerCategoryInfo>\n");
-}
-
-protected static StringBuffer getIndent(int newlevel) {
-	StringBuffer tmpstr = new StringBuffer();
-
-	for (int ind = 0; ind < newlevel; ind++) {
-		tmpstr.append("\t");
-	}
-
-	return tmpstr;
-}
 }

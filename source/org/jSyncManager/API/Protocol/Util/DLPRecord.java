@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.10 2002/12/22 05:34:47 yaztromo Exp $
+// $Id: DLPRecord.java,v 1.11 2002/12/30 07:35:28 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,11 +34,11 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/22 05:34:47 $.
-  * @version $Revision: 1.10 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/30 07:35:28 $.
+  * @version $Revision: 1.11 $
   */
   
-public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
+public class DLPRecord implements Serializable {
    protected byte inputData[];
     
    protected int  recordID = (byte)0;

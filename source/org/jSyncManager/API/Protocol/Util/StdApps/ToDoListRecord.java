@@ -20,13 +20,12 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.8 2002/12/21 19:07:20 dingodave Exp $
+// $Id: ToDoListRecord.java,v 1.9 2002/12/30 07:50:55 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
-import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
 import org.jSyncManager.API.Tools.*;
 import java.util.*;
@@ -35,11 +34,11 @@ import java.util.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/21 19:07:20 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/30 07:50:55 $.
+  * @version $Revision: 1.9 $
   */
 
-public class ToDoListRecord extends DLPRecord implements DLP_XMLDTD_Interface {
+public class ToDoListRecord extends DLPRecord {
    private Calendar dueDate;
    private byte priority;
    private String description;

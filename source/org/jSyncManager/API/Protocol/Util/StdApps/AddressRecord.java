@@ -20,13 +20,12 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.11 2002/12/30 07:38:03 dingodave Exp $
+// $Id: AddressRecord.java,v 1.12 2002/12/30 07:50:55 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.DLPFunctionCallException;
-import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Tools.*;
 
@@ -34,11 +33,11 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/30 07:38:03 $.
-  * @version $Revision: 1.11 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/30 07:50:55 $.
+  * @version $Revision: 1.12 $
   */
 
-public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
+public class AddressRecord extends DLPRecord {
 	// MAX NUMBER of ARRAY FIELDS
 	public static final int MAX_PHONES = 5;
 	public static final int MAX_CUSTOMFIELDS = 4;
