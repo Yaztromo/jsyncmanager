@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: SettingsDialog.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -39,6 +39,8 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
 import java.util.HashMap;
+import java.util.ResourceBundle;
+
 import org.jSyncManager.Client.Layout.TableLayout;
 
 public class SettingsDialog extends JDialog {
@@ -50,10 +52,11 @@ public class SettingsDialog extends JDialog {
   private JButton help;
 
   private UserPreferences preferences;
+  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
-  public static final String CONNECTIONS_TAB = "Connection";
-  public static final String JCONDUITS_TAB   = "jConduits";
-  public static final String PREFERENCES_TAB = "Preferences";
+  public static final String CONNECTIONS_TAB = rb.getString("connection_option");
+  public static final String JCONDUITS_TAB   = rb.getString("jconduits2");
+  public static final String PREFERENCES_TAB = rb.getString("preferences_option");
 
   public SettingsDialog(Frame owner, UserPreferences preferences) {
 
@@ -67,7 +70,7 @@ public class SettingsDialog extends JDialog {
 
     this.setModal(true);
     this.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-    this.setTitle("Settings");
+    this.setTitle(rb.getString("settings_option"));
 
     int border = 10;
     double[][] sizes = {
@@ -109,10 +112,9 @@ public class SettingsDialog extends JDialog {
   }
 
   private JPanel buildButtonPanel() {
-
-    ok = new JButton("OK");
-    cancel = new JButton("Cancel");
-    help = new JButton("Help");
+    ok = new JButton(rb.getString("ok_button"));
+    cancel = new JButton(rb.getString("cancel_button"));
+    help = new JButton(rb.getString("help_option"));
 
     final JDialog temp = this;
     cancel.addActionListener(new ActionListener() {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,10 +38,12 @@ import javax.swing.*;
 
 import org.jSyncManager.Client.Layout.TableLayout;
 import java.awt.*;
+import java.util.ResourceBundle;
 
 public class ConnectionPanel extends AbstractSettingsPanel {
 
   private JComboBox connection;
+  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
   public ConnectionPanel(UserPreferences preferences) {
     super(preferences);
@@ -76,8 +78,8 @@ public class ConnectionPanel extends AbstractSettingsPanel {
     connection.setOpaque(false);
     connection.setBorder(BorderFactory.createLineBorder(Color.orange));
 
-    JButton install = new JButton("Install...");
-    JButton remove = new JButton("Remove...");
+    JButton install = new JButton(rb.getString("install"));
+    JButton remove = new JButton(rb.getString("remove"));
 
     panel.add(connection, "1, 1");
     panel.add(install, "4, 1");

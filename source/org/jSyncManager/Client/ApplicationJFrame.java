@@ -20,10 +20,17 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
+
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+import java.io.*;
+
+import org.jSyncManager.API.Threads.*;
 
 /**
  * <p>Title: </p>
@@ -33,11 +40,6 @@ package org.jSyncManager.Client;
  * @author unascribed
  * @version 1.0
  */
-
-import javax.swing.*;
-import java.awt.event.*;
-import java.awt.*;
-import java.io.*;
 
 public class ApplicationJFrame extends JFrame {
 
@@ -73,7 +75,7 @@ public class ApplicationJFrame extends JFrame {
     menuBar.setPreferences(preferences);
 
     this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    this.setTitle("jSyncManager 3.0");
+    this.setTitle("jSyncManager "+Synchronizer.getVersion());
     this.setIconImage(icon.getImage());
     this.setJMenuBar(menuBar);
     this.getContentPane().setBackground(java.awt.Color.black);

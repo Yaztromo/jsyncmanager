@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AboutDialog.java,v 1.1 2003/02/28 04:11:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,10 +36,14 @@ package org.jSyncManager.Client;
 
 import javax.swing.*;
 import java.awt.Frame;
+import java.util.ResourceBundle;
+
+import org.jSyncManager.API.Threads.Synchronizer;
 
 public class AboutDialog extends JDialog {
 
   private String LOGO_LARGE = "org/jSyncManager/Client/Resources/Images/logo_large.gif";
+  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
   public AboutDialog(Frame frame) {
     super(frame);
@@ -58,17 +62,15 @@ public class AboutDialog extends JDialog {
 //    scrollPane.setBorder(null);
 //    scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
 
-    String aboutText = "jSyncManager, version 3.0. <BR>Developed by the jSyncManager Team <BR>Copyright (c) 1999 - 2003 Brad BARCLAY <BRCopyright (c) 2002 - 2003 Dave Bartmess, Ian Dallas, et al. <BR>Licensed under the GNU General Public license. <BR><BR>www.jsyncmanager.org | info@jsyncmanager.org";
+    String aboutText = "jSyncManager, "+Synchronizer.getVersion()+rb.getString("version.info");
     textPane.setText(aboutText);
 
     this.getContentPane().add(new JLabel(logo));
     this.getContentPane().add(textPane, java.awt.BorderLayout.SOUTH);
 
     this.getContentPane().setBackground(java.awt.Color.white);
-    this.setTitle("About jSynchManager");
+    this.setTitle(rb.getString("jsyncman.about"));
 
   }
-
-
 
 }

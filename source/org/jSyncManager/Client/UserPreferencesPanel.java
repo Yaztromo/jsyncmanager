@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -29,6 +29,7 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.io.File;
 import java.awt.FlowLayout;
+import java.util.ResourceBundle;
 
 /**
  * <p>Title: </p>
@@ -43,13 +44,14 @@ public class UserPreferencesPanel extends JPanel {
 
   private JTextField dataExportDirectory;
   private UserPreferences preferences;
+  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
   public UserPreferencesPanel(UserPreferences preferences) {
 
     FlowLayout flow = (FlowLayout) this.getLayout();
     flow.setAlignment(flow.LEFT);
 
-    this.add(new JLabel("Export Directory"));
+    this.add(new JLabel(rb.getString("export_dir")));
     this.add(buildDataExportDirectoryField(preferences.getDataExportDirectory()));
 
   }
@@ -89,7 +91,7 @@ public class UserPreferencesPanel extends JPanel {
     // Allows local instance to be referenced in an annonymous class
     final JPanel temp = this;
 
-    JButton browse = new JButton("Browse...");
+    JButton browse = new JButton(rb.getString("browse"));
     browse.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent e) {
         JFileChooser chooser = new JFileChooser();

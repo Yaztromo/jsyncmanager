@@ -20,12 +20,13 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
 import javax.swing.JPanel;
+import java.util.ResourceBundle;
 
 /**
  * <p>Title: </p>
@@ -47,6 +48,7 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
   protected JList jConduitList;
   protected HashMap isJConduitActive;
   protected ArrayList jConduitNames;
+  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
   public jConduitsPanel(UserPreferences preferences) {
 
@@ -89,8 +91,8 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
     JScrollPane scrollPane = new JScrollPane(jConduitList);
     scrollPane.setBorder(BorderFactory.createLineBorder(java.awt.Color.orange));
 
-    JButton install = new JButton("Install...");
-    JButton remove = new JButton("Remove...");
+    JButton install = new JButton(rb.getString("install"));
+    JButton remove = new JButton(rb.getString("remove"));
 
     install.setAlignmentX(JPanel.RIGHT_ALIGNMENT);
     remove.setAlignmentX(JPanel.RIGHT_ALIGNMENT);
@@ -171,36 +173,3 @@ class CustomTableModel extends DefaultTableModel {
   }
 }
 
-class CustomCellRenderer implements javax.swing.table.TableCellRenderer {
-
-     // This is the only method defined by ListCellRenderer.
-     // We just reconfigure the JLabel each time we're called.
-  public java.awt.Component getTableCellRendererComponent(JTable table,
-      Object value,
-      boolean isSelected,
-      boolean hasFocus,
-      int row,
-      int column) {
-
-    JPanel panel = new JPanel();
-    panel.add(buildJCheckBox(true));
-    panel.add(new JLabel(value.toString()));
-    return panel;
-
-  }
-
-     protected JCheckBox buildJCheckBox(boolean on) {
-       JCheckBox box = new JCheckBox();
-//    String name = (String) this.jConduitNames.get(row);
-//    Boolean b = (Boolean) this.isJConduitActive.get(name);
-//    box.setSelected(b.booleanValue());
-       if (on) {
-         box.setText("On");
-       }
-       else {
-         box.setText("Off");
-       }
-       return box;
-     }
-
-}

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,6 +35,7 @@ package org.jSyncManager.Client;
  */
 
 import javax.swing.*;
+import java.util.ResourceBundle;
 
 public class ApplicationJMenuBar extends JMenuBar {
 
@@ -43,28 +44,30 @@ public class ApplicationJMenuBar extends JMenuBar {
   private UserPreferences preferences;
   private ButtonGroup onSyncOptionsGroup;
 
-  public static String ON_SYNC_STANDARD_SYNC = "Stanard Sync";
-  public static String ON_SYNC_RESTORE       = "Restore";
-  public static String ON_SYNC_BACKUP        = "Backup";
+  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+
+  public static String ON_SYNC_STANDARD_SYNC = rb.getString("standard_sync");
+  public static String ON_SYNC_RESTORE       = rb.getString("restore_sync");
+  public static String ON_SYNC_BACKUP        = rb.getString("backup_sync");
 
   public ApplicationJMenuBar(ApplicationJFrame frame) {
 
     this.parentFrame = frame;
 
-    JMenu file = new JMenu("File");
-    JMenu settings = new JMenu("Settings");
-    JMenu help = new JMenu("Help");
+    JMenu file = new JMenu(rb.getString("file_option"));
+    JMenu settings = new JMenu(rb.getString("settings_option"));
+    JMenu help = new JMenu(rb.getString("help_option"));
 
-    JMenuItem export      = new JMenuItem("Export Data...");
-    JMenuItem log         = new JMenuItem("View Log...");
-    JMenuItem quit        = new JMenuItem("Quit");
-    JMenuItem connection  = new JMenuItem("Connection...");
-    JMenuItem jConduits   = new JMenuItem("jConduits...");
-    JMenuItem preferencesMenuItem = new JMenuItem("Preferences...");
-    JMenuItem helpTopics  = new JMenuItem("Help Topics");
-    JMenuItem about       = new JMenuItem("About jSyncmanager");
+    JMenuItem export      = new JMenuItem(rb.getString("export_data"));
+    JMenuItem log         = new JMenuItem(rb.getString("view_log"));
+    JMenuItem quit        = new JMenuItem(rb.getString("quit_option"));
+    JMenuItem connection  = new JMenuItem(rb.getString("connection"));
+    JMenuItem jConduits   = new JMenuItem(rb.getString("jconduits"));
+    JMenuItem preferencesMenuItem = new JMenuItem(rb.getString("preferences_option"));
+    JMenuItem helpTopics  = new JMenuItem(rb.getString("help_topics"));
+    JMenuItem about       = new JMenuItem(rb.getString("about_jsyncmanager"));
 
-    JMenu     onSync      = new JMenu("On Sync");
+    JMenu     onSync      = new JMenu(rb.getString("sync_type"));
     JMenuItem synchronize = new JRadioButtonMenuItem(this.ON_SYNC_STANDARD_SYNC);
     JMenuItem backup      = new JRadioButtonMenuItem(this.ON_SYNC_BACKUP);
     JMenuItem restore     = new JRadioButtonMenuItem(this.ON_SYNC_RESTORE);
@@ -101,7 +104,6 @@ public class ApplicationJMenuBar extends JMenuBar {
     log.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent e) {
         LogJFrame logFrame = new LogJFrame(temp, getPreferences());
-        logFrame.setText("Blah, blah, blah. <br><br>Yada, yada, yada.");
         logFrame.show();
       }
     });

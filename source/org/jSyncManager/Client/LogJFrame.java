@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,18 +42,22 @@ import java.awt.Dimension;
 import java.awt.Color;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.util.ResourceBundle;
+
+import org.jSyncManager.Client.GUIParts.*;
 
 public class LogJFrame extends JFrame {
 
   private JEditorPane textArea;
   private UserPreferences preferences;
+  private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
   public LogJFrame(JFrame parent, UserPreferences preferences) {
 
     this.preferences = preferences;
 
     textArea = new JEditorPane("text/html", "");
-    textArea.setEditable(true);
+    textArea.setEditable(false);
     JScrollPane scrollPane = new JScrollPane(textArea);
     scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
     this.setBackground(Color.white);
@@ -64,7 +68,7 @@ public class LogJFrame extends JFrame {
     setSizeTo95PercentOfParent(parent);
     this.setJMenuBar(this.buildJMenuBar());
     this.setIconImage(parent.getIconImage());
-    this.setTitle("Sync Log");
+    this.setTitle(rb.getString("sync_log"));
 //    this.setLocationRelativeTo(parent);
 
   }
@@ -89,8 +93,8 @@ public class LogJFrame extends JFrame {
 
     JMenuBar menuBar = new JMenuBar();
 
-    JMenu file = new JMenu("File");
-    JMenu edit = new JMenu("Edit");
+    JMenu file = new JMenu(rb.getString("file_option"));
+    JMenu edit = new JMenu(rb.getString("edit_option"));
 
     AbstractAction exitAction = new AbstractAction() {
       public void actionPerformed(ActionEvent e) {
@@ -110,9 +114,9 @@ public class LogJFrame extends JFrame {
       }
     };
 
-    exitAction.putValue(AbstractAction.NAME, "Exit");
-    saveAction.putValue(AbstractAction.NAME, "Save...");
-    copyAction.putValue(AbstractAction.NAME, "Copy");
+    exitAction.putValue(AbstractAction.NAME, rb.getString("exit_option"));
+    saveAction.putValue(AbstractAction.NAME, rb.getString("save_option"));
+    copyAction.putValue(AbstractAction.NAME, rb.getString("copy_option"));
 
     menuBar.add(file);
     menuBar.add(edit);
@@ -151,7 +155,8 @@ public class LogJFrame extends JFrame {
 
       }
       catch (IOException e) {
-        JOptionPane.showMessageDialog(this, "Unable to save log file: " + e.getMessage(), "Error Saving", JOptionPane.ERROR_MESSAGE);
+         // We should use our own detailed error message dialog here.
+        JOptionPane.showMessageDialog(this, rb.getString("logfile.saveerror")+" " + e.getMessage(), rb.getString("logfile.saveerror2"), JOptionPane.ERROR_MESSAGE);
       }
     }
 
