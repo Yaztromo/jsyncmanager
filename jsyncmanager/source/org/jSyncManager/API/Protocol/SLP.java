@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 3.8 2004/10/07 06:30:26 yaztromo Exp $
+// $Id: SLP.java,v 3.9 2004/10/12 20:37:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,217 +36,217 @@ import java.io.*;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/07 06:30:26 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 20:37:30 $.
+  * @version $Revision: 3.9 $
   */
 
 public class SLP {
 
 // ..........................................................................
 
-	// --- Output Handler Class begins
+   // --- Output Handler Class begins
    /** The SLP Output Handler class.
      * This inner class is an extension of Thread that will handle all SLP output
      * to the underlying transport within its own threadspace.
      */
-	class OutputHandler extends Thread {
+   class OutputHandler extends Thread {
       /** The body of the thread, handling output of packet data as it becomes available.
         * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/Thread.html#run()">java.lang.Thread.run()</A>
         */
-		public void run() {
-			while(connected) {
-				try {
+      public void run() {
+         while(connected) {
+            try {
                SLP_Packet nextPktObj = (SLP_Packet)outputQueue.getNextElement();
-					byte nextPkt[] = nextPktObj.packet2Bytes(true);
-					if(debugMode) {
-						StringBuffer stringbuffer = new StringBuffer("");
-						stringbuffer.append("[SLP]  > Writing packet: \n");
-						stringbuffer.append(nextPktObj.toString());
-						System.err.println(stringbuffer.toString());
-					}
+               byte nextPkt[] = nextPktObj.packet2Bytes(true);
+               if(debugMode) {
+                  StringBuffer stringbuffer = new StringBuffer("");
+                  stringbuffer.append("[SLP]  > Writing packet: \n");
+                  stringbuffer.append(nextPktObj.toString());
+                  System.err.println(stringbuffer.toString());
+               }
                if (Thread.interrupted()) {
                   // This thread has been interrupted -- abort output.
                   continue;
                } /* endif */
-					transport.writeBytes(nextPkt);
-					if(debugMode) out.println("[SLP]  > Output Handler wrote packet containing " + nextPkt.length + " bytes.");
-				} catch(CircularQueueUnderrunException ex) {
-					if(debugMode) out.println("[SLP]  > Output handler suspending...");
-					synchronized(this) {
-						try {
-							wait();
-						} catch (InterruptedException e) {
-							// Do nothing
-						} finally {
-							if(debugMode) out.println("[SLP]  > Output Handler resuming...");
-						}
-					}
-				}
-			}
-		}
-	} // end-inner-class
-	// --- Output Handler Class ends
+               transport.writeBytes(nextPkt);
+               if(debugMode) out.println("[SLP]  > Output Handler wrote packet containing " + nextPkt.length + " bytes.");
+            } catch(CircularQueueUnderrunException ex) {
+               if(debugMode) out.println("[SLP]  > Output handler suspending...");
+               synchronized(this) {
+                  try {
+                     wait();
+                  } catch (InterruptedException e) {
+                     // Do nothing
+                  } finally {
+                     if(debugMode) out.println("[SLP]  > Output Handler resuming...");
+                  } // end-catch
+               } // end-synchronized
+            } // end-catch
+         } // end-while
+      } // end-method
+   } // end-inner-class
+   // --- Output Handler Class ends
 
 // ..........................................................................
 
-	// --- Input Handler Class begins	
+   // --- Input Handler Class begins   
    /** The SLP Input Handler class.
      * This inner class is an extension of Thread that will handle all SLP input
      * from the underlying transport within its own threadspace.
      */
-	class InputHandler extends Thread {
+   class InputHandler extends Thread {
       /** The body of the thread, handling input of packet data as it becomes available.
         * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/Thread.html#run()">java.lang.Thread.run()</A>
         */
-		public void run() {
-			while(connected) {
-				boolean flag1 = false;
-				boolean flag2 = false;
-				boolean flag3 = false;
-				SLP_Packet slp_packet = new SLP_Packet();
-				while(!((flag1 & flag2) & flag3)) {
-					boolean flag4 = false;
-					byte byte0 = transport.readByte();
-					if(byte0 == SLP_Packet.PREAMBLE[0]) {
-						flag1 = true;
-						flag4 = true;
-					}
-					if(byte0 == SLP_Packet.PREAMBLE[1]) {
-						flag4 = true;
-						if(flag1 & (!flag2)) {
-							flag2 = true;
-						} else {
-							flag1 = false;
-							flag2 = false;
-						}
-					}
-					if(byte0 == SLP_Packet.PREAMBLE[2]) {
-						flag4 = true;
-						if(flag2 & (!flag3)) {
-							flag3 = true;
-						} else {
-							flag1 = false;
-							flag2 = false;
-							flag3 = false;
-						}
-					}
-					if(!flag4) {
-						flag1 = false;
-						flag2 = false;
-						flag3 = false;
-					}
-				}
+      public void run() {
+         while(connected) {
+            boolean flag1 = false;
+            boolean flag2 = false;
+            boolean flag3 = false;
+            SLP_Packet slp_packet = new SLP_Packet();
+            while(!((flag1 & flag2) & flag3)) {
+               boolean flag4 = false;
+               byte byte0 = transport.readByte();
+               if(byte0 == SLP_Packet.PREAMBLE[0]) {
+                  flag1 = true;
+                  flag4 = true;
+               } // end-if
+               if(byte0 == SLP_Packet.PREAMBLE[1]) {
+                  flag4 = true;
+                  if(flag1 & (!flag2)) {
+                     flag2 = true;
+                  } else {
+                     flag1 = false;
+                     flag2 = false;
+                  } // end-if
+               } // end-if
+               if(byte0 == SLP_Packet.PREAMBLE[2]) {
+                  flag4 = true;
+                  if(flag2 & (!flag3)) {
+                     flag3 = true;
+                  } else {
+                     flag1 = false;
+                     flag2 = false;
+                     flag3 = false;
+                  } // end-if
+               } // end-if
+               if(!flag4) {
+                  flag1 = false;
+                  flag2 = false;
+                  flag3 = false;
+               } // end-if
+            } // end-while
 
-				if(debugMode) out.println("[SLP]  < Found valid preamble (Receiving Packet).");
-				slp_packet.destinationSocket = transport.readByte();
-				slp_packet.sourceSocket = transport.readByte();
-				slp_packet.packetType = transport.readByte();
-				byte byte1 = transport.readByte();
-				byte byte3 = transport.readByte();
-				slp_packet.bodySize = UnsignedByte.unsignedBytes2Char(byte1, byte3);
-				if(debugMode) out.println("[SLP]  - Header says this packet contains " + (int)slp_packet.bodySize + " bytes of data. (Size bytes: " + byte1 + ", " + byte3 + ")");
-				slp_packet.transactionID = transport.readByte();
-				slp_packet.checksum = transport.readByte();
-				if(!slp_packet.checkHeaderChecksum()) {
-					if(debugMode) out.println("[SLP]  - Received packet with checksum mismatch error. (Expecting " + slp_packet.calcHeaderChecksum() + ", but got " + slp_packet.checksum + ").");
-					if(debugMode) out.println("[SLP]  - Header data follows: ");
-					if(debugMode) out.println("[SLP]  - \tPreamble: \t\tBE EF ED");
-					if(debugMode) out.println("[SLP]  -\tDestination:\t" + slp_packet.destinationSocket);
-					if(debugMode) out.println("[SLP]  -\tSource:\t\t\t" + slp_packet.sourceSocket);
-					if(debugMode) out.println("[SLP]  -\tType:\t\t\t" + slp_packet.packetType);
-					if(debugMode) out.println("[SLP]  -\tBody Size:\t\t" + (int)slp_packet.bodySize);
-					if(debugMode) out.println("[SLP]  -\tTransaction ID:\t" + slp_packet.transactionID);
-					if(debugMode) out.println("[SLP]  -\tChecksum:\t\t" + slp_packet.checksum);
-				} else {
-					slp_packet.data = new byte[slp_packet.bodySize];
-					for(char c = 0; c < slp_packet.bodySize; c++) slp_packet.data[c] = transport.readByte();
-					byte byte2 = transport.readByte();
-					byte byte4 = transport.readByte();
+            if(debugMode) out.println("[SLP]  < Found valid preamble (Receiving Packet).");
+            slp_packet.destinationSocket = transport.readByte();
+            slp_packet.sourceSocket = transport.readByte();
+            slp_packet.packetType = transport.readByte();
+            byte byte1 = transport.readByte();
+            byte byte3 = transport.readByte();
+            slp_packet.bodySize = UnsignedByte.unsignedBytes2Char(byte1, byte3);
+            if(debugMode) out.println("[SLP]  - Header says this packet contains " + (int)slp_packet.bodySize + " bytes of data. (Size bytes: " + byte1 + ", " + byte3 + ")");
+            slp_packet.transactionID = transport.readByte();
+            slp_packet.checksum = transport.readByte();
+            if(!slp_packet.checkHeaderChecksum()) {
+               if(debugMode) out.println("[SLP]  - Received packet with checksum mismatch error. (Expecting " + slp_packet.calcHeaderChecksum() + ", but got " + slp_packet.checksum + ").");
+               if(debugMode) out.println("[SLP]  - Header data follows: ");
+               if(debugMode) out.println("[SLP]  - \tPreamble: \t\tBE EF ED");
+               if(debugMode) out.println("[SLP]  -\tDestination:\t" + slp_packet.destinationSocket);
+               if(debugMode) out.println("[SLP]  -\tSource:\t\t\t" + slp_packet.sourceSocket);
+               if(debugMode) out.println("[SLP]  -\tType:\t\t\t" + slp_packet.packetType);
+               if(debugMode) out.println("[SLP]  -\tBody Size:\t\t" + (int)slp_packet.bodySize);
+               if(debugMode) out.println("[SLP]  -\tTransaction ID:\t" + slp_packet.transactionID);
+               if(debugMode) out.println("[SLP]  -\tChecksum:\t\t" + slp_packet.checksum);
+            } else {
+               slp_packet.data = new byte[slp_packet.bodySize];
+               for(char c = 0; c < slp_packet.bodySize; c++) slp_packet.data[c] = transport.readByte();
+               byte byte2 = transport.readByte();
+               byte byte4 = transport.readByte();
                slp_packet.CRC = UnsignedByte.unsignedBytes2Char(byte2, byte4);
-					if(!slp_packet.checkCRC()) {
-						if(debugMode) {
-							out.println("[SLP]  < Received packet with CRC mismatch error. (Expecting " + (int)slp_packet.calcCRC() + ", but got " + (int)slp_packet.CRC + ".  Individual bytes: " + UnsignedByte.toString(byte2) + " " + UnsignedByte.toString(byte4) + ").");
-							StringBuffer stringbuffer = new StringBuffer("[SLP] > Packet data containing incorrect CRC as follows: \n");
-							stringbuffer.append(slp_packet.toString());
-							out.println(stringbuffer.toString());
-						}
-					} else {
-						if (debugMode) {
-							StringBuffer stringbuffer = new StringBuffer("[SLP]  < Received packet: \n");
-							stringbuffer.append(slp_packet.toString());
-							out.println(stringbuffer.toString());
-						}
-						switch(slp_packet.packetType) {
-							case 0: /* '\0' */
-								handleSystemPacket(slp_packet);
-								break;
+               if(!slp_packet.checkCRC()) {
+                  if(debugMode) {
+                     out.println("[SLP]  < Received packet with CRC mismatch error. (Expecting " + (int)slp_packet.calcCRC() + ", but got " + (int)slp_packet.CRC + ".  Individual bytes: " + UnsignedByte.toString(byte2) + " " + UnsignedByte.toString(byte4) + ").");
+                     StringBuffer stringbuffer = new StringBuffer("[SLP] > Packet data containing incorrect CRC as follows: \n");
+                     stringbuffer.append(slp_packet.toString());
+                     out.println(stringbuffer.toString());
+                  } // end-if
+               } else {
+                  if (debugMode) {
+                     StringBuffer stringbuffer = new StringBuffer("[SLP]  < Received packet: \n");
+                     stringbuffer.append(slp_packet.toString());
+                     out.println(stringbuffer.toString());
+                  } // end-if
+                  switch(slp_packet.packetType) {
+                     case 0: /* '\0' */
+                        handleSystemPacket(slp_packet);
+                        break;
 
-							case 1: /* '\001' */
-								handleCMPPacket(slp_packet);
-								break;
+                     case 1: /* '\001' */
+                        handleCMPPacket(slp_packet);
+                        break;
 
-							case 2: /* '\002' */
-								handlePADPacket(slp_packet);
-								break;
+                     case 2: /* '\002' */
+                        handlePADPacket(slp_packet);
+                        break;
 
-							case 3: /* '\003' */
-								handleTestPacket(slp_packet);
-								break;
-						}
-					}
-				}
-			}
-		}
-	} // end-inner-class
-	// --- Input Handler Class ends	
+                     case 3: /* '\003' */
+                        handleTestPacket(slp_packet);
+                        break;
+                  } // end-switch
+               } // end-if
+            } // end-if
+         } // end-while
+      } // end-method
+   } // end-inner-class
+   // --- Input Handler Class ends   
 
 // ..........................................................................
 
-	// Class variables
+   // Class variables
    /** The debug socket.                                                   */
-	public static final byte DEBUG_SOCKET = 0;
+   public static final byte DEBUG_SOCKET = 0;
 
    /** The console socket.                                                 */
-	public static final byte CONSOLE_SOCKET = 1;
+   public static final byte CONSOLE_SOCKET = 1;
 
    /** The remote UI socket.                                               */
-	public static final byte REMOTE_UI_SOCKET = 2;
+   public static final byte REMOTE_UI_SOCKET = 2;
 
    /** The Desktop Link Protocol Socket
      * Note:  all standard data synchronization occurs within the DLP socket.
      */
-	public static final byte DLP_SOCKET = 3;
+   public static final byte DLP_SOCKET = 3;
 
    /** The first available user socket.                                    */
-	public static final byte FIRST_SOCKET = 4;
+   public static final byte FIRST_SOCKET = 4;
 
    /** The next available socket value.                                    */
-	public static byte NEXT_SOCKET = 4;
+   public static byte NEXT_SOCKET = 4;
 
    /** A field to flag wether or not packet dumping should be enabled for all
      * SLP protocol handler instances.
      * This packet dump field is set to <b>false</b> by default.
      */
-	public static boolean ENABLE_PKT_DUMP = false;
+   public static boolean ENABLE_PKT_DUMP = false;
 
-	// Object Variables
+   // Object Variables
    /** The default I/O queue length.                                       */
-	private static int queueLength = PADP.DEFAULT_QUEUE_LENGTH;
+   private static int queueLength = PADP.DEFAULT_QUEUE_LENGTH;
 
    /** The transport to use for all SLP data I/O.                          */
-	private SLPTransportInterface transport;
+   private SLPTransportInterface transport;
 
    /** A flag to denote the connection state.
      * This will be set to <b>true</b> if the protocol is connected to the remote end,
      * <b>false</b> otherwise.
      */
-	private volatile boolean connected = false;
+   private volatile boolean connected = false;
 
    /** The debug mode flag.
      * Set to <b>true</b> if you'd like to dump packet data 
      * to a PrintStream, <b>false</b> otherwise (default: false).
      */
-	private boolean debugMode = false;
+   private boolean debugMode = false;
 
    /** The SLP Output Packet Queue.                                        */
    private CircularQueue outputQueue;
@@ -255,17 +255,17 @@ public class SLP {
    private CircularQueue inputQueue;
 
    /** A handle to an active instance of the OutputThread inner class.     */
-	private OutputHandler outputThread = new OutputHandler();;
+   private OutputHandler outputThread = new OutputHandler();;
 
    /** A handle to an active instance of the InputThread inner class.      */
-	private InputHandler inputThread = new InputHandler();;
+   private InputHandler inputThread = new InputHandler();;
 
    /** The print stream to use for packet dumping.
      * The default is System.out.
      * @see SLP#debugMode
      * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/System.html#out">java.lang.System.err</A>
      */
-	private PrintStream out = System.out;
+   private PrintStream out = System.out;
 
 // ==========================================================================
 
@@ -295,22 +295,22 @@ public SLP(SLPTransportInterface trans) {
             transport = trans;
          } /* endcatch */
    } else {
-	  transport = trans;
+     transport = trans;
    } /* endif */
 
    inputQueue = new CircularQueue(queueLength);
    outputQueue = new CircularQueue(queueLength);
 
-	inputThread.setDaemon(true);
-	outputThread.setDaemon(true);
-	inputThread.setPriority(7);
-	outputThread.setPriority(7);
+   inputThread.setDaemon(true);
+   outputThread.setDaemon(true);
+   inputThread.setPriority(7);
+   outputThread.setPriority(7);
 
-	if(System.getProperty("jsyncman.slpdebug")!=null) {
-		ENABLE_PKT_DUMP=System.getProperty("jsyncman.slpdebug").toLowerCase().equals("true");
-	}
+   if(System.getProperty("jsyncman.slpdebug")!=null) {
+      ENABLE_PKT_DUMP=System.getProperty("jsyncman.slpdebug").toLowerCase().equals("true");
+   } // end-if
 
-	if (ENABLE_PKT_DUMP) enableDebugMode();
+   if (ENABLE_PKT_DUMP) enableDebugMode();
 } // end-constructor
 
 // ==========================================================================
@@ -320,17 +320,17 @@ public SLP(SLPTransportInterface trans) {
   * the transport for a connection, followed by SLP packet data.
   */
 public synchronized void connect() {
-	try {
-		transport.open();
-		connected = true;
-	} catch(TransportException ex) {
-		out.println("[SLP]  - Unable to open connection to the transport interface!\n"+ex.toString());
-		out.println("[SLP]  - Aborting SLP read thread...");
-		return;
-	}
+   try {
+      transport.open();
+      connected = true;
+   } catch(TransportException ex) {
+      out.println("[SLP]  - Unable to open connection to the transport interface!\n"+ex.toString());
+      out.println("[SLP]  - Aborting SLP read thread...");
+      return;
+   } // end-catch
 
-	outputThread.start();
-	inputThread.start();
+   outputThread.start();
+   inputThread.start();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -339,30 +339,30 @@ public synchronized void connect() {
   * Calling this method will disengage the SLP protocol handler from the transport.
   */
 public synchronized void disconnect() {
-	if(!connected) return;
-	if(debugMode) out.println("[SLP]  - SLP received disconnect command...");
-	connected = false;
+   if(!connected) return;
+   if(debugMode) out.println("[SLP]  - SLP received disconnect command...");
+   connected = false;
 
    outputQueue.clear();
    inputQueue.clear();
 
-	try {
-		synchronized(outputThread) {
-			if(debugMode) out.println("[SLP]  - Stopping output thread...");
-			outputThread.interrupt();
-		}
+   try {
+      synchronized(outputThread) {
+         if(debugMode) out.println("[SLP]  - Stopping output thread...");
+         outputThread.interrupt();
+      } // end-synchronized
 
-		synchronized(inputThread) {
-			if(debugMode) out.println("[SLP]  - Stopping input thread...");
-			inputThread.interrupt();
-		}
+      synchronized(inputThread) {
+         if(debugMode) out.println("[SLP]  - Stopping input thread...");
+         inputThread.interrupt();
+      } // end-synchronized
 
-		if(debugMode) out.println("[SLP]  - All threads stopped...closing transport...");
-		transport.close();
-		if(debugMode) out.println("[SLP]  - Stop complete.");
-	} catch(Exception exception) {
-		out.println("*** Unable to close the connection to the transport: " + exception.toString());
-	}
+      if(debugMode) out.println("[SLP]  - All threads stopped...closing transport...");
+      transport.close();
+      if(debugMode) out.println("[SLP]  - Stop complete.");
+   } catch(Exception exception) {
+      out.println("*** Unable to close the connection to the transport: " + exception.toString());
+   } // end-catch
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -381,8 +381,8 @@ public synchronized void enableDebugMode() {
       } // end-catch
    } // end-if
 
-	out.println("[SLP]  - SLP Debugging Mode enabled.  Build $Date: 2004/10/07 06:30:26 $");
-	debugMode = true;
+   out.println("[SLP]  - SLP Debugging Mode enabled.  Build $Date: 2004/10/12 20:37:30 $");
+   debugMode = true;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -396,12 +396,12 @@ public synchronized void enableDebugMode() {
   * @see CMP_DLP
   */
 protected void handleCMPPacket(SLP_Packet pkt) {
-	if(debugMode) {
-		out.println("[SLP]  > Received CMP packet...");
-		out.println("*** CMP_PACKET type received by SLP Protocol Manager Class.");
-		out.println("*** This packet type is no longer valid.  Please upgrade your");
-		out.println("*** PalmPilot to the latest ROM revision to avoid this error.");
-	}
+   if(debugMode) {
+      out.println("[SLP]  > Received CMP packet...");
+      out.println("*** CMP_PACKET type received by SLP Protocol Manager Class.");
+      out.println("*** This packet type is no longer valid.  Please upgrade your");
+      out.println("*** PalmPilot to the latest ROM revision to avoid this error.");
+   } // end-if
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -411,17 +411,17 @@ protected void handleCMPPacket(SLP_Packet pkt) {
   * @param pkt the SLP packet received.
   */
 protected synchronized void handlePADPacket(SLP_Packet pkt) {
-	if(debugMode) out.println("[SLP]  > Received PAD Packet...");
-	if(pkt.packetType != 2) return;
+   if(debugMode) out.println("[SLP]  > Received PAD Packet...");
+   if(pkt.packetType != 2) return;
 
-	try {
+   try {
       inputQueue.addElement(pkt);
-		if(debugMode) out.println("[SLP]  > Notifing threads waiting on input...");
-		notifyAll();
-	} catch(CircularQueueOverrunException ex) {
-		if(debugMode) out.println("[SLP]  > SLP Input Queue Overrun!");
-		disconnect();
-	}
+      if(debugMode) out.println("[SLP]  > Notifing threads waiting on input...");
+      notifyAll();
+   } catch(CircularQueueOverrunException ex) {
+      if(debugMode) out.println("[SLP]  > SLP Input Queue Overrun!");
+      disconnect();
+   } // end-catch
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -432,7 +432,7 @@ protected synchronized void handlePADPacket(SLP_Packet pkt) {
   * @param pkt the SLP packet received.
   */
 protected void handleSystemPacket(SLP_Packet pkt) {
-	if(debugMode) out.println("[SLP]  > Received System Packet...");
+   if(debugMode) out.println("[SLP]  > Received System Packet...");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -444,7 +444,7 @@ protected void handleSystemPacket(SLP_Packet pkt) {
   * @param pkt the SLP packet received.
   */
 protected void handleTestPacket(SLP_Packet pkt) {
-	if(debugMode) out.println("[SLP]  > Received Test Packet...");
+   if(debugMode) out.println("[SLP]  > Received Test Packet...");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -457,19 +457,19 @@ protected void handleTestPacket(SLP_Packet pkt) {
   * this method is called, or if the connection is lost while waiting for the next packet.
   */
 public synchronized GenericPacket readPacket() throws NotConnectedException {
-	if(!connected) throw new NotConnectedException("[SLP]  - No connection.");
+   if(!connected) throw new NotConnectedException("[SLP]  - No connection.");
 
-	do {
-		try {
+   do {
+      try {
          return ((SLP_Packet)inputQueue.getNextElement()).getGenericPacket();
-		} catch(CircularQueueUnderrunException ex) {} 
-		
-		try {
-			wait();
-		} catch(InterruptedException ex) {
-			throw new NotConnectedException("[SLP]  - No connection.");
-		}
-	} while(true);
+      } catch(CircularQueueUnderrunException ex) {} 
+      
+      try {
+         wait();
+      } catch(InterruptedException ex) {
+         throw new NotConnectedException("[SLP]  - No connection.");
+      } // end-catch
+   } while(true);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -480,7 +480,7 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
   * @param stream the PrintStream object to use for debug output.
   */
 public void setDebugOutputStream(PrintStream stream) {
-	out = stream;
+   out = stream;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -494,30 +494,29 @@ public void setDebugOutputStream(PrintStream stream) {
   * or if the connection is lost during packet processing.
   */
 public synchronized void writePacket(byte data[], byte src, byte dest, byte transID) throws NotConnectedException {
-	if(!connected) throw new NotConnectedException("[SLP]  - Not connected.");
-	if(debugMode) out.println("[SLP]  > Processing packet for transmission...");
-	SLP_Packet pkt = new SLP_Packet();
-	pkt.destinationSocket = dest;
-	pkt.sourceSocket = src;
-	pkt.packetType = 2;
-	pkt.bodySize = (char)(data.length & 0xffff);
-	pkt.transactionID = transID;
-	pkt.checksum = pkt.calcHeaderChecksum();
-	pkt.data = data;
-	pkt.CRC = pkt.calcCRC();
+   if(!connected) throw new NotConnectedException("[SLP]  - Not connected.");
+   if(debugMode) out.println("[SLP]  > Processing packet for transmission...");
+   SLP_Packet pkt = new SLP_Packet();
+   pkt.destinationSocket = dest;
+   pkt.sourceSocket = src;
+   pkt.packetType = 2;
+   pkt.bodySize = (char)(data.length & 0xffff);
+   pkt.transactionID = transID;
+   pkt.checksum = pkt.calcHeaderChecksum();
+   pkt.data = data;
+   pkt.CRC = pkt.calcCRC();
 
-	try {
+   try {
       outputQueue.addElement(pkt);
-		synchronized(outputThread) {
-			outputThread.notify();
-		}
-	} catch(CircularQueueOverrunException ex) {
-		if(debugMode) out.println("[SLP]  > Unable to send packet - output queue full!");
-		disconnect();
-	}
+      synchronized(outputThread) {
+         outputThread.notify();
+      } // end-synchronized
+   } catch(CircularQueueOverrunException ex) {
+      if(debugMode) out.println("[SLP]  > Unable to send packet - output queue full!");
+      disconnect();
+   } // end-catch
 } // end-method
 
 // ==========================================================================
 
 } // end-class
-
