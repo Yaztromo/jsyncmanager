@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.2 2002/12/22 05:34:47 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/22 05:34:47 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.3 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -56,22 +56,19 @@ public class CommAPITransport extends SerialTransportInterface implements Action
    /** The port data output stream.                                  */
 	protected transient DataOutputStream dos = null;
 
-   /** A button for the user to press when they want settings to take effect. */
-   protected transient JButton setButton = null;
-
-   /** A combo box to hold the communications port names.                     */
+   /** A combo box to hold the communications port names.            */
    protected transient JComboBox comSelectBox = null;
 
-   /** A combo box to hold the serial port speeds.                            */
+   /** A combo box to hold the serial port speeds.                   */
    protected transient JComboBox speedSelectBox = null;
 
-   /** The initial serial port rate of 9600bps.                               */
+   /** The initial serial port rate of 9600bps.                      */
    public static final int INITIAL_SERIAL_SPEED = 9600;
 
-   /** The name of the port selected for I/O.                                 */
+   /** The name of the port selected for I/O.                        */
    protected String portName = null;
 
-   /** The desired maximum connection rate selected by the user.              */
+   /** The desired maximum connection rate selected by the user.     */
    protected int serialSpeed = INITIAL_SERIAL_SPEED;
 
 // ==========================================================================
@@ -262,7 +259,6 @@ protected JPanel constructConfigPanel() {
    
    JLabel comPortLabel = new JLabel(resBundle.getString("transport.commapi.portlabel"));
    JLabel comSpeedLabel = new JLabel(resBundle.getString("transport.commapi.speedlabel"));
-   setButton = new JButton(resBundle.getString("transport.commapi.setbutton"));
 
    Vector v=new Vector();
    v.add("9600");
@@ -273,15 +269,15 @@ protected JPanel constructConfigPanel() {
    comSelectBox = new JComboBox(getPortNames());
    speedSelectBox = new JComboBox(v);
 
-   setButton.addActionListener(this);
-   
+   comSelectBox.addActionListener(this);
+   speedSelectBox.addActionListener(this);
+
    // Layout the components into the JPanel
    ret.setLayout(new GridLayout(5, 1));
    ret.add(comPortLabel);
    ret.add(comSelectBox);
    ret.add(comSpeedLabel);
    ret.add(speedSelectBox);
-   ret.add(setButton);
 
    return ret;
 } // end-method
@@ -293,35 +289,24 @@ protected JPanel constructConfigPanel() {
   */
 
 public void actionPerformed(ActionEvent e) {
-   if (!(e.getSource() instanceof JButton)) {
+   if (!(e.getSource() instanceof JComboBox)) return;
+   JComboBox cb = (JComboBox)e.getSource();
+
+   if (cb==comSelectBox) {
+      portName=(String)comSelectBox.getSelectedItem();
       return;
    } /* endif */
 
-   JButton btn = (JButton)e.getSource();
-
-   if (btn==setButton) {
-      // Get the settings from the JComboBoxes, and setup the port using them.
-      portName = (String)comSelectBox.getSelectedItem();
-
+   if (cb==speedSelectBox) {
       try {
          serialSpeed = Integer.parseInt((String)speedSelectBox.getSelectedItem());
       } /* endtry */
       catch (NumberFormatException ex) {
          // This should never happen, but if it does, we'll just use the default of 9600bps.
-         System.out.println("*** A CommAPITransport parse error has occurred.  Forcing 9600bps...");
+         System.out.println("*** A CommAPITransport parse error has occurred. Forcing 9600bps..."); 
          serialSpeed=INITIAL_SERIAL_SPEED;
       } /* endcatch */
-
-      try {
-         initialize();
-      } /* endtry */
-      catch (TransportException ex) {
-         // Display a dialog warning the user of the error.
-
-      } /* endcatch */
-      return;
    } /* endif */
-
 } // end-method
 
 // --------------------------------------------------------------------------

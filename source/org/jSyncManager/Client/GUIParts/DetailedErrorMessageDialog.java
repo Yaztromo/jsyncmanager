@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 1.3 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: DetailedErrorMessageDialog.java,v 1.1.1.1 2002/11/27 17:28:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -33,18 +33,19 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas &lt;occupant@iandallas.com&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.3 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:24 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
-  private ListResourceBundle resources=(ListResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+  private ResourceBundle resources = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
   private String descriptionName = resources.getString("detailederror.description");   //"Description: ";
   private String errorName       = resources.getString("detailederror.error");         // "Error: ";
   private String showDetailsName = resources.getString("detailederror.showdetails");   // "Details >";
   private String hideDetailsName = resources.getString("detairederror.hidedetails");   // "< Details";
   private String okName          = resources.getString("ok_button");           // "OK";
+
 
   private JLabel errorLabel;
   private JLabel descriptionLabel;
@@ -163,6 +164,12 @@ public class DetailedErrorMessageDialog extends JDialog {
   public void setDetailsText(String message) {
     this.detailedMessageTextArea.setText(message);
     this.refresh();
+  } // end-method
+
+// --------------------------------------------------------------------------
+
+  public void setDetailsText(Throwable t) {
+     setDetailsText(t.toString());
   } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.2 2002/12/22 05:34:47 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/22 05:34:47 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.3 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -59,9 +59,6 @@ public class ModemTransport extends SLPTransportInterface implements ActionListe
    protected String portName = null;
 	protected String initString = new String("ATZ");
 	protected static int serialSpeed = DEFAULT_SPEED;
-
-   /** A button for the user to press when they want settings to take effect. */
-   protected transient JButton setButton = null;
 
    /** A combo box to hold the communications port names.                     */
    protected transient JComboBox comSelectBox = null;
@@ -301,7 +298,6 @@ protected JPanel constructConfigPanel() {
    JLabel comPortLabel = new JLabel(resBundle.getString("transport.commapi.portlabel"));
    JLabel comSpeedLabel = new JLabel(resBundle.getString("transport.commapi.speedlabel"));
    JLabel initStringLabel = new JLabel(resBundle.getString("transport.commapimodem.initstringlabel"));
-   JButton setButton = new JButton(resBundle.getString("transport.commapi.setbutton"));
    initStringField = new JTextField();
 
    Vector v=new Vector();
@@ -313,8 +309,6 @@ protected JPanel constructConfigPanel() {
    comSelectBox = new JComboBox(getPortNames());
    speedSelectBox = new JComboBox(v);
 
-   setButton.addActionListener(this);
-   
    // Layout the components into the JPanel
    ret.setLayout(new GridLayout(7, 1));
    ret.add(comPortLabel);
@@ -323,7 +317,6 @@ protected JPanel constructConfigPanel() {
    ret.add(speedSelectBox);
    ret.add(initStringLabel);
    ret.add(initStringField);
-   ret.add(setButton);
 
    return ret;
 } // end-method
@@ -337,6 +330,12 @@ protected JPanel constructConfigPanel() {
 
 public void initialize() throws TransportException {
 	connected = false;
+
+   // If the init string entry field has been changed, set it up here.
+   // We do this here because we don't want to have to listen to events on the entry field itself.
+   if (initStringField!=null && initStringField.getText()!=null && !initStringField.getText().equals("")) {
+      initString=initStringField.getText();
+   } /* endif */
 
    try {
       port = CommPortIdentifier.getPortIdentifier(portName);
@@ -420,37 +419,24 @@ public void initialize(Properties properties, int id) throws TransportException 
   */
 
 public void actionPerformed(ActionEvent e) {
-   if (!(e.getSource() instanceof JButton)) {
+   if (!(e.getSource() instanceof JComboBox)) return;
+   JComboBox cb = (JComboBox)e.getSource();
+
+   if (cb==comSelectBox) {
+      portName=(String)comSelectBox.getSelectedItem();
       return;
    } /* endif */
 
-   JButton btn = (JButton)e.getSource();
-
-   if (btn==setButton) {
-      // Get the settings from the JComboBoxes, and setup the port using them.
-      portName = (String)comSelectBox.getSelectedItem();
-
+   if (cb==speedSelectBox) {
       try {
          serialSpeed = Integer.parseInt((String)speedSelectBox.getSelectedItem());
       } /* endtry */
       catch (NumberFormatException ex) {
          // This should never happen, but if it does, we'll just use the default of 57600bps.
-         System.out.println("*** A ModemTransport parse error has occurred.  Forcing 57600bps...");
+         System.out.println("*** A ModemTransport parse error has occurred. Forcing 57600bps..."); 
          serialSpeed=DEFAULT_SPEED;
       } /* endcatch */
-
-      initString=initStringField.getText();
-
-      try {
-         initialize();
-      } /* endtry */
-      catch (TransportException ex) {
-         // Display a dialog warning the user of the error.
-
-      } /* endcatch */
-      return;
    } /* endif */
-
 } // end-method
 
 // --------------------------------------------------------------------------

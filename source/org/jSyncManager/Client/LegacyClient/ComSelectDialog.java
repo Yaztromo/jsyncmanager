@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.3 2002/12/22 04:57:43 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.4 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -28,20 +28,21 @@ package org.jSyncManager.Client.LegacyClient;
 import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.border.*;
-import org.jSyncManager.Transport.*;
-import org.jSyncManager.API.Transport.*;
 import java.awt.*;
 import java.util.*;
 import java.io.*;
 import org.jSyncManager.API.Threads.Synchronizer;
+import org.jSyncManager.Transport.*;
+import org.jSyncManager.API.Transport.*;
+import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 
 // ==========================================================================
 
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/12/22 04:57:43 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.4 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -181,7 +182,17 @@ public ComSelectDialog(Frame owner) throws Exception {
 
 public void actionPerformed(ActionEvent e) {
    if ((JButton)e.getSource()==closeButton) {
-      hide();
+      try {
+         getSelectedTransport().initialize();
+         hide();
+      } /* endtry */
+      catch (Throwable t) {
+         DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(resources.getString("comselect.transportiniterrortitle"));
+         demd.setErrorText(resources.getString("comselect.transportiniterrortext"));
+         demd.setDescriptionText(resources.getString("comselect.transportiniterrordesc"));
+         demd.setDetailsText(t.toString());
+         demd.show();
+      } /* endcatch */
    } /* endif */
 } // end-method
 
