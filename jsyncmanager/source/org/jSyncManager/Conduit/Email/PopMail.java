@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PopMail.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PopMail.java,v 3.4 2004/09/30 20:25:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -33,14 +33,15 @@ import javax.mail.internet.*;
 import javax.activation.*;
 
 import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Conduit.ConduitHandler;
 
 // ==========================================================================
 
 /** A class for handling POP e-mail for the Email jConduit.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/30 20:25:18 $.
+  * @version $Revision: 3.4 $
   */
 public class PopMail extends Email_Base {
    private transient Session session = null;
@@ -66,7 +67,7 @@ public class PopMail extends Email_Base {
      * @throws NoSuchProviderException Invalid or missing provider.
      * @throws MessagingException Exception in messaging.
      */   
-   public PopMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException {
+   public PopMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException, ParseException {
       super(record, base);
       setStore(getSession().getStore("pop3"));
    } // end-constructor

@@ -20,12 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DateBookRecord.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.ParseException;
+
 import org.jSyncManager.API.Tools.UnsignedByte;
 
 import java.util.*;
@@ -35,8 +37,8 @@ import java.util.*;
 /** Datebook database record abstraction/parser class.
   * This class represents a Palm Datebook database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.4 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -59,7 +61,7 @@ public DateBookRecord() {
  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
  */
 
-public DateBookRecord(DLPRecord record) {
+public DateBookRecord(DLPRecord record) throws ParseException {
 	this.recordID=record.getRecordID();
 	this.index=record.getIndex();
 	this.recordSize=record.getRecordSize();
@@ -218,8 +220,9 @@ public Object nextElement() {
 // --------------------------------------------------------------------------
 
 /** Parses the data byte array into Datebook Record fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
    firstEntry=new DateBookRecordEntry();
    int i=0;
 

@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoAppBlock.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: MemoAppBlock.java,v 3.4 2004/10/12 17:35:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
@@ -33,8 +34,8 @@ import org.jSyncManager.API.Tools.*;
 /** This class parses and generates the application block information 
   * for the MemoPad application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
+  * @version $Revision: 3.4 $
   */
 
 public class MemoAppBlock extends AbstractAppBlock {
@@ -63,7 +64,7 @@ public MemoAppBlock() {
 /** Constructs an application block based on the block information passed.
   * @param block the DLPBlock containing the MemoPad application block to parse.
   */
-public MemoAppBlock(DLPBlock block) {
+public MemoAppBlock(DLPBlock block) throws ParseException {
    super(block);
 } // end-constructor
 
@@ -104,8 +105,9 @@ protected void generateData() {
 // --------------------------------------------------------------------------
 
 /** Parses the data array into a set of class fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
 	int counter = 0;
    int flags=(int)UnsignedByte.unsignedBytes2Char(data[counter++], data[counter++]);
 

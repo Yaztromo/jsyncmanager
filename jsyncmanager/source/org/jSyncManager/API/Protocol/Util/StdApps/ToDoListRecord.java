@@ -20,13 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 3.4 2004/10/12 17:12:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.*;
 import java.util.*;
 
@@ -34,8 +35,8 @@ import java.util.*;
 
 /** This class represents a ToDoList record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:12:35 $.
+  * @version $Revision: 3.4 $
   */
 public class ToDoListRecord extends DLPRecord {
    private Calendar dueDate;
@@ -62,7 +63,7 @@ public ToDoListRecord() {
 /** Construct a new ToDoList record using the specified DLPRecord object.
   * @param record a DLPRecord object containing a record read from the ToDo handheld database.
   */
-public ToDoListRecord(DLPRecord record) {
+public ToDoListRecord(DLPRecord record) throws ParseException {
    this.recordID=record.getRecordID();
    this.index=record.getIndex();
    this.recordSize=record.getRecordSize();
@@ -161,8 +162,9 @@ public void noDueDate() {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
    int j = 2;
 
    // Check to ensure there is something to parse first.

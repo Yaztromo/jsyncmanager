@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractAppBlock.java,v 1.2 2003/11/20 19:06:35 yaztromo Exp $
+// $Id: AbstractAppBlock.java,v 1.3 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ import org.jSyncManager.API.Protocol.Util.*;
 
 /** This interface provides the common method signatures for App Block classes.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 19:06:35 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 1.3 $
   */
 public abstract class AbstractAppBlock extends DLPBlock {
    /** An array to hold category information.                              */
@@ -55,7 +55,7 @@ public AbstractAppBlock() {
 
 // --------------------------------------------------------------------------
 
-public AbstractAppBlock(DLPBlock block) {
+public AbstractAppBlock(DLPBlock block) throws ParseException {
    this.data=block.getData();
    this.blockSize=block.getBlockSize();
    parseFields();

@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadRecord.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: NotepadRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.*;
 
 import java.util.*;
@@ -38,7 +39,7 @@ import java.awt.image.*;
   * Notepad records are RLE compressed bitmapped images.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by$.
-  * @version $Revision: 3.0001 $
+  * @version $Revision: 3.2 $
   */
 
 public class NotepadRecord extends DLPRecord {
@@ -98,7 +99,7 @@ public NotepadRecord() {
 /** Create a NotepadRecord using the given DLPRecord.
   * @param record a DLPRecord object containing a record for the Notepad database.
   */
-public NotepadRecord(DLPRecord record) {
+public NotepadRecord(DLPRecord record) throws ParseException {
    this.recordID=record.getRecordID();
    this.index=record.getIndex();
    this.recordSize=record.getRecordSize();
@@ -118,8 +119,9 @@ protected void generateData() {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
    int second, minute, hour, day, month, year;
    int i=0;
    

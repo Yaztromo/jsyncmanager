@@ -20,20 +20,22 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.8 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: AddressRecord.java,v 3.9 2004/09/08 08:16:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.ParseException;
+
 import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/08 08:16:59 $.
+  * @version $Revision: 3.9 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -164,7 +166,7 @@ public AddressRecord() {
 /** Construct a new Address Record object based on the provided record input from the handheld.
   * @param record a DLPRecord object containing an Address record byte array.
   */
-public AddressRecord(DLPRecord record) {
+public AddressRecord(DLPRecord record) throws ParseException {
    this.recordID=record.getRecordID();
    this.index=record.getIndex();
    this.recordSize=record.getRecordSize();
@@ -591,8 +593,9 @@ public String getTitle() {
 // --------------------------------------------------------------------------
 
 /** Parses the data array into a series of fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
    // Parse out the record data from an array of bytes
    int i=0;
    byte[] temp;

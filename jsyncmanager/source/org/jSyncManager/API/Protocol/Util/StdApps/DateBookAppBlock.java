@@ -20,12 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DateBookAppBlock.java,v 3.4 2004/10/12 17:35:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
+import org.jSyncManager.API.Protocol.Util.ParseException;
+
 import org.jSyncManager.API.Tools.StringManipulator;
 
 // ==========================================================================
@@ -34,8 +36,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
   * This class provides all of the parsing and access routines for the data
   * contained within the application block belonging to the DateBook handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
+  * @version $Revision: 3.4 $
   */
 
 public class DateBookAppBlock extends AbstractAppBlock {
@@ -56,7 +58,7 @@ public DateBookAppBlock() {
  * This constructor will parse the DLPBlock data.
  * @param block an application block from the Datebook database.
  */
-public DateBookAppBlock(DLPBlock block) {
+public DateBookAppBlock(DLPBlock block) throws ParseException {
    super(block);
 } // end-constructor
 
@@ -104,8 +106,9 @@ public byte getStartOfWeek() {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
- */
-protected void parseFields() {
+  * @throws ParseException if the data cannot be parsed correctly.
+  */
+protected void parseFields() throws ParseException {
 	int counter = 0;
 
 	for(int i = 0; i < 16; i++) {

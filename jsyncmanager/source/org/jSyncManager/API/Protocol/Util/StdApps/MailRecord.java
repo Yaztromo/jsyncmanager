@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: MailRecord.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.UnsignedByte;
 
 import java.util.*;
@@ -34,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -123,7 +124,7 @@ public MailRecord() {
 /** Construct a new MailRecord from the specified DLPRecord.
   * @param record a DLPRecord object read from the Mail database.
   */
-public MailRecord(DLPRecord record) {
+public MailRecord(DLPRecord record) throws ParseException {
 	this.recordID=record.getRecordID();
 	this.index=record.getIndex();
 	this.recordSize=record.getRecordSize();
@@ -138,7 +139,7 @@ public MailRecord(DLPRecord record) {
 /** Set the MailRecord information from the given MailRecord.
  * @param record the MailRecord information from the given MailRecord.
  */
-public void setRecord(MailRecord record) {
+public void setRecord(MailRecord record) throws ParseException {
 	this.recordID=record.getRecordID();
 	this.index=record.getIndex();
 	this.recordSize=record.getRecordSize();
@@ -151,8 +152,9 @@ public void setRecord(MailRecord record) {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
- */
-protected void parseFields() {
+  * @throws ParseException if the data cannot be parsed correctly.
+  */
+protected void parseFields() throws ParseException {
    int i=0;
 
    // Check to ensure there is something to parse first.

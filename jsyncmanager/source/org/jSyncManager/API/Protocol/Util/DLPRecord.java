@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DLPRecord.java,v 3.3 2004/07/26 07:13:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to hold a handheld record of information.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/26 07:13:56 $.
+  * @version $Revision: 3.3 $
   */
 public class DLPRecord implements Serializable {
    /** A byte array to hold the input data array.                       */
@@ -114,7 +114,12 @@ public DLPRecord(DLPRecord dlp) {
     setRecordSize(dlp.getRecordSize());
     setAttributes(dlp.getAttributes());
     setCategory(dlp.getCategory());
-    setData(dlp.getData());
+    
+    try {
+      setData(dlp.getData());
+   } catch (ParseException e) {
+      // Can't actually happen in this class, so we'll ignore it.
+   } // end-catch
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -225,8 +230,9 @@ public char getRecordSize() {
 /** Parses the record data array into a set of fields.
   * This method should be implemented by subclasses.  For this class, it uses
   * a null implementation, as we don't have anything to parse.
+  * @throws ParseException thrown if we are unable to parse the data correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -251,10 +257,12 @@ public void setCategory(byte categoryID) {
 
 /** Set the data byte array for this record.
   * @param inputData the data byte array for this record.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-public void setData(byte inputData[]) {
+public void setData(byte inputData[]) throws ParseException {
    data = new byte[inputData.length];
    System.arraycopy(inputData, 0, data, 0, inputData.length);
+   parseFields();
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,13 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.*;
 
 import java.util.Calendar;
@@ -36,8 +37,8 @@ import java.util.GregorianCalendar;
 
 /** Expense Record for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.3 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -176,7 +177,7 @@ public ExpenseRecord() {
 /** Construct a new Expense Record using the specified DLPRecord read form the expense database.
   * @param record the DLPRecord containing an expense record.
   */
-public ExpenseRecord(DLPRecord record) {
+public ExpenseRecord(DLPRecord record) throws ParseException {
    this.recordID=record.getRecordID();
    this.index=record.getIndex();
    this.recordSize=record.getRecordSize();
@@ -418,8 +419,9 @@ public String getPaymentTypeAsString() {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
    int i = 2;
    expenseDate=DLP_Date.dateType2Calendar(data, 0);
    expenseType=data[i++];

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email_Base.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: Email_Base.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -31,6 +31,7 @@ import javax.mail.*;
 import javax.mail.internet.*;
 
 import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Conduit.ConduitHandler;
 
 // ==========================================================================
@@ -40,8 +41,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
   * @see org.jSyncManager.Conduit.Email.SmtpMail
   * @see org.jSyncManager.Conduit.Email.PopMail
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $
+  * @version $Revision: 3.2 $
   */
 public class Email_Base extends MailRecord implements java.io.Serializable {
    private transient java.lang.String name = null;
@@ -159,7 +160,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-   public Email_Base(ConduitHandler handler, MailRecord record, String newname, String address, int port, String user, String passwd, String from) {
+   public Email_Base(ConduitHandler handler, MailRecord record, String newname, String address, int port, String user, String passwd, String from) throws ParseException {
       super(record);
       this.setConduitHandler(handler);
       this.setName(newname);
@@ -185,7 +186,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param record MailRecord to create this class from.
      * @param base Email_Base to copy this class from.
      */
-   public Email_Base(MailRecord record, Email_Base base) {
+   public Email_Base(MailRecord record, Email_Base base) throws ParseException {
       this(base.getConduitHandler(), record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
    } // end-constructor
     
@@ -201,7 +202,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-   public Email_Base(ConduitHandler conduithandler, MailRecord record, String name, String address, String port, String user, String passwd, String from) {
+   public Email_Base(ConduitHandler conduithandler, MailRecord record, String name, String address, String port, String user, String passwd, String from) throws ParseException {
       this(conduithandler, record, name, address, Integer.parseInt(port), user, passwd, from);
    } // end-constructor
     
@@ -339,7 +340,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
    /** Setter for parent class MailRecord.
      * @param record MailRecord record.
      */
-   public void setMailRecord(MailRecord record) {
+   public void setMailRecord(MailRecord record) throws ParseException {
       super.setRecord(record);
    } // end-method
     

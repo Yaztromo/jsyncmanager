@@ -20,20 +20,22 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseAppBlock.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: ExpenseAppBlock.java,v 3.4 2004/10/12 17:35:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
+import org.jSyncManager.API.Protocol.Util.ParseException;
+
 import org.jSyncManager.API.Tools.StringManipulator;
 
 // ==========================================================================
 
 /** Application information block for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
+  * @version $Revision: 3.4 $
   */
 public class ExpenseAppBlock extends AbstractAppBlock {
 
@@ -141,7 +143,7 @@ public ExpenseAppBlock() {
 /** Construct an ExpenseAppBlock with the given DLPBlock.
   * @param block a DLPAppBlock object containing app block information from the Expense database.
   */
-public ExpenseAppBlock(DLPBlock block) {
+public ExpenseAppBlock(DLPBlock block) throws ParseException {
    super(block);
 } // end-constructor
 
@@ -205,8 +207,9 @@ public String getCurrencyInfo(byte type, int i) {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
- */
-protected void parseFields() {
+  * @throws ParseException if the data cannot be parsed correctly.
+  */
+protected void parseFields() throws ParseException {
    int count1 = 0;
 
    for(int i = 0; i < 16; i++) {

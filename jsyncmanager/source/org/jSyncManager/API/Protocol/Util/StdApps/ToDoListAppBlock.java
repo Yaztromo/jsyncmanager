@@ -20,20 +20,21 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 3.5 2004/10/12 17:35:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
+  * @version $Revision: 3.5 $
   */
 public class ToDoListAppBlock extends AbstractAppBlock {
 	private int dirtyAppInfo;
@@ -68,7 +69,7 @@ public ToDoListAppBlock() {
 /** Construct a new ToDoList app block object using the data from the specified DLPBlork object.
   * @param block a DLPBlock object containing an app block from the ToDo List database.
   */
-public ToDoListAppBlock(DLPBlock block) {
+public ToDoListAppBlock(DLPBlock block) throws ParseException {
    super(block);
 } // end-constructor
 
@@ -119,8 +120,9 @@ public int getDirtyAppInfo() {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
 	int i1 = 0;
 
 	for(int i = 0; i < 16; i++) {

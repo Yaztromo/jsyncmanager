@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadAppBlock.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: NotepadAppBlock.java,v 3.4 2004/10/12 17:35:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Tools.*;
 
 import java.util.*;
@@ -35,7 +36,7 @@ import java.util.*;
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by $Author: yaztromo $.
-  * @version $Revision: 3.3 $
+  * @version $Revision: 3.4 $
   */
 
 public class NotepadAppBlock extends AbstractAppBlock {
@@ -60,7 +61,7 @@ public NotepadAppBlock() {
 /** Constructs an application block based on the block information passed.
   * @param block the DLPBlock containing the Notepad application block to parse.
   */
-public NotepadAppBlock(DLPBlock block) {
+public NotepadAppBlock(DLPBlock block) throws ParseException {
    super(block);
 } // end-constructor
 
@@ -101,8 +102,9 @@ protected void generateData() {
 // --------------------------------------------------------------------------
 
 /** Parses the data array into a set of class fields.
+  * @throws ParseException if the data cannot be parsed correctly.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
 	int counter = 0;
    int flags=(int)UnsignedByte.unsignedBytes2Char(data[counter++], data[counter++]);
 

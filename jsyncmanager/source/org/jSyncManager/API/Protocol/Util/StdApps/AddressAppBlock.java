@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 3.5 2004/10/12 17:35:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 /** AddAppBlock record abstraction/parser class.
   * This class reprenests a Palm Address Application database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
+  * @version $Revision: 3.5 $
   */
 
 public class AddressAppBlock extends AbstractAppBlock {
@@ -187,7 +187,7 @@ public AddressAppBlock() {
  * This constructor will parse the DLPBlock data.
  * @param block the DLPBlock object containing the Address databases app block.
  */
-public AddressAppBlock(DLPBlock block) {
+public AddressAppBlock(DLPBlock block) throws ParseException {
    super(block);
 } // end-constructor
 
@@ -335,8 +335,9 @@ public boolean isFieldModified(int category) {
 // --------------------------------------------------------------------------
 
 /** Parse the byte array data block to the AddressAppBlock data fields. 
- */
-protected void parseFields() {
+  * @throws ParseException if the data cannot be parsed correctly.
+  */
+protected void parseFields() throws ParseException {
    // Convert from a byte array to an AddressAppBlock object.
    char renamedCatsBitmap;
    String[] catNames=new String[CategoryInfo.MAX_CATEGORIES];

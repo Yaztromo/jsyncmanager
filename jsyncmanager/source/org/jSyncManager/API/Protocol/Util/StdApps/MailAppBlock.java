@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: MailAppBlock.java,v 3.5 2004/10/12 17:35:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
+  * @version $Revision: 3.5 $
   */
 
 public class MailAppBlock extends AbstractAppBlock {
@@ -68,7 +68,7 @@ public MailAppBlock() {
   * object as read from the handhelds Mail database.
   * @param block the DLPBlock object to create this object from.
   */
-public MailAppBlock(DLPBlock block) {
+public MailAppBlock(DLPBlock block) throws ParseException {
    super(block);
 } // end-constructor
 
@@ -142,8 +142,9 @@ protected void generateData() {
 // --------------------------------------------------------------------------
 
 /** Parse the data fields.
- */
-protected void parseFields() {
+  * @throws ParseException if the data cannot be parsed correctly.
+  */
+protected void parseFields() throws ParseException {
 	// Convert from a byte array to an AddressAppBlock object.
 	char renamedCatsBitmap;
 	String[] catNames=new String[CategoryInfo.MAX_CATEGORIES];

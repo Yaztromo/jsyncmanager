@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPBlock.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DLPBlock.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
   * This class stores a data block.  This is typically used in 
   * Palm databases to store the application block and the sort block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 
 public class DLPBlock implements Serializable {
@@ -134,8 +134,9 @@ public byte[] getData() {
   * to parse it into its representitive fields.
   * This method is intended for implementation by subclasses.  In this class,
   * its implementation is null.
+  * @throws ParseException if an error is encountered while parsing the data fields.
   */
-protected void parseFields() {
+protected void parseFields() throws ParseException {
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -152,7 +153,7 @@ private void setBlockSize(int i) {
 /** Sets the data byte array for this block.
   * @param data the byte array containing block information.
   */
-public void setData(byte data[]) {
+public void setData(byte data[]) throws ParseException {
 	this.data = data;
    parseFields();
 } // end-method

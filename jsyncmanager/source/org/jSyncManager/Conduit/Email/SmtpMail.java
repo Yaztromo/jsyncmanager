@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpMail.java,v 3.4 2004/07/06 18:43:14 yaztromo Exp $
+// $Id: SmtpMail.java,v 3.5 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -33,13 +33,14 @@ import javax.activation.*;
 
 import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
 import org.jSyncManager.API.Conduit.ConduitHandler;
+import org.jSyncManager.API.Protocol.Util.ParseException;
 
 // ==========================================================================
 
 /** Class to implement sending of email via SMTP.
  * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/06 18:43:14 $.
- * @version $Revision: 3.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+ * @version $Revision: 3.5 $
  */
 public class SmtpMail extends Email_Base {
    private static Session session = null;
@@ -75,7 +76,7 @@ public class SmtpMail extends Email_Base {
     * @throws MessagingException Email Messaging exception.
     * @throws IOException IO Exception thrown when reading stream.
     */
-   public SmtpMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException, IOException {
+   public SmtpMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException, IOException, ParseException {
       super(record, base);
       setSession(Session.getInstance(getProps(), new SmtpAuthenticator(base.getUserid(), base.getPwd())));
       transport = getSession().getTransport("smtp");
