@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.11 2003/05/01 23:53:59 yaztromo Exp $
+// $Id: JHotSync.java,v 1.12 2003/05/07 05:11:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 23:53:59 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:11:29 $.
+  * @version $Revision: 1.12 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -76,7 +76,7 @@ public JHotSync(CMP_DLP cmp_dlp) {
   * @param transport the transport class to use for synchronization.
   */
 public JHotSync(SLPTransportInterface transport) {
-   transport = transport;
+   this.transport = transport;
 
    if (transport instanceof SerialTransportInterface) {
      slpHandler = new SLP(transport);
@@ -1129,7 +1129,6 @@ public void resetSyncFlags(byte dbID) throws DLPFunctionCallException, NotConnec
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public void resetSystem() throws DLPFunctionCallException, NotConnectedException {
-   System.out.println("*** resetSystem() called.");
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.RESET_SYSTEM, null);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
