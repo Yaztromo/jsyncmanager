@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** A class to store information on a handheld database.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 public class DLPDatabaseInfo implements Serializable {
    /** A flag to denote that this database should be excluded from synchronization.    */
@@ -102,7 +102,11 @@ public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
 
 		setBackupTime(new DLP_Date(nameArray));
 		setDatabaseIndex(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
-		nameArray = new byte[dbInfoData.length - i];
+
+      int k=0;
+      for (int n=i;dbInfoData[n++]!=0;k++);
+
+		nameArray = new byte[k];
 		System.arraycopy(dbInfoData, i, nameArray, 0, nameArray.length);
 		i+=nameArray.length;
 
@@ -221,7 +225,7 @@ public DLP_Date getModificationTime() {
  * @return java.lang.String name.
  */
 public String getName() {
-	return name.trim();
+	return name;
 } // end-method
 
 // --------------------------------------------------------------------------
