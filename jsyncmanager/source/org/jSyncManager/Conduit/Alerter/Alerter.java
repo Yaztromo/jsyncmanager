@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Alerter.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: Alerter.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Alerter;
@@ -28,7 +28,7 @@ package org.jSyncManager.Conduit.Alerter;
 import org.jSyncManager.API.Conduit.*;
 import org.jSyncManager.API.Protocol.NotConnectedException;
 import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
-import org.jSyncManager.API.Threads.Synchronizer;
+import org.jSyncManager.API.Threads.VersionInfo;
 
 import java.net.*;
 import java.util.*;
@@ -42,7 +42,7 @@ import java.awt.*;
   * available for download from our online website.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.0001 $
+  * @version $Revision: 3.2 $
   */
 
 public final class Alerter extends AbstractConduit {
@@ -99,7 +99,7 @@ public final class Alerter extends AbstractConduit {
          String version=br.readLine();
          br.close();
 
-         if (version.compareTo(Synchronizer.getVersion())>0) {
+         if (version.compareTo(VersionInfo.versionString())>0) {
             // A new version is available -- alert the user.
             conduitHandler.setStatus(getConduitResourceBundle().getString("alerter.newversionavailable"));
             conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));

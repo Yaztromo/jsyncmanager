@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.9 2004/08/16 03:10:51 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.10 2004/09/23 02:25:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,26 +40,23 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:51 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:17 $.
+  * @version $Revision: 3.10 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
 
    /** Denotes the "Normal" jConduit sync type.    */
    public static final int NORMAL_SYNC = 0;
+
    /** Denotes the Backup sync type.    */
    public static final int BACKUP_SYNC = 1;
+
    /** Denotes the Restore sync type.    */
    public static final int RESTORE_SYNC = 2;
-   /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 3.9 $";
+
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
-
-   /** This class variable holds the state of this Synchronizer engine.       */
-   protected static final String state = "$State: Exp $";
-
 
    /** This variable hold the reference to the PrintWriter to be used for writing status messages. */
    public PrintWriter statusStream = null;
@@ -88,8 +85,8 @@ public class Synchronizer implements Runnable, ConduitManager {
 
       ConduitList(AbstractConduit c) {
          conduit=c;
-      }
-   }
+      } // end-inner-constructor
+   } // end-inner-class
 
    private ConduitList root;
    private static String homeDirectory = null;
@@ -976,18 +973,6 @@ private void startHotSync() {
 public synchronized void stopSync() {
    running=false;
 } /* end-method */
-
-// --------------------------------------------------------------------------
-
-/** Retrieves the version of this Synchronizer implementation.
-  * @return String the version of this Synchronizers implementation.
-  */
-public static String getVersion() {
-   StringBuffer sb=new StringBuffer(version.substring(version.indexOf(" ")+1, version.lastIndexOf(" ")));
-   sb.append(' ');
-   sb.append(state.substring(state.indexOf(" ")+1, state.lastIndexOf(" ")));
-   return sb.toString();
-} // end-method
 
 // --------------------------------------------------------------------------
 
