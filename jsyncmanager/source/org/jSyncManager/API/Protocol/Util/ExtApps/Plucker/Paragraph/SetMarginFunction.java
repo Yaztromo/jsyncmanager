@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SetMarginFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
+// $Id: SetMarginFunction.java,v 1.4 2004/12/15 08:11:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -31,7 +31,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 public class SetMarginFunction extends AbstractTextFunction {
    public static final byte FUNCTION_ID = (byte)0x22; 	//Set margin 	2 	left margin, right margin
-   protected static final int SIZE_SET_MARGIN = 5;
+   protected static final int SIZE_SET_MARGIN = 4;
    
    protected byte leftMargin;
    protected byte rightMargin;

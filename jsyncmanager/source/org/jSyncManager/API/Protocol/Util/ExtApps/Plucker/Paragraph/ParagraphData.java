@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ParagraphData.java,v 1.5 2004/12/15 08:24:18 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.6 2004/12/15 19:10:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 08:24:18 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:52 $.
+  * @version $Revision: 1.6 $
   */
 
 // ==========================================================================
@@ -147,97 +147,93 @@ public int writeAsBytes(byte[] buffer, int offset) {
 
 public int parseParagraphData(byte[] buffer, int offset) {
    int i = offset;
-   this.attributes = attributes;
 
-   System.out.println(UnsignedByte.toString(buffer, offset, buffer.length-offset));
-   
-   while (i - offset < size) {
+   while (i < offset+size && i<buffer.length) {
       AbstractTextFunction next = null;
       if (buffer[i]==0) {
          // Start of a function -- determine which one and parse
-         i++;
          try {
-            switch (buffer[i]) {
+            switch (buffer[i+1]) {
                case AdjustCustomFontGlyphPositionFunction.FUNCTION_ID:
-                  next = new AdjustCustomFontGlyphPositionFunction(buffer, i);
+                  next = new AdjustCustomFontGlyphPositionFunction(buffer, i+1);
                   break;
                case BeginCustomFontSpanFunction.FUNCTION_ID:
-                  next = new BeginCustomFontSpanFunction(buffer, i);
+                  next = new BeginCustomFontSpanFunction(buffer, i+1);
                   break;
                case BeginItalicsFunction.FUNCTION_ID:
-                  next = new BeginItalicsFunction(buffer, i);
+                  next = new BeginItalicsFunction(buffer, i+1);
                   break;
                case BeginPageLinkFunction.FUNCTION_ID:
-                  next = new BeginPageLinkFunction(buffer, i);
+                  next = new BeginPageLinkFunction(buffer, i+1);
                   break;
                case BeginParagraphLinkFunction.FUNCTION_ID:
-                  next = new BeginParagraphLinkFunction(buffer, i);
+                  next = new BeginParagraphLinkFunction(buffer, i+1);
                   break;
                case BeginStrikethroughFunction.FUNCTION_ID:
-                  next = new BeginStrikethroughFunction(buffer, i);
+                  next = new BeginStrikethroughFunction(buffer, i+1);
                   break;
                case BeginTableRowFunction.FUNCTION_ID:
-                  next = new BeginTableRowFunction(buffer, i);
+                  next = new BeginTableRowFunction(buffer, i+1);
                   break;
                case BeginUnderlineFunction.FUNCTION_ID:
-                  next = new BeginUnderlineFunction(buffer, i);
+                  next = new BeginUnderlineFunction(buffer, i+1);
                   break;
                case ChangeFontPageFunction.FUNCTION_ID:
-                  next = new ChangeFontPageFunction(buffer, i);
+                  next = new ChangeFontPageFunction(buffer, i+1);
                   break;
                case EmbedImageFunction.FUNCTION_ID:
-                  next = new EmbedImageFunction(buffer, i);
+                  next = new EmbedImageFunction(buffer, i+1);
                   break;
                case EndCustomFontSpanFunction.FUNCTION_ID:
-                  next = new EndCustomFontSpanFunction(buffer, i);
+                  next = new EndCustomFontSpanFunction(buffer, i+1);
                   break;
                case EndItalicsFunction.FUNCTION_ID:
-                  next = new EndItalicsFunction(buffer, i);
+                  next = new EndItalicsFunction(buffer, i+1);
                   break;
                case EndLinkFunction.FUNCTION_ID:
-                  next = new EndLinkFunction(buffer, i);
+                  next = new EndLinkFunction(buffer, i+1);
                   break;
                case EndStrikethroughFunction.FUNCTION_ID:
-                  next = new EndStrikethroughFunction(buffer, i);
+                  next = new EndStrikethroughFunction(buffer, i+1);
                   break;
                case EndUnderlineFunction.FUNCTION_ID:
-                  next = new EndUnderlineFunction(buffer, i);
+                  next = new EndUnderlineFunction(buffer, i+1);
                   break;
                case HorizontalRuleFunction.FUNCTION_ID:
-                  next = new HorizontalRuleFunction(buffer, i);
+                  next = new HorizontalRuleFunction(buffer, i+1);
                   break;
                case InsertTableFunction.FUNCTION_ID:
-                  next = new InsertTableFunction(buffer, i);
+                  next = new InsertTableFunction(buffer, i+1);
                   break;
                case MultiEmbedImageFunction.FUNCTION_ID:
-                  next = new MultiEmbedImageFunction(buffer, i);
+                  next = new MultiEmbedImageFunction(buffer, i+1);
                   break;
                case NewLineFunction.FUNCTION_ID:
-                  next = new NewLineFunction(buffer, i);
+                  next = new NewLineFunction(buffer, i+1);
                   break;
                case SetFontFunction.FUNCTION_ID:
-                  next = new SetFontFunction(buffer, i);
+                  next = new SetFontFunction(buffer, i+1);
                   break;
                case SetMarginFunction.FUNCTION_ID:
-                  next = new SetMarginFunction(buffer, i);
+                  next = new SetMarginFunction(buffer, i+1);
                   break;
                case SetTextColourFunction.FUNCTION_ID:
-                  next = new SetTextColourFunction(buffer, i);
+                  next = new SetTextColourFunction(buffer, i+1);
                   break;
                case TableCellDataFunction.FUNCTION_ID:
-                  next = new TableCellDataFunction(buffer, i);
+                  next = new TableCellDataFunction(buffer, i+1);
                   break;
                case TextAlignmentFunction.FUNCTION_ID:
-                  next = new TextAlignmentFunction(buffer, i);
+                  next = new TextAlignmentFunction(buffer, i+1);
                   break;
                case UnicodeChar16Function.FUNCTION_ID:
-                  next = new UnicodeChar16Function(buffer, i);
+                  next = new UnicodeChar16Function(buffer, i+1);
                   break;
                case UnicodeChar32Function.FUNCTION_ID:
-                  next = new UnicodeChar32Function(buffer, i);
+                  next = new UnicodeChar32Function(buffer, i+1);
                   break;
                default:
-                  System.err.println("Unknown function code: "+buffer[i]);
+                  System.err.println("Unknown function code: "+buffer[i+1]+" at i = "+i+1);
             } // end-switch
          } catch (InvalidFunctionException e) {
             System.err.println("ParagraphData attempted to mis-parse a text function:\n"+e.toString());

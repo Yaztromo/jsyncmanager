@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextString.java,v 1.3 2004/12/15 07:11:58 yaztromo Exp $
+// $Id: TextString.java,v 1.4 2004/12/15 08:11:41 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -47,7 +47,7 @@ public TextString(String s) {
 public TextString(byte[] buffer, int offset) {
    super(FUNCTION_ID);
 
-   int len = StringManipulator.getCharArrayLength(buffer, offset);
+   int len = StringManipulator.getCharArrayLength(buffer, offset)-1;
    text = new String(buffer, offset, len);
 } // end-constructor
 

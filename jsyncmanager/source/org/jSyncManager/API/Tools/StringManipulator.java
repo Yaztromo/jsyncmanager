@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StringManipulator.java,v 3.2 2003/11/13 22:46:32 yaztromo Exp $
+// $Id: StringManipulator.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Tools;
   * A class to provide string manipulation routines.
   * This class only provides static methods, and thus cannot be initialized.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/13 22:46:32 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.3 $
   */
 
 public final class StringManipulator {
@@ -73,7 +73,7 @@ public static String strip(String s) {
   */
 public static int getCharArrayLength(byte data[], int i) {
    int j;
-   for(j = i; data[j] != 0; j++);
+   for(j = i; j<data.length && data[j] != 0; j++);
    return (j - i) + 1;
 } // end-method
 
@@ -92,7 +92,7 @@ public static String generateValidFilename(String in, char replacement) {
    char repChar=replacement;
    if (isInvalidFileChar(replacement)) repChar='_';
    for (int i=0;i<data.length;i++) if (isInvalidFileChar(data[i])) data[i]=repChar;
-   return new String(data);
+   return new String(data).trim();
 } // end-method
 
 // --------------------------------------------------------------------------

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMetadataRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: PluckerDatabase.java,v 1.1 2004/12/15 19:10:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.Vector;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:06 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerDatabase extends DLPDatabase {
@@ -162,77 +162,15 @@ public static void main(String args[]) throws Exception {
    } // end-catch
    System.out.println("passed! (Contains "+pluckerDB.getElements()+" records)");
 
-   System.out.println("*** Comparing App Blocks:");
-   System.out.print("      Comparing data sizes.................");
+   System.out.print("*** Writing Plucker Database to file.......");
 
-   byte[] originalAB = (originalDB.getApplicationBlock()).getData();
-   byte[] pluckerAB = (pluckerDB.getApplicationBlock()).getData();
-   
-   if(originalAB.length == pluckerAB.length) {
-      System.out.println("passed!");
-      
-      // Now test that the data matches
-      System.out.print("      Comparing data blocks................");
-
-      boolean match = true;
-      for(int j=0;j<originalAB.length;j++) {
-         if(originalAB[j]!=pluckerAB[j]) {
-            // Records mismatch!
-            match = false;
-            break;
-         } // end-if
-      } // end-for
-      
-      if(match) System.out.println("passed!");
-      else { 
-         System.out.println("failed!");
-      } // end-if
-   } else {
+   try {
+      pluckerDB.exportDatabase("/Users/yaztromo/temp");
+   } catch (Throwable t) {
       System.out.println("failed!");
-   } // end-if
-   
-
-   System.out.println("*** Comparing records:");
-   
-   for(int i=0;i<originalDB.getElements();i++) {
-      System.out.println("   Comparing records "+i+":");
-      System.out.print("      Comparing data sizes.................");
-
-      if(pluckerDB.getElement(i)==null) {
-         System.out.println("skipping (Plucker record wasn't parsed successfully)");
-         continue;
-      } // end-if
-
-      byte[] originalData = ((DLPRecord)originalDB.getElement(i)).getData();
-      byte[] pluckerData = ((DLPRecord)pluckerDB.getElement(i)).getData();
-      
-      if(originalData.length == pluckerData.length || 
-         (originalData.length == pluckerData.length-1 &&
-          pluckerData[pluckerData.length-1]==(byte)0)) {
-         System.out.println("passed!");
-         
-         // Now test that the data matches
-         System.out.print("      Comparing data blocks................");
-
-         boolean match = true;
-         for(int j=0;j<originalData.length;j++) {
-            if(originalData[j]!=pluckerData[j]) {
-               // Records mismatch!
-               match = false;
-               break;
-            } // end-if
-         } // end-for
-         
-         if(match) System.out.println("passed!");
-         else { 
-            System.out.println("failed!");
-         } // end-if
-      } else {
-         System.out.println("failed! (o = "+originalData.length+", p = "+pluckerData.length+")");
-      } // end-if
-   } // end-for
-   
-
+      t.printStackTrace(System.err);
+   } // end-catch
+   System.out.println("passed!");
 } // end-method
 
 // ==========================================================================

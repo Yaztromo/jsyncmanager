@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerImageRecord.java,v 1.3 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: PluckerImageRecord.java,v 1.4 2004/12/15 06:35:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 06:35:59 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PluckerImageRecord extends PluckerAbstractDataRecord {
@@ -147,8 +147,8 @@ protected boolean supportsCompression() {
   * @return the record ID for this record.
   */
 protected byte getRecordType(boolean compressed) {
-   if (compressed) return PluckerAbstractDataRecord.DATATYPE_TBMP;
-   else return PluckerAbstractDataRecord.DATATYPE_TBMP_COMPRESSED;
+   if (compressed) return PluckerAbstractDataRecord.DATATYPE_TBMP_COMPRESSED;
+   else return PluckerAbstractDataRecord.DATATYPE_TBMP;
 } // end-if
 
 // --------------------------------------------------------------------------
