@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.11 2003/07/08 23:29:40 dingodave Exp $
+// $Id: Email.java,v 1.12 2003/07/15 21:35:34 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,8 +45,8 @@ import javax.mail.internet.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br> Last modified by: $Author: dingodave $.
- * @version $Revision: 1.11 $
+ * <br> Last modified by: $Author: yaztromo $.
+ * @version $Revision: 1.12 $
  */
 
 public class Email extends AbstractConduit {
@@ -359,7 +359,8 @@ public class Email extends AbstractConduit {
             String type = getConfig().getProperty("conntype." + i);
             if (type.equals("pop3")) {
                PopMail pop = new PopMail(
-                  new Email_Base(getConfig().getProperty("name." + i), 
+                  new Email_Base(handler,
+                                 getConfig().getProperty("name." + i), 
                                  getConfig().getProperty("host." + i), 
                                  getConfig().getProperty("port." + i), 
                                  getConfig().getProperty("userid." + i), 
@@ -368,7 +369,8 @@ public class Email extends AbstractConduit {
                addEmail_connection(pop);
             } else if (type.equals("smtp")) {
                SmtpMail smtp = new SmtpMail(
-                  new Email_Base(getConfig().getProperty("name." + i), 
+                  new Email_Base(handler,
+                                 getConfig().getProperty("name." + i), 
                                  getConfig().getProperty("host." + i), 
                                  getConfig().getProperty("port." + i), 
                                  getConfig().getProperty("userid." + i), 
