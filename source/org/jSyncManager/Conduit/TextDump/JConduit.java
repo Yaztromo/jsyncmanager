@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.2 2002/12/17 07:11:21 yaztromo Exp $
+// $Id: JConduit.java,v 1.3 2002/12/17 07:55:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -97,6 +97,8 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 	DLPRecord dlpRec=null;
 	byte dbHandle=0;
    int pos;
+   StringWriter sw=new StringWriter();
+   PrintWriter pw=new PrintWriter(sw, true);
 
    (new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME)).mkdirs();
 
@@ -115,12 +117,11 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 
 			DLPBlock appBlock=conduitHandler.getApplicationBlock(dbHandle);
 
-			if (x==0) addrAppBlock=new AddressAppBlock(appBlock);
+         pos=getDBNamePos((String)databases[x]);
+			if (pos==0) addrAppBlock=new AddressAppBlock(appBlock);
 		
 			for(int i=0;i<count;i++) {
             dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
-
-            pos=getDBNamePos((String)databases[x]);
 
 				switch(pos) {
 					case 0: AddressRecord addrRec=new AddressRecord(dlpRec);
@@ -162,7 +163,9 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 			}
 			continue;
 		} catch (Throwable e) {
-			conduitHandler.postToLog("\n2>Caught exception: "+e.toString());
+         e.printStackTrace(pw);
+			conduitHandler.postToLog("\nTextDump 2>Caught exception: "+e.toString());
+         conduitHandler.postToLog(sw.toString());
 			if (dlpRec!=null) {
 				conduitHandler.postToLog("Failed on record: \n"+dlpRec.toString()+"\n");
 				conduitHandler.postToLog("Record size: "+dlpRec.getData().length+"\n\n");
@@ -176,6 +179,14 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 			continue;
 		}			
 	}
+
+   try {
+      pw.close();
+      sw.close();
+   } /* endtry */
+   catch (IOException e) {
+      // Ignore.
+   } /* endcatch */
 } // end-method
 
 // --------------------------------------------------------------------------
