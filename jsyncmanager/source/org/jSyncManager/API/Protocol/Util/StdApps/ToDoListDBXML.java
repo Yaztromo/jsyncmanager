@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 3.4 2004/07/14 03:49:49 yaztromo Exp $
+// $Id: ToDoListDBXML.java,v 3.5 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -44,8 +44,8 @@ import org.jdom.*;
  * Please update your code to use this new package instead.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 03:49:49 $.
- * @version $Revision: 3.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+ * @version $Revision: 3.5 $
  */
 public class ToDoListDBXML extends DLPRecordXML {
     public static String XMLNAME = "jSyncManagerToDoListDB";
@@ -181,7 +181,7 @@ public class ToDoListDBXML extends DLPRecordXML {
                     record.setDescription(node.getText());
                 }
                 if (node.getName().equals("priority")) {
-                    record.setPriority(node.readCharElement());
+                    record.setPriority(node.readByteElement());
                 }
                 if (node.getName().equals("note")) {
                     record.setNote(node.getText());
