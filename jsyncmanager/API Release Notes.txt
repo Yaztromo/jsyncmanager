@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/12/16 03:23:26 $
+Date:  $Date: 2005/01/04 19:08:45 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -214,7 +214,7 @@ some which are optional depending on what type of code you're developing.
          -- Required for use of the jSyncManager XML objects.
 
       - Javax-USB (JSR-080)
-         -- http://www.java-usb.org
+         -- http://www.javax-usb.org
          -- For accessing USB based handheld docks.
 
       - jUSB

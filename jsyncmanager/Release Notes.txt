@@ -3,7 +3,7 @@ The jSyncManager Core Application Set v3.2 ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/12 15:45:14 $
+Date:  $Date: 2004/11/23 01:19:23 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -269,7 +269,7 @@ required, some which are optional depending on your systems needs:
          -- Required by the jSyncManager TextDump jConduit.
 
       - Javax-USB (JSR-080)
-         -- http://www.java-usb.org
+         -- http://www.javax-usb.org
          -- For accessing USB based handheld docks.
 
       - jUSB
