@@ -1,0 +1,14 @@
+<!ELEMENT releases (release+)>
+
+<!ELEMENT release (desc, link+)>
+
+<!ATTLIST release
+        major       CDATA                       #REQUIRED
+        minor       CDATA                       #REQUIRED
+        type        (alpha|beta|gamma|final)    #REQUIRED
+        subminor    CDATA                       #REQUIRED>
+        
+<!ELEMENT desc (#PCDATA)>
+
+<!ELEMENT link (#PCDATA)>
+
