@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 1.6 2003/05/14 03:51:27 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 1.7 2003/07/15 21:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** A class to store information on a handheld database.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
+  * @version $Revision: 1.7 $
   */
 public class DLPDatabaseInfo implements Serializable {
    /** A flag to denote that this database should be excluded from synchronization.    */
@@ -90,24 +90,20 @@ public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
 		setVersion(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
 		setModificationNumber(UnsignedByte.unsignedBytes2Int(dbInfoData[i++], dbInfoData[i++], dbInfoData[i++], dbInfoData[i++]));
 		byte nameArray[] = new byte[8];
-		//for(int k = 0; k < 8; k++) nameArray[k] = dbInfoData[i++];
 		System.arraycopy(dbInfoData, i, nameArray, 0, 8);
 		i+=8;
 		
 		setCreationTime(new DLP_Date(nameArray));
-		//for(int l = 0; l < 8; l++) nameArray[l] = dbInfoData[i++];
 		System.arraycopy(dbInfoData, i, nameArray, 0, 8);
 		i+=8;
 		
 		setModificationTime(new DLP_Date(nameArray));
-		//for(int i1 = 0; i1 < 8; i1++) nameArray[i1] = dbInfoData[i++];
 		System.arraycopy(dbInfoData, i, nameArray, 0, 8);
 		i+=8;
 
 		setBackupTime(new DLP_Date(nameArray));
 		setDatabaseIndex(UnsignedByte.unsignedBytes2Char(dbInfoData[i++], dbInfoData[i++]));
 		nameArray = new byte[dbInfoData.length - i];
- 		//for(int j1 = 0; j1 < nameArray.length; j1++) nameArray[j1] = dbInfoData[i++];
 		System.arraycopy(dbInfoData, i, nameArray, 0, nameArray.length);
 		i+=nameArray.length;
 
