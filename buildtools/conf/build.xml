@@ -146,7 +146,7 @@
 	
 	<!-- ======================================================================= -->
 	<!-- AUTOBUILD TARGETS -->
-	<target name="init.dailybuild" description="Set some basic date and/or time based properties">
+	<target name="dailybuild.init" description="Set some basic date and/or time based properties">
 		<tstamp>
 			<format property="datestamp" pattern="yyyy-MM-dd"/>
 		</tstamp>
@@ -156,11 +156,11 @@
 		<mkdir dir="${target.root.dir}"/>
 	</target>
 	
-	<target name="init.dailybuild.log">
+	<target name="dailybuild.init.log">
 		<echo file="${target.root.dir}/autobuild.log" message="Build Results"/>
 	</target>
 	
-	<target name="daily.compile" depends="init.dailybuild, init.dailybuild.log, GetSourceFilesFromCVS"
+	<target name="daily.compile" depends="dailybuild.init, dailybuild.init.log, GetSourceFilesFromCVS"
 				description="Auto-build">
 		<antcall target="compile">
 			<param name="basedir" value="${target.root.dir}/${ant.project.name}"/>
@@ -168,14 +168,14 @@
 		<touch file="${target.root.dir}/compile.passed"/>
 	</target>
 	
-	<target name="daily.javadoc" depends="init.dailybuild">
+	<target name="daily.javadoc" depends="dailybuild.init">
 		<antcall target="javadoc">
 			<param name="basedir" value="${target.root.dir}/${ant.project.name}"/>
 		</antcall>
 		<touch file="${target.root.dir}/javadoc.passed"/>
 	</target>
 	
-	<target name="GetSourceFilesFromCVS" depends="init.dailybuild"
+	<target name="GetSourceFilesFromCVS" depends="dailybuild.init"
 				description="Fetch the source files for the build from CVS">
 		<cvs cvsRoot="${cvsroot}"
 				package="${ant.project.name}"
@@ -183,7 +183,7 @@
 				quiet="true" />
 	</target>
 
-	<target name="report.results" depends="init.dailybuild"
+	<target name="report.results" depends="dailybuild.init"
 				description="Send the build results summary as email">
 		<available file="${target.root.dir}/compile.passed" property="compile.msg" value="Compile PASSED"/>
 		<available file="${target.root.dir}/javadoc.passed" property="javadoc.msg" value="Javadoc Generation PASSED"/>
