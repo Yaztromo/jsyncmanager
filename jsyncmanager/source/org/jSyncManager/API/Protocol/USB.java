@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.6 2004/09/29 04:33:02 yaztromo Exp $
+// $Id: USB.java,v 3.7 2004/09/29 18:10:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,7 +36,7 @@ import java.io.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.6 $
+  * @version $Revision: 3.7 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -102,9 +102,6 @@ public void connect() {
 /** Enables debug mode, providing packet output to the set PrintStream.
   */
 public synchronized void enableDebugMode() {
-	out.println("[USB]  - SLP Debugging Mode enabled.  Build $Date: 2004/09/29 04:33:02 $");
-	debugMode = true;
-   
    String debugOutFilename = System.getProperty("jsyncman.debugoutfile");
    if (debugOutFilename!=null) {
       try {
@@ -115,6 +112,10 @@ public synchronized void enableDebugMode() {
          out.println("[USB]  - Unable to open the specified output file.  Using standard out.");
       } // end-catch
    } // end-if
+
+	out.println("[USB]  - USB Debugging Mode enabled.  Build $Date: 2004/09/29 18:10:22 $");
+	debugMode = true;
+
 } // end-method
 
 // --------------------------------------------------------------------------
