@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2005/02/18 16:09:29 $
+Date:  $Date: 2005/03/07 01:59:50 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -363,3 +363,5 @@ This release sees some major additions over alpha 03, including:
    in the CVS "contrib" directory, and will undergo their own separate release cycle until such time
    that it is suitable stable and feature complete, at which point it may be re-integrated into the
    core jSyncManager API.
+   
+ - Removed all deprecated members in preparation of the v3.2 beta 01 release.

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.25 2004/11/23 01:19:04 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.26 2005/03/10 17:55:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,15 +41,15 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 01:19:04 $.
- * @version $Revision: 3.25 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/03/10 17:55:37 $.
+ * @version $Revision: 3.26 $
  */
 
 public final class ConduitHandler {
 	private ConduitManager cManager;
 	private JHotSync jHotSync;
 	private Hashtable hash;
-	public static final double version = 1.299d;
+	public static final double version = 1.3d;
 	public static Frame frame=null;
 
 	public static final byte READ_ID_LIST_SORT_FLAG = (byte)0x80;
@@ -324,20 +324,6 @@ public Object getProperty(Object key) {
 
 // --------------------------------------------------------------------------
 
-/** Returns the number of records in the specified database.
-  * @param dbID the handle of the open database to query.
-  * @deprecated as of v1.1, this method has been renamed to getOpenDatabaseInfo.
-  * @see ConduitHandler#getOpenDatabaseInfo
-  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  */
-
-public int getRecordCount(byte dbID) throws ConduitHandlerException, NotConnectedException {
-	return getOpenDatabaseInfo(dbID);
-} // end-method
-
-// --------------------------------------------------------------------------
-
 /** Retrieves the Sort Block from the specified database, if one exists.
   * @param dbID the handle of the open database from which to retrieve the sort block, if one exists.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
@@ -350,19 +336,6 @@ public DLPBlock getSortBlock(byte dbID) throws ConduitHandlerException, NotConne
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/**
- * Retrieves the storage info object obtained at the beginning of the synchronization.
- * @return the DLPStorageInfo object representing the storage information at the start of the synchronization.
- * @deprecated This method is no longer suggested for use, as it only returns storage information from the beginning of the synchronization process.  Please use <I>getStorageInfo(byte)</I> instead.
- * @see ConduitHandler#getStorageInfo(byte)
- */
- 
-public DLPStorageInfo getStorageInfo() {
-	return cManager.getStorageInfo();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -736,44 +709,6 @@ public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws Condu
 
 // --------------------------------------------------------------------------
 
-/** Reads the record from the specified database that has the specified record index.
-  * @param dbID the ID of the database to read from.
-  * @param index the index of the record to be read.  This index is a 1-based ordinal denoting the record order within the database.
-  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @deprecated this method has been replaced by readRecordByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
-  * @see ConduitHandler#readRecordByIndex
-  */
-
-public DLPRecord readRecord(byte dbID, char index) throws ConduitHandlerException, NotConnectedException {
-	try {
-		return jHotSync.readRecord(dbID, index, (char)0, '\uFFFF');
-	} catch(DLPFunctionCallException e) {
-		throw new ConduitHandlerException(e.toString(), e);
-	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Reads the record from the specified database that has the specified record ID.
-  * @param dbID the ID of the database to read from.
-  * @param recordID the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
-  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @deprecated this method has been replaced by readRecordByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
-  * @see ConduitHandler#readRecordByID
-  */
-
-public DLPRecord readRecord(byte dbID, int recordID) throws ConduitHandlerException, NotConnectedException {
-	try {
-		return jHotSync.readRecord(dbID, recordID, (char)0, '\uFFFF');
-	} catch(DLPFunctionCallException e) {
-		throw new ConduitHandlerException(e.toString(), e);
-	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
 /** Reads the record from the specified database that has the specified record ID.
   * @param dbID the ID of the database to read from.
   * @param recordID the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
@@ -822,45 +757,6 @@ public DLPRecord readRecordByIndex(byte dbID, char recordIndex) throws ConduitHa
 public int[] readRecordIDList(byte dbID, byte flags, char firstRecNum, char maximumEntries) throws ConduitHandlerException, NotConnectedException {
 	try {
 		return jHotSync.readRecordIDList(dbID, flags, firstRecNum, maximumEntries);
-	} catch(DLPFunctionCallException e) {
-		throw new ConduitHandlerException(e.toString(), e);
-	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Reads the resource from the specified database that has the specified resource index.
-  * @param dbID the ID of the database to read from.
-  * @param resourceIndex the index of the resource to be read.  This index is a 1-based ordinal denoting the resource order within the database.
-  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @deprecated this method has been replaced by readResourceByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
-  * @see ConduitHandler#readResourceByIndex
-  */
-
-public DLPResource readResource(byte dbID, char resourceIndex) throws ConduitHandlerException, NotConnectedException {
-	try {
-		return jHotSync.readResource(dbID, resourceIndex, (char) 0, '\uFFFF');
-	} catch (DLPFunctionCallException e) {
-		throw new ConduitHandlerException(e.toString(), e);
-	}
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Reads the resource from the specified database that has the specified resource ID.
-  * @param dbID the ID of the database to read from.
-  * @param type the resource type.
-  * @param resourceID the ID number of the resource to be read.  Resource ID numbers are unique identifiers for each resource.
-  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @deprecated this method has been replaced by readResourceByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
-  * @see ConduitHandler#readResourceByID
-  */
-
-public DLPResource readResource(byte dbID, int type, char resourceID) throws ConduitHandlerException, NotConnectedException {
-	try {
-		return jHotSync.readResource(dbID, type, resourceID, (char)0, '\uFFFF');
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
