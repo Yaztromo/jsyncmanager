@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.4 2004/08/03 02:35:11 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.5 2004/08/03 05:00:05 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:11 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:00:05 $.
+  * @version $Revision: 3.5 $
   */
 
 public final class UnsignedByte {
@@ -287,6 +287,22 @@ public static int copyLongToByteArray(long value, byte[] dest, int index) {
    dest[index+7] = (byte)((value & 0x00000000000000FFL));
    
    return index+8;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts four bytes into a single unsigned int (represented as a long) value.
+  * @param b1 the first (high order) byte.
+  * @param b2 the second byte.
+  * @param b3 the third byte.
+  * @param b4 the fourth (low-order) byte.
+  * @return b1, b2, b3 and b4 as a single long.
+  */
+public static long unsignedBytes2Long4(byte b1, byte b2, byte b3, byte b4) {
+   return (((long)b1 << 24)
+         | ((long)b2 << 16)
+         | ((long)b3 << 8)
+         | (long)b4);
 } // end-method
 
 // ==========================================================================

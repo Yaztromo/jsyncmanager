@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.6 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.7 2004/08/03 05:00:05 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:00:05 $.
+  * @version $Revision: 3.7 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -446,9 +446,9 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
       dbinfo.setDatabaseFlags(UnsignedByte.unsignedBytes2Char(buf[i++], buf[i++]));
       dbinfo.setVersion(UnsignedByte.unsignedBytes2Char(buf[i++], buf[i++])); //34
 
-      dbinfo.setCreationTime(new DLP_Date(DLP_Date.seconds2Calendar((long)UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //36
-      dbinfo.setModificationTime(new DLP_Date(DLP_Date.seconds2Calendar((long)UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //40
-      dbinfo.setBackupTime(new DLP_Date(DLP_Date.seconds2Calendar((long)UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //44
+      dbinfo.setCreationTime(new DLP_Date(DLP_Date.seconds2Calendar(UnsignedByte.unsignedBytes2Long4(buf[i++], buf[i++], buf[i++], buf[i++])))); //36
+      dbinfo.setModificationTime(new DLP_Date(DLP_Date.seconds2Calendar(UnsignedByte.unsignedBytes2Long4(buf[i++], buf[i++], buf[i++], buf[i++])))); //40
+      dbinfo.setBackupTime(new DLP_Date(DLP_Date.seconds2Calendar(UnsignedByte.unsignedBytes2Long4(buf[i++], buf[i++], buf[i++], buf[i++])))); //44
       dbinfo.setModificationNumber(UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])); //48
 
       int appInfoOffset = UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++]); //52
