@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.7 2003/05/02 17:37:58 dingodave Exp $
+// $Id: DLPRecordCSV.java,v 1.8 2003/05/02 19:27:04 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:37:58 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 19:27:04 $.
+ * @version $Revision: 1.8 $
  */
 public class DLPRecordCSV extends JSCSVDocument {
     private transient DLPRecord record = null;
@@ -116,7 +116,6 @@ public void readDocument(InputStreamReader inputfile) throws java.io.IOException
 
 /** Read document from the given row number.
  * @param int Row number to parse into DLPRecord.
- * @throws IOException
  */
 public void readDocument(int row) {
    record.setRecordID(((JSCSVCell)elementAt(row, 0)).unescapeInt());

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.10 2003/05/01 05:48:04 yaztromo Exp $
+// $Id: JHotSync.java,v 1.11 2003/05/01 23:53:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 23:53:59 $.
+  * @version $Revision: 1.11 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -265,7 +265,7 @@ public byte createDatabase(byte card, int creator, int type, String dbName, char
   * @param dbName the name of the database.
   * @param flags the flags to use during database creation.
   * @param version the database version.
-  * @return 
+  * @return the database ID of the newly created database.
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
