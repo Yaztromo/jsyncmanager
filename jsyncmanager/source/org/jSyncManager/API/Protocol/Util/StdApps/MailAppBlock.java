@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: MailAppBlock.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.4 $
   */
 
 public class MailAppBlock extends AbstractAppBlock {
@@ -250,6 +250,15 @@ public long getUnsentMessage() {
 public void setUnsentMessage(long l) {
    unsentMessage=l;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the name of the database on the Palm this app block processes.
+  * @return the name of the database on the Palm this app block processes.
+  */
+public static String getDatabaseName() {
+   return "MailDB";
+} // end-static-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadAppBlock.java,v 3.2 2003/11/20 18:58:21 yaztromo Exp $
+// $Id: NotepadAppBlock.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,7 +35,7 @@ import java.util.*;
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by $Author: yaztromo $.
-  * @version $Revision: 3.2 $
+  * @version $Revision: 3.3 $
   */
 
 public class NotepadAppBlock extends AbstractAppBlock {
@@ -124,6 +124,15 @@ protected void parseFields() {
 	counter += 5;
 	sortOrder = data[counter++];
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the name of the database on the Palm this app block processes.
+  * @return the name of the database on the Palm this app block processes.
+  */
+public static String getDatabaseName() {
+   return "npadDB";
+} // end-static-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 3.3 2003/12/23 17:07:50 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 /** AddAppBlock record abstraction/parser class.
   * This class reprenests a Palm Address Application database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/23 17:07:50 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.4 $
   */
 
 public class AddressAppBlock extends AbstractAppBlock {
@@ -421,6 +421,15 @@ public void setFieldLabel(String label, int i) {
 public void setViewByCompany(boolean newValue) {
    this.viewByCompany = newValue;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the name of the database on the Palm this app block processes.
+  * @return the name of the database on the Palm this app block processes.
+  */
+public static String getDatabaseName() {
+   return "AddressDB";
+} // end-static-method
 
 // ==========================================================================
 

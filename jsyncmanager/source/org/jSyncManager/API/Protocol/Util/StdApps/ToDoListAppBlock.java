@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.4 $
   */
 public class ToDoListAppBlock extends AbstractAppBlock {
 	private int dirtyAppInfo;
@@ -151,6 +151,15 @@ protected void parseFields() {
 public void setDirtyAppInfo(int i) {
 	dirtyAppInfo = i;
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the name of the database on the Palm this app block processes.
+  * @return the name of the database on the Palm this app block processes.
+  */
+public static String getDatabaseName() {
+   return "ToDoDB";
+} // end-static-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseAppBlock.java,v 3.2 2003/11/20 18:58:21 yaztromo Exp $
+// $Id: ExpenseAppBlock.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** Application information block for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:58:21 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.3 $
   */
 public class ExpenseAppBlock extends AbstractAppBlock {
 
@@ -256,6 +256,15 @@ public void setCurrencyInfo(byte type, int i, String s) {
          return;
    }
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the name of the database on the Palm this app block processes.
+  * @return the name of the database on the Palm this app block processes.
+  */
+public static String getDatabaseName() {
+   return "ExpenseDB";
+} // end-static-method
 
 // ==========================================================================
 
