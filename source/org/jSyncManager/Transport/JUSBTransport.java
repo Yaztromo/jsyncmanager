@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 1.11 2003/04/13 22:48:11 yaztromo Exp $
+// $Id: JUSBTransport.java,v 1.12 2003/04/15 22:33:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -52,8 +52,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * For information on the jUSB API or to download it or its sources, please see:
  * <A HREF="http://jusb.sourceforge.net">http://jusb.sourceforge.net</A>
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/15 22:33:03 $.
+ * @version $Revision: 1.12 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener {
@@ -147,22 +147,6 @@ public void initialize() throws TransportException {
    } catch (Throwable e) {
       throw (new TransportException(e));
    }
-} // end-method
-   
-// --------------------------------------------------------------------------
-
-/** Checks to see wether or not the newly attached device is a recognised PDA.
-  * @return <b>true</b> if we recognise this device as a PDA, <b>false</b> otherwise.
-  */
-public boolean checkPDAType(Device dev1) {
-   boolean test = false;
-      
-   if (dev1.getDeviceDescriptor().getVendorId() == PALM_VENDOR_ID ||
-   dev1.getDeviceDescriptor().getVendorId() == HANDSPRING_VENDOR_ID ||
-   dev1.getDeviceDescriptor().getVendorId() == CLIE_VENDOR_ID ) {
-      test = true;
-   }
-   return test;
 } // end-method
    
 // --------------------------------------------------------------------------
@@ -349,7 +333,7 @@ public void busRemoved(Bus bus) throws IOException {
 public void deviceAdded(Device dev) {
    try {
       if (!isConnected()) {
-         if (checkPDAType(dev)) {
+         if (isKnownPDA(dev.getDeviceDescriptor().getVendorId(), dev.getDeviceDescriptor().getProductId())) {
             Configuration conf=dev.getConfiguration();
             int numInterfaces = conf.getNumInterfaces();
             Interface intf=conf.getInterface(0,0);

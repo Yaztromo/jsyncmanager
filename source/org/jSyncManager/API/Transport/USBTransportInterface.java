@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransportInterface.java,v 1.4 2003/04/23 00:22:54 yaztromo Exp $
+// $Id: USBTransportInterface.java,v 1.5 2003/08/03 22:59:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -33,8 +33,8 @@ package org.jSyncManager.API.Transport;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:54 $.
- * @version $Revision: 1.4 $
+ * @author Last modified by: $Author: yaztromo $ on $Date: 2003/08/03 22:59:51 $.
+ * @version $Revision: 1.5 $
  */
 
 public abstract class USBTransportInterface extends SLPTransportInterface {
@@ -119,6 +119,45 @@ public abstract class USBTransportInterface extends SLPTransportInterface {
 public USBTransportInterface() throws TransportException { 
    super();
 } // end-constructor
+
+// ==========================================================================
+
+/** Method to test wether or not the given device is a known PDA.
+  * This method will test to see if the PDA described by the given vendor and device ID
+  * is a PDA known by the jSyncManager.
+  * @param vendor the USB Vendor ID of the device to test.
+  * @param deviceID the USB device ID of the device to test.
+  * @return <B>true</b> if this is a known and supported PDA device, <b>false</b> otherwise.
+  */
+protected boolean isKnownPDA(int vendor, int deviceID) {
+   int[] searchArray = null;
+   switch (vendor) {
+   case HANDSPRING_VENDOR_ID:
+      searchArray=HANDSPRING_DEVICE_IDS;
+      break;
+   case PALM_VENDOR_ID:
+      searchArray=PALM_DEVICE_IDS;
+      break;
+   case CLIE_VENDOR_ID:
+      searchArray=SONY_DEVICE_IDS;
+      break;
+   case SAMSUNG_VENDOR_ID:
+      searchArray=SAMSUNG_DEVICE_IDS;
+      break;
+   default: 
+      // Unknown vendor ID.
+      return false;
+   } /* endswitch */
+
+   for (int i=0;i<searchArray.length;i++) {
+      // Check to see if this matches the device ID.
+      if (deviceID==searchArray[i]) return true;
+   } /* endfor */
+
+   // No matches -- return false.
+   return false;
+
+} // end-method
 
 // ==========================================================================
 
