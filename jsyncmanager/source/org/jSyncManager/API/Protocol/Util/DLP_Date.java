@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 3.2 2003/11/13 21:05:02 yaztromo Exp $
+// $Id: DLP_Date.java,v 3.3 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/13 21:05:02 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.3 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -59,7 +59,8 @@ public class DLP_Date implements Serializable {
 
    private static final long serialVersionUID = -8361916771350447244L;
 
-   public static final long JAN1_1904_MS_FROM_EPOCH = -2082826800000L;
+   public static final long JAN1_1904_MS_FROM_EPOCH = -2082844800000L;
+
 
 // ==========================================================================
 
@@ -180,7 +181,7 @@ public Calendar convertToCalendar() {
 /** Convert this date object to the number of seconds since Jan 1st, 1904 @ 0000.
   * @return the  number of seconds since Jan 1st, 1904 @ 0000.
   */
-public int convertToSeconds() {
+public long convertToSeconds() {
    long currentTime;
    Calendar calendar;
 
@@ -189,7 +190,7 @@ public int convertToSeconds() {
    calendar = convertToCalendar();
    currentTime = calendar.getTime().getTime();
 
-   return (int)(((double)(currentTime - JAN1_1904_MS_FROM_EPOCH))/1000.0d);
+   return (long)((currentTime - JAN1_1904_MS_FROM_EPOCH)/1000L);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -215,13 +216,11 @@ public static Calendar dateType2Calendar(byte data[], int i) {
   * @param i a value representing seconds since Jan 1st 1904 @ 0000.
   * @return a Calendar object containing the date and time represented by the input.
   */
-static Calendar seconds2Calendar(int i) {
-   GregorianCalendar gregoriancalendar = new GregorianCalendar(1904, 0, 1, 0, 0, 0);
-   GregorianCalendar gregoriancalendar1 = new GregorianCalendar();
-   Date date = new Date();
-   date.setTime((long)i + gregoriancalendar.getTime().getTime());
-   gregoriancalendar1.setTime(date);
-   return gregoriancalendar1;
+static Calendar seconds2Calendar(long i) {
+   GregorianCalendar ret = new GregorianCalendar();
+   Date date = new Date((i * 1000L) + JAN1_1904_MS_FROM_EPOCH);
+   ret.setTime(date);
+   return ret;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -237,7 +236,23 @@ public String toString() {
    }
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Creates a new empty DLP Date object, i. e. a DLP date with year (and
+  * all other fields) set to 0.
+  * @return a new empty DLP Date object.
+  */
+public static DLP_Date emptyDate() {
+   DLP_Date d = new DLP_Date();
+   d.year = 0;
+   d.month = 0;
+   d.day = 0;
+   d.hour = 0;
+   d.minute = 0;
+   d.second = 0;
+   return d;
+} // end-static-method
+
 // ==========================================================================
 
 } // end-class
-

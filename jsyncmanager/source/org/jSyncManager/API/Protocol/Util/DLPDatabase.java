@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.5 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.6 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.6 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -184,17 +184,10 @@ private void exportPDB(String s) {
    c = (char)getDatabaseInfo().getVersion();
    k = UnsignedByte.copyCharToByteArray(c, output, k);
    
-   DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
-   int temp = dlp_date.convertToSeconds();
-   k = UnsignedByte.copyIntToByteArray(temp, output, k);
-
-   dlp_date = getDatabaseInfo().getModificationTime();
-   temp = dlp_date.convertToSeconds();
-   k = UnsignedByte.copyIntToByteArray(temp, output, k);
-
-   dlp_date = getDatabaseInfo().getBackupTime();
-   temp = dlp_date.convertToSeconds();
-   k = UnsignedByte.copyIntToByteArray(temp, output, k);
+   int temp;
+   k = UnsignedByte.copyLongToByteArray4(getDatabaseInfo().getCreationTime().convertToSeconds(), output, k);
+   k = UnsignedByte.copyLongToByteArray4(getDatabaseInfo().getModificationTime().convertToSeconds(), output, k);
+   k = UnsignedByte.copyLongToByteArray4(getDatabaseInfo().getBackupTime().convertToSeconds(), output, k);
 
    temp = getDatabaseInfo().getModificationNumber();
    k = UnsignedByte.copyIntToByteArray(temp, output, k);
@@ -232,7 +225,12 @@ private void exportPDB(String s) {
       DLPRecord dlprecord = (DLPRecord)getElement(k1);
       int j3 = nextPtr;
       k = UnsignedByte.copyIntToByteArray(j3, output, k);
-      output[k++] = (byte)(dlprecord.getAttributes() | dlprecord.getCategory());
+
+      // There's no archived flag in PDB, it's deleted and has data
+      byte attr = dlprecord.getAttributes();
+      if ((attr & DLPRecord.ARCHIVED) != 0) attr |= DLPRecord.DELETED;
+      output[k++] = (byte)((attr & 0xf0) | (dlprecord.getCategory() & 0x0f));      
+
       int uniqueID = dlprecord.getRecordID();
       output[k++] = (byte)((uniqueID & 0x00FF0000) >>16);
       output[k++] = (byte)((uniqueID & 0x0000FF00) >> 8);
@@ -305,17 +303,10 @@ private void exportPRC(String s) {
    c = (char)getDatabaseInfo().getVersion();
    k = UnsignedByte.copyCharToByteArray(c, output, k);
 
-   DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
-   int l2 = dlp_date.convertToSeconds();
-   k = UnsignedByte.copyIntToByteArray(l2, output, k);
-
-   dlp_date = getDatabaseInfo().getModificationTime();
-   l2 = dlp_date.convertToSeconds();
-   k = UnsignedByte.copyIntToByteArray(l2, output, k);
-
-   dlp_date = getDatabaseInfo().getBackupTime();
-   l2 = dlp_date.convertToSeconds();
-   k = UnsignedByte.copyIntToByteArray(l2, output, k);
+   int l2;
+   k = UnsignedByte.copyLongToByteArray4(getDatabaseInfo().getCreationTime().convertToSeconds(), output, k);
+   k = UnsignedByte.copyLongToByteArray4(getDatabaseInfo().getModificationTime().convertToSeconds(), output, k);
+   k = UnsignedByte.copyLongToByteArray4(getDatabaseInfo().getBackupTime().convertToSeconds(), output, k);
 
    l2 = getDatabaseInfo().getModificationNumber();
    k = UnsignedByte.copyIntToByteArray(l2, output, k);
@@ -455,9 +446,9 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
       dbinfo.setDatabaseFlags(UnsignedByte.unsignedBytes2Char(buf[i++], buf[i++]));
       dbinfo.setVersion(UnsignedByte.unsignedBytes2Char(buf[i++], buf[i++])); //34
 
-      dbinfo.setCreationTime(new DLP_Date(DLP_Date.seconds2Calendar(UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //36
-      dbinfo.setModificationTime(new DLP_Date(DLP_Date.seconds2Calendar(UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //40
-      dbinfo.setBackupTime(new DLP_Date(DLP_Date.seconds2Calendar(UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //44
+      dbinfo.setCreationTime(new DLP_Date(DLP_Date.seconds2Calendar((long)UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //36
+      dbinfo.setModificationTime(new DLP_Date(DLP_Date.seconds2Calendar((long)UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //40
+      dbinfo.setBackupTime(new DLP_Date(DLP_Date.seconds2Calendar((long)UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])))); //44
       dbinfo.setModificationNumber(UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++])); //48
 
       int appInfoOffset = UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++]); //52
@@ -521,7 +512,6 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
             int recordOffset = UnsignedByte.unsignedBytes2Int(buf[i++], buf[i++], buf[i++], buf[i++]);
             // Set the attributes and category, they're packed into one byte
             byte attr = buf[i++];
-            record.setAttributes((byte) (attr & 0xf0));
             record.setCategory((byte) (attr & 0x0f));
             record.setRecordID(UnsignedByte.unsignedBytes2Int((byte) 0, buf[i++], buf[i++], buf[i++]));
             int nextRecOffset;
@@ -533,6 +523,13 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
                nextRecOffset = buf.length;
             }
             byte tempRecord[] = new byte[nextRecOffset - recordOffset];
+
+            // Now that we know the length of the record, we can test to see if it's non-0 length.
+            // If it's flagged as deleted and is non-null, flag it as ARCHIVED.
+            if ((attr & DLPRecord.DELETED) == DLPRecord.DELETED && tempRecord.length != 0) attr |=DLPRecord.ARCHIVED;
+            record.setAttributes((byte) (attr & 0xf0));
+
+
             record.setRecordSize((char) tempRecord.length);
             System.arraycopy(buf, recordOffset, tempRecord, 0, nextRecOffset - recordOffset);
             record.setData(tempRecord);

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.3 2004/07/26 07:14:56 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.4 2004/08/03 02:35:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/26 07:14:56 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:11 $.
+  * @version $Revision: 3.4 $
   */
 
 public final class UnsignedByte {
@@ -245,6 +245,48 @@ public static int copyIntToByteArray(int value, byte[] dest, int index) {
    dest[index+3] = (byte)((value & 0x000000FF));
    
    return index+4;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Copies a long to the specified byte array, placing its last 4 byte values at the specified index.
+  * This method is used in cases where we store data as a long, but need to transmit only its last four bytes.
+  * This is typically done in cases where we need to work with unsigned ints, like in DLP_Date.
+  * @param value the long to copy into the byte array.
+  * @param dest the byte array to copy into.
+  * @param index the index in the byte array to copy into.
+  * @return the index of the next byte after the last byte in the copied long.
+  */
+public static int copyLongToByteArray4(long value, byte[] dest, int index) {
+   dest[index]   = (byte)((value & 0x00000000FF000000L) >> 24);
+   dest[index+1] = (byte)((value & 0x0000000000FF0000L) >> 16);
+   dest[index+2] = (byte)((value & 0x000000000000FF00L) >> 8);
+   dest[index+3] = (byte)((value & 0x00000000000000FFL));
+   
+   return index+4;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Copies a long to the specified byte array at the specified index.
+  * Unlike with copyLongToByteArray4, this method will copy all 8 bytes of the long into the array.
+  * This is currently not used by the jSyncManager, but is provided here for completeness.
+  * @param value the long to copy into the byte array.
+  * @param dest the byte array to copy into.
+  * @param index the index in the byte array to copy into.
+  * @return the index of the next byte after the last byte in the copied long.
+  */
+public static int copyLongToByteArray(long value, byte[] dest, int index) {
+   dest[index]   = (byte)((value & 0xFF00000000000000L) >> 56);
+   dest[index+1] = (byte)((value & 0x00FF000000000000L) >> 48);
+   dest[index+2] = (byte)((value & 0x0000FF0000000000L) >> 40);
+   dest[index+3] = (byte)((value & 0x000000FF00000000L) >> 32);
+   dest[index+4] = (byte)((value & 0x00000000FF000000L) >> 24);
+   dest[index+5] = (byte)((value & 0x0000000000FF0000L) >> 16);
+   dest[index+6] = (byte)((value & 0x000000000000FF00L) >> 8);
+   dest[index+7] = (byte)((value & 0x00000000000000FFL));
+   
+   return index+8;
 } // end-method
 
 // ==========================================================================
