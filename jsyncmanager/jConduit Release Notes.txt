@@ -1,0 +1,10 @@
+The jSyncManager Core Application Set v3.2 ALPHA 01 -- RELEASE NOTES
+====================================================================
+
+Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+
+Date:  20040527
+
+This JAR file contains the core jConduits for the jSyncManager.  They are now provided as a separate download so that organizations that wish to restrict access to these jConduits may do so.  Place this JAR file in your Java Extensions directory (usually $JRE_HOME/lib/ext), or in your CLASSPATH prior to running the jSyncManager.
+
+Detailed release notes for this library will be made available in a future release.
