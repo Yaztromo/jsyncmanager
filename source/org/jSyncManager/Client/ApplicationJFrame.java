@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.15 2003/05/01 18:39:50 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.16 2003/06/17 20:00:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,18 +35,18 @@ import org.jSyncManager.Conduit.DefaultConduit;
 import org.jSyncManager.API.Conduit.AbstractConduit;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.SLPTransportInterface;
-import org.jSyncManager.Client.GUIParts.StatusDialog;
+import org.jSyncManager.Client.GUIParts.*;
 
 // ==========================================================================
 
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 18:39:50 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 20:00:20 $.
+  * @version $Revision: 1.16 $
   */
 
-public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
+public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
 
    private final static String LOGO_ICON = "org/jSyncManager/Client/Resources/Images/logo_small.png";
    private final static String BACKGROUND_IMAGE = "org/jSyncManager/Client/Resources/Images/background.png";
@@ -58,6 +58,7 @@ public class ApplicationJFrame extends JFrame implements WindowListener, Synchro
    private RegistrationData prefs = null;
    private StatusDialog statusdlg = new StatusDialog(this, false);
    private PrintWriter statusStream=new PrintWriter(new org.jSyncManager.Client.LogStream(statusdlg));
+   private RestoreDialog restoreDlg = null;
 
 // ==========================================================================
 
@@ -92,6 +93,8 @@ public ApplicationJFrame(RegistrationData preferences) throws Exception {
 
       menuBar = new ApplicationJMenuBar(this, preferences);
       menuBar.setTransportListener(this);
+
+      restoreDlg = new RestoreDialog(this);
 
       this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
       this.setTitle("jSyncManager "+Synchronizer.getVersion());
@@ -336,7 +339,7 @@ public boolean validateUser(int userID, Synchronizer s) {
 public File getRestoreDatabasePath() {
    // This method will need to be implemented to return the database set selected by the 
    // user for the restore operation.
-   return null;
+   return restoreDlg.getSelectedBackupSet();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -352,6 +355,21 @@ public void changeTransport(SLPTransportInterface t) {
    syncEngine.setLogStream(log);
    syncThread = new Thread(syncEngine);
    syncThread.start();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void actionPerformed(ActionEvent ae) {
+   if (!(ae.getSource() instanceof JRadioButtonMenuItem)) return;
+   
+   if (ae.getSource()==menuBar.restore) {
+      // The restore button was pressed -- display the restore dialog
+      restoreDlg.setVisible(true);
+      if (restoreDlg.getSelectedBackupSet()==null) {
+         // Switch back to "normal" sync mode.
+         menuBar.resetSyncType();
+      } /* endif */
+   } /* endif */
 } // end-method
 
 // ==========================================================================
