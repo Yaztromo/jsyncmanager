@@ -20,34 +20,91 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DbList.java,v 1.1 2003/11/18 18:56:20 yaztromo Exp $
+// $Id: DbList.java,v 1.2 2003/11/18 19:16:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
-package palm.conduit;import org.jSyncManager.API.Protocol.Util.*;import org.jSyncManager.API.Tools.UnsignedByte;
+package palm.conduit;
+
+import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Tools.UnsignedByte;
 
 // ==========================================================================
 
 /** 
   *
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 18:56:20 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 19:16:58 $.
+  * @version $Revision: 1.2 $
   */
 
-public class DbList {   private int cardNum;   private short dbFlags;   private int dbType;   private String name = "";   private int creator;   private short version;   private int modNumber;   private short index;   private int createDate;   private int modDate;   private int backupDate;   private int miscFlags;   private int recCount;   private int reserved;
+public class DbList {
+   private int cardNum;
+   private short dbFlags;
+   private int dbType;
+   private String name = "";
+   private int creator;
+   private short version;
+   private int modNumber;
+   private short index;
+   private int createDate;
+   private int modDate;
+   private int backupDate;
+   private int miscFlags;
+   private int recCount;
+   private int reserved;
 
 // ==========================================================================
-   /**    * The default DbInfo constructor (here for compatibility).    */   public DbList() {   } // end-constructor
+
+   /**
+    * The default DbInfo constructor (here for compatibility).
+    */
+
+   public DbList() {
+   } // end-constructor
 
 // --------------------------------------------------------------------------
-   /**    * Converts the jSyncManager DLPDatabaseInfo object into a CDKJ DbInfo object.    * @param info the DLPDatabaseInfo object to convert to CDKJ DbList format.    */   public DbList(DLPDatabaseInfo info) {      cardNum = 0;      dbFlags=(short)info.getDatabaseFlags();      dbType=info.getType();      name=info.getName();      creator=info.getCreator();      version=(short)info.getVersion();      modNumber=info.getModificationNumber();      index=(short)info.getDatabaseIndex();      createDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getCreationTime().convertToBytes()[0], info.getCreationTime().convertToBytes()[1]);      modDate=        UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getModificationTime().convertToBytes()[0], info.getModificationTime().convertToBytes()[1]);      backupDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getBackupTime().convertToBytes()[0], info.getBackupTime().convertToBytes()[1]);      miscFlags=info.getMiscFlags();      recCount=0;   } // end-constructor
+
+   /**
+    * Converts the jSyncManager DLPDatabaseInfo object into a CDKJ DbInfo object.
+    * @param info the DLPDatabaseInfo object to convert to CDKJ DbList format.
+    */
+   public DbList(DLPDatabaseInfo info) {
+      cardNum = 0;
+      dbFlags=(short)info.getDatabaseFlags();
+      dbType=info.getType();
+      name=info.getName();
+      creator=info.getCreator();
+      version=(short)info.getVersion();
+      modNumber=info.getModificationNumber();
+      index=(short)info.getDatabaseIndex();
+
+      createDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getCreationTime().convertToBytes()[0], info.getCreationTime().convertToBytes()[1]);
+      modDate=        UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getModificationTime().convertToBytes()[0], info.getModificationTime().convertToBytes()[1]);
+      backupDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getBackupTime().convertToBytes()[0], info.getBackupTime().convertToBytes()[1]);
+
+      miscFlags=info.getMiscFlags();
+      recCount=0;
+   } // end-constructor
 
 // ==========================================================================
 
-   /**     * Stores the record count for the given database.     * @param count int     */   void setRecCount(int count) {      recCount=count;   } // end-method
+   /**
+     * Stores the record count for the given database.
+     * @param count int
+     */
+
+   void setRecCount(int count) {
+      recCount=count;
+   } // end-method
 
 // --------------------------------------------------------------------------
-   /** Returns a String representation of the DbList.     */   public String toString() {      return name + " flag: 0x" + Integer.toHexString(dbFlags) + " type: 0x" + Integer.toHexString(dbType) + " creator: 0x" + Integer.toHexString(creator);   } // end-method
+
+   /** Returns a String representation of the DbList.
+     */
+
+   public String toString() {
+      return name + " flag: 0x" + Integer.toHexString(dbFlags) + " type: 0x" + Integer.toHexString(dbType) + " creator: 0x" + Integer.toHexString(creator);
+   } // end-method
 
 // ==========================================================================
 
