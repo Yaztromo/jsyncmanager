@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="jSyncManager" default="compile" basedir="../..">
+<project name="jsyncmanager" default="compile" basedir="../..">
 
-	<property name="tools.dir" value="tools"/>
-	<property name="tools.conf.dir" value="${tools.dir}/conf"/>
+	<property name="tools.dir"					value="buildtools"/>
+	<property name="tools.conf.dir"			value="${tools.dir}/conf"/>
 	<property file="${tools.conf.dir}/build.properties"/>
 	<property file="${tools.conf.dir}/deploy.properties"/>
-	<property name="src.dir" value="src"/>
-	<property name="dist.dir" value="dist"/>
-	<property name="conf.dir" value="property_files"/>
-	<property name="lib.dir" value="extlib"/>
-	<property name="img.dir" value="img"/>
-	<property name="build.dir" value="build"/>
-	<property name="build.classes.dir" value="${build.dir}/classes"/>
-	<property name="build.lib.dir" value="${build.dir}/lib"/>
-	<property name="build.apidocs.dir" value="${build.dir}/apidocs"/>
-	
+	<property file="${tools.conf.dir}/autobuild.properties"/>
+	<property name="src.dir"						value="src"/>
+	<property name="dist.dir"					value="dist"/>
+	<property name="conf.dir"					value="property_files"/>
+	<property name="lib.dir"						value="extlib"/>
+	<property name="img.dir"						value="img"/>
+	<property name="build.dir"					value="build"/>
+	<property name="build.classes.dir"		value="${build.dir}/classes"/>
+	<property name="build.lib.dir"			value="${build.dir}/lib"/>
+	<property name="build.apidocs.dir"		value="${build.dir}/apidocs"/>
+
 	<!-- ======================================================================= -->
 	
-	<property name="javac.debug" value="on"/>
-	<property name="javac.deprecation" value="on"/>
-	<property name="javac.optimize" value="off"/>
-	<property name="build.compiler" value="modern"/>
-	<property name="build.compiler.name" value="modern"/>
+	<property name="javac.debug"				value="on"/>
+	<property name="javac.deprecation"		value="on"/>
+	<property name="javac.optimize"			value="off"/>
+	<property name="build.compiler"			value="modern"/>
+	<property name="build.compiler.name"	value="modern"/>
 	
 	<!-- ======================================================================= -->
-	
+
 	<!-- just setting up the classpath for convenience -->
 	<path id="classpath.id">
 		<fileset dir="${lib.dir}">
@@ -44,6 +45,8 @@
 		<mkdir dir="${build.classes.dir}"/>
 		<mkdir dir="${build.lib.dir}"/>
 		<antcall target="copy.img"/>
+		<available file="${lib.dir}/jusb.jar" type="file" property="usb.exists" value="true"/>
+		<available file="${lib.dir}/comm.jar" type="file" property="comm.exists" value="true"/>
 	</target>
 	
 	<target name="copy.img">
@@ -54,31 +57,45 @@
 	
 	<!-- ======================================================================= -->
 	
-	<target name="compile" depends="compile.init" description="Compiles all the source files">
+	<!-- TODO: complete the following compile targets as and when more info is gathered -->
+	<target name="compile.all" depends="compile, compile.usb, compile.serial, compile.old-serial, javadoc"/>
+	
+	<target name="compile" depends="compile.init" if="comm.exists"
+				description="Compiles all the general source files">
 		<javac	destdir="${build.classes.dir}" debug="${javac.debug}" 
 					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
-					includes="**/*.java" classpath="${compile.classpath}">
-			<exclude name="**/CDKJBridge/*.java"/>
-			<exclude name="**/JSerialTransport.java"/>
+					classpath="${compile.classpath}">
 			<src path="${src.dir}"/>
 		</javac>
 	</target>
 	
-	<!-- TODO: complete the following compile targets as and when more info is gathered -->
-	<!-- Should really put the CDKJBridge and JSerialTransport into another target 
-			and add to dependency -->
-	<target name="compile.all" depends="compile, javadoc">
+	<target name="compile.usb" depends="compile.init" if="usb.exists"
+				description="Compiles all the USB Transport related source files">
 		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
 					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
-					classpath="${compile.classpath}">
-			<include name="**/CDKJBridge/*.java"/>
-			<include name="**/JSerialTransport.java"/>
+					classpath="${compile.classpath}"
+					includesfile="${tools.conf.dir}/usb.inc">
 			<src path="${src.dir}"/>
 		</javac>
 	</target>
-	<target name="compile.serial" depends="compile"/>
-	<target name="compile.usb" depends="compile"/>
-	<target name="compile.old-serial" depends="compile"/>
+	
+	<target name="compile.serial" depends="compile.init"
+				description="Compiles all the Serial Transport related source files">
+		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
+					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
+					classpath="${compile.classpath}"
+					includesfile="${tools.conf.dir}/serial.inc">
+			<src path="${src.dir}"/>
+		</javac>
+	</target>
+	
+	<target name="compile.old-serial" depends="compile.init">
+		<javac	destdir="${build.classes.dir}" debug="${javac.debug}"
+					optimize="${javac.optimize}" deprecation="${javac.deprecation}"
+					classpath="${compile.classpath}">
+			<src path="${src.dir}"/>
+		</javac>
+	</target>
 	
 	<!-- ======================================================================= -->
 	
@@ -87,16 +104,69 @@
 		<javadoc	destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
 						author="true" version="true" access="public" use="true"
 						splitindex="true" nodeprecatedlist="true" windowtitle="jSyncManager API">
-			<packageset dir="${src.dir}" defaultexcludes="yes">
-				<exclude name="jSyncManager/Conduit/CDKJBridge/*"/>
-				<exclude name="jSyncManager/Transport/JSerialTransport*"/>
-			</packageset>
+			<packageset dir="${src.dir}" defaultexcludes="yes"/>
 			<doctitle><![CDATA[<h1>jSyncManager API Documentation</h1>]]></doctitle>
 			<header>jSyncManager</header>
 			<bottom><![CDATA[<i>Copyright &#169; 2002 SourceForge.net. All Rights Reserved.</i>]]></bottom>
 		</javadoc>
 	</target>
 	
+	<!-- ======================================================================= -->
+	
+	<target name="init.dailybuild" description="Set some basic date and/or time based properties">
+		<tstamp>
+			<format property="datestamp" pattern="yyyy-MM-dd"/>
+		</tstamp>
+		<property name="target.root.dir" value="${basedir}/${datestamp}"/>
+		<property name="compile.msg" value="Compile FAILED"/>
+		<property name="javadoc.msg" value="Javadoc Generation FAILED"/>
+		<mkdir dir="${target.root.dir}"/>
+	</target>
+	
+	<target name="init.dailybuild.log">
+		<echo file="${target.root.dir}/autobuild.log" message="Build Results"/>
+	</target>
+	
+	<target name="daily.compile" depends="init.dailybuild, init.dailybuild.log, GetSourceFilesFromCVS"
+				description="Auto-build">
+		<antcall target="compile">
+			<param name="basedir" value="${target.root.dir}/${ant.project.name}"/>
+		</antcall>
+		<touch file="${target.root.dir}/compile.passed"/>
+	</target>
+	
+	<target name="daily.javadoc" depends="init.dailybuild">
+		<antcall target="javadoc">
+			<param name="basedir" value="${target.root.dir}/${ant.project.name}"/>
+		</antcall>
+		<touch file="${target.root.dir}/javadoc.passed"/>
+	</target>
+	
+	<target name="GetSourceFilesFromCVS" depends="init.dailybuild"
+				description="Fetch the source files for the build from CVS">
+		<cvs cvsRoot="${cvsroot}"
+				package="${ant.project.name}"
+				dest="${target.root.dir}"
+				quiet="true" />
+	</target>
+
+	<target name="report.results" depends="init.dailybuild"
+				description="Send the build results summary as email">
+		<available file="${target.root.dir}/compile.passed" property="compile.msg" value="Compile PASSED"/>
+		<available file="${target.root.dir}/javadoc.passed" property="javadoc.msg" value="Javadoc Generation PASSED"/>
+		<echo file="${target.root.dir}/autobuild.log" append="true">
+================================			
+${compile.msg}
+
+${javadoc.msg}
+		</echo>
+		<mail	tolist="${build.mail.receiver}"
+					from="${build.mail.sender}"
+					subject="${ant.project.name} build results for ${datestamp}"
+					mailhost="${build.mail.mailhost}"
+					messagefile="${target.root.dir}/autobuild.log"/>
+	</target>
+
 	<!-- ======================================================================= -->
 	
 	<target name="clean.dist" description="Deletes the distribution directory">
