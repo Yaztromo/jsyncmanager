@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: NotepadViewerJPanel.java,v 1.1 2003/04/15 22:10:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.NotepadRecord;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.1 $
   */
 
 class NotepadViewerJPanel extends JPanel implements ActionListener {
@@ -118,8 +118,9 @@ public NotepadViewerJPanel() {
    add(infoPanel, BorderLayout.NORTH);
    add(imagesPanel, BorderLayout.CENTER);
    add(buttonPanel, BorderLayout.SOUTH);
-
+   add(Box.createVerticalStrut(352), BorderLayout.EAST);
    imagesPanel.setSize(160, 352);
+   
 
    nextButton.addActionListener(this);
    prevButton.addActionListener(this);
@@ -135,6 +136,8 @@ void addImage(NotepadRecord img) {
    ip.setSize(img.getWidth(), img.getHeight());
 
    images.addElement(new NotepadData(img, ip));
+
+   if (currentImage==-1) currentImage=0;
 
    if (getImageCount()>0) {
       currentImage=0;
