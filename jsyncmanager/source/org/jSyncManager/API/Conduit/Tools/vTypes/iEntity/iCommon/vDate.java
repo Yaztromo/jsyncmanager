@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.10 2004/11/05 10:25:45 dingodave Exp $
+// $Id: vDate.java,v 1.11 2004/11/09 06:44:32 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/11/05 10:25:45 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/11/09 06:44:32 $.
+ * @version $Revision: 1.11 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -135,13 +135,19 @@ public class vDate extends vProperty {
                setGmt(true);
             }
          }
-      }
-      else {
-         if (this.getParam("VALUE") != null && this.getParam("VALUE").equals("DATE-TIME")) {
-            throw(new vParseException(this.getName(), 3));
-         }
-      }
-   }
+      } else {
+         if (datestr.length()==pos) {
+            // If we get here, we have a date only, and no time.  Set the time to 00:00.00
+            getCal().set(getCal().HOUR_OF_DAY, 0);
+            getCal().set(getCal().MINUTE, 0);
+            getCal().set(getCal().SECOND, 0);
+         } else {
+            if (this.getParam("VALUE") != null && this.getParam("VALUE").equals("DATE-TIME")) {
+               throw(new vParseException(this.getName(), 3));
+            } // end-if
+         } // end-if
+      } // end-if
+   } // end-method
    
 // --------------------------------------------------------------------------
 
