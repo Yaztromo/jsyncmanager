@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.7 2002/11/15 14:47:45 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.8 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -44,8 +44,8 @@ import javax.swing.*;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
-  * @version $Revision: 1.7 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.8 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -370,7 +370,7 @@ private void displayTransportError() {
 /**
  * Disposes of the jSyncManager frame, and exits the application.
  * This method will save all preferences and jConduits prior to exiting.
- * @see java.awt.Component.dispose
+ * @see java.awt.Component#dispose
  */
 
 public void dispose() {
@@ -400,7 +400,7 @@ public void dispose() {
 }
 /**
  * Method called by the Synchronizer class to handle end-of-sync.
- * @see com.ibm.jSyncManager.Threads.SynchronizerListener
+ * @see org.jSyncManager.Threads.SynchronizerListener
  */
 
 public void endOfSync(Synchronizer s) {
@@ -540,7 +540,7 @@ private Vector getConduitMenuItems() {
 }
 /**
  * Grabs a vector containing the jConduits to sync with.
- * @see com.ibm.jSyncManager.Threads.SynchronizerListener
+ * @see org.jSyncManager.Threads.SynchronizerListener
  * @return a vector containing the jConduits to sync with.
  */
 
@@ -588,7 +588,7 @@ private DatabaseViewer getdbViewer() {
 }
 /**
  * Returns a handle to this implementations Default jConduit.
- * @see com.ibm.jSyncManager.Threads.SynchronizerListener
+ * @see org.jSyncManager.Threads.SynchronizerListener
  * @return the Default jConduit to be used.
  */
 

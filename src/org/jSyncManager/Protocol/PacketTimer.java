@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PacketTimer.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: PacketTimer.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
   * Additional classes wishing to use this timer should implement
   * the PacketTimerInterface.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.4 $
   * @see PacketTimerInterface
   */
 
@@ -58,7 +58,7 @@ PacketTimer(long time, PacketTimerInterface watcher, boolean flag) {
 /** Runs the packet timer.
   * <B>Note:</B> this method should <I>not</I> be called by application 
   * developers.  Please call start() instead, as this is a Thread subclass.
-  * @see java.lang.Thread.start()
+  * @see java.lang.Thread#start
   */
 
 public void run() {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DatabaseExtractor.java,v 1.3 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: DatabaseExtractor.java,v 1.4 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -32,10 +32,10 @@ import java.io.PrintStream;
 /** An application class used to extract database sets into PRC and PDB files.
   * This class is usuable by both other applications and in stand-alone
   * mode to extract PRC and PDB files from serialized DLPDatabaseSets.
-  * @see jSyncManager.Protocol.Util.DLPDatabaseSet
+  * @see org.jSyncManager.Protocol.Util.DLPDatabaseSet
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DatabaseExtractor {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.3 2002/11/15 14:47:44 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -38,8 +38,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
- * @version $Revision: 1.3 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+ * @version $Revision: 1.4 $
  */
 
 public final class ConduitHandler {
@@ -218,7 +218,7 @@ public DLPDatabaseInfo getDatabaseInfo(String dbName) throws ConduitHandlerExcep
   * Note that this information is obtained at the beginning of 
   * synchronization, and thus may be out-of-date when read by a jConduit.
   * @return a Vector of DLPDatabaseInfo objects.
-  * @see jSyncManager.Protocol.Util.DLPDatabaseInfo
+  * @see org.jSyncManager.Protocol.Util.DLPDatabaseInfo
   */
 
 public Vector getDatabaseInfoList() {
@@ -265,7 +265,7 @@ public int getOpenDatabaseInfo(byte dbID) throws ConduitHandlerException, NotCon
   * @param key the key value to retrieve from the property hash.
   * @return an Object corresponding to the associated key, or null
   * if the specified key is not found.
-  * @see storeProperty
+  * @see ConduitHandler#storeProperty
   */
 
 public Object getProperty(Object key) {
@@ -274,7 +274,7 @@ public Object getProperty(Object key) {
 /** Returns the number of records in the specified database.
   * @param dbID the handle of the open database to query.
   * @depricated as of v1.1, this method has been renamed to getOpenDatabaseInfo.
-  * @see getOpenDatabaseInfo
+  * @see ConduitHandler#getOpenDatabaseInfo
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -299,7 +299,7 @@ public DLPBlock getSortBlock(byte dbID) throws ConduitHandlerException, NotConne
  * Retrieves the storage info object obtained at the beginning of the synchronization.
  * @return the DLPStorageInfo object representing the storage information at the start of the synchronization.
  * @deprecated This method is no longer suggested for use, as it only returns storage information from the beginning of the synchronization process.  Please use <I>getStorageInfo(byte)</I> instead.
- * @see storageInfo(byte)
+ * @see ConduitHandler#storageInfo(byte)
  */
  
 public DLPStorageInfo getStorageInfo() {
@@ -427,7 +427,7 @@ public void openConduit() throws ConduitHandlerException, NotConnectedException 
 /** Opens the specified database in the specified mode.
   * @param dbName the name of the database to open.
   * @param mode the mode in which to open this database (see DLPDatabase for available modes).
-  * @see jSyncManager.Protocol.Utils.DLPDatabase
+  * @see org.jSyncManager.Protocol.Util.DLPDatabase
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -444,7 +444,7 @@ public byte openDatabase(String dbName, byte mode) throws ConduitHandlerExceptio
  * Note that this method will not display any text in the Sync Window's
  * status line.  If you require status info to be displayed, use setStatus(String).
  * @param s a String to add to the jSyncManager synchronization log.
- * @see setStatus
+ * @see ConduitHandler#setStatus
  */
 
 public void postToLog(String s) {
@@ -470,7 +470,7 @@ public float queryDLPVersion() {
   * @param prefID the desired preference ID.
   * @param size the size in bytes to read.
   * @param flags Valid preference flags.
-  * @see jSyncManager.Protocol.Util.DLPAppPreference
+  * @see org.jSyncManager.Protocol.Util.DLPAppPreference
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -588,7 +588,7 @@ public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws Condu
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readRecordByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
-  * @see readRecordByIndex
+  * @see ConduitHandler#readRecordByIndex
   */
 
 public DLPRecord readRecord(byte dbID, char index) throws ConduitHandlerException, NotConnectedException {
@@ -604,7 +604,7 @@ public DLPRecord readRecord(byte dbID, char index) throws ConduitHandlerExceptio
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readRecordByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
-  * @see readRecordByID
+  * @see ConduitHandler#readRecordByID
   */
 
 public DLPRecord readRecord(byte dbID, int recordID) throws ConduitHandlerException, NotConnectedException {
@@ -666,7 +666,7 @@ public int[] readRecordIDList(byte dbID, byte flags, char firstRecNum, char maxi
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readResourceByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
-  * @see readResourceByIndex
+  * @see ConduitHandler#readResourceByIndex
   */
 
 public DLPResource readResource(byte dbID, char resourceIndex) throws ConduitHandlerException, NotConnectedException {
@@ -683,7 +683,7 @@ public DLPResource readResource(byte dbID, char resourceIndex) throws ConduitHan
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readResourceByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
-  * @see readResourceByID
+  * @see ConduitHandler#readResourceByID
   */
 
 public DLPResource readResource(byte dbID, int type, char resourceID) throws ConduitHandlerException, NotConnectedException {
@@ -785,7 +785,7 @@ public static void setFrameHandle(Frame f) {
   * jSyncManager's synchronization log.  To post just to the log, please use
   * postToLog(String).
   * @param status the status String to be displayed.
-  * @see postToLog
+  * @see CanduitHandler#postToLog
   */
 
 public void setStatus(String status) {
@@ -799,21 +799,21 @@ public void setStatus(String status) {
   * operations, such as file IO, which may cause the Palm time out before
   * processing is completed.  Tickle packets should be explicitly stopped
   * before making any other calls to this class.
-  * @see stopTickles  
+  * @see ConduitHandler#stopTickles  
   */
 
 public void startTickles() {
 	jHotSync.startTickles();
 }
 /** Stops the transmission of tickle packets.
-  * @see startTickles
+  * @see ConduitHandler#startTickles
   */
 
 public void stopTickles() {
 	jHotSync.stopTickles();
 }
 /** Stores a jConduit property.
-  * @see getProperty
+  * @see ConduitHandler#getProperty
   */
 
 public void storeProperty(Object key, Object data) {
@@ -950,7 +950,7 @@ public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, No
   * @param data the record data to be written.
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @see jSyncManager.DLPRecord
+  * @see org.jSyncManager.Protocol.Util.DLPRecord
   */
 
 public int writeRecord(byte dbID, byte flags, int recordID, byte attributes, byte category, byte data[]) throws ConduitHandlerException, NotConnectedException {
@@ -967,7 +967,7 @@ public int writeRecord(byte dbID, byte flags, int recordID, byte attributes, byt
   * @param record the DLPRecord object to write.
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @see jSyncManager.DLPRecord
+  * @see org.jSyncManager.Protocol.Util.DLPRecord
   */
 
 public int writeRecord(byte dbID, byte flags, DLPRecord record) throws ConduitHandlerException, NotConnectedException {
@@ -986,7 +986,7 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws ConduitHa
   * @param data the byte array containing the resource data to be written.
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @see jSyncManager.DLPResource
+  * @see org.jSyncManager.Protocol.Util.DLPResource
   */
 
 public void writeResource(byte dbID, int type, char resourceID, byte data[]) throws ConduitHandlerException, NotConnectedException {
@@ -1002,7 +1002,7 @@ public void writeResource(byte dbID, int type, char resourceID, byte data[]) thr
   * @param resource the DLPResource object to write.
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
-  * @see jSyncManager.DLPResource
+  * @see org.jSyncManager.Protocol.Util.DLPResource
   */
 
 public void writeResource(byte dbID, DLPResource resource) throws ConduitHandlerException, NotConnectedException {

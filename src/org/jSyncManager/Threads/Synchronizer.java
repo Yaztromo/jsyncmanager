@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.8 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.9 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 2.8 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 2.9 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.8 $";
+   protected static final String version = "$Revision: 2.9 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 
@@ -111,7 +111,7 @@ protected Synchronizer() {
  * Creates a new instance of the Synchronization engine.
  * The Synchronization engine requires callbacks to the implementing application.  The implementing
  * application must thus implement the SynchronizerListener interface to provide these callbacks.
- * @see jSyncManager.Threads.SynchronizerListener
+ * @see org.jSyncManager.Threads.SynchronizerListener
  * @param transport an instance of the Transport to use.
  * @param syncSpeed the synchronization speed to use (for dock and modem sync).
  * @param listener a handle to the class that implements SynchronizationListener.

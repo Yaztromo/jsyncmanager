@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DatabaseViewer.java,v 1.3 2002/11/15 14:47:45 yaztromo Exp $
+// $Id: DatabaseViewer.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A dialog for displaying information about PalmPilot Databases. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DatabaseViewer extends Dialog implements ActionListener, ItemListener, WindowListener {
@@ -65,7 +65,7 @@ public void actionPerformed(ActionEvent actionevent) {
 }
 /** Adds a database entry for viewing with this DatabaseViewer. 
   * @param info The Database Info class to display. 
-  * @see com.ibm.jSyncManager.Protocol.Util.DLPDatabaseInfo
+  * @see org.jSyncManager.Protocol.Util.DLPDatabaseInfo
   */
   
 public void addDBEntry(DLPDatabaseInfo info) {

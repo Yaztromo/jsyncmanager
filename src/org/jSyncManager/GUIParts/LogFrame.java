@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogFrame.java,v 1.3 2002/11/15 14:47:45 yaztromo Exp $
+// $Id: LogFrame.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -30,8 +30,8 @@ import java.util.ListResourceBundle;
 /**
   * A frame for displaying and handling the logging of status and debugging information.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.4 $
   */
 
 public class LogFrame extends java.awt.Frame implements java.awt.datatransfer.ClipboardOwner, java.awt.event.ActionListener, java.awt.event.WindowListener {
@@ -189,7 +189,7 @@ private void CopyLogToClipboard() {
 }
 /**
  * Disposes of the dialog.
- * @see java.awt.Component.dispose
+ * @see java.awt.Component#dispose
  */
 
 public void dispose() {

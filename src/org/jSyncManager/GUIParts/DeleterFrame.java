@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterFrame.java,v 1.6 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: DeleterFrame.java,v 1.7 2002/11/19 17:02:37 lavalamp Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -32,8 +32,8 @@ import java.util.ListResourceBundle;
 
 /** Creates a frame used by the Deleter jConduit's menu item actions.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: lavalamp $ on $Date: 2002/11/19 17:02:37 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DeleterFrame extends Frame implements ActionListener, WindowListener {
@@ -79,7 +79,7 @@ private void connEtoM1(ActionEvent actionevent) {
 }
 /**
  * Disposes of the dialog.
- * @see java.awt.Component.dispose
+ * @see java.awt.Component#dispose
  */
 
 public void dispose() {
@@ -157,7 +157,7 @@ public void setActiveState(boolean flag) {
 }
 /** Sets the handle to the Deleter jConduit attached ot this frame.
   * @param deleter the Deleter jConduit to use with this frame.
-  * @see com.ibm.jSyncManager.Conduit.Deleter
+  * @see org.jSyncManager.Conduit.Deleter.JConduit
   */
 
 public void setDeleter(org.jSyncManager.Conduit.Deleter.JConduit deleter) {

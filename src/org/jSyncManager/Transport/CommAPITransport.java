@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.5 2002/11/16 16:29:02 dingodave Exp $
+// $Id: CommAPITransport.java,v 1.6 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -37,8 +37,8 @@ import java.awt.event.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 16:29:02 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 1.6 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -120,7 +120,7 @@ public void close() throws TransportException {
 /** This method overrides Object.finalize() in order to ensure that the underlying 
   * Java Comm API connection to the serial handler is properly shut down.
   * @throws Throwable a Throwable as per Object.finalize().
-  * @see Object.finalize()
+  * @see Object#finalize
   */
 
 protected void finalize() throws Throwable {

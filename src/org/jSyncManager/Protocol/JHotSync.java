@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.5 2002/11/15 14:47:45 yaztromo Exp $
+// $Id: JHotSync.java,v 1.6 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Protocol;
@@ -35,8 +35,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:45 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.6 $
   */
 
 public class JHotSync {
@@ -297,8 +297,8 @@ public CMP_DLP getCmpDlpHandler() {
   * @return the DLPDatabaseListGroup object containing the read database information objects. 
   * @exception  DLPFunctionCallException Thrown if there is an error in processing the request.
   * @exception  NotConnectedException thrown if the connection is lost while processing this command.
-  * @see DLPDatabaseListGroup
-  * @see DLPDatabase 
+  * @see org.jSyncManager.Protocol.Util.DLPDatabaseListGroup
+  * @see org.jSyncManager.Protocol.Util.DLPDatabase 
   */
 
 public DLPDatabaseListGroup getDatabaseList(byte searchFlags, byte cardNumber, char startIndex) throws DLPFunctionCallException, NotConnectedException {
