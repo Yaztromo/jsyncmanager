@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMPDLPTransferInterface.java,v 1.3 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: CMPDLPTransferInterface.java,v 1.4 2003/04/23 00:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,7 +32,7 @@ package org.jSyncManager.API.Protocol;
  * This interface needs to be implemented by any protocol that sits underneath the CMP-DLP layer.
  * @author Brad BARCLAY &gt;bbarclay@jsyncmanager.org&lt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.3 $
+ * @version $Revision: 1.4 $
  */
 
 public interface CMPDLPTransferInterface {
@@ -57,7 +57,7 @@ public GenericPacket readPacket() throws NotConnectedException;
   * @param srcSocket the socket that was the source of this data (may be ignored).
   * @param destSocket the socket that is the intended destination of this data (may be ignored).
   */
-public void transmitPacket(byte[] date, byte srcSocket, byte destSocket) throws NotConnectedException, PADP_PacketTooBigException;
+public void transmitPacket(byte[] data, byte srcSocket, byte destSocket) throws NotConnectedException, PADP_PacketTooBigException;
 
 // --------------------------------------------------------------------------
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractConduit.java,v 1.6 2003/07/09 02:25:14 dingodave Exp $
+// $Id: AbstractConduit.java,v 1.7 2003/09/09 17:17:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -35,8 +35,8 @@ import javax.swing.JPanel;
 
 /** The abstract class representing a jConduit. All jConduits are derived from this class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/07/09 02:25:14 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 17:17:43 $.
+  * @version $Revision: 1.7 $
   */
 
 public abstract class AbstractConduit implements Serializable {
@@ -166,7 +166,7 @@ public abstract void startSync(ConduitHandler conduitHandler, DLPUserInfo user) 
 // --------------------------------------------------------------------------
 
 /** Returns the name of this jConduit.
-  * @param the name of this jConduit.
+  * @return the name of this jConduit.
   * @see AbstractConduit#getConduitName
   */
 

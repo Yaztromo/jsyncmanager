@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.21 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.22 2003/09/12 07:25:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -43,8 +43,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
-  * @version $Revision: 1.21 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/12 07:25:06 $.
+  * @version $Revision: 1.22 $
   */
 
 public final class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
@@ -326,7 +326,7 @@ public File getRestoreDatabasePath() {
 // --------------------------------------------------------------------------
 
 /** This method will be called when the used has changed their transport class.
-  * @param the new Transport instance to be used.
+  * @param t the new Transport instance to be used.
   */
 public void changeTransport(SLPTransportInterface t) {
    if (syncThread!=null) syncThread.interrupt();

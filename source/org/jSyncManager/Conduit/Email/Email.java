@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.17 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: Email.java,v 1.18 2003/09/12 21:12:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,7 +45,7 @@ import javax.mail.internet.*;
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
  * <br> Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.17 $
+ * @version $Revision: 1.18 $
  */
 
 public final class Email extends AbstractConduit {
@@ -394,7 +394,7 @@ public final class Email extends AbstractConduit {
 // --------------------------------------------------------------------------
 
    /** Setter for property email_connections.
-     * @param email_connections New value of property email_connections.
+     * @param email New value of property email_connections.
      */
    public void addEmail_connection(Email_Base email) {
       getEmailConns().addElement(email);

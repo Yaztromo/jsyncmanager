@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractSettingsPanel.java,v 1.15 2003/08/01 04:17:33 yaztromo Exp $
+// $Id: AbstractSettingsPanel.java,v 1.16 2003/09/11 23:24:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,8 +37,8 @@ import java.awt.event.*;
 /** The Abstract Settings Panel.
   * This class is the abstract parent of all settings panels.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/01 04:17:33 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/11 23:24:59 $.
+  * @version $Revision: 1.16 $
   */
 
 public abstract class AbstractSettingsPanel extends JPanel implements ActionListener {
@@ -223,7 +223,7 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
      * that also need to handle their own events should implement this method instead of
      * actionPerformed.  After this class procosses the event, it will be passed onto the
      * subclass through this method.
-     * @param a the Action Event that needs to be processed.
+     * @param e the Action Event that needs to be processed.
      */
    public abstract void handleActionEvent(ActionEvent e);
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.15 2003/06/18 05:32:16 dingodave Exp $
+// $Id: ConduitHandler.java,v 1.16 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
- * @version $Revision: 1.15 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
+ * @version $Revision: 1.16 $
  */
 
 public final class ConduitHandler {
@@ -475,7 +475,7 @@ public boolean isPopupAllowed() {
 /** Moves a category from one ID to another for the specified database.
   * @param dbID the handle of the open database in which to move the categories.
   * @param to the category ID to move the records to.
-  * @param the category ID to move the records from.
+  * @param from the category ID to move the records from.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -736,7 +736,7 @@ public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws Condu
 
 /** Reads the record from the specified database that has the specified record index.
   * @param dbID the ID of the database to read from.
-  * @param the index of the record to be read.  This index is a 1-based ordinal denoting the record order within the database.
+  * @param index the index of the record to be read.  This index is a 1-based ordinal denoting the record order within the database.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readRecordByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
@@ -755,7 +755,7 @@ public DLPRecord readRecord(byte dbID, char index) throws ConduitHandlerExceptio
 
 /** Reads the record from the specified database that has the specified record ID.
   * @param dbID the ID of the database to read from.
-  * @param the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
+  * @param recordID the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readRecordByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
@@ -774,7 +774,7 @@ public DLPRecord readRecord(byte dbID, int recordID) throws ConduitHandlerExcept
 
 /** Reads the record from the specified database that has the specified record ID.
   * @param dbID the ID of the database to read from.
-  * @param the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
+  * @param recordID the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -791,7 +791,7 @@ public DLPRecord readRecordByID(byte dbID, int recordID) throws ConduitHandlerEx
 
 /** Reads the record from the specified database that has the specified record index.
   * @param dbID the ID of the database to read from.
-  * @param the index of the record to be read.  This index is a 1-based ordinal denoting the record order within the database.
+  * @param recordIndex the index of the record to be read.  This index is a 1-based ordinal denoting the record order within the database.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -829,7 +829,7 @@ public int[] readRecordIDList(byte dbID, byte flags, char firstRecNum, char maxi
 
 /** Reads the resource from the specified database that has the specified resource index.
   * @param dbID the ID of the database to read from.
-  * @param the index of the resource to be read.  This index is a 1-based ordinal denoting the resource order within the database.
+  * @param resourceIndex the index of the resource to be read.  This index is a 1-based ordinal denoting the resource order within the database.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readResourceByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
@@ -849,7 +849,7 @@ public DLPResource readResource(byte dbID, char resourceIndex) throws ConduitHan
 /** Reads the resource from the specified database that has the specified resource ID.
   * @param dbID the ID of the database to read from.
   * @param type the resource type.
-  * @param the ID number of the resource to be read.  Resource ID numbers are unique identifiers for each resource.
+  * @param resourceID the ID number of the resource to be read.  Resource ID numbers are unique identifiers for each resource.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readResourceByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
@@ -869,7 +869,7 @@ public DLPResource readResource(byte dbID, int type, char resourceID) throws Con
 /** Reads the resource from the specified database that has the specified resource ID.
   * @param dbID the ID of the database to read from.
   * @param type the resource type.
-  * @param the ID number of the resource to be read.  Resource ID numbers are unique identifiers for each resource.
+  * @param resourceID the ID number of the resource to be read.  Resource ID numbers are unique identifiers for each resource.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -886,7 +886,7 @@ public DLPResource readResourceByID(byte dbID, int type, char resourceID) throws
 
 /** Reads the resource from the specified database that has the specified resource index.
   * @param dbID the ID of the database to read from.
-  * @param the index of the resource to be read.  This index is a 1-based ordinal denoting the resource order within the database.
+  * @param resourceIndex the index of the resource to be read.  This index is a 1-based ordinal denoting the resource order within the database.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -1200,7 +1200,7 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws ConduitHa
 /** Writes a resource to the remote device.
   * This method will write the specified resource to the remote device.
   * @param dbID the open database handle to write to.
-  * @param the resource type buing written.
+  * @param type the resource type buing written.
   * @param resourceID the ID of the resource to be written.
   * Set to 0 to allow the remote device to assign a suitable ID number.
   * @param data the byte array containing the resource data to be written.
@@ -1241,7 +1241,7 @@ public void writeResource(byte dbID, DLPResource resource) throws ConduitHandler
 /** Writes an sort block to the remote device.
   * This method will write an sort block to the specified database.
   * @param dbID the handle to an open database to write the sort block to.
-  * @param appBlock the sort block (as a DLPBlock object) to write.
+  * @param sortBlock the sort block (as a DLPBlock object) to write.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
@@ -1259,7 +1259,7 @@ public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws ConduitHandlerE
 /** Writes an sort block to the remote device.
   * This method will write an sort block to the specified database.
   * @param dbID the handle to an open database to write the sort block to.
-  * @param appBlock the sort block (as an array of bytes) to write.
+  * @param sortBlock the sort block (as an array of bytes) to write.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */

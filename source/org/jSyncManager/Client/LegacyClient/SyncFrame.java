@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SyncFrame.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: SyncFrame.java,v 1.5 2003/06/26 02:28:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -34,8 +34,8 @@ import java.util.ResourceBundle;
 
 /** The main jSyncManager synchronization window.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:28:43 $.
+  * @version $Revision: 1.5 $
   * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
   * It is provided here as completely unsupported code, so please use at your own risk!
   */
@@ -45,7 +45,7 @@ public class SyncFrame extends Dialog implements ActionListener {
 	private static ResourceBundle resStrings = (ResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
 /** Constructs a new Synchronization Window.
   * @param frame the parent frame for this dialog.
-  * @param language the language class currently in use.
+  * @param sync the sync panel currently in use.
   */
 
 public SyncFrame(Frame frame, SyncPanel sync) {
@@ -80,28 +80,28 @@ private void initialize() {
 	initConnections();
 }
 /** Sets wether the Connecting state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 public void setConnectingEnabled(boolean flag) {
 	syncPanel.setConnectingEnabled(flag);
 }
 /** Sets wether the Done state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 public void setDoneEnabled(boolean flag) {
 	syncPanel.setDoneEnabled(flag);
 }
 /** Sets wether the Hide state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 public void setHideEnabled(boolean flag) {
 	syncPanel.setHideEnabled(flag);
 }
 /** Sets wether the Hide Button state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 public void setHideVisible(boolean flag) {
@@ -115,7 +115,7 @@ public void setStatus(String s) {
 	syncPanel.setStatus(s);
 }
 /** Sets wether the Synchronizing state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 public void setSynchronizingEnabled(boolean flag) {

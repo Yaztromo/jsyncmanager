@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.101 2003/07/17 02:22:50 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.102 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:50 $.
-  * @version $Revision: 2.101 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 2.102 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
    public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.101 $";
+   protected static final String version = "$Revision: 2.102 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -113,7 +113,6 @@ protected Synchronizer() {
  * application must thus implement the SynchronizerListener interface to provide these callbacks.
  * @see org.jSyncManager.API.Threads.SynchronizerListener
  * @param transport an instance of the Transport to use.
- * @param syncSpeed the synchronization speed to use (for dock and modem sync).
  * @param listener a handle to the class that implements SynchronizationListener.
  */
 public Synchronizer(SLPTransportInterface transport, SynchronizerListener listener) {
@@ -127,10 +126,9 @@ public Synchronizer(SLPTransportInterface transport, SynchronizerListener listen
 
 // ==========================================================================
 
-/**
- * Appends a string of text to the handhelds synchronization log.
- * @param text the text to append to the handhelds sync log.
- */
+/** Appends a string of text to the handhelds synchronization log.
+  * @param text the text to append to the handhelds sync log.
+  */
 public synchronized void appendToPalmSyncLog(String text) {
    if (palmSyncLogBuffer==null) palmSyncLogBuffer=new StringBuffer();
    palmSyncLogBuffer.append(text);

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.18 2003/06/18 05:32:16 dingodave Exp $
+// $Id: CommAPITransport.java,v 1.19 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
-  * @version $Revision: 1.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.19 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -69,7 +69,6 @@ public class CommAPITransport extends SerialTransportInterface implements Action
 
 /** Create a new instance of the Comm API Transport. This constructor creates a new instance of the
   * Comm API Transport. 
-  * @param portName A string representing the Comm Port to be used. 
   * @exception TransportException thrown if the Java Comm API cannot be found,
   * or if the Java Comm API can't find any serial ports on the users system.
   */
@@ -317,7 +316,7 @@ protected JPanel constructConfigPanel() {
 // --------------------------------------------------------------------------
 
 /** Method that is called whenever an action is performed.
-  * @param the action that was performed.
+  * @param e the action that was performed.
   */
 
 public void actionPerformed(ActionEvent e) {

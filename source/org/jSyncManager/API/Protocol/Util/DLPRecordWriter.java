@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordWriter.java,v 1.5 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: DLPRecordWriter.java,v 1.6 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.io.*;
  * @see java.io.OutputStreamWriter
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+ * @version $Revision: 1.6 $
  */
 public class DLPRecordWriter extends Writer {
     
@@ -133,9 +133,9 @@ public void write(int param) throws java.io.IOException {
 // --------------------------------------------------------------------------
 
 /** Write a portion of an array of characters.
-  * @param  cbuf  Array of characters
-  * @param  off   Offset from which to start writing characters
-  * @param  len   Number of characters to write
+  * @param  values  Array of characters
+  * @param  offset   Offset from which to start writing characters
+  * @param  length   Number of characters to write
   * @exception  IOException  If an I/O error occurs
   */
 public void write(char[] values, int offset, int length) throws java.io.IOException {

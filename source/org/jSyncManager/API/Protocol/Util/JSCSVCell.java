@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.11 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: JSCSVCell.java,v 1.12 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.GregorianCalendar;
  * for all the data items.
  * All binary values will be encoded using the "0x<hex>;" XML-compatible encoding.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+ * @version $Revision: 1.12 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {
@@ -174,7 +174,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     // --------------------------------------------------------------------------
     
     /** Creates a new instance of JSCSVCell from a GregorianCalendar value.
-     * @param value GregorianCalendar value for new JSCSVCell instance, encoded if necessary.
+     * @param dateentry GregorianCalendar value for new JSCSVCell instance, encoded if necessary.
      */
     public JSCSVCell(GregorianCalendar dateentry) {
         DateFormat df = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.FULL);
@@ -380,8 +380,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     // --------------------------------------------------------------------------
     
     /** Unescapes the value of the cell content to a int type.
-     * @param input String value to be handled.
-     * @return int Integer value of the cell
+     * @return Integer value of the cell
      * @exception java.lang.NumberFormatException
      */
     public int unescapeInt() throws NumberFormatException {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewer.java,v 1.9 2003/09/10 00:18:15 yaztromo Exp $
+// $Id: NotepadViewer.java,v 1.10 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -42,7 +42,7 @@ import java.awt.image.*;
   * in a standard graphic format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.9 $
+  * @version $Revision: 1.10 $
   */
 
 public final class NotepadViewer extends AbstractConduit {
@@ -70,7 +70,7 @@ public final class NotepadViewer extends AbstractConduit {
 // --------------------------------------------------------------------------
 
    /** This method is called when this jConduit is given the opportunity to synchronize.
-     * @param conduitHandler the handle to the active ConduitHandler to use for synchronization.
+     * @param ch the handle to the active ConduitHandler to use for synchronization.
      * @param user the user information object for the handhelds owner.
      * @exception NotConnectedException thrown if the connection to the Palm is lost during sync.
      */

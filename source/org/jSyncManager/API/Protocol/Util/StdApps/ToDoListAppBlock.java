@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 1.10 2003/05/14 03:24:24 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 1.11 2003/09/04 19:27:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:24:24 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
+  * @version $Revision: 1.11 $
   */
 public class ToDoListAppBlock extends DLPBlock {
 	private CategoryInfo categories[];
@@ -219,7 +219,7 @@ public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 // --------------------------------------------------------------------------
 
 /** Set the designator for whether the app info has changed and needs to be refreshed.
-  * @param the new value for the dirtyAppInfo field.
+  * @param i the new value for the dirtyAppInfo field.
   */
 public void setDirtyAppInfo(int i) {
 	dirtyAppInfo = i;

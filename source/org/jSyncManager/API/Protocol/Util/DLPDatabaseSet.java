@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseSet.java,v 1.6 2003/05/13 07:13:11 yaztromo Exp $
+// $Id: DLPDatabaseSet.java,v 1.7 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.zip.*;
   * This class does not represent any structure on the handheld.  It is a utility
   * class designed to make it easier to store and query databases.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 07:13:11 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DLPDatabaseSet {
@@ -195,7 +195,7 @@ public DLPDatabaseInfo getDatabaseInfo(int dbNum) {
 // --------------------------------------------------------------------------
 
 /** Gets the database info object for the database with the specified name.
-  * @param dbNum the name of the database to retrieve the info object for.
+  * @param s the name of the database to retrieve the info object for.
   * @return the database info object from the specified database.
   */
 public DLPDatabaseInfo getDatabaseInfo(String s) {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.11 2003/09/09 21:56:47 yaztromo Exp $
+// $Id: Server.java,v 1.12 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -42,8 +42,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 21:56:47 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.12 $
   */
 
 public class Server implements SynchronizerListener {
@@ -393,12 +393,11 @@ public class Server implements SynchronizerListener {
 // --------------------------------------------------------------------------
 
    /** Informs the server to shutdown all operations.
-     * @param the remote administration password.
+     * @param password the remote administration password.
      * @return a Boolean object representing the status of the request.
      * <b>true</b> == request accepted, <b>false</b> otherwise.
      * @exception java.rmi.RemoteException Any exception thrown while processing the request.
      */
-
    public Boolean stopServer(String password) throws Exception {
       if(!password.toLowerCase().equals(props.getProperty("jsyncman.server.admin.password"))) return new Boolean(false);
       System.err.print("*** Received stop server request from remote administration client. \nShutting down...");

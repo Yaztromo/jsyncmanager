@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractInstaller.java,v 1.4 2003/04/23 00:22:48 yaztromo Exp $
+// $Id: AbstractInstaller.java,v 1.5 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -33,7 +33,7 @@ import org.jSyncManager.API.Protocol.NotConnectedException;
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
 
 // ==========================================================================
@@ -121,7 +121,8 @@ protected abstract void exceptionInstallingDatabase(DLPDatabase db, ConduitHandl
 // --------------------------------------------------------------------------
 
 /** This method is called when this jConduit is given the opportunity to synchronize.
-  * @param conduithandler he handle to the active ConduitHandler to use for synchronization.
+  * @param cHandler he handle to the active ConduitHandler to use for synchronization.
+  * @param user the user information object for the synchronizing handheld.
   * @exception NotConnectedException thrown if the connection to the Palm is lost.
   */
 

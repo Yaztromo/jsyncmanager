@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 1.9 2003/09/10 00:18:15 yaztromo Exp $
+// $Id: DetailedErrorMessageDialog.java,v 1.10 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas 
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 00:18:15 $.
-  * @version $Revision: 1.9 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.10 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
@@ -160,7 +160,7 @@ public class DetailedErrorMessageDialog extends JDialog {
 // --------------------------------------------------------------------------
 
    /** Sets the text describing the description of the error.
-     * @param message text describing the description of the error.
+     * @param description text describing the description of the error.
      */
    public void setDescriptionText(String description) {
       setLabelText(descriptionLabel, descriptionName, description);
@@ -169,7 +169,7 @@ public class DetailedErrorMessageDialog extends JDialog {
 // --------------------------------------------------------------------------
 
    /** Sets the text describing the error message.
-     * @param message text describing the error message.
+     * @param error text describing the error message.
      */
    public void setErrorText(String error) {
       setLabelText(errorLabel, errorName, error);
@@ -178,7 +178,7 @@ public class DetailedErrorMessageDialog extends JDialog {
 // --------------------------------------------------------------------------
 
    /** Sets the text describing the error message.
-     * @param t a Throwable object containing the error message.
+     * @param error a Throwable object containing the error message.
      */
    public void setErrorText(Throwable error) {
       setLabelText(errorLabel, errorName, error.toString());
@@ -239,6 +239,7 @@ public class DetailedErrorMessageDialog extends JDialog {
 
    /** Sets the visibility of this dialog.
      * @param b <b>true</b> if this dialog should be visible, <b>false</b> otherwise.
+     */
    public void setVisible(boolean b) {
       super.setVisible(b);
       pack();

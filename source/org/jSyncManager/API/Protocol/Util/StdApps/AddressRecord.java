@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.24 2003/05/13 17:36:09 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.25 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 17:36:09 $.
-  * @version $Revision: 1.24 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.25 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -869,7 +869,7 @@ public void setCustomFields(java.lang.String newValue[]) {
 
 /** Sets the specified custom field to the specified data.
   * @param newValue the data to set in the specified custom field.
-  * @param the custom field index to write the data to.
+  * @param num the custom field index to write the data to.
   */
 public void setCustomField(java.lang.String newValue, int num) {
    if (num < 0 || num > MAX_CUSTOMFIELDS) return;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.19 2003/05/13 19:29:46 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.20 2003/09/04 19:27:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.GregorianCalendar;
 
 /** Expense Record for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 19:29:46 $.
-  * @version $Revision: 1.19 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
+  * @version $Revision: 1.20 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -509,7 +509,7 @@ public void setExpenseNote(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the type of this expense record from a byte value.
-  * @param byte0 byte value of the expense type.
+  * @param type byte value of the expense type.
   */
 public void setExpenseType(byte type) {
    expenseType = type;

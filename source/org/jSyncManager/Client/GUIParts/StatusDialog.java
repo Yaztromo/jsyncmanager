@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StatusDialog.java,v 1.9 2003/09/10 00:18:15 yaztromo Exp $
+// $Id: StatusDialog.java,v 1.10 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -35,8 +35,8 @@ import org.jSyncManager.Client.*;
 /** The synchronization status pop-up dialog class.
   * This class displays the synchronization status dialog during synchronization.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 00:18:15 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.10 $
   */
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
    private ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
@@ -208,7 +208,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
 // --------------------------------------------------------------------------
 
    /** Setter for property TextPanel.
-     * @param TextPanel New value of property TextPanel.
+     * @param mainPanel New value of property TextPanel.
      */
    public void setMainPanel(javax.swing.JPanel mainPanel) {
       this.MainPanel = mainPanel;
@@ -235,7 +235,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
 // --------------------------------------------------------------------------
 
    /** Setter for property txtStatus.
-     * @param txtStatus New value of property txtStatus.
+     * @param status New value of property txtStatus.
      */
    public void setStatus(java.lang.String status) {
       this.getTxtStatus().setText(status);

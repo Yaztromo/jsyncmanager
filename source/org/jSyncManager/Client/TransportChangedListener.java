@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TransportChangedListener.java,v 1.2 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: TransportChangedListener.java,v 1.3 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Transport.SLPTransportInterface;
   * Transport settings, as this will be picked up automatically.  It should only be fired if the user
   * has changed which Transport class they wish to use.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.3 $
   */
 
 public interface TransportChangedListener {
@@ -45,9 +45,8 @@ public interface TransportChangedListener {
 // ==========================================================================
 
    /** This method will be called when the used has changed their transport class.
-     * @param the new Transport instance to be used.
+     * @param t the new Transport instance to be used.
      */
-
    void changeTransport(SLPTransportInterface t);
 
 // ==========================================================================

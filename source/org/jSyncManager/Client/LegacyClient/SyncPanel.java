@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SyncPanel.java,v 1.5 2003/06/18 05:32:16 dingodave Exp $
+// $Id: SyncPanel.java,v 1.6 2003/06/26 02:28:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -34,8 +34,8 @@ import java.util.ResourceBundle;
 
 /** The main jSyncManager synchronization window.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:28:43 $.
+  * @version $Revision: 1.6 $
   * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
   * It is provided here as completely unsupported code, so please use at your own risk!
   */
@@ -65,11 +65,9 @@ public class SyncPanel extends Panel {
 	private Image syncDoneDim = null;
 	private Image syncDoneNormal = null;
 	private MediaTracker mt = null;
-/** Constructs a new Synchronization Window.
-  * @param frame the parent frame for this dialog.
-  * @param language the language class currently in use.
-  */
 
+/** Constructs a new Synchronization Window.
+  */
 public SyncPanel() {
 	super();
 	mt = new MediaTracker(this);
@@ -444,7 +442,7 @@ private void initialize() {
 	if(mt.isErrorID(0)) System.err.println("Graphic Loading Error encountered!");
 }
 /** Sets wether the Connecting state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 void setConnectingEnabled(boolean flag) {
@@ -454,7 +452,7 @@ void setConnectingEnabled(boolean flag) {
 	((CardLayout)getStartSyncCanvas().getLayout()).show(getStartSyncCanvas(), s);
 }
 /** Sets wether the Done state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 void setDoneEnabled(boolean flag) {
@@ -464,14 +462,14 @@ void setDoneEnabled(boolean flag) {
 	((CardLayout)getEndSyncCanvas().getLayout()).show(getEndSyncCanvas(), s);
 }
 /** Sets wether the Hide state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 void setHideEnabled(boolean flag) {
 	getHideButton().setEnabled(flag);
 }
 /** Sets wether the Hide Button state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 void setHideVisible(boolean flag) {
@@ -486,7 +484,7 @@ void setStatus(String s) {
 	getInfoChoice().setText(s);
 }
 /** Sets wether the Synchronizing state is enabled or not.
-  * @param <B>true</B> to enable this state, <B>false</B> otherwise.
+  * @param flag <B>true</B> to enable this state, <B>false</B> otherwise.
   */
 
 void setSynchronizingEnabled(boolean flag) {

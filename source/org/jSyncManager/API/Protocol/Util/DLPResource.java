@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPResource.java,v 1.7 2003/06/04 07:18:03 yaztromo Exp $
+// $Id: DLPResource.java,v 1.8 2003/07/15 21:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to store a handheld database resource.
   * This class holds a single data resource.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/04 07:18:03 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
+  * @version $Revision: 1.8 $
   */
 public class DLPResource implements Serializable {
    /** A field to hold the resource type value.                            */
@@ -72,7 +72,7 @@ DLPResource() {
 // --------------------------------------------------------------------------
 
 /** Create a new Resource object based on the provided resource byte array.
-  * @param data a byte array from the handheld representing a resource.
+  * @param inData a byte array from the handheld representing a resource.
   * @exception DLPFunctionCallException thrown if there are any parsing errors.
   */
 public DLPResource(byte inData[]) throws DLPFunctionCallException {
@@ -192,7 +192,7 @@ public void setResourceSize(char size) {
 // --------------------------------------------------------------------------
 
 /** Sets this resources type.
-  * @param this resources type.
+  * @param i this resources type.
   */
 public void setResourceType(int i) {
    resourceType = i;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoAppBlock.java,v 1.9 2003/05/14 03:24:24 yaztromo Exp $
+// $Id: MemoAppBlock.java,v 1.10 2003/06/27 04:00:44 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 /** This class parses and generates the application block information 
   * for the MemoPad application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:24:24 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/27 04:00:44 $.
+  * @version $Revision: 1.10 $
   */
 
 public class MemoAppBlock extends DLPBlock {
@@ -198,7 +198,7 @@ protected void parseFields() {
 // --------------------------------------------------------------------------
 
 /** Sets the category information for the specified category index.
-  * @param CategoryInfo the category information.
+  * @param categoryinfo the category information.
   * @param i the index in which to store this category information.
   */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {

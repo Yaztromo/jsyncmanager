@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 1.9 2003/09/04 19:27:20 yaztromo Exp $
+// $Id: CMP_DLP.java,v 1.10 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
+  * @version $Revision: 1.10 $
   */
 
 public class CMP_DLP {
@@ -161,7 +161,7 @@ public void disconnect(char c) {
 /** Retreives a DLP packet from the underlying protocol in the stack.
   * This method uses a request/response format, so in order to get a packet of data, you have to
   * request the packet via a DLP Request packet.
-  * @param DLP_Packet the packet containing the DLP request.
+  * @param dlp_packet the packet containing the DLP request.
   * @return the DLP_Packet containing the response from the remote end.
   * @exception NotConnectedException thrown if the connection is lost during 
   * request/responce processing, or if this method was called prior to a connection 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADPFragmentSet.java,v 1.6 2003/05/01 05:48:04 yaztromo Exp $
+// $Id: PADPFragmentSet.java,v 1.7 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
   * This class provides the functionality to fragment and defragment
   * PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
+  * @version $Revision: 1.7 $
   */
 
 public class PADPFragmentSet implements Serializable {
@@ -95,7 +95,7 @@ int bytesReceived() {
   * and will break it up into multiple PADP Packets, stored inside a PADP Fragment Set.
   * @param data the packet of data to transmit, with a maximum size of 65535 bytes.
   * @param src the source socket for the data to be transmitted.
-  * @param the destination socket for the data to be transmitted.
+  * @param dest the destination socket for the data to be transmitted.
   * @param transID the transaction ID for the data to be transmitted.
   * @return a PADP Fragment Set containing the PADP Packets for the data to be transmitted.
   */

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 1.8 2003/05/13 00:00:08 yaztromo Exp $
+// $Id: MailAppBlock.java,v 1.9 2003/05/13 19:29:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 00:00:08 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 19:29:46 $.
+  * @version $Revision: 1.9 $
   */
 
 public class MailAppBlock extends DLPBlock {
@@ -288,7 +288,7 @@ public char getSignatureOffset() {
 // --------------------------------------------------------------------------
 
 /** Set the signature offset.
- * @param char Signature offset.
+ * @param c Signature offset.
  */
 public void setSignatureOffset(char c) {
    signatureOffset=c;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadAppBlock.java,v 1.4 2003/05/13 00:00:08 yaztromo Exp $
+// $Id: NotepadAppBlock.java,v 1.5 2003/05/14 03:24:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,7 +35,7 @@ import java.util.*;
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
 
 public class NotepadAppBlock extends DLPBlock {
@@ -201,7 +201,7 @@ protected void parseFields() {
 // --------------------------------------------------------------------------
 
 /** Sets the category information for the specified category index.
-  * @param CategoryInfo the category information.
+  * @param categoryinfo the category information.
   * @param i the index in which to store this category information.
   */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {

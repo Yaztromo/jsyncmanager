@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.10 2003/07/08 23:11:59 dingodave Exp $
+// $Id: ConnectionsPanel.java,v 1.11 2003/07/15 21:14:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -882,7 +882,6 @@ public class ConnectionsPanel extends javax.swing.JPanel {
 // --------------------------------------------------------------------------
 
    /** Setter for property conns.
-     * @param conns New value of property conns.
      */
    public void setConnsFromProperties() {
       java.util.Properties props = new java.util.Properties();
@@ -953,7 +952,7 @@ public class ConnectionsPanel extends javax.swing.JPanel {
 // --------------------------------------------------------------------------
 
    /** Setter for property conns.
-     * @param conns New value of property conns.
+     * @param newconns New value of property conns.
      */
    public void setConns(java.util.Vector newconns) {
       if (this.conns != null) {
@@ -1001,8 +1000,8 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
-   /** Setter for property email_connections.
-     * @param email_connections New value of property email_connections.
+   /** Writer for property email_connections properties.
+     * @return the name of the file we saved to.
      */
    public String writeEmailProperties() throws FileNotFoundException, IOException {
       int count = getConns().size();

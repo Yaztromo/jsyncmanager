@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.10 2003/09/04 19:27:20 yaztromo Exp $
+// $Id: DLP_Packet.java,v 1.11 2003/09/10 08:23:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:19 $.
+  * @version $Revision: 1.11 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -853,7 +853,7 @@ private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
 
 /** Creates a new DLP Response Packet using the specified settings.
   * @param funcID the function ID for this request packet.
-  * @param the error code to be associated with this response packet.
+  * @param error the error code to be associated with this response packet.
   * @param args a 2-dimensional byte array containing the arguments for this packet.
   */
 DLP_Packet(byte funcID, char error, byte args[][]) {
