@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDatabase.java,v 1.4 2005/01/10 20:29:27 yaztromo Exp $
+// $Id: PluckerDatabase.java,v 1.5 2005/01/11 18:15:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -45,8 +45,8 @@ import org.w3c.dom.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/10 20:29:27 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/11 18:15:47 $.
+  * @version $Revision: 1.5 $
   */
 
 public class PluckerDatabase extends DLPDatabase {
@@ -239,12 +239,17 @@ private static PluckerAbstractDataRecord parseRecord(DLPRecord rec, PluckerIndex
 // --------------------------------------------------------------------------
 
 public static void main(String args[]) throws Exception {
+   if (args==null || args.length==0) {
+      System.out.println("You must supply a URL as the parameter for this command.");
+      System.exit(1);
+   } // end-if
+
    String[] cats = { "Test" };
    byte[] iconData = new byte[16*16];
    Bitmap icon = new Bitmap(iconData);
 
-   PluckerDatabase pdb = new PluckerDatabase(new URL("http://sjs.sourceforge.net"), 0, "TestDoc", "1.0", icon, icon, cats);
-   pdb.exportDatabase("TestDoc.pdb");
+   PluckerDatabase pdb = new PluckerDatabase(new URL(args[0]), 0, "TestDoc", "1.0", icon, icon, cats);
+   pdb.exportDatabase(".");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -375,9 +380,7 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
 
    parseXHTMLData(home, homeRoot, nextRecordIndex, nextUniqueID, depth);
 
-   System.out.println(UnsignedByte.toString(extBookmarks.getData()));
-   System.out.println("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&");
-   System.out.println(extBookmarks.toString());
+   //System.out.println(extBookmarks.toString());
 
 } // end-method
 
@@ -555,9 +558,7 @@ protected void handleA(Node n, ParagraphData pd, int index, int id, int depth, i
 
    if (depth == 0) {
       // Add this as an external bookmark
-      System.out.print("*** Adding external bookmark with data \""+hrefNode.getNodeValue()+"\", id = "+id+", paraNum = "+paragraphNum);
       myID = extBookmarks.addBookmark(hrefNode.getNodeValue(), (char)id, (char)paragraphNum); // para#
-      System.out.println(", to index "+myID);
    } else {
       // Parse this URL
       // Set-up our root plucker document
