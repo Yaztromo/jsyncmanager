@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.4 2002/12/15 18:56:34 dingodave Exp $
+// $Id: DateBookRecordEntry.java,v 1.5 2002/12/18 12:14:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 18:56:34 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/18 12:14:10 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable, DLP_XMLDTD_Interface {
@@ -523,77 +523,79 @@ public void setAlarmAdvance(byte alarmAdvance) {
  * getXML(), then no, if called from another class, yes
  * @return DTD code String
  */
-public String getDTD(int indent, boolean needHeader) {
-   String xmlstr = new String();
-   
-   //Set up the DTD code embedded in the XML output
-   if (needHeader) {
-      xmlstr = "<!DOCTYPE jSyncManagerDateBookRecordEntry [\n";
-   }
-   
-   xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerDateBookRecordEntry ";
-   xmlstr += " (start, end, alarm)>\n";
+public StringBuffer getDTD(int indent, boolean needHeader) {
+	StringBuffer xmlstr = new StringBuffer();
+	
+	//Set up the DTD code embedded in the XML output
+	if (needHeader) {
+		xmlstr.append("<!DOCTYPE jSyncManagerDateBookRecordEntry [\n");
+	}
+	
+	xmlstr.append(getIndent(indent)).append("<!ELEMENT jSyncManagerDateBookRecordEntry ");
+	xmlstr.append(" (start, end, alarm)>\n");
 
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT start (Date)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT end (Date)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT alarm (Date)>\n";
-    xmlstr += getIndent(indent + 1) + "<!ELEMENT Date (month, dayofmonth, year, hour, minute, second, timezone)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT month (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT dayofmonth (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT year (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT hour (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT minute (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT second (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ATTLIST Date dst (false|true) 'false'>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT timezone (direction, tzhours, tzminutes)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT direction (plus|minus)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT tzhours (#PCDATA)>\n";
-   xmlstr += getIndent(indent + 1) + "<!ELEMENT tzminutes (#PCDATA)>\n";
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT start (Date)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT end (Date)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT alarm (Date)>\n");
+    xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT Date (month, dayofmonth, year, hour, minute, second, timezone)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT month (#PCDATA)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT dayofmonth (#PCDATA)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT year (#PCDATA)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT hour (#PCDATA)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT minute (#PCDATA)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT second (#PCDATA)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ATTLIST Date dst (false|true) 'false'>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT timezone (direction, tzhours, tzminutes)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT direction (plus|minus)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT tzhours (#PCDATA)>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT tzminutes (#PCDATA)>\n");
 
-   if (needHeader) {
-      xmlstr += "]>\n";
-   }
-   
-   return xmlstr;
-} // end-method
+	if (needHeader) {
+		xmlstr.append("]>\n");
+	}
+	
+	return xmlstr;
+}
 
-// --------------------------------------------------------------------------
+public StringBuffer getXML(int indent)
+{
+	StringBuffer xmlstr = new StringBuffer();
+	
+	xmlstr.append("<jSyncManagerDateBookRecordEntry>\n");
+	xmlstr.append("<start>").append(getDateXML(indent + 1, getStartTime())).append("</start>\n");
+	xmlstr.append("<end>").append(getDateXML(indent + 1, getEndTime())).append("</end>\n");
+	xmlstr.append("<alarm>").append(getDateXML(indent + 1, getAlarmTime())).append("</alarm>\n");
+	xmlstr.append(getXMLTrailer());
+	
+	return xmlstr;
+}
 
-public String getXML(int indent) {
-   String xmlstr = new String();
-   
-   xmlstr += "<jSyncManagerDateBookRecordEntry>\n";
-   xmlstr += "<start>" + getDateXML(indent + 1, getStartTime()) + "</start>\n";
-   xmlstr += "<end>" + getDateXML(indent + 1, getEndTime()) + "</end>\n";
-   if (alarmTime!=null) xmlstr += "<alarm>" + getDateXML(indent + 1, getAlarmTime()) + "</alarm>\n";
-   xmlstr += "</jSyncManagerDateBookRecordEntry >\n";
-   
-   return xmlstr;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-protected String getDateXML(int indent, Calendar newdate) {
-   String tmpstr = new String();
-   
-   tmpstr += getIndent(indent) + "<Date dst=";
-   tmpstr += (newdate.getTimeZone().useDaylightTime() ? "true" : "false");
-   tmpstr += ">\n";
-   tmpstr += getIndent(indent + 1) + "<month>" + newdate.get(Calendar.MONTH) + "</month>\n";
-   tmpstr += getIndent(indent + 1) + "<dayofmonth>" + newdate.get(Calendar.DAY_OF_MONTH) + "</dayofmonth>\n";
-   tmpstr += getIndent(indent + 1) + "<year>" + newdate.get(Calendar.YEAR) + "</year>\n";
-   tmpstr += getIndent(indent + 1) + "<hour>" + newdate.get(Calendar.HOUR) + "</hour>\n";
-   tmpstr += getIndent(indent + 1) + "<minute>" + newdate.get(Calendar.MINUTE) + "</minute>\n";
-   tmpstr += getIndent(indent + 1) + "<second>" + newdate.get(Calendar.SECOND) + "</second>\n";
-   tmpstr += getIndent(indent + 1) + "<timezone>\n";
-   tmpstr += getIndent(indent + 2) + newdate.getTimeZone().getDisplayName() + "\n";
-   tmpstr += getIndent(indent + 1) + "</timezone>\n";
-   tmpstr += getIndent(indent) + "</Date>\n";
+protected StringBuffer getDateXML(int indent, Calendar newdate)
+{
+	StringBuffer tmpstr = new StringBuffer();
+	
+	tmpstr.append(getIndent(indent) + "<Date dst=");
+	tmpstr.append((newdate.getTimeZone().useDaylightTime() ? "true" : "false"));
+	tmpstr.append(">\n");
+	tmpstr.append(getIndent(indent + 1)).append("<month>").append(newdate.get(Calendar.MONTH)).append("</month>\n");
+	tmpstr.append(getIndent(indent + 1)).append("<dayofmonth>").append(newdate.get(Calendar.DAY_OF_MONTH)).append("</dayofmonth>\n");
+	tmpstr.append(getIndent(indent + 1)).append("<year>").append(newdate.get(Calendar.YEAR)).append("</year>\n");
+	tmpstr.append(getIndent(indent + 1)).append("<hour>").append(newdate.get(Calendar.HOUR)).append("</hour>\n");
+	tmpstr.append(getIndent(indent + 1)).append("<minute>").append(newdate.get(Calendar.MINUTE)).append("</minute>\n");
+	tmpstr.append(getIndent(indent + 1)).append("<second>").append(newdate.get(Calendar.SECOND)).append("</second>\n");
+	tmpstr.append(getIndent(indent + 1)).append("<timezone>\n");
+	tmpstr.append(getIndent(indent + 2)).append(newdate.getTimeZone().getDisplayName()).append("\n");
+	tmpstr.append(getIndent(indent + 1)).append("</timezone>\n");
+	tmpstr.append(getIndent(indent)).append("</Date>\n");
 
    return tmpstr;
 } // end-method
 
 // --------------------------------------------------------------------------
+
+public StringBuffer getXMLTrailer() {
+	return new StringBuffer("</jSyncManagerDateBookRecordEntry>\n");
+}
 
 protected static String getIndent(int newlevel) {
    String tmpstr = new String();

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 1.2 2002/12/12 12:54:09 dingodave Exp $
+// $Id: CategoryInfo.java,v 1.3 2002/12/15 19:05:08 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -29,8 +29,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:09 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:05:08 $.
+  * @version $Revision: 1.3 $
   */
 
 public class CategoryInfo implements DLP_XMLDTD_Interface {
@@ -68,24 +68,24 @@ void setModifiedFlag(boolean flag) {
  * getXML(), then no, if called from another class, yes
  * @return DTD code String
  */
-public String getDTD(int indent, boolean needHeader) {
-	String xmlstr = new String();
+public StringBuffer getDTD(int indent, boolean needHeader) {
+	StringBuffer xmlstr = new StringBuffer();
 	
 	//Set up the DTD code embedded in the XML output
 	if (needHeader) {
-		xmlstr = getIndent(indent) + "<!DOCTYPE jSyncManagerCategoryInfo [\n" + 
-				getIndent(indent + 1) + "<!ELEMENT jSyncManagerCategoryInfo";
+		xmlstr.append(getIndent(indent)).append("<!DOCTYPE jSyncManagerCategoryInfo [\n");
+        xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT jSyncManagerCategoryInfo");
 	}
-	xmlstr += " (categoryname, categoryid, modifiedflag)>\n";
+	xmlstr.append(" (categoryname, categoryid, modifiedflag)>\n");
 	
-	xmlstr += getIndent(indent + 1) + "<!ELEMENT categoryname (#PCDATA)>\n" + 
-			getIndent(indent + 2) + "<!ATTLIST MAX_CATEGORIES #REQUIRED>\n" + 
-			getIndent(indent + 2) + "<!ATTLIST MAX_NAME_LENGTH #REQUIRED>\n" + 
-			getIndent(indent + 1) + "<!ELEMENT categoryid (#PCDATA)>\n" + 
-			getIndent(indent + 1) + "<!ELEMENT modifiedflag (#PCDATA)>\n";
+	xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT categoryname (#PCDATA)>\n");
+    xmlstr.append(getIndent(indent + 2)).append("<!ATTLIST MAX_CATEGORIES #REQUIRED>\n");
+    xmlstr.append(getIndent(indent + 2)).append("<!ATTLIST MAX_NAME_LENGTH #REQUIRED>\n");
+    xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT categoryid (#PCDATA)>\n");
+    xmlstr.append(getIndent(indent + 1)).append("<!ELEMENT modifiedflag (#PCDATA)>\n");
 	
 	if (needHeader) {
-		xmlstr += getIndent(indent) + "]>\n";
+		xmlstr.append(getIndent(indent)).append("]>\n");
 	}
 	
 	return xmlstr;
@@ -96,25 +96,28 @@ public String getDTD(int indent, boolean needHeader) {
  * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
-public String getXML(int indent) {
-	String xmlstr = new String();
+public StringBuffer getXML(int indent) {
+	StringBuffer xmlstr = new StringBuffer();
 
-	xmlstr += getIndent(indent) + "<jSyncManagerCategoryInfo";
-	xmlstr += " MAX_CATEGORIES=" + MAX_CATEGORIES;
-	xmlstr += " MAX_NAME_LENGTH=" + MAX_NAME_LENGTH + ">\n";
-	xmlstr += getIndent(indent + 1) + "<categoryname>" + getCategoryName() + "</categoryname>\n";
-	xmlstr += getIndent(indent + 1) + "<categoryID>" + getCategoryID() + "</categoryID>\n";
-	xmlstr += getIndent(indent + 1) + "<modifiedflag>" + getModifiedFlag() + "</modifiedflag>\n";
-	xmlstr += getIndent(indent) + "</jSyncManagerCategoryInfo>\n";
+	xmlstr.append(getIndent(indent)).append("<jSyncManagerCategoryInfo");
+	xmlstr.append(" MAX_CATEGORIES=").append(MAX_CATEGORIES);
+	xmlstr.append(" MAX_NAME_LENGTH=").append(MAX_NAME_LENGTH).append(">\n");
+	xmlstr.append(getIndent(indent + 1)).append("<categoryname>").append(getCategoryName()).append("</categoryname>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<categoryID>").append(getCategoryID()).append("</categoryID>\n");
+	xmlstr.append(getIndent(indent + 1)).append("<modifiedflag>").append(getModifiedFlag()).append("</modifiedflag>\n");
 	
 	return xmlstr;
 }
 
-protected static String getIndent(int newlevel) {
-	String tmpstr = new String();
+public StringBuffer getXMLTrailer() {
+	return new StringBuffer("</jSyncManagerCategoryInfo>\n");
+}
+
+protected static StringBuffer getIndent(int newlevel) {
+	StringBuffer tmpstr = new StringBuffer();
 
 	for (int ind = 0; ind < newlevel; ind++) {
-		tmpstr += "\t";
+		tmpstr.append("\t");
 	}
 
 	return tmpstr;

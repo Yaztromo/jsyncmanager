@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.2 2002/12/15 19:16:28 dingodave Exp $
+// $Id: MailRecord.java,v 1.3 2002/12/16 01:56:40 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:16:28 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/16 01:56:40 $.
+  * @version $Revision: 1.3 $
   */
 
 public class MailRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -76,7 +76,7 @@ public byte[] getData() {
  */
 private void parseFields() {
 }
-public String getDTD(int indent, boolean needHeader) {
+public StringBuffer getDTD(int indent, boolean needHeader) {
 	// Not implemented yet
 	return null;
 }
@@ -84,10 +84,10 @@ public String getDTD(int indent, boolean needHeader) {
 /** Get XML String to create XML file from fields in class
  * @return XML code String
  */
-public String getXML() {
-	String xmlstr = new String();
+public StringBuffer getXML() {
+	StringBuffer xmlstr = new StringBuffer();
 	
-	xmlstr += getXML(true);
+	xmlstr.append(getXML(true));
 	
 	return xmlstr;
 }
@@ -97,24 +97,26 @@ public String getXML() {
  * getXML(), then no, if called from another class, yes
  * @return XML code String
  */
-public String getXML(boolean headerNeeded) {
-	String xmlstr = new String();
+public StringBuffer getXML(boolean headerNeeded) {
+	StringBuffer xmlstr = new StringBuffer();
 	
     if (headerNeeded)
     {
-        xmlstr += getDTD(0, true);
-        xmlstr += "<jSyncManagerMailDB>\n";
+        xmlstr.append(getDTD(0, true));
+        xmlstr.append("<jSyncManagerMailDB>\n");
     }
-	xmlstr += getXML(1);
-    if (headerNeeded)
-    {
-        xmlstr += "</jSyncManagerMailDB>\n";
-    }
+	xmlstr.append(getXML(1));
 	
 	return xmlstr;
 }
 
-public String getXML(int indent) {
+public StringBuffer getXMLTrailer() {
+    return new StringBuffer("</jSyncManagerMailDB>\n");
+}
+
+// --------------------------------------------------------------------------
+
+public StringBuffer getXML(int indent) {
 	// Not implemented yet
 	return null;
 }

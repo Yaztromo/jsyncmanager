@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.4 2002/12/17 08:07:40 yaztromo Exp $
+// $Id: JConduit.java,v 1.5 2002/12/17 21:42:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -78,7 +78,8 @@ public class JConduit extends AbstractConduit {
    protected transient DataOutputStream hexdos = null;
    public static final String DUMP_DIRNAME = "TextDump";
   	protected static String[] databases={"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"};
-
+    
+   private transient boolean xmlheader = true;
 // ==========================================================================
 
 /**
@@ -127,7 +128,11 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 
          pos=getDBNamePos((String)databases[x]);
 			if (pos==0) addrAppBlock=new AddressAppBlock(appBlock);
-		
+
+         if (toXML_CB.isSelected()) {
+             xmlheader = true;
+         }
+         
 			for(int i=0;i<count;i++) {
             dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
 
@@ -153,6 +158,7 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 					default:break;
 				}
 			}
+         
          closeStreams();
 
          if (clean_CB.isSelected()) conduitHandler.cleanupDatabase(dbHandle);
@@ -324,7 +330,10 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
 
    try {
       if (toXML_CB.isSelected()) {
-         xmldos.writeBytes(record.getXML(0));
+         xmldos.writeBytes(new String(record.getXML(xmlheader)));
+         if (xmlheader) {
+             xmlheader = false;
+         }
       } /* endif */
    } /* endtry */
    catch (Throwable e) {

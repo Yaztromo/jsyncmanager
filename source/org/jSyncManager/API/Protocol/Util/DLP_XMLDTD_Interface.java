@@ -12,7 +12,7 @@ package org.jSyncManager.API.Protocol.Util;
  */
 public interface DLP_XMLDTD_Interface {
 	
-	String getDTD(int indent, boolean needHeader);
-	String getXML(int indent);
-	
+	StringBuffer getDTD(int indent, boolean needHeader);
+	StringBuffer getXML(int indent);
+    StringBuffer getXMLTrailer();
 }
