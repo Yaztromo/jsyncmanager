@@ -20,18 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 1.4 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: CategoryInfo.java,v 1.1.1.1 2002/11/27 17:28:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
+import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
+
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:14 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
-public class CategoryInfo {
+public class CategoryInfo implements DLP_XMLDTD_Interface {
 	private String categoryName;
 	private byte categoryID;
 	private boolean modifiedFlag;
@@ -59,5 +61,62 @@ public void setCategoryName(String s) {
 }
 void setModifiedFlag(boolean flag) {
 	modifiedFlag = flag;
+}
+
+/** Get DTD String to embed in the XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return DTD code String
+ */
+public String getDTD(int indent, boolean needHeader) {
+	String xmlstr = new String();
+	
+	//Set up the DTD code embedded in the XML output
+	if (needHeader) {
+		xmlstr = getIndent(indent) + "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n" + 
+				getIndent(indent + 1) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	}
+	xmlstr += " (categoryname, categoryid, modifiedflag)>\n";
+	
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT categoryname (#PCDATA)>\n" + 
+			getIndent(indent + 2) + "<!ATTLIST MAX_CATEGORIES #REQUIRED>\n" + 
+			getIndent(indent + 2) + "<!ATTLIST MAX_NAME_LENGTH #REQUIRED>\n" + 
+			getIndent(indent + 1) + "<!ELEMENT categoryid (#PCDATA)>\n" + 
+			getIndent(indent + 1) + "<!ELEMENT modifiedflag (#PCDATA)>\n";
+	
+	if (needHeader) {
+		xmlstr += getIndent(indent) + "]>\n";
+	}
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public String getXML(int indent) {
+	String xmlstr = new String();
+
+	xmlstr += getIndent(indent) + "<jSyncManager"+this.getClass().getName();
+	xmlstr += " MAX_CATEGORIES=" + MAX_CATEGORIES;
+	xmlstr += " MAX_NAME_LENGTH=" + MAX_NAME_LENGTH + ">\n";
+	xmlstr += getIndent(indent + 1) + "<categoryname>" + getCategoryName() + "</categoryname>\n";
+	xmlstr += getIndent(indent + 1) + "<categoryID>" + getCategoryID() + "</categoryID>\n";
+	xmlstr += getIndent(indent + 1) + "<modifiedflag>" + getModifiedFlag() + "</modifiedflag>\n";
+	xmlstr += getIndent(indent) + "</jSyncManager"+this.getClass().getName() + ">\n";
+	
+	return xmlstr;
+}
+
+protected static String getIndent(int newlevel) {
+	String tmpstr = new String();
+
+	for (int ind = 0; ind < newlevel; ind++) {
+		tmpstr += "\t";
+	}
+
+	return tmpstr;
 }
 }

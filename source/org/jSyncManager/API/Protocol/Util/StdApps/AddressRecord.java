@@ -20,39 +20,47 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.6 2002/11/19 17:55:39 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.1.1.1 2002/11/27 17:28:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.DLPFunctionCallException;
+import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:39 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:14 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
-public class AddressRecord extends DLPRecord {
+public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
+	// MAX NUMBER of ARRAY FIELDS
+	public static final int MAX_PHONES = 5;
+	public static final int MAX_CUSTOMFIELDS = 4;
+	public static final int MAX_DATAFLAGS = 32;
+	public static final int MAX_PHONELABELS = 8;
+
+	
 	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
 	private String surname = null;
 	private String givenName = null;
 	private String title = null;
 	private String company = null;
-	private java.lang.String[] phones = new String[5];
+	private java.lang.String[] phones = new String[MAX_PHONES];
 	private String address = null;
 	private String city = null;
 	private String province = null;
 	private String postalCode = null;
 	private String country = null;
-	private java.lang.String[] customFields = new String[4];
+	private java.lang.String[] customFields = new String[MAX_CUSTOMFIELDS];
 	private String note = null;
-	private boolean[] dataFlags = new boolean[32];
+	private boolean[] dataFlags = new boolean[MAX_DATAFLAGS];
 	private int contentFlags = 0;
 	private int displayForList = 0;
-	private int[] phoneFieldOrders = new int[5];
+	private int[] phoneFieldOrders = new int[MAX_PHONES];
 
 	// Record flags
 	// Note:  the first 13 bits are currently unused.
@@ -357,7 +365,7 @@ public int getPhoneField(int i) {
  * @param fieldID int
  */
 public String getPhoneFieldTitle(int fieldID) {
-	switch(fieldID) {
+	switch(fieldID % MAX_PHONELABELS) {
 		case 0:		return resJSyncManResources.getString("Work_Phone"); //$NON-NLS-1$
 		case 1: 	return resJSyncManResources.getString("Home_Phone"); //$NON-NLS-1$
 		case 2:		return resJSyncManResources.getString("Fax"); //$NON-NLS-1$
@@ -708,7 +716,7 @@ public void setCustomFields(java.lang.String newValue, int i) {
 	
 	if (!checkFlags(FLAG) & newValue!=null) contentFlags|=FLAG;
 	if (newValue==null & checkFlags(FLAG)) contentFlags^=FLAG;
-	this.customFields[(i-1)%4] = newValue;
+	this.customFields[(i-1) % MAX_CUSTOMFIELDS] = newValue;
 }
 /**
  * This method was created in VisualAge.
@@ -862,7 +870,7 @@ public String toString(AddressAppBlock appBlock) {
 	if(getProvince()!=null) buf.append("Province:                "+getProvince()+"\n");//$NON-NLS-2$//$NON-NLS-1$
 	if(getPostalCode()!=null) buf.append("Postal Code:             "+getPostalCode()+"\n");//$NON-NLS-2$//$NON-NLS-1$
 
-	for(int i=0;i<5;i++) {
+	for(int i=0;i<MAX_PHONES;i++) {
 		if(getPhones(i)!=null) {
 			String temp=getPhoneFieldTitle(getPhoneField(i));
 			buf.append(temp+":");//$NON-NLS-1$
@@ -871,7 +879,7 @@ public String toString(AddressAppBlock appBlock) {
 		}
 	}
 	
-	for(int i=0;i<4;i++) {
+	for(int i=0;i<MAX_CUSTOMFIELDS;i++) {
 		if(getCustomField(i)!=null){
 			String temp=new String(appBlock.getFieldLabel(i+14).trim()+":");//$NON-NLS-1$
 			buf.append(temp);
@@ -883,5 +891,103 @@ public String toString(AddressAppBlock appBlock) {
 	if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");//$NON-NLS-2$//$NON-NLS-1$
 	
 	return buf.toString();
+}
+/** Get DTD String to embed in the XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return DTD code String
+ */
+public String getDTD(int indent, boolean needHeader) {
+	String xmlstr = new String();
+	
+	//Set up the DTD code embedded in the XML output
+	if (needHeader) {
+		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+	}
+	
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += " (jSyncManagerDLPRecord, name, title, company, address, phonefieldtitle*, phone*, customfield*,displayforlist)>\n";
+
+	xmlstr += super.getDTD(indent, false);
+
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT name (surname, givenname)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT surname (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT givenname (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT title (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT company (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT address (street, city, province, postalCode, country)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT street (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT city (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT province (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT postalCode (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT country (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT phonefieldtitle (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT phone (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT customfield (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT note (#PCDATA)>\n";
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT displayforlist (#PCDATA)>\n";
+	if (needHeader) {
+		xmlstr += "]>\n";
+	}
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public String getXML(int indent) {
+	String xmlstr = new String();
+	
+	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	
+	xmlstr += super.getXML(indent);
+
+	if (getSurname() != null || getGivenName() != null) {
+		xmlstr += getIndent(indent + 1) + "<name>\n";
+		if (getSurname() != null) {
+			xmlstr += getIndent(indent + 2) + "<surname>" + getSurname() + "</surname>\n";
+		}
+		if (getGivenName() != null) {
+			xmlstr += getIndent(indent + 2) + "<givenname>" + getGivenName() + "</givenname>\n";
+		}
+		xmlstr += getIndent(indent + 1) + "</name>\n";
+	}
+	if (getTitle() != null)
+		xmlstr += getIndent(indent + 1) + "<title>" + getTitle() + "</title>\n";
+	if (getCompany() != null)
+		xmlstr += getIndent(indent + 1) + "<company>" + getCompany() + "</company>\n";
+	if (getAddress() != null || getCity() != null || getProvince() != null || 
+		getPostalCode() != null || getCountry() != null)
+	{
+		xmlstr += getIndent(indent + 1) + "<address>\n";
+		if (getAddress() != null)
+			xmlstr += getIndent(indent + 2) + "<street>" + getAddress() + "</street>\n";
+		if (getCity() != null)
+			xmlstr += getIndent(indent + 2) + "<city>" + getCity() + "</city>\n";
+		if (getProvince() != null)
+			xmlstr += getIndent(indent + 2) + "<province>" + getProvince() + "</province>\n";
+		if (getPostalCode() != null)
+			xmlstr += getIndent(indent + 1) + "<postalcode>" + getPostalCode() + "</postalcode>\n";
+		if (getCountry() != null)
+			xmlstr += getIndent(indent + 1) + "<country>" + getCountry() + "</country>\n";
+		xmlstr += getIndent(indent + 1) + "</address>\n";
+	}
+	for(int i=0;i<MAX_PHONES;i++) {
+		if(getPhones(i)!=null) {
+			xmlstr += getIndent(indent + 1) + "<phonefieldtitle>" + getPhoneFieldTitle(i) + "</phonefieldtitle>\n";
+			xmlstr += getIndent(indent + 1) + "<phone>" + getPhones(i) + "</phone>\n";
+		}
+	}
+	for (int i = 0; i < MAX_CUSTOMFIELDS; i++) {
+		if (getCustomField(i) != null)
+			xmlstr += getIndent(indent + 1) + "<customfield>" + getCustomField(i) + "</customfield>\n";
+	}
+	xmlstr += getIndent(indent + 1) + "<note>" + getNote() + "</note>\n";
+	xmlstr += getIndent(indent + 1) + "<displayforlist>" + getDisplayForList() + "</displayforlist>\n";
+	
+	return xmlstr;
 }
 }

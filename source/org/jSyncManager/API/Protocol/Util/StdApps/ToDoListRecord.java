@@ -20,20 +20,21 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.5 2002/11/19 17:55:41 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 1.1.1.1 2002/11/27 17:28:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
 import org.jSyncManager.API.Tools.*;
 import java.util.Calendar;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:41 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:18 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class ToDoListRecord extends DLPRecord {
@@ -168,4 +169,93 @@ public String toString() {
 	
 	return buf.toString();
 }
+/** Get DTD String to embed in the XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return DTD code String
+ */
+public String getDTD(int indent, boolean needHeader) {
+	String xmlstr = new String();
+	
+	//Set up the DTD code embedded in the XML output
+	if (needHeader) {
+		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+	}
+	
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += " (duedate, priority, description, note)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ATTLIST jSyncManager" + this.getClass().getName();
+	xmlstr += " duedateflag (false|true) 'false'>\n";
+	
+	xmlstr += super.getDTD(indent + 1, false);
+
+    xmlstr += getIndent(indent + 1) + "<!ELEMENT duedate (month, dayofmonth, year, hour, minute, second, timezone)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ATTLIST duedate dst (false|true) 'false'>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT month (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT dayofmonth (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT year (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT hour (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT minute (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT second (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 2) + "<!ELEMENT timezone (direction, tzhours, tzminutes)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT direction (plus|minus)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT tzhours (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 3) + "<!ELEMENT tzminutes (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT priority (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT description (#PCDATA)>\n";
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT note (#PCDATA)>\n";
+
+	if (needHeader) {
+		xmlstr += "]>\n";
+	}
+	
+	return xmlstr;
+}
+
+public String getXML(int indent)
+{
+	String xmlstr = new String();
+	
+	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	
+	xmlstr += super.getXML(indent + 1);
+
+	xmlstr += getIndent(indent + 1) + "<duedate>\n";
+	xmlstr += getDateXML(indent + 2, getDueDate()) + "\n";
+	xmlstr += getIndent(indent + 1) + "</duedate>\n";
+	xmlstr += getIndent(indent + 1) + "<priority>" + getPriority() + "</priority>\n";
+	xmlstr += getIndent(indent + 1) + "<description>" + getDescription() + "</description>\n";
+	xmlstr += getIndent(indent + 1) + "<note>" + getNote() + "</note>\n";
+	xmlstr += getIndent(indent) + "</jSyncManager" + this.getClass().getName() + ">\n";
+	
+	return xmlstr;
+}
+
+protected String getDateXML(int indent, Calendar newdate)
+{
+	String tmpstr = new String();
+	
+	tmpstr += getIndent(indent) + "<Date dst=";
+	tmpstr += (newdate.getTimeZone().useDaylightTime() ? "true" : "false");
+	tmpstr += ">\n";
+	tmpstr += getIndent(indent + 1) + "<month>" + newdate.get(Calendar.MONTH) + "</month>\n";
+	tmpstr += getIndent(indent + 1) + "<dayofmonth>" + newdate.get(Calendar.DAY_OF_MONTH) + "</dayofmonth>\n";
+	tmpstr += getIndent(indent + 1) + "<year>" + newdate.get(Calendar.YEAR) + "</year>\n";
+	tmpstr += getIndent(indent + 1) + "<hour>" + newdate.get(Calendar.HOUR) + "</hour>\n";
+	tmpstr += getIndent(indent + 1) + "<minute>" + newdate.get(Calendar.MINUTE) + "</minute>\n";
+	tmpstr += getIndent(indent + 1) + "<second>" + newdate.get(Calendar.SECOND) + "</second>\n";
+	tmpstr += getIndent(indent + 1) + "<timezone>\n";
+
+	// parse timezone
+	String tmptz = newdate.getTimeZone().getID();
+
+	tmpstr += getIndent(indent + 2) + "<direction>" + tmptz.substring(3,4) + "</direction>\n";
+	tmpstr += getIndent(indent + 2) + "<tzhours>" + tmptz.substring(4,6) + "</tzhours>\n";
+	tmpstr += getIndent(indent + 2) + "<tzminutes>" + tmptz.substring(7) + "</tzminutes>\n";
+	tmpstr += getIndent(indent + 1) + "</timezone>\n";
+	tmpstr += getIndent(indent) + "</Date>\n";
+
+	return tmpstr;
+}
+
 }

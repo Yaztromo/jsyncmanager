@@ -20,21 +20,22 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoRecord.java,v 1.5 2002/11/19 17:55:41 yaztromo Exp $
+// $Id: MemoRecord.java,v 1.1.1.1 2002/11/27 17:28:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
+import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Tools.StringManipulator;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:41 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:17 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
-public class MemoRecord extends DLPRecord {
+public class MemoRecord extends DLPRecord implements DLP_XMLDTD_Interface {
 	private String memoText;
 public MemoRecord() {
 	memoText = "";
@@ -82,5 +83,49 @@ public void setMemoText(String s) {
  */
 public String toString() {
 	return getMemoText();
+}
+
+/** Get DTD String to embed in the XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return DTD code String
+ */
+public String getDTD(int indent, boolean needHeader) {
+	String xmlstr = new String();
+	
+	//Set up the DTD code embedded in the XML output
+	if (needHeader) {
+		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+	}
+	
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName() + " (memotext)>\n";
+
+	xmlstr += super.getDTD(indent + 1, false);
+
+	xmlstr += getIndent(indent + 1) + "<!ELEMENT memotext (#PCDATA)>\n";
+	
+	if (needHeader) {
+		xmlstr += "]>\n";
+	}
+	
+	return xmlstr;
+}
+
+/** Get XML String to create XML file from fields in class
+ * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
+ * getXML(), then no, if called from another class, yes
+ * @return XML code String
+ */
+public String getXML(int indent) {
+	String xmlstr = new String();
+	
+	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	
+	xmlstr += super.getXML(indent + 1);
+
+	xmlstr += getIndent(indent + 1) + "<memotext>" + getMemoText() + "</memotext>\n";
+	xmlstr += getIndent(indent) + "</jSyncManager" + this.getClass().getName() + ">\n";
+	
+	return xmlstr;
 }
 }
