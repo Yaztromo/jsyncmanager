@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SerialInterface.java,v 1.2 2003/11/20 17:50:58 yaztromo Exp $
+// $Id: SerialInterface.java,v 1.3 2004/05/13 02:31:57 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial;
@@ -37,8 +37,8 @@ import java.io.*;
   * is presented as a set of standard Java InputStream/OutputStreams,
   * making it easily interchangable with entities such as java.net.Socket.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 17:50:58 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/13 02:31:57 $.
+  * @version $Revision: 1.3 $
   */
 public class SerialInterface {
    // The following statements define useful static values.

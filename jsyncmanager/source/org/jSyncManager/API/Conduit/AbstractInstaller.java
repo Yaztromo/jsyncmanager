@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractInstaller.java,v 3.0001 2003/10/29 19:39:13 yaztromo Exp $
+// $Id: AbstractInstaller.java,v 3.2 2004/07/07 05:05:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -33,7 +33,7 @@ import org.jSyncManager.API.Protocol.NotConnectedException;
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.0001 $
+  * @version $Revision: 3.2 $
   */
 
 // ==========================================================================

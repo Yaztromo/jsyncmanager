@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 3.4 2003/12/31 03:19:23 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 3.5 2004/01/04 18:16:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Transport.*;
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/31 03:19:23 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/01/04 18:16:14 $.
+  * @version $Revision: 3.5 $
   */
 
 public final class ConnectionPanel extends AbstractSettingsPanel {

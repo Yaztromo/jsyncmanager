@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 3.2 2003/12/21 16:46:51 dingodave Exp $
+// $Id: JSXMLDocument.java,v 3.3 2004/07/14 03:49:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -40,8 +40,8 @@ import org.jdom.*;
  * Please update your code to use this new package instead.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/21 16:46:51 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 03:49:49 $.
+ * @version $Revision: 3.3 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {

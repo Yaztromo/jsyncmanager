@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractCDKJBridge.java,v 1.4 2004/05/06 03:47:04 yaztromo Exp $
+// $Id: AbstractCDKJBridge.java,v 1.5 2004/05/09 20:01:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -45,8 +45,8 @@ import java.awt.event.*;
   * specification, and those conduits written to Palm's CDK-Java 
   * specification.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 03:47:04 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/09 20:01:15 $.
+  * @version $Revision: 1.5 $
   */
 
 public abstract class AbstractCDKJBridge extends AbstractConduit implements ActionListener {

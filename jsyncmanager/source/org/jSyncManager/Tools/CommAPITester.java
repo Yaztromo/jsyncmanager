@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITester.java,v 1.1 2003/10/29 18:11:10 yaztromo Exp $
+// $Id: CommAPITester.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,8 +38,8 @@ import javax.comm.*;
   * This class can be run to ensure that the Java Comm API is correctly installed on a users system.
   * This information may prove valuable when a user asks for Comm API related tech support.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:10 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
 public final class CommAPITester {

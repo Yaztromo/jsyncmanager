@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDate.java,v 3.3 2004/05/06 02:38:39 yaztromo Exp $
+// $Id: JSXMLDate.java,v 3.4 2004/07/14 03:49:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import org.jdom.*;
  * @deprecated This class has been moved to the org.jSyncManager.API.Conduit.Tools package.
  * Please update your code to use this new package instead.
  * @author David BARTMESS &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 02:38:39 $.
- * @version $Revision: 3.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 03:49:49 $.
+ * @version $Revision: 3.4 $
  */
 
 public class JSXMLDate extends org.jSyncManager.API.Protocol.Util.JSXMLElement {

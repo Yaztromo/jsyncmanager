@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.3 2004/04/06 02:21:34 dingodave Exp $
+// $Id: AddressRecord.java,v 3.4 2004/04/06 02:43:49 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2004/04/06 02:21:34 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2004/04/06 02:43:49 $.
+  * @version $Revision: 3.4 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */

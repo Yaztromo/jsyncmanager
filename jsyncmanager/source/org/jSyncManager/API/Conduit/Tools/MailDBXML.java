@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailDBXML.java,v 3.4 2004/05/13 05:18:58 yaztromo Exp $
+// $Id: MailDBXML.java,v 1.1 2004/07/14 03:49:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools;
@@ -57,8 +57,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Conduit.Tools.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/13 05:18:58 $.
- * @version $Revision: 3.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 03:49:49 $.
+ * @version $Revision: 1.1 $
  */
 public class MailDBXML extends DLPRecordXML {
     public static String XMLNAME = "jSyncManagerMailDB";

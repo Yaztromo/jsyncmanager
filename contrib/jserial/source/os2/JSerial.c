@@ -1,6 +1,6 @@
 /* -------------------------------------------------------------------------- */
 /* The jSyncManager Project -- Source File.                                   */
-/* Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>         */
+/* Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>         */
 /* -------------------------------------------------------------------------- */
 /* OSI Certified Open Source Software                                         */
 /* -------------------------------------------------------------------------- */
@@ -20,14 +20,14 @@
 /* Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA    */
 /*                                                                            */
 /* -------------------------------------------------------------------------- */
-/* $Id$                                                                       */
+/* $Id: JSerial.c,v 1.1 2003/10/31 05:03:53 yaztromo Exp $                                                                       */
 /* -------------------------------------------------------------------------- */
 
 
 /* The jSerial SerialPeer native implementation for OS/2.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author$ on $Date$.
- * @version $Revision$
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:03:53 $.
+ * @version $Revision: 1.1 $
  */
 
 #define INCL_DOSFILEMGR

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TCPSocketTransport.java,v 1.2 2003/11/20 22:59:56 yaztromo Exp $
+// $Id: TCPSocketTransport.java,v 1.3 2003/11/21 05:02:07 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -37,8 +37,8 @@ import java.awt.GridLayout;
 /** TCP Socket-based Transport.
   * This class provides the transport code for TCP Socket access.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 22:59:56 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/21 05:02:07 $.
+  * @version $Revision: 1.3 $
   */
 public final class TCPSocketTransport extends USBTransportInterface {
    private transient Socket socket = null;

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSerialTransport.java,v 1.4 2003/11/20 17:50:58 yaztromo Exp $
+// $Id: JSerialTransport.java,v 1.5 2003/11/20 19:57:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -39,8 +39,8 @@ import java.awt.*;
   * interface based on the J-HotSync Protocol stack's SLPTransportInterface Interface, providing hardware serial
   * port access through the Java Serial Handler, written by Brad BARCLAY. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 17:50:58 $.
-  * @version $Revision: 1.4 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 19:57:08 $.
+  * @version $Revision: 1.5 $
   */
   
 public class JSerialTransport extends SerialTransportInterface implements ActionListener {

@@ -1,5 +1,5 @@
 <!-- The jSyncManager Project -- JavaHelp File.
-     Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+     Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 -->
 
 <?xml version="1.0" encoding='ISO-8859-1' ?>

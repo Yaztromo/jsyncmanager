@@ -1,8 +1,8 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
-// $Id: jsync_usb_native.c,v 1.3 2003/11/12 06:18:46 yaztromo Exp $
+// $Id: jsync_usb_native.c,v 1.4 2003/11/12 21:34:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 #define INCL_DOSERRORS
