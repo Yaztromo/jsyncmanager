@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: AddressRecord.java,v 3.2 2003/11/20 19:10:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 19:10:39 $.
+  * @version $Revision: 3.2 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -614,6 +614,7 @@ protected void parseFields() {
       i++;
       surname=StringManipulator.strip(new String(temp));
    }
+   else surname = null;
       
    if (checkFlags(GIVENNAME_FLAG)) {
       // Parse out the surname
@@ -625,6 +626,7 @@ protected void parseFields() {
       i++;
       givenName=StringManipulator.strip(new String(temp));
    }
+   else givenName = null;
 
    if (checkFlags(COMPANY_FLAG)) {
       // Parse out the surname
@@ -636,7 +638,7 @@ protected void parseFields() {
       i++;
       company=StringManipulator.strip(new String(temp));
    }
-      
+   else company = null;
 
    if (checkFlags(PHONE1_FLAG)) {
       // Parse out the surname
@@ -648,6 +650,7 @@ protected void parseFields() {
       i++;
       phones[0]=StringManipulator.strip(new String(temp));
    }
+   else phones[0] = null;
 
    if (checkFlags(PHONE2_FLAG)) {
       // Parse out the surname
@@ -659,6 +662,7 @@ protected void parseFields() {
       i++;
       phones[1]=StringManipulator.strip(new String(temp));
    }
+   else phones[1] = null;
 
    if (checkFlags(PHONE3_FLAG)) {
       // Parse out the surname
@@ -670,6 +674,7 @@ protected void parseFields() {
       i++;
       phones[2]=StringManipulator.strip(new String(temp));
    }
+   else phones[2] = null;
 
    if (checkFlags(PHONE4_FLAG)) {
       // Parse out the surname
@@ -681,6 +686,7 @@ protected void parseFields() {
       i++;
       phones[3]=StringManipulator.strip(new String(temp));
    }
+   else phones[3] = null;
 
    if (checkFlags(PHONE5_FLAG)) {
       // Parse out the surname
@@ -692,6 +698,7 @@ protected void parseFields() {
       i++;
       phones[4]=StringManipulator.strip(new String(temp));
    }
+   else phones[4] = null;
    
 
    if (checkFlags(ADDRESS_FLAG)) {
@@ -704,6 +711,7 @@ protected void parseFields() {
       i++;
       address=StringManipulator.strip(new String(temp));
    }
+   else address = null;
    
    if (checkFlags(CITY_FLAG)) {
       // Parse out the surname
@@ -715,6 +723,7 @@ protected void parseFields() {
       i++;
       city=StringManipulator.strip(new String(temp));
    }
+   else city = null;
 
    if (checkFlags(PROVINCE_FLAG)) {
       // Parse out the surname
@@ -726,6 +735,7 @@ protected void parseFields() {
       i++;
       province=StringManipulator.strip(new String(temp));
    }
+   else province = null;
 
    if (checkFlags(POSTALCODE_FLAG)) {
       // Parse out the surname
@@ -737,6 +747,7 @@ protected void parseFields() {
       i++;
       postalCode=StringManipulator.strip(new String(temp));
    }
+   else postalCode = null;
       
    if (checkFlags(COUNTRY_FLAG)) {
       // Parse out the surname
@@ -748,6 +759,7 @@ protected void parseFields() {
       i++;
       country=StringManipulator.strip(new String(temp));
    }
+   else country = null;
 
    if (checkFlags(TITLE_FLAG)) {
       // Parse out the surname
@@ -759,6 +771,7 @@ protected void parseFields() {
       i++;
       title=StringManipulator.strip(new String(temp));
    }
+   else title = null;
    
    if (checkFlags(CUSTOM1_FLAG)) {
       // Parse out the surname
@@ -770,6 +783,7 @@ protected void parseFields() {
       i++;
       customFields[0]=StringManipulator.strip(new String(temp));
    }
+   else customFields[0] = null;
 
    if (checkFlags(CUSTOM2_FLAG)) {
       // Parse out the surname
@@ -781,6 +795,7 @@ protected void parseFields() {
       i++;
       customFields[1]=StringManipulator.strip(new String(temp));
    }
+   else customFields[1] = null;
       
    if (checkFlags(CUSTOM3_FLAG)) {
       // Parse out the surname
@@ -792,7 +807,8 @@ protected void parseFields() {
       i++;
       customFields[2]=StringManipulator.strip(new String(temp));
    }
-      
+   else customFields[2] = null;
+
    if (checkFlags(CUSTOM4_FLAG)) {
       // Parse out the surname
       temp=new byte[256];
@@ -803,7 +819,8 @@ protected void parseFields() {
       i++;
       customFields[3]=StringManipulator.strip(new String(temp));
    }
-      
+   else customFields[3] = null;
+
    if (checkFlags(NOTE_FLAG)) {
       // Parse out the surname
       temp=new byte[4096];
@@ -814,6 +831,7 @@ protected void parseFields() {
       i++;
       note=StringManipulator.strip(new String(temp));
    }
+   else note = null;
 } // end-method
 
 // --------------------------------------------------------------------------
