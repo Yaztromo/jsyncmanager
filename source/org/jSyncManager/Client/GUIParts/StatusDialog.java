@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: gpl_java_source_header.txt,v 1.1 2003/04/23 03:35:23 yaztromo Exp $
+// $Id: StatusDialog.java,v 1.5 2003/05/01 18:58:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 /*
@@ -45,6 +45,12 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
 
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
 	private java.util.ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
+   private javax.swing.JPanel MainPanel;
+   private javax.swing.JTextField txtTitle;
+   private javax.swing.JTextField txtStatus;
+   private ImageSetPanel imagePanel;
+   private javax.swing.JPanel ButtonPanel;
+   private javax.swing.JButton btnCancel;
     
     /** Creates new form StatusDialog 
      *  @param parent JFrame parent of dialog
@@ -73,7 +79,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle(java.util.ResourceBundle.getBundle("org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources").getString("frame.title"));
         setCursor(new java.awt.Cursor(java.awt.Cursor.WAIT_CURSOR));
-        setLocationRelativeTo(this);
+        //setLocationRelativeTo(this);
         setName("StatusDialog");
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -146,10 +152,6 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
         MainPanel.add(ButtonPanel, gridBagConstraints);
 
         getContentPane().add(MainPanel, java.awt.BorderLayout.CENTER);
-
-        java.awt.Rectangle rect=getBounds();
-        java.awt.Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
-        setBounds((dimension.width - rect.width) / 2, (dimension.height - rect.height) / 2, rect.width, rect.height);
 
         pack();
     }
@@ -268,12 +270,15 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
     public void setImagePanel(org.jSyncManager.Client.GUIParts.ImageSetPanel imagePanel) {
         this.imagePanel = imagePanel;
     }
+
+   public void setVisible(boolean b) {
+      if (b) {
+         java.awt.Rectangle rect=getBounds();
+         java.awt.Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+         setBounds((dimension.width - rect.width) / 2, (dimension.height - rect.height) / 2, rect.width, rect.height);
+      } /* endif */
+      super.setVisible(b);
+   } // end-method
     
-    private javax.swing.JPanel MainPanel;
-    private javax.swing.JTextField txtTitle;
-    private javax.swing.JTextField txtStatus;
-    private ImageSetPanel imagePanel;
-    private javax.swing.JPanel ButtonPanel;
-    private javax.swing.JButton btnCancel;
-    
-}
+} // end-class
+
