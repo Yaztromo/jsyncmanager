@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 1.5 2003/02/13 07:22:58 yaztromo Exp $
+// $Id: UnsignedByte.java,v 1.6 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -29,16 +29,14 @@ package org.jSyncManager.API.Tools;
 
 /** A simple class for manipulating standard Java signed bytes as if 
   * they were Unsigned bytes.
-  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:22:58 $.
-  * @version $Revision: 1.5 $
-  */
-
-public class UnsignedByte {
-
-/** This class is populated with static methods, and thus 
+  * This class is populated with static methods, and thus 
   * cannot be instantiated.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.6 $
   */
+
+public final class UnsignedByte {
 
 // ==========================================================================
 
