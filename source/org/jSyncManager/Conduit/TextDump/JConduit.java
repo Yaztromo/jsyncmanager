@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JConduit.java,v 1.1 2002/12/12 18:37:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -35,14 +35,15 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.*;
 import java.awt.*;
 import javax.swing.*;
+import javax.swing.border.*;
 
 // ==========================================================================
 
 /** This jConduit simply dumps the contents of the standard Palm application
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author$.
-  * @version $Revision$
+  * @author Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.1 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -50,6 +51,19 @@ public class JConduit extends AbstractConduit {
    protected transient JCheckBox toCSV_CB = null;  // CheckBox for comma seperated value format
    protected transient JCheckBox toXML_CB = null;  // CheckBox for XML format
    protected transient JCheckBox toHex_CB = null;  // CheckBox for hex dump format
+   protected transient JCheckBox clean_CB = null;  // CheckBox for cleanup database option.
+   protected transient JCheckBox showDeleted_CB = null;  // CheckBox show deleted records option
+   protected transient JCheckBox showArchived_CB = null;  // CheckBox show archived records option
+   protected transient JList databaseList = null;  // A JList object to hold the databases for selection
+
+   protected transient JPanel dumpTypePanel  = null;  // Used to hold the dump type checkboxes
+   protected transient JPanel listPanel      = null;  // Used to hold the database list
+   protected transient JPanel optionsPanel   = null;  // Used to hold the sync options
+
+   protected transient TitledBorder dumpPanelBorder = null;
+   protected transient TitledBorder listPanelBorder = null;
+   protected transient TitledBorder optionsPanelBorder = null;
+
    protected transient FileOutputStream hrffos = null;
    protected transient DataOutputStream hrfdos = null;
    protected transient FileOutputStream csvfos = null;
@@ -59,6 +73,7 @@ public class JConduit extends AbstractConduit {
    protected transient FileOutputStream hexfos = null;
    protected transient DataOutputStream hexdos = null;
    public static final String DUMP_DIRNAME = "TextDump";
+  	protected static String[] databases={"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"};
 
 // ==========================================================================
 
@@ -77,10 +92,11 @@ public JConduit() {
   */
 
 public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
-	String[] databases={"AddressDB", "MemoDB", "ExpenseDB", "ToDoDB", "DatebookDB", "MailDB"};
+   Object[] databases=databaseList.getSelectedValues();
 	AddressAppBlock addrAppBlock=null;
 	DLPRecord dlpRec=null;
 	byte dbHandle=0;
+   int pos;
 
    (new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+DUMP_DIRNAME)).mkdirs();
 
@@ -88,44 +104,50 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 		try {
 			dlpRec=null;
 			conduitHandler.postToLog("\n");
-			conduitHandler.setStatus("Dumping "+databases[x]);
-         openStreams(databases[x]);
+			conduitHandler.setStatus("Dumping "+(String)databases[x]);
+         openStreams((String)databases[x]);
 
-			dbHandle=conduitHandler.openDatabase(databases[x], DLPDatabase.READ_MODE);
+         if (clean_CB.isSelected()) dbHandle=conduitHandler.openDatabase((String)databases[x], (byte)(DLPDatabase.READ_MODE | DLPDatabase.WRITE_MODE));
+			else dbHandle=conduitHandler.openDatabase((String)databases[x], DLPDatabase.READ_MODE);
+
 			int count=conduitHandler.getOpenDatabaseInfo(dbHandle);
+         conduitHandler.postToLog("Database claims "+count+" records.");
 
 			DLPBlock appBlock=conduitHandler.getApplicationBlock(dbHandle);
 
 			if (x==0) addrAppBlock=new AddressAppBlock(appBlock);
 		
 			for(int i=0;i<count;i++) {
-			   conduitHandler.postToLog("Record #"+i);
             dlpRec=conduitHandler.readRecordByIndex(dbHandle, (char)i);
 
-				switch(x) {
+            pos=getDBNamePos((String)databases[x]);
+            conduitHandler.postToLog("Database is at pos "+pos);
+
+				switch(pos) {
 					case 0: AddressRecord addrRec=new AddressRecord(dlpRec);
-                       writeRecord(addrRec);
-							break;
-					case 1: MemoRecord memoRec=new MemoRecord(dlpRec);
-                       writeRecord(memoRec);
-							break;
+                       writeRecord(addrRec, dlpRec);
+							  break;
+               case 1: DateBookRecord dbRec=new DateBookRecord(dlpRec);
+                       writeRecord(dbRec, dlpRec);
+                       break;
 					case 2: ExpenseRecord expRec=new ExpenseRecord(dlpRec);
-                       writeRecord(expRec);
-							break;
-					case 3: ToDoListRecord todoRec=new ToDoListRecord(dlpRec);
-                       writeRecord(todoRec);
-							break;
-               case 4: DateBookRecord dbRec=new DateBookRecord(dlpRec);
-                       writeRecord(dbRec);
+                       writeRecord(expRec, dlpRec);
+							  break;
+               case 3: MailRecord mailRec=new MailRecord(dlpRec);
+                       writeRecord(mailRec, dlpRec);
                        break;
-               case 5: MailRecord mailRec=new MailRecord(dlpRec);
-                       writeRecord(mailRec);
-                       break;
+					case 4: MemoRecord memoRec=new MemoRecord(dlpRec);
+                       writeRecord(memoRec, dlpRec);
+							  break;
+					case 5: ToDoListRecord todoRec=new ToDoListRecord(dlpRec);
+                       writeRecord(todoRec, dlpRec);
+							  break;
 					default:break;
 				}
 			}
          closeStreams();
 
+         if (clean_CB.isSelected()) conduitHandler.cleanupDatabase(dbHandle);
 			conduitHandler.closeDatabase(dbHandle);
 		} catch (ConduitHandlerException e) {
 			conduitHandler.postToLog("\n1> Caught exception: "+e.toString());
@@ -140,7 +162,7 @@ public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws No
 				// Ignore
 			}
 			continue;
-		} catch (Exception e) {
+		} catch (Throwable e) {
 			conduitHandler.postToLog("\n2>Caught exception: "+e.toString());
 			if (dlpRec!=null) {
 				conduitHandler.postToLog("Failed on record: \n"+dlpRec.toString()+"\n");
@@ -191,8 +213,29 @@ protected JPanel constructConfigPanel() {
    toCSV_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tocsv"));
    toXML_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.toxml"));
    toHex_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tohex"));
+   clean_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.cleanupdb"));
+   showDeleted_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumpdeleted"));
+   showArchived_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.dumparchived"));
+
+   dumpTypePanel  = new JPanel();
+   listPanel      = new JPanel();
+   optionsPanel   = new JPanel();
    
-   ret.setLayout(new GridLayout(0, 1));
+   dumpPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.dumpPanelBorder"));
+   listPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.listPanelBorder"));
+   optionsPanelBorder=BorderFactory.createTitledBorder(getConduitResourceBundle().getString("textdump.optionsPanelBorder"));
+
+   dumpTypePanel.setBorder(dumpPanelBorder);
+   listPanel.setBorder(listPanelBorder);
+   optionsPanel.setBorder(optionsPanelBorder);
+
+   databaseList = new JList(databases);
+
+   dumpTypePanel.setLayout(new GridLayout(0, 1));
+   optionsPanel.setLayout(new GridLayout(0, 1));
+   listPanel.setLayout(new BorderLayout());
+   ret.setLayout(new BorderLayout());
+
    dirField.setEditable(false);
 
    // Not implemented yet -- disable these two options.
@@ -200,20 +243,32 @@ protected JPanel constructConfigPanel() {
    toXML_CB.setEnabled(false);
 
    // Setup the panel
-   ret.add(toHRF_CB);
-   ret.add(toCSV_CB);
-   ret.add(toXML_CB);
-   ret.add(toHex_CB);
-   ret.add(dirLabel);
-   ret.add(dirField);
+   dumpTypePanel.add(toHRF_CB);
+   dumpTypePanel.add(toCSV_CB);
+   dumpTypePanel.add(toXML_CB);
+   dumpTypePanel.add(toHex_CB);
+   optionsPanel.add(clean_CB);
+   optionsPanel.add(showDeleted_CB);
+   optionsPanel.add(showArchived_CB);
+   optionsPanel.add(dirLabel);
+   optionsPanel.add(dirField);
+   listPanel.add(databaseList, BorderLayout.CENTER);
+
+   ret.add(dumpTypePanel, BorderLayout.CENTER);
+   ret.add(listPanel, BorderLayout.EAST);
+   ret.add(optionsPanel, BorderLayout.SOUTH);
 
    return ret;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-protected void writeRecord(DLPRecord record) {
+protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
    String seperator = "-----------------------------------------------------------------------------\n";
+
+   // Don't write the record if it has been deleted or is flagged as archived.
+   if ((rawRecord.checkAttribute(DLPRecord.DELETED) && !showDeleted_CB.isSelected())
+      ||(rawRecord.checkAttribute(DLPRecord.ARCHIVED) && !showArchived_CB.isSelected())) return;
 
    try {
       if (toHRF_CB.isSelected()) {
@@ -241,7 +296,7 @@ protected void writeRecord(DLPRecord record) {
    try {
       if (toHex_CB.isSelected()) {
          hexdos.writeBytes(seperator);
-         hexdos.writeBytes(UnsignedByte.toString(record.getData(), record.getData().length));
+         hexdos.writeBytes(rawRecord.toString());
       } /* endif */
    } /* endtry */
    catch (Throwable e) {
@@ -310,6 +365,18 @@ protected void closeStreams() throws IOException {
       hexdos=null;
       hexfos=null;
    } /* endif */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** This method returns the integer position for the specified database in the database array.
+  * @param dbName the name of the database.
+  * @return the databases position in the databases array.
+  */
+
+private int getDBNamePos(String dbName) {
+   for (int i=0;i<databases.length;i++) if (databases[i].equals(dbName)) return i;
+   return -1;
 } // end-method
 
 // ==========================================================================

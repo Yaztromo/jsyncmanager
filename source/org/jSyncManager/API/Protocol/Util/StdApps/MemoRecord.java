@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoRecord.java,v 1.3 2002/12/15 19:15:42 dingodave Exp $
+// $Id: MemoRecord.java,v 1.4 2002/12/16 01:56:40 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -29,61 +29,93 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 import org.jSyncManager.API.Tools.StringManipulator;
 
+import java.util.*;
+
+// ==========================================================================
+
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:15:42 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/16 01:56:40 $.
+  * @version $Revision: 1.4 $
   */
 
 public class MemoRecord extends DLPRecord implements DLP_XMLDTD_Interface {
-	private String memoText;
+   protected String memoText;
+   protected static ResourceBundle rb=ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
+
+// ==========================================================================
+
 public MemoRecord() {
-	memoText = "";
-}
+   memoText = "";
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
- */
+  * 
+  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
+  */
 
 public MemoRecord(DLPRecord record) {
-	this.recordID=record.getRecordID();
-	this.index=record.getIndex();
-	this.recordSize=record.getRecordSize();
-	this.attributes=record.getAttributes();
-	this.category=record.getCategory();
-	this.data=record.getData();
-	parseFields();
-}
+   this.recordID=record.getRecordID();
+   this.index=record.getIndex();
+   this.recordSize=record.getRecordSize();
+   this.attributes=record.getAttributes();
+   this.category=record.getCategory();
+   this.data=record.getData();
+   parseFields();
+} // end-constructor
+
+// ==========================================================================
+
 private void generateData() {
-	data = new byte[memoText.length() + 1];
-	byte abyte0[] = memoText.getBytes();
-	for(int i = 0; i < abyte0.length; i++) data[i] = abyte0[i];
-	data[data.length] = 0;
-}
+   data = new byte[memoText.length() + 1];
+   byte abyte0[] = memoText.getBytes();
+   for(int i = 0; i < abyte0.length; i++) data[i] = abyte0[i];
+   data[data.length] = 0;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return byte[]
  */
 public byte[] getData() {
-	generateData();
-	return data;
-}
+   generateData();
+   return data;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getMemoText() {
-	return memoText;
-}
+   return memoText;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void parseFields() {
-	memoText = StringManipulator.strip(new String(data));
-}
+   memoText = StringManipulator.strip(new String(data));
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setMemoText(String s) {
-	memoText = s;
-}
+   memoText = s;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return java.lang.String
  */
 public String toString() {
-	return getMemoText();
-}
+   if (checkAttribute(DLPRecord.DELETED)) return rb.getString("Deleted")+"\n";
+   else return getMemoText()+(getMemoText().endsWith("\n")?"":"\n");
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Get DTD String to embed in the XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
@@ -91,36 +123,40 @@ public String toString() {
  * @return DTD code String
  */
 public String getDTD(int indent, boolean needHeader) {
-	String xmlstr = new String();
-	
-	//Set up the DTD code embedded in the XML output
-	if (needHeader) {
-		xmlstr = "<!DOCTYPE jSyncManagerMemoRecord [\n";
-	}
-	
-	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerMemoRecord (memotext)>\n";
+   String xmlstr = new String();
+   
+   //Set up the DTD code embedded in the XML output
+   if (needHeader) {
+      xmlstr = "<!DOCTYPE jSyncManagerMemoRecord [\n";
+   }
+   
+   xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerMemoRecord (memotext)>\n";
 
-	xmlstr += super.getDTD(indent + 1, false);
+   xmlstr += super.getDTD(indent + 1, false);
 
-	xmlstr += getIndent(indent + 1) + "<!ELEMENT memotext (#PCDATA)>\n";
-	
-	if (needHeader) {
-		xmlstr += "]>\n";
-	}
-	
-	return xmlstr;
-}
+   xmlstr += getIndent(indent + 1) + "<!ELEMENT memotext (#PCDATA)>\n";
+   
+   if (needHeader) {
+      xmlstr += "]>\n";
+   }
+   
+   return xmlstr;
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
  * @return XML code String
  */
 public String getXML() {
-	String xmlstr = new String();
-	
-	xmlstr += getXML(true);
-	
-	return xmlstr;
-}
+   String xmlstr = new String();
+   
+   xmlstr += getXML(true);
+   
+   return xmlstr;
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
@@ -128,21 +164,21 @@ public String getXML() {
  * @return XML code String
  */
 public String getXML(boolean headerNeeded) {
-	String xmlstr = new String();
-	
-    if (headerNeeded)
-    {
-        xmlstr += getDTD(0, true);
-        xmlstr += "<jSyncManagerMemoDB>\n";
-    }
-	xmlstr += getXML(1);
-    if (headerNeeded)
-    {
-        xmlstr += "</jSyncManagerMemoDB>\n";
-    }
-	
-	return xmlstr;
-}
+   String xmlstr = new String();
+   
+   if (headerNeeded) {
+      xmlstr += getDTD(0, true);
+      xmlstr += "<jSyncManagerMemoDB>\n";
+   }
+   xmlstr += getXML(1);
+   if (headerNeeded) {
+      xmlstr += "</jSyncManagerMemoDB>\n";
+   }
+   
+   return xmlstr;
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
@@ -150,15 +186,18 @@ public String getXML(boolean headerNeeded) {
  * @return XML code String
  */
 public String getXML(int indent) {
-	String xmlstr = new String();
-	
-	xmlstr += getIndent(indent) + "<jSyncManagerMemoRecord>\n";
-	
-	xmlstr += super.getXML(indent + 1);
+   String xmlstr = new String();
+   
+   xmlstr += getIndent(indent) + "<jSyncManagerMemoRecord>\n";
+   
+   xmlstr += super.getXML(indent + 1);
 
-	xmlstr += getIndent(indent + 1) + "<memotext>" + getMemoText() + "</memotext>\n";
-	xmlstr += getIndent(indent) + "</jSyncManagerMemoRecord>\n";
-	
-	return xmlstr;
-}
-}
+   xmlstr += getIndent(indent + 1) + "<memotext>" + getMemoText() + "</memotext>\n";
+   xmlstr += getIndent(indent) + "</jSyncManagerMemoRecord>\n";
+   
+   return xmlstr;
+} // end-method
+
+// ==========================================================================
+
+} // end-class

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.8 2002/11/19 17:55:37 yaztromo Exp $
+// $Id: AddConduitDialog.java,v 1.1.1.1 2002/11/27 17:28:25 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -30,11 +30,12 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
 import java.util.ResourceBundle;
+import java.io.*;
 
 /** This class is a simple dialog used for accepting user input for user-installed Conduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:37 $.
-  * @version $Revision: 1.8 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:25 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public class AddConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -247,9 +248,20 @@ private void okButton_ActionPerformed(ActionEvent actionevent) {
 	try {
 		Class class1 = Class.forName("org.jSyncManager.Conduit." +s+".JConduit");
 		conduit = (AbstractConduit)class1.newInstance();
-	} catch(Exception exception) {
-		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "Unable to load class " + s + "\n due to exception: " + exception.toString());
-		return;
+	} catch(Throwable t) {
+      StringWriter sw=new StringWriter();
+      PrintWriter pw=new PrintWriter(sw, true);
+      t.printStackTrace(pw);
+      pw.flush();pw.close();
+      sw.flush();
+		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "Unable to load class " + s + "\n due to exception: " + t.toString()+"\n"+sw.toString());
+      try {
+         sw.close();
+      } /* endtry */
+      catch (Throwable t1) {
+         // Blah
+      } /* endcatch */
+      return;
 	}
 	
 	if(!(conduit instanceof AbstractConduit)) {

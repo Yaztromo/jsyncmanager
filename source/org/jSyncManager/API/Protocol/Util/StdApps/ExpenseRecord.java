@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.3 2002/12/15 19:09:44 dingodave Exp $
+// $Id: ExpenseRecord.java,v 1.4 2002/12/16 01:56:40 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:09:44 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/16 01:56:40 $.
+  * @version $Revision: 1.4 $
   */
 
 public class ExpenseRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -339,6 +339,8 @@ public void setPaymentType(byte byte0) {
  */
 
 public String toString() {
+   if (checkAttribute(DLPRecord.DELETED)) return resJSyncManResources.getString("Deleted")+"\n";
+
 	StringBuffer buf=new StringBuffer();
 	if (getExpenseDate()!=null) buf.append("Expense Date:   "+getExpenseDate().getTime().toString()+"\n");//$NON-NLS-2$//$NON-NLS-1$
 	if (getExpenseType()>=0) buf.append("Expense Type:   "+getExpenseTypeAsString()+"\n");//$NON-NLS-2$//$NON-NLS-1$

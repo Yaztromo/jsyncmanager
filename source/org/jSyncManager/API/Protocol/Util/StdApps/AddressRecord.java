@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.3 2002/12/15 19:07:17 dingodave Exp $
+// $Id: AddressRecord.java,v 1.4 2002/12/16 01:56:40 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:07:17 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/16 01:56:40 $.
+  * @version $Revision: 1.4 $
   */
 
 public class AddressRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -831,6 +831,8 @@ public void setTitle(String newValue) {
  * @return java.lang.String
  */
 public String toString() {
+   if (checkAttribute(DLPRecord.DELETED)) return resJSyncManResources.getString("Deleted")+"\n";
+
 	StringBuffer buf=new StringBuffer();
 
 	if(getTitle()!=null) buf.append("Title:                   "+getTitle()+"\n");//$NON-NLS-2$//$NON-NLS-1$

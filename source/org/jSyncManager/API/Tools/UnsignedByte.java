@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 1.1.1.1 2002/11/27 17:28:22 yaztromo Exp $
+// $Id: UnsignedByte.java,v 1.2 2002/12/10 06:22:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -30,8 +30,8 @@ package org.jSyncManager.API.Tools;
 /** A simple class for manipulating standard Java signed bytes as if 
   * they were Unsigned bytes.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:22 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/10 06:22:04 $.
+  * @version $Revision: 1.2 $
   */
 
 public class UnsignedByte {
@@ -129,6 +129,7 @@ public static int unsignedBytes2Int(byte b1, byte b2, byte b3, byte b4) {
   * their ASCII representation if an alpha-numeric or punctuation character, or a period ('.')
   * if a non-printable character.
   * @param b an array of bytes.
+  * @param length the number of bytes to dump.
   * @return a String containing the array of bytes as a human-readable String.
   */
 
@@ -138,7 +139,7 @@ public static String toString(byte[] b, int length) {
    String nextByte;
    StringBuffer sb=new StringBuffer();
 
-   while (i<length) {
+   while (i<length && i<b.length) {
       sb.append(toString(b[i]));
       sb.append(' ');
 
@@ -164,11 +165,11 @@ public static String toString(byte[] b, int length) {
    // 16 bytes.  Thus, we should dump the ASCII for them again here.
    int bytesInLine = b.length%16;
    int charsInLine = bytesInLine*3;    // "XX "
-   if (bytesInLine<8) charsInLine+=2;  // Add 2 if we've also printed the "| " for this line.   
+   if (bytesInLine>=8) charsInLine+=2;  // Add 2 if we've also printed the "| " for this line.   
 
    if (charsInLine!=0) {
       // First, space us out to the 50th character position
-      for (j=0;j<48-charsInLine;j++) {
+      for (j=0;j<50-charsInLine;j++) {
          sb.append(' ');
       } /* endfor */
 
@@ -185,6 +186,20 @@ public static String toString(byte[] b, int length) {
    } /* endif */
 
    return sb.toString();   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns an array of bytes as a human-readable String.
+  * This method will return a String, containing 16 hex digits per row, followed by 
+  * their ASCII representation if an alpha-numeric or punctuation character, or a period ('.')
+  * if a non-printable character.
+  * @param b an array of bytes.
+  * @return a String containing the array of bytes as a human-readable String.
+  */
+
+public static String toString(byte[] b) {
+   return UnsignedByte.toString(b, b.length);
 } // end-method
 
 // ==========================================================================
