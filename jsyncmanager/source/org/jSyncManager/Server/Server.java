@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: Server.java,v 3.2 2003/11/20 18:16:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -42,8 +42,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:16:38 $.
+  * @version $Revision: 3.2 $
   */
 
 public class Server implements SynchronizerListener {
@@ -389,7 +389,7 @@ public class Server implements SynchronizerListener {
    
       // Starts all of the server threads.
       for(int i=0;i<threads.length;i++) {
-         threads[i].setDaemon(true);
+         threads[i].setDaemon(false);
          threads[i].start();
       }
       System.err.println("Done!");
