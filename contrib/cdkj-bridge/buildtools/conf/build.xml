@@ -35,7 +35,6 @@
       <tstamp/>
       <echo message="Using ${ant.version}"/>
       <mkdir dir="${build.dir}"/>
-      <mkdir dir="${build.lib.dir}"/>
    </target>
    
    <target name="copy.resources">
