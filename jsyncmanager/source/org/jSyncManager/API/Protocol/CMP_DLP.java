@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.13 2004/08/20 08:11:47 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.14 2004/08/22 23:32:34 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 08:11:47 $.
-  * @version $Revision: 3.13 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/22 23:32:34 $.
+  * @version $Revision: 3.14 $
   */
 
 public class CMP_DLP {
@@ -293,39 +293,54 @@ public void suspend() throws NotConnectedException {
  * USB Receive Handshake.
  */
 protected void rxHandshake() throws PADP_PacketTooBigException, NotConnectedException {
-   byte[] msg1 = {
-      (byte)0x12,(byte)0x01,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x24,(byte)0xff,(byte)0xff,
-      (byte)0xff,(byte)0xff,(byte)0x3c,(byte)0x00, (byte)0x3c,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0xc0,(byte)0xa8,
-      (byte)0xa5,(byte)0x1f,(byte)0x04,(byte)0x27, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00
-   };
-
-   byte[] msg2 = {
-      (byte)0x13,(byte)0x01,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x20,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x20,(byte)0xff,(byte)0xff,
-      (byte)0xff,(byte)0xff,(byte)0x00,(byte)0x3c, (byte)0x00,(byte)0x3c,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x01,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00,
-      (byte)0x00,(byte)0x00,(byte)0x00,(byte)0x00, (byte)0x00,(byte)0x00 
-   };
-
    GenericPacket pkt;
+   USBMagicPacket magicPkt;
 
-   // Dump 22 Bytes
-   pkt=padpHandler.readPacket();
-
-   padpHandler.transmitPacket(msg1, (byte)0, (byte)0);
+   // Read the wakeup packet.
+   pkt = padpHandler.readPacket();
+   magicPkt = new USBMagicPacket(pkt.data);
    
-   // Dump 50 Bytes
-   pkt=padpHandler.readPacket();
+   if(magicPkt.getRequestID()!=USBMagicPacket.WAKEUP_REQUEST_ID) {
+      System.err.println("[CMP DLP] - Initial USB packet wasn't a wakeup packet!");
+      System.err.println(magicPkt.toString());
+      System.err.println("\n[CMP DLP] - Actual Packet Data:\n");
+      System.err.println(UnsignedByte.toString(pkt.data));
+      System.err.println("[CMP DLP] - Continuing...");
+   } // end-if
 
-   padpHandler.transmitPacket(msg2, (byte)0, (byte)0);
-
-   // Dump 8 Bytes
+   // Send the first packet
+   magicPkt = new USBMagicPacket(USBMagicPacket.FIRST_REQUEST_ID, false, USBMagicPacket.FIRST_REQUEST_PKT);
+   padpHandler.transmitPacket(magicPkt.packet2bytes(), (byte)0, (byte)0);
+   
+   // Read the first response packet
    pkt=padpHandler.readPacket();
+   magicPkt = new USBMagicPacket(pkt.data);
+   
+   if (magicPkt.getRequestID()!=USBMagicPacket.FIRST_REQUEST_ID) {
+      System.err.println("[CMP DLP] - First response packet ID didn't match the request ID!");
+      System.err.println(magicPkt.toString());
+      System.err.println("\n[CMP DLP] - Actual Packet Data:\n");
+      System.err.println(UnsignedByte.toString(pkt.data));
+      System.err.println("[CMP DLP] - Continuing...");
+   } // end-if
+
+   // Send the second packet
+   magicPkt = new USBMagicPacket(USBMagicPacket.SECOND_REQUEST_ID, false, USBMagicPacket.SECOND_REQUEST_PKT);
+   padpHandler.transmitPacket(magicPkt.packet2bytes(), (byte)0, (byte)0);
+
+   // Read the second response packet
+   pkt=padpHandler.readPacket();
+   magicPkt = new USBMagicPacket(pkt.data);
+   
+   if (magicPkt.getRequestID()!=USBMagicPacket.SECOND_REQUEST_ID) {
+      System.err.println("[CMP DLP] - Second response packet ID didn't match the request ID!");
+      System.err.println(magicPkt.toString());
+      System.err.println("\n[CMP DLP] - Actual Packet Data:\n");
+      System.err.println(UnsignedByte.toString(pkt.data));
+      System.err.println("[CMP DLP] - Continuing...");
+   } // end-if
+   
+   // Done!
 } // end-method
 
 // --------------------------------------------------------------------------
