@@ -8,13 +8,17 @@
 	<property file="${tools.conf.dir}/autobuild.properties"/>
 	<property name="src.dir"						value="src"/>
 	<property name="dist.dir"					value="dist"/>
+	<property name="docs.dir"					value="docs"/>
+	<property name="apidocs.dir"				value="apidocs"/>
 	<property name="conf.dir"					value="property_files"/>
 	<property name="lib.dir"						value="extlib"/>
 	<property name="img.dir"						value="img"/>
 	<property name="build.dir"					value="build"/>
 	<property name="build.classes.dir"		value="${build.dir}/classes"/>
 	<property name="build.lib.dir"			value="${build.dir}/lib"/>
-	<property name="build.apidocs.dir"		value="${build.dir}/apidocs"/>
+	<property name="build.apidocs.dir"		value="${build.dir}/${apidocs.dir}"/>
+	<property name="src.jar"						value="${dist.dir}/${ant.project.name}-src.jar"/>
+	<property name="doc.jar"						value="${dist.dir}/${ant.project.name}-docs.jar"/>
 
 	<!-- ======================================================================= -->
 	
@@ -25,7 +29,7 @@
 	<property name="build.compiler.name"	value="modern"/>
 	
 	<!-- ======================================================================= -->
-
+	
 	<!-- just setting up the classpath for convenience -->
 	<path id="classpath.id">
 		<fileset dir="${lib.dir}">
@@ -35,15 +39,19 @@
 	<property name="compile.classpath" refid="classpath.id"/>
 	
 	<!-- ======================================================================= -->
-	
-	<target name="compile.init">
+	<!-- MISCELLANEOUS TARGETS -->
+	<target name="init">
 		<!-- Create the time stamp -->
 		<tstamp/>
 		<echo message="Using ${ant.version}"/>
-		<!-- Create the build directory structure used by compile -->
 		<mkdir dir="${build.dir}"/>
-		<mkdir dir="${build.classes.dir}"/>
 		<mkdir dir="${build.lib.dir}"/>
+		<available file="${build.classes.dir}" type="dir" property="has.compiled" value="true"/>
+	</target>
+	
+	<target name="compile.init" depends="init">
+		<!-- Create the build directory structure used by compile -->
+		<mkdir dir="${build.classes.dir}"/>
 		<antcall target="copy.img"/>
 		<available file="${lib.dir}/jusb.jar" type="file" property="usb.exists" value="true"/>
 		<available file="${lib.dir}/comm.jar" type="file" property="comm.exists" value="true"/>
@@ -55,8 +63,9 @@
 		</copy>
 	</target>
 	
-	<!-- ======================================================================= -->
 	
+	<!-- ======================================================================= -->
+	<!-- COMPILATION TARGETS -->
 	<!-- TODO: complete the following compile targets as and when more info is gathered -->
 	<target name="compile.all" depends="compile, compile.usb, compile.serial, compile.old-serial, javadoc"/>
 	
@@ -97,9 +106,10 @@
 		</javac>
 	</target>
 	
-	<!-- ======================================================================= -->
 	
-	<target name="javadoc" description="Generates the JavaDoc">
+	<!-- ======================================================================= -->
+	<!-- DOCUMENTATION TARGETS -->
+	<target name="javadoc" depends="init" description="Generates the JavaDoc">
 		<mkdir dir="${build.apidocs.dir}"/>
 		<javadoc	destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
 						author="true" version="true" access="public" use="true"
@@ -111,8 +121,31 @@
 		</javadoc>
 	</target>
 	
-	<!-- ======================================================================= -->
 	
+	<!-- ======================================================================= -->
+	<!-- DISTRIBUTION TARGETS -->
+	<target name="dist.init">
+		<mkdir dir="${dist.dir}"/>
+	</target>
+	
+	<target name="srcjar" depends="init, dist.init" if="has.compiled" description="">
+		<jar destfile="${src.jar}" basedir="${build.classes.dir}"/>
+	</target>
+	
+	<target name="docjar" depends="javadoc, dist.init" description="">
+		<jar destfile="${doc.jar}">
+			<fileset dir="${docs.dir}"/>
+			<fileset dir="${build.dir}">
+				<include name="**/${apidocs.dir}/**"/>
+			</fileset>
+		</jar>
+	</target>
+	
+	<target name="dist" depends="srcjar, docjar" description=""/>
+	
+	
+	<!-- ======================================================================= -->
+	<!-- AUTOBUILD TARGETS -->
 	<target name="init.dailybuild" description="Set some basic date and/or time based properties">
 		<tstamp>
 			<format property="datestamp" pattern="yyyy-MM-dd"/>
@@ -166,20 +199,26 @@ ${javadoc.msg}
 					mailhost="${build.mail.mailhost}"
 					messagefile="${target.root.dir}/autobuild.log"/>
 	</target>
-
-	<!-- ======================================================================= -->
 	
+	
+	<!-- ======================================================================= -->
+	<!-- CLEAN TARGETS -->
 	<target name="clean.dist" description="Deletes the distribution directory">
 		<delete dir="${dist.dir}"/>
 	</target>
+
 	<target name="clean.javadoc" description="Deletes the generated javadocs directory">
 		<delete dir="${build.apidocs.dir}"/>
 	</target>
+
 	<target name="clean.compile" depends="clean"/>
+
 	<target name="clean" description="Deletes the build directory">
 		<delete dir="${build.dir}"/>
 	</target>
+
 	<target name="clean.all" depends="clean.javadoc, clean.compile, clean.dist"
 				description="Deletes build, dist directories"/>
 
+	<!-- ======================================================================= -->
 </project>
