@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.5 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: JSCSVDocument.java,v 1.6 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,10 +37,9 @@ import java.util.Vector;
  * This class holds a single record of data for a CSV delimited document.
  * Each "cell" in the record will be a double-quoted String
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
+ * @version $Revision: 1.6 $
  */
-
 public class JSCSVDocument extends java.lang.Object {
     /** java.io.File document */
     private Vector document = null;
@@ -57,34 +56,48 @@ public class JSCSVDocument extends java.lang.Object {
     
 // ==========================================================================
    
-/** Scan through java.io.File document. */
+/** Create a default empty JSCSVDocument type. */
 public JSCSVDocument() {
    super();
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new JSCSVDocument with java.io.File. */
+/** Create new JSCSVDocument with java.io.File document instance.
+ * @param document External File object to be parsed into the document.
+ * @throws IOException
+ */
 public JSCSVDocument(java.io.File document) throws java.io.IOException {
    parse(document);
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new JSCSVDocument with java.io.File. */
+/** Create new JSCSVDocument from an InputStreamReader stream.
+ * @param inputfile InputStreamReader stream to parse the document contents from.
+ * @throws IOException
+ */
 public JSCSVDocument(InputStreamReader inputfile) throws  java.io.IOException {
    readDocument(inputfile);
 } // end-constructor
     
 // ==========================================================================
     
-/** Scan through java.io.File document. */
+/** Read and parse the contents from an InputStreamReader stream.
+ * @param inputfile InputStreamReader stream to parse the document contents from.
+ * @throws IOException
+ */
 public void readDocument(InputStreamReader inputfile) throws  java.io.IOException {
    parse(inputfile);
 } // end-method
     
 // --------------------------------------------------------------------------
     
+/** Set a JSCSVCell object at the row,col given.
+ * @param cell JSCSVCell type value to insert into the document.
+ * @param row Row number (index starts at 0) to insert the cell.
+ * @param col Column number (index starts at 0) to insert the cell.
+ */
 protected void setElementAt(JSCSVCell cell, int row, int col) {
    if (row >= getDocument().size()) {
       getDocument().setSize(row + 1);
@@ -109,6 +122,12 @@ protected void setElementAt(JSCSVCell cell, int row, int col) {
     
 // --------------------------------------------------------------------------
     
+/** Set a JSCSVCell object at the row,col given with the given title String.
+ * @param cell JSCSVCell type value to insert into the document.
+ * @param title String value of title row for this column.
+ * @param row Row number (index starts at 0) to insert the cell.
+ * @param col Column number (index starts at 0) to insert the cell.
+ */
 protected void setElementAt(JSCSVCell cell, String title, int row, int col) {
    setElementAt(cell, row,  col);
    if (isShowtitles()) {
@@ -129,6 +148,12 @@ protected void setElementAt(JSCSVCell cell, String title, int row, int col) {
     
 // --------------------------------------------------------------------------
     
+/** Get a JSCSVCell object at the row,col given.
+ * @param row Row number (index starts at 0) to insert the cell.
+ * @param col Column number (index starts at 0) to insert the cell.
+ * @returns cell JSCSVCell type value to insert into the document.
+ * @throws ArraIndexOutOfBoundException Thrown if the row,col given is outside the boundaries of the current document's values.
+ */
 protected JSCSVCell elementAt(int row, int col) throws ArrayIndexOutOfBoundsException {
    JSCSVCell tmpcell = null;
    if (getDocument().size() > row &&
@@ -140,7 +165,10 @@ protected JSCSVCell elementAt(int row, int col) throws ArrayIndexOutOfBoundsExce
 } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+/** Parse a CSV style document and insert elements as needed.
+ * @throws IOException
+ */
 protected void parse() throws java.io.IOException {
    String line = null;
         
@@ -151,6 +179,9 @@ protected void parse() throws java.io.IOException {
     
 // --------------------------------------------------------------------------
     
+/** Parse a CSV style document from the input BufferedReader stream and insert elements as needed.
+ * @throws IOException
+ */
 public void parse(BufferedReader input) throws java.io.IOException {
    reader = input;
    parse();
@@ -158,18 +189,30 @@ public void parse(BufferedReader input) throws java.io.IOException {
     
 // --------------------------------------------------------------------------
     
+/** Parse a CSV style document from the input InputStreamReader stream and insert elements as needed.
+ * @throws IOException
+ */
 public void parse(InputStreamReader input) throws java.io.IOException {
    parse(new BufferedReader(input));
 } // end-method
     
 // --------------------------------------------------------------------------
     
+/** Parse a CSV style document from the input java.io.File and insert elements as needed.
+ * @throws FileNotFoundException
+ * @throws IOException
+ */
 public void parse(File input) throws java.io.FileNotFoundException, java.io.IOException  {
    parse(new BufferedReader(new FileReader(input)));
 } // end-method
     
 // --------------------------------------------------------------------------
     
+/** Parse the data types from the DATATYPE_ROW row String given. This gives the types of the 
+ * various columns (assuming the columns' values are the same type) and allows 
+ * proper parsing of the cell values.
+ * @param line String value of the DATATYPE_ROW.
+ */
 protected void parseTypeRow(String line) {
    int tokenct = 0;
    if (line != null) {
@@ -187,6 +230,10 @@ protected void parseTypeRow(String line) {
     
 // --------------------------------------------------------------------------
     
+/** Parse the titles for the TITLE_ROW row of the document. This gives the titles of the 
+ * various columns for the document.
+ * @param line String value of the TITLE_ROW.
+ */
 protected void parseTitleRow(String line) {
    int tokenct = 0;
    if (line != null) {
@@ -203,6 +250,10 @@ protected void parseTitleRow(String line) {
     
 // --------------------------------------------------------------------------
     
+/** Parse the data values for the next row. This gives the values of the 
+ * various columns.
+ * @param line String value of the row values separated by commas.
+ */
 protected void parseRow(String line) {
    int tokenct = 0;
    if (getDocument().size() == 0) {
@@ -230,6 +281,11 @@ protected void parseRow(String line) {
     
 // --------------------------------------------------------------------------
     
+/** Retrieve the JSCSVCell object from the given row and column.
+ * @param row Row number of the desired cell.
+ * @param col Column number of the desired cell.
+ * @returns JSCSVCell JSCSVCell object at the given row and column.
+ */
 public JSCSVCell getCell(int row, int col) {
    JSCSVCell newcell = null;
         
@@ -252,13 +308,21 @@ public JSCSVCell getCell(int row, int col) {
     
 // --------------------------------------------------------------------------
     
+/** Retrieve the String value from the JSCSVCell at the given row and column.
+ * @param row Row number of the desired cell.
+ * @param col Column number of the desired cell.
+ * @returns String String value of the contents of the JSCSVCell object at the given row and column.
+ */
 public String getValue(int row, int col) {
    return (String)getCell(row, col).getValue();
 } // end-method
     
 // --------------------------------------------------------------------------
    
-/** Write out java.io.File document.  */
+/** Write the current document to the given OutputStreamWriter stream.
+ * @param outputfile OutputStreamWriter to output the document to.
+ * @throws java.io.IOException
+ */
 public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOException {
    BufferedWriter writer = new BufferedWriter(outputfile);
    writeDocument(writer);
@@ -266,7 +330,10 @@ public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOExcept
     
 // --------------------------------------------------------------------------
     
-/** Write out java.io.File document.  */
+/** Write the current document to the given BufferedWriter stream.
+ * @param outputfile BufferedWriter to output the document to.
+ * @throws java.io.IOException
+ */
 public void writeDocument(BufferedWriter outputfile) throws java.io.IOException {
    for (int row = 0; row < document.size(); row++) {
       writeDataRow(outputfile, row);
@@ -277,7 +344,10 @@ public void writeDocument(BufferedWriter outputfile) throws java.io.IOException 
     
 // --------------------------------------------------------------------------
     
-/** Write out java.io.File document.  */
+/** Write the document row at the given index row to the given BufferedWriter stream.
+ * @param outputfile BufferedWriter to output the document to.
+ * @throws java.io.IOException
+ */
 public void writeDataRow(BufferedWriter outputfile, int row) throws java.io.IOException {
    int indent = 0;
         
@@ -295,8 +365,7 @@ public void writeDataRow(BufferedWriter outputfile, int row) throws java.io.IOEx
 // --------------------------------------------------------------------------
     
 /** Getter for property document.
-  * @return Value of property document.
-  *
+  * @return Vector value of property document.
   */
 public Vector getDocument() {
    if (document == null) document = new Vector(1,1);
@@ -306,21 +375,28 @@ public Vector getDocument() {
 // --------------------------------------------------------------------------
     
 /** Setter for property document.
-  * @param document New value of property document.
-  *
+  * @param document New Vector value of property document contents.
   */
 public void setDocument(Vector document) {
    this.document = document;
 } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+/** Get String value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns String value.
+ */
 public String readStringCell(JSCSVCell  node) {
    return node.getValue();
 } // end-method
     
 // --------------------------------------------------------------------------
     
+/** Get String array value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns String[] value.
+ */
 public String[] readStringArrayCell(JSCSVCell  node) {
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
    String tmp[] = new String[st.countTokens()];
@@ -335,6 +411,10 @@ public String[] readStringArrayCell(JSCSVCell  node) {
     
 // --------------------------------------------------------------------------
     
+/** Get GregorianCalendar value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns GregorianCalendar value.
+ */
 public GregorianCalendar readCalendarCell(JSCSVCell  node) throws java.text.ParseException {
    DateFormat df = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.FULL);
    GregorianCalendar tmpcal = new GregorianCalendar(java.util.TimeZone.getDefault(), java.util.Locale.getDefault());
@@ -345,21 +425,30 @@ public GregorianCalendar readCalendarCell(JSCSVCell  node) throws java.text.Pars
     
 // --------------------------------------------------------------------------
    
-/** Scan through JSCSVCell  named city. */
-public boolean readBooleanCell(JSCSVCell  node) { // <city>
+/** Get boolean value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns boolean value.
+ */
+public boolean readBooleanCell(JSCSVCell  node) {
    return node.getValue().equalsIgnoreCase("true");
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
-public byte readByteCell(JSCSVCell  node) { // <city>
+/** Get byte value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns byte value.
+ */
+public byte readByteCell(JSCSVCell  node) { 
    return node.unescapeByte();
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get byte array value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns byte[] value.
+ */
 public byte[] readByteArrayCell(JSCSVCell  node) { // <city>
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
    byte tmp[] = new byte[st.countTokens()];
@@ -374,7 +463,10 @@ public byte[] readByteArrayCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get char value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns char value.
+ */
 public char readCharCell(JSCSVCell  node) { // <city>
    char tmp = 0x00;
    tmp = node.unescapeChar();
@@ -383,7 +475,10 @@ public char readCharCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get char array value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns char[] value.
+ */
 public char[] readCharArrayCell(JSCSVCell  node) { // <city>
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
    char tmp[] = new char[st.countTokens()];
@@ -398,14 +493,20 @@ public char[] readCharArrayCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get int value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns int value.
+ */
 public int readIntCell(JSCSVCell  node) { // <city>
    return node.unescapeInt();
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get int array value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns int[] value.
+ */
 public int[] readIntArrayCell(JSCSVCell  node) { // <city>
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
    int tmp[] = new int[st.countTokens()];
@@ -420,14 +521,20 @@ public int[] readIntArrayCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get long value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns long value.
+ */
 public long readLongCell(JSCSVCell  node) { // <city>
    return node.unescapeLong();
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get long array value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns long[] value.
+ */
 public long[] readLongArrayCell(JSCSVCell  node) { // <city>
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
    long tmp[] = new long[st.countTokens()];
@@ -442,14 +549,20 @@ public long[] readLongArrayCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get float value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns float value.
+ */
 public float readFloatCell(JSCSVCell  node) { // <city>
    return node.unescapeFloat();
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get float array value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns float[] value.
+ */
 public float[] readFloatArrayCell(JSCSVCell  node) { // <city>
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
    float tmp[] = new float[st.countTokens()];
@@ -464,7 +577,10 @@ public float[] readFloatArrayCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get double value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns double value.
+ */
 public double readDoubleCell(JSCSVCell  node) { // <city>
    double tmp = (double)0.0;
    return node.unescapeDouble();
@@ -472,7 +588,10 @@ public double readDoubleCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVCell  named city. */
+/** Get double array value of node JSCSVCell object.
+ * @param node JSCSVCell to get value from.
+ * @returns double[] value.
+ */
 public double[] readDoubleArrayCell(JSCSVCell  node) { // <city>
    StringTokenizer st = new StringTokenizer(node.getValue(), node.getValueseparator());
    double tmp[] = new double[st.countTokens()];
@@ -487,11 +606,9 @@ public double[] readDoubleArrayCell(JSCSVCell  node) { // <city>
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input string.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input string.
+  * @param in String value to replace escape values for.
+  * @return String value of escaped input string
   */
 public String escape(String in) {
    String out = new String();
@@ -506,11 +623,9 @@ public String escape(String in) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input byte.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input byte.
+  * @param in byte value to replace escape values for.
+  * @return String value of escaped input byte.
   */
 public String escape(byte in) {
    return "&#0x" + Integer.toString(in, 16) + ";";
@@ -518,11 +633,9 @@ public String escape(byte in) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input byte array.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input byte array.
+  * @param in byte array value to replace escape values for.
+  * @return String[] Array value of escaped input byte array
   */
 public String[] escape(byte in[]) {
    String tmp[] = new String[in.length];
@@ -534,11 +647,9 @@ public String[] escape(byte in[]) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input char.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input char.
+  * @param in char value to replace escape values for.
+  * @return String value of escaped input char array
   */
 public String escape(char in) {
    String out = new String();
@@ -576,11 +687,9 @@ public String escape(char in) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input char array.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input char array.
+  * @param in char array value to replace escape values for.
+  * @return String[] Array value of escaped input char array
   */
 public String[] escape(char in[]) {
    String tmp[] = new String[in.length];
@@ -590,11 +699,9 @@ public String[] escape(char in[]) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input integer.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input int.
+  * @param in int value to replace escape values for.
+  * @return String value of escaped input int.
   */
 public String escape(int in) {
    return "&#0x" + Integer.toString(in, 16) + ";";
@@ -602,11 +709,9 @@ public String escape(int in) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input integer array.
-  *
-  * @param in
-  * @return String[]
+/** Escapes any html characters in the input int array.
+  * @param in int array value to replace escape values for.
+  * @return String[] Array value of escaped input int array
   */
 public String[] escape(int in[]) {
    String tmp[] = new String[in.length];
@@ -616,11 +721,9 @@ public String[] escape(int in[]) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input long.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input long value.
+  * @param in long value to replace escape values for.
+  * @return String value of escaped input long value.
   */
 public String escape(long in) {
    return "&#0x" + Long.toString(in, 16) + ";";
@@ -628,11 +731,9 @@ public String escape(long in) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input long array.
-  *
-  * @param in
-  * @return String[]
+/** Escapes any html characters in the input long array.
+  * @param in long array value to replace escape values for.
+  * @return String[] Array value of escaped input long array
   */
 public String[] escape(long in[]) {
    String tmp[] = new String[in.length];
@@ -642,11 +743,9 @@ public String[] escape(long in[]) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input float.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input float value.
+  * @param in float value to replace escape values for.
+  * @return String value of escaped input float value.
   */
 public String escape(float in) {
    return "&#0x" + Float.toString(in) + ";";
@@ -654,11 +753,9 @@ public String escape(float in) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input float array.
-  *
-  * @param in
-  * @return String[]
+/** Escapes any html characters in the input float array value.
+  * @param in float array value to replace escape values for.
+  * @return String[] value of escaped input float array value.
   */
 public String[] escape(float in[]) {
    String tmp[] = new String[in.length];
@@ -668,11 +765,9 @@ public String[] escape(float in[]) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input double.
-  *
-  * @param in
-  * @return StringBuffer
+/** Escapes any html characters in the input double value.
+  * @param in double value to replace escape values for.
+  * @return String value of escaped input double value.
   */
 public String escape(double in) {
    return "&#0x" + Double.toString(in) + ";";
@@ -680,11 +775,9 @@ public String escape(double in) {
     
 // --------------------------------------------------------------------------
     
-/**
-  * Escapes any html characters in the input double array.
-  *
-  * @param in
-  * @return String[]
+/** Escapes any html characters in the input double array value.
+  * @param in double array value to replace escape values for.
+  * @return String[] Array value of escaped input double array value.
   */
 public String[] escape(double in[]) {
    String tmp[] = new String[in.length];
@@ -696,7 +789,6 @@ public String[] escape(double in[]) {
     
 /** Getter for property reader.
   * @return Value of property reader.
-  *
   */
 public java.io.BufferedReader getReader() {
    return reader;
@@ -706,7 +798,6 @@ public java.io.BufferedReader getReader() {
     
 /** Setter for property reader.
   * @param reader New value of property reader.
-  *
   */
 public void setReader(java.io.BufferedReader reader) {
    this.reader = reader;
@@ -716,7 +807,6 @@ public void setReader(java.io.BufferedReader reader) {
     
 /** Setter for property reader.
   * @param reader New value of property reader.
-  *
   */
 public void setReader(java.io.InputStreamReader reader) {
    this.reader = new BufferedReader(reader);
@@ -724,9 +814,8 @@ public void setReader(java.io.InputStreamReader reader) {
     
 // --------------------------------------------------------------------------
     
-/** Setter for property reader.
+/** Setter for property reader from java.io.File instance.
   * @param reader New value of property reader.
-  *
   */
 public void setReader(java.io.File file) throws java.io.FileNotFoundException {
    this.reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
@@ -734,9 +823,8 @@ public void setReader(java.io.File file) throws java.io.FileNotFoundException {
     
 // --------------------------------------------------------------------------
     
-/** Getter for property separator.
+/** Getter for property separator which separates the columns in each row in the document.
   * @return Value of property separator.
-  *
   */
 public java.lang.String getSeparator() {
    return separator;
@@ -744,9 +832,8 @@ public java.lang.String getSeparator() {
     
 // --------------------------------------------------------------------------
     
-/** Setter for property separator.
+/** Setter for property separator which separates the columns in each row in the document.
   * @param separator New value of property separator.
-  *
   */
 public void setSeparator(java.lang.String separator) {
    this.separator = separator;
@@ -754,9 +841,8 @@ public void setSeparator(java.lang.String separator) {
     
 // --------------------------------------------------------------------------
     
-/** Getter for property showtitles.
+/** Get boolean value showing whether the titles should be shown in the output document or not.
   * @return Value of property showtitles.
-  *
   */
 public boolean isShowtitles() {
    return showtitles;
@@ -764,9 +850,9 @@ public boolean isShowtitles() {
     
 // --------------------------------------------------------------------------
     
-/** Setter for property showtitles.
+/** Setter for property showtitles with boolean value showing whether the 
+  * titles should be shown in the output document or not.
   * @param showtitles New value of property showtitles.
-  *
   */
 public void setShowtitles(boolean showtitles) {
    this.showtitles = showtitles;
@@ -776,8 +862,7 @@ public void setShowtitles(boolean showtitles) {
 // --------------------------------------------------------------------------
     
 /** Getter for property headerrows.
-  * @return Value of property headerrows.
-  *
+  * @return Number of header rows included.
   */
 public int getHeaderrows() {
    return headerrows;
@@ -786,8 +871,7 @@ public int getHeaderrows() {
 // --------------------------------------------------------------------------
     
 /** Setter for property headerrows.
-  * @param headerrows New value of property headerrows.
-  *
+  * @param headerrows Number of header rows to include.
   */
 public void setHeaderrows() {
    this.headerrows = (isShowtitles() ? 2 : 1);
@@ -795,6 +879,9 @@ public void setHeaderrows() {
     
 // --------------------------------------------------------------------------
     
+/** Get current internal Row number taken from given record number plus the number of header rows.
+  * @return Number of the given record's row in the document.
+  */
 public int getRowNo(int recordno) {
    return recordno + getHeaderrows();
 } // end-method
