@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StringManipulator.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: StringManipulator.java,v 1.5 2003/04/22 20:49:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Tools;
   * A class to provide string manipulation routines.
   * This class only provides static methods, and thus cannot be initialized.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/22 20:49:30 $.
+  * @version $Revision: 1.5 $
   */
 
 public final class StringManipulator {
@@ -58,6 +58,21 @@ public static String strip(String s) {
 	} else {
 		return s.substring(0, s.indexOf(0));
 	} /* endif */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the length of the char array from the specified point in the specified data array.
+  * This method basically counts the number of bytes between the specified start point, and
+  * the first null encountered, or the end of the array.
+  * @param data the byte array to test.
+  * @param i the starting index to scan from.
+  * @return the number of bytes between i and the first null.
+  */
+public static int getCharArrayLength(byte data[], int i) {
+   int j;
+   for(j = i; data[j] != 0; j++);
+   return (j - i) + 1;
 } // end-method
 
 // ==========================================================================

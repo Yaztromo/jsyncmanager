@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.19 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: DLPRecord.java,v 1.20 2003/04/23 03:20:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,27 +34,65 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.19 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:20 $.
+  * @version $Revision: 1.20 $
   */
   
 public class DLPRecord implements Serializable {
+   /** A byte array to hold the input data array.                       */
    protected byte inputData[];
     
+   /** A field to store this records unique ID number.                  */
    protected int  recordID = (byte)0;
+
+   /** A field to store this records index within its database.         */
    protected char index = (byte)0;
+
+   /** A field to store the size of this record.                        */
    protected char recordSize = (byte)0;
+
+   /** A field to store this records attributes bitmap.                 */
    protected byte attributes = (byte)0;
+
+   /** A field to store this records category ID.                       */
    protected byte category = (byte)0;
+
+   /** A field to store this records data array.                        */
    protected byte data[];
+
+   /** A flag to signify that all records in the specified database should be 
+     * deleted during a record delete operation.
+     */
    public static final byte DELETE_ALL_RECORDS = -128;
+
+   /** A flag to signify that all records in the specified category of the 
+     * specified  database should be deleted during a record delete operation.
+     */
    public static final byte DELETE_ALL_IN_CATEGORY = 64;
+
+   /** A flag to denote that the database is sorted.                    */
    public static final byte SORT_DATABASE = -128;
+
+   /** A flag to denote that this record has been deleted.              */
    public static final byte DELETED = -128;
+
+   /** A flag to denote that this record is dirty.
+     * Dirty records are those that have been added, modified, or deleted
+     * since the last synchronization.  To test to see if it's been deleted,
+     * check the deleted attribute.
+     */
    public static final byte DIRTY = 64;
+
+   /** A flag to denote that this record is busy.                       */
    public static final byte BUSY = 32;
+
+   /** A flag to denote that this record is secret.                     */
    public static final byte SECRET = 16;
+
+   /** A flag to denote that this record is flagged for archival.       */
    public static final byte ARCHIVED = 8;
+
+   /** A flag to denote that this record includes data.                 */
    public static final byte DATA_INCLUDED = (byte)0x80;
 
 // ==========================================================================
@@ -80,7 +118,7 @@ public DLPRecord(DLPRecord dlp) {
 // --------------------------------------------------------------------------
 
 /** Create a new DLPRecord object from an array of bytes.
-  * 
+  * @param inputData the array of bytes from the handheld representing a record to be parsed.
   */
 public DLPRecord(byte inputData[]) throws DLPFunctionCallException {
    int i = 0;
@@ -89,7 +127,6 @@ public DLPRecord(byte inputData[]) throws DLPFunctionCallException {
       setRecordID(UnsignedByte.unsignedBytes2Int(inputData[i++], inputData[i++], inputData[i++], inputData[i++]));
       setIndex(UnsignedByte.unsignedBytes2Char(inputData[i++], inputData[i++]));
       setRecordSize(UnsignedByte.unsignedBytes2Char(inputData[i++], inputData[i++]));
-      //System.err.println(this.getClass().getName() + ": Record Index/Size: " + getIndex() + " / " + (int)getRecordSize() + "\n");
       setAttributes(inputData[i++]);
       setCategory(inputData[i++]);
       data = new byte[inputData.length - 10];
@@ -101,12 +138,15 @@ public DLPRecord(byte inputData[]) throws DLPFunctionCallException {
 
 // ==========================================================================
 
-/**
- * Insert the method's description here.
- * Creation date: (15/06/00 5:35:46 AM)
- * @return boolean
- * @param value byte
- */
+/** Checks wether or not the specified attribute is present in this record.
+  * @return <b>true</b> if the specified flag is present, <b>false</b> otherwise.
+  * @param value the attribute to be tested.
+  * @see DLPRecord#DELETED
+  * @see DLPRecord#DIRTY
+  * @see DLPRecord#BUSY
+  * @see DLPRecord#SECRET
+  * @see DLPRecord#ARCHIVED
+  */
 public boolean checkAttribute(byte value) {
    return (attributes&value)!=0;
 } // end-method
@@ -123,18 +163,27 @@ protected void generateData() {
 
 // --------------------------------------------------------------------------
 
+/** Retreives the attributes for this record.
+  * @return the attributes for this record.
+  */
 public byte getAttributes() {
    return attributes;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the category ID for this record.
+  * @return the category ID for this record.
+  */
 public byte getCategory() {
    return category;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the data for this record.
+  * @return the data for this record, as an array of bytes.
+  */
 public final byte[] getData() {
    generateData();
    return data;
@@ -142,26 +191,29 @@ public final byte[] getData() {
 
 // --------------------------------------------------------------------------
 
+/** Retreives the index for this record.
+  * @return the index for this record.
+  */
 public char getIndex() {
    return index;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public static int getLength(byte data[], int i) {
-   int j;
-   for(j = i; data[j] != 0; j++);
-   return (j - i) + 1;
-} // end-method
-
-// --------------------------------------------------------------------------
-
+/** Retreives the record ID for this record.
+  * @return the record ID for this record.
+  */
 public int getRecordID() {
    return recordID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the reported size for this record.
+  * Due to the need for byte alignment, the value reported here and the number of bytes
+  * in the data array may differ.
+  * @return the reported size for this record.
+  */
 public char getRecordSize() {
    return recordSize;
 } // end-method
@@ -177,46 +229,64 @@ protected void parseFields() {
 
 // --------------------------------------------------------------------------
 
+/** Set the attributes to the specified value.
+  * @param flags the attribute bitmap to use.
+  */
 public void setAttributes(byte flags) {
    attributes = flags;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the category ID for this record.
+  * @param categoryID the category ID for this record.
+  */
 public void setCategory(byte categoryID) {
    category = categoryID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setData(byte inputData[]) {
+/** Set the data byte array for this record.
+  * @param inputData the data byte array for this record.
+  */
+public void setData(byte inputData[]) {
     data = new byte[inputData.length];
    System.arraycopy(inputData, 0, data, 0, inputData.length);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setIndex(char c) {
-   index = c;
+/** Set the index for this record.
+  * @param i the index for this record.
+  */
+public void setIndex(char i) {
+   index = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setRecordID(int i) {
-   recordID = i;
+/** Set the unique record ID for this record.
+  * @param id the unique record ID for this record.
+  */
+public void setRecordID(int id) {
+   recordID = id;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setRecordSize(char c) {
-   recordSize = c;
+/** Set the record size for this record.
+  * @param size the record size for this record.
+  */
+public void setRecordSize(char size) {
+   recordSize = size;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Converts this record to a human-readable hexdump String.
+  * @return this record as a human-readable hexdump String.
+  */
 public String toString() {
    StringBuffer sb=new StringBuffer();
 

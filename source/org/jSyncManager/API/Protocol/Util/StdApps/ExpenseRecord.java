@@ -20,23 +20,24 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.16 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.17 2003/05/11 06:28:41 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
+import org.jSyncManager.API.Tools.StringManipulator;
+
 import java.util.Calendar;
 import java.util.GregorianCalendar;
-import org.jSyncManager.API.Tools.StringManipulator;
 
 // ==========================================================================
 
 /** Expense Record for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
-  * @version $Revision: 1.16 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 06:28:41 $.
+  * @version $Revision: 1.17 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -92,6 +93,7 @@ public class ExpenseRecord extends DLPRecord {
 	public static final byte TRAIN = 27;
 
 // ==========================================================================
+
 /** ExpenseRecord default constructor.
  */
 public ExpenseRecord() {
@@ -99,11 +101,11 @@ public ExpenseRecord() {
 	expenseType = 0;
 	paymentType = 0;
 	currencyType = 0;
-	expenseAmount = "0.00";//$NON-NLS-1$
-	expenseVendor = "null";//$NON-NLS-1$
-	expenseCity = "null";//$NON-NLS-1$
-	expenseAttendees = "null";//$NON-NLS-1$
-	expenseNote = "";//$NON-NLS-1$
+	expenseAmount = "0.00";
+	expenseVendor = "null";
+	expenseCity = "null";
+	expenseAttendees = "null";
+	expenseNote = "";
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -174,36 +176,37 @@ public byte getCurrencyType() {
  */
 public String getCurrencyTypeAsString() {
 	switch(getCurrencyType()) {
-		case 0:		return resJSyncManResources.getString("Australia"); //$NON-NLS-1$
-		case 1:		return resJSyncManResources.getString("Austria"); //$NON-NLS-1$
-		case 2:		return resJSyncManResources.getString("Belgium"); //$NON-NLS-1$
-		case 3:		return resJSyncManResources.getString("Brazil"); //$NON-NLS-1$
-		case 4:		return resJSyncManResources.getString("Canada"); //$NON-NLS-1$
-		case 5:		return resJSyncManResources.getString("Denmark"); //$NON-NLS-1$
-		case 6:		return resJSyncManResources.getString("Finland"); //$NON-NLS-1$
-		case 7:		return resJSyncManResources.getString("France"); //$NON-NLS-1$
-		case 8:		return resJSyncManResources.getString("Germany"); //$NON-NLS-1$
-		case 9:		return resJSyncManResources.getString("Hong_Kong"); //$NON-NLS-1$
-		case 10:	return resJSyncManResources.getString("Iceland"); //$NON-NLS-1$
-		case 11:	return resJSyncManResources.getString("Ireland"); //$NON-NLS-1$
-		case 12:	return resJSyncManResources.getString("Italy"); //$NON-NLS-1$
-		case 13:	return resJSyncManResources.getString("Japan"); //$NON-NLS-1$
-		case 14:	return resJSyncManResources.getString("Luxembourg"); //$NON-NLS-1$
-		case 15:	return resJSyncManResources.getString("Mexico"); //$NON-NLS-1$
-		case 16:	return resJSyncManResources.getString("Netherlands"); //$NON-NLS-1$
-		case 17:	return resJSyncManResources.getString("New_Zealand"); //$NON-NLS-1$
-		case 18:	return resJSyncManResources.getString("Norway"); //$NON-NLS-1$
-		case 19:	return resJSyncManResources.getString("Spain"); //$NON-NLS-1$
-		case 20:	return resJSyncManResources.getString("Sweden"); //$NON-NLS-1$
-		case 21:	return resJSyncManResources.getString("Switzerland"); //$NON-NLS-1$
-		case 22:	return resJSyncManResources.getString("United_Kingdom"); //$NON-NLS-1$
-		case 23:	return resJSyncManResources.getString("United_States"); //$NON-NLS-1$
-		case 24:	return resJSyncManResources.getString("None"); //$NON-NLS-1$
-		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
+		case 0:		return resJSyncManResources.getString("Australia"); 
+		case 1:		return resJSyncManResources.getString("Austria"); 
+		case 2:		return resJSyncManResources.getString("Belgium"); 
+		case 3:		return resJSyncManResources.getString("Brazil"); 
+		case 4:		return resJSyncManResources.getString("Canada"); 
+		case 5:		return resJSyncManResources.getString("Denmark"); 
+		case 6:		return resJSyncManResources.getString("Finland"); 
+		case 7:		return resJSyncManResources.getString("France"); 
+		case 8:		return resJSyncManResources.getString("Germany"); 
+		case 9:		return resJSyncManResources.getString("Hong_Kong"); 
+		case 10:	return resJSyncManResources.getString("Iceland"); 
+		case 11:	return resJSyncManResources.getString("Ireland"); 
+		case 12:	return resJSyncManResources.getString("Italy"); 
+		case 13:	return resJSyncManResources.getString("Japan"); 
+		case 14:	return resJSyncManResources.getString("Luxembourg"); 
+		case 15:	return resJSyncManResources.getString("Mexico"); 
+		case 16:	return resJSyncManResources.getString("Netherlands"); 
+		case 17:	return resJSyncManResources.getString("New_Zealand"); 
+		case 18:	return resJSyncManResources.getString("Norway"); 
+		case 19:	return resJSyncManResources.getString("Spain"); 
+		case 20:	return resJSyncManResources.getString("Sweden"); 
+		case 21:	return resJSyncManResources.getString("Switzerland"); 
+		case 22:	return resJSyncManResources.getString("United_Kingdom"); 
+		case 23:	return resJSyncManResources.getString("United_States"); 
+		case 24:	return resJSyncManResources.getString("None"); 
+		default:	return resJSyncManResources.getString("Unknown"); 
 	}
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the expense amount value.
  * @return String Expense amount value.
  */
@@ -234,6 +237,7 @@ public String getExpenseAttendees() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the city for this expense record.
  * @return String.
  */
@@ -251,6 +255,7 @@ public Calendar getExpenseDate() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the note associated with this expense record.
  * @return String.
  */
@@ -259,6 +264,7 @@ public String getExpenseNote() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the expense type of this expense record.
  * @return byte.
  */
@@ -273,39 +279,40 @@ public byte getExpenseType() {
  */
 public String getExpenseTypeAsString() {
 	switch(getExpenseType()) {
-		case 0:		return resJSyncManResources.getString("Airfare"); //$NON-NLS-1$
-		case 1:		return resJSyncManResources.getString("Breakfast"); //$NON-NLS-1$
-		case 2:		return resJSyncManResources.getString("Bus_Fare"); //$NON-NLS-1$
-		case 3:		return resJSyncManResources.getString("Business_Meal"); //$NON-NLS-1$
-		case 4:		return resJSyncManResources.getString("Car_Rental"); //$NON-NLS-1$
-		case 5:		return resJSyncManResources.getString("Dinner"); //$NON-NLS-1$
-		case 6:		return resJSyncManResources.getString("Entertainment"); //$NON-NLS-1$
-		case 7:		return resJSyncManResources.getString("Fax"); //$NON-NLS-1$
-		case 8:		return resJSyncManResources.getString("Gas"); //$NON-NLS-1$
-		case 9:		return resJSyncManResources.getString("Gifts"); //$NON-NLS-1$
-		case 10:	return resJSyncManResources.getString("Hotel"); //$NON-NLS-1$
-		case 11:	return resJSyncManResources.getString("Incidentals"); //$NON-NLS-1$
-		case 12:	return resJSyncManResources.getString("Laundry"); //$NON-NLS-1$
-		case 13:	return resJSyncManResources.getString("Limo"); //$NON-NLS-1$
-		case 14:	return resJSyncManResources.getString("Lodging"); //$NON-NLS-1$
-		case 15:	return resJSyncManResources.getString("Lunch"); //$NON-NLS-1$
-		case 16:	return resJSyncManResources.getString("Milage"); //$NON-NLS-1$
-		case 17:	return resJSyncManResources.getString("Other"); //$NON-NLS-1$
-		case 18:	return resJSyncManResources.getString("Parking"); //$NON-NLS-1$
-		case 19:	return resJSyncManResources.getString("Postage"); //$NON-NLS-1$
-		case 20:	return resJSyncManResources.getString("Snack"); //$NON-NLS-1$
-		case 21:	return resJSyncManResources.getString("Subway"); //$NON-NLS-1$
-		case 22:	return resJSyncManResources.getString("Supplies"); //$NON-NLS-1$
-		case 23:	return resJSyncManResources.getString("Taxi"); //$NON-NLS-1$
-		case 24:	return resJSyncManResources.getString("Telephone"); //$NON-NLS-1$
-		case 25:	return resJSyncManResources.getString("Tips"); //$NON-NLS-1$
-		case 26:	return resJSyncManResources.getString("Tolls"); //$NON-NLS-1$
-		case 27:	return resJSyncManResources.getString("Train"); //$NON-NLS-1$
-		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
+		case 0:		return resJSyncManResources.getString("Airfare"); 
+		case 1:		return resJSyncManResources.getString("Breakfast"); 
+		case 2:		return resJSyncManResources.getString("Bus_Fare"); 
+		case 3:		return resJSyncManResources.getString("Business_Meal"); 
+		case 4:		return resJSyncManResources.getString("Car_Rental"); 
+		case 5:		return resJSyncManResources.getString("Dinner"); 
+		case 6:		return resJSyncManResources.getString("Entertainment"); 
+		case 7:		return resJSyncManResources.getString("Fax"); 
+		case 8:		return resJSyncManResources.getString("Gas"); 
+		case 9:		return resJSyncManResources.getString("Gifts"); 
+		case 10:	return resJSyncManResources.getString("Hotel"); 
+		case 11:	return resJSyncManResources.getString("Incidentals"); 
+		case 12:	return resJSyncManResources.getString("Laundry"); 
+		case 13:	return resJSyncManResources.getString("Limo"); 
+		case 14:	return resJSyncManResources.getString("Lodging"); 
+		case 15:	return resJSyncManResources.getString("Lunch"); 
+		case 16:	return resJSyncManResources.getString("Milage"); 
+		case 17:	return resJSyncManResources.getString("Other"); 
+		case 18:	return resJSyncManResources.getString("Parking"); 
+		case 19:	return resJSyncManResources.getString("Postage"); 
+		case 20:	return resJSyncManResources.getString("Snack"); 
+		case 21:	return resJSyncManResources.getString("Subway"); 
+		case 22:	return resJSyncManResources.getString("Supplies"); 
+		case 23:	return resJSyncManResources.getString("Taxi"); 
+		case 24:	return resJSyncManResources.getString("Telephone"); 
+		case 25:	return resJSyncManResources.getString("Tips"); 
+		case 26:	return resJSyncManResources.getString("Tolls"); 
+		case 27:	return resJSyncManResources.getString("Train"); 
+		default:	return resJSyncManResources.getString("Unknown"); 
 	}
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the vendor associated with this expense record as a String value.
  * @return String.
  */
@@ -314,6 +321,7 @@ public String getExpenseVendor() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the payment type for this expense reocrd.
  * @return byte.
  */
@@ -328,15 +336,15 @@ public byte getPaymentType() {
  */
 public String getPaymentTypeAsString() {
 	switch(getPaymentType()) {
-		case 0:		return resJSyncManResources.getString("American_Express"); //$NON-NLS-1$
-		case 1:		return resJSyncManResources.getString("Cash"); //$NON-NLS-1$
-		case 2:		return resJSyncManResources.getString("Cheque"); //$NON-NLS-1$
-		case 3:		return resJSyncManResources.getString("Credit_Card"); //$NON-NLS-1$
-		case 4:		return resJSyncManResources.getString("MasterCard"); //$NON-NLS-1$
-		case 5:		return resJSyncManResources.getString("Prepaid"); //$NON-NLS-1$
-		case 6:		return resJSyncManResources.getString("Visa"); //$NON-NLS-1$
-		case 7:		return resJSyncManResources.getString("Unfiled"); //$NON-NLS-1$
-		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
+		case 0:		return resJSyncManResources.getString("American_Express"); 
+		case 1:		return resJSyncManResources.getString("Cash"); 
+		case 2:		return resJSyncManResources.getString("Cheque"); 
+		case 3:		return resJSyncManResources.getString("Credit_Card"); 
+		case 4:		return resJSyncManResources.getString("MasterCard"); 
+		case 5:		return resJSyncManResources.getString("Prepaid"); 
+		case 6:		return resJSyncManResources.getString("Visa"); 
+		case 7:		return resJSyncManResources.getString("Unfiled"); 
+		default:	return resJSyncManResources.getString("Unknown"); 
 	}	
 } // end-method
 
@@ -353,27 +361,28 @@ protected void parseFields() {
 
 	i++;
 	
-	int j = DLPRecord.getLength(data, i);
+	int j = StringManipulator.getCharArrayLength(data, i);
 	expenseAmount=StringManipulator.strip(new String(data, i, j));
 
 	i += j;
-	j = DLPRecord.getLength(data, i);
+	j = StringManipulator.getCharArrayLength(data, i);
 	expenseVendor=StringManipulator.strip(new String(data, i, j));
 
 	i += j;
-	j = DLPRecord.getLength(data, i);
+	j = StringManipulator.getCharArrayLength(data, i);
 	expenseCity=StringManipulator.strip(new String(data, i, j));
 
 	i += j;
-	j = DLPRecord.getLength(data, i);
+	j = StringManipulator.getCharArrayLength(data, i);
 	expenseAttendees=StringManipulator.strip(new String(data, i, j));
 
 	i += j;
-	j = DLPRecord.getLength(data, i);
+	j = StringManipulator.getCharArrayLength(data, i);
 	expenseNote=StringManipulator.strip(new String(data, i, j));
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the currency type for this record as a byte value.
  * @param byte0 byte value for the currency type.
  */
@@ -382,6 +391,7 @@ public void setCurrencyType(byte byte0) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the expense amount from a float value.
  * @param f float value of expense amount.
  */
@@ -399,6 +409,7 @@ public void setExpenseAmount(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the attendees value from a String.
  * @param s String value of attendees.
  */
@@ -407,6 +418,7 @@ public void setExpenseAttendees(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the city for this expense record.
  * @param s String city value.
  */
@@ -415,6 +427,7 @@ public void setExpenseCity(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the date for this expense record from a Calendar value.
  * @param calendar Calendar date value.
  */
@@ -423,6 +436,7 @@ public void setExpenseDate(Calendar calendar) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the note value for this expense record.
  * @param s String value of the note.
  */
@@ -431,6 +445,7 @@ public void setExpenseNote(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the type of this expense record from a byte value.
  * @param byte0 byte value of the expense type.
  */
@@ -439,6 +454,7 @@ public void setExpenseType(byte byte0) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the vendor for this expense record.
  * @param s String value of vendor.
  */
@@ -447,6 +463,7 @@ public void setExpenseVendor(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the payment type of this expense record from a byte value.
  * @param byte0 byte value of payment type.
  */
@@ -464,16 +481,16 @@ public String toString() {
    if (checkAttribute(DLPRecord.DELETED)) return resJSyncManResources.getString("Deleted")+"\n";
 
 	StringBuffer buf=new StringBuffer();
-	if (getExpenseDate()!=null) buf.append("Expense Date:   "+getExpenseDate().getTime().toString()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if (getExpenseType()>=0) buf.append("Expense Type:   "+getExpenseTypeAsString()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if (getPaymentType()>=0) buf.append("Payment Type:   "+getPaymentTypeAsString()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	buf.append("Currency Type:  "+getCurrencyTypeAsString()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	buf.append("Expense Amount: "+getExpenseAmount()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getExpenseCity().length()!=0) buf.append("City:           "+getExpenseCity()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getExpenseVendor().length()!=0) buf.append("Vendor:         "+getExpenseVendor()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getExpenseAttendees().length()!=0) buf.append("Attendees:      "+getExpenseAttendees()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getExpenseNote().length()!=0) buf.append("Note:           "+getExpenseNote()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	buf.append("\n\n");//$NON-NLS-1$
+	if (getExpenseDate()!=null) buf.append("Expense Date:   "+getExpenseDate().getTime().toString()+"\n");
+	if (getExpenseType()>=0) buf.append("Expense Type:   "+getExpenseTypeAsString()+"\n");
+	if (getPaymentType()>=0) buf.append("Payment Type:   "+getPaymentTypeAsString()+"\n");
+	buf.append("Currency Type:  "+getCurrencyTypeAsString()+"\n");
+	buf.append("Expense Amount: "+getExpenseAmount()+"\n");
+	if(getExpenseCity().length()!=0) buf.append("City:           "+getExpenseCity()+"\n");
+	if(getExpenseVendor().length()!=0) buf.append("Vendor:         "+getExpenseVendor()+"\n");
+	if(getExpenseAttendees().length()!=0) buf.append("Attendees:      "+getExpenseAttendees()+"\n");
+	if(getExpenseNote().length()!=0) buf.append("Note:           "+getExpenseNote()+"\n");
+	buf.append("\n\n");
 	
 	return buf.toString();
 } // end-method
