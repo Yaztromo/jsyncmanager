@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.9 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.10 2003/06/16 07:01:05 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -41,8 +41,10 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 07:01:05 $.
+  * @version $Revision: 1.10 $
+  * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
+  * It is provided here as completely unsupported code, so please use at your own risk!
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {

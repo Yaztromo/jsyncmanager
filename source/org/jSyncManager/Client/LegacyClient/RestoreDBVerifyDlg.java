@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RestoreDBVerifyDlg.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: RestoreDBVerifyDlg.java,v 1.5 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -33,8 +33,10 @@ import javax.swing.*;
 
 /** A simple dialog to verify a restore procedure from the Default Conduit.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.5 $
+  * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
+  * It is provided here as completely unsupported code, so please use at your own risk!
   */
 
 public class RestoreDBVerifyDlg extends JFrame implements ActionListener {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterSelectionFrame.java,v 1.6 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: DeleterSelectionFrame.java,v 1.7 2003/06/18 05:32:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -35,8 +35,10 @@ import org.jSyncManager.Conduit.Deleter.Deleter;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
+  * @version $Revision: 1.7 $
+  * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
+  * It is provided here as completely unsupported code, so please use at your own risk!
   */
 
 public class DeleterSelectionFrame extends JDialog implements ActionListener, WindowListener {

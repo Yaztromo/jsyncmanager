@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: AddConduitDialog.java,v 1.5 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -34,8 +34,10 @@ import java.io.*;
 
 /** This class is a simple dialog used for accepting user input for user-installed Conduits.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
-  * @version $Revision: 1.4 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.5 $
+  * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
+  * It is provided here as completely unsupported code, so please use at your own risk!
   */
 
 public class AddConduitDialog extends Dialog implements ActionListener, WindowListener {

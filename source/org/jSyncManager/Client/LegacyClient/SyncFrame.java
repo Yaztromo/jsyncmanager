@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SyncFrame.java,v 1.3 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: SyncFrame.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -34,8 +34,10 @@ import java.util.ResourceBundle;
 
 /** The main jSyncManager synchronization window.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.4 $
+  * @deprecated This class has been completely deprecated by the new Swing GUI client classes.
+  * It is provided here as completely unsupported code, so please use at your own risk!
   */
 
 public class SyncFrame extends Dialog implements ActionListener {
