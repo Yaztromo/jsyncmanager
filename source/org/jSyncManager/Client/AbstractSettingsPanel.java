@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractSettingsPanel.java,v 1.14 2003/08/01 04:07:41 yaztromo Exp $
+// $Id: AbstractSettingsPanel.java,v 1.15 2003/08/01 04:17:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,25 +37,37 @@ import java.awt.event.*;
 /** The Abstract Settings Panel.
   * This class is the abstract parent of all settings panels.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/01 04:07:41 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/01 04:17:33 $.
+  * @version $Revision: 1.15 $
   */
 
 public abstract class AbstractSettingsPanel extends JPanel implements ActionListener {
+   /** A hash map for storing plug-in settings.                      */
    protected HashMap pluginSettingsHashMap;
+
+   /** A handle to the previously selected plug-in.                  */
    protected Object previousSelectedPlugin;
+
+   /** The plug-in settings panel.                                   */
    protected JPanel pluginSettingsPanel;
+
+   /** The plug-in selection panel.                                  */
    protected JPanel pluginSelectionPanel;
+
+   /** An editor pane to hold the plug-ins description.              */
    protected JEditorPane pluginDescription;
+
+   /** A handle to the plug-in descriptions component.               */
    protected JComponent pluginDescriptionComponent;
+
+   /** A handle to the application preferences object.               */
    protected RegistrationData preferences;
 
-   protected abstract Object getSelectedPlugin();
-   protected abstract void addPluginSettings(PluginSettings settings);
-   protected abstract JPanel buildPluginSelectionPanel();
-
 // ==========================================================================
-   
+
+   /** Creates a new Abstract Settings Panel.
+     * @param preferences a handle to the active application settings object.
+     */   
    public AbstractSettingsPanel(RegistrationData preferences) {
       this.preferences = preferences;
       this.pluginSettingsHashMap = new HashMap();
@@ -67,6 +79,7 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 // ==========================================================================
 
    /** Build a JPanel to hold information about an installed plugin. 
+     * @return the constructed JPanel object.
      */
    protected JPanel buildPluginSettingsPanel() {
 
@@ -99,6 +112,9 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 
 // --------------------------------------------------------------------------
 
+   /** A method to process action events.
+     * @param e the Action Event that triggered this method.
+     */
    public final void actionPerformed(ActionEvent e) {
       Object pluginName = getSelectedPlugin();
       if (pluginName != this.previousSelectedPlugin) {
@@ -110,8 +126,8 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 // --------------------------------------------------------------------------
 
    /** Once a plugin has been selected, show the settings for it. 
+     * @param pluginName the plug-in to display.
      */
-
    public void showSelectedPluginSettings(Object pluginName) {
       if (pluginName==null) return;
 
@@ -129,6 +145,11 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 
 // --------------------------------------------------------------------------
 
+   /** Sets the plug-ins description.
+     * @param value the plug-ins description.
+     * @param preferredHeight the preferred height for the description.
+     * @param maxHeight the maximum height for the description.
+     */
    private void setPluginDescription(String value, int preferredHeight, int maxHeight) {
       // If a description has been supplied, show it
       if (value != null) {
@@ -150,8 +171,8 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 
    /** Creates a JEditorPane to hold <html> text describing a plugin,
      * if such text is supplied by the plugin developer.
+     * @return the created component containing the description.
      */
-
    protected JComponent buildPluginDescriptionComponent() {
       pluginDescription = new JEditorPane("text/html", "<html></html>");
       pluginDescription.setEditable(false);
@@ -170,8 +191,8 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
    /** This is overriden so that the preferred size is the largest preferred size
      * of any PluginSettings objects that have been added. This ensures that the
      * JPanel is large enough to accomodate all plugins without resizing.
+     * @return the preferred size for this component as a Dimension object.
      */
-
    public Dimension getPreferredSize() {
       Iterator i = this.pluginSettingsHashMap.values().iterator();
       Dimension max = new Dimension(200, 100);
@@ -197,7 +218,35 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 
 // --------------------------------------------------------------------------
 
+   /** An abstract method to allow sub-classes to process action events.
+     * As this parent class needs to process certain events, sub-classes
+     * that also need to handle their own events should implement this method instead of
+     * actionPerformed.  After this class procosses the event, it will be passed onto the
+     * subclass through this method.
+     * @param a the Action Event that needs to be processed.
+     */
    public abstract void handleActionEvent(ActionEvent e);
+
+// --------------------------------------------------------------------------
+
+   /** Retreives a handle to the selected plug-in.
+     * @return a handle to the selected plug-in.
+     */
+   protected abstract Object getSelectedPlugin();
+
+// --------------------------------------------------------------------------
+
+   /** Add the specified plug-in settings object to this panel.
+     * @param settings the PluginSettings object to add to this panel.
+     */
+   protected abstract void addPluginSettings(PluginSettings settings);
+
+// --------------------------------------------------------------------------
+
+   /** Builds the plug-in selection panel.
+     * @return the constructed plug-in selection panel.
+     */
+   protected abstract JPanel buildPluginSelectionPanel();
 
 // ==========================================================================
 

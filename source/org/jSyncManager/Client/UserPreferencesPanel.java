@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.12 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.13 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,8 +35,8 @@ import java.util.ResourceBundle;
 /** The User Preferences Panel.
   * This class contains the user preferences panel.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.13 $
   */
 
 public final class UserPreferencesPanel extends JPanel implements ActionListener {
@@ -47,6 +47,10 @@ public final class UserPreferencesPanel extends JPanel implements ActionListener
 
 // ==========================================================================
 
+   /** Constructs a new UserPreferencesPanel.
+     * @param preferences the user preferences class instance.
+     * @parent the parent SettingsDialog.
+     */
    public UserPreferencesPanel(RegistrationData preferences, SettingsDialog parent) {
       super();
       this.preferences=preferences;
@@ -68,12 +72,18 @@ public final class UserPreferencesPanel extends JPanel implements ActionListener
 
 // --------------------------------------------------------------------------
 
+   /** A method to handle events.
+     * @param ae the ActionEvent to be processed.
+     */
    public void actionPerformed(ActionEvent ae) {
       save();
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Tests to see wether or not the date/time synchronization option is enabled.
+     * @return <b>true</b> if date/time synchronization is enabled, <b>false</b> otherwise.
+     */
    boolean isDateTimeSyncEnabled() {
       return useDateTimeSync.isSelected();
    } // end-method
@@ -81,3 +91,4 @@ public final class UserPreferencesPanel extends JPanel implements ActionListener
 // ==========================================================================
 
 } // end-class
+
