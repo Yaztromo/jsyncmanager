@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetInstaller.java,v 1.4 2005/02/18 15:18:58 yaztromo Exp $
+// $Id: NetInstaller.java,v 1.5 2005/03/03 22:47:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NetInstaller;
@@ -47,7 +47,7 @@ import java.awt.*;
   * version of the database available.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
 
 public class NetInstaller extends AbstractInstaller implements ActionListener {
@@ -69,11 +69,12 @@ public NetInstaller() {
   * This method will try to load the file "netinstaller.properties" in order to get the URL of the database list,
   * and then attempt to read each line from the database list and pass them into the DLPDatabase URL loader
   * to create the list of dataase to be installed.
+  * @param handler the ConduitHandler object for this sync (so you can check handheld data if necessary)
   * @param userInfo the DLPUserInfo object for the currently synchronizing user.
   * @return an array of DLPDatabase objects.
   * @see org.jSyncManager.API.Protocol.Util.DLPDatabase
   */
-protected DLPDatabase[] getDatabaseList(DLPUserInfo userInfo) {
+protected DLPDatabase[] getDatabaseList(ConduitHandler handler, DLPUserInfo userInfo) {
    try {
       URL databaseList = getDatabaseListURL();
       if (databaseList == null) return null;
