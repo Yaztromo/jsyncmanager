@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StatusDialog.java,v 1.5 2003/05/01 18:58:21 yaztromo Exp $
+// $Id: StatusDialog.java,v 1.6 2003/05/02 00:39:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 /*
@@ -32,6 +32,8 @@
 package org.jSyncManager.Client.GUIParts;
 
 import java.awt.*;
+import java.util.ResourceBundle;
+import javax.swing.*;
 import org.jSyncManager.Client.*;
 import org.jSyncManager.API.Threads.Synchronizer;
 import org.jSyncManager.Conduit.DefaultConduit;
@@ -44,13 +46,20 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
  */
 
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
-	private java.util.ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
-   private javax.swing.JPanel MainPanel;
-   private javax.swing.JTextField txtTitle;
-   private javax.swing.JTextField txtStatus;
+	private ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
+   private JPanel MainPanel;
+   private JTextField txtTitle;
+   private JTextField txtStatus;
    private ImageSetPanel imagePanel;
-   private javax.swing.JPanel ButtonPanel;
-   private javax.swing.JButton btnCancel;
+   private JPanel ButtonPanel;
+   private JButton btnCancel;
+
+   private JButton startSyncButton = null;
+   private JButton midSyncButton = null;
+   private JButton endSyncButton = null;
+   private ImageIcon startSyncIcon = null;
+   private ImageIcon midSyncIcon = null;
+   private ImageIcon endSyncIcon = null;
     
     /** Creates new form StatusDialog 
      *  @param parent JFrame parent of dialog
@@ -77,7 +86,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
         imagePanel = new ImageSetPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle(java.util.ResourceBundle.getBundle("org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources").getString("frame.title"));
+        setTitle(resEnglishStrings.getString("frame.title"));
         setCursor(new java.awt.Cursor(java.awt.Cursor.WAIT_CURSOR));
         //setLocationRelativeTo(this);
         setName("StatusDialog");
@@ -93,7 +102,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
 //        MainPanel.setPreferredSize(new java.awt.Dimension(300, 200));
         txtTitle.setEditable(false);
         txtTitle.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtTitle.setText(java.util.ResourceBundle.getBundle("org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources").getString("dialog.title"));
+        txtTitle.setText(resEnglishStrings.getString("dialog.title"));
         txtTitle.setBorder(null);
         txtTitle.setFont(new java.awt.Font("Default", 3, 14));
         txtTitle.setPreferredSize(new java.awt.Dimension(150, 24));
@@ -133,7 +142,7 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         MainPanel.add(imagePanel, gridBagConstraints);
 
-        btnCancel.setText(java.util.ResourceBundle.getBundle("org/jSyncManager/Client/GUIParts/Resources/Text/StatusDialogResources").getString("button.cancel"));
+        btnCancel.setText(resEnglishStrings.getString("button.cancel"));
         btnCancel.setPreferredSize(new java.awt.Dimension(75, 28));
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.14 2003/04/29 16:14:44 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.15 2003/05/01 18:39:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.StatusDialog;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/29 16:14:44 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 18:39:50 $.
+  * @version $Revision: 1.15 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
@@ -286,11 +286,8 @@ public void processUser(DLPUserInfo userInfo, Synchronizer s) {
  */
 public void startOfSync(Synchronizer s) {
    menuBar.changeMenuItemVisibility(false);
-   if (statusdlg == null) {
-       statusdlg = new StatusDialog(this, false);
-   }
-   statusdlg.getImagePanel().setStartImages();
    statusdlg.setVisible(true);
+   statusdlg.getImagePanel().setStartImages();
    syncEngine.setStatusStream(statusStream);
 } // end-method
 
