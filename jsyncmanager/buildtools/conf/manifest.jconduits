@@ -8,25 +8,3 @@ Implementation-Vendor-Id: org.jsyncmanager
 Implementation-Vendor: The jSyncManager Project.
 Specification-Vendor: The jSyncManager Project.
 Sealed: false
-
-Name: org/jSyncManager/Conduit/Resources/Text/DefaultConduitResources.properties
-Content-Type: text/plain
-
-Name: org/jSyncManager/Conduit/Resources/Text/DeleterConduitResources.properties
-Content-Type: text/plain
-
-Name: org/jSyncManager/Conduit/Resources/Text/InstallerConduitResources.properties
-Content-Type: text/plain
-
-Name: org/jSyncManager/Conduit/Resources/Text/AlerterConduitResources.properties
-Content-Type: text/plain
-
-Name: org/jSyncManager/Conduit/Resources/Text/EmailConduitResources.properties
-Content-Type: text/plain
-
-Name: org/jSyncManager/Conduit/Resources/Text/NotepadViewerConduitResources.properties
-Content-Type: text/plain
-
-Name: org/jSyncManager/Conduit/Resources/Text/TextDumpConduitResources.properties
-Content-Type: text/plain
-

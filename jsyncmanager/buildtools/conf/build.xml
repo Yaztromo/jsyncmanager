@@ -8,6 +8,7 @@
    <property file="${tools.conf.dir}/autobuild.properties"/>
    <property name="src.dir"                  value="source"/>
    <property name="dist.dir"               value="dist"/>
+   <property name="dist.lib.dir"               value="${dist.dir}/lib"/>
    <property name="docs.dir"               value="docs"/>
    <property name="help.dir"               value="docs/JavaHelp"/>
    <property name="apidocs.dir"            value="apidocs"/>
@@ -189,11 +190,12 @@
    <!-- DISTRIBUTION TARGETS -->
    <target name="dist.init">
       <mkdir dir="${dist.dir}"/>
+      <mkdir dir="${dist.lib.dir}"/>
    </target>
    
    <target name="apijar" depends="init, dist.init, compile"
             description="Creates a jar containing the org.jSyncManager.API package (and sub-packages)">
-      <jar destfile="${dist.dir}/${api.jar}" manifest="${api.manifest.file}" index="true">
+      <jar destfile="${dist.lib.dir}/${api.jar}" manifest="${api.manifest.file}" index="true">
          <fileset dir="${basedir}">
          	   <include name="LICENSE.API"/>
          </fileset>
@@ -220,7 +222,7 @@
 
    <target name="jconduitjar" depends="init, dist.init, compile"
             description="Creates a jar containing the org.jSyncManager.Conduit package (and sub-packages)">
-      <jar destfile="${dist.dir}/${jconduit.jar}" manifest="${jconduit.manifest.file}" index="true">
+      <jar destfile="${dist.lib.dir}/${jconduit.jar}" manifest="${jconduit.manifest.file}" index="true">
          <fileset dir="${basedir}">
          	   <include name="LICENSE"/>
          </fileset>
@@ -264,9 +266,9 @@
       </jar>
    </target>
    
-   <target name="binjar" depends="init, dist.init, compile"
+   <target name="binjar" depends="init, dist.init, compile, apijar, jconduitjar"
             description="Creates a jar containing all compiled classes">
-      <jar destfile="${dist.dir}/${bin.jar}" manifest="${manifest.file}" index="true">
+      <jar destfile="${dist.dir}/${bin.jar}" manifest="${manifest.file}" index="false">
          <fileset dir="${basedir}">
          	   <include name="LICENSE"/>
          </fileset>
