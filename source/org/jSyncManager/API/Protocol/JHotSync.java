@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.4 2003/02/12 23:12:32 yaztromo Exp $
+// $Id: JHotSync.java,v 1.5 2003/02/25 23:36:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:32 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/25 23:36:37 $.
+  * @version $Revision: 1.5 $
   */
 
 public class JHotSync {
@@ -1276,6 +1276,7 @@ public byte[] processRPC(byte[] data) throws DLPFunctionCallException, NotConnec
 	} catch(DLPError dlperror) {
 		throw new DLPFunctionCallException("*** Unable to process RPC: " + dlperror.toString(), dlperror.getErrorCode());
 	}
+
 	return dlp_packet1.readArgument(1);
 } // end-method
 

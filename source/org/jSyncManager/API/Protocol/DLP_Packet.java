@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.3 2003/02/12 23:12:31 yaztromo Exp $
+// $Id: DLP_Packet.java,v 1.4 2003/02/25 23:36:36 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:31 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/25 23:36:36 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -154,6 +154,7 @@ public class DLP_Packet implements Serializable {
       }
       Argument bytes2Arg(byte inData[]) {
          RPCArgument ret=new RPCArgument();
+         ret.data=new byte[inData.length];
          System.arraycopy(inData, 0, ret.data, 0, inData.length);
          return ret;
       }
@@ -449,7 +450,9 @@ private DLP_Packet(byte funcID, byte numArgs, byte args[]) {
 	packet = new DLPRequestHeader();
 	packet.functionID = funcID;
 	packet.argCount = numArgs;
-   if (packet.functionID==PROCESS_RPC) packet.args=parseRPCArguments(args);
+   if (funcID==PROCESS_RPC) {
+      packet.args=parseRPCArguments(args);
+   }
 	else packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
 } // end-constructor
 
@@ -460,7 +463,9 @@ private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
 	packet.functionID = (byte)(funcID | 0xffffff80);
 	((DLPResponseHeader)packet).errorCode = error;
 	packet.argCount = numArgs;
-   if (packet.functionID==PROCESS_RPC) packet.args=parseRPCArguments(args);
+   if (funcID==PROCESS_RPC) {
+      packet.args=parseRPCArguments(args);
+   }
 	else if(args != null) packet.args = parseArguments(UnsignedByte.intValue(numArgs), args);
 	else packet.args = null;
 } // end-constructor
@@ -480,7 +485,7 @@ DLP_Packet(byte funcID, char error, byte args[][]) {
 	packet.argCount = (byte)args.length;
 	packet.args = new Argument[args.length];
 	for(int i = 0; i < packet.argCount; i++) {
-      if (packet.functionID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
+      if (funcID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
       else packet.args[i] = createArgument(args[i], i + 32);
    } /* endfor */
 } // end-constructor
@@ -500,7 +505,7 @@ DLP_Packet(byte funcID, byte args[][]) {
 	packet.argCount = (byte)args.length;
 	packet.args = new Argument[args.length];
 	for(int i = 0; i < packet.argCount; i++) {
-      if (packet.functionID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
+      if (funcID==PROCESS_RPC) packet.args[i] = parseRPCArgument(args[i]);
       else packet.args[i] = createArgument(args[i], i + 32);
    } /* endfor */
 } // end-constructor
@@ -521,7 +526,7 @@ DLP_Packet(byte funcID, byte args[][], int i) {
 	packet.args = new Argument[args.length];
 
 	for(int j = 0; j < packet.argCount; j++) {
-      if (packet.functionID==PROCESS_RPC) packet.args[j] = parseRPCArgument(args[j]);
+      if (funcID==PROCESS_RPC) packet.args[j] = parseRPCArgument(args[j]);
 		else packet.args[j] = createArgument(args[j], j + i);
 	}
 } // end-constructor
@@ -685,15 +690,7 @@ byte[] readArgument(int i) {
 // --------------------------------------------------------------------------
 
 public String toString() {
-	StringBuffer stringbuffer = new StringBuffer();
-	byte data[] = packet2Bytes();
-
-	for(int i = 0; i < data.length; i++) {
-		stringbuffer.append(UnsignedByte.toString(data[i]));
-		stringbuffer.append(" ");
-	}
-
-	return stringbuffer.toString();
+	return UnsignedByte.toString(packet2Bytes());
 } // end-method
 
 // ==========================================================================

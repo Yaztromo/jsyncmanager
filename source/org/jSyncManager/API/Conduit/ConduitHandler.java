@@ -20,13 +20,14 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.3 2003/01/04 16:16:46 dingodave Exp $
+// $Id: ConduitHandler.java,v 1.4 2003/02/12 23:12:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
 
 import org.jSyncManager.API.Protocol.*;
 import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Tools.UnsignedByte;
 import java.awt.Frame;
 import java.io.PrintStream;
 import java.util.Hashtable;
@@ -38,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:46 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:26 $.
+ * @version $Revision: 1.4 $
  */
 
 public final class ConduitHandler {
@@ -1039,4 +1040,27 @@ public void writeSortBlock(byte dbID, byte sortBlock[]) throws ConduitHandlerExc
 		throw new ConduitHandlerException(e.toString(), e);
 	}
 }
-}
+
+/** Retreives the handhelds serial number.
+  * This method uses RPC to read the serial number of the handheld device.
+  * Note that this function may not work on all handheld devices.
+  * @return a String containing the serial number information.
+  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  */
+
+public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnectedException {
+   byte[] data={  (byte)0x00, (byte)0x00, (byte)0xA0, (byte)0x26, (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x00,
+                  (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x03, (byte)0x00, (byte)0x04, 
+                  (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x0C, (byte)0x00, (byte)0x04, (byte)0x10, (byte)0x00, 
+                  (byte)0x80, (byte)0x06, (byte)0x01, (byte)0x0C, (byte)0x9F, (byte)0x6D, (byte)0x00, (byte)0x40, 
+                  (byte)0xB8, (byte)0x24, (byte)0x01, (byte)0x40, (byte)0x0B, (byte)0x00, (byte)0x00, (byte)0x00};
+   byte[] ret=null;
+   try {
+      ret=jHotSync.processRPC(data);
+      return new String(ret, 28, 12);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+} // end-class
