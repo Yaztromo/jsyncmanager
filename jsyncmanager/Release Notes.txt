@@ -3,7 +3,7 @@ The jSyncManager Core Application Set v3.2 ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/08/16 19:50:45 $
+Date:  $Date: 2004/09/03 02:09:41 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -317,7 +317,7 @@ Acceptable Values:	an integer > 2
 
 Notes:
 
-Users should set this property if they are encountering queue overrun errors. This typically manifests itself as the synchronization being aborted on the handheld before it has completed. The default value if this property is not set is 3.
+Users should set this property if they are encountering queue overrun errors. This typically manifests itself as the synchronization being aborted on the handheld before it has completed. The default value if this property is not set is 4.
 
 
 Property:		jsyncman.slpdebug

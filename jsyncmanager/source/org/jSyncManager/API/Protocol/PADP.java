@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: PADP.java,v 3.5 2004/08/16 03:10:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,12 +33,15 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:30 $.
+  * @version $Revision: 3.5 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
+   /** The default queue length.                                           */
+   public static final int DEFAULT_QUEUE_LENGTH = 4;
+
    /** The default length for all PADP I/O queues.                         */
-   private static int queueLength = 4;
+   private static int queueLength = DEFAULT_QUEUE_LENGTH;
 
    /** The underlying SLP handler for all packet I/O.                      */
    private SLP slpHandler;
@@ -72,7 +75,7 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
 
    /** The connected state value.                                          */
    public static final int STATE_CONNECTED      = 2;
-
+   
    /** A field to store the connection state.
      * This is a tri-state flag.  Set to STATE_DISCONNECTED if the protocol stack isn't
      * listening for PADP packets, STATE_SUSPENDED if we're listening but haven't detected a connection yet,
@@ -136,7 +139,7 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
          queueLength = Integer.parseInt(System.getProperty("jsyncman.queuelength"));
       } /* endtry */
       catch (NumberFormatException e) {
-         queueLength=4;
+         queueLength=DEFAULT_QUEUE_LENGTH;
       } /* endcatch */
    } // end-static
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 3.3 2004/07/06 18:43:14 yaztromo Exp $
+// $Id: SLP.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/06 18:43:14 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.4 $
   */
 
 public class SLP {
@@ -231,7 +231,7 @@ public class SLP {
 
 	// Object Variables
    /** The default I/O queue length.                                       */
-	private static int queueLength = 4;
+	private static int queueLength = PADP.DEFAULT_QUEUE_LENGTH;
 
    /** The transport to use for all SLP data I/O.                          */
 	private SLPTransportInterface transport;
@@ -274,7 +274,7 @@ public class SLP {
          queueLength = Integer.parseInt(System.getProperty("jsyncman.queuelength"));
       } /* endtry */
       catch (NumberFormatException e) {
-         queueLength=4;
+         queueLength=PADP.DEFAULT_QUEUE_LENGTH;
       } /* endcatch */
    } // end-static
 
