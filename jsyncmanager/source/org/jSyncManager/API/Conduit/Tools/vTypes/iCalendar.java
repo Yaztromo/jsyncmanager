@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCalendar.java,v 1.2 2004/06/15 01:38:05 dingodave Exp $
+// $Id: iCalendar.java,v 1.1 2004/10/13 05:48:23 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/06/15 01:38:05 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 05:48:23 $.
+ * @version $Revision: 1.1 $
  */
 public class iCalendar extends vObject {
    private static java.util.ResourceBundle iCalendarResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.iCalendarResources");
@@ -176,48 +176,6 @@ public class iCalendar extends vObject {
     */
    public void setProperties(PropertyList properties) {
       this.properties = properties;
-   } // end-method
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Format for vCard output according to vCard specifications
-    * @return vCard formatted String representation
-    */   
-   public String format() {
-      String tmpstr = BEGIN + ":" + CRLF;
-      
-      tmpstr += super.format();
-      
-      return tmpstr;
-   } // end-method
-   
-// --------------------------------------------------------------------------
-    
-   /**
-    * Convert to String output format
-    * @return String representation of vCard
-    */   
-   public String toString() {
-      String tmpstr = new String();
-      
-      java.util.Iterator iter = getProperties().iterator();
-      while (iter.hasNext()) {
-         java.lang.Object tmpobj = iter.next();
-         if (tmpobj instanceof vProperty) {
-            tmpstr += ((vProperty)tmpobj).toString() + "\n";
-         }
-         else {
-            if (tmpobj instanceof vPropertyGroup) {
-               vPropertyGroup tmpvec = (vPropertyGroup)tmpobj;
-               tmpstr += tmpvec.getName() + "\n";
-               for (int i = 0; i < tmpvec.size(); i++) {
-                  tmpstr += ((vProperty)tmpvec.elementAt(i)).toString() + "\n";
-               }
-            }
-         }
-      }
-      return tmpstr;
    } // end-method
    
    /**
