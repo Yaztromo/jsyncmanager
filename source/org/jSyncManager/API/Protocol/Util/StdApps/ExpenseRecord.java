@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.1.1.1 2002/11/27 17:28:16 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.2 2002/12/12 12:54:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:16 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:09 $.
+  * @version $Revision: 1.2 $
   */
 
 public class ExpenseRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -364,10 +364,10 @@ public String getDTD(int indent, boolean needHeader) {
 	
 	//Set up the DTD code embedded in the XML output
 	if (needHeader) {
-		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+		xmlstr = "<!DOCTYPE jSyncManagerExpenseRecord [\n";
 	}
 	
-	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerExpenseRecord";
 	xmlstr += " (expensedate, expensetype, paymenttype, currencytype, expenseAmount, ";
 	xmlstr += "expenseVendor, expenseCity, expenseAttendees, expenseNote)>\n";
 	
@@ -405,7 +405,7 @@ public String getXML(int indent)
 {
 	String xmlstr = new String();
 	
-	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "<jSyncManagerExpenseRecord>\n";
 	
 	xmlstr += super.getXML(indent + 1);
 
@@ -420,7 +420,7 @@ public String getXML(int indent)
 	xmlstr += getIndent(indent + 1) + "<expensecity>" + getExpenseCity() + "</expensecity>\n";
 	xmlstr += getIndent(indent + 1) + "<expenseattendees>" + getExpenseAttendees() + "</expenseattendees>\n";
 	xmlstr += getIndent(indent + 1) + "<expensenote>" + getExpenseNote() + "</expensenote>\n";
-	xmlstr += getIndent(indent) + "</jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "</jSyncManagerExpenseRecord>\n";
 	
 	return xmlstr;
 }
@@ -439,13 +439,7 @@ protected String getDateXML(int indent, Calendar newdate)
 	tmpstr += getIndent(indent + 1) + "<minute>" + newdate.get(Calendar.MINUTE) + "</minute>\n";
 	tmpstr += getIndent(indent + 1) + "<second>" + newdate.get(Calendar.SECOND) + "</second>\n";
 	tmpstr += getIndent(indent + 1) + "<timezone>\n";
-
-	// parse timezone
-	String tmptz = newdate.getTimeZone().getID();
-
-	tmpstr += getIndent(indent + 2) + "<direction>" + tmptz.substring(3,4) + "</direction>\n";
-	tmpstr += getIndent(indent + 2) + "<tzhours>" + tmptz.substring(4,6) + "</tzhours>\n";
-	tmpstr += getIndent(indent + 2) + "<tzminutes>" + tmptz.substring(7) + "</tzminutes>\n";
+	tmpstr += getIndent(indent + 2) + newdate.getTimeZone().getDisplayName() + "\n";
 	tmpstr += getIndent(indent + 1) + "</timezone>\n";
 	tmpstr += getIndent(indent) + "</Date>\n";
 
