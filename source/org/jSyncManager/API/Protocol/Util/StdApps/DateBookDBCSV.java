@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBCSV.java,v 1.10 2003/05/02 17:41:53 dingodave Exp $
+// $Id: DateBookDBCSV.java,v 1.11 2003/05/02 18:32:46 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -50,8 +50,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:53 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:46 $.
+ * @version $Revision: 1.11 $
  */
 public class DateBookDBCSV extends DLPRecordCSV {
     /** Name of CSV record type. */
@@ -114,7 +114,7 @@ public class DateBookDBCSV extends DLPRecordCSV {
     
     /** Create new DateBookDBSCSV from File document.
      * @param document File input.
-     * @throws IOException IOException thrown.
+     * @exception IOException IOException thrown.
      */
     public DateBookDBCSV(File document) throws java.io.IOException {
         super(document);
@@ -123,7 +123,7 @@ public class DateBookDBCSV extends DLPRecordCSV {
     // --------------------------------------------------------------------------
     
     /** Create new DateBookDBCSV with InputStreamReader stream input.
-     * @throws IOException IOException thrown.
+     * @exception IOException IOException thrown.
      * @param inputfile InputStreamReader input stream.
      */
     public DateBookDBCSV(InputStreamReader inputfile) throws java.io.IOException {
@@ -239,7 +239,7 @@ public class DateBookDBCSV extends DLPRecordCSV {
     
     /** Read JSCSVDocument document contents into the CSV document.
      * @param inputfile InputStreamReader stream input.
-     * @throws IOException IOException thrown.
+     * @exception IOException IOException thrown.
      */
     public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
         super.readDocument(inputfile);

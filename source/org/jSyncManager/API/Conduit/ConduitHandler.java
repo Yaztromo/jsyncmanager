@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.10 2003/04/23 16:34:45 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.11 2003/05/01 05:48:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 16:34:45 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
+ * @version $Revision: 1.11 $
  */
 
 public final class ConduitHandler {
@@ -90,8 +90,8 @@ public void addSyncLogEntry(String text) {
   * This should be called at the end of a database synchronization
   * in order to free up memory on the Palm.
   * @param dbID the handle of an open database to be cleaned up.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void cleanupDatabase(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -106,8 +106,8 @@ public void cleanupDatabase(byte dbID) throws ConduitHandlerException, NotConnec
 
 /** Closes all open databases.
   * This method will close every open database on the Palm.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void closeAllDatabases() throws ConduitHandlerException, NotConnectedException {
@@ -123,8 +123,8 @@ public void closeAllDatabases() throws ConduitHandlerException, NotConnectedExce
 /** Closes a specified database.
   * This method will immediately close the speficied open database.
   * @param dbID the handle of the open database to be closed.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void closeDatabase(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -143,8 +143,8 @@ public void closeDatabase(byte dbID) throws ConduitHandlerException, NotConnecte
   * @param dbName the name of the database to create.
   * @param flags the database creation flags.
   * @param version the version number for the database being created.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public byte createDatabase(String creator, String type, String dbName, char flags, char version) throws ConduitHandlerException, NotConnectedException {
@@ -163,8 +163,8 @@ public byte createDatabase(String creator, String type, String dbName, char flag
   * The database to be deleted should not be open when specified for deletion,
   * otherwise an error will occur.
   * @param dbName the name of the database to delete.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void deleteDatabase(String dbName) throws ConduitHandlerException, NotConnectedException {
@@ -182,8 +182,8 @@ public void deleteDatabase(String dbName) throws ConduitHandlerException, NotCon
   * @param flags the record deletion flags. 
   * @see DLPRecord for possible values.
   * @param recordID the ID number of the record to be deleted. If you are deleting a complete category (@see DLPRecord#DELETE_ALL_IN_CATEGORY), give the category ID here. 
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void deleteRecord(byte dbID, byte flags, int recordID) throws ConduitHandlerException, NotConnectedException {
@@ -201,8 +201,8 @@ public void deleteRecord(byte dbID, byte flags, int recordID) throws ConduitHand
   * @param flags the resource flags to use during the deletion.
   * @param type the resource type information.
   * @param resourceID the ID number of the resource to delete.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void deleteResource(byte dbID, byte flags, int type, char resourceID) throws ConduitHandlerException, NotConnectedException {
@@ -217,8 +217,8 @@ public void deleteResource(byte dbID, byte flags, int type, char resourceID) thr
 
 /** Retrieves the application block for the specified database.
   * @param dbID the handle of the open database from which to retrieve the Application Block.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPBlock getApplicationBlock(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -238,7 +238,7 @@ public DLPBlock getApplicationBlock(byte dbID) throws ConduitHandlerException, N
   * created since this time.
   * @param dbName the name of the database the retrieve information on.
   * @return the DLPDatabaseInfo object for the requested database.
-  * @throws ConduitHandlerException thrown if the specified database did not exist at the start of sync.
+  * @exception ConduitHandlerException thrown if the specified database did not exist at the start of sync.
   */
 
 public DLPDatabaseInfo getDatabaseInfo(String dbName) throws ConduitHandlerException {
@@ -281,8 +281,8 @@ public Frame getFrameHandle() {
 
 /** Returns the number of resources or records in a currently open database.
   * @param dbID the handle of the open database to query.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public int getOpenDatabaseInfo(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -322,8 +322,8 @@ public Object getProperty(Object key) {
   * @param dbID the handle of the open database to query.
   * @deprecated as of v1.1, this method has been renamed to getOpenDatabaseInfo.
   * @see ConduitHandler#getOpenDatabaseInfo
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public int getRecordCount(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -334,8 +334,8 @@ public int getRecordCount(byte dbID) throws ConduitHandlerException, NotConnecte
 
 /** Retrieves the Sort Block from the specified database, if one exists.
   * @param dbID the handle of the open database from which to retrieve the sort block, if one exists.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPBlock getSortBlock(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -367,8 +367,8 @@ public DLPStorageInfo getStorageInfo() {
   * current and correct.
   * @param card the card number to query (currently, this should always be set to 0).
   * @return the DLPStorageInfo object for the specified memory card.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPStorageInfo getStorageInfo(byte card) throws ConduitHandlerException, NotConnectedException {
@@ -426,7 +426,7 @@ public final static double getVersion() {
   * This information is based on the database information on the Palm as
   * of the start of synchronization.
   * @param dbName the name of the database to check for existance.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public boolean hasDatabase(String dbName) throws NotConnectedException {
@@ -472,8 +472,8 @@ public boolean isPopupAllowed() {
   * @param dbID the handle of the open database in which to move the categories.
   * @param to the category ID to move the records to.
   * @param the category ID to move the records from.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void moveCategory(byte dbID, byte to, byte from) throws ConduitHandlerException, NotConnectedException {
@@ -493,8 +493,8 @@ public void moveCategory(byte dbID, byte to, byte from) throws ConduitHandlerExc
   * jSyncManager always makes this call prior to calling a jConduit's
   * startSync(ConduitHandler) method.  This method should only be used by
   * jConduits which internally implement multiple conduits to multiple databases.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void openConduit() throws ConduitHandlerException, NotConnectedException {
@@ -511,8 +511,8 @@ public void openConduit() throws ConduitHandlerException, NotConnectedException 
   * @param dbName the name of the database to open.
   * @param mode the mode in which to open this database (see DLPDatabase for available modes).
   * @see org.jSyncManager.API.Protocol.Util.DLPDatabase
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public byte openDatabase(String dbName, byte mode) throws ConduitHandlerException, NotConnectedException {
@@ -563,8 +563,8 @@ public float queryDLPVersion() {
   * @param size the size in bytes to read.
   * @param flags Valid preference flags.
   * @see org.jSyncManager.API.Protocol.Util.DLPAppPreference
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPAppPreference readAppPreference(int creatorID, char prefID, char size, byte flags) throws ConduitHandlerException, NotConnectedException {
@@ -584,8 +584,8 @@ public DLPAppPreference readAppPreference(int creatorID, char prefID, char size,
   * @param size the size in bytes to read.
   * @param flags Valid preference flags.
   * @see org.jSyncManager.API.Protocol.Util.DLPAppPreference
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPAppPreference readAppPreference(String creatorID, char prefID, char size, byte flags) throws ConduitHandlerException, NotConnectedException {
@@ -602,8 +602,8 @@ public DLPAppPreference readAppPreference(String creatorID, char prefID, char si
   * @param size the size in bytes to read.
   * @param flags Valid preference flags.
   * @see org.jSyncManager.API.Protocol.Util.DLPAppPreference
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPAppPreference readAppPreference(byte[] creatorID, char prefID, char size, byte flags) throws ConduitHandlerException, NotConnectedException {
@@ -623,8 +623,8 @@ public DLPAppPreference readAppPreference(byte[] creatorID, char prefID, char si
   * The resulting database can be saved in serialized form, or as a PRC/PDB file, and otherwise generally manipulated.
   * @return a DLPDatabase object representing the desired database.
   * @param dbName the name of the Database to retrieve.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPDatabase readDatabase(String dbName) throws ConduitHandlerException, NotConnectedException {
@@ -675,8 +675,8 @@ public DLPDatabase readDatabase(String dbName) throws ConduitHandlerException, N
   * If there are no more modified records to be read, a ConduitHandlerException will be thrown with a
   * DLP_Packet.ERR_NOT_FOUND result.
   * @param dbID the ID of the database to read the next modified record from.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPRecord readNextModifiedRecord(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -696,8 +696,8 @@ public DLPRecord readNextModifiedRecord(byte dbID) throws ConduitHandlerExceptio
   * DLP_Packet.ERR_NOT_FOUND result.
   * @param dbID the ID of the database to read the next modified record from.
   * @param category the category ID to read the record from.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPRecord readNextModifiedRecordInCategory(byte dbID, byte category) throws ConduitHandlerException, NotConnectedException {
@@ -716,8 +716,8 @@ public DLPRecord readNextModifiedRecordInCategory(byte dbID, byte category) thro
   * DLP_Packet.ERR_NOT_FOUND result.
   * @param dbID the ID of the database to read the next record from.
   * @param category the category ID to read the record from.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws ConduitHandlerException, NotConnectedException {
@@ -733,8 +733,8 @@ public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws Condu
 /** Reads the record from the specified database that has the specified record index.
   * @param dbID the ID of the database to read from.
   * @param the index of the record to be read.  This index is a 1-based ordinal denoting the record order within the database.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readRecordByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
   * @see ConduitHandler#readRecordByIndex
   */
@@ -752,8 +752,8 @@ public DLPRecord readRecord(byte dbID, char index) throws ConduitHandlerExceptio
 /** Reads the record from the specified database that has the specified record ID.
   * @param dbID the ID of the database to read from.
   * @param the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readRecordByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readRecord methods.
   * @see ConduitHandler#readRecordByID
   */
@@ -771,8 +771,8 @@ public DLPRecord readRecord(byte dbID, int recordID) throws ConduitHandlerExcept
 /** Reads the record from the specified database that has the specified record ID.
   * @param dbID the ID of the database to read from.
   * @param the ID number of the record to be read.  Record ID nubmers are unique identifiers for each record.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPRecord readRecordByID(byte dbID, int recordID) throws ConduitHandlerException, NotConnectedException {
@@ -788,8 +788,8 @@ public DLPRecord readRecordByID(byte dbID, int recordID) throws ConduitHandlerEx
 /** Reads the record from the specified database that has the specified record index.
   * @param dbID the ID of the database to read from.
   * @param the index of the record to be read.  This index is a 1-based ordinal denoting the record order within the database.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPRecord readRecordByIndex(byte dbID, char recordIndex) throws ConduitHandlerException, NotConnectedException {
@@ -809,8 +809,8 @@ public DLPRecord readRecordByIndex(byte dbID, char recordIndex) throws ConduitHa
   * @param firstRecNum the first record index number to return.  If out of bounds,
   * a ConditHandlerException will be thrown with  DLP_Packet.ERR_NOT_FOUND set.
   * @param maximumEntries the maximum number of entries to return.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public int[] readRecordIDList(byte dbID, byte flags, char firstRecNum, char maximumEntries) throws ConduitHandlerException, NotConnectedException {
@@ -826,8 +826,8 @@ public int[] readRecordIDList(byte dbID, byte flags, char firstRecNum, char maxi
 /** Reads the resource from the specified database that has the specified resource index.
   * @param dbID the ID of the database to read from.
   * @param the index of the resource to be read.  This index is a 1-based ordinal denoting the resource order within the database.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readResourceByIndex, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
   * @see ConduitHandler#readResourceByIndex
   */
@@ -846,8 +846,8 @@ public DLPResource readResource(byte dbID, char resourceIndex) throws ConduitHan
   * @param dbID the ID of the database to read from.
   * @param type the resource type.
   * @param the ID number of the resource to be read.  Resource ID numbers are unique identifiers for each resource.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @deprecated this method has been replaced by readResourceByID, as it is too easy to incorrectly cast and confuse calls between the overloaded readResource methods.
   * @see ConduitHandler#readResourceByID
   */
@@ -866,8 +866,8 @@ public DLPResource readResource(byte dbID, int type, char resourceID) throws Con
   * @param dbID the ID of the database to read from.
   * @param type the resource type.
   * @param the ID number of the resource to be read.  Resource ID numbers are unique identifiers for each resource.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPResource readResourceByID(byte dbID, int type, char resourceID) throws ConduitHandlerException, NotConnectedException {
@@ -883,8 +883,8 @@ public DLPResource readResourceByID(byte dbID, int type, char resourceID) throws
 /** Reads the resource from the specified database that has the specified resource index.
   * @param dbID the ID of the database to read from.
   * @param the index of the resource to be read.  This index is a 1-based ordinal denoting the resource order within the database.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public DLPResource readResourceByIndex(byte dbID, char resourceIndex) throws ConduitHandlerException, NotConnectedException {
@@ -902,8 +902,8 @@ public DLPResource readResourceByIndex(byte dbID, char resourceIndex) throws Con
   * read records from.  It resets the pointer back to the first modified record
   * in the specified database.
   * @param dbID the handle to the database to reset.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void resetRecordIndex(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -920,8 +920,8 @@ public void resetRecordIndex(byte dbID) throws ConduitHandlerException, NotConne
   * Calls to this method will reset all of the modified flags for the specified database.
   * The database last sync time will also be set to the time of this call.
   * @param dbID the handle to the database to reset.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void resetSyncFlags(byte dbID) throws ConduitHandlerException, NotConnectedException {
@@ -940,8 +940,8 @@ public void resetSyncFlags(byte dbID) throws ConduitHandlerException, NotConnect
   * with a button to do so.
   * This method should only be called for OS patches and other system-level
   * databases that require a system restart to take effect.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void resetSystem() throws ConduitHandlerException, NotConnectedException {
@@ -1022,8 +1022,8 @@ public void storeProperty(Object key, Object data) {
   * This method will write an application block to the specified database.
   * @param dbID the handle to an open database to write the app block to.
   * @param appBlock the application block (as a DLPBlock object) to write.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws ConduitHandlerException, NotConnectedException {
@@ -1040,8 +1040,8 @@ public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws ConduitHa
   * This method will write an application block to the specified database.
   * @param dbID the handle to an open database to write the app block to.
   * @param appBlock the application block (as an array of bytes) to write.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void writeApplicationBlock(byte dbID, byte appBlock[]) throws ConduitHandlerException, NotConnectedException {
@@ -1062,8 +1062,8 @@ public void writeApplicationBlock(byte dbID, byte appBlock[]) throws ConduitHand
   * Set to 0 otherwise.
   * @param preference the preference to write.
   * @exception jSyncManager.Protocol.DLPFunctionCallException The exception description.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPreference preference) throws ConduitHandlerException, NotConnectedException {
@@ -1079,8 +1079,8 @@ public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPre
 /** Write an entire database to the remote device.
   * Calls to this method allow for the writing of an entire DLPDatabase object to the remote device.
   * @param dbName the DLPDatabase object to write.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, NotConnectedException {
@@ -1159,8 +1159,8 @@ public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, No
   * @param attributes the record attributes.  See DLPRecord for valid attributes.
   * @param category the category ID to write to.
   * @param data the record data to be written.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @see org.jSyncManager.API.Protocol.Util.DLPRecord
   */
 
@@ -1179,8 +1179,8 @@ public int writeRecord(byte dbID, byte flags, int recordID, byte attributes, byt
   * @param dbID the open database handle to write to.
   * @param flags the record writing flags.  See DLPRecord for valid flags.
   * @param record the DLPRecord object to write.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @see org.jSyncManager.API.Protocol.Util.DLPRecord
   */
 
@@ -1201,8 +1201,8 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws ConduitHa
   * @param resourceID the ID of the resource to be written.
   * Set to 0 to allow the remote device to assign a suitable ID number.
   * @param data the byte array containing the resource data to be written.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @see org.jSyncManager.API.Protocol.Util.DLPResource
   */
 
@@ -1220,8 +1220,8 @@ public void writeResource(byte dbID, int type, char resourceID, byte data[]) thr
   * This method will write the specified resource to the remote device.
   * @param dbID the open database handle to write to.
   * @param resource the DLPResource object to write.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @see org.jSyncManager.API.Protocol.Util.DLPResource
   */
 
@@ -1239,8 +1239,8 @@ public void writeResource(byte dbID, DLPResource resource) throws ConduitHandler
   * This method will write an sort block to the specified database.
   * @param dbID the handle to an open database to write the sort block to.
   * @param appBlock the sort block (as a DLPBlock object) to write.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws ConduitHandlerException, NotConnectedException {
@@ -1257,8 +1257,8 @@ public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws ConduitHandlerE
   * This method will write an sort block to the specified database.
   * @param dbID the handle to an open database to write the sort block to.
   * @param appBlock the sort block (as an array of bytes) to write.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public void writeSortBlock(byte dbID, byte sortBlock[]) throws ConduitHandlerException, NotConnectedException {
@@ -1275,8 +1275,8 @@ public void writeSortBlock(byte dbID, byte sortBlock[]) throws ConduitHandlerExc
   * This method uses RPC to read the serial number of the handheld device.
   * Note that this function may not work on all handheld devices.
   * @return a String containing the serial number information.
-  * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
-  * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */
 
 public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnectedException {

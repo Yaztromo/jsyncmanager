@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.9 2003/05/02 16:21:32 dingodave Exp $
+// $Id: JSCSVCell.java,v 1.10 2003/05/02 16:30:20 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -42,8 +42,8 @@ import java.util.Vector;
  * for all the data items.
  * All binary values will be encoded using the "0x<hex>;" XML-compatible encoding.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:21:32 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
+ * @version $Revision: 1.10 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {
@@ -191,7 +191,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     /** Writes the cell to the BufferedWriter output stream.
      * @param output BufferedOutput stream to be written to.
-     * @throws java.io.IOException
+     * @exception java.io.IOException
      */
     public void write(java.io.BufferedWriter output) throws IOException {
         String tmpstr = new String("\"");
@@ -331,7 +331,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     /** Unescapes the value of the current JSCSVCell.
      * @return byte byte value of the cell
-     * @throws NumberFormatException If the cell value is not a numerical value.
+     * @exception NumberFormatException If the cell value is not a numerical value.
      */
     public byte unescapeByte() throws NumberFormatException {
         return Byte.valueOf(getValue(), 10).byteValue();
@@ -342,7 +342,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Unescapes the value of the given String.
      * @param input String value to be handled.
      * @return byte byte value of the cell
-     * @throws NumberFormatException If the cell value is not a numerical value.
+     * @exception NumberFormatException If the cell value is not a numerical value.
      */
     public static byte unescapeByte(String input) throws NumberFormatException {
         return Byte.valueOf(input, 10).byteValue();
@@ -386,7 +386,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Unescapes the value of the cell content to a int type.
      * @param input String value to be handled.
      * @return int Integer value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public int unescapeInt() throws NumberFormatException {
         return Integer.valueOf(getValue(), 10).intValue();
@@ -397,7 +397,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Unescapes the value of the given String to a int type.
      * @param input String value to be handled.
      * @return int Integer value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public static int unescapeInt(String input) throws NumberFormatException {
         return Integer.valueOf(input, 10).intValue();
@@ -407,7 +407,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     /** Unescapes the value of the cell content to a long type.
      * @return long Long value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public long unescapeLong() throws NumberFormatException {
         return Long.valueOf(getValue(), 10).longValue();
@@ -418,7 +418,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Unescapes the value of the given String to a long type.
      * @param input String value to be handled.
      * @return long Long value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public static long unescapeLong(String input) throws NumberFormatException {
         return Long.valueOf(input, 10).longValue();
@@ -428,7 +428,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     /** Unescapes the value of the cell content to a float type.
      * @return float Float value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public float unescapeFloat() throws NumberFormatException {
         return Float.valueOf(getValue()).floatValue();
@@ -439,7 +439,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Unescapes the value of the given String to a float type.
      * @param input String value to be handled.
      * @return float Float value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public static float unescapeFloat(String input) throws NumberFormatException {
         return Float.valueOf(input).floatValue();
@@ -449,7 +449,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     /** Unescapes the value of the cell content to a double type.
      * @return double Double value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public double unescapeDouble() throws NumberFormatException {
         return Double.valueOf(getValue()).doubleValue();
@@ -460,7 +460,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Unescapes the value of the given String to a double type.
      * @param input String value to be handled.
      * @return double Double value of the cell
-     * @throws java.lang.NumberFormatException
+     * @exception java.lang.NumberFormatException
      */
     public static double unescapeDouble(String input) throws NumberFormatException {
         return Double.valueOf(input).doubleValue();
@@ -470,7 +470,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     
     /** Unescapes the value of the cell content to a boolean type.
      * @return boolean Boolean value of the cell
-     * @throws java.lang.IllegalArgumentException If the value of the cell content is not "true" or "false".
+     * @exception java.lang.IllegalArgumentException If the value of the cell content is not "true" or "false".
      */
     public boolean unescapeBoolean() throws IllegalArgumentException {
         boolean tmpbool = false;

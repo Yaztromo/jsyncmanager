@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseDBCSV.java,v 1.6 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: ExpenseDBCSV.java,v 1.7 2003/05/02 18:32:44 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:52 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:44 $.
+ * @version $Revision: 1.7 $
  */
 public class ExpenseDBCSV extends DLPRecordCSV {
     /** org.w3c.dom.Document document */
@@ -99,7 +99,7 @@ public class ExpenseDBCSV extends DLPRecordCSV {
     
     /** Create new ExpenseDBCSV from File.
      * @param document CSV Document file
-     * @throws IOException IOException thrown
+     * @exception IOException IOException thrown
      */
     public ExpenseDBCSV(File document) throws java.io.IOException {
         super(document);
@@ -109,7 +109,7 @@ public class ExpenseDBCSV extends DLPRecordCSV {
     
     /** Create new ExpenseDBCSV with InputStreamReader stream input.
      * @param inputfile InputStreamReader input
-     * @throws IOException IOException thrown
+     * @exception IOException IOException thrown
      */
     public ExpenseDBCSV(InputStreamReader inputfile) throws java.io.IOException {
         super(inputfile);
@@ -204,7 +204,7 @@ public class ExpenseDBCSV extends DLPRecordCSV {
     
     /** Read the InputStreadReader input and parse the contents into a JSCSVDocument document.
      * @param inputfile InputStreamReader
-     * @throws IOException IOException
+     * @exception IOException IOException
      */
     public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
         super.readDocument(inputfile);

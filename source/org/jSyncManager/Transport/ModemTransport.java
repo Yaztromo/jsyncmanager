@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.13 2003/04/13 22:48:11 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.14 2003/04/15 22:33:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
-  * @version $Revision: 1.13 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/15 22:33:03 $.
+  * @version $Revision: 1.14 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -418,7 +418,7 @@ public void initialize() throws TransportException {
 /** Initialize the port.
   * @param properties a reference to the properties file containing configuration information.
   * @param id the transport ID number to load data for.
-  * @throws TransportException if there is a problem initializing the transport.
+  * @exception TransportException if there is a problem initializing the transport.
   */
 
 public void initialize(Properties properties, int id) throws TransportException {

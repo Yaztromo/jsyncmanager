@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 1.8 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: DLPRecordXML.java,v 1.9 2003/05/02 17:37:58 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:37:58 $.
+ * @version $Revision: 1.9 $
  */
 public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocument {
    /** JSXMLElement document */
@@ -70,8 +70,8 @@ public DLPRecordXML(String name) {
     
 /** Create new DLPRecordXML from given DLPRecord.
  * @param rec DLPRecord to be parsed into element.
- * @throws javax.xml.parsers.ParserConfigurationException
- * @throws org.xml.sax.SAXException
+ * @exception javax.xml.parsers.ParserConfigurationException
+ * @exception org.xml.sax.SAXException
  */
 public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
    this.record = rec;
@@ -81,8 +81,8 @@ public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationE
     
 /** Create new DLPRecordXML from given InputStreamReader stream input.
  * @param inputfile InputStreamReader stream to be parsed into element.
- * @throws org.jdom.JDOMException
- * @throws java.io.IOException
+ * @exception org.jdom.JDOMException
+ * @exception java.io.IOException
  */
 public DLPRecordXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    super(inputfile);
@@ -130,7 +130,7 @@ public String getDTD() {
     
 /** Read document from an JSXMLElement  and parse.
  * @param elem JSXMLElement to parse document from.
- * @throws IOException
+ * @exception IOException
  */
 public void readDocument(JSXMLElement elem) throws IOException{
    if ((elem != null) && elem.getName().equals(RECORDNAME)) {

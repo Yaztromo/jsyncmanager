@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 1.10 2003/05/02 17:41:53 dingodave Exp $
+// $Id: DateBookDBXML.java,v 1.11 2003/05/02 17:59:00 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -44,8 +44,8 @@ import org.jSyncManager.API.Protocol.Util.JSXMLDate;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:53 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:59:00 $.
+ * @version $Revision: 1.11 $
  */
 public class DateBookDBXML extends DLPRecordXML {
    public static String XMLNAME = "jSyncManagerDateBookDB";
@@ -193,8 +193,8 @@ public JSXMLElement DBRecordEntry(DateBookRecordEntry rec) {
     
 /** Read JSXMLDocument through InputStreamReader and parse into the JSCSVDocument.
  * @param inputfile InputStreamReader input.
- * @throws JDOMException JDOMException thrown.
- * @throws IOException IOException thrown.
+ * @exception JDOMException JDOMException thrown.
+ * @exception IOException IOException thrown.
  */
 public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    super.readDocument(inputfile);

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.13 2003/05/02 16:30:20 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.14 2003/05/02 17:59:01 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,8 +41,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:59:01 $.
+ * @version $Revision: 1.14 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
@@ -67,8 +67,8 @@ public JSXMLDocument(String name) {
     
 /** Scan through org.jdom.Document document.
  * @param inputfile InputStreamReader to parse document from.
- * @throws JDOMException
- * @throws IOException
+ * @exception JDOMException
+ * @exception IOException
  */
 public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOException {
    this();
@@ -79,8 +79,8 @@ public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOExcept
 
 /** Read document from InputStreadReader and parse.
  * @param inputfile InputStreamReader to parse document from.
- * @throws JDOMException
- * @throws IOException
+ * @exception JDOMException
+ * @exception IOException
  */
 public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(true);
@@ -92,7 +92,7 @@ public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMExcept
     
 /** Write out org.jdom.Document document to the given OutputStreamWriter stream.
  * @param outputfile OutputStreamWriter to stream the output to.
- * @throws IOException
+ * @exception IOException
  */
 public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOException {
    org.jdom.output.XMLOutputter output = new org.jdom.output.XMLOutputter("   ", true);

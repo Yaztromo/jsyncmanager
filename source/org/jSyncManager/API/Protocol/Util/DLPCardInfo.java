@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPCardInfo.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: DLPCardInfo.java,v 1.5 2003/04/23 03:20:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,64 +34,71 @@ import java.io.Serializable;
 /** DLPCardInfo class.
   * This class hold info on memory card information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:19 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DLPCardInfo implements Serializable {
-	private int cardNumber;
-	private int cardVersion;
-	private DLP_Date creationTime;
-	private int romSize;
-	private int ramSize;
-	private int freeRam;
-	private String cardName;
-	private String cardManufacturer;
+   /** A field to store the card number.                                   */
+	private int cardNumber=0;
+
+   /** A field to store the card version.                                  */
+	private int cardVersion=0;
+
+   /** A field to store the cards creation (manufacturing) time.           */
+	private DLP_Date creationTime=null;
+
+   /** A field to store the amount of ROM on the card.                     */
+	private int romSize=0;
+
+   /** A field to store the amount of RAM on the card.                     */
+	private int ramSize=0;
+
+   /** A field to store the amount of free RAM on the card.                */
+	private int freeRam=0;
+
+   /** A field to store the name of the card.                              */
+	private String cardName=null;
+
+   /** A field to store the name of the cards manufacturer.                */
+	private String cardManufacturer=null;
 
 // ==========================================================================
 
+/** Construct a new Card Info object with null values.
+  */
 private DLPCardInfo() {
-	cardNumber = 0;
-	cardVersion = 0;
-	creationTime = null;
-	romSize = 0;
-	ramSize = 0;
-	freeRam = 0;
-	cardName = null;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
+/** Construct a new Card Info object using the specified card info byte array.
+  * @param data a byte array containing PalmOS formatted card information.
+  * @exception DLPFunctionCallException thrown if an error occurs parsing the card info byte array.
+  */
 public DLPCardInfo(byte data[]) throws DLPFunctionCallException {
-	cardNumber = 0;
-	cardVersion = 0;
-	creationTime = null;
-	romSize = 0;
-	ramSize = 0;
-	freeRam = 0;
-	cardName = null;
 	int i = 0;
-	byte abyte1[] = new byte[8];
+	byte temp[] = new byte[8];
 
 	try {
 		i++;
 		setCardNumber(UnsignedByte.intValue(data[i++]));
 		setCardVersion(UnsignedByte.intValue(data[i++]) * 256 + UnsignedByte.intValue(data[i++]));
-		System.arraycopy(data, i, abyte1, 0, 8);
+		System.arraycopy(data, i, temp, 0, 8);
 
-		setCreationTime(new DLP_Date(abyte1));
+		setCreationTime(new DLP_Date(temp));
 		setRomSize(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
 		setRamSize(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
 		setFreeRam(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
 		i = UnsignedByte.intValue(data[i++]);
-		abyte1 = new byte[i];
-		System.arraycopy(data, 26, abyte1, 0, i);
+		temp = new byte[i];
+		System.arraycopy(data, 26, temp, 0, i);
 		
-		setCardName(new String(abyte1));
-		abyte1 = new byte[UnsignedByte.intValue(data[25])];
-		System.arraycopy(data, 26+i, abyte1, 0, abyte1.length);
+		setCardName(new String(temp));
+		temp = new byte[UnsignedByte.intValue(data[25])];
+		System.arraycopy(data, 26+i, temp, 0, temp.length);
 		
-		setCardManufacturer(new String(abyte1));
+		setCardManufacturer(new String(temp));
 	} catch(Exception exception) {
 		throw new DLPFunctionCallException(exception.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
@@ -99,102 +106,153 @@ public DLPCardInfo(byte data[]) throws DLPFunctionCallException {
 
 // ==========================================================================
 
+/** Retreives the name of the cards manufacturer.
+  * @return  the name of the cards manufacturer.
+  */
 public String getCardManufacturer() {
 	return cardManufacturer;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the name of the card.
+  * @return  the name of the card.
+  */
 public String getCardName() {
 	return cardName;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the card number.
+  * @return  the card number.
+  */
 public int getCardNumber() {
 	return cardNumber;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the cards version information.
+  * @return  the cards version information.
+  */
 public int getCardVersion() {
 	return cardVersion;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the creation time.
+  * @return  the creation time.
+  */
 public DLP_Date getCreationTime() {
 	return creationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the amount of free RAM.
+  * @return  the amount of free RAM.
+  */
 public int getFreeRam() {
 	return freeRam;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the total RAM size of the card.
+  * @return  the total RAM size of the card.
+  */
 public int getRamSize() {
 	return ramSize;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the total ROM size of the card.
+  * @return  the total ROM size of the card.
+  */
 public int getRomSize() {
 	return romSize;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the card manufacturer name.
+  * @param s the card manufacturer name.
+  */
 private void setCardManufacturer(String s) {
 	cardManufacturer = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the card name.
+  * @param s the card name.
+  */
 private void setCardName(String s) {
 	cardName = s;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the logical card number.
+  * @param i the logical card number.
+  */
 private void setCardNumber(int i) {
 	cardNumber = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the cards version.
+  * @param i the cards version.
+  */
 private void setCardVersion(int i) {
 	cardVersion = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-private void setCreationTime(DLP_Date dlp_date) {
-	creationTime = dlp_date;
+/** Sets the cards creation time.
+  * @param time the cards creation time.
+  */
+private void setCreationTime(DLP_Date time) {
+	creationTime = time;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the amount of free RAM reported by the card.
+  * @param i the amount of free RAM reported by the card.
+  */
 private void setFreeRam(int i) {
 	freeRam = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the amount of RAM reported by the card.
+  * @param i the amount of RAM reported by the card.
+  */
 private void setRamSize(int i) {
 	ramSize = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the amount of ROM reported by the card.
+  * @param i the amount of ROM reported by the card.
+  */
 private void setRomSize(int i) {
 	romSize = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Converts the contents of the Card Info object to a human-readable String.
+  * @return  the contents of the Card Info object to a human-readable String.
+  */
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	stringbuffer.append("  Card Number:        " + cardNumber + "\n");
@@ -211,3 +269,4 @@ public String toString() {
 // ==========================================================================
 
 } // end-class
+

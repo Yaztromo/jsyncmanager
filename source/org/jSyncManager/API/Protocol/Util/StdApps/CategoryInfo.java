@@ -20,66 +20,98 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 1.9 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: CategoryInfo.java,v 1.10 2003/04/23 00:22:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 // ==========================================================================
 
-/**
+/** A class to hold Category information for the standard PalmOS databases.
+  * This class is also usuable for any other databases that follow the PalmOS 
+  * categury information standards.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
+  * @version $Revision: 1.10 $
   */
 
 public class CategoryInfo {
-	private String categoryName;
-	private byte categoryID;
-	private boolean modifiedFlag;
+   /** A field to store the name of the category.                          */
+	private String categoryName="";
+
+   /** The ID number for this category.                                    */
+	private byte categoryID=0;
+
+   /** The modified flag for this category.
+     * this flag is set by the handheld if the user has changed this category
+     * in some manner, typically by changing its name.
+     * <P>Set to <b>true</b> if this category has been modified, <b>false</b> otherwise.</P>
+     */
+	private boolean modifiedFlag=false;
+
+   /** The maximum number of categories allowed in a single database.      */
 	public static final byte MAX_CATEGORIES = 16;
+
+   /** The maximum length, in bytes, of a categories name.                 */
 	public static final byte MAX_NAME_LENGTH = 16;
 
 // ==========================================================================
 
+/** Construct a new Category Info object using null information.
+  */
 public CategoryInfo() {
-	modifiedFlag = false;
-	categoryName = "";
-	categoryID = 0;
 } // end-constructor
 
 // ==========================================================================
 
+/** Retreives the ID number for this category.
+  * @return the ID number for this category.
+  */
 public byte getCategoryID() {
 	return categoryID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the name of this category.
+  * @return the name of this category.
+  */
 public String getCategoryName() {
 	return categoryName;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the modified flag for this category.
+  * @return <b>true</b> if this category has been modified, <b>false</b> otherwise.
+  */
 public boolean getModifiedFlag() {
 	return modifiedFlag;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setCategoryID(byte byte0) {
-	categoryID = byte0;
+/** Sets the ID number for this category.
+  * @param id the ID number for this category.
+  */
+public void setCategoryID(byte id) {
+	categoryID = id;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setCategoryName(String s) {
-	categoryName = s;
+/** Sets the name of this category.
+  * @param name the name of this category.
+  */
+public void setCategoryName(String name) {
+	categoryName = name;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Sets the modified flag for this category.
+  * @param flag set to <b>true</b> if this category has been modified, <b>false</b> otherwise.
+  */
 void setModifiedFlag(boolean flag) {
 	modifiedFlag = flag;
 } // end-method

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 1.9 2003/05/02 18:32:46 dingodave Exp $
+// $Id: ToDoListDBXML.java,v 1.10 2003/05/07 05:11:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -43,8 +43,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:46 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:11:30 $.
+ * @version $Revision: 1.10 $
  */
 public class ToDoListDBXML extends DLPRecordXML {
     public static String XMLNAME = "jSyncManagerToDoListDB";
@@ -84,8 +84,8 @@ public class ToDoListDBXML extends DLPRecordXML {
     
     /** Create new ToDoListDBScanner with InputStreamReader stream input.
      * @param inputfile InputStreamReader
-     * @throws JDOMException JDOMException thrown.
-     * @throws IOException IOException thrown.
+     * @exception JDOMException JDOMException thrown.
+     * @exception IOException IOException thrown.
      */
     public ToDoListDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
@@ -144,7 +144,7 @@ public class ToDoListDBXML extends DLPRecordXML {
     
     /** Read JSXMLDocument through InputStreamReader and parse into XML Document.
      * @param inputfile InputStreamReader input.
-     * @throws IOException IOException thrown.
+     * @exception IOException IOException thrown.
      */
     public void readDocument(InputStreamReader inputfile) throws IOException {
         readDocument(inputfile);

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseDBXML.java,v 1.7 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: ExpenseDBXML.java,v 1.8 2003/05/02 18:32:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -47,8 +47,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:59:01 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:47 $.
+ * @version $Revision: 1.8 $
  */
 public class ExpenseDBXML extends DLPRecordXML {
     /** org.w3c.dom.Document document */
@@ -91,8 +91,8 @@ public class ExpenseDBXML extends DLPRecordXML {
     
     /** Create new ExpenseDBScanner with InputStreamReader stream input.
      * @param inputfile InputStreamReader
-     * @throws JDOMException JDOMException thrown.
-     * @throws IOException IOException thrown.
+     * @exception JDOMException JDOMException thrown.
+     * @exception IOException IOException thrown.
      */
     public ExpenseDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
@@ -148,8 +148,8 @@ public class ExpenseDBXML extends DLPRecordXML {
     
     /** Read JSXMLDocument through InputStreamReader and parse into XML Document.
      * @param inputfile InputStreamReader input.
-     * @throws JDOMException JDOMException thrown.
-     * @throws IOException IOException thrown.
+     * @exception JDOMException JDOMException thrown.
+     * @exception IOException IOException thrown.
      */
     public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super.readDocument(inputfile);

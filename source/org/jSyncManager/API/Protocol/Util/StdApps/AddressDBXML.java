@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.11 2003/05/02 17:59:01 dingodave Exp $
+// $Id: AddressDBXML.java,v 1.12 2003/05/02 18:32:43 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -43,8 +43,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:59:01 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:43 $.
+ * @version $Revision: 1.12 $
  */
 public class AddressDBXML extends DLPRecordXML {
     /** XML Database name. */
@@ -88,8 +88,8 @@ public class AddressDBXML extends DLPRecordXML {
     
     /** Create new AddressDBScanner with InputStreamReader stream input.
      * @param inputfile InputStreamReader
-     * @throws JDOMException JDOMException thrown.
-     * @throws IOException IOException thrown.
+     * @exception JDOMException JDOMException thrown.
+     * @exception IOException IOException thrown.
      */
     public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
@@ -211,8 +211,8 @@ public class AddressDBXML extends DLPRecordXML {
     
     /** Read JSXMLDocument through InputStreamReader and parse into XML Document.
      * @param inputfile InputStreamReader input.
-     * @throws JDOMException JDOMException thrown.
-     * @throws IOException IOException thrown.
+     * @exception JDOMException JDOMException thrown.
+     * @exception IOException IOException thrown.
      */
     public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super.readDocument(inputfile);

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordWriter.java,v 1.3 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DLPRecordWriter.java,v 1.4 2003/05/02 17:37:58 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see java.io.OutputStreamWriter
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:37:58 $.
+ * @version $Revision: 1.4 $
  */
 public class DLPRecordWriter extends Writer {
     
@@ -78,7 +78,7 @@ public DLPRecordWriter(DLPRecord dlprec, OutputStreamWriter out) {
 // ==========================================================================
 
 /** Close the Writer stream.
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public void close() throws java.io.IOException {
    if (os != null) {
@@ -90,7 +90,7 @@ public void close() throws java.io.IOException {
 // --------------------------------------------------------------------------
 
 /** Flush the Writer stream.
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public void flush() throws java.io.IOException {
    if (os != null) {
@@ -111,7 +111,7 @@ public String toString() {
 
 /* Write a char array to the output stream
  * @param values char array of values
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public void write(char[] values) throws java.io.IOException {
    if (os != null) {
@@ -123,7 +123,7 @@ public void write(char[] values) throws java.io.IOException {
 
 /* Write an int to the output stream
  * @param param int value to be written
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public void write(int param) throws java.io.IOException {
    if (os != null) {
@@ -152,7 +152,7 @@ public void write(char[] values, int offset, int length) throws java.io.IOExcept
 
 /** Write a StringBuffer to the output stream.
   * @param  buff  StringBuffer to be written.
-  * @throws java.io.IOException  If an I/O error occurs
+  * @exception java.io.IOException  If an I/O error occurs
   */
 public void write(StringBuffer buff) throws java.io.IOException {
    for (int i = 0; i < buff.length(); i++) {
@@ -164,7 +164,7 @@ public void write(StringBuffer buff) throws java.io.IOException {
 
 /** Write a String to the output stream.
   * @param  buff  String to be written.
-  * @throws java.io.IOException  If an I/O error occurs
+  * @exception java.io.IOException  If an I/O error occurs
   */
 public void write(String buff) throws java.io.IOException {
    getOs().write(buff);

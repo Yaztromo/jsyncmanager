@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.10 2003/05/02 16:30:20 dingodave Exp $
+// $Id: JSCSVDocument.java,v 1.11 2003/05/02 17:37:58 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -40,8 +40,8 @@ import java.util.Vector;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:37:58 $.
+ * @version $Revision: 1.11 $
  */
 public class JSCSVDocument extends java.lang.Object {
     private Vector document = null;
@@ -67,7 +67,7 @@ public JSCSVDocument() {
     
 /** Create new JSCSVDocument with java.io.File document instance.
  * @param document External File object to be parsed into the document.
- * @throws IOException
+ * @exception IOException
  */
 public JSCSVDocument(java.io.File document) throws java.io.IOException {
    parse(document);
@@ -77,7 +77,7 @@ public JSCSVDocument(java.io.File document) throws java.io.IOException {
     
 /** Create new JSCSVDocument from an InputStreamReader stream.
  * @param inputfile InputStreamReader stream to parse the document contents from.
- * @throws IOException
+ * @exception IOException
  */
 public JSCSVDocument(InputStreamReader inputfile) throws  java.io.IOException {
    readDocument(inputfile);
@@ -87,7 +87,7 @@ public JSCSVDocument(InputStreamReader inputfile) throws  java.io.IOException {
     
 /** Read and parse the contents from an InputStreamReader stream.
  * @param inputfile InputStreamReader stream to parse the document contents from.
- * @throws IOException
+ * @exception IOException
  */
 public void readDocument(InputStreamReader inputfile) throws  java.io.IOException {
    parse(inputfile);
@@ -154,7 +154,7 @@ protected void setElementAt(JSCSVCell cell, String title, int row, int col) {
  * @param row Row number (index starts at 0) to insert the cell.
  * @param col Column number (index starts at 0) to insert the cell.
  * @return cell JSCSVCell type value to insert into the document.
- * @throws ArraIndexOutOfBoundException Thrown if the row,col given is outside the boundaries of the current document's values.
+ * @exception ArraIndexOutOfBoundException Thrown if the row,col given is outside the boundaries of the current document's values.
  */
 protected JSCSVCell elementAt(int row, int col) throws ArrayIndexOutOfBoundsException {
    JSCSVCell tmpcell = null;
@@ -169,7 +169,7 @@ protected JSCSVCell elementAt(int row, int col) throws ArrayIndexOutOfBoundsExce
 // --------------------------------------------------------------------------
 
 /** Parse the document and insert elements as needed.
- * @throws IOException
+ * @exception IOException
  */
 protected void parse() throws java.io.IOException {
    String line = null;
@@ -183,7 +183,7 @@ protected void parse() throws java.io.IOException {
     
 /** Parse the document from the input BufferedReader stream and insert elements as needed.
  * @param input BufferedReader stream to be parsed.
- * @throws IOException
+ * @exception IOException
  */
 public void parse(BufferedReader input) throws java.io.IOException {
    reader = input;
@@ -194,7 +194,7 @@ public void parse(BufferedReader input) throws java.io.IOException {
     
 /** Parse a CSV style document from the input InputStreamReader stream and insert elements as needed.
  * @param input InputStreamReader stream to be parsed.
- * @throws IOException
+ * @exception IOException
  */
 public void parse(InputStreamReader input) throws java.io.IOException {
    parse(new BufferedReader(input));
@@ -204,8 +204,8 @@ public void parse(InputStreamReader input) throws java.io.IOException {
     
 /** Parse the document from the input java.io.File and insert elements as needed.
  * @param input File object to be parsed.
- * @throws FileNotFoundException
- * @throws IOException
+ * @exception FileNotFoundException
+ * @exception IOException
  */
 public void parse(File input) throws java.io.FileNotFoundException, java.io.IOException  {
    parse(new BufferedReader(new FileReader(input)));
@@ -326,7 +326,7 @@ public String getValue(int row, int col) {
    
 /** Write the current document to the given OutputStreamWriter stream.
  * @param outputfile OutputStreamWriter to output the document to.
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOException {
    BufferedWriter writer = new BufferedWriter(outputfile);
@@ -337,7 +337,7 @@ public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOExcept
     
 /** Write the current document to the given BufferedWriter stream.
  * @param outputfile BufferedWriter to output the document to.
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public void writeDocument(BufferedWriter outputfile) throws java.io.IOException {
    for (int row = 0; row < document.size(); row++) {
@@ -351,7 +351,7 @@ public void writeDocument(BufferedWriter outputfile) throws java.io.IOException 
     
 /** Write the document row at the given index row to the given BufferedWriter stream.
  * @param outputfile BufferedWriter to output the document to.
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public void writeDataRow(BufferedWriter outputfile, int row) throws java.io.IOException {
    int indent = 0;
@@ -418,7 +418,7 @@ public String[] readStringArrayCell(JSCSVCell  node) {
     
 /** Get GregorianCalendar value of node JSCSVCell object.
  * @param node JSCSVCell to get value from.
- * @throws java.text.ParseException Thrown if the cell contents are NOT a Calendar type.
+ * @exception java.text.ParseException Thrown if the cell contents are NOT a Calendar type.
  * @return GregorianCalendar value.
  */
 public GregorianCalendar readCalendarCell(JSCSVCell  node) throws java.text.ParseException {

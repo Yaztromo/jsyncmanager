@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.8 2003/05/02 19:27:04 dingodave Exp $
+// $Id: DLPRecordCSV.java,v 1.9 2003/05/07 05:11:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 19:27:04 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:11:30 $.
+ * @version $Revision: 1.9 $
  */
 public class DLPRecordCSV extends JSCSVDocument {
     private transient DLPRecord record = null;
@@ -86,7 +86,7 @@ public DLPRecordCSV(DLPRecord rec)  {
 
 /** Create new DLPRecordXML from given java.io.File input.
  * @param document java.io.File object to be parsed into element.
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public DLPRecordCSV(File document) throws java.io.IOException {
    super(document);
@@ -96,7 +96,7 @@ public DLPRecordCSV(File document) throws java.io.IOException {
 
 /** Create new DLPRecordXML from given InputStreamReader stream input.
  * @param inputfile InputStreamReader stream to be parsed into element.
- * @throws java.io.IOException
+ * @exception java.io.IOException
  */
 public DLPRecordCSV(InputStreamReader inputfile) throws java.io.IOException {
    super(inputfile);
@@ -106,7 +106,7 @@ public DLPRecordCSV(InputStreamReader inputfile) throws java.io.IOException {
 
 /** Read document from an InputStreamReader stream and parse.
  * @param inputfile InputStreamReader to parse document from.
- * @throws IOException
+ * @exception IOException
  */
 public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
    super.readDocument(inputfile);

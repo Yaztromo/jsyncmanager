@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.15 2003/04/13 22:48:11 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.16 2003/04/15 22:33:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/15 22:33:03 $.
+  * @version $Revision: 1.16 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -120,7 +120,7 @@ public void close() throws TransportException {
 
 /** This method overrides Object.finalize() in order to ensure that the underlying 
   * Java Comm API connection to the serial handler is properly shut down.
-  * @throws Throwable a Throwable as per Object.finalize().
+  * @exception Throwable a Throwable as per Object.finalize().
   * @see Object#finalize
   */
 
@@ -390,7 +390,7 @@ public int getPreferredSyncSpeed() {
 /** Initialize the port.
   * @param properties a reference to the properties file containing configuration information.
   * @param id the transport ID number to load data for.
-  * @throws TransportException if there is a problem initializing the transport.
+  * @exception TransportException if there is a problem initializing the transport.
   */
 
 public void initialize(Properties properties, int id) throws TransportException {

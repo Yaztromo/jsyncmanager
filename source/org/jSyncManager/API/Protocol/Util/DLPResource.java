@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPResource.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLPResource.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,118 +34,167 @@ import java.io.Serializable;
 /** DLPResource class.
   * This class holds a single data resource.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
-  
 public class DLPResource implements Serializable {
-	private int resourceType;
-	private char resourceID;
-	private char index;
-	private char resourceSize;
-	private byte data[];
-	public static final byte DELETE_ALL = -128;
+   /** A field to hold the resource type value.                            */
+   private int resourceType=0;
+
+   /** A field to hold the resource ID for this resource.                  */
+   private char resourceID=0;
+
+   /** A field to hold the index value for this resource.                  */
+   private char index=0;
+
+   /** A field to store the size of this resource.                         */
+   private char resourceSize=0;
+
+   /** A field to store the data contained within this resource.           */
+   private byte data[]=null;
+
+   /** A flag to denote that all resources should be deleted during a delete operation.
+     * Specifying this flag during a call to JHotSync.deleteResource will cause all 
+     * resources in the specified database to be deleted.
+     * @see org.jSyncManager.API.Protocol.JHotSync#deleteResource
+     */
+   public static final byte DELETE_ALL = (byte)0x80;
 
 // ==========================================================================
 
+/** Construct a new Resource object with null/zeroed values.
+  */
 DLPResource() {
-	resourceType = 0;
-	resourceID = 0;
-	index = 0;
-	resourceSize = 0;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-public DLPResource(byte abyte0[]) throws DLPFunctionCallException	{
-	resourceType = 0;
-	resourceID = 0;
-	index = 0;
-	resourceSize = 0;
-	int i = 0;
+/** Create a new Resource object based on the provided resource byte array.
+  * @param data a byte array from the handheld representing a resource.
+  * @exception DLPFunctionCallException thrown if there are any parsing errors.
+  */
+public DLPResource(byte data[]) throws DLPFunctionCallException {
+   int i = 0;
 
-	try {
-		setResourceType(UnsignedByte.unsignedBytes2Int(abyte0[i++], abyte0[i++], abyte0[i++], abyte0[i++]));
-		setResourceID(UnsignedByte.unsignedBytes2Char(abyte0[i++], abyte0[i++]));
-		setIndex(UnsignedByte.unsignedBytes2Char(abyte0[i++], abyte0[i++]));
-		setResourceSize(UnsignedByte.unsignedBytes2Char(abyte0[i++], abyte0[i++]));
-		data = new byte[getResourceSize()];
-		//for(int j = 0; j < data.length; j++) data[j] = abyte0[i++];
-		System.arraycopy(abyte0, i, data, 0, data.length);
-	} catch(Throwable throwable) {
-		throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
-	}
+   try {
+      setResourceType(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
+      setResourceID(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
+      setIndex(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
+      setResourceSize(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
+      data = new byte[getResourceSize()];
+      System.arraycopy(data, i, data, 0, data.length);
+   } catch(Throwable throwable) {
+      throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
+   }
 } // end-constructor
 
 // ==========================================================================
 
+/** Retreives the data portion of the resource.
+  * @return  the data portion of the resource.
+  */
 public byte[] getData() {
-	return data;
+   return data;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the index of the resource.
+  * @return  the index of the resource.
+  */
 public char getIndex() {
-	return index;
+   return index;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the ID number associated with this resource.
+  * @return  the ID number associated with this resource.
+  */
 public char getResourceID() {
-	return resourceID;
+   return resourceID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the size of this resource.
+  * @return  the size of this resource.
+  */
 public char getResourceSize() {
-	return resourceSize;
+   return resourceSize;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the type of this resource.
+  * @return the type of this resource.
+  */
 public int getResourceType() {
-	return resourceType;
+   return resourceType;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the String representing this resources type value.
+  * @return  the String representing this resources type value.
+  */
 public String getResourceTypeString() {
-	byte abyte0[] = new byte[4];
-	int i = 0;
-	for(int j = 0x1000000; j > 0; j /= 256) abyte0[i++] = (byte)((resourceType & j * 255) / j);
-	return new String(abyte0);
+   byte temp[] = new byte[4];
+   int i = 0;
+   for(int j = 0x1000000; j > 0; j /= 256) temp[i++] = (byte)((resourceType & j * 255) / j);
+   return new String(temp);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setData(byte abyte0[]) {
-	data = abyte0;
+/** Sets the data array for this resource.
+  * @param data the data array for this resource.
+  */
+public void setData(byte data[]) {
+   this.data = data;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setIndex(char c) {
-	index = c;
+/** Sets the index value to be associated with this resource.
+  * If you're creating your own Resource object from scratch, you can set
+  * this value to 0, as the handheld will normally assign this value.
+  * @param i the index value for this resource.
+  */
+public void setIndex(char i) {
+   index = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setResourceID(char c) {
-	resourceID = c;
+/** Sets the resource ID to be associated with this resource.
+  * If you're creating your own Resource object from scratch, you can set
+  * this value to 0, as the handheld will normally assign this value.
+  * @param id the resource ID number for this resource.
+  */
+public void setResourceID(char id) {
+   resourceID = id;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setResourceSize(char c) {
-	resourceSize = c;
+/** Sets the size of this resource.
+  * @param size the size of this resource.
+  */
+public void setResourceSize(char size) {
+   resourceSize = size;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-void setResourceType(int i) {
-	resourceType = i;
+/** Sets this resources type.
+  * @param this resources type.
+  */
+public void setResourceType(int i) {
+   resourceType = i;
 } // end-method
 
 // ==========================================================================
 
 } // end-class
+

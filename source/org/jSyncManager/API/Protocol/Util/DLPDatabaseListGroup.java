@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseListGroup.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLPDatabaseListGroup.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,26 +35,39 @@ import java.util.Enumeration;
 /** DLPDatabaseList Group class.
   * This class holds information on a group of databases.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
   
 public class DLPDatabaseListGroup implements Enumeration {
-	private char lastIndex;
-	private byte flags;
-	private byte actualCount;
+   /** A field to hold the last index represented by this Database List Group object.  */
+	private char lastIndex=0;
+
+   /** A field to store the flags associated with this object.
+     * @see DLPDatabaseListGroup#MORE_DATABASES
+     */
+	private byte flags=0;
+
+   /** A field to store the actual count of entries in this list group.                */
+	private byte actualCount=0;
+
+   /** A flag to denote that there are more database info to be retreived from the handheld.
+     */
 	public static final byte MORE_DATABASES = -128;
-	private int nextPtr;
-	private DLPDatabaseInfo dbInfo[];
+
+   /** The pointer to the next element of the enumeration.                             */
+	private int nextPtr=0;
+
+   /** An array to hold all of the Database Info objects.                              */
+	private DLPDatabaseInfo dbInfo[]=null;
 
 // ==========================================================================
 
+/** Construct a new database list group object based on the byte array retreived from the handheld.
+  * @param groupData the byte array containing the database data list retreived from the handheld.
+  * @exception DLPFunctionCallException thrown if a parsing error occurs.
+  */
 public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
-	lastIndex = 0;
-	flags = 0;
-	actualCount = 0;
-	nextPtr = 0;
-	dbInfo = null;
 	int i = 0;
 
 	try {
@@ -74,7 +87,6 @@ public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
 			i+=44;k=44;
 
 			for(; groupData[i] != 0; nextDB[k++] = groupData[i++]);
-			//while (i<groupData.length && groupData[i]==0) i++;
          i=startIndex+size;
 			dbInfo[j] = new DLPDatabaseInfo(nextDB);
 		}
@@ -86,72 +98,113 @@ public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
 
 // ==========================================================================
 
-public static DLPDatabaseListGroup bytes2DBList(byte abyte0[]) throws DLPFunctionCallException {
-	return new DLPDatabaseListGroup(abyte0);
+/** Converts a list of database information to a Database List group object.
+  * @param data a byte array of database list information.
+  * @exception DLPFunctionCallException thrown if there are any array parsing errors.
+  */
+public static DLPDatabaseListGroup bytes2DBList(byte data[]) throws DLPFunctionCallException {
+	return new DLPDatabaseListGroup(data);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public boolean checkFlag(byte byte0) {
-	return (flags & byte0) != 0;
+/** Tests to see if the specified flag is present in this object.
+  * @param flag the flag to test.
+  * @return <b>true</b> if the flog is enabled in this object, <b>false</b> otherwise.
+  */
+public boolean checkFlag(byte flag) {
+	return (flags & flag) != 0;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Returns the actual count of databases.
+  * @return the actual count of databases.
+  */
 public byte getActualCount() {
 	return actualCount;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the specified element from the database info array.
+  * @param i the index of the item to query.
+  * @return the Database Info object from the requested index.
+  */
 public DLPDatabaseInfo getElement(int i) {
 	return dbInfo[i];
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the flags associated with this object.
+  * @return  the flags associated with this object.
+  */
 public byte getFlags() {
 	return flags;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Returns the last index number for the database info array.
+  * @return the last index number for the database info array.
+  */
 public char getLastIndex() {
 	return lastIndex;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Tests to see if this enumeration has more elements.
+  * @return <b>true</b> if there are more elements in this enumeration, <b>false</b> otherwise.
+  */
 public boolean hasMoreElements() {
 	return flags == -128;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the next element of this enumeration.
+  * Returned objects are instances of the DLPDatabaseInfo class.
+  * @see DLPDatabaseInfo
+  * @return  the next element of this enumeration.
+  */
 public Object nextElement() {
 	return dbInfo[nextPtr++];
 } // end-method
 
 // --------------------------------------------------------------------------
 
-private void setActualCount(byte byte0) {
-	actualCount = byte0;
+/** Sets the actual count of database info items.
+  * @param count the actual count of database info items.
+  */
+private void setActualCount(byte count) {
+	actualCount = count;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-private void setFlags(byte byte0) {
-	flags = byte0;
+/** Sets the flags for this object.
+  * @param flags the flags for this object.
+  */
+private void setFlags(byte flags) {
+	this.flags = flags;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-private void setLastIndex(char c) {
-	lastIndex = c;
+/** Sets the last index for the database info list.
+  * @param last the last index for the database info list.
+  */
+private void setLastIndex(char last) {
+	lastIndex = last;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Converts this objects data to a human readable String.
+  * @return  this objects data as a human readable String.
+  */
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	for(int i = 0; i < dbInfo.length; i++) stringbuffer.append(dbInfo[i].toString());
@@ -161,3 +214,4 @@ public String toString() {
 // ==========================================================================
 
 } // end-class
+

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailDBXML.java,v 1.9 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: MailDBXML.java,v 1.10 2003/05/02 18:32:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -62,8 +62,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:59:01 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:47 $.
+ * @version $Revision: 1.10 $
  */
 public class MailDBXML extends DLPRecordXML {
     public static String XMLNAME = "jSyncManagerMailDB";
@@ -103,8 +103,8 @@ public class MailDBXML extends DLPRecordXML {
     
     /** Create new MailDBScanner with InputStreamReader stream input.
      * @param inputfile InputStreamReader
-     * @throws JDOMException JDOMException thrown.
-     * @throws IOException IOException thrown.
+     * @exception JDOMException JDOMException thrown.
+     * @exception IOException IOException thrown.
      */
     public MailDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
@@ -184,8 +184,8 @@ public class MailDBXML extends DLPRecordXML {
     
     /** Read JSXMLDocument through InputStreamReader and parse into XML Document.
      * @param inputfile InputStreamReader input.
-     * @throws JDOMException JDOMException thrown.
-     * @throws IOException IOException thrown.
+     * @exception JDOMException JDOMException thrown.
+     * @exception IOException IOException thrown.
      */
     public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super.readDocument(inputfile);

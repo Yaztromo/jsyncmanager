@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitManager.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: ConduitManager.java,v 1.5 2003/04/23 00:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.*;
  * a mechanism for the ConduitHandler to ruquest this information from the
  * underlying synchronization application.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:48 $.
+ * @version $Revision: 1.5 $
  */
 
 public interface ConduitManager {
@@ -83,7 +83,7 @@ public Vector getDBInfo();
   * to directly from the Palm, meaning the info can be slightly out of date.
   * Conduits that need up-to-date info should query the database info directly.
   * @param s the database name to retrieve info for.
-  * @throws DatabaseNotFoundException if the named database does not exist on this device.
+  * @exception DatabaseNotFoundException if the named database does not exist on this device.
   * @return the requested database info object.
   */
 
