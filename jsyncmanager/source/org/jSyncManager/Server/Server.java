@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.19 2004/12/02 04:21:09 yaztromo Exp $
+// $Id: Server.java,v 3.20 2004/12/03 02:20:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -48,8 +48,8 @@ import java.rmi.server.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/02 04:21:09 $.
-  * @version $Revision: 3.19 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/03 02:20:06 $.
+  * @version $Revision: 3.20 $
   */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, ServerRMIInterface {
@@ -205,7 +205,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
          if(!logFile.toUpperCase().equals("CONSOLE")) {
             logToConsole = false;
             try {
-               fos=new FileOutputStream(userHome+File.separator+logFile);
+               fos=new FileOutputStream(userHome+File.separator+logFile, true);
             } catch (Exception e) {
                System.err.println("*** Unable to open the log file");
                System.err.println("The log file may be locked or in use.  The server will \ncontinue with logging disabled.");
