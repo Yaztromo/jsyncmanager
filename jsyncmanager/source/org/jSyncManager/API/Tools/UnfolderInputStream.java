@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CircularQueue.java,v 1.3 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: UnfolderInputStream.java,v 1.1 2004/12/05 07:42:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -41,8 +41,8 @@ import java.io.IOException;
   * Mozilla Sunfire (see <A HREF="https://bugzilla.mozilla.org/show_bug.cgi?id=273039">Mozilla Bugzilla bug #273039</A> 
   * for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/05 07:42:55 $.
+  * @version $Revision: 1.1 $
   */
 
 public class UnfolderInputStream extends InputStream {
@@ -79,21 +79,21 @@ public int read() throws IOException {
    if (numChars > 0) return nextChars[(numChars--)%2];
    
    int val = is.read();
-   if (val != (int)'\r') return val;
+   if (val != (int)'\r' && val != (int)'\n') return val;
 
    // Val is the first character of a fold ('\r').  Record it and check the next character.
-   nextChars[1]=is.read();
+   nextChars[0]=is.read();
    
-   if (nextChars[1]!=(int)'\n') {
+   if (nextChars[0]!=(int)'\n' && nextChars[0]!=(int)'\r') {
       // We have a CR, but no LF.  This is technically an error, but we won't touch it.
       numChars = 1;
       return (int)'\r';
    } // end-if
    
    // If we get here, we're received a CR and LF.  Get the next character.
-   nextChars[0]=is.read();
+   nextChars[1]=is.read();
    
-   if(nextChars[0]!=(int)' ' && nextChars[0]!=(int)'\t') {
+   if(nextChars[1]!=(int)' ' && nextChars[1]!=(int)'\t') {
       // This is just a regular CRLF, with no fold.
       numChars = 2;
       return (int)'\r';
