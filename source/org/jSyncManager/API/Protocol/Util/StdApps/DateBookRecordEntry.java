@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.17 2003/04/23 03:20:21 yaztromo Exp $
+// $Id: DateBookRecordEntry.java,v 1.18 2003/05/11 05:57:54 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A single entry record for a DateBookRecord.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:21 $.
-  * @version $Revision: 1.17 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 05:57:54 $.
+  * @version $Revision: 1.18 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {
@@ -71,18 +71,43 @@ public class DateBookRecordEntry implements java.io.Serializable {
    /** Repeat has no end date.         */
    public static final char REPEAT_TYPE_NO_END_DATE               = (char)0xFFFF;
 
+   /** A flag used to denote that the date/time of this record has been modified.   */
    public static final byte WHEN_MODIFIED       = (byte)0x80;
+
+   /** A flag used to denote that this record has an alarm.                         */
    public static final byte HAS_ALARM_INFO      = (byte)0x40;
+
+   /** A flag used to denote that this record contains repeating information.       */
    public static final byte HAS_REPEAT_INFO     = (byte)0x20;
+
+   /** A flag used to denote that this record contains a note.                      */
    public static final byte HAS_NOTE            = (byte)0x10;
+
+   /** A flag used to denote that this record has repeat exception info.
+     * Exception info is used to denate that there are certain dates where a repeating
+     * record does <u>not</u> occur.
+     */
    public static final byte HAS_EXCEPTION_INFO  = (byte)0x08;
+
+   /** A flag used to denote that this record hasa  description.                    */
    public static final byte HAS_DESCRIPTION     = (byte)0x04;
 
+   /** A bitmap used to clear the date/time modification flag.                      */
    public static final byte CLEAR_WHEN_MODIFIED       = (byte)0x7F;
+
+   /** A bitmap used to clear the "has alarm" flag.                                 */
    public static final byte CLEAR_HAS_ALARM_INFO      = (byte)0xBF;
+
+   /** A bitmap used to clear the record repeat info.                               */
    public static final byte CLEAR_HAS_REPEAT_INFO     = (byte)0xDF;
+
+   /** A bitmap used to clear the flag that this record has a note.                 */
    public static final byte CLEAR_HAS_NOTE            = (byte)0xEF;
+
+   /** A bitmap used to clear the exception information flag.                       */
    public static final byte CLEAR_HAS_EXCEPTION_INFO  = (byte)0xF7;
+
+   /** A bitmap used to clear the "has description" flag.                           */
    public static final byte CLEAR_HAS_DESCRIPTION     = (byte)0xFB;
 
    /** Used to store the appointment flags.  */
@@ -93,12 +118,22 @@ public class DateBookRecordEntry implements java.io.Serializable {
    /** minutes, hours, days from REPEATTYPE_* */
    private byte alarmUnitType = (byte)0;
 
+   /** A mask bitmap to mask the year in a PalmOS encoded date entry.                     */
    public static final char YEAR_MASK  = (char)0xFE00;
+
+   /** A mask bitmap to mask the month in a PalmOS encoded date entry.                    */
    public static final char MONTH_MASK = (char)0x01E0;
+
+   /** A mask bitmap to mask the day in a PalmOS encoded date entry.                      */
    public static final char DAY_MASK   = (char)0x001F;
 
+   /** A value for the amount to bit-rotate to query the year in a PalmOS-encoded date.   */
    public static final int YEAR_ROTATE    = 9;
+
+   /** A value for the amount to bit-rotate to query the month in a PalmOS-encoded date.  */
    public static final int MONTH_ROTATE   = 5;
+
+   /** A value for the amount to bit-rotate to query the day in a PalmOS-encoded date.    */
    public static final int DAY_ROTATE     = 0;
 
    // These fields contain information about repeat appointments.  The 
@@ -179,9 +214,8 @@ public boolean hasNote() {
 // --------------------------------------------------------------------------
 
 /** Setter for property hasNote.
- * @param hasNote New value of property hasNote.
- *
- */
+  * @param hasNote New value of property hasNote.
+  */
 public void setHasNote(boolean hasNote) {
    if (hasNote) apptFlags|=HAS_NOTE;
    else apptFlags&=CLEAR_HAS_NOTE;
@@ -190,8 +224,8 @@ public void setHasNote(boolean hasNote) {
 // --------------------------------------------------------------------------
 
 /** Getter for property hasDescription.
- * @return Value of property hasDescription.
- */
+  * @return Value of property hasDescription.
+  */
 public boolean hasDescription() {
    return hasFlag(HAS_DESCRIPTION);
 } // end-method
@@ -199,8 +233,8 @@ public boolean hasDescription() {
 // --------------------------------------------------------------------------
 
 /** Setter for property hasDescription.
- * @param hasDescription New value of property hasDescription.
- */
+  * @param hasDescription New value of property hasDescription.
+  */
 public void setHasDescription(boolean hasDescription) {
    if (hasDescription) apptFlags|=HAS_DESCRIPTION;
    else apptFlags&=CLEAR_HAS_DESCRIPTION;
@@ -209,8 +243,8 @@ public void setHasDescription(boolean hasDescription) {
 // --------------------------------------------------------------------------
 
 /** Getter for property whenInfoChanged.
- * @return Value of property whenInfoChanged.
- */
+  * @return Value of property whenInfoChanged.
+  */
 public boolean isWhenInfoChanged() {
    return hasFlag(WHEN_MODIFIED);
 } // end-method
@@ -218,8 +252,8 @@ public boolean isWhenInfoChanged() {
 // --------------------------------------------------------------------------
 
 /** Setter for property whenInfoChanged.
- * @param whenInfoChanged New value of property whenInfoChanged.
- */
+  * @param whenInfoChanged New value of property whenInfoChanged.
+  */
 public void setWhenInfoChanged(boolean whenInfoChanged) {
    if (whenInfoChanged) apptFlags|=WHEN_MODIFIED;
    else apptFlags&=CLEAR_WHEN_MODIFIED;
@@ -228,8 +262,8 @@ public void setWhenInfoChanged(boolean whenInfoChanged) {
 // --------------------------------------------------------------------------
 
 /** Getter for property repeating.
- * @return Value of property repeating.
- */
+  * @return Value of property repeating.
+  */
 public boolean isRepeating() {
    return hasFlag(HAS_REPEAT_INFO);
 } // end-method
@@ -237,8 +271,8 @@ public boolean isRepeating() {
 // --------------------------------------------------------------------------
 
 /** Setter for property repeating.
- * @param repeating New value of property repeating.
- */
+  * @param repeating New value of property repeating.
+  */
 public void setRepeating(boolean repeating) {
    if (repeating) apptFlags|=HAS_REPEAT_INFO;
    else apptFlags&=CLEAR_HAS_REPEAT_INFO;
@@ -247,8 +281,8 @@ public void setRepeating(boolean repeating) {
 // --------------------------------------------------------------------------
 
 /** Getter for property alarmSet.
- * @return Value of property alarmSet.
- */
+  * @return Value of property alarmSet.
+  */
 public boolean hasAlarmSet() {
    return hasFlag(HAS_ALARM_INFO);
 } // end-method
@@ -256,8 +290,8 @@ public boolean hasAlarmSet() {
 // --------------------------------------------------------------------------
 
 /** Setter for property alarmSet.
- * @param alarmSet New value of property alarmSet.
- */
+  * @param alarmSet New value of property alarmSet.
+  */
 public void setAlarmSet(boolean alarmSet) {
    if (alarmSet) apptFlags|=HAS_ALARM_INFO;
    else apptFlags&=CLEAR_HAS_ALARM_INFO;
@@ -266,8 +300,8 @@ public void setAlarmSet(boolean alarmSet) {
 // --------------------------------------------------------------------------
 
 /** Getter for Exception List Flag.
- * @return Value of property exceptionList.
- */
+  * @return Value of property exceptionList.
+  */
 public boolean hasExceptionList() {
    return hasFlag(HAS_EXCEPTION_INFO);
 } // end-method
@@ -275,8 +309,8 @@ public boolean hasExceptionList() {
 // --------------------------------------------------------------------------
 
 /** Setter for property alarmSet.
- * @param alarmSet New value of property alarmSet.
- */
+  * @param alarmSet New value of property alarmSet.
+  */
 public void setExceptionList(boolean flag) {
    if (flag) apptFlags|=HAS_EXCEPTION_INFO;
    else apptFlags&=CLEAR_HAS_EXCEPTION_INFO;
@@ -284,36 +318,36 @@ public void setExceptionList(boolean flag) {
 
 // --------------------------------------------------------------------------
 
-/** Get alarm time of appointment
- * @return java.util.Calendar
- */
+/** Get alarm time of appointment.
+  * @return the alarm time of appointment, or null if there is no alarm.
+  */
 public Calendar getAlarmTime() {
    return alarmTime;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Get end time of appointment
- * @return java.util.Calendar
- */
+/** Get end time of the appointment.
+  * @return the end time of the appointment.
+  */
 public Calendar getEndTime() {
    return endTime;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Get start time of appointment
- * @return java.util.Calendar
- */
+/** Get start time of the appointment.
+  * @return the start time of the appointment.
+  */
 public Calendar getStartTime() {
    return startTime;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Check if alarm is set
- * @return boolean
- */
+/** Check if alarm is set.
+  * @return <b>true</b> if the alarm is set, <b>false</b> otherwise.
+  */
 
 public boolean hasAlarm() {
    return (alarmTime!=null);
@@ -321,27 +355,27 @@ public boolean hasAlarm() {
 
 // --------------------------------------------------------------------------
 
-/** Set alarm time for appointment
- * @param newValue java.util.Calendar
- */
+/** Set alarm time for this appointment.
+  * @param newValue the time for this appointment.
+  */
 public void setAlarmTime(Calendar newValue) {
    this.alarmTime = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Set end time for appointment
- * @param newValue java.util.Calendar
- */
+/** Set the end time for this appointment.
+  * @param newValue the end time for this appointment.
+  */
 public void setEndTime(Calendar newValue) {
    this.endTime = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Set start time for appointment
- * @param newValue java.util.Calendar
- */
+/** Set the start time for appointment.
+  * @param newValue the start time for appointment.
+  */
 public void setStartTime(Calendar newValue) {
    this.startTime = newValue;
 } // end-method
@@ -349,8 +383,8 @@ public void setStartTime(Calendar newValue) {
 // --------------------------------------------------------------------------
 
 /** Getter for property alarmUnitType.
- * @return Value of property alarmUnitType.
- */
+  * @return Value of property alarmUnitType.
+  */
 public byte getAlarmUnitType() {
    return alarmUnitType;
 } // end-method
@@ -358,8 +392,8 @@ public byte getAlarmUnitType() {
 // --------------------------------------------------------------------------
 
 /** Setter for property alarmUnitType.
- * @param alarmUnitType New value of property alarmUnitType.
- */
+  * @param alarmUnitType New value of property alarmUnitType.
+  */
 public void setAlarmUnitType(byte alarmUnitType) {
    this.alarmUnitType = alarmUnitType;
 } // end-method
@@ -367,8 +401,8 @@ public void setAlarmUnitType(byte alarmUnitType) {
 // --------------------------------------------------------------------------
 
 /** Getter for property apptFlags.
- * @return Value of property apptFlags.
- */
+  * @return Value of property apptFlags.
+  */
 public byte getApptFlags() {
    return apptFlags;
 } // end-method
@@ -376,8 +410,8 @@ public byte getApptFlags() {
 // --------------------------------------------------------------------------
 
 /** Setter for property apptFlags.
- * @param apptFlags New value of property apptFlags.
- */
+  * @param apptFlags New value of property apptFlags.
+  */
 public void setApptFlags(byte apptFlags) {
    this.apptFlags = apptFlags;
 } // end-method
@@ -385,8 +419,8 @@ public void setApptFlags(byte apptFlags) {
 // --------------------------------------------------------------------------
 
 /** Getter for property repeatEndDate.
- * @return Value of property repeatEndDate.
- */
+  * @return Value of property repeatEndDate.
+  */
 public Calendar getRepeatEndDate() {
    return repeatEndDate;
 } // end-method
@@ -394,8 +428,8 @@ public Calendar getRepeatEndDate() {
 // --------------------------------------------------------------------------
 
 /** Setter for property repeatEndDate.
- * @param repeatEndDate New value of property repeatEndDate.
- */
+  * @param repeatEndDate New value of property repeatEndDate.
+  */
 public void setRepeatEndDate(Calendar repeatEndDate) {
    this.repeatEndDate = repeatEndDate;
 } // end-method
@@ -403,8 +437,8 @@ public void setRepeatEndDate(Calendar repeatEndDate) {
 // --------------------------------------------------------------------------
 
 /** Getter for property repeatFrequency.
- * @return Value of property repeatFrequency.
- */
+  * @return Value of property repeatFrequency.
+  */
 public byte getRepeatFrequency() {
    return repeatFrequency;
 } // end-method
@@ -412,8 +446,8 @@ public byte getRepeatFrequency() {
 // --------------------------------------------------------------------------
 
 /** Setter for property repeatFrequency.
- * @param repeatFrequency New value of property repeatFrequency.
- */
+  * @param repeatFrequency New value of property repeatFrequency.
+  */
 public void setRepeatFrequency(byte repeatFrequency) {
    this.repeatFrequency = repeatFrequency;
 } // end-method
@@ -421,8 +455,8 @@ public void setRepeatFrequency(byte repeatFrequency) {
 // --------------------------------------------------------------------------
 
 /** Getter for property repeatOn.
- * @return Value of property repeatOn.
- */
+  * @return Value of property repeatOn.
+  */
 public byte getRepeatOn() {
    return repeatOn;
 } // end-method
@@ -430,8 +464,8 @@ public byte getRepeatOn() {
 // --------------------------------------------------------------------------
 
 /** Setter for property repeatOn.
- * @param repeatOn New value of property repeatOn.
- */
+  * @param repeatOn New value of property repeatOn.
+  */
 public void setRepeatOn(byte repeatOn) {
    this.repeatOn = repeatOn;
 } // end-method
@@ -439,8 +473,8 @@ public void setRepeatOn(byte repeatOn) {
 // --------------------------------------------------------------------------
 
 /** Getter for property repeatStartOfWeek.
- * @return Value of property repeatStartOfWeek.
- */
+  * @return Value of property repeatStartOfWeek.
+  */
 public byte getRepeatStartOfWeek() {
    return repeatStartOfWeek;
 } // end-method
@@ -448,8 +482,8 @@ public byte getRepeatStartOfWeek() {
 // --------------------------------------------------------------------------
 
 /** Setter for property repeatStartOfWeek.
- * @param repeatStartOfWeek New value of property repeatStartOfWeek.
- */
+  * @param repeatStartOfWeek New value of property repeatStartOfWeek.
+  */
 public void setRepeatStartOfWeek(byte repeatStartOfWeek) {
    this.repeatStartOfWeek = repeatStartOfWeek;
 } // end-method
@@ -457,8 +491,8 @@ public void setRepeatStartOfWeek(byte repeatStartOfWeek) {
 // --------------------------------------------------------------------------
 
 /** Getter for property repeatType.
- * @return Value of property repeatType.
- */
+  * @return Value of property repeatType.
+  */
 public byte getRepeatType() {
    return repeatType;
 } // end-method
@@ -466,8 +500,8 @@ public byte getRepeatType() {
 // --------------------------------------------------------------------------
 
 /** Setter for property repeatType.
- * @param repeatType New value of property repeatType.
- */
+  * @param repeatType New value of property repeatType.
+  */
 public void setRepeatType(byte repeatType) {
    this.repeatType = repeatType;
 } // end-method
@@ -475,8 +509,8 @@ public void setRepeatType(byte repeatType) {
 // --------------------------------------------------------------------------
 
 /** Getter for property alarmAdvance.
- * @return Value of property alarmAdvance.
- */
+  * @return Value of property alarmAdvance.
+  */
 public byte getAlarmAdvance() {
    return alarmAdvance;
 } // end-method
@@ -484,8 +518,8 @@ public byte getAlarmAdvance() {
 // --------------------------------------------------------------------------
 
 /** Setter for property alarmAdvance.
- * @param alarmAdvance New value of property alarmAdvance.
- */
+  * @param alarmAdvance New value of property alarmAdvance.
+  */
 public void setAlarmAdvance(byte alarmAdvance) {
    this.alarmAdvance = alarmAdvance;
 } // end-method
@@ -493,9 +527,9 @@ public void setAlarmAdvance(byte alarmAdvance) {
 // --------------------------------------------------------------------------
 
 /** Check whether a given flag is set.
- * @param flag byte value of flag.
- * @return boolean Whether the flag is set or not.
- */
+  * @param flag the flag to test.
+  * @return <b>true</b> if the flag is set, <b>false</b> otherwise.
+  */
 public boolean hasFlag(byte flag) {
    return (apptFlags&flag)!=0;
 } // end-method
@@ -503,11 +537,11 @@ public boolean hasFlag(byte flag) {
 // --------------------------------------------------------------------------
 
 /** Utility method to convert a byte set into the Calendar date/time.
- * @param hourByte byte Hour value.
- * @param minuteByte byte Minute value.
- * @param date char Date value.
- * @return Calendar.
- */
+  * @param hourByte byte Hour value.
+  * @param minuteByte byte Minute value.
+  * @param date char Date value.
+  * @return the Calendar object representing the specified date/time information.
+  */
 public static Calendar convertDateTime(byte hourByte, byte minuteByte, char date) {
    if (date==REPEAT_TYPE_NO_END_DATE) return MAXIMUM_DATE;
 
@@ -605,8 +639,8 @@ protected boolean isExceptionEntry(Calendar date) {
 // --------------------------------------------------------------------------
 
 /** Add a new Exception entry from the date given.
- * @param date Calendar date of exception entry.
- */
+  * @param date Calendar date of exception entry.
+  */
 public void addExceptionEntry(Calendar date) {
     if (exceptionArray == null) {
         exceptionArray = new Vector(1,1);
@@ -617,25 +651,26 @@ public void addExceptionEntry(Calendar date) {
 // --------------------------------------------------------------------------
 
 /** Add a new Exception entry from the date given.
- * @param date char date value of exception entry.
- */
+  * @param date char date value of exception entry.
+  */
 public void addExceptionEntry(char date) {
    addExceptionEntry(convertDateTime((byte)0, (byte)0, date));
 } // end-method
 
 // --------------------------------------------------------------------------
 /** Get the index indicated exception entry.
- * @param i int index to the exception entry.
- * @return Calendar.
- */
+  * @param i int index to the exception entry.
+  * @return the exception entry at the specified index.
+  */
 public Calendar getExceptionEntry(int i) {
    return (Calendar)exceptionArray.elementAt(i);
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the number of exception entries for this record.
- * @return int Number of exception entries.
- */
+  * @return The number of exception entries in this record.
+  */
 public int getExceptionEntryCount() {
     int count = 0;
     if (exceptionArray != null) {
@@ -646,9 +681,9 @@ public int getExceptionEntryCount() {
 
 // --------------------------------------------------------------------------
 
-/** Return a String representation of this record.
- * @return String A representation of this record.
- */
+/** Return a human-readable String representation of this record.
+  * @return A human-readable String representation of this record.
+  */
 public String toString() {
    StringBuffer sb=new StringBuffer();
    int i;
@@ -681,9 +716,9 @@ public String toString() {
 // --------------------------------------------------------------------------
 
 /** Parse the Calendar and convert to a byte array of date information.
- * @param c Calendar value to convert.
- * @return byte[] Byte array of the date value.
- */
+  * @param c Calendar value to convert.
+  * @return a byte array of the date value.
+  */
 public static byte[] getDateBytesFromCalendar(Calendar c) {
    byte[] ret = new byte[4];
    int i=0;

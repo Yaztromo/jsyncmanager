@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.19 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: DateBookRecord.java,v 1.20 2003/05/11 05:57:54 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,10 +34,10 @@ import java.util.*;
 // ==========================================================================
 
 /** Datebook database record abstraction/parser class.
-  * This class reprenests a Palm Datebook database record.
+  * This class represents a Palm Datebook database record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
-  * @version $Revision: 1.19 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 05:57:54 $.
+  * @version $Revision: 1.20 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration {
@@ -169,7 +169,7 @@ protected synchronized void generateData() {
 // --------------------------------------------------------------------------
 
 /** Return the description of this record.
- * @return java.lang.String
+ * @return the description of this record.
  */
 public String getDescription() {
 	return description;
@@ -178,9 +178,9 @@ public String getDescription() {
 // --------------------------------------------------------------------------
 
 /** Return the first entry in the DateBookRecord.
- * A DateBookRecord may have multiple entries per record.
- * @return jSyncManager.Protocol.Util.StdApps.DateBookRecordEntry
- */
+  * A DateBookRecord may have multiple entries per record.
+  * @return the first entry in the DateBookRecord.
+  */
 public DateBookRecordEntry getFirstEntry() {
 	return firstEntry;
 } // end-method
@@ -188,18 +188,18 @@ public DateBookRecordEntry getFirstEntry() {
 // --------------------------------------------------------------------------
 
 /** Return the associated note for this record.
- * @return java.lang.String
- */
+  * @return the associated note for this record.
+  */
 public String getNote() {
 	return note;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Boolean value denoting whether this record has more elements 
- * (DateBookRecordEntry records).
- * @return boolean
- */
+/** Boolean value denoting whether this record has more elements (DateBookRecordEntry records).
+  * @return <b>true</b> if this record has more entries, <b>false</b> otherwise.
+  * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/util/Enumeration.html#hasMoreElements()">java.util.Enumeration#hasMoreElements()</A>
+  */
 public boolean hasMoreElements() {
    if (lastEntry==null) return false;
 	else return lastEntry.calculateNextEntry()!=null;
@@ -207,9 +207,10 @@ public boolean hasMoreElements() {
 
 // --------------------------------------------------------------------------
 
-/** Return the next DateBookRecordEntry element.
- * @return java.lang.Object
- */
+/** Return the next DateBookRecordEntry element in this enumeration.
+  * @return the next DateBookRecordEntry element.
+  * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/util/Enumeration.html#nextElement()">java.util.Enumeration#nextElement()</A>
+  */
 public Object nextElement() {
    if (lastEntry!=null) lastEntry=lastEntry.calculateNextEntry();
 	return lastEntry;
@@ -219,7 +220,6 @@ public Object nextElement() {
 
 /** Parses the data byte array into Datebook Record fields.
   */
-
 protected void parseFields() {
    firstEntry=new DateBookRecordEntry();
    int i=0;
@@ -308,8 +308,8 @@ public void resetEnumeration() {
 // --------------------------------------------------------------------------
 
 /** Set the description of this record.
- * @param newValue java.lang.String
- */
+  * @param newValue this records description.
+  */
 public void setDescription(String newValue) {
 	this.description = newValue;
 } // end-method
@@ -317,8 +317,8 @@ public void setDescription(String newValue) {
 // --------------------------------------------------------------------------
 
 /** Set the first DateBookRecordEntry for this record.
- * @param newValue jSyncManager.Protocol.Util.StdApps.DateBookRecordEntry
- */
+  * @param newValue the new first entry for this Datebook record.
+  */
 public void setFirstEntry(DateBookRecordEntry newValue) {
 	firstEntry = newValue;
    lastEntry = newValue;
@@ -327,8 +327,8 @@ public void setFirstEntry(DateBookRecordEntry newValue) {
 // --------------------------------------------------------------------------
 
 /** Set the associated note for this record.
- * @param newValue java.lang.String
- */
+  * @param newValue the associated note for this record.
+  */
 public void setNote(String newValue) {
 	this.note = newValue;
 } // end-method
@@ -336,8 +336,8 @@ public void setNote(String newValue) {
 // --------------------------------------------------------------------------
 
 /** Output a represenation of the record as a String value.
- * @return String String representation of this record.
- */
+  * @return A String representation of this record.
+  */
 public String toString() {
    // We should only include the data from the first entry, plus the description and
    // Note if present.
@@ -365,3 +365,4 @@ public String toString() {
 // ==========================================================================
 
 } // end-method
+

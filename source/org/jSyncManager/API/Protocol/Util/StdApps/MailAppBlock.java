@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 1.7 2003/05/11 06:52:11 dingodave Exp $
+// $Id: MailAppBlock.java,v 1.8 2003/05/13 00:00:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm Mail database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 06:52:11 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 00:00:08 $.
+  * @version $Revision: 1.8 $
   */
 
 public class MailAppBlock extends DLPBlock {
@@ -45,25 +45,31 @@ public class MailAppBlock extends DLPBlock {
    private char signatureOffset = '\0';
    private int  numCategories = 0;
 
+   /** Specifies that this database is sorted by date.                  */
    public static final byte SORT_BY_DATE     = (byte)0;
+
+   /** Specifies that this database is sorted by sender.                */
    public static final byte SORT_BY_FROM     = (byte)1;
+
+   /** Specifies that this database is sorted by subject.               */
    public static final byte SORT_BY_SUBJECT  = (byte)2;
+
+   /** Specifies that this database contains no unsent messages.        */
    public static final byte NO_UNSENT_MESSAGES = (byte)-1;
 
 // ==========================================================================
 
-/**
-  * MailAppBlock default constructor.
+/** MailAppBlock default constructor.
   */
-
 public MailAppBlock() {
    super();
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/** MailAppBlock constructor from a DLPBlock value.
-  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
+/** Construct a new MailAppBlock from the specified DLPBlock 
+  * object as read from the handhelds Mail database.
+  * @param block the DLPBlock object to create this object from.
   */
 public MailAppBlock(DLPBlock block) {
 	this.data=block.getData();
@@ -201,8 +207,8 @@ protected void parseFields() {
 // --------------------------------------------------------------------------
 
 /** Return the number of categories.
- * @return int
- */
+  * @return the number of categories.
+  */
 public int getNumCategories() {
    return numCategories;
 } // end-method
@@ -210,8 +216,8 @@ public int getNumCategories() {
 // --------------------------------------------------------------------------
 
 /** Get the sort order for the data records.
- * @return byte Sort order.
- */
+  * @return the sort order for the data records.
+  */
 public byte getSortOrder() {
    return sortOrder;
 } // end-method
@@ -219,16 +225,17 @@ public byte getSortOrder() {
 // --------------------------------------------------------------------------
 
 /** Set the sort order of this application block.
- * @param byte0 byte representation of the sort order.
- */
-public void setSortOrder(byte b) {
-   sortOrder=b;
+  * @param order byte representation of the sort order.
+  */
+public void setSortOrder(byte order) {
+   sortOrder = order;
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the last unique ID.
- * @return byte Last unique ID.
- */
+  * @return the last unique ID.
+  */
 public byte getLastUniqueID() {
    return lastUniqueID;
 } // end-method
@@ -236,24 +243,26 @@ public byte getLastUniqueID() {
 // --------------------------------------------------------------------------
 
 /** Set the last unique ID value.
- * @param b byte value of last unique ID.
- */
+  * @param b byte value of last unique ID.
+  */
 public void setLastUniqueID(byte b) {
    lastUniqueID=b;
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Return an array of the category info blocks.
- * @return CategoryInfo[]
- */
+  * @return an array of the category info blocks.
+  */
 public CategoryInfo[] getCategories() {
    return categories;
 } // end-method
 
 // --------------------------------------------------------------------------
-/** Get the designator for Whether the app info has changed and needs to be refreshed.
- * @return char Dirty App info indicator.
- */
+
+/** Get the designator for whether the app info has changed and needs to be refreshed.
+  * @return the dirty App info bitmap.
+  */
 public char getDirtyAppInfo() {
    return dirtyAppInfo;
 } // end-method
@@ -261,16 +270,17 @@ public char getDirtyAppInfo() {
 // --------------------------------------------------------------------------
 
 /** Set the designator for Whether the app info has changed and needs to be refreshed.
- * @param char Dirty App info indicator.
- */
+  * @param c the dirty App info indicator.
+  */
 public void setDirtyAppInfo(char c) {
    dirtyAppInfo=c;
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the signature offset.
- * @return char Signature offset.
- */
+  * @return char Signature offset.
+  */
 public char getSignatureOffset() {
    return signatureOffset;
 } // end-method
@@ -285,9 +295,10 @@ public void setSignatureOffset(char c) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get the unsent message indicator value.
- * @return long Unsent message indicator value.
- */
+  * @return the unsent message indicator value.
+  */
 public long getUnsentMessage() {
    return unsentMessage;
 } // end-method
@@ -295,8 +306,8 @@ public long getUnsentMessage() {
 // --------------------------------------------------------------------------
 
 /** Set the unsent message indicator value.
- * @param long Unsent message indicator value.
- */
+  * @param l Unsent message indicator value.
+  */
 public void setUnsentMessage(long l) {
    unsentMessage=l;
 } // end-method
@@ -304,3 +315,4 @@ public void setUnsentMessage(long l) {
 // ==========================================================================
 
 } // end-class
+
