@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMailtoRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
+// $Id: PluckerMailtoRecord.java,v 1.3 2004/11/28 04:49:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerMailtoRecord extends PluckerAbstractDataRecord {
@@ -87,15 +87,6 @@ public PluckerMailtoRecord(DLPRecord record, PluckerIndexRecord indexRec) throws
   * @return the data block for the subclass's data.
   */
 protected byte[] generateDataBlock() {
-   return null;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Causes the sub-class to generate its header.
-  * @return the header block for the subclass.
-  */
-protected byte[] generateHeaderBlock() {
    // Calculate the size of the return array
    int size = 8;
    
@@ -193,6 +184,15 @@ protected byte[] generateHeaderBlock() {
 
 // --------------------------------------------------------------------------
 
+/** Causes the sub-class to generate its header.
+  * @return the header block for the subclass.
+  */
+protected byte[] generateHeaderBlock() {
+   return null;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /** Parse the data fields.
   * @throws ParseException if the data cannot be parsed correctly.
   */
@@ -201,22 +201,22 @@ protected void parseFields() throws ParseException {
    int decompressedDataSize = parseHeaderFields();
 
    // Start parsing this object.
-   int nextPtr = 0;
-   int nextOffset = PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
+   int nextPtr = PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
    
    for(int i=0;i<4;i++) {
       // Grab the offset
-      nextOffset = UnsignedByte.unsignedBytes2Char(data[nextPtr++], data[nextPtr++]);
+      int nextOffset = UnsignedByte.unsignedBytes2Char(data[nextPtr++], data[nextPtr++]);
       if (nextOffset == 0) continue;
-      int len = StringManipulator.getCharArrayLength(data, nextOffset);
+      nextOffset+=PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
+      int len = StringManipulator.getCharArrayLength(data, nextOffset)-1;
       byte[] temp = new byte[len];
       System.arraycopy(data, nextOffset, temp, 0, len);
       
       switch(i) {
-         case 1:  to = new String(temp);break;
-         case 2:  cc = new String(temp);break;
-         case 3:  subject  = new String(temp);break;
-         case 4:  body = new String(temp);break;
+         case 0:  to = new String(temp);break;
+         case 1:  cc = new String(temp);break;
+         case 2:  subject  = new String(temp);break;
+         case 3:  body = new String(temp);break;
       } // end-switch
    } // end-for
    

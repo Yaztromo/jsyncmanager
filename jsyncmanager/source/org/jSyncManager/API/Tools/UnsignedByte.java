@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.7 2004/08/22 23:33:44 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.8 2004/10/20 09:20:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/22 23:33:44 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/20 09:20:00 $.
+  * @version $Revision: 3.8 $
   */
 
 public final class UnsignedByte {
@@ -316,10 +316,10 @@ public static int copyLongToByteArray(long value, byte[] dest, int index) {
   * @return b1, b2, b3 and b4 as a single long.
   */
 public static long unsignedBytes2Long4(byte b1, byte b2, byte b3, byte b4) {
-   return (((long)b1 << 24)
-         | ((long)b2 << 16)
-         | ((long)b3 << 8)
-         | (long)b4);
+   return (((long)intValue(b1) << 24)
+         | ((long)intValue(b2) << 16)
+         | ((long)intValue(b3) << 8)
+         | (long)intValue(b4));
 } // end-static-method
 
 // ==========================================================================

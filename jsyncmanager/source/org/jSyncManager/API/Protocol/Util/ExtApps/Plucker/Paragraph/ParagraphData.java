@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ParagraphData.java,v 1.4 2004/12/15 07:11:59 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.5 2004/12/15 08:24:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 07:11:59 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 08:24:18 $.
+  * @version $Revision: 1.5 $
   */
 
 // ==========================================================================
@@ -148,6 +148,8 @@ public int writeAsBytes(byte[] buffer, int offset) {
 public int parseParagraphData(byte[] buffer, int offset) {
    int i = offset;
    this.attributes = attributes;
+
+   System.out.println(UnsignedByte.toString(buffer, offset, buffer.length-offset));
    
    while (i - offset < size) {
       AbstractTextFunction next = null;
@@ -234,6 +236,8 @@ public int parseParagraphData(byte[] buffer, int offset) {
                case UnicodeChar32Function.FUNCTION_ID:
                   next = new UnicodeChar32Function(buffer, i);
                   break;
+               default:
+                  System.err.println("Unknown function code: "+buffer[i]);
             } // end-switch
          } catch (InvalidFunctionException e) {
             System.err.println("ParagraphData attempted to mis-parse a text function:\n"+e.toString());

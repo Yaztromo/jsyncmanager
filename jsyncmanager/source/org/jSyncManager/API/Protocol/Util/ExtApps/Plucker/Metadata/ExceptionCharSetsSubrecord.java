@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: ExceptionCharSetsSubrecord.java,v 1.1 2004/11/27 03:25:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -33,7 +33,7 @@ import java.util.*;
 
 /** A class to hold the Plucker metadata exception character set sub-record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/25 06:12:39 $.
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:25:00 $.
   * @version $Revision: 1.1 $
   */  
 public class ExceptionCharSetsSubrecord extends AbstractMetadataSubrecord {
@@ -117,7 +117,7 @@ public char getDataLength() {
   * @return this sub-record as a byte array.
   */
 public byte[] generateSubrecordBlock() {
-   int size = getDataLength()*2;
+   int size = getDataLength()*2+AbstractMetadataSubrecord.HEADER_SIZE;
    byte[] ret = new byte[size];
    int i=0;
 
@@ -130,6 +130,7 @@ public byte[] generateSubrecordBlock() {
       char nextID = getExceptionCharSet(nextKey);
       
       // Add these two elements to the array
+      
       i = UnsignedByte.copyCharToByteArray(nextKey, ret, i);
       i = UnsignedByte.copyCharToByteArray(nextID, ret, i);
    } // end-for

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerURLDataRecord.java,v 1.3 2004/11/28 04:49:13 yaztromo Exp $
+// $Id: PluckerURLDataRecord.java,v 1.4 2004/12/15 06:35:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,17 +35,17 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 06:35:59 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PluckerURLDataRecord extends PluckerAbstractDataRecord {
 
    /** An array to contain all of the URL records.    */
-   protected String[] urls=new String[200];
+   protected String[] urls;
 
    /** A field used to denote the number of entries in the array. */
-   protected int numEntries = 0;
+   protected int numEntries;
    
 // ==========================================================================
 
@@ -53,6 +53,8 @@ public class PluckerURLDataRecord extends PluckerAbstractDataRecord {
  */
 public PluckerURLDataRecord() {
    super();
+   urls=new String[200];
+   numEntries = 0;
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -62,6 +64,8 @@ public PluckerURLDataRecord() {
   */
 public PluckerURLDataRecord(PluckerIndexRecord indexRec) {
    super(indexRec);
+   urls=new String[200];
+   numEntries = 0;
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -94,7 +98,7 @@ protected byte[] generateDataBlock() {
    for(int j=0;j<numEntries;j++) {
       if (urls[j]==null) ret[i++]=(byte)0;
       else {
-         byte[] strData = urls[i++].getBytes();
+         byte[] strData = urls[j].getBytes();
          System.arraycopy(strData, 0, ret, i, strData.length);
          i+=strData.length;
          ret[i++]=(byte)0;
@@ -145,12 +149,14 @@ protected void parseFields() throws ParseException {
    int i=0, j=0;
    
    while(i<workingData.length) {
-      if (workingData[i]==(byte)0) urls[j++]=null;
-      else {
-         int len = StringManipulator.getCharArrayLength(workingData, i);
+      if (workingData[i]==(byte)0) { 
+         urls[j++]=null;
+      } else {
+         int len = StringManipulator.getCharArrayLength(workingData, i)-1;
          byte[] temp = new byte[len];
          System.arraycopy(workingData, i, temp, 0, len);
          i+=len;
+         String t = new String(temp);
          urls[j++]=new String(temp);
       } // end-if
       i++;
@@ -235,8 +241,8 @@ protected boolean supportsCompression() {
   * @return the record ID for this record.
   */
 protected byte getRecordType(boolean compressed) {
-   if (compressed) return PluckerAbstractDataRecord.DATATYPE_LINKS;
-   else return PluckerAbstractDataRecord.DATATYPE_LINKS_COMPRESSED;
+   if (compressed) return PluckerAbstractDataRecord.DATATYPE_LINKS_COMPRESSED;
+   else return PluckerAbstractDataRecord.DATATYPE_LINKS;
 } // end-if
 
 // ==========================================================================

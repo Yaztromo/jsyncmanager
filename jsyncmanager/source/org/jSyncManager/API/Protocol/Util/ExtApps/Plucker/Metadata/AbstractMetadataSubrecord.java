@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractMetadataSubrecord.java,v 1.2 2004/11/27 03:25:00 yaztromo Exp $
+// $Id: AbstractMetadataSubrecord.java,v 1.3 2004/11/27 03:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -34,8 +34,8 @@ import java.util.*;
 /** The Abstract Metadata Sub-record class.
   * This class is the abstract parent for all metadata subrecords.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:25:00 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:54:42 $.
+  * @version $Revision: 1.3 $
   */  
 
 public abstract class AbstractMetadataSubrecord {
@@ -57,6 +57,9 @@ public abstract class AbstractMetadataSubrecord {
    
    /** A constant denoting the publication date subtype.                   */
    public static final char PUBLICATION_DATE_SUBTYPE = 6;
+   
+   /** A constrant denoting the size of the header block.                  */
+   public static final int HEADER_SIZE = 4;
 
    /** A field used to store the type code for this sub-record.            */
    protected char typeCode;

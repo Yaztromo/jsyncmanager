@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerMetadataRecord.java,v 1.1 2004/11/27 03:54:49 yaztromo Exp $
+// $Id: PluckerMetadataRecord.java,v 1.2 2004/11/28 04:49:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -28,6 +28,7 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.ParseException;
 import org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata.*;
+import org.jSyncManager.API.Tools.UnsignedByte;
 
 import java.util.*;
 
@@ -35,14 +36,14 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:54:49 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
+  * @version $Revision: 1.2 $
   */
 
 public class PluckerMetadataRecord extends PluckerAbstractDataRecord {
 
    /** A map containing all of the Plucker document metadata.     */
-   protected Map metadataMap = null;
+   protected Map metadataMap;
 
 // ==========================================================================
 
@@ -50,6 +51,7 @@ public class PluckerMetadataRecord extends PluckerAbstractDataRecord {
  */
 public PluckerMetadataRecord() {
    super();
+   metadataMap = null;
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -59,6 +61,7 @@ public PluckerMetadataRecord() {
   */
 public PluckerMetadataRecord(PluckerIndexRecord indexRec) {
    super(indexRec);
+   metadataMap = null;
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -77,7 +80,29 @@ public PluckerMetadataRecord(DLPRecord record, PluckerIndexRecord indexRec) thro
   * @return the data block for the subclass's data.
   */
 protected byte[] generateDataBlock() {
-   return null;
+   // Calculate the size of the return array
+   int size = 0;  
+   int numRecs = metadataMap.size();
+   
+   for(Iterator keys = metadataMap.keySet().iterator();keys.hasNext();) {
+      Integer nextKey = (Integer)keys.next();
+      size+=((AbstractMetadataSubrecord)metadataMap.get(nextKey)).getDataLength()*2+AbstractMetadataSubrecord.HEADER_SIZE;
+   } // end-for
+   
+   int i=0;
+   size+=2;
+   byte[] ret = new byte[size];
+
+   i = UnsignedByte.copyCharToByteArray((char)numRecs, ret, i);
+
+   for(Iterator keys = metadataMap.keySet().iterator();keys.hasNext();) {
+      Integer nextKey = (Integer)keys.next();
+      byte[] temp = ((AbstractMetadataSubrecord)metadataMap.get(nextKey)).generateSubrecordBlock();
+      System.arraycopy(temp, 0, ret, i, temp.length);
+      i+=temp.length;
+   } // end-for
+
+   return ret;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -86,27 +111,7 @@ protected byte[] generateDataBlock() {
   * @return the header block for the subclass.
   */
 protected byte[] generateHeaderBlock() {
-   // Calculate the size of the return array
-   int size = 0;  
-   int numRecs = metadataMap.size();
-   
-   for(Iterator keys = metadataMap.keySet().iterator();keys.hasNext();) {
-      Character nextKey = (Character)keys.next();
-      size+=((AbstractMetadataSubrecord)metadataMap.get(nextKey)).getDataLength()*2;
-   } // end-for
-   
-   int i=0;
-   size+=2;
-   byte[] ret = new byte[size];
-
-   for(Iterator keys = metadataMap.keySet().iterator();keys.hasNext();) {
-      Character nextKey = (Character)keys.next();
-      byte[] temp = ((AbstractMetadataSubrecord)metadataMap.get(nextKey)).generateSubrecordBlock();
-      System.arraycopy(temp, 0, ret, i, temp.length);
-      i+=temp.length;
-   } // end-for
-
-   return ret;
+   return null;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -123,6 +128,7 @@ protected void parseFields() throws ParseException {
    System.arraycopy(data, PluckerAbstractDataRecord.PACKET_HEADER_SIZE, temp, 0, temp.length);
    
    metadataMap = AbstractMetadataSubrecord.parseSubRecordsAsMap(temp);
+   if(metadataMap == null) System.out.println("Metadata Map is null!");
 } // end-method
 
 // --------------------------------------------------------------------------

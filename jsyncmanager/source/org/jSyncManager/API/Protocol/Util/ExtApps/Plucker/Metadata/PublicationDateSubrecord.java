@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PublicationDateSubrecord.java,v 1.1 2004/11/25 06:12:39 yaztromo Exp $
+// $Id: PublicationDateSubrecord.java,v 1.2 2004/11/27 03:25:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
 
 import org.jSyncManager.API.Protocol.Util.DLP_Date;
+import org.jSyncManager.API.Tools.UnsignedByte;
 
 import java.util.Calendar;
 
@@ -33,8 +34,8 @@ import java.util.Calendar;
 
 /** A class to hold the Plucker metadata sub-record for the publication date.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/25 06:12:39 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:25:00 $.
+  * @version $Revision: 1.2 $
   */  
 public class PublicationDateSubrecord extends AbstractMetadataSubrecord {
 
@@ -57,16 +58,17 @@ protected PublicationDateSubrecord() {
   * @return the index of the next byte in the data array.
   */
 protected int parseSubrecordData(byte[] data, int index) {
-   byte[] b = new byte[4];
-   System.arraycopy(data, index, b, 0, 4);
+   int i=index;
+   long s = UnsignedByte.unsignedBytes2Long4(data[i++], data[i++], data[i++], data[i++]);
    
    try {
-      date = new DLP_Date(b);
+      java.util.Calendar c = DLP_Date.seconds2Calendar(s);
+      date = new DLP_Date(c);
    } catch (Exception e) {
       // Set the date to the current date and time.
       date = new DLP_Date();
    } // end-catch
-   return index+4;
+   return i;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -91,7 +93,7 @@ public byte[] generateSubrecordBlock() {
    i = generateHeaderBlock(ret, i);
    
    // Add in the data block
-   System.arraycopy(date.convertToBytes(), 0, ret, i, 4);
+   i = UnsignedByte.copyLongToByteArray4(date.convertToSeconds(), ret, i);
    
    return ret;
 } // end-method

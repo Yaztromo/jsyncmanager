@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTextRecord.java,v 1.2 2004/12/15 08:56:26 yaztromo Exp $
+// $Id: PluckerTextRecord.java,v 1.3 2004/12/15 09:27:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,13 +36,13 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 08:56:26 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 09:27:00 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerTextRecord extends PluckerAbstractDataRecord {
 
-   protected Vector paragraphs = new Vector();
+   protected Vector paragraphs;
 
 // ==========================================================================
 
@@ -50,6 +50,7 @@ public class PluckerTextRecord extends PluckerAbstractDataRecord {
  */
 public PluckerTextRecord() {
    super();
+   paragraphs = new Vector();
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -59,6 +60,7 @@ public PluckerTextRecord() {
   */
 public PluckerTextRecord(PluckerIndexRecord indexRec) {
    super(indexRec);
+   paragraphs = new Vector();
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -125,7 +127,11 @@ protected void parseFields() throws ParseException {
    int decompressedDataSize = parseHeaderFields();
 
    int nextOffset = PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
-   int startOfData = 4*getNumParagraphs();
+   int startOfData = 4*super.getNumParagraphs()+PluckerAbstractDataRecord.PACKET_HEADER_SIZE;
+   
+   System.out.println(">>> Expecting "+(int)super.getNumParagraphs()+" paragraphs.");
+
+   if (paragraphs==null) paragraphs = new Vector();
    
    for(int i=0;i<super.getNumParagraphs();i++) {
       paragraphs.addElement(new ParagraphData(UnsignedByte.unsignedBytes2Char(data[nextOffset++], data[nextOffset++]), UnsignedByte.unsignedBytes2Char(data[nextOffset++], data[nextOffset++])));

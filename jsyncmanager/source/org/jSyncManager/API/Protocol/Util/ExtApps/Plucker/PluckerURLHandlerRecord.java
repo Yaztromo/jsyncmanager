@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerURLHandlerRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
+// $Id: PluckerURLHandlerRecord.java,v 1.3 2004/11/28 04:49:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerURLHandlerRecord extends PluckerAbstractDataRecord {
@@ -45,7 +45,7 @@ public class PluckerURLHandlerRecord extends PluckerAbstractDataRecord {
    protected char[][] recordData;
 
    /** A field used to denote the number of entries in the array. */
-   protected int numEntries = 0;
+   protected int numEntries;
 
 // ==========================================================================
 
@@ -53,6 +53,7 @@ public class PluckerURLHandlerRecord extends PluckerAbstractDataRecord {
  */
 public PluckerURLHandlerRecord() {
    super();
+   numEntries = 0;
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -62,6 +63,7 @@ public PluckerURLHandlerRecord() {
   */
 public PluckerURLHandlerRecord(PluckerIndexRecord indexRec) {
    super(indexRec);
+   numEntries = 0;
 } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -80,7 +82,17 @@ public PluckerURLHandlerRecord(DLPRecord record, PluckerIndexRecord indexRec) th
   * @return the data block for the subclass's data.
   */
 protected byte[] generateDataBlock() {
-   return null;
+   // Calculate the size of the return array
+   int size = numEntries * 4;
+   byte[] ret = new byte[size];
+   int i=0;
+
+   for(int j=0;j<numEntries;j++) {
+      i = UnsignedByte.copyCharToByteArray(recordData[j][0], ret, i);
+      i = UnsignedByte.copyCharToByteArray(recordData[j][1], ret, i);
+   } // end-for
+
+   return ret;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -89,17 +101,7 @@ protected byte[] generateDataBlock() {
   * @return the header block for the subclass.
   */
 protected byte[] generateHeaderBlock() {
-   // Calculate the size of the return array
-   int size = numEntries * 4;
-   byte[] ret = new byte[size];
-   int i=0;
-
-   for(int j=0;j<numEntries;j++) {
-      i = UnsignedByte.copyCharToByteArray(recordData[i][0], ret, i);
-      i = UnsignedByte.copyCharToByteArray(recordData[i][1], ret, i);
-   } // end-for
-
-   return ret;
+   return null;
 } // end-method
 
 // --------------------------------------------------------------------------
