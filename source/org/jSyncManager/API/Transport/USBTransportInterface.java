@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransportInterface.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: USBTransportInterface.java,v 1.4 2003/04/23 00:22:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -33,8 +33,8 @@ package org.jSyncManager.API.Transport;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
- * @version $Revision: 1.3 $
+ * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:54 $.
+ * @version $Revision: 1.4 $
  */
 
 public abstract class USBTransportInterface extends SLPTransportInterface {
@@ -47,6 +47,67 @@ public abstract class USBTransportInterface extends SLPTransportInterface {
 
    /** The vendor ID for Sony Clie devices.                 */
 	public static final int CLIE_VENDOR_ID = 0x054c;
+
+   /** The vendor ID for Samsung devices.                   */
+	public static final int SAMSUNG_VENDOR_ID = 0x04E8;
+
+   /** The Handspring Visor Device ID.                      */
+	public static final int HANDSPRING_VISOR_ID = 0x0100;
+   /** The Handspring Treo Device ID.                       */
+	public static final int HANDSPRING_TREO_ID = 0x0200;
+
+   /** The Palm m500 Device ID.                             */
+	public static final int PALM_M500_ID = 0x0001;
+   /** The Palm m505 Device ID.                             */
+	public static final int PALM_M505_ID = 0x0002;
+   /** The Palm m515 Device ID.                             */
+	public static final int PALM_M515_ID = 0x0003;
+   /** The Palm i705 Device ID.                             */
+	public static final int PALM_I705_ID = 0x0020;
+   /** The Palm m100 Device ID.                             */
+	public static final int PALM_M100_ID = 0x0080;
+   /** The Palm m125 Device ID.                             */
+	public static final int PALM_M125_ID = 0x0040;
+   /** The Palm m130 Device ID.                             */
+	public static final int PALM_M130_ID = 0x0050;
+   /** The Palm Tungsten T Device ID.                       */
+	public static final int PALM_TUNGSTEN_T_ID = 0x0060;
+   /** The Palm Tungsten Z Device ID.                       */
+	public static final int PALM_TUNGSTEN_Z_ID = 0x0031;
+   /** The Palm Zire Device ID.                             */
+	public static final int PALM_ZIRE_ID = 0x0070;
+
+   /** The Sony Clie 3.5 Device ID.                         */
+	public static final int SONY_CLIE_3_5_ID = 0x0038;
+   /** The Sony Clie 4.0 Device ID.                         */
+	public static final int SONY_CLIE_4_0_ID = 0x0066;
+   /** The Sony Clie s360 Device ID.                        */
+	public static final int SONY_CLIE_S360_ID = 0x0095;
+   /** The Sony Clie 4.1 Device ID.                         */
+	public static final int SONY_CLIE_4_1_ID = 0x009A;
+   /** The Sony Clie NX60 Device ID.                        */
+	public static final int SONY_CLIE_NX60_ID = 0x00DA;
+   /** The Sony Clie NZ90V Device ID.                       */
+	public static final int SONY_CLIE_NZ90V_ID = 0x00E9;
+
+   /** The Sumsung SCH i330 Device ID.                      */
+	public static final int SAMSUNG_SCH_I330_ID = 0x8001;
+
+   /** An array containing all the HandSpring device IDs.   */
+   public static final int[] HANDSPRING_DEVICE_IDS =  {  HANDSPRING_VISOR_ID, HANDSPRING_TREO_ID};
+
+   /** An array containing all the Palm device IDs.   */
+   public static final int[] PALM_DEVICE_IDS =  {  PALM_M500_ID, PALM_M505_ID, PALM_M515_ID, PALM_I705_ID, 
+                                                   PALM_M125_ID, PALM_M130_ID, PALM_TUNGSTEN_T_ID, 
+                                                   PALM_TUNGSTEN_Z_ID, PALM_ZIRE_ID, PALM_M100_ID };
+
+   /** An array containing all the Sony device IDs.   */
+   public static final int[] SONY_DEVICE_IDS =  {  SONY_CLIE_3_5_ID, SONY_CLIE_4_0_ID, SONY_CLIE_S360_ID,
+                                                   SONY_CLIE_4_1_ID, SONY_CLIE_NX60_ID,SONY_CLIE_NZ90V_ID };
+
+
+   /** An array containing all the Samsung device IDs.   */
+   public static final int[] SAMSUNG_DEVICE_IDS =  {  SAMSUNG_SCH_I330_ID  };
 
 // ==========================================================================
 
@@ -62,3 +123,4 @@ public USBTransportInterface() throws TransportException {
 // ==========================================================================
 
 } // end-class
+
