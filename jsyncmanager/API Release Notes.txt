@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/23 01:19:23 $
+Date:  $Date: 2004/12/16 03:23:26 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -344,3 +344,6 @@ This release sees some major additions over alpha 03, including:
  - Added the "jsyncman.enable_rpc_snum" property to enable the RPC mechanism for serial number retrieval.  RPC serial number retrieval is now disabled by default due to its propensity to crash many handheld devices.
 
  - Implemented all of the Plucker parser/generator classes.
+
+ - Added the ContactRecord class, to support the new Tungsten T5 address record format,
+   with thanks to Torsten Kunkel <torsten@tkunkel.de>.
