@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.4 2003/01/04 16:16:48 dingodave Exp $
+// $Id: ComSelectDialog.java,v 1.5 2003/01/06 04:15:19 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -41,8 +41,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 04:15:19 $.
+  * @version $Revision: 1.5 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -135,6 +135,7 @@ public ComSelectDialog(Frame owner) throws Exception {
       catch (Throwable t) {
          // Argh.  The user has a transport in their properties file that doesn't actually exist.
          // We won't do anything here.  If it doesn't exist, it won't get added to the Vector.
+         System.err.println(t.toString());
       } /* endcatch */
    } /* endfor */
 
