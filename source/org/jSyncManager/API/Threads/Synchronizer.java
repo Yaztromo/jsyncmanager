@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.90 2002/12/17 21:49:21 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.91 2002/12/18 12:14:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/17 21:49:21 $.
-  * @version $Revision: 2.90 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/18 12:14:10 $.
+  * @version $Revision: 2.91 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.90 $";
+   protected static final String version = "$Revision: 2.91 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -80,7 +80,6 @@ public class Synchronizer implements Runnable, ConduitManager {
 	private DLPStorageInfo storInfo;
 	private DLPDatabaseListGroup dbList;
 	private String userPath;
-	private String restoreName;
 	private boolean initializing = false;
 	private StringBuffer palmSyncLogBuffer = null;
 
@@ -396,21 +395,16 @@ public synchronized void postToLog(String s) {
   */
 
 private void restoreSync() throws NotConnectedException {
-	boolean flag = false;
-	DLPDatabaseSet dlpdatabaseset = new DLPDatabaseSet();
-	Object obj = null;
-	Object obj1 = null;
+	DLPDatabaseSet dbSet = parent.getRestoreDatabaseSet();
 
-	try {
-		dlpdatabaseset = new DLPDatabaseSet(restoreName);
-	} catch(Exception ioexception) {
-		setStatus("Exception during read of backup file: " + ioexception.toString());
-		return;
-	}
-	
-	setStatus("Starting PalmPilot Restore...");
+   if (dbSet==null) {
+      postToLog("Unable to restore, as the client application has provided a null database set object.  Skipping...");
+      return;
+   } /* endif */
 
-	for(int i = 0; i < dlpdatabaseset.databaseCount(); i++) {
+	setStatus("Starting Palm Restore...");
+
+	for(int i = 0; i < dbSet.databaseCount(); i++) {
 
       if (Thread.currentThread().isInterrupted()) {
          // Some thread has interrupted us -- so we end here.
@@ -418,66 +412,73 @@ private void restoreSync() throws NotConnectedException {
          return;
       } /* endif */
 
-		DLPDatabase dlpdatabase = dlpdatabaseset.getDatabase(i);
-		DLPDatabaseInfo dlpdatabaseinfo = dlpdatabase.getDatabaseInfo();
-		byte byte0;
+		DLPDatabase currentDB = dbSet.getDatabase(i);
+		DLPDatabaseInfo dbInfo = currentDB.getDatabaseInfo();
+		byte dbHandle;
+
+      try {
+         jhsHandler.openConduit();
+      } /* endtry */
+      catch (DLPFunctionCallException e) {
+         postToLog("Warning:  Call to openConduit() caused the following exception:\n"+e.toString());
+      } /* endcatch */
 
 		try {
-			byte0 = jhsHandler.createDatabase((byte)0, dlpdatabaseinfo.getCreator(), dlpdatabaseinfo.getType(), dlpdatabaseinfo.getName(), dlpdatabaseinfo.getDatabaseFlags(), (char)dlpdatabaseinfo.getVersion());
+			dbHandle = jhsHandler.createDatabase((byte)0, dbInfo.getCreator(), dbInfo.getType(), dbInfo.getName(), dbInfo.getDatabaseFlags(), (char)dbInfo.getVersion());
 		} catch(DLPFunctionCallException ex) {
-			byte0 = 0;
+			dbHandle = 0;
 
 			try {
-				jhsHandler.deleteDatabase((byte)0, dlpdatabaseinfo.getName());
-				byte0 = jhsHandler.createDatabase((byte)0, dlpdatabaseinfo.getCreator(), dlpdatabaseinfo.getType(), dlpdatabaseinfo.getName(), dlpdatabaseinfo.getDatabaseFlags(), (char)dlpdatabaseinfo.getVersion());
+				jhsHandler.deleteDatabase((byte)0, dbInfo.getName());
+				dbHandle = jhsHandler.createDatabase((byte)0, dbInfo.getCreator(), dbInfo.getType(), dbInfo.getName(), dbInfo.getDatabaseFlags(), (char)dbInfo.getVersion());
 			} catch(DLPFunctionCallException ex2) {
-				setStatus("Unable to create or remove database \"" + dlpdatabaseinfo.getName() + "\"; skipping restore.");
-				byte0 = 0;
+				postToLog("Unable to create or remove database \"" + dbInfo.getName() + "\"; skipping restore.");
+				dbHandle = 0;
 				continue;
 			}
 		}
 		
 		try {
-			setStatus("Restoring database " + dlpdatabaseinfo.getName());
-			if(dlpdatabase.getApplicationBlock() != null) {
-				jhsHandler.writeApplicationBlock(byte0, dlpdatabase.getApplicationBlock().getData());
+			setStatus("Restoring database " + dbInfo.getName());
+			if(currentDB.getApplicationBlock() != null) {
+				jhsHandler.writeApplicationBlock(dbHandle, currentDB.getApplicationBlock().getData());
 			}
 			
-			if(dlpdatabase.getSortBlock() != null) {
-				jhsHandler.writeSortBlock(byte0, dlpdatabase.getSortBlock().getData());
+			if(currentDB.getSortBlock() != null) {
+				jhsHandler.writeSortBlock(dbHandle, currentDB.getSortBlock().getData());
 			}
 			
-			if(dlpdatabaseinfo.checkDatabaseFlag(' ') | dlpdatabaseinfo.getName().equals("NetSync")) {
+			if(dbInfo.checkDatabaseFlag(' ') | dbInfo.getName().equals("NetSync")) {
 				jhsHandler.resetSystem();
 			}
 			
-			if(dlpdatabaseinfo.checkDatabaseFlag('\001')) {
-				for(int j = 0; j < dlpdatabase.getElements(); j++) {
+			if(dbInfo.checkDatabaseFlag('\001')) {
+				for(int j = 0; j < currentDB.getElements(); j++) {
 					try {
-						DLPResource dlpresource = (DLPResource)dlpdatabase.getElement(j);
-						jhsHandler.writeResource(byte0, dlpresource.getResourceType(), dlpresource.getResourceID(), dlpresource.getData());
-					} catch(DLPFunctionCallException dlpfunctioncallexception) {
-						setStatus("% *** Exception encountered while writing resource: " + dlpfunctioncallexception.toString());
+						DLPResource tempRes = (DLPResource)currentDB.getElement(j);
+						jhsHandler.writeResource(dbHandle, tempRes.getResourceType(), tempRes.getResourceID(), tempRes.getData());
+					} catch(DLPFunctionCallException e2) {
+						postToLog("% *** Exception encountered while writing resource: " + e2.toString());
 					}
 				}
 			} else {
-				for(int k = 0; k < dlpdatabase.getElements(); k++) {
+				for(int k = 0; k < currentDB.getElements(); k++) {
 					try {
-						DLPRecord dlprecord = (DLPRecord)dlpdatabase.getElement(k);
-						jhsHandler.writeRecord(byte0, (byte)0, 0, dlprecord.getAttributes(), dlprecord.getCategory(), dlprecord.getData());
-					} catch(DLPFunctionCallException dlpfunctioncallexception1) {
-						setStatus("% *** Exception encountered while writing record: " + dlpfunctioncallexception1.toString());
+						DLPRecord tempRec = (DLPRecord)currentDB.getElement(k);
+						jhsHandler.writeRecord(dbHandle, (byte)0, 0, tempRec.getAttributes(), tempRec.getCategory(), tempRec.getData());
+					} catch(DLPFunctionCallException e3) {
+						postToLog("% *** Exception encountered while writing record: " + e3.toString());
 					}
 				}
 			}
-			jhsHandler.closeDatabase(byte0);
-		} catch(DLPFunctionCallException dlpfunctioncallexception2) {
-			setStatus("Unable to restore database \"" + dlpdatabaseinfo.getName() + "\" due to exception: " + dlpfunctioncallexception2.toString());
+			jhsHandler.closeDatabase(dbHandle);
+		} catch(DLPFunctionCallException e4) {
+			postToLog("Unable to restore database \"" + dbInfo.getName() + "\" due to exception: " + e4.toString());
 
 			try {
-				jhsHandler.closeDatabase(byte0);
-			} catch(DLPFunctionCallException dlpfunctioncallexception3) {
-				setStatus("% Error encountered closing database: " + dlpfunctioncallexception3.toString() + "\n");
+				jhsHandler.closeDatabase(dbHandle);
+			} catch(DLPFunctionCallException e5) {
+				postToLog("% Error encountered closing database: " + e5.toString() + "\n");
 			}
 		}
 	}
@@ -725,7 +726,7 @@ private void startHotSync() {
 				} else {
 					// If there is no existing user info, set it now
 					jhsHandler.startTickles();
-					if(parent!=null && parent.getSyncType(this)==RESTORE_SYNC) {
+					if(parent!=null && parent.getSyncType(this)!=RESTORE_SYNC) {
 						try {
 							DLPUserInfo userInfo=parent.getNewUserInfo(this);
 							if(userInfo!=null) jhsHandler.setUserInfo(userInfo);
@@ -749,7 +750,7 @@ private void startHotSync() {
 
    // .......................................................................
 
-			if(!parent.validateUser(userInfo.getUserID(), this)) {
+			if((userInfo==null && parent.getSyncType(this)!=RESTORE_SYNC) || !parent.validateUser(userInfo.getUserID(), this)) {
 				// jSyncManager Security Check
 				setStatus("User not allowed to synchronize!  Aborting...");
 				try {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.12 2002/11/26 23:36:29 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.1.1.1 2002/11/27 17:28:34 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/26 23:36:29 $.
-  * @version $Revision: 1.12 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:34 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -1522,4 +1522,17 @@ public void windowIconified(WindowEvent windowevent) {
 
 public void windowOpened(WindowEvent windowevent) {
 }
+
+public DLPDatabaseSet getRestoreDatabaseSet() {
+   if (restoreName==null) return null;
+   else {
+      try {
+         return new DLPDatabaseSet(restoreName);
+      } /* endtry */
+      catch (Exception e) {
+         return null;
+      } /* endcatch */
+   } /* endif */
+} // end-method
+
 }

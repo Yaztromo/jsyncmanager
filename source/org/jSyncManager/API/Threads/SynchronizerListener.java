@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SynchronizerListener.java,v 1.6 2002/11/19 00:25:30 yaztromo Exp $
+// $Id: SynchronizerListener.java,v 1.1.1.1 2002/11/27 17:28:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Protocol.Util.*;
   * Note that every call provides as a parameter the Synchronizer that generated the call.
   * Applications that implement multiple Synchronizers should use this to differentiate between them.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:21 $.
+  * @version $Revision: 1.1.1.1 $
   */
 
 public interface SynchronizerListener {
@@ -158,6 +158,15 @@ boolean useTimeSync(Synchronizer s);
  * @param s a reference to the Synchronizer that has completed a sync job.
  */
 boolean validateUser(int userID, Synchronizer s);
+
+// --------------------------------------------------------------------------
+
+/** Gets the database set to be used for the restore operation.
+  * If the sync type equals Synchronizer.RESTORE_SYNC, this method will be called at sync time
+  * to retreive the DLPDatabaseSet containing the databases to be restored.
+  * @return the DLPDatabaseSet object containing the databases to be restored.
+  */
+DLPDatabaseSet getRestoreDatabaseSet();
 
 // ==========================================================================
 

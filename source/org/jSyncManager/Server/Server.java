@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.9 2002/11/19 17:55:36 yaztromo Exp $
+// $Id: Server.java,v 1.1.1.1 2002/11/27 17:28:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -41,8 +41,8 @@ import java.rmi.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:55:36 $.
- * @version $Revision: 1.9 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:44 $.
+ * @version $Revision: 1.1.1.1 $
  */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
@@ -430,4 +430,10 @@ public synchronized boolean validateUser(int userID, Synchronizer s) {
 	// Security validate the user ID here.
 	return true;
 }
+
+public DLPDatabaseSet getRestoreDatabaseSet() {
+   // Server doesn't support restore sync.
+   return null;
+} // end-method
+
 }
