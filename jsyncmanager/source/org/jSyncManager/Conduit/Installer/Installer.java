@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Installer.java,v 3.5 2004/08/03 02:35:11 yaztromo Exp $
+// $Id: Installer.java,v 3.6 2004/11/05 04:26:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
@@ -42,8 +42,8 @@ import javax.swing.filechooser.FileFilter;
  * This jConduit allows the user to install PRC and PDB files from
  * either a local or network filesystem, or via a specified URL.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:11 $.
- * @version $Revision: 3.5 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/05 04:26:04 $.
+ * @version $Revision: 3.6 $
  */
 
 public final class Installer extends AbstractInstaller implements ActionListener {
@@ -363,10 +363,11 @@ public final class Installer extends AbstractInstaller implements ActionListener
 // --------------------------------------------------------------------------
     
    /** Returns a list of databases to be installed to the handheld at sync time.
+     * @param userInfo the DLPUserInfo object for the currently synchronizing user.
      * @return an array of DLPDatabas objects.
      * @see org.jSyncManager.API.Protocol.Util.DLPDatabase
      */
-   protected DLPDatabase[] getDatabaseList() {
+   protected DLPDatabase[] getDatabaseList(DLPUserInfo userInfo) {
       DLPDatabase[] dbArray=new DLPDatabase[dbList.size()];
       for (int i=0;i<dbList.size();i++) {
          dbArray[i]=(DLPDatabase)dbList.elementAt(i);
