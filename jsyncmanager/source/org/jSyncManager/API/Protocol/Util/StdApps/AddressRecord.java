@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.10 2004/10/29 15:54:42 yaztromo Exp $
+// $Id: AddressRecord.java,v 3.11 2004/12/13 06:27:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
-  * @version $Revision: 3.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/13 06:27:44 $.
+  * @version $Revision: 3.11 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -266,7 +266,6 @@ protected synchronized void generateData() {
    }
 
    if (checkFlags(COMPANY_FLAG)) {
-      data[8]=(byte)i;         // Offset to the company field
       byte[] temp=company.getBytes();
       System.arraycopy(temp, 0, data, i, temp.length);
       i+=temp.length;
@@ -596,17 +595,14 @@ public String getTitle() {
   * @throws ParseException if the data cannot be parsed correctly.
   */
 protected void parseFields() throws ParseException {
+   if (data == null || data.length <= 1) throw new ParseException("Nothing to parse!", -1);
+
    // Parse out the record data from an array of bytes
    int i=0;
    byte[] temp;
 
    // The first 4 bytes define the phone entries order list
-   i+=1;                  // Skip the first byte
-   
-   if (data == null || data.length <= 1)
-   {
-      return;
-   }
+   i++;                  // Skip the first byte
    
    displayForList=(byte)((data[i]&0xF0)/0x10);
 

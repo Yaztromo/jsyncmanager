@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.8 2004/10/20 09:20:00 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.9 2004/12/15 19:10:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/20 09:20:00 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:15 $.
+  * @version $Revision: 3.9 $
   */
 
 public final class UnsignedByte {
@@ -320,6 +320,30 @@ public static long unsignedBytes2Long4(byte b1, byte b2, byte b3, byte b4) {
          | ((long)intValue(b2) << 16)
          | ((long)intValue(b3) << 8)
          | (long)intValue(b4));
+} // end-static-method
+
+// --------------------------------------------------------------------------
+
+/** Converts eight bytes into a single long value.
+  * @param b1 the first (high order) byte.
+  * @param b2 the second byte.
+  * @param b3 the third byte.
+  * @param b4 the fourth byte.
+  * @param b5 the fifth byte.
+  * @param b6 the sixth byte.
+  * @param b7 the seventh byte.
+  * @param b8 the eigth (low-order) byte.
+  * @return b1, b2, b3, b4, b5, b6, b7, and b8 as a single long.
+  */
+public static long unsignedBytes2Long(byte b1, byte b2, byte b3, byte b4, byte b5, byte b6, byte b7, byte b8) {
+   return (((long)intValue(b1) << 56)
+         | ((long)intValue(b2) << 48)
+         | ((long)intValue(b3) << 40)
+         | ((long)intValue(b4) << 32)
+         | ((long)intValue(b5) << 24)
+         | ((long)intValue(b6) << 16)
+         | ((long)intValue(b7) << 8)
+         | (long)intValue(b8));
 } // end-static-method
 
 // ==========================================================================
