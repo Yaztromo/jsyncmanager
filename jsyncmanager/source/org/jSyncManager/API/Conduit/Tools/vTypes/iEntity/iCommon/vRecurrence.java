@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vRecurrence.java,v 1.3 2004/10/13 00:47:15 dingodave Exp $
+// $Id: vRecurrence.java,v 1.4 2004/10/13 03:16:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:47:15 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:16:48 $.
+ * @version $Revision: 1.4 $
  */
 public class vRecurrence extends vProperty {
    private static java.util.ResourceBundle vRecurResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vRecurrenceResources");
@@ -123,7 +123,7 @@ public class vRecurrence extends vProperty {
    /** Parses param type from vRecurrence.
     *  If more than one of a "mandatory single" element is found, they are 
     *  concatenated together to make the output conform to the RFC 2445 spec.
-    * @param param the param to be parsed.
+    * @param param String from <code>vRecurrence(StringBuffer)</code>.
     * @throws vParseException
     */
    protected void parseParamType(String param) throws vParseException {

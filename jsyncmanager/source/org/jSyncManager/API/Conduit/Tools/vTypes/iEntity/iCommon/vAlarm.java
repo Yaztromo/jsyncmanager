@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vAlarm.java,v 1.4 2004/10/13 00:20:56 dingodave Exp $
+// $Id: vAlarm.java,v 1.5 2004/10/13 03:16:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Implements the ALARM type for the vCalendar class, according to 
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:20:56 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:16:48 $.
+ * @version $Revision: 1.5 $
  */
 public class vAlarm extends vObject {
    private static java.util.ResourceBundle vEventResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vAlarmResources");
@@ -70,7 +70,7 @@ public class vAlarm extends vObject {
 
   /**
     * Parses a String for vDate values and parameters.
-    * @param file a vFoldedFile instance.
+    * @param file vFoldedFile instance from which the parser gets each line.
     * @throws vParseException in case of String parsing not containing valid content.
     */   
    public void parse(vFoldedFile file) throws  vParseException {
