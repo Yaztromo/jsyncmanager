@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: GetURLDialog.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: GetURLDialog.java,v 1.5 2002/11/19 18:11:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -32,8 +32,8 @@ import java.util.*;
 
 /** A simple dialog to accept URL input from the user.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:11:08 $.
+  * @version $Revision: 1.5 $
   */
 
 public class GetURLDialog extends Dialog implements ActionListener, WindowListener {
@@ -177,7 +177,6 @@ private Button getOkButton() {
 }
 /** Returns the user-specified URL.
   * @return the user specified URL object.
-  * @see java.net.URL
   */
 
 public URL getUrl() {

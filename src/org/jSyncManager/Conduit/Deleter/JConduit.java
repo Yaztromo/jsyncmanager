@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.4 2002/11/15 14:47:44 yaztromo Exp $
+// $Id: JConduit.java,v 1.5 2002/11/19 00:25:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -44,8 +44,8 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:44 $.
-  * @version $Revision: 1.4 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
+  * @version $Revision: 1.5 $
   */
 
 public class JConduit extends AbstractConduit implements ItemListener {
@@ -157,7 +157,6 @@ protected JPanel constructConfigPanel() {
 // --------------------------------------------------------------------------
 
 /** ItemListener interface method.
-  * @see javax.swing.ItemListener
   */
 
 public void itemStateChanged(ItemEvent e) {

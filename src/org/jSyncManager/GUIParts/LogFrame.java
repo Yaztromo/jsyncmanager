@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogFrame.java,v 1.5 2002/11/19 17:48:54 yaztromo Exp $
+// $Id: LogFrame.java,v 1.6 2002/11/19 18:11:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -30,8 +30,8 @@ import java.util.ListResourceBundle;
 /**
   * A frame for displaying and handling the logging of status and debugging information.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:54 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:11:08 $.
+  * @version $Revision: 1.6 $
   */
 
 public class LogFrame extends java.awt.Frame implements java.awt.datatransfer.ClipboardOwner, java.awt.event.ActionListener, java.awt.event.WindowListener {
@@ -429,7 +429,6 @@ private void initialize() {
  * This method is called when the LogFrame class loses ownership of the clipboard object.
  * @param clipboard the clipboard that is no longer owned.
  * @param contents the contents which this owner had placed on the clipboard.
- * @see java.awt.datatransfer.ClipboardOwner
  */
 		
 public void lostOwnership(java.awt.datatransfer.Clipboard clipboard, java.awt.datatransfer.Transferable contents) {

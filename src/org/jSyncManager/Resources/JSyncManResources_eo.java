@@ -20,15 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManResources_eo.java,v 1.5 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: JSyncManResources_eo.java,v 1.6 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Resources;
 
 /** The Esperanto language resources file for the jSyncManager.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/15 14:47:46 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+  * @version $Revision: 1.6 $
   */
 
 public class JSyncManResources_eo extends java.util.ListResourceBundle {
@@ -86,7 +86,6 @@ public class JSyncManResources_eo extends java.util.ListResourceBundle {
 		{"highspeedMenuItem", "Altarapido"}
 	};
 /** Returns the contents of this ListBundleResources class.
-  * @see java.util.ListBundleResource
   * @return an Object array containing this classes resources.
   */
 

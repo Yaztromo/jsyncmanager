@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.5 2002/11/19 17:48:51 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.6 2002/11/19 18:11:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -38,8 +38,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:51 $.
- * @version $Revision: 1.5 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 18:11:06 $.
+ * @version $Revision: 1.6 $
  */
 
 public final class ConduitHandler {
@@ -230,8 +230,6 @@ public Vector getDatabaseInfoList() {
   * display.
   * This method returns null if the Frame parent has not been set.
   * @return the Frame handle to the jSyncManager object.
-  * @see java.awt.Frame
-  * @see java.awt.Dialog
   */
 
 public Frame getFrameHandle() {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: InstallerConduitResources.java,v 1.2 2002/11/15 14:47:46 yaztromo Exp $
+// $Id: InstallerConduitResources.java,v 1.3 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Resources.Conduit;
@@ -30,7 +30,7 @@ import java.io.Serializable;
 /** The default (English) language resources file for the jSyncManager Installer jConduit class.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
   * @author Lost modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 public class InstallerConduitResources extends java.util.ListResourceBundle implements Serializable {
@@ -55,7 +55,6 @@ public class InstallerConduitResources extends java.util.ListResourceBundle impl
 	};
 
 /** Returns the contents of this ListBundleResources class.
-  * @see java.util.ListBundleResource
   * @return an Object array containing this classes resources.
   */
 
