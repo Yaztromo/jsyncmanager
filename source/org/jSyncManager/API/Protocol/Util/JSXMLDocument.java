@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.10 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: JSXMLDocument.java,v 1.11 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,29 +37,35 @@ import org.jdom.*;
 /** JSXMLDocument class.
  * This class holds a single record of data.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
+ * @version $Revision: 1.11 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
     
 // ==========================================================================
     
-/** Scan through org.jdom.Document document. */
+/** Create new instance of JSXMLDocument. */
 public JSXMLDocument() {
    super();
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Document document. */
+/** Scan through org.jdom.Document document.
+ * @param name New String valuename of element
+ */
 public JSXMLDocument(String name) {
    super(new JSXMLElement(name));
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Document document. */
+/** Scan through org.jdom.Document document.
+ * @param inputfile InputStreamReader to parse document from.
+ * @throws JDOMException
+ * @throws IOException
+ */
 public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOException {
    this();
    readDocument(inputfile);
@@ -67,7 +73,11 @@ public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOExcept
     
 // ==========================================================================
 
-/** Scan through org.jdom.Document document. */
+/** Read document from InputStreadReader and parse.
+ * @param inputfile InputStreamReader to parse document from.
+ * @throws JDOMException
+ * @throws IOException
+ */
 public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(true);
    Document doc = sax.build(inputfile);
@@ -76,7 +86,10 @@ public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMExcept
     
 // --------------------------------------------------------------------------
     
-/** Write out org.jdom.Document document.  */
+/** Write out org.jdom.Document document to the given OutputStreamWriter stream.
+ * @param outputfile OutputStreamWriter to stream the output to.
+ * @throws IOException
+ */
 public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOException {
    org.jdom.output.XMLOutputter output = new org.jdom.output.XMLOutputter("   ", true);
    output.output(this, outputfile);
@@ -94,12 +107,18 @@ public void setDocument(org.jdom.Document document) {
 
 // --------------------------------------------------------------------------
     
+/** Retrieve the DTD for the current element.
+ * @return String DTD statement.
+ */
 public String getDTD() {
    return null;
 } // end-method
 
 // --------------------------------------------------------------------------
-    
+   
+/** Set the DTD name from a string value, and create the DTD for the current element.
+ * @param dtdname String value of name of the DTD element.
+ */
 public void setDTD(String dtdname) {
    DocType doctype = new DocType(dtdname);
    doctype.setInternalSubset(getDTD());
