@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.5 2003/03/03 06:15:22 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.6 2003/04/07 22:56:38 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -33,11 +33,13 @@ import java.util.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.*;
 
+import org.jSyncManager.API.Conduit.AbstractConduit;
+
 /** The jConduits Panel.
   * This class handles the jConduits panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:22 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:38 $.
+  * @version $Revision: 1.6 $
   */
 
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener {
@@ -56,7 +58,15 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
     this.parent=parent;
     isJConduitActive = new HashMap();
     jConduitNames = new ArrayList();
-  }
+
+    Vector c=preferences.getConduits();
+    for (int i=0;i<c.size();i++) {
+      if (c.elementAt(i)!=null) {
+         PluginSettings ps=createPluginSettings((AbstractConduit)c.elementAt(i));
+         if (ps!=null) addPluginSettings(ps);
+      } /* endif */
+    } /* endfor */
+  } // end-constructor
 
   protected Object getSelectedPlugin() {
     return jConduitList.getSelectedValue();
@@ -109,12 +119,32 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
   }
 
   public void valueChanged(javax.swing.event.ListSelectionEvent e) {
+    if (jConduitList.getSelectedValue()==null) {
+      System.err.println("jConduitList.getSelectedValue() returned null!");
+      return;
+    } /* endif */
     String name = jConduitList.getSelectedValue().toString();
     this.showSelectedPluginSettings(name);
   }
 
 public void handleActionEvent(ActionEvent ae) {
 
+} // end-method
+
+protected PluginSettings createPluginSettings(AbstractConduit conduit) {
+   if (conduit==null) return null;
+   PluginSettings ret = new PluginSettings();
+
+   try {
+      ret.setFieldsJPanel(conduit.getConfigurationPanel());
+      ret.setName(conduit.getConduitName());
+      ret.setDescription(conduit.getConduitDescription());
+   } /* endtry */
+   catch (Throwable t) {
+      t.printStackTrace(System.err);
+      return null;
+   } /* endcatch */
+   return ret;   
 } // end-method
 
 } // end-class
