@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB_Packet.java,v 3.4 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: USB_Packet.java,v 3.5 2004/08/22 23:34:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** USB_Packet class.
   * This class holds a USB packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.4 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2004/08/22 23:34:00 $.
+  * @version $Revision: 3.5 $
   */
 
 public class USB_Packet implements Serializable {
@@ -175,7 +175,8 @@ public byte[] packet2Bytes() {
   */
 public String toString() {
    StringBuffer sb = new StringBuffer();
-   sb.append("[USB] < ---------------------------------------------------------------------\n");
+	sb.append("USB Packet - Begin: ----------------------------\n");
+   
    sb.append("  Packet Type:             ");
    switch (packetType) {
       case DATA:     sb.append("DATA\n");
@@ -201,11 +202,11 @@ public String toString() {
 
   sb.append("  Packet Data:\n");
   sb.append(UnsignedByte.toString(data));
+
+	sb.append("USB Packet - End: ------------------------------\n\n");
   
    return sb.toString();
 } // end-method
-
-
 
 // ==========================================================================
 

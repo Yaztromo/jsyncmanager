@@ -20,13 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.4 2004/08/20 04:37:03 yaztromo Exp $
+// $Id: USB.java,v 3.5 2004/08/22 23:34:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
 
 import org.jSyncManager.API.Tools.UnsignedByte;
 import org.jSyncManager.API.Transport.*;
+import java.io.*;
 
 // ==========================================================================
 
@@ -35,7 +36,7 @@ import org.jSyncManager.API.Transport.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.4 $
+  * @version $Revision: 3.5 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -59,6 +60,13 @@ public class USB implements CMPDLPTransferInterface {
      */
    protected boolean debugMode = false;
 
+   /** The print stream to use for packet dumping.
+     * The default is System.err.
+     * @see USB#debugMode
+     * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/System.html#out">java.lang.System.err</A>
+     */
+	private PrintStream out = System.err;
+
 // ==========================================================================
 
 /** USB protocol handler constructor.
@@ -68,7 +76,7 @@ public USB(USBTransportInterface usbTransport) {
 
    if(System.getProperty("jsyncman.padpdebug")!=null &&
       System.getProperty("jsyncman.padpdebug").toLowerCase().equals("true")) {
-      debugMode=true;
+      enableDebugMode();
    } /* endif */
 
 } // end-constructor
@@ -85,8 +93,28 @@ public void connect() {
       connected=true;
    } /* endtry */
    catch (TransportException e) {
-      System.err.println("[USB] - "+e.toString());
+      out.println("[USB] - "+e.toString());
    } /* endcatch */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Enables debug mode, providing packet output to the set PrintStream.
+  */
+public synchronized void enableDebugMode() {
+	out.println("[USB]  - SLP Debugging Mode enabled.  Build $Date$");
+	debugMode = true;
+   
+   String debugOutFilename = System.getProperty("jsyncman.debugoutfile");
+   if (debugOutFilename!=null) {
+      try {
+         FileOutputStream fos = new FileOutputStream(debugOutFilename);
+         out = new PrintStream(fos);
+      } catch (FileNotFoundException e) {
+         out = System.out;
+         out.println("[USB]  - Unable to open the specified output file.  Using standard out.");
+      } // end-catch
+   } // end-if
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -120,7 +148,7 @@ public GenericPacket readPacket() throws NotConnectedException {
    // We can ignore the source and destination sockets
    GenericPacket gPkt=new GenericPacket(pkt.data, SLP.DLP_SOCKET, SLP.DLP_SOCKET);
 
-   if (debugMode) System.err.println(pkt.toString());
+   if (debugMode) out.println(pkt.toString());
 
    return gPkt;
 } // end-method
@@ -140,8 +168,8 @@ public void transmitPacket(byte[] data, byte srcSocket, byte destSocket)  throws
    transport.writeBytes(pktData);
 
    if (debugMode) {
-      System.err.println("[USB] > ---------------------------------------------------------------------");
-      System.err.println(UnsignedByte.toString(pktData, pktData.length));
+      out.println("[USB] > ---------------------------------------------------------------------");
+      out.println(UnsignedByte.toString(pktData, pktData.length));
    } /* endif */
 
 } // end-method
@@ -156,7 +184,7 @@ public void disconnect() {
       connected=false;
    } /* endtry */
    catch (TransportException e) {
-      System.err.println(e);
+      out.println(e);
    } /* endcatch */
 } // end-method
 

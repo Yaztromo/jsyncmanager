@@ -3,7 +3,7 @@ The jSyncManager Core Application Set v3.2 ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/09/03 02:09:41 $
+Date:  $Date: 2004/09/28 20:36:49 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -343,6 +343,13 @@ Notes:
 
 Set this property to "true" to force the Default jConduit to automatically restore all databases it determines are missing or out-of-date.  Set this propetry to "false" to force the Default jConduit to never restore any databases under any circumstances.  If this property is set to null (ie: not specified) normal Default jConduit processing will be in effect.
 
+
+Property:            jsyncman.debugoutfile
+Acceptable Values:   path/file name
+
+Notes:
+
+Set this property to the path and filename to write the protocol debugging information to.  If not specified, the debug information will be written to standard out.  Note that this parameter only functions when either the jsyncman.slpdebug or jsyncman.padpdebug properties have been set.
 
 2.9 -- MultiPort Server Properties File
 ---------------------------------------

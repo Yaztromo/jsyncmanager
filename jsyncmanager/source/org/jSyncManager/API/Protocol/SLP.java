@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: SLP.java,v 3.5 2004/09/28 20:36:57 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -29,15 +29,15 @@ import org.jSyncManager.API.Transport.SLPTransportInterface;
 import org.jSyncManager.API.Transport.TransportException;
 import org.jSyncManager.Transport.DebugTransport;
 import org.jSyncManager.API.Tools.*;
-import java.io.PrintStream;
+import java.io.*;
 
 // ==========================================================================
 
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/28 20:36:57 $.
+  * @version $Revision: 3.5 $
   */
 
 public class SLP {
@@ -370,8 +370,19 @@ public synchronized void disconnect() {
 /** Enables debug mode, providing packet output to the set PrintStream.
   */
 public synchronized void enableDebugMode() {
-	out.println("[SLP]  > SLP Debugging Mode enabled.  Build 2003-07-08-1444");
+	out.println("[SLP]  - SLP Debugging Mode enabled.  Build $Date$");
 	debugMode = true;
+   
+   String debugOutFilename = System.getProperty("jsyncman.debugoutfile");
+   if (debugOutFilename!=null) {
+      try {
+         FileOutputStream fos = new FileOutputStream(debugOutFilename);
+         out = new PrintStream(fos);
+      } catch (FileNotFoundException e) {
+         out = System.out;
+         out.println("[SLP]  - Unable to open the specified output file.  Using standard out.");
+      } // end-catch
+   } // end-if
 } // end-method
 
 // --------------------------------------------------------------------------

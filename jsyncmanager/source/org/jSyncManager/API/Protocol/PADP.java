@@ -20,21 +20,21 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.6 2004/09/28 20:36:57 yaztromo Exp $
+// $Id: PADP.java,v 3.7 2004/09/28 23:04:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
 
 import org.jSyncManager.API.Tools.*;
-import java.io.PrintStream;
+import java.io.*;
 
 // ==========================================================================
 
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/28 20:36:57 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/28 23:04:46 $.
+  * @version $Revision: 3.7 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default queue length.                                           */
@@ -205,8 +205,19 @@ public synchronized void disconnect() {
 
 /** Enable packet debug mode.                                              */
 public void enableDebugMode() {
-   out.println("[PADP] > PADP Debugging Mode enabled.  Build 2003-07-08-1444");
+   out.println("[PADP] - PADP Debugging Mode enabled.  Build $Date$");
    debugMode = true;
+   
+   String debugOutFilename = System.getProperty("jsyncman.debugoutfile");
+   if (debugOutFilename!=null) {
+      try {
+         FileOutputStream fos = new FileOutputStream(debugOutFilename);
+         out = new PrintStream(fos);
+      } catch (FileNotFoundException e) {
+         out = System.out;
+         out.println("[PADP] - Unable to open the specified output file.  Using standard out.");
+      } // end-catch
+   } // end-if
 } // end-method
 
 // --------------------------------------------------------------------------
