@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogFrame.java,v 1.3 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: LogFrame.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -30,8 +30,8 @@ import java.util.ResourceBundle;
 /**
   * A frame for displaying and handling the logging of status and debugging information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.4 $
   */
 
 public class LogFrame extends java.awt.Frame implements java.awt.datatransfer.ClipboardOwner, java.awt.event.ActionListener, java.awt.event.WindowListener {
@@ -392,8 +392,8 @@ private java.awt.MenuItem getSaveLogMenuItem() {
 private void handleException(Throwable exception) {
 
 	/* Uncomment the following lines to print uncaught exceptions to stdout */
-	// System.out.println("--------- UNCAUGHT EXCEPTION ---------");
-	// exception.printStackTrace(System.out);
+	// System.err.println("--------- UNCAUGHT EXCEPTION ---------");
+	// exception.printStackTrace(System.err);
 }
 /**
  * Initializes connections

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.12 2003/05/07 05:11:29 yaztromo Exp $
+// $Id: JHotSync.java,v 1.13 2003/06/12 05:51:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:11:29 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/12 05:51:16 $.
+  * @version $Revision: 1.13 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -80,7 +80,7 @@ public JHotSync(SLPTransportInterface transport) {
 
    if (transport instanceof SerialTransportInterface) {
      slpHandler = new SLP(transport);
-     slpHandler.setDebugOutputStream(System.out);
+     slpHandler.setDebugOutputStream(System.err);
    
      padpHandler = new PADP(slpHandler);
      cmpDlpHandler = new CMP_DLP(padpHandler);
@@ -1179,7 +1179,7 @@ public void setTransport(SLPTransportInterface t) {
 
    if (t instanceof SerialTransportInterface) {
      slpHandler = new SLP(t);
-     slpHandler.setDebugOutputStream(System.out);
+     slpHandler.setDebugOutputStream(System.err);
    
      padpHandler = new PADP(slpHandler);
      cmpDlpHandler = new CMP_DLP(padpHandler);
@@ -1249,7 +1249,7 @@ public void suspend() throws NotConnectedException {
          ((SerialTransportInterface)transport).switchSpeed(false);
       } /* endif */
    } catch(TransportException ex) {
-      System.out.println("[JHS]  > Unable to reset speed for suspend!");
+      System.err.println("[JHS]  > Unable to reset speed for suspend!");
    }
 } //end-method
 

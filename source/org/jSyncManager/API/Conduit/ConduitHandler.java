@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.13 2003/05/29 17:46:53 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.14 2003/06/17 04:47:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 17:46:53 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 04:47:40 $.
+ * @version $Revision: 1.14 $
  */
 
 public final class ConduitHandler {
@@ -1103,7 +1103,7 @@ public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, No
 			byte0 = jHotSync.createDatabase((byte)0, dbNameinfo.getCreator(), dbNameinfo.getType(), dbNameinfo.getName(), dbNameinfo.getDatabaseFlags(), (char)dbNameinfo.getVersion());
 		} catch(Throwable ex2) {
 			byte0 = 0;
-			System.out.println("Unable to write database object! 0");
+			System.err.println("Unable to write database object! 0");
 			throw new ConduitHandlerException("Unable to write database object!", null);
 		}
 	}
@@ -1127,7 +1127,7 @@ public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, No
 					DLPResource dlpresource = (DLPResource)dbName1.getElement(i);
 					jHotSync.writeResource(byte0, dlpresource.getResourceType(), dlpresource.getResourceID(), dlpresource.getData());
 				} catch(Throwable ex) {
-					System.out.println("Unable to write database object! 1");
+					System.err.println("Unable to write database object! 1");
 					throw new ConduitHandlerException("Unable to write database object!", null);
 				}
 			}
@@ -1137,7 +1137,7 @@ public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, No
 					DLPRecord dlprecord = (DLPRecord)dbName1.getElement(j);
 					jHotSync.writeRecord(byte0, (byte)0, 0, dlprecord.getAttributes(), dlprecord.getCategory(), dlprecord.getData());
 				} catch(Throwable ex) {
-					System.out.println("Unable to write database object! 2");
+					System.err.println("Unable to write database object! 2");
 					throw new ConduitHandlerException("Unable to write database object!", null);
 				}
 			}
@@ -1147,7 +1147,7 @@ public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, No
 		try {
 			jHotSync.closeDatabase(byte0);
 		} catch(Throwable ex2) {}
-		System.out.println("Unable to write database object!");
+		System.err.println("Unable to write database object!");
 		throw new ConduitHandlerException("Unable to write database object! 3", null);
 	}
 } // end-method

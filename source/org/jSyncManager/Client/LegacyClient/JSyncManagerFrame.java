@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.8 2003/04/23 03:20:24 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.9 2003/04/29 16:14:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:24 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/29 16:14:45 $.
+  * @version $Revision: 1.9 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -376,7 +376,7 @@ public void dispose() {
 
 		registry.saveSettings();
 	} catch(Exception exception) {
-		//System.out.println("*** Error saving preferences: " + exception.toString());
+		//System.err.println("*** Error saving preferences: " + exception.toString());
 	}
 
 	sync.stopSync();
@@ -506,7 +506,7 @@ private ComSelectDialog getcommSelectDlg() {
       ivjcommSelectDlg = new ComSelectDialog(this);
    } /* endtry */
    catch (Exception e) {
-      System.out.println(e.toString());
+      System.err.println(e.toString());
       System.exit(7);
    } /* endcatch */
       ivjcommSelectDlg.setModal(true);
@@ -1217,8 +1217,8 @@ private void handleConduitMenuSelection(ActionEvent actionevent) {
 	}
 }
 private void handleException(Throwable throwable) {
-	System.out.println("--------- UNCAUGHT EXCEPTION ---------");
-	throwable.printStackTrace(System.out);
+	System.err.println("--------- UNCAUGHT EXCEPTION ---------");
+	throwable.printStackTrace(System.err);
 }
 private void initConnections() {
 	addWindowListener(this);

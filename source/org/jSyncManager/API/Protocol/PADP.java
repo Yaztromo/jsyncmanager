@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.7 2003/05/01 05:48:04 yaztromo Exp $
+// $Id: PADP.java,v 1.8 2003/05/01 23:53:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 23:53:59 $.
+  * @version $Revision: 1.8 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
@@ -123,7 +123,7 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
 
    /** The print stream to use for the output of packet debug information, if it's enabled.
      */
-   private PrintStream out=System.out;
+   private PrintStream out=System.err;
 
    /** A flag to denote that we're waiting for more data.                  */
    private volatile boolean more=false;
@@ -316,7 +316,7 @@ protected void handleNACK(PADP_Packet pkt) {
   * @param pkt the packet that was received.
   */
 protected void handleTickle(PADP_Packet pkt) {
-   if(debugMode) System.out.println("[PADP] < Received Tickle Packet...");
+   if(debugMode) System.err.println("[PADP] < Received Tickle Packet...");
    if(interPktTimer!=null && interPktTimer.isAlive()) interPktTimer.interrupt();
    interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
    interPktTimer.start();

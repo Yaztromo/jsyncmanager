@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 1.3 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: USB.java,v 1.4 2003/04/23 03:20:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,7 +35,7 @@ import org.jSyncManager.API.Transport.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -120,8 +120,8 @@ public GenericPacket readPacket() throws NotConnectedException {
    GenericPacket gPkt=new GenericPacket(pkt.data, (byte)0, (byte)0);
 
    if (debugMode) {
-      System.out.println("[USB] < ---------------------------------------------------------------------");
-      System.out.println(UnsignedByte.toString(gPkt.data, gPkt.data.length));
+      System.err.println("[USB] < ---------------------------------------------------------------------");
+      System.err.println(UnsignedByte.toString(gPkt.data, gPkt.data.length));
    } /* endif */
 
    return gPkt;
@@ -142,8 +142,8 @@ public void transmitPacket(byte[] data, byte srcSocket, byte destSocket)  throws
    transport.writeBytes(pktData);
 
    if (debugMode) {
-      System.out.println("[USB] > ---------------------------------------------------------------------");
-      System.out.println(UnsignedByte.toString(pktData, pktData.length));
+      System.err.println("[USB] > ---------------------------------------------------------------------");
+      System.err.println(UnsignedByte.toString(pktData, pktData.length));
    } /* endif */
 
 } // end-method

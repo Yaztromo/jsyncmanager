@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.16 2003/04/15 22:33:03 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.17 2003/05/08 04:34:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/15 22:33:03 $.
-  * @version $Revision: 1.16 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
+  * @version $Revision: 1.17 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -335,7 +335,7 @@ public void actionPerformed(ActionEvent e) {
       } /* endtry */
       catch (NumberFormatException ex) {
          // This should never happen, but if it does, we'll just use the default of 9600bps.
-         System.out.println("*** A CommAPITransport parse error has occurred. Forcing 9600bps..."); 
+         System.err.println("*** A CommAPITransport parse error has occurred. Forcing 9600bps..."); 
          serialSpeed=INITIAL_SERIAL_SPEED;
       } /* endcatch */
    } /* endif */

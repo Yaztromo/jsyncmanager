@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.6 2003/05/01 05:48:04 yaztromo Exp $
+// $Id: SLP.java,v 1.7 2003/05/01 23:53:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 23:53:59 $.
+  * @version $Revision: 1.7 $
   */
 
 public class SLP {
@@ -62,7 +62,7 @@ public class SLP {
 						StringBuffer stringbuffer = new StringBuffer("");
 						stringbuffer.append("[SLP]  > Writing packet: \n");
 						stringbuffer.append(nextPktObj.toString());
-						System.out.println(stringbuffer.toString());
+						System.err.println(stringbuffer.toString());
 					}
                if (this.interrupted()) {
                   // This thread has been interrupted -- abort output.
@@ -280,11 +280,11 @@ public class SLP {
 	private InputHandler inputThread = new InputHandler();;
 
    /** The print stream to use for packet dumping.
-     * The default is System.out.
+     * The default is System.err.
      * @see SLP#debugMode
-     * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/System.html#out">java.lang.System.out</A>
+     * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/System.html#out">java.lang.System.err</A>
      */
-	private PrintStream out = System.out;
+	private PrintStream out = System.err;
 
 // ==========================================================================
 
@@ -552,7 +552,7 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
 // --------------------------------------------------------------------------
 
 /** Sets the print stream to use for debug output.
-  * By default, this class will direct all output to System.out.  However,
+  * By default, this class will direct all output to System.err.  However,
   * this can be overridden by calling this method.
   * @param stream the PrintStream object to use for debug output.
   */

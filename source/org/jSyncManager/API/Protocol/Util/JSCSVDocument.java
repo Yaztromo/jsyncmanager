@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.11 2003/05/02 17:37:58 dingodave Exp $
+// $Id: JSCSVDocument.java,v 1.12 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -40,8 +40,8 @@ import java.util.Vector;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:37:58 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+ * @version $Revision: 1.12 $
  */
 public class JSCSVDocument extends java.lang.Object {
     private Vector document = null;
@@ -297,14 +297,14 @@ public JSCSVCell getCell(int row, int col) {
    try {
       newcell = (JSCSVCell)((Vector)document.elementAt(row)).elementAt(col);
    } catch (NullPointerException exc) {
-      System.out.println(exc.getMessage());
-      System.out.println("newcell=" + (newcell == null ? "null" : newcell.toString()));
-      System.out.println("Row=" + row + "  Col=" + col);
-      System.out.println("Rows avail: " + document.size());
+      System.err.println(exc.getMessage());
+      System.err.println("newcell=" + (newcell == null ? "null" : newcell.toString()));
+      System.err.println("Row=" + row + "  Col=" + col);
+      System.err.println("Rows avail: " + document.size());
       if (((Vector)document.elementAt(row)) != null) {
-         System.out.println("Cols avail: " + ((Vector)document.elementAt(row)).size());
+         System.err.println("Cols avail: " + ((Vector)document.elementAt(row)).size());
       } else {
-         System.out.println("Row is NULL");
+         System.err.println("Row is NULL");
       }
       throw(exc);
    }

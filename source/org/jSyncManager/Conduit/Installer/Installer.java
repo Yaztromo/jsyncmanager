@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Installer.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: Installer.java,v 1.5 2003/06/16 04:27:02 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
@@ -44,8 +44,8 @@ import javax.swing.filechooser.FileFilter;
  * This jConduit allows the user to install PRC and PDB files from
  * either a local or network filesystem, or via a specified URL.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 04:27:02 $.
+ * @version $Revision: 1.5 $
  */
 
 // ==========================================================================
@@ -95,7 +95,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
             dbList.addElement(dlpdatabase);
             dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
         } catch(DatabaseFormatException databaseformatexception) {
-            System.out.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
+            System.err.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
         }
     } // end-method
     
@@ -107,7 +107,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
             dbList.addElement(dlpdatabase);
             dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
         } catch(DatabaseFormatException databaseformatexception) {
-            System.out.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
+            System.err.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
         }
     } // end-method
     

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.3 2003/02/28 04:11:52 yaztromo Exp $
+// $Id: Launcher.java,v 1.4 2003/06/04 07:21:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -44,7 +44,7 @@ import java.util.ResourceBundle;
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
 
 public class Launcher {
@@ -148,11 +148,11 @@ private static void showHelp(String prefix) {
    } /* endtry */
    catch (NumberFormatException e) {
       // This shouldn't happen -- if it does, the property file is corrupt.
-      System.out.println(e);
+      System.err.println(e);
       System.exit(99);
    } /* endcatch */
 
-   for (int j=0;j<i;j++) System.out.println(rb.getString(prefix+j));
+   for (int j=0;j<i;j++) System.err.println(rb.getString(prefix+j));
    
    return;
 } // end-static-method

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.9 2003/05/14 03:51:27 yaztromo Exp $
+// $Id: DLPDatabase.java,v 1.10 2003/05/14 04:21:07 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 04:21:07 $.
+  * @version $Revision: 1.10 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -285,7 +285,7 @@ private void exportPDB(String s) {
       fileoutputstream.write(data1);
       fileoutputstream.close();
    } catch(Exception exception) {
-      System.out.println("Unable to write database due to exception: " + exception.toString());
+      System.err.println("Unable to write database due to exception: " + exception.toString());
    }
 } // end-method
 
@@ -391,7 +391,7 @@ private void exportPRC(String s) {
       fileoutputstream.write(data11);
       fileoutputstream.close();
    } catch(Exception exception) {
-      System.out.println("Unable to write database due to exception: " + exception.toString());
+      System.err.println("Unable to write database due to exception: " + exception.toString());
    }
 } // end-method
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DebugTransport.java,v 1.5 2003/04/13 22:48:11 yaztromo Exp $
+// $Id: DebugTransport.java,v 1.6 2003/04/15 22:33:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -36,8 +36,8 @@ import javax.swing.JPanel;
   * routines to dump the incoming and outgoing byte data to stdout.
   * Note that applications shouldn't try to instantiate this class -- it won't work.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/15 22:33:03 $.
+  * @version $Revision: 1.6 $
   */
 
 public class DebugTransport extends SLPTransportInterface {
@@ -112,13 +112,13 @@ public byte readByte() {
 
 	try {
       nextByte = realTransport.readByte();
-      System.out.print(org.jSyncManager.API.Tools.UnsignedByte.toString(nextByte));
-      System.out.print(" ");
+      System.err.print(org.jSyncManager.API.Tools.UnsignedByte.toString(nextByte));
+      System.err.print(" ");
       count++;
-      if(count%8==0 && count%16!=0) System.out.print("| ");
+      if(count%8==0 && count%16!=0) System.err.print("| ");
       if(count%16==0) { 
-         System.out.print("\n");
-         System.out.flush();
+         System.err.print("\n");
+         System.err.flush();
       } // end-if
 	} catch (NullPointerException exc) {
 		System.err.println("NPE thrown: " + exc.toString());

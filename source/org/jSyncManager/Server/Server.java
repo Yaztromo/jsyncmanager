@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.7 2003/04/13 22:48:11 yaztromo Exp $
+// $Id: Server.java,v 1.8 2003/04/29 16:14:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -38,8 +38,8 @@ import java.util.zip.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/29 16:14:45 $.
+ * @version $Revision: 1.8 $
  */
 
 public class Server implements SynchronizerListener {
@@ -85,12 +85,12 @@ public class Server implements SynchronizerListener {
 	class ExitThread extends Thread {
 		public void run() {
 			try {
-				System.out.print("*** Waiting 3 seconds...");
+				System.err.print("*** Waiting 3 seconds...");
 				synchronized(this) {
 					wait(3000L);
 				}
 			} catch (InterruptedException e) {}
-			System.out.println("Done!");
+			System.err.println("Done!");
 			System.exit(0);
 		}
 	}
@@ -103,9 +103,9 @@ public class Server implements SynchronizerListener {
 public Server() {
 	super();
 	// Display copyright notice.
-	System.out.println("\njSyncManager Multiport Server "+Synchronizer.getVersion()+".");
-	System.out.println("Copyright (c) 1999 - 2003 "+Synchronizer.author);
-	System.out.println("=============================================================================\n");
+	System.err.println("\njSyncManager Multiport Server "+Synchronizer.getVersion()+".");
+	System.err.println("Copyright (c) 1999 - 2003 "+Synchronizer.author);
+	System.err.println("=============================================================================\n");
 	
 // ..........................................................................
 
@@ -120,10 +120,10 @@ public Server() {
 		fis=new FileInputStream(userHome+File.separator+"jsyncmanserver.properties");
 	} catch (Exception e) {
 		// File not found - abort
-		System.out.println("*** Properties file \"jsyncmanserver.properties\"\nnot found in "+userHome);
-		System.out.println("Please set the jsyncman.server.home property to point to the directory");
-      System.out.println("containing your server properties file, or place a copy of your ");
-		System.out.println("jsyncmanserver.properties file into "+userHome);
+		System.err.println("*** Properties file \"jsyncmanserver.properties\"\nnot found in "+userHome);
+		System.err.println("Please set the jsyncman.server.home property to point to the directory");
+      System.err.println("containing your server properties file, or place a copy of your ");
+		System.err.println("jsyncmanserver.properties file into "+userHome);
 		System.exit(1);
 	}
 
@@ -132,10 +132,10 @@ public Server() {
 	try {
 		props.load(fis);
 	} catch (IOException e) {
-		System.out.println("*** Unable to load the properties file!");
-		System.out.println("The properties file has been found, but cannot be opened or parsed.");
-		System.out.println("Please check that the file is not locked and in use by another process,");
-      System.out.println("and that it is correctly formatted.");
+		System.err.println("*** Unable to load the properties file!");
+		System.err.println("The properties file has been found, but cannot be opened or parsed.");
+		System.err.println("Please check that the file is not locked and in use by another process,");
+      System.err.println("and that it is correctly formatted.");
 		System.exit(2);
 	}
 
@@ -145,8 +145,8 @@ public Server() {
 		numListeners=Integer.parseInt(props.getProperty("jsyncman.server.numListeners").trim());
 		if (numListeners<1) throw new NumberFormatException();
 	} catch (NumberFormatException e) {
-		System.out.println("*** Property jsyncman.server.numListeners must be a positive integer value!");
-		System.out.println("Please edit your jsyncmanserver.properties file to correct this fault.");
+		System.err.println("*** Property jsyncman.server.numListeners must be a positive integer value!");
+		System.err.println("Please edit your jsyncmanserver.properties file to correct this fault.");
 		System.exit(3);
 	}
 
@@ -158,8 +158,8 @@ public Server() {
 			try {
 				fos=new FileOutputStream(userHome+File.separator+logFile);
 			} catch (Exception e) {
-				System.out.println("*** Unable to open the log file");
-				System.out.println("The log file may be locked or in use.  The server will \ncontinue with logging disabled.");
+				System.err.println("*** Unable to open the log file");
+				System.err.println("The log file may be locked or in use.  The server will \ncontinue with logging disabled.");
 				fos=null;
 			}
 		}
@@ -182,7 +182,7 @@ public Server() {
 		// Initialize logging for this synchronizer, if set
 		if(fos!=null) logStreams[i]=new LogPrintStream(fos, i);
 		else if(logFile!=null && logFile.toUpperCase().equals("CONSOLE")) {
-			logStreams[i]=new LogPrintStream(System.out, i);
+			logStreams[i]=new LogPrintStream(System.err, i);
 		}
 		if(logStreams[i]!=null) synchronizers[i].setLogStream(logStreams[i]);
 
@@ -218,8 +218,8 @@ private void configSynchronizer(int num) {
 		int speed=Integer.parseInt(props.getProperty("jsyncman.server.speed."+num));
 		synchronizers[num]=new Synchronizer(transports[num], this);	
 	} catch (Exception e) {
-		System.out.println("*** Property \"jsyncman.server.speed."+num+"\" contains an invalid value.");
-		System.out.println("Please make sure that the property is a positive integer and retry.");
+		System.err.println("*** Property \"jsyncman.server.speed."+num+"\" contains an invalid value.");
+		System.err.println("Please make sure that the property is a positive integer and retry.");
 		System.exit(7);
 	}
 } // end-method
@@ -243,8 +243,8 @@ private void configTransport(int num) {
 		System.err.println("*** Caught exception initializing transport "+num+".");
 		System.err.println("The server encountered an exception while attempting to create a Transport.");
 		//System.err.println(transports[num].toString());
-		System.out.println("   Exception: "+e.toString());
-      e.printStackTrace(System.out);
+		System.err.println("   Exception: "+e.toString());
+      e.printStackTrace(System.err);
 		System.exit(6);
 	}
 } // end-method
@@ -368,7 +368,7 @@ public static void main(java.lang.String[] args) {
 		server.startServer();
 	} catch (Exception e) {
 		// This should never happen
-		System.out.println("Exception encountered starting server: \n"+e.toString());
+		System.err.println("Exception encountered starting server: \n"+e.toString());
 		System.exit(99);
    }
 } // end-method
@@ -421,14 +421,14 @@ public synchronized void startOfSync(Synchronizer s) {
  * Creation date: (05/03/00 12:57:59 AM)
  */
 public void startServer() {
-	System.out.print("Starting server...");
+	System.err.print("Starting server...");
 	
 	// Starts all of the server threads.
 	for(int i=0;i<threads.length;i++) {
 		threads[i].setDaemon(true);
 		threads[i].start();
 	}
-	System.out.println("Done!");
+	System.err.println("Done!");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -443,14 +443,14 @@ public void startServer() {
 
 public Boolean stopServer(String password) throws Exception {
 	if(!password.toLowerCase().equals(props.getProperty("jsyncman.server.admin.password"))) return new Boolean(false);
-	System.out.print("*** Received stop server request from remote administration client. \nShutting down...");
+	System.err.print("*** Received stop server request from remote administration client. \nShutting down...");
 	for(int i=0;i<threads.length;i++) {
 		try {
 			synchronizers[i].stopSync();
 			threads[i].interrupt();
 		} catch (Exception e) {}
 	}
-	System.out.println("Done!");
+	System.err.println("Done!");
 	ExitThread et=new ExitThread();
 	et.start();
 	return new Boolean(true);

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ImageSetPanel.java,v 1.4 2003/05/01 18:58:21 yaztromo Exp $
+// $Id: ImageSetPanel.java,v 1.5 2003/06/17 20:00:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 /*
@@ -82,21 +82,21 @@ public class ImageSetPanel extends javax.swing.JPanel {
     private void loadImages() {
         java.net.URL resURL=getClass().getResource("Resources/Images/start.gif");
         if (resURL==null) {
-            System.out.println("*** start.gif not loaded!");
+            System.err.println("*** start.gif not loaded!");
             return;
         }
         startSyncIcon=new ImageIcon(resURL);
 
         resURL=getClass().getResource("Resources/Images/sync.gif");
         if (resURL==null) {
-            System.out.println("*** sync.gif not loaded!");
+            System.err.println("*** sync.gif not loaded!");
             return;
         }
         midSyncIcon=new ImageIcon(resURL);
 
         resURL=getClass().getResource("Resources/Images/done.gif");
         if (resURL==null) {
-            System.out.println("*** done.gif not loaded!");
+            System.err.println("*** done.gif not loaded!");
             return;
         }
         endSyncIcon=new ImageIcon(resURL);

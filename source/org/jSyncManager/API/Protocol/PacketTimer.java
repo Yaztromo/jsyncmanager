@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PacketTimer.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: PacketTimer.java,v 1.6 2003/04/23 03:20:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,8 +35,8 @@ import java.io.PrintStream;
   * Additional classes wishing to use this timer should implement
   * the PacketTimerInterface.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:18 $.
+  * @version $Revision: 1.6 $
   * @see PacketTimerInterface
   */
 
@@ -66,7 +66,7 @@ PacketTimer(long time, PacketTimerInterface watcher, boolean flag) {
 	timerWatcher = watcher;
 	setDaemon(true);
 	debugMode = flag;
-	if(flag) System.out.println("[Timer] > Timer " + time + " constructed.");
+	if(flag) System.err.println("[Timer] > Timer " + time + " constructed.");
 } // end-constructor
 
 // ==========================================================================
@@ -83,10 +83,10 @@ public void run() {
 			wait(timeout);
 		}
 	} catch(InterruptedException ex) {
-		if(debugMode) System.out.println("[Timer] > Timer ID " + timeout + " interrupted.");
+		if(debugMode) System.err.println("[Timer] > Timer ID " + timeout + " interrupted.");
 		return;
 	}
-	if(debugMode) System.out.println("[Timer] > Timer ID " + timeout + " expired.");
+	if(debugMode) System.err.println("[Timer] > Timer ID " + timeout + " expired.");
 	timerWatcher.timerExpired(this);
 } // end-method
 

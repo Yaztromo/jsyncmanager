@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterSelectionFrame.java,v 1.5 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: DeleterSelectionFrame.java,v 1.6 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -35,8 +35,8 @@ import org.jSyncManager.Conduit.Deleter.Deleter;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.6 $
   */
 
 public class DeleterSelectionFrame extends JDialog implements ActionListener, WindowListener {
@@ -214,7 +214,7 @@ public synchronized boolean getState() {
 	return state;
 }
 private void handleException(Throwable throwable) {
-   throwable.printStackTrace(System.out);
+   throwable.printStackTrace(System.err);
 }
 private void initConnections() {
 	addWindowListener(this);
