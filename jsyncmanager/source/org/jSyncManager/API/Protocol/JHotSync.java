@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: JHotSync.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,8 +35,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+  * @version $Revision: 3.0001 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1561,7 +1561,7 @@ public void writeSortBlock(byte dbID, byte data[]) throws DLPFunctionCallExcepti
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
    } catch(DLPError dlperror) {
-      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getApplicationBlock()", dlperror.getErrorCode());
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeSortBlock()", dlperror.getErrorCode());
    }
 } //end-method
 
@@ -1589,6 +1589,83 @@ public byte[] processRPC(byte[] data) throws DLPFunctionCallException, NotConnec
 
    return dlp_packet1.readArgument(1);
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the network synchronization information from the handheld.
+  * @return the DLPNetSyncInfo object for the synchronizing device.
+  */
+public DLPNetSyncInfo readNetSyncInfo() throws DLPFunctionCallException, NotConnectedException {
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_NET_SYNC_INFO, null, 0);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet data=cmpDlpHandler.getDLPPacket(dlp_packet);
+      DLPNetSyncInfo ret=new DLPNetSyncInfo(data.readArgument(1));
+      return ret;
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.readNetSyncInfo()", dlperror.getErrorCode());
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Writes the network synchronization information to the handheld.
+  * @param the DLPNetSyncInfo object to write.
+  */
+public void writeNetSyncInfo(DLPNetSyncInfo netSyncInfo) throws DLPFunctionCallException, NotConnectedException {
+   byte blockData[] = netSyncInfo.object2Bytes();
+   int i = blockData.length;
+   byte pktData[][] = new byte[1][i];
+   System.arraycopy(blockData, 0, pktData[0], 0, i);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_NET_SYNC_INFO, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      cmpDlpHandler.getDLPPacket(dlp_packet);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeSortBlock()", dlperror.getErrorCode());
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads a Feature from the handheld.
+  * @param creator an integer containing the creator ID of the feature to be read.
+  * @param featureNum the feature number to read.
+  * @return the feature information requested.
+  */
+public int readFeature(int creator, char featureNum) throws DLPFunctionCallException, NotConnectedException {
+   byte pktData[][] = new byte[1][6];
+   int i=0;
+   pktData[0][i++]=(byte)((creator&0xFF000000)>>24);
+   pktData[0][i++]=(byte)((creator&0x00FF0000)>>16);
+   pktData[0][i++]=(byte)((creator&0x0000FF00)>>8);
+   pktData[0][i++]=(byte)((creator&0x000000FF));
+
+   pktData[0][i++]=(byte)((featureNum&0xFF00)>>8);
+   pktData[0][i++]=(byte)((featureNum&0x00FF));
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_FEATURE, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet tempPacket=cmpDlpHandler.getDLPPacket(dlp_packet);
+
+      i = 0;
+      byte ret[] = tempPacket.readArgument(1);
+      return UnsignedByte.unsignedBytes2Int(ret[i++], ret[i++], ret[i++], ret[i++]);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.readFeature()", dlperror.getErrorCode());
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
+
 
 // ==========================================================================
 

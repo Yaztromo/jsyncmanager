@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.0001 2003/10/29 19:39:13 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.2 2003/12/21 00:59:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:13 $.
- * @version $Revision: 3.0001 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 00:59:11 $.
+ * @version $Revision: 3.2 $
  */
 
 public final class ConduitHandler {
@@ -1295,6 +1295,38 @@ public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnec
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the specified feature from the handheld. 
+  * Features are used to store short application-specific data from the handheld.
+  * Features are stored as a 4-byte value, and are identified by a creator ID and a feature number.
+  * @param creator the creator ID, expressed as an integer.
+  * @param featureNum the feature number to be read.
+  * @return the requested feature value.
+  */
+public int readFeature(int creator, char featureNum) throws ConduitHandlerException, NotConnectedException {
+	try {
+		return jHotSync.readFeature(creator, featureNum);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Reads the specified feature from the handheld. 
+  * Features are used to store short application-specific data from the handheld.
+  * Features are stored as a 4-byte value, and are identified by a creator ID and a feature number.
+  * @param creator the 4-character creator ID, expressed as a String.
+  * @param featureNum the feature number to be read.
+  * @return the requested feature value.
+  */
+public int readFeature(String creator, char featureNum) throws ConduitHandlerException, NotConnectedException {
+   byte[] creatorIDBytes=creator.getBytes();
+   int creatorID = (creatorIDBytes[0]<<24) & (creatorIDBytes[1]<<16) & (creatorIDBytes[2]<<8) & (creatorIDBytes[3]<<24);
+   return readFeature(creatorID, featureNum);
 } // end-method
 
 // ==========================================================================
