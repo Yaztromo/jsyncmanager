@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JavaxUSBTransport.java,v 1.1 2004/09/02 10:42:35 yaztromo Exp $
+// $Id: JavaxUSBTransport.java,v 1.2 2004/09/03 01:06:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -45,11 +45,11 @@ import org.jSyncManager.API.Transport.*;
  * This class provides a bridge between the JavaX USB API
  * and the USB Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/02 10:42:35 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/03 01:06:46 $.
+ * @version $Revision: 1.2 $
  */
 
-public class JavaxUSBTransport extends USBTransportInterface implements UsbServicesListener {
+public class JavaxUSBTransport extends USBTransportInterface implements UsbServicesListener, UsbInterfacePolicy {
    //private transient Host    host = null;
    //private transient Bus     busses [];
    //private transient Hub     hubs [];
@@ -288,7 +288,7 @@ public void usbDeviceAttached(UsbServicesEvent event) {
             UsbConfiguration conf = dev.getUsbConfiguration((byte)1);
             
             UsbInterface intf = conf.getUsbInterface((byte)0);
-            intf.claim();
+            intf.claim(this);
             
             Iterator endptIter = intf.getUsbEndpoints().iterator();
             while(endptIter.hasNext()) {
@@ -355,6 +355,15 @@ protected JPanel constructConfigPanel() {
   */
 public String getTransportDescription() {
 	return getResourceBundle().getString("transport.usb.description");
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** A method to force the claim to the handheld device.
+  * @return <B>true</B>.
+  */
+public boolean forceClaim(UsbInterface usbInterface) {
+   return true;
 } // end-method
 
 // ==========================================================================
