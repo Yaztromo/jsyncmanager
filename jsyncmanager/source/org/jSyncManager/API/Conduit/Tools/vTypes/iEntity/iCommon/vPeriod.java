@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vPeriod.java,v 1.5 2004/10/13 00:47:15 dingodave Exp $
+// $Id: vPeriod.java,v 1.6 2004/10/22 23:30:34 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vParseException;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 00:47:15 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/22 23:30:34 $.
+ * @version $Revision: 1.6 $
  */
 public class vPeriod extends vProperty {
    private boolean explicit = false;
@@ -135,7 +135,7 @@ public class vPeriod extends vProperty {
       String tmpstr = new String();
 
       if (getName() != null) {
-         tmpstr = super.format();
+         tmpstr = getName() + ":";
       }
       
       tmpstr += getStartDate().format();

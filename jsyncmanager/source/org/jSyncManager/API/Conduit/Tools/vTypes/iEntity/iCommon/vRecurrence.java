@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vRecurrence.java,v 1.4 2004/10/13 03:16:48 yaztromo Exp $
+// $Id: vRecurrence.java,v 1.5 2004/10/13 04:29:19 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Utility class for vCalendar date/time periods.
  *
  * @author  dingodave
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:16:48 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 04:29:19 $.
+ * @version $Revision: 1.5 $
  */
 public class vRecurrence extends vProperty {
    private static java.util.ResourceBundle vRecurResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vRecurrenceResources");
@@ -189,7 +189,7 @@ public class vRecurrence extends vProperty {
       String tmpstr = new String();
       
       if (getName() != null) {
-         tmpstr = super.format() + ":FREQ=" + getFreq();
+         tmpstr = getName() + ":FREQ=" + getFreq();
       }
       else {
          tmpstr = "FREQ=" + getFreq();

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.9 2004/10/13 04:29:19 dingodave Exp $
+// $Id: vDate.java,v 1.10 2004/11/05 10:25:45 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/13 04:29:19 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/11/05 10:25:45 $.
+ * @version $Revision: 1.10 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -148,29 +148,29 @@ public class vDate extends vProperty {
    /** Create String containing formatted version of vDate for iCalendar output.
     * @return Value of formatted vDate String
     */
-//   public String format() {
-//      String tmpstr = new String();
-//
-//      if (getName() != null) {
-//         tmpstr = super.format();
-//      }
-//      
-//      tmpstr += getCal().get(getCal().YEAR);
-//      tmpstr += ((getCal().get(getCal().MONTH) + 1) < 10 ? "0" : "") + (getCal().get(getCal().MONTH) + 1);
-//      tmpstr += (getCal().get(getCal().DAY_OF_MONTH) < 10 ? "0" : "") + getCal().get(getCal().DAY_OF_MONTH);
-//      if (timeset) {
-//         tmpstr += "T";
-//         tmpstr += (getCal().get(GregorianCalendar.HOUR_OF_DAY) < 10 ? "0" : "") + getCal().get(GregorianCalendar.HOUR_OF_DAY);
-//         tmpstr += (getCal().get(GregorianCalendar.MINUTE) < 10 ? "0" : "") + getCal().get(GregorianCalendar.MINUTE);
-//         tmpstr += (getCal().get(GregorianCalendar.SECOND) < 10 ? "0" : "") + getCal().get(GregorianCalendar.SECOND);
-//         if (isGmt()) {
-//            getCal().setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
-//            tmpstr += "Z";
-//         }
-//      }
-//      
-//      return tmpstr;
-//   } // end-method
+   public String format() {
+      String tmpstr = new String();
+
+      if (getName() != null) {
+         tmpstr = getName() + ":";
+      }
+      
+      tmpstr += getCal().get(getCal().YEAR);
+      tmpstr += ((getCal().get(getCal().MONTH) + 1) < 10 ? "0" : "") + (getCal().get(getCal().MONTH) + 1);
+      tmpstr += (getCal().get(getCal().DAY_OF_MONTH) < 10 ? "0" : "") + getCal().get(getCal().DAY_OF_MONTH);
+      if (timeset) {
+         tmpstr += "T";
+         tmpstr += (getCal().get(GregorianCalendar.HOUR_OF_DAY) < 10 ? "0" : "") + getCal().get(GregorianCalendar.HOUR_OF_DAY);
+         tmpstr += (getCal().get(GregorianCalendar.MINUTE) < 10 ? "0" : "") + getCal().get(GregorianCalendar.MINUTE);
+         tmpstr += (getCal().get(GregorianCalendar.SECOND) < 10 ? "0" : "") + getCal().get(GregorianCalendar.SECOND);
+         if (isGmt()) {
+            getCal().setTimeZone(java.util.TimeZone.getTimeZone("GMT"));
+            tmpstr += "Z";
+         }
+      }
+      
+      return tmpstr;
+   } // end-method
    
 // --------------------------------------------------------------------------
 
