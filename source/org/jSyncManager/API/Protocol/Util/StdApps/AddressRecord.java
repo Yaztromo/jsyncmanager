@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.20 2003/04/23 00:22:51 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.21 2003/05/02 17:41:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,68 +30,67 @@ import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
 
-/**
+/** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
-  * @version $Revision: 1.20 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:53 $.
+  * @version $Revision: 1.21 $
   */
-
 public class AddressRecord extends DLPRecord {
-	// MAX NUMBER of ARRAY FIELDS
-	public static final int MAX_PHONES = 5;
-	public static final int MAX_CUSTOMFIELDS = 4;
-	public static final int MAX_DATAFLAGS = 32;
-	public static final int MAX_PHONELABELS = 8;
-	
-	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
-	private String surname = null;
-	private String givenName = null;
-	private String title = null;
-	private String company = null;
-	private java.lang.String[] phones = new String[MAX_PHONES];
-	private String address = null;
-	private String city = null;
-	private String province = null;
-	private String postalCode = null;
-	private String country = null;
-	private java.lang.String[] customFields = new String[MAX_CUSTOMFIELDS];
-	private String note = null;
-	private boolean[] dataFlags = new boolean[MAX_DATAFLAGS];
-	private int contentFlags = 0;
-	private int displayForList = 0;
-	private int[] phoneFieldOrders = new int[MAX_PHONES];
+   // MAX NUMBER of ARRAY FIELDS
+   public static final int MAX_PHONES = 5;
+   public static final int MAX_CUSTOMFIELDS = 4;
+   public static final int MAX_DATAFLAGS = 32;
+   public static final int MAX_PHONELABELS = 8;
+   
+   private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
+   private String surname = null;
+   private String givenName = null;
+   private String title = null;
+   private String company = null;
+   private java.lang.String[] phones = new String[MAX_PHONES];
+   private String address = null;
+   private String city = null;
+   private String province = null;
+   private String postalCode = null;
+   private String country = null;
+   private java.lang.String[] customFields = new String[MAX_CUSTOMFIELDS];
+   private String note = null;
+   private boolean[] dataFlags = new boolean[MAX_DATAFLAGS];
+   private int contentFlags = 0;
+   private int displayForList = 0;
+   private int[] phoneFieldOrders = new int[MAX_PHONES];
 
-	// Record flags
-	// Note:  the first 13 bits are currently unused.
-	public static final int NOTE_FLAG		=	0x00040000;
-	public static final int CUSTOM4_FLAG	=	0x00020000;
-	public static final int CUSTOM3_FLAG	=	0x00010000;
-	public static final int CUSTOM2_FLAG	=	0x00008000;
-	public static final int CUSTOM1_FLAG	=	0x00004000;
-	public static final int TITLE_FLAG		=	0x00002000;
-	public static final int COUNTRY_FLAG	=	0x00001000;
-	public static final int POSTALCODE_FLAG	=	0x00000800;
-	public static final int PROVINCE_FLAG	=	0x00000400;
-	public static final int CITY_FLAG		=	0x00000200;
-	public static final int ADDRESS_FLAG	=	0x00000100;
-	public static final int PHONE5_FLAG		=	0x00000080;
-	public static final int PHONE4_FLAG		=	0x00000040;
-	public static final int PHONE3_FLAG		=	0x00000020;
-	public static final int PHONE2_FLAG		=	0x00000010;
-	public static final int PHONE1_FLAG		=	0x00000008;
-	public static final int COMPANY_FLAG	=	0x00000004;
-	public static final int GIVENNAME_FLAG	=	0x00000002;
-	public static final int SURNAME_FLAG	=	0x00000001;
+   // Record flags
+   // Note:  the first 13 bits are currently unused.
+   public static final int NOTE_FLAG      =   0x00040000;
+   public static final int CUSTOM4_FLAG   =   0x00020000;
+   public static final int CUSTOM3_FLAG   =   0x00010000;
+   public static final int CUSTOM2_FLAG   =   0x00008000;
+   public static final int CUSTOM1_FLAG   =   0x00004000;
+   public static final int TITLE_FLAG      =   0x00002000;
+   public static final int COUNTRY_FLAG   =   0x00001000;
+   public static final int POSTALCODE_FLAG   =   0x00000800;
+   public static final int PROVINCE_FLAG   =   0x00000400;
+   public static final int CITY_FLAG      =   0x00000200;
+   public static final int ADDRESS_FLAG   =   0x00000100;
+   public static final int PHONE5_FLAG      =   0x00000080;
+   public static final int PHONE4_FLAG      =   0x00000040;
+   public static final int PHONE3_FLAG      =   0x00000020;
+   public static final int PHONE2_FLAG      =   0x00000010;
+   public static final int PHONE1_FLAG      =   0x00000008;
+   public static final int COMPANY_FLAG   =   0x00000004;
+   public static final int GIVENNAME_FLAG   =   0x00000002;
+   public static final int SURNAME_FLAG   =   0x00000001;
 
-	// Phone field label entry values
-	public static final int WORK_LABEL	=	0;
-	public static final int HOME_LABEL	=	1;
-	public static final int FAX_LABEL		=	2;
-	public static final int OTHER_LABEL	=	3;
-	public static final int EMAIL_LABEL	=	4;
-	public static final int MAIN_LABEL		=	5;
-	public static final int PAGER_LABEL	=	6;
-	public static final int MOBILE_LABEL	=	7;
+   // Phone field label entry values
+   public static final int WORK_LABEL   =   0;
+   public static final int HOME_LABEL   =   1;
+   public static final int FAX_LABEL      =   2;
+   public static final int OTHER_LABEL   =   3;
+   public static final int EMAIL_LABEL   =   4;
+   public static final int MAIN_LABEL      =   5;
+   public static final int PAGER_LABEL   =   6;
+   public static final int MOBILE_LABEL   =   7;
 
 // ==========================================================================
 
@@ -108,12 +107,12 @@ public AddressRecord() {
 
 public AddressRecord(DLPRecord record) {
    this.recordID=record.getRecordID();
-	this.index=record.getIndex();
-	this.recordSize=record.getRecordSize();
-	this.attributes=record.getAttributes();
-	this.category=record.getCategory();
-	this.data=record.getData();
-	parseFields();
+   this.index=record.getIndex();
+   this.recordSize=record.getRecordSize();
+   this.attributes=record.getAttributes();
+   this.category=record.getCategory();
+   this.data=record.getData();
+   parseFields();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -123,7 +122,7 @@ public AddressRecord(DLPRecord record) {
  * @return boolean
  */
 public boolean checkFlags(int flags) {
-	return (contentFlags&flags) > 0;
+   return (contentFlags&flags) > 0;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -137,173 +136,173 @@ public boolean checkFlags(int flags) {
  * @param value Boolean value of flags to be set / reset. (true -> set, false -> reset).
  */
 public void setFlags(int flags, boolean value) {
-	if (value) { 
-		contentFlags |= flags;
-	} else {
-		contentFlags &= ~flags;
-	}
+   if (value) { 
+      contentFlags |= flags;
+   } else {
+      contentFlags &= ~flags;
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
 
 protected synchronized void generateData() {
-	// Generate the byte data array from the data contained within this class
-	// First, determine the size of the byte array
-	int size=9;		// 9 bytes for the header data
-	int i=0;
+   // Generate the byte data array from the data contained within this class
+   // First, determine the size of the byte array
+   int size=9;      // 9 bytes for the header data
+   int i=0;
 
-	if (checkFlags(SURNAME_FLAG)) size+=surname.length()+1;
-	if (checkFlags(GIVENNAME_FLAG)) size+=givenName.length()+1;
-	if (checkFlags(COMPANY_FLAG)) size+=company.length()+1;
-	if (checkFlags(PHONE1_FLAG)) size+=phones[0].length()+1;
-	if (checkFlags(PHONE2_FLAG)) size+=phones[1].length()+1;
-	if (checkFlags(PHONE3_FLAG)) size+=phones[2].length()+1;
-	if (checkFlags(PHONE4_FLAG)) size+=phones[3].length()+1;
-	if (checkFlags(PHONE5_FLAG)) size+=phones[4].length()+1;
-	if (checkFlags(ADDRESS_FLAG)) size+=address.length()+1;
-	if (checkFlags(CITY_FLAG)) size+=city.length()+1;
-	if (checkFlags(PROVINCE_FLAG)) size+=province.length()+1;
-	if (checkFlags(POSTALCODE_FLAG)) size+=postalCode.length()+1;
-	if (checkFlags(COUNTRY_FLAG)) size+=country.length()+1;
-	if (checkFlags(TITLE_FLAG)) size+=title.length()+1;
-	if (checkFlags(CUSTOM1_FLAG)) size+=customFields[0].length()+1;
-	if (checkFlags(CUSTOM2_FLAG)) size+=customFields[1].length()+1;
-	if (checkFlags(CUSTOM3_FLAG)) size+=customFields[2].length()+1;
-	if (checkFlags(CUSTOM4_FLAG)) size+=customFields[3].length()+1;
-	if (checkFlags(NOTE_FLAG)) size+=note.length()+1;
+   if (checkFlags(SURNAME_FLAG)) size+=surname.length()+1;
+   if (checkFlags(GIVENNAME_FLAG)) size+=givenName.length()+1;
+   if (checkFlags(COMPANY_FLAG)) size+=company.length()+1;
+   if (checkFlags(PHONE1_FLAG)) size+=phones[0].length()+1;
+   if (checkFlags(PHONE2_FLAG)) size+=phones[1].length()+1;
+   if (checkFlags(PHONE3_FLAG)) size+=phones[2].length()+1;
+   if (checkFlags(PHONE4_FLAG)) size+=phones[3].length()+1;
+   if (checkFlags(PHONE5_FLAG)) size+=phones[4].length()+1;
+   if (checkFlags(ADDRESS_FLAG)) size+=address.length()+1;
+   if (checkFlags(CITY_FLAG)) size+=city.length()+1;
+   if (checkFlags(PROVINCE_FLAG)) size+=province.length()+1;
+   if (checkFlags(POSTALCODE_FLAG)) size+=postalCode.length()+1;
+   if (checkFlags(COUNTRY_FLAG)) size+=country.length()+1;
+   if (checkFlags(TITLE_FLAG)) size+=title.length()+1;
+   if (checkFlags(CUSTOM1_FLAG)) size+=customFields[0].length()+1;
+   if (checkFlags(CUSTOM2_FLAG)) size+=customFields[1].length()+1;
+   if (checkFlags(CUSTOM3_FLAG)) size+=customFields[2].length()+1;
+   if (checkFlags(CUSTOM4_FLAG)) size+=customFields[3].length()+1;
+   if (checkFlags(NOTE_FLAG)) size+=note.length()+1;
 
-	data=new byte[size];
-	
-	// Next, add in the two bitmapped fields
-	data[i++]=0;
-	data[i++]=(byte)(displayForList*0x010+phoneFieldOrders[4]);
-	data[i++]=(byte)(phoneFieldOrders[3]*0x010+phoneFieldOrders[2]);
-	data[i++]=(byte)(phoneFieldOrders[1]*0x010+phoneFieldOrders[0]);
+   data=new byte[size];
+   
+   // Next, add in the two bitmapped fields
+   data[i++]=0;
+   data[i++]=(byte)(displayForList*0x010+phoneFieldOrders[4]);
+   data[i++]=(byte)(phoneFieldOrders[3]*0x010+phoneFieldOrders[2]);
+   data[i++]=(byte)(phoneFieldOrders[1]*0x010+phoneFieldOrders[0]);
 
-	data[i++]=(byte)((contentFlags&0xFF000000)/0x01000000);
-	data[i++]=(byte)((contentFlags&0x00FF0000)/0x00010000);
-	data[i++]=(byte)((contentFlags&0x0000FF00)/0x00000100);
-	data[i++]=(byte)((contentFlags&0x000000FF)/0x00000001);
+   data[i++]=(byte)((contentFlags&0xFF000000)/0x01000000);
+   data[i++]=(byte)((contentFlags&0x00FF0000)/0x00010000);
+   data[i++]=(byte)((contentFlags&0x0000FF00)/0x00000100);
+   data[i++]=(byte)((contentFlags&0x000000FF)/0x00000001);
 
-	// Add in a null (for byte alignment)
-	data[i++]=0;
-	
-	// Finally, add in the fields
-	if (checkFlags(SURNAME_FLAG)) {
-		byte[] temp=surname.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
-		
-	if (checkFlags(GIVENNAME_FLAG)) {
-		byte[] temp=givenName.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   // Add in a null (for byte alignment)
+   data[i++]=0;
+   
+   // Finally, add in the fields
+   if (checkFlags(SURNAME_FLAG)) {
+      byte[] temp=surname.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
+      
+   if (checkFlags(GIVENNAME_FLAG)) {
+      byte[] temp=givenName.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(COMPANY_FLAG)) {
-		data[8]=(byte)i;			// Offset to the company field
-		byte[] temp=company.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(COMPANY_FLAG)) {
+      data[8]=(byte)i;         // Offset to the company field
+      byte[] temp=company.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(PHONE1_FLAG)) {
-		byte[] temp=phones[0].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(PHONE1_FLAG)) {
+      byte[] temp=phones[0].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(PHONE2_FLAG)) {
-		byte[] temp=phones[1].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(PHONE2_FLAG)) {
+      byte[] temp=phones[1].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(PHONE3_FLAG)) {
-		byte[] temp=phones[2].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(PHONE3_FLAG)) {
+      byte[] temp=phones[2].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(PHONE4_FLAG)) {
-		byte[] temp=phones[3].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(PHONE4_FLAG)) {
+      byte[] temp=phones[3].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(PHONE5_FLAG)) {
-		byte[] temp=phones[4].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(PHONE5_FLAG)) {
+      byte[] temp=phones[4].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(ADDRESS_FLAG)) {
-		byte[] temp=address.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(ADDRESS_FLAG)) {
+      byte[] temp=address.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(CITY_FLAG)) {
-		byte[] temp=city.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(CITY_FLAG)) {
+      byte[] temp=city.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(PROVINCE_FLAG)) {
-		byte[] temp=province.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(PROVINCE_FLAG)) {
+      byte[] temp=province.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(POSTALCODE_FLAG)) {
-		byte[] temp=postalCode.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(POSTALCODE_FLAG)) {
+      byte[] temp=postalCode.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(COUNTRY_FLAG)) {
-		byte[] temp=country.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(COUNTRY_FLAG)) {
+      byte[] temp=country.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(TITLE_FLAG)) {
-		byte[] temp=title.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(TITLE_FLAG)) {
+      byte[] temp=title.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(CUSTOM1_FLAG)) {
-		byte[] temp=customFields[0].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(CUSTOM1_FLAG)) {
+      byte[] temp=customFields[0].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(CUSTOM2_FLAG)) {
-		byte[] temp=customFields[1].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(CUSTOM2_FLAG)) {
+      byte[] temp=customFields[1].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(CUSTOM3_FLAG)) {
-		byte[] temp=customFields[2].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(CUSTOM3_FLAG)) {
+      byte[] temp=customFields[2].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(CUSTOM4_FLAG)) {
-		byte[] temp=customFields[3].getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
+   if (checkFlags(CUSTOM4_FLAG)) {
+      byte[] temp=customFields[3].getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
 
-	if (checkFlags(NOTE_FLAG)) {
-		byte[] temp=note.getBytes();
-		for (int j=0;j<temp.length;j++) data[i++]=temp[j];
-		data[i++]=0;
-	}
-	
+   if (checkFlags(NOTE_FLAG)) {
+      byte[] temp=note.getBytes();
+      for (int j=0;j<temp.length;j++) data[i++]=temp[j];
+      data[i++]=0;
+   }
+   
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -312,7 +311,7 @@ protected synchronized void generateData() {
  * @return java.lang.String
  */
 public String getAddress() {
-	return address;
+   return address;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -321,7 +320,7 @@ public String getAddress() {
  * @return java.lang.String
  */
 public String getCity() {
-	return city;
+   return city;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -330,7 +329,7 @@ public String getCity() {
  * @return java.lang.String
  */
 public String getCompany() {
-	return company;
+   return company;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -339,7 +338,7 @@ public String getCompany() {
  * @return java.lang.String
  */
 public String getCountry() {
-	return country;
+   return country;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -348,7 +347,7 @@ public String getCountry() {
  * @return java.lang.String[]
  */
 public java.lang.String getCustomField(int i) {
-	return customFields[i];
+   return customFields[i];
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -357,7 +356,7 @@ public java.lang.String getCustomField(int i) {
  * @return java.lang.String[]
  */
 public java.lang.String[] getCustomFields() {
-	return customFields;
+   return customFields;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -366,7 +365,7 @@ public java.lang.String[] getCustomFields() {
  * @return int
  */
 public int getDisplayForList() {
-	return displayForList;
+   return displayForList;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -375,7 +374,7 @@ public int getDisplayForList() {
  * @return java.lang.String
  */
 public String getGivenName() {
-	return givenName;
+   return givenName;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -384,7 +383,7 @@ public String getGivenName() {
  * @return java.lang.String
  */
 public String getNote() {
-	return note;
+   return note;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -394,7 +393,7 @@ public String getNote() {
  * @param i int
  */
 public int[] getPhoneFields() {
-	return phoneFieldOrders;
+   return phoneFieldOrders;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -404,7 +403,7 @@ public int[] getPhoneFields() {
  * @param i int
  */
 public int getPhoneField(int i) {
-	return phoneFieldOrders[i%MAX_PHONES];
+   return phoneFieldOrders[i%MAX_PHONES];
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -414,17 +413,17 @@ public int getPhoneField(int i) {
  * @param fieldID int
  */
 public String getPhoneFieldTitle(int fieldID) {
-	switch(fieldID % MAX_PHONELABELS) {
-		case 0:	return resJSyncManResources.getString("Work_Phone"); //$NON-NLS-1$
-		case 1: 	return resJSyncManResources.getString("Home_Phone"); //$NON-NLS-1$
-		case 2:	return resJSyncManResources.getString("Fax"); //$NON-NLS-1$
-		case 3: 	return resJSyncManResources.getString("Other"); //$NON-NLS-1$
-		case 4: 	return resJSyncManResources.getString("E-Mail"); //$NON-NLS-1$
-		case 5: 	return resJSyncManResources.getString("Main_Phone"); //$NON-NLS-1$
-		case 6: 	return resJSyncManResources.getString("Pager"); //$NON-NLS-1$
-		case 7: 	return resJSyncManResources.getString("Mobile_Phone"); //$NON-NLS-1$
-		default:	return resJSyncManResources.getString("Unknown")+" ("+fieldID+"):";//$NON-NLS-3$//$NON-NLS-2$ //$NON-NLS-1$
-	}
+   switch(fieldID % MAX_PHONELABELS) {
+      case 0:   return resJSyncManResources.getString("Work_Phone"); 
+      case 1:    return resJSyncManResources.getString("Home_Phone"); 
+      case 2:   return resJSyncManResources.getString("Fax"); 
+      case 3:    return resJSyncManResources.getString("Other"); 
+      case 4:    return resJSyncManResources.getString("E-Mail"); 
+      case 5:    return resJSyncManResources.getString("Main_Phone"); 
+      case 6:    return resJSyncManResources.getString("Pager"); 
+      case 7:    return resJSyncManResources.getString("Mobile_Phone"); 
+      default:   return resJSyncManResources.getString("Unknown")+" ("+fieldID+"):"; 
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -433,7 +432,7 @@ public String getPhoneFieldTitle(int fieldID) {
  * @return java.lang.String[]
  */
 public java.lang.String[] getPhones() {
-	return phones;
+   return phones;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -442,7 +441,7 @@ public java.lang.String[] getPhones() {
  * @return java.lang.String[]
  */
 public java.lang.String getPhones(int i) {
-	return phones[i%5];
+   return phones[i%5];
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -451,7 +450,7 @@ public java.lang.String getPhones(int i) {
  * @return java.lang.String
  */
 public String getPostalCode() {
-	return postalCode;
+   return postalCode;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -460,7 +459,7 @@ public String getPostalCode() {
  * @return java.lang.String
  */
 public String getProvince() {
-	return province;
+   return province;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -469,7 +468,7 @@ public String getProvince() {
  * @return java.lang.String
  */
 public String getState() {
-	return province;
+   return province;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -478,7 +477,7 @@ public String getState() {
  * @return java.lang.String
  */
 public String getSurname() {
-	return surname;
+   return surname;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -487,250 +486,250 @@ public String getSurname() {
  * @return java.lang.String
  */
 public String getTitle() {
-	return title;
+   return title;
 } // end-method
 
 // --------------------------------------------------------------------------
 
 protected void parseFields() {
-	// Parse out the record data from an array of bytes
-	int i=0;
-	byte[] temp;
+   // Parse out the record data from an array of bytes
+   int i=0;
+   byte[] temp;
 
-	// The first 4 bytes define the phone entries order list
-	i+=1;						// Skip the first byte
-	
-	if (data == null || data.length <= 1)
-	{
-		return;
-	}
-	
-	displayForList=(byte)((data[i]&0xF0)/0x10);
+   // The first 4 bytes define the phone entries order list
+   i+=1;                  // Skip the first byte
+   
+   if (data == null || data.length <= 1)
+   {
+      return;
+   }
+   
+   displayForList=(byte)((data[i]&0xF0)/0x10);
 
-	phoneFieldOrders[4]=data[i++]&0x0F;
-	phoneFieldOrders[3]=(byte)((data[i]&0xF0)/0x10);
-	phoneFieldOrders[2]=data[i++]&0x0F;
-	phoneFieldOrders[1]=(byte)((data[i]&0xF0)/0x10);
-	phoneFieldOrders[0]=data[i++]&0x0F;
+   phoneFieldOrders[4]=data[i++]&0x0F;
+   phoneFieldOrders[3]=(byte)((data[i]&0xF0)/0x10);
+   phoneFieldOrders[2]=data[i++]&0x0F;
+   phoneFieldOrders[1]=(byte)((data[i]&0xF0)/0x10);
+   phoneFieldOrders[0]=data[i++]&0x0F;
 
-	// Next 4 bytes denote which entries are present
-	contentFlags=UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]);
+   // Next 4 bytes denote which entries are present
+   contentFlags=UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]);
 
-	// Now we get into the nitty-gritty - the records.
-	// Read a record, figure out what it is, then set it.
+   // Now we get into the nitty-gritty - the records.
+   // Read a record, figure out what it is, then set it.
 
-	i++;					// Skip alignment byte
-	
-	if (checkFlags(SURNAME_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		surname=StringManipulator.strip(new String(temp));
-	}
-		
-	if (checkFlags(GIVENNAME_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		givenName=StringManipulator.strip(new String(temp));
-	}
+   i++;               // Skip alignment byte
+   
+   if (checkFlags(SURNAME_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      surname=StringManipulator.strip(new String(temp));
+   }
+      
+   if (checkFlags(GIVENNAME_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      givenName=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(COMPANY_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		company=StringManipulator.strip(new String(temp));
-	}
-		
+   if (checkFlags(COMPANY_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      company=StringManipulator.strip(new String(temp));
+   }
+      
 
-	if (checkFlags(PHONE1_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		phones[0]=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(PHONE1_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      phones[0]=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(PHONE2_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		phones[1]=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(PHONE2_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      phones[1]=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(PHONE3_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		phones[2]=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(PHONE3_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      phones[2]=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(PHONE4_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		phones[3]=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(PHONE4_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      phones[3]=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(PHONE5_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		phones[4]=StringManipulator.strip(new String(temp));
-	}
-	
+   if (checkFlags(PHONE5_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      phones[4]=StringManipulator.strip(new String(temp));
+   }
+   
 
-	if (checkFlags(ADDRESS_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		address=StringManipulator.strip(new String(temp));
-	}
-	
-	if (checkFlags(CITY_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		city=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(ADDRESS_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      address=StringManipulator.strip(new String(temp));
+   }
+   
+   if (checkFlags(CITY_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      city=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(PROVINCE_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		province=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(PROVINCE_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      province=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(POSTALCODE_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		postalCode=StringManipulator.strip(new String(temp));
-	}
-		
-	if (checkFlags(COUNTRY_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		country=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(POSTALCODE_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      postalCode=StringManipulator.strip(new String(temp));
+   }
+      
+   if (checkFlags(COUNTRY_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      country=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(TITLE_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		title=StringManipulator.strip(new String(temp));
-	}
-	
-	if (checkFlags(CUSTOM1_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		customFields[0]=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(TITLE_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      title=StringManipulator.strip(new String(temp));
+   }
+   
+   if (checkFlags(CUSTOM1_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      customFields[0]=StringManipulator.strip(new String(temp));
+   }
 
-	if (checkFlags(CUSTOM2_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		customFields[1]=StringManipulator.strip(new String(temp));
-	}
-		
-	if (checkFlags(CUSTOM3_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		customFields[2]=StringManipulator.strip(new String(temp));
-	}
-		
-	if (checkFlags(CUSTOM4_FLAG)) {
-		// Parse out the surname
-		temp=new byte[256];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		customFields[3]=StringManipulator.strip(new String(temp));
-	}
-		
-	if (checkFlags(NOTE_FLAG)) {
-		// Parse out the surname
-		temp=new byte[4096];
-		int j=0;
-		while(data[i]!=0) {
-			temp[j++]=data[i++];
-		}
-		i++;
-		note=StringManipulator.strip(new String(temp));
-	}
+   if (checkFlags(CUSTOM2_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      customFields[1]=StringManipulator.strip(new String(temp));
+   }
+      
+   if (checkFlags(CUSTOM3_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      customFields[2]=StringManipulator.strip(new String(temp));
+   }
+      
+   if (checkFlags(CUSTOM4_FLAG)) {
+      // Parse out the surname
+      temp=new byte[256];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      customFields[3]=StringManipulator.strip(new String(temp));
+   }
+      
+   if (checkFlags(NOTE_FLAG)) {
+      // Parse out the surname
+      temp=new byte[4096];
+      int j=0;
+      while(data[i]!=0) {
+         temp[j++]=data[i++];
+      }
+      i++;
+      note=StringManipulator.strip(new String(temp));
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -739,8 +738,8 @@ protected void parseFields() {
  * @param newValue java.lang.String
  */
 public void setAddress(String newValue) {
-	setFlags(ADDRESS_FLAG, newValue!=null);
-	this.address = newValue;
+   setFlags(ADDRESS_FLAG, newValue!=null);
+   this.address = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -749,8 +748,8 @@ public void setAddress(String newValue) {
  * @param newValue java.lang.String
  */
 public void setCity(String newValue) {
-	setFlags(CITY_FLAG, newValue!=null);
-	this.city = newValue;
+   setFlags(CITY_FLAG, newValue!=null);
+   this.city = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -759,8 +758,8 @@ public void setCity(String newValue) {
  * @param newValue java.lang.String
  */
 public void setCompany(String newValue) {
-	setFlags(COMPANY_FLAG, newValue!=null);
-	this.company = newValue;
+   setFlags(COMPANY_FLAG, newValue!=null);
+   this.company = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -769,8 +768,8 @@ public void setCompany(String newValue) {
  * @param newValue java.lang.String
  */
 public void setCountry(String newValue) {
-	setFlags(COUNTRY_FLAG, newValue!=null);
-	this.country = newValue;
+   setFlags(COUNTRY_FLAG, newValue!=null);
+   this.country = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -789,21 +788,21 @@ public void setCustomFields(java.lang.String newValue[]) {
  * @param newValue java.lang.String[]
  */
 public void setCustomField(java.lang.String newValue, int num) {
-	if (num < 0 || num > MAX_CUSTOMFIELDS) return;
-	int FLAG;
+   if (num < 0 || num > MAX_CUSTOMFIELDS) return;
+   int FLAG;
 
-	switch (num) {
-		case 0:		FLAG=CUSTOM1_FLAG;
-					break;
-		case 1:		FLAG=CUSTOM2_FLAG;
-					break;
-		case 2:		FLAG=CUSTOM3_FLAG;
-					break;
-		default:		FLAG=CUSTOM4_FLAG;
-	}
-				
-	setFlags(FLAG, newValue!=null);
-	this.customFields[num % MAX_CUSTOMFIELDS] = newValue;
+   switch (num) {
+      case 0:      FLAG=CUSTOM1_FLAG;
+               break;
+      case 1:      FLAG=CUSTOM2_FLAG;
+               break;
+      case 2:      FLAG=CUSTOM3_FLAG;
+               break;
+      default:      FLAG=CUSTOM4_FLAG;
+   }
+            
+   setFlags(FLAG, newValue!=null);
+   this.customFields[num % MAX_CUSTOMFIELDS] = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -812,7 +811,7 @@ public void setCustomField(java.lang.String newValue, int num) {
  * @param newValue int
  */
 public void setDisplayForList(int newValue) {
-	this.displayForList = newValue;
+   this.displayForList = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -821,8 +820,8 @@ public void setDisplayForList(int newValue) {
  * @param newValue java.lang.String
  */
 public void setGivenName(String newValue) {
-	setFlags(GIVENNAME_FLAG, newValue!=null);
-	this.givenName = newValue;
+   setFlags(GIVENNAME_FLAG, newValue!=null);
+   this.givenName = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -831,8 +830,8 @@ public void setGivenName(String newValue) {
  * @param newValue java.lang.String
  */
 public void setNote(String newValue) {
-	setFlags(NOTE_FLAG, newValue!=null);
-	this.note = newValue;
+   setFlags(NOTE_FLAG, newValue!=null);
+   this.note = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -854,8 +853,8 @@ public void setPhoneFields(int tmpOrders[]) {
  * setPhone to avoid confusion)
  */
 public void setPhoneField(int num, int newValue) {
-	if (num < 0 || num > MAX_PHONES) return;
-	phoneFieldOrders[num % MAX_PHONES]=newValue;
+   if (num < 0 || num > MAX_PHONES) return;
+   phoneFieldOrders[num % MAX_PHONES]=newValue;
 }
 
 //--------------------------------------------------------------------------
@@ -866,8 +865,8 @@ public void setPhoneField(int num, int newValue) {
  * @param num which phone entry
  */
 public void setPhoneType(int newValue, int num) {
-	if (num < 0 || num > MAX_PHONES) return;
-	phoneFieldOrders[num % MAX_PHONES]=newValue;
+   if (num < 0 || num > MAX_PHONES) return;
+   phoneFieldOrders[num % MAX_PHONES]=newValue;
 }
 
 // --------------------------------------------------------------------------
@@ -901,8 +900,8 @@ public void setPhone(java.lang.String newValue, int num) {
         default:    FLAG=PHONE5_FLAG;
     }
 
-	setFlags(FLAG, newValue!=null);
-	this.phones[num % MAX_PHONES] = newValue;
+   setFlags(FLAG, newValue!=null);
+   this.phones[num % MAX_PHONES] = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -911,8 +910,8 @@ public void setPhone(java.lang.String newValue, int num) {
  * @param newValue java.lang.String
  */
 public void setPostalCode(String newValue) {
-	setFlags(POSTALCODE_FLAG, newValue!=null);
-	this.postalCode = newValue;
+   setFlags(POSTALCODE_FLAG, newValue!=null);
+   this.postalCode = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -921,8 +920,8 @@ public void setPostalCode(String newValue) {
  * @param newValue java.lang.String
  */
 public void setProvince(String newValue) {
-	setFlags(PROVINCE_FLAG, newValue!=null);
-	this.province = newValue;
+   setFlags(PROVINCE_FLAG, newValue!=null);
+   this.province = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -931,7 +930,7 @@ public void setProvince(String newValue) {
  * @param newValue java.lang.String
  */
 public void setState(String newValue) {
-	setProvince(newValue);
+   setProvince(newValue);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -940,8 +939,8 @@ public void setState(String newValue) {
  * @param newValue java.lang.String
  */
 public void setSurname(String newValue) {
-	setFlags(SURNAME_FLAG, newValue!=null);
-	this.surname = newValue;
+   setFlags(SURNAME_FLAG, newValue!=null);
+   this.surname = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -950,8 +949,8 @@ public void setSurname(String newValue) {
  * @param newValue java.lang.String
  */
 public void setTitle(String newValue) {
-	setFlags(TITLE_FLAG, newValue!=null);
-	this.title = newValue;
+   setFlags(TITLE_FLAG, newValue!=null);
+   this.title = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -962,31 +961,31 @@ public void setTitle(String newValue) {
 public String toString() {
    if (checkAttribute(DLPRecord.DELETED)) return resJSyncManResources.getString("Deleted")+"\n";
 
-	StringBuffer buf=new StringBuffer();
+   StringBuffer buf=new StringBuffer();
 
-	if(getTitle()!=null) buf.append("Title:                   "+getTitle()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getGivenName()!=null) buf.append("First Name:              "+getGivenName()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getSurname()!=null) buf.append("Surname:                 "+getSurname()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getCompany()!=null) buf.append("Company:                 "+getCompany()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getAddress()!=null) buf.append("Address:                 "+getAddress()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getCity()!=null) buf.append("City:                    "+getCity()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getProvince()!=null) buf.append("Province:                "+getProvince()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getPostalCode()!=null) buf.append("Postal Code:             "+getPostalCode()+"\n");//$NON-NLS-2$//$NON-NLS-1$
+   if(getTitle()!=null)       buf.append("Title:                   "+getTitle()+"\n");
+   if(getGivenName()!=null)   buf.append("First Name:              "+getGivenName()+"\n");
+   if(getSurname()!=null)     buf.append("Surname:                 "+getSurname()+"\n");
+   if(getCompany()!=null)     buf.append("Company:                 "+getCompany()+"\n");
+   if(getAddress()!=null)     buf.append("Address:                 "+getAddress()+"\n");
+   if(getCity()!=null)        buf.append("City:                    "+getCity()+"\n");
+   if(getProvince()!=null)    buf.append("Province:                "+getProvince()+"\n");
+   if(getPostalCode()!=null)  buf.append("Postal Code:             "+getPostalCode()+"\n");
 
-	for(int i=0;i<5;i++) {
-		if(getPhones(i)!=null) {
-			String temp=getPhoneFieldTitle(getPhoneField(i));
-			buf.append(temp+":");//$NON-NLS-1$
-			for (int j=temp.length();j<25;j++) buf.append(" ");//$NON-NLS-1$
-			buf.append(temp+getPhones(i)+"\n");//$NON-NLS-1$
-		}
-	}
-	
-	for(int i=0;i<4;i++) if(getCustomField(i)!=null) buf.append("Custom "+i+":                "+getCustomField(i)+"\n");//$NON-NLS-3$//$NON-NLS-2$//$NON-NLS-1$
+   for(int i=0;i<5;i++) {
+      if(getPhones(i)!=null) {
+         String temp=getPhoneFieldTitle(getPhoneField(i));
+         buf.append(temp+":");
+         for (int j=temp.length();j<25;j++) buf.append(" ");
+         buf.append(temp+getPhones(i)+"\n");
+      }
+   }
+   
+   for(int i=0;i<4;i++) if(getCustomField(i)!=null) buf.append("Custom "+i+":                "+getCustomField(i)+"\n");
 
-	if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	
-	return buf.toString();
+   if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");
+   
+   return buf.toString();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -996,40 +995,41 @@ public String toString() {
  * @param appBlock jSyncManager.Protocol.Util.StdApps.AddressAppBlock
  */
 public String toString(AddressAppBlock appBlock) {
-	if (appBlock==null) return toString();
-	
-	StringBuffer buf=new StringBuffer();
+   if (checkAttribute(DLPRecord.DELETED)) return resJSyncManResources.getString("Deleted")+"\n";
+   if (appBlock==null) return toString();
+   
+   StringBuffer buf=new StringBuffer();
 
-	if(getTitle()!=null) buf.append("Title:                   "+getTitle()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getGivenName()!=null) buf.append("First Name:              "+getGivenName()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getSurname()!=null) buf.append("Surname:                 "+getSurname()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getCompany()!=null) buf.append("Company:                 "+getCompany()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getAddress()!=null) buf.append("Address:                 "+getAddress()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getCity()!=null) buf.append("City:                    "+getCity()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getProvince()!=null) buf.append("Province:                "+getProvince()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	if(getPostalCode()!=null) buf.append("Postal Code:             "+getPostalCode()+"\n");//$NON-NLS-2$//$NON-NLS-1$
+   if(getTitle()!=null)       buf.append("Title:                   "+getTitle()+"\n");
+   if(getGivenName()!=null)   buf.append("First Name:              "+getGivenName()+"\n");
+   if(getSurname()!=null)     buf.append("Surname:                 "+getSurname()+"\n");
+   if(getCompany()!=null)     buf.append("Company:                 "+getCompany()+"\n");
+   if(getAddress()!=null)     buf.append("Address:                 "+getAddress()+"\n");
+   if(getCity()!=null)        buf.append("City:                    "+getCity()+"\n");
+   if(getProvince()!=null)    buf.append("Province:                "+getProvince()+"\n");
+   if(getPostalCode()!=null)  buf.append("Postal Code:             "+getPostalCode()+"\n");
 
-	for(int i=0;i<MAX_PHONES;i++) {
-		if(getPhones(i)!=null) {
-			String temp=getPhoneFieldTitle(getPhoneField(i));
-			buf.append(temp+":");//$NON-NLS-1$
-			for (int j=temp.length();j<25;j++) buf.append(" ");//$NON-NLS-1$
-			buf.append(getPhones(i)+"\n");//$NON-NLS-1$
-		}
-	}
-	
-	for(int i=0;i<MAX_CUSTOMFIELDS;i++) {
-		if(getCustomField(i)!=null){
-			String temp=new String(appBlock.getFieldLabel(i+14).trim()+":");//$NON-NLS-1$
-			buf.append(temp);
-			for(int k=temp.length();k<25;k++) buf.append(" ");//$NON-NLS-1$
-			buf.append(getCustomField(i)+"\n");//$NON-NLS-1$
-		}
-	}
+   for(int i=0;i<MAX_PHONES;i++) {
+      if(getPhones(i)!=null) {
+         String temp=getPhoneFieldTitle(getPhoneField(i));
+         buf.append(temp+":");
+         for (int j=temp.length();j<25;j++) buf.append(" ");
+         buf.append(getPhones(i)+"\n");
+      }
+   }
+   
+   for(int i=0;i<MAX_CUSTOMFIELDS;i++) {
+      if(getCustomField(i)!=null){
+         String temp=new String(appBlock.getFieldLabel(i+14).trim()+":");
+         buf.append(temp);
+         for(int k=temp.length();k<25;k++) buf.append(" ");
+         buf.append(getCustomField(i)+"\n");
+      }
+   }
 
-	if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");//$NON-NLS-2$//$NON-NLS-1$
-	
-	return buf.toString();
+   if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");
+   
+   return buf.toString();
 } // end-method
 
 // ==========================================================================

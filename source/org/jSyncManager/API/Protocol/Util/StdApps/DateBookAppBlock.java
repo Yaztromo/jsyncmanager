@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 1.6 2003/04/23 00:22:52 yaztromo Exp $
+// $Id: DateBookAppBlock.java,v 1.7 2003/05/11 05:57:54 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,23 +30,31 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 // ==========================================================================
 
-/**
+/** The application block parser for the DateBook application.
+  * This class provides all of the parsing and access routines for the data
+  * contained within the application block belonging to the DateBook handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:52 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 05:57:54 $.
+  * @version $Revision: 1.7 $
   */
 
 public class DateBookAppBlock extends DLPBlock {
+   /** An array to hold category information.                              */
 	private CategoryInfo categories[];
+
+   /** The last unique ID in use.                                          */
 	private byte lastUniqueID;
+
+   /** The number of categories in this database.                          */
 	private int numCategories = 0;
+
+   /** The day that the user considers the start of the week.              */
 	private byte startOfWeek;
 
 // ==========================================================================
 
 /** DateBookAppBlock default constructor.
  */
-
 public DateBookAppBlock() {
 	super();
 } // end-constructor
@@ -55,9 +63,8 @@ public DateBookAppBlock() {
 
 /** DateBookAppBlock constructor from DLPBlock.
  * This constructor will parse the DLPBlock data.
- * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
+ * @param block an application block from the Datebook database.
  */
-
 public DateBookAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
@@ -83,7 +90,6 @@ public int findCategoryInfo(int i) {
 
 /** Generate the raw data block from the existing fields.
  */
-
 protected void generateData() {
 	data = new byte[392];
 	int l = 0;
@@ -115,7 +121,7 @@ protected void generateData() {
 
 /** Get the category info block given the category index.
  * @param i int index to the desired category info.
- * @return CategoryInfo
+ * @return the CategoryInfo object containing the requested category information.
  */
 public CategoryInfo getCategoryInfo(int i) {
 	try {
@@ -128,7 +134,8 @@ public CategoryInfo getCategoryInfo(int i) {
 // --------------------------------------------------------------------------
 
 /** Generate and return the raw data block from the existing fields.
- * @return byte[]
+ * @return a byte array containing this objects byte representation, 
+  * suitable for writing back to the handheld.
  */
 public byte[] getData() {
 	generateData();
@@ -138,7 +145,7 @@ public byte[] getData() {
 // --------------------------------------------------------------------------
 
 /** Return the last unique ID.
- * @return byte
+ * @return the last unique ID.
  */
 public byte getLastUniqueID() {
 	return lastUniqueID;
@@ -147,7 +154,7 @@ public byte getLastUniqueID() {
 // --------------------------------------------------------------------------
 
 /** Return the number of categories.
- * @return int
+ * @return the number of categories.
  */
 public int getNumCategories() {
 	return numCategories;
@@ -156,7 +163,7 @@ public int getNumCategories() {
 // --------------------------------------------------------------------------
 
 /** Return the byte value for the start of the week.
- * @return byte
+ * @return the byte value for the start of the week.
  */
 
 public byte getStartOfWeek() {
@@ -192,8 +199,9 @@ protected void parseFields() {
 // --------------------------------------------------------------------------
 
 /** Set the category info block, given the index.
- * @param i int Index of the category info slot.
- */
+  * @param categoryInfo the CategoryInfo object to set.
+  * @param i Index in which to insert of the category info.
+  */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
 } // end-method
@@ -201,7 +209,7 @@ public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 // --------------------------------------------------------------------------
 
 /** Set the number of categories.
- * @param newValue int
+ * @param newValue the number of categories.
  */
 private void setNumCategories(int newValue) {
 	this.numCategories = newValue;
@@ -210,7 +218,7 @@ private void setNumCategories(int newValue) {
 // --------------------------------------------------------------------------
 
 /** Set the value for the start of the week field.
- * @param newValue byte
+ * @param newValue the value for the start of the week field.
  */
 
 public void setStartOfWeek(byte newValue) {
