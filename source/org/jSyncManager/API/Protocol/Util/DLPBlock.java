@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPBlock.java,v 1.7 2003/05/14 03:51:27 yaztromo Exp $
+// $Id: DLPBlock.java,v 1.8 2003/07/15 21:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,16 +35,16 @@ import java.io.Serializable;
   * This class stores a data block.  This is typically used in 
   * Palm databases to store the application block and the sort block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DLPBlock implements Serializable {
    /** Holds the size of the block.                   */
-	protected int blockSize;
+	protected int blockSize = 0;
 
    /** Holds the data array representing this block.  */
-	protected byte data[];
+	protected byte data[] = null;
 
    private static final long serialVersionUID = 5859895257389991635L;
 
@@ -53,23 +53,43 @@ public class DLPBlock implements Serializable {
 /** Creates an empty block, with size 0.
   */
 public DLPBlock() {
-	blockSize = 0;
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
 /** Creates a new block based on the input byte array.
+  * This construct is typically used when the block is read from the handheld via the DLP protocol,
+  * as it includes two extra bytes of sizing data that don't exist in PDB files.
   * @param inputData the input byte array to be parsed.
   * @exception DLPFunctionCallException thrown if any parsing problem is encountered.
   */
 public DLPBlock(byte inputData[]) throws DLPFunctionCallException {
-	blockSize = 0;
 	data = new byte[inputData.length - 2];
 	int i = 0;
 
 	try {
 		setBlockSize(UnsignedByte.unsignedBytes2Char(inputData[i++], inputData[i++]));
 		System.arraycopy(inputData, i, data, 0, data.length);
+	} catch(Throwable throwable) {
+		throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
+	}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+/** Creates a new block based on the input byte array.
+  * This constructor is best suited for uses where the input data does not contain the two-byte
+  * blocksize preceeding the data in the input byte array.
+  * @param inputData the input byte array to be parsed.
+  * @param blockSize the size of the input block.
+  * @exception DLPFunctionCallException thrown if any parsing problem is encountered.
+  */
+public DLPBlock(byte inputData[], char blockSize) throws DLPFunctionCallException {
+	data = new byte[inputData.length];
+
+	try {
+		setBlockSize(blockSize);
+		System.arraycopy(inputData, 0, data, 0, data.length);
 	} catch(Throwable throwable) {
 		throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
