@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractConduit.java,v 1.1 2003/10/29 18:11:08 yaztromo Exp $
+// $Id: AbstractConduit.java,v 3.0001 2003/10/29 19:39:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -35,8 +35,8 @@ import javax.swing.JPanel;
 
 /** The abstract class representing a jConduit. All jConduits are derived from this class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:08 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:13 $.
+  * @version $Revision: 3.0001 $
   */
 
 public abstract class AbstractConduit implements Serializable {
@@ -54,6 +54,9 @@ public abstract class AbstractConduit implements Serializable {
 
    /** Used to hold a local handle to a conduit configuration panel.       */
    protected transient JPanel configurationPanel = null;
+
+   /** Used to track wether or not this jConduit has been initialized.     */
+   private transient boolean initialized = false;
 
 // ==========================================================================
 
@@ -205,6 +208,33 @@ public final JPanel getConfigurationPanel() {
   */
 
 protected abstract JPanel constructConfigPanel();
+
+// --------------------------------------------------------------------------
+
+/** Cause this conduit to be initialized.
+  * Initialization is done when a jConduit is loaded after serialization, and
+  * gives the jConduit developer the opportunity to open files, prepare data sources,
+  * or perform other tasks prior to synchronization.
+  * Initialization is done just once per jConduit, either after it's been constructed,
+  * or after it's been deserialized.
+  */
+public final void initialize() {
+   if (!initialized) doInitialization();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Perform this jconduit's initialization tasks.
+  * Initialization is done when a jConduit is loaded after serialization, and
+  * gives the jConduit developer the opportunity to open files, prepare data sources,
+  * or perform other tasks prior to synchronization.
+  * Initialization is done just once per jConduit, either after it's been constructed,
+  * or after it's been deserialized.  jConduit developers should override this method if they
+  * wish to perform any initialization tasks, otherwise the default is to do nothing.
+  */
+protected void doInitialization() {
+   // Default -- do nothing.
+} // end-method
 
 // ==========================================================================
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: RegistrationData.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -29,7 +29,7 @@ import org.jSyncManager.API.Conduit.AbstractConduit;
 import org.jSyncManager.Conduit.DefaultConduit;
 import java.awt.Rectangle;
 import java.io.*;
-import java.util.Vector;
+import java.util.*;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
 import org.jSyncManager.Transport.*;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitNotFoundException;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
 public final class RegistrationData implements Serializable {
@@ -260,6 +260,8 @@ public final class RegistrationData implements Serializable {
          registrationdata.conduits=new Vector();
       }
 
+      registrationdata.initConduits();
+
       return registrationdata;
    } // end-method
 
@@ -415,6 +417,16 @@ public final class RegistrationData implements Serializable {
    public void setTransport(SLPTransportInterface t) {
       transport=t;
    } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Initializes all of the loaded jConduits.
+  */
+private void initConduits() {
+   for (Enumeration e = conduits.elements() ; e.hasMoreElements() ;) {
+      ((AbstractConduit)e.nextElement()).initialize();
+   } /* endfor */
+} // end-method
 
 // --------------------------------------------------------------------------
 

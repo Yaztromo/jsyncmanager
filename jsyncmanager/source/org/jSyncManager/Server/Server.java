@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.1 2003/10/29 18:11:10 yaztromo Exp $
+// $Id: Server.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -42,8 +42,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:10 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
 public class Server implements SynchronizerListener {
@@ -313,7 +313,12 @@ public class Server implements SynchronizerListener {
          fis2.close();
       } catch(Exception ex) {
          conduits=new Vector();
-      }   
+      }
+
+      for (Enumeration e=conduits.elements();e.hasMoreElements(); ) {
+         ((AbstractConduit)e.nextElement()).initialize();
+      } /* endfor */
+
    } // end-method
 
 // --------------------------------------------------------------------------
