@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.5 2004/08/22 23:34:00 yaztromo Exp $
+// $Id: USB.java,v 3.6 2004/09/29 04:33:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,7 +36,7 @@ import java.io.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.5 $
+  * @version $Revision: 3.6 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -61,11 +61,11 @@ public class USB implements CMPDLPTransferInterface {
    protected boolean debugMode = false;
 
    /** The print stream to use for packet dumping.
-     * The default is System.err.
+     * The default is System.out.
      * @see USB#debugMode
      * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/System.html#out">java.lang.System.err</A>
      */
-	private PrintStream out = System.err;
+	private PrintStream out = System.out;
 
 // ==========================================================================
 
@@ -102,7 +102,7 @@ public void connect() {
 /** Enables debug mode, providing packet output to the set PrintStream.
   */
 public synchronized void enableDebugMode() {
-	out.println("[USB]  - SLP Debugging Mode enabled.  Build $Date$");
+	out.println("[USB]  - SLP Debugging Mode enabled.  Build $Date: 2004/09/29 04:33:02 $");
 	debugMode = true;
    
    String debugOutFilename = System.getProperty("jsyncman.debugoutfile");

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.7 2004/09/28 23:04:46 yaztromo Exp $
+// $Id: PADP.java,v 3.8 2004/09/29 04:33:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.*;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/28 23:04:46 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/29 04:33:02 $.
+  * @version $Revision: 3.8 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default queue length.                                           */
@@ -121,7 +121,7 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
 
    /** The print stream to use for the output of packet debug information, if it's enabled.
      */
-   private PrintStream out=System.err;
+   private PrintStream out=System.out;
 
    /** A flag to denote that we're waiting for more data.                  */
    private volatile boolean more=false;
@@ -205,7 +205,7 @@ public synchronized void disconnect() {
 
 /** Enable packet debug mode.                                              */
 public void enableDebugMode() {
-   out.println("[PADP] - PADP Debugging Mode enabled.  Build $Date$");
+   out.println("[PADP] - PADP Debugging Mode enabled.  Build $Date: 2004/09/29 04:33:02 $");
    debugMode = true;
    
    String debugOutFilename = System.getProperty("jsyncman.debugoutfile");
