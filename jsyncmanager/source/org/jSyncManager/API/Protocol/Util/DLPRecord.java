@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DLPRecord.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** A class to hold a handheld record of information.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 public class DLPRecord implements Serializable {
    /** A byte array to hold the input data array.                       */
@@ -310,7 +310,24 @@ public String toString() {
    return sb.toString();
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Adds an attribute to the attributes bitmap.
+  * @param flag the flag to add.
+  */
+public void addAttribute(byte flag) {
+   attributes|=flag;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Clears the specified attribute.
+  * @param flag the attribute flag to clear.
+  */
+public void clearAttribute(byte flag) {
+   attributes &= ~flag;
+} // end-method
+
 // ==========================================================================
 
 } // end-class
-

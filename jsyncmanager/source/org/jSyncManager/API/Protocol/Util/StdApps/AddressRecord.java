@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.5 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: AddressRecord.java,v 3.6 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+  * @version $Revision: 3.6 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -186,14 +186,15 @@ public boolean checkFlags(int flags) {
 
 // --------------------------------------------------------------------------
 
-/**
- * Sets or resets the given flags in contentFlags depending on value. 
- * If value == true, all flags are set to 1 (true) in contentFlags, otherwise 
- * they are are set to 0 (false).
- *    
- * @param flags the flags which should be set / reset
- * @param value Boolean value of flags to be set / reset. (true -> set, false -> reset).
- */
+/** This method allows for the manual setting of the contents bitmap for this address record.
+  * The content bitmap is used to flag which elements of an address record are present in this
+  * record.  When converting this object to a PalmOS-compatible buffer, elements flagged in the
+  * bitmap will be included, while those not flagged are ignored.
+  * If value == <B>true</B>, all flags are set to 1 (<B>true</B>) in contentFlags, otherwise 
+  * they are are set to 0 (<B>false</B>).
+  * @param flags the flags which should be set / reset
+  * @param value Boolean value of flags to be set / reset. (<B>true</B> -> set, <B>false</B> -> reset).
+  */
 public void setFlags(int flags, boolean value) {
    if (value) { 
       contentFlags |= flags;
@@ -238,14 +239,14 @@ protected synchronized void generateData() {
    
    // Next, add in the two bitmapped fields
    data[i++]=0;
-   data[i++]=(byte)(displayForList*0x010+phoneFieldOrders[4]);
-   data[i++]=(byte)(phoneFieldOrders[3]*0x010+phoneFieldOrders[2]);
-   data[i++]=(byte)(phoneFieldOrders[1]*0x010+phoneFieldOrders[0]);
+   data[i++]=(byte)((displayForList << 3) & phoneFieldOrders[4]);
+   data[i++]=(byte)((phoneFieldOrders[3] << 3) & phoneFieldOrders[2]);
+   data[i++]=(byte)((phoneFieldOrders[1] << 3) & phoneFieldOrders[0]);
 
-   data[i++]=(byte)((contentFlags&0xFF000000)/0x01000000);
-   data[i++]=(byte)((contentFlags&0x00FF0000)/0x00010000);
-   data[i++]=(byte)((contentFlags&0x0000FF00)/0x00000100);
-   data[i++]=(byte)((contentFlags&0x000000FF)/0x00000001);
+   data[i++]=(byte)((contentFlags&0xFF000000)>>24);
+   data[i++]=(byte)((contentFlags&0x00FF0000)>>16);
+   data[i++]=(byte)((contentFlags&0x0000FF00)>>8);
+   data[i++]=(byte)((contentFlags&0x000000FF));
 
    // Add in a null (for byte alignment)
    data[i++]=0;
