@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.4 2004/06/18 01:56:58 yaztromo Exp $
+// $Id: Server.java,v 3.5 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -44,8 +44,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/06/18 01:56:58 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.5 $
   */
 
 public class Server implements SynchronizerListener {
@@ -138,7 +138,7 @@ public class Server implements SynchronizerListener {
       super();
       // Display copyright notice.
       System.err.println("\njSyncManager Multiport Server "+Synchronizer.getVersion()+".");
-      System.err.println("Copyright (c) 1999 - 2003 "+Synchronizer.author);
+      System.err.println("Copyright (c) 1999 - 2004 "+Synchronizer.author);
       System.err.println("=============================================================================\n");
    
       // ..........................................................................

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITester.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: CommAPITester.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Tools;
@@ -38,8 +38,8 @@ import javax.comm.*;
   * This class can be run to ensure that the Java Comm API is correctly installed on a users system.
   * This information may prove valuable when a user asks for Comm API related tech support.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public final class CommAPITester {
@@ -406,7 +406,7 @@ public final class CommAPITester {
       System.out.println("\njSyncManager Java Comm API Test Tool.");
       System.out.println("=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
       System.out.println("Written by Brad BARCLAY <bbarclay@jsyncmanager.org>");
-      System.out.println("Copyright (c) 2003 Brad BARCLAY.\n");
+      System.out.println("Copyright (c) 2003 - 2004 Brad BARCLAY.\n");
 
       // setup the user input stream
       InputStreamReader isr=new InputStreamReader(System.in);
