@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.10 2002/12/21 19:23:29 dingodave Exp $
+// $Id: JConduit.java,v 1.11 2002/12/30 07:40:38 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.10 $
+ * @version $Revision: 1.11 $
  */
 
 public class JConduit extends AbstractConduit {
@@ -376,7 +376,7 @@ public class JConduit extends AbstractConduit {
                     if (memoxml == null) {
                         memoxml = new MemoDBXML();
                     }
-                    datebookxml.insertRecord((DateBookRecord)record);
+                    memoxml.insertRecord((MemoRecord)record);
                 }
                 if (record.getClass().getName().endsWith("DateBookRecord")) {
                     if (datebookxml == null) {
