@@ -90,7 +90,7 @@
    <target name="compile.core" depends="compile.init" description="Compiles the core classes">
       <javac   destdir="${build.classes.dir}" debug="${javac.debug}"
                optimize="${javac.optimize}" deprecation="${javac.deprecation}"
-               classpath="${compile.classpath}">
+               classpath="${compile.classpath}" target="1.3">
          <src path="${src.dir}"/>
          <patternset id="core.classes">
             <excludesfile name="${tools.conf.dir}/usb.inc"/>
