@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.6 2003/05/12 14:20:26 dingodave Exp $
+// $Id: DLPDatabase.java,v 1.7 2003/05/12 14:22:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.util.Vector;
 /** DLPDatabase class.
   * This class holds a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/12 14:20:26 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/12 14:22:15 $.
+  * @version $Revision: 1.7 $
   */
   
 public class DLPDatabase implements Serializable {
@@ -534,13 +534,22 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Import DLPDatabase from File given the String filename.
+ * @param filename String filename to import from.
+ * @throws DatabaseFormatException.
+ * @return DLPDatabase.
+ */
 public static DLPDatabase importFromFile(String filename) throws DatabaseFormatException {
    return importFromFile(new File(filename));
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Import DLPDatabase from File given the java.io.File object.
+ * @param filename java.io.File object to import from.
+ * @throws DatabaseFormatException.
+ * @return DLPDatabase.
+ */
 public static DLPDatabase importFromFile(File filename) throws DatabaseFormatException {
 	FileInputStream inputStream;
 	DLPDatabase db;
