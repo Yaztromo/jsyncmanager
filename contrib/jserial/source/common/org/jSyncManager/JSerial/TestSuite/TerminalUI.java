@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: TerminalUI.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial.TestSuite;
@@ -263,7 +263,7 @@ private void connectToPort() {
 		t.setRunning(false);
 		
 		try {
-			inputThread.stop();
+			inputThread.interrupt();
 		} catch (SecurityException e) {
 			// Only done for niceness' sake
 			System.out.println("*** Unable to stop thread!");
