@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.12 2003/07/15 21:35:34 yaztromo Exp $
+// $Id: Email.java,v 1.13 2003/08/04 00:13:49 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,8 +45,8 @@ import javax.mail.internet.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br> Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.12 $
+ * <br> Last modified by: $Author: dingodave $.
+ * @version $Revision: 1.13 $
  */
 
 public class Email extends AbstractConduit {
@@ -57,7 +57,6 @@ public class Email extends AbstractConduit {
     
    protected transient HashMap map = null;
     
-   protected transient ConduitHandler conduitHdlr = null;
    protected transient ConnectionsPanel configPanel = null;
     
    protected transient Vector emailConns = null;  // Vector of ALL email connections in database
@@ -109,21 +108,21 @@ public class Email extends AbstractConduit {
       Email_Base smtpbase = null;
       Email_Base popbase = null;
 
+      setHandler(conduitHandler);
+
       emailConns = getConfigPanel().getConns();
       if (emailConns == null || emailConns.size() == 0) {
-         conduitHandler.postToLog("No connections are established, please create connections in the Configuration panel\n");
+         getHandler().postToLog("No connections are established, please create connections in the Configuration panel\n");
       }
-
-      conduitHdlr = conduitHandler;
 
       // Attempt to open Connection properties file. If it fails, 
       // return immediately after closing down, because no email can be sent or retrieved
       try {
          getConfig().load(new FileInputStream(propname));
       } catch (java.io.FileNotFoundException exc) {
-         conduitHdlr.postToLog("No Connection Properties file found:\n\t" + propname + "\n");
+         getHandler().postToLog("No Connection Properties file found:\n\t" + propname + "\n");
          try {
-            conduitHdlr.closeDatabase(dbHandle);
+            getHandler().closeDatabase(dbHandle);
             pw.close();
             sw.close();
          } catch (Exception e1) {
@@ -132,9 +131,9 @@ public class Email extends AbstractConduit {
          }
          return;
       } catch (java.io.IOException exc) {
-         conduitHdlr.postToLog("Error opening " + propname + "\n" + exc.toString());
+         getHandler().postToLog("Error opening " + propname + "\n" + exc.toString());
          try {
-            conduitHdlr.closeDatabase(dbHandle);
+            getHandler().closeDatabase(dbHandle);
             pw.close();
             sw.close();
          } catch (Exception e1) {
@@ -147,17 +146,17 @@ public class Email extends AbstractConduit {
       // Get all MailRec records from database, and prepare to process
       try {
          mailRec=null;
-         conduitHdlr.postToLog("\n");
+         getHandler().postToLog("\n");
             
          byte mode=(byte)DLPDatabase.READ_MODE|DLPDatabase.WRITE_MODE|DLPDatabase.EXCLUSIVE_MODE;
             
-         dbHandle=conduitHdlr.openDatabase(DBNAME, mode);
-         conduitHdlr.openConduit();
+         dbHandle=getHandler().openDatabase(DBNAME, mode);
+         getHandler().openConduit();
             
-         int count=conduitHdlr.getOpenDatabaseInfo(dbHandle);
-         conduitHdlr.postToLog(DBNAME + " Database claims "+count+" records:");
+         int count=getHandler().getOpenDatabaseInfo(dbHandle);
+         getHandler().postToLog(DBNAME + " Database claims "+count+" records:");
             
-         DLPBlock appBlock=conduitHdlr.getApplicationBlock(dbHandle);
+         DLPBlock appBlock=getHandler().getApplicationBlock(dbHandle);
             
          mailAppBlock=new MailAppBlock(appBlock);
 
@@ -180,25 +179,25 @@ public class Email extends AbstractConduit {
             }
          }
             
-         conduitHdlr.postToLog("OUTBOX: "+outbox_no+" records:");
-         conduitHdlr.postToLog("INBOX: "+inbox_no+" records:");
-         conduitHdlr.postToLog("SENT: "+sent_no+" records:");
+         getHandler().postToLog("OUTBOX: "+outbox_no+" records:");
+         getHandler().postToLog("INBOX: "+inbox_no+" records:");
+         getHandler().postToLog("SENT: "+sent_no+" records:");
 
          // Fetch all email
          Vector inboxEmails = new Vector(1,1);
             
          readMap();
 
-         for (int i = 0; i < getEmail_connections(conduitHdlr).size(); i++) {
-            if (getEmail_connections(conduitHdlr).elementAt(i) instanceof SmtpMail) {
+         for (int i = 0; i < getEmail_connections(getHandler()).size(); i++) {
+            if (getEmail_connections(getHandler()).elementAt(i) instanceof SmtpMail) {
                try {
-                  smtpbase = (SmtpMail)getEmail_connections(conduitHdlr).elementAt(i);
+                  smtpbase = (SmtpMail)getEmail_connections(getHandler()).elementAt(i);
                } catch (NoSuchProviderException exc) {
-                  conduitHdlr.postToLog("Unable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n");
+                  getHandler().postToLog("Unable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n");
                } catch (MessagingException exc) {
-                  conduitHdlr.postToLog("Unable to send email to " + ((PopMail)getEmailConns().elementAt(i)).getHost() + ". Please make sure your connection parameters are correct\n" + exc.getMessage() + "\n");
+                  getHandler().postToLog("Unable to send email to " + ((PopMail)getEmailConns().elementAt(i)).getHost() + ". Please make sure your connection parameters are correct\n" + exc.getMessage() + "\n");
                } catch (IOException exc) {
-                  conduitHdlr.postToLog("Unable to write file" + exc.getMessage() + "\n");
+                  getHandler().postToLog("Unable to write file" + exc.getMessage() + "\n");
                }
                break;
             }
@@ -207,7 +206,7 @@ public class Email extends AbstractConduit {
          // First, send all email pending in OUTBOX
          for(int i=0;i<count;i++) {
             try {
-               mailRec = new MailRecord(conduitHdlr.readNextModifiedRecordInCategory(dbHandle, outbox));
+               mailRec = new MailRecord(getHandler().readNextModifiedRecordInCategory(dbHandle, outbox));
             } catch (ConduitHandlerException exc) {
                if (exc.getDlpException().getErrorCode() ==  DLP_Packet.ERR_NOT_FOUND) {
                   break;
@@ -217,46 +216,46 @@ public class Email extends AbstractConduit {
             }
             if (mailRec.getCategory() == outbox) {
                if (!mailRec.checkAttribute(DLPRecord.DELETED)) {
-                  conduitHdlr.startTickles();
+                  getHandler().startTickles();
                   SmtpMail tmp = new SmtpMail(mailRec, smtpbase);
                   tmp.sendMail();
-                  conduitHdlr.stopTickles();
+                  getHandler().stopTickles();
                   tmp.setCategory(sent);
-                  int newID = conduitHdlr.writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmp);
+                  int newID = getHandler().writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmp);
                }
             }
          }
             
-         for (int i = 0; i < getEmail_connections(conduitHdlr).size(); i++) {
-            if (getEmail_connections(conduitHdlr).elementAt(i) instanceof PopMail) {
+         for (int i = 0; i < getEmail_connections(getHandler()).size(); i++) {
+            if (getEmail_connections(getHandler()).elementAt(i) instanceof PopMail) {
                try {
-                  popbase = (PopMail)getEmail_connections(conduitHdlr).elementAt(i);
-                  conduitHdlr.startTickles();
+                  popbase = (PopMail)getEmail_connections(getHandler()).elementAt(i);
+                  getHandler().startTickles();
                   Vector tmpvec = new Vector(1,1);
-                  tmpvec.addAll(((PopMail)getEmail_connections(conduitHdlr).elementAt(i)).fetch());
+                  tmpvec.addAll(((PopMail)getEmail_connections(getHandler()).elementAt(i)).fetch());
                   for (int k = 0; k < tmpvec.size(); k++) {
                      PopMail tmpmail = new PopMail((MailRecord)tmpvec.elementAt(k), popbase);
                      //tmpmail.setAttributes(DLPRecord.DIRTY);
                      Vector msgs = tmpmail.getMsgs();
                      if (tmpmail.getMsgs().size() > 0 && !exists(((MimeMessage)tmpmail.getMsgs().elementAt(k)).getMessageID())) {
-                        int newID = conduitHdlr.writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmpmail);
+                        int newID = getHandler().writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmpmail);
                         getMap().put(Integer.toString(newID), ((MimeMessage)tmpmail.getMsgs().elementAt(k)).getMessageID());
                      }
                   }
-                  conduitHdlr.stopTickles();
+                  getHandler().stopTickles();
                } catch (NoSuchProviderException exc) {
-                  conduitHdlr.postToLog("Unable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n");
+                  getHandler().postToLog("Unable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n");
                } catch (MessagingException exc) {
-                  conduitHdlr.postToLog("Unable to send email to " + ((PopMail)getEmailConns().elementAt(i)).getHost() + ". Please make sure your connection parameters are correct\n" + exc.getMessage() + "\n");
+                  getHandler().postToLog("Unable to send email to " + ((PopMail)getEmailConns().elementAt(i)).getHost() + ". Please make sure your connection parameters are correct\n" + exc.getMessage() + "\n");
                } catch (IOException exc) {
-                  conduitHdlr.postToLog("Unable to write file" + exc.getMessage() + "\n");
+                  getHandler().postToLog("Unable to write file" + exc.getMessage() + "\n");
                }
             }
          }
 
-         conduitHdlr.resetRecordIndex(dbHandle);
-         for (int del = 0; del < conduitHdlr.getOpenDatabaseInfo(dbHandle); del++) {
-            mailRec = new MailRecord(conduitHdlr.readRecordByIndex(dbHandle, (char)del));
+         getHandler().resetRecordIndex(dbHandle);
+         for (int del = 0; del < getHandler().getOpenDatabaseInfo(dbHandle); del++) {
+            mailRec = new MailRecord(getHandler().readRecordByIndex(dbHandle, (char)del));
             boolean deleted = mailRec.checkAttribute(DLPRecord.DELETED);
             boolean contained = map.containsKey(Integer.toString(mailRec.getRecordID()));
             if (mailRec.checkAttribute(DLPRecord.DELETED) && map.containsKey(Integer.toString(mailRec.getRecordID()))) {
@@ -265,18 +264,18 @@ public class Email extends AbstractConduit {
          }
          writeMap();
             
-         conduitHdlr.cleanupDatabase(dbHandle);
+         getHandler().cleanupDatabase(dbHandle);
             
-         conduitHdlr.closeDatabase(dbHandle);
+         getHandler().closeDatabase(dbHandle);
       } catch (ConduitHandlerException e) {
-         conduitHdlr.postToLog("\nEmail 1> Caught exception: "+e.toString());
+         getHandler().postToLog("\nEmail 1> Caught exception: "+e.toString());
          if (mailRec!=null) {
-            conduitHdlr.postToLog("Failed on record: \n"+mailRec.toString()+"\n");
-            conduitHdlr.postToLog("Record size: "+mailRec.getData().length+"\n\n");
+            getHandler().postToLog("Failed on record: \n"+mailRec.toString()+"\n");
+            getHandler().postToLog("Record size: "+mailRec.getData().length+"\n\n");
             e.printStackTrace();
          }
          try {
-            conduitHdlr.closeDatabase(dbHandle);
+            getHandler().closeDatabase(dbHandle);
          } catch (Exception e1) {
            if (e1 instanceof NotConnectedException) throw (NotConnectedException)e1;
            // Ignore if its anything else.
@@ -284,15 +283,15 @@ public class Email extends AbstractConduit {
       } catch (Throwable e) {
          if (e instanceof NotConnectedException) throw (NotConnectedException)e;
          e.printStackTrace(pw);
-         conduitHdlr.postToLog("\nEmail 2>Caught exception: "+e.toString());
-         conduitHdlr.postToLog(sw.toString());
+         getHandler().postToLog("\nEmail 2>Caught exception: "+e.toString());
+         getHandler().postToLog(sw.toString());
          if (mailRec!=null) {
-            conduitHdlr.postToLog("Failed on record: \n"+mailRec.toString()+"\n");
-            conduitHdlr.postToLog("Record size: "+mailRec.getData().length+"\n\n");
+            getHandler().postToLog("Failed on record: \n"+mailRec.toString()+"\n");
+            getHandler().postToLog("Record size: "+mailRec.getData().length+"\n\n");
             e.printStackTrace();
          }
          try {
-            conduitHdlr.closeDatabase(dbHandle);
+            getHandler().closeDatabase(dbHandle);
          } catch (Exception e1) {
             if (e1 instanceof NotConnectedException) throw (NotConnectedException)e1;
             // Ignore if anything else
@@ -549,9 +548,7 @@ public class Email extends AbstractConduit {
       } catch (java.io.FileNotFoundException exc) {
          map = new HashMap(1);
       } catch (ClassNotFoundException exc) {
-         conduitHdlr.postToLog("Email.readMap(): " + exc.getMessage());
-         System.err.println("Email.readMap(): Class Not Found:\n");
-         exc.printStackTrace(System.err);
+         getHandler().postToLog("Email.readMap(): Class Not Found: " + exc.getMessage());
       }
    } // end-method
     

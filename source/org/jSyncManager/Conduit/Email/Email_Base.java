@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email_Base.java,v 1.11 2003/07/08 23:11:59 dingodave Exp $
+// $Id: Email_Base.java,v 1.12 2003/08/04 00:13:49 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
   * @see org.jSyncManager.Conduit.Email.SmtpMail
   * @see org.jSyncManager.Conduit.Email.PopMail
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/07/08 23:11:59 $
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/08/04 00:13:49 $
+  * @version $Revision: 1.12 $
   */
 public class Email_Base extends MailRecord implements java.io.Serializable {
    private transient java.lang.String name = null;
@@ -74,26 +74,42 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-   public Email_Base(ConduitHandler handler, String newname, String address, int port, String user, String passwd, String from) {
+   public Email_Base(String newname, String address, int port, String user, String passwd, String from) {
       super();
       this.setName(newname);
       this.setHost(address);
-      this.setPort(Integer.toString(port));
+      this.setPort(port);
       this.setUserid(user);
       this.setPwd(passwd);
       this.setFrom(from);
-      this.setConduitHandler(handler);
-//      getProps().setProperty("mail.smtp.host", getHost());
-//      getProps().setProperty("mail.smtp.port", Integer.toString(getPort()));
-//      getProps().setProperty("mail.smtp.user", getUserid());
-//      getProps().setProperty("mail.smtp.password", getPwd());
-//      getProps().setProperty("mail.smtp.from", getFrom());
-//      getProps().setProperty("mail.smtp.auth", "true");
    } // end-constructor
     
 // --------------------------------------------------------------------------
 
    /** Email_Base constructor.
+     * @param handler ConduitHandler for this configuration.
+     * @param newname Name of this email configuration.
+     * @param address Address (or name) of email server.
+     * @param port Port number of email server.
+     * @param user User ID on email server.
+     * @param passwd Password of User on email server.
+     * @param from "Sent from:" email tag.
+     */
+   public Email_Base(ConduitHandler handler, String newname, String address, int port, String user, String passwd, String from) {
+      super();
+      this.setName(newname);
+      this.setHost(address);
+      this.setPort(port);
+      this.setUserid(user);
+      this.setPwd(passwd);
+      this.setFrom(from);
+      this.setConduitHandler(handler);
+   } // end-constructor
+    
+// --------------------------------------------------------------------------
+
+   /** Email_Base constructor.
+     * @param handler ConduitHandler for this configuration.
      * @param name Name of this email configuration.
      * @param address Address (or name) of email server.
      * @param port Port number of email server.
@@ -105,7 +121,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
       super();
       this.setName(name);
       this.setHost(address);
-      this.setPort(port);
+      this.setPort(Integer.parseInt(port));
       this.setUserid(user);
       this.setPwd(passwd);
       this.setFrom(from);
@@ -128,7 +144,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
       this.setConduitHandler(handler);
       this.setName(newname);
       this.setHost(address);
-      this.setPort(Integer.toString(port));
+      this.setPort(port);
       this.setUserid(user);
       this.setPwd(passwd);
       this.setFrom(from);
