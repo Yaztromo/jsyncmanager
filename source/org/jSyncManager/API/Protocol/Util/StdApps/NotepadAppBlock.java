@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadAppBlock.java,v 1.1 2003/04/15 19:34:58 yaztromo Exp $
+// $Id: NotepadAppBlock.java,v 1.2 2003/04/23 03:20:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,7 +35,7 @@ import java.util.*;
 /** This class represents a Notepad application block.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by $Author: yaztromo $.
-  * @version $Revision: 1.1 $
+  * @version $Revision: 1.2 $
   */
 
 public class NotepadAppBlock extends DLPBlock {
@@ -45,18 +45,20 @@ public class NotepadAppBlock extends DLPBlock {
    /** The last unique ID used in this database.                        */
 	private byte lastUniqueID;
 
-   /** The sort order used for the records in this database.            */
-	private byte sortOrder;
-
    /** A constant used to denote that the records are unsorted.
-     * @see sortOrder.
      */
 	public static final byte UNSORTED = 0;
 
    /** A constant used to denote that the records are sorted alphabetically.
-     * @see sortOrder.
      */
-	public static final byte ALHPA_ORDER = 1;
+	public static final byte ALPHA_ORDER = 1;
+
+   /** The sort order used for the records in this database.            
+     * @see NotepadAppBlock#UNSORTED
+     * @see NotepadAppBlock#ALPHA_ORDER
+     */
+   
+	private byte sortOrder;
 
    /** The number of categories defined in this application block.      */
 	private int numCategories = 0;
@@ -229,7 +231,9 @@ private void setNumCategories(int newValue) {
 // --------------------------------------------------------------------------
 
 /** Sets the sort order.
-  * @so the sort order to bet set.
+  * @param so the sort order to bet set.
+  * @see NotepadAppBlock#UNSORTED
+  * @see NotepadAppBlock#ALPHA_ORDER
   */
 public void setSortOrder(byte so) {
 	sortOrder = so;

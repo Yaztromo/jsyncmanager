@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.4 2003/01/26 18:59:10 dingodave Exp $
+// $Id: DLPRecordCSV.java,v 1.5 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,10 +35,9 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 /**
  * This is a scanner of the AddressDB DOM tree.
  *
- * @see org.w3c.dom.Document
+ * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/Document.html">org.w3c.dom.Document</A>
  * @see JSCSVCell
- * @see org.w3c.dom.NamedNodeMap
- *
+ * @see <A HREF="http://www.w3.org/DOM/2000/12/dom2-javadoc/org/w3c/dom/NamedNodeMap.html">org.w3c.dom.NamedNodeMap</A>
  */
 public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocument {
     private transient DLPRecord record = null;

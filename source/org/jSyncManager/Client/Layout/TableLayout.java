@@ -341,7 +341,7 @@ public void setConstraints
  *
  * @param column    heights of each of the columns
  *
- * @see getColumn
+ * @see TableLayout#getColumn
  */
 
 public void setColumn (double column[])
@@ -387,7 +387,7 @@ public void setColumn (double column[])
  *
  * @param row    widths of each of the rows.  This parameter cannot be null.
  *
- * @see getRow
+ * @see TableLayout#getRow
  */
 
 public void setRow (double row[])
@@ -435,7 +435,7 @@ public void setRow (double row[])
  *                valid, an ArrayOutOfBoundsException will be thrown.
  * @param size    width of the column.  This parameter cannot be null.
  *
- * @see getColumn
+ * @see TableLayout#getColumn
  */
 
 public void setColumn (int i, double size)
@@ -481,7 +481,7 @@ public void setColumn (int i, double size)
  *                valid, an ArrayOutOfBoundsException will be thrown.
  * @param size    height of the row.  This parameter cannot be null.
  *
- * @see getRow
+ * @see TableLayout#getRow
  */
 
 public void setRow (int i, double size)
@@ -509,7 +509,7 @@ public void setRow (int i, double size)
  *
  * @return widths of each of the columns
  *
- * @see setColumn
+ * @see TableLayout#setColumn
  */
 
 public double [] getColumn ()
@@ -528,7 +528,7 @@ public double [] getColumn ()
  *
  * @return height of the requested row
  *
- * @see setRow
+ * @see TableLayout#setRow
  */
 
 public double [] getRow ()
@@ -550,7 +550,7 @@ public double [] getRow ()
  *
  * @return width of the requested column
  *
- * @see setRow
+ * @see TableLayout#setRow
  */
 
 public double getColumn (int i)
@@ -568,7 +568,7 @@ public double getColumn (int i)
  *
  * @return height of each of the requested row
  *
- * @see setRow
+ * @see TableLayout#setRow
  */
 
 public double getRow (int i)
@@ -618,8 +618,8 @@ public int getNumRow ()
  * @param i       zero-based index at which to insert the column.
  * @param size    size of the column to be inserted
  *
- * @see setColumn
- * @see deleteColumn
+ * @see TableLayout#setColumn
+ * @see TableLayout#deleteColumn
  */
 
 public void insertColumn (int i, double size)
@@ -681,8 +681,8 @@ public void insertColumn (int i, double size)
  * @param i       zero-based index at which to insert the column.
  * @param size    size of the row to be inserted
  *
- * @see setRow
- * @see deleteRow
+ * @see TableLayout#setRow
+ * @see TableLayout#deleteRow
  */
 
 public void insertRow (int i, double size)
@@ -743,8 +743,8 @@ public void insertRow (int i, double size)
  *
  * @param i    zero-based index of column to delete
  *
- * @see setColumn
- * @see deleteColumn
+ * @see TableLayout#setColumn
+ * @see TableLayout#deleteColumn
  */
 
 public void deleteColumn (int i)
@@ -796,8 +796,8 @@ public void deleteColumn (int i)
  *
  * @param i    zero-based index of column to delete
  *
- * @see setRow
- * @see deleteRow
+ * @see TableLayout#setRow
+ * @see TableLayout#deleteRow
  */
 
 public void deleteRow (int i)
@@ -940,7 +940,7 @@ public void drawGrid (Container container, Graphics g)
  *
  * @return    True, if there are any hidden components.  False, otherwise.
  *
- * @see overlapping
+ * @see TableLayout#overlapping
  */
 
 public boolean hidden ()
@@ -977,7 +977,7 @@ public boolean hidden ()
  *
  * @return    True, if there are any overlapping components.  False, otherwise.
  *
- * @see hidden
+ * @see TableLayout#hidden
  */
 
 public boolean overlapping ()

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.8 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.9 2003/04/23 00:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:48 $.
+ * @version $Revision: 1.9 $
  */
 
 public final class ConduitHandler {
@@ -179,7 +179,8 @@ public void deleteDatabase(String dbName) throws ConduitHandlerException, NotCon
 
 /** Deletes a record from the remote Palm.
   * @param dbID the handle to the database containing the record to be deleted.
-  * @param flags the record deletion flags. @see DLPRecord for possible values.
+  * @param flags the record deletion flags. 
+  * @see DLPRecord for possible values.
   * @param recordID the ID number of the record to be deleted. If you are deleting a complete category (@see DLPRecord#DELETE_ALL_IN_CATEGORY), give the category ID here. 
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
