@@ -172,7 +172,7 @@ public class JSyncManResources_pt_BR extends java.util.ListResourceBundle implem
   * @retona um objeto texto contendo estes recursos.
   */
 
-protected Object[][] getContents() {
+public Object[][] getContents() {
 	return contents;
 }
 /** Retorna o nome do idioma.

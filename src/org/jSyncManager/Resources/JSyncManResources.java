@@ -171,7 +171,7 @@ public class JSyncManResources extends java.util.ListResourceBundle implements S
   * @return an Object array containing this classes resources.
   */
 
-protected Object[][] getContents() {
+public Object[][] getContents() {
 	return contents;
 }
 /** Returns the name of the language this class represents.
