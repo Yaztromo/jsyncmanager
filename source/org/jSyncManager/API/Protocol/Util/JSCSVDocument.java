@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.4 2003/01/04 16:16:47 dingodave Exp $
+// $Id: JSCSVDocument.java,v 1.1 2003/01/07 06:04:23 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,14 +37,15 @@ import java.util.Vector;
  * This class holds a single record of data for a CSV delimited document.
  * Each "cell" in the record will be a double-quoted String 
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/07 06:04:23 $.
+ * @version $Revision: 1.1 $
  */
   
 public class JSCSVDocument extends java.lang.Object {
     /** java.io.File document */
     private Vector document = null;
     private boolean showtitles = false;
+    int headerrows = (isShowtitles() ? 2 : 1);
     private int datatypes[];
     private String titles[];
     private String separator = ",";
@@ -74,67 +75,49 @@ public class JSCSVDocument extends java.lang.Object {
     }
 
     protected void setElementAt(JSCSVCell cell, int row, int col) {
-        int headerrows = (isShowtitles() ? 2 : 1);
-            
-        if (row >= getDocument().size() - headerrows) {
-            getDocument().setSize(row + headerrows);
+        if (getRowNo(row) >= getDocument().size()) {
+            getDocument().setSize(getRowNo(row) + 1);
+        }
+        if (((Vector)getDocument().elementAt(getRowNo(row))) == null) {
+            getDocument().setElementAt(new Vector(1,1), getRowNo(row));
+        }
+        if (col >= ((Vector)getDocument().elementAt(getRowNo(row))).size()) {
+            ((Vector)getDocument().elementAt(getRowNo(row))).setSize(col + 1);
         }
         if (col >= ((Vector)getDocument().elementAt(DATATYPE_ROW)).size()) {
-            ((Vector)getDocument().elementAt(DATATYPE_ROW)).setSize(col);
+            ((Vector)getDocument().elementAt(DATATYPE_ROW)).setSize(col + 1);
         }
         if (elementAt(DATATYPE_ROW, col) == null) {
             ((Vector)getDocument().elementAt(DATATYPE_ROW)).setElementAt(new JSCSVCell(JSCSVCell.INT),  col);
         }
-        if (col >= ((Vector)getDocument().elementAt(row + headerrows)).size()) {
-            ((Vector)getDocument().elementAt(row + headerrows)).setSize(col);
-        }
-        if (((Vector)getDocument().elementAt(row + headerrows)) == null) {
-            getDocument().setElementAt(new Vector(1,1),  row + headerrows);
-        }
-        ((Vector)getDocument().elementAt(row + headerrows)).setElementAt(cell, col);
+        ((Vector)getDocument().elementAt(getRowNo(row))).setElementAt(cell, col);
     }
     
     protected void setElementAt(JSCSVCell cell, String title, int row, int col) {
-        int headerrows = (isShowtitles() ? 2 : 1);
-
-        if (row >= getDocument().size() - headerrows) {
-            getDocument().setSize(row + headerrows);
-        }
-        if (col >= ((Vector)getDocument().elementAt(DATATYPE_ROW)).size()) {
-            ((Vector)getDocument().elementAt(DATATYPE_ROW)).setSize(col);
-        }
-        if (elementAt(DATATYPE_ROW, col) == null) {
-            ((Vector)getDocument().elementAt(DATATYPE_ROW)).setElementAt(new JSCSVCell(JSCSVCell.INT),  col);
-        }
+        setElementAt(cell, row,  col);
         if (isShowtitles())
         {
             if (col >= ((Vector)getDocument().elementAt(TITLE_ROW)).size()) {
-                ((Vector)getDocument().elementAt(TITLE_ROW)).setSize(col);
+                ((Vector)getDocument().elementAt(TITLE_ROW)).setSize(col + 1);
             }
             if (elementAt(TITLE_ROW, col) == null || !readStringCell(elementAt(TITLE_ROW, col)).equalsIgnoreCase(title)) {
                 ((Vector)getDocument().elementAt(TITLE_ROW)).setElementAt(new JSCSVCell(title),  col);
             }
         }
-        if (col >= ((Vector)getDocument().elementAt(row + headerrows)).size()) {
-            ((Vector)getDocument().elementAt(row + headerrows)).setSize(col);
-        }
-        if (((Vector)getDocument().elementAt(row + headerrows)) == null) {
-            getDocument().setElementAt(new Vector(1,1),  row + headerrows);
-        }
-        ((Vector)getDocument().elementAt(row + headerrows)).setElementAt(cell, col);
     }
     
     protected JSCSVCell elementAt(int row, int col) throws ArrayIndexOutOfBoundsException {
         JSCSVCell tmpcell = null;
-        if (((Vector)getDocument().elementAt(row)) != null) {
-            tmpcell = (JSCSVCell)((Vector)getDocument().elementAt(row)).elementAt(col);
+        if (getDocument().size() > getRowNo(row) && 
+            ((Vector)getDocument().elementAt(getRowNo(row) - 1)).size() > col && 
+            ((Vector)getDocument().elementAt(getRowNo(row) - 1)) != null) {
+            tmpcell = (JSCSVCell)((Vector)getDocument().elementAt(getRowNo(row) - 1)).elementAt(col);
         }
         return tmpcell;
     }
     
     protected void parse() throws java.io.IOException {
         String line = null;
-        int rowno = 0;
 
         do {
             parseRow(reader.readLine());
@@ -199,10 +182,10 @@ public class JSCSVDocument extends java.lang.Object {
 
                     while (st.hasMoreTokens()) {
                         if (isShowtitles()) {
-                            setElementAt(new JSCSVCell(st.nextToken(), datatypes[tokenct]), titles[tokenct], row, tokenct);
+                            setElementAt(new JSCSVCell(st.nextToken(), datatypes[tokenct]), titles[tokenct], row - getHeaderrows(), tokenct);
                         }
                         else {
-                            setElementAt(new JSCSVCell(st.nextToken(), datatypes[tokenct]), row, tokenct);
+                            setElementAt(new JSCSVCell(st.nextToken(), datatypes[tokenct]), row - getHeaderrows(), tokenct);
                         }
                         
                         tokenct++;
@@ -213,11 +196,11 @@ public class JSCSVDocument extends java.lang.Object {
     }
 
     public JSCSVCell getCell(int row, int col) {
-        return (JSCSVCell)((Vector)document.elementAt(row)).elementAt(col);
+        return (JSCSVCell)((Vector)document.elementAt(getRowNo(row))).elementAt(col);
     }
     
     public String getValue(int row, int col) {
-        return (String)getCell(row, col).getValue();
+        return (String)getCell(getRowNo(row), col).getValue();
     }
     
     /** Write out java.io.File document.  */
@@ -285,6 +268,9 @@ public class JSCSVDocument extends java.lang.Object {
      *
      */
     public Vector getDocument() {
+        if (document == null) {
+            document = new Vector(1,1);
+        }
         return document;
     }
     
@@ -739,5 +725,26 @@ public class JSCSVDocument extends java.lang.Object {
      */
     public void setShowtitles(boolean showtitles) {
         this.showtitles = showtitles;
+        setHeaderrows();
+    }
+    
+    /** Getter for property headerrows.
+     * @return Value of property headerrows.
+     *
+     */
+    public int getHeaderrows() {
+        return headerrows;
+    }
+    
+    /** Setter for property headerrows.
+     * @param headerrows New value of property headerrows.
+     *
+     */
+    public void setHeaderrows() {
+        this.headerrows = (isShowtitles() ? 2 : 1);
+    }
+
+    public int getRowNo(int recordno) {
+        return recordno + getHeaderrows();
     }
 }
