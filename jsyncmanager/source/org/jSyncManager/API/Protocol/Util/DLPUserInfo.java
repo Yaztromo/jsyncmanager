@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.3 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */
@@ -100,6 +100,24 @@ public class DLPUserInfo implements Serializable {
 
    /** A flag denoting that the viewer ID has changed.                           */
 	private static final byte CHANGE_VIEWER_ID = 8;
+   
+   /** The encoding block for pre-OS4 passwords of 4 characters or less.         */
+   private final static byte[] SHORT_PASSWORD_ENCODING_BLOCK =
+      {(byte)0x09, (byte)0x02, (byte)0x13, (byte)0x45, (byte)0x07, (byte)0x04, (byte)0x13, (byte)0x44,
+       (byte)0x0C, (byte)0x08, (byte)0x13, (byte)0x5A, (byte)0x32, (byte)0x15, (byte)0x13, (byte)0x5D,
+       (byte)0xD2, (byte)0x17, (byte)0xEA, (byte)0xD3, (byte)0xB5, (byte)0xDF, (byte)0x55, (byte)0x63,
+       (byte)0x22, (byte)0xE9, (byte)0xA1, (byte)0x4A, (byte)0x99, (byte)0x4B, (byte)0x0F, (byte)0x88};
+       
+   /** The encoding block for pre-OS4 passswords >4 characters in length.        */
+   private final static int[] LONG_PASSWORD_ENCODING_BLOCK =
+      {0xB1, 0x56, 0x35, 0x1A, 0x9C, 0x98, 0x80, 0x84,
+       0x37, 0xA7, 0x3D, 0x61, 0x7F, 0x2E, 0xE8, 0x76,
+       0x2A, 0xF2, 0xA5, 0x84, 0x07, 0xC7, 0xEC, 0x27,
+       0x6F, 0x7D, 0x04, 0xCD, 0x52, 0x1E, 0xCD, 0x5B,
+       0xB3, 0x29, 0x76, 0x66, 0xD9, 0x5E, 0x4B, 0xCA,
+       0x63, 0x72, 0x6F, 0xD2, 0xFD, 0x25, 0xE6, 0x7B,
+       0xC5, 0x66, 0xB3, 0xD3, 0x45, 0x9A, 0xAF, 0xDA,
+       0x29, 0x86, 0x22, 0x6E, 0xB8, 0x03, 0x62, 0xBC};
 
 // ==========================================================================
 
@@ -154,23 +172,24 @@ public DLPUserInfo(byte userBlock[]) throws DLPFunctionCallException {
 		j1+=8;
 
 		lastSync = new DLP_Date(temp).convertToCalendar();
+
 		byte firstUNameByte = userBlock[j1++];
 		byte firstPasswdByte = userBlock[j1++];
 
 		if(firstUNameByte == 0) {
 			userName = null;
 		} else {
-			byte abyte2[] = new byte[firstUNameByte - 1];
-			for(int l = 0; l < abyte2.length; l++) abyte2[l] = userBlock[j1++];
-			userName = new String(abyte2);
-			j1++;
+			byte data[] = new byte[firstUNameByte - 1];
+         System.arraycopy(userBlock, j1, data, 0, data.length);
+			userName = new String(data);
+			j1+=firstUNameByte;
 		}
 
 		if(firstPasswdByte == 0) {
 			password = null;
 		} else {
-			byte password[] = new byte[firstPasswdByte];
-			for(int i1 = 0; i1 < password.length; i1++) password[i1] = userBlock[j1++];
+			password = new byte[firstPasswdByte];
+         System.arraycopy(userBlock, j1, password, 0, password.length);
 		}
 	} catch(InvalidDLPDateException invaliddlpdateexception) {
 		throw new DLPFunctionCallException("Invalid parameter present: " + invaliddlpdateexception.toString(), DLPFunctionCallException.NO_DLP_ERROR);
@@ -348,6 +367,9 @@ public String toString() {
    sb.append("Last Successful Sync: "+s+"\n");
    sb.append("Last Sync:            "+s1+"\n");
    sb.append("Username:             "+userName+"\n");
+   sb.append("Passsword (encrypted):\n");
+   if (password!=null) sb.append(UnsignedByte.toString(password)+"\n");
+   else sb.append("     null\n");
 
    return sb.toString();
 } // end-method
@@ -377,18 +399,42 @@ public static byte[] encryptPasswordV4(String passwd) throws EncryptionNotSuppor
 
 /** This method is called to test to see if the supplied password matches the
   * password stored within this DLPUserInfo object.
-  * Note that at this time this method only uses PalmOS v4 password encryption.
+  * Note that this method uses PalmOS v4 password encryption.
+  * @param passwd the clear-text password to test against the encrypted password.
+  * @return <b>true</b> if the password is correct, <b>false</b> otherwise.
+  * @exception EncryptionNotSupportedException if MD5 encryption isn't supported by your JVM.
+  */
+public boolean verifyPasswordV4(String passwd) throws EncryptionNotSupportedException {
+   byte[] testPassword=DLPUserInfo.encryptPasswordV4(passwd);
+   return compareByteArrays(testPassword, password);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** This method is called to test to see if the supplied password matches the
+  * password stored within this DLPUserInfo object.
+  * Note that method uses pre-PalmOS v4 password encryption.
   * @param passwd the clear-text password to test against the encrypted password.
   * @return <b>true</b> if the password is correct, <b>false</b> otherwise.
   */
+public boolean verifyPasswordV1(String passwd) {
+   // Determine what type of password we're dealing with; <= 4 characters, or >4 characters.
+   byte[] testPassword = DLPUserInfo.encodePasswordV1(passwd);
+   return compareByteArrays(testPassword, password);
+} // end-method
 
-public boolean verifyPassword(String passwd) throws EncryptionNotSupportedException {
-   byte[] testPassword=encryptPasswordV4(passwd);
+// --------------------------------------------------------------------------
 
-   if (testPassword.length!=password.length) return false;
-   for (int i=0;i<password.length;i++) {
+/** Compares two sets of byte arrays against each other.
+  * @param array1 the first byte array.
+  * @param array2 the second byte array.
+  * @return <B>true</B> if the two arrays are equivalent, <B>false</B> otherwise.
+  */
+private boolean compareByteArrays(byte[] array1, byte[] array2) {
+   if (array1.length!=array2.length) return false;
+   for (int i=0;i<array2.length;i++) {
       try {
-         if (password[i]!=testPassword[i]) return false;
+         if (array2[i]!=array1[i]) return false;
       } /* endtry */
       catch (ArrayIndexOutOfBoundsException e) {
          return false;
@@ -398,7 +444,102 @@ public boolean verifyPassword(String passwd) throws EncryptionNotSupportedExcept
    return true;
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Encrypts a password using the PalmOS pre-OS4 encoding mechanism for passwords &lt;5 characters in length.
+  * @param passwd the password to be encrypted.
+  * @return the encoded password as an array of bytes.
+  */
+private static byte[] encodeShortPasswordV1(byte[] passwd) {
+   int i = (passwd[0] + passwd.length) % 32;
+   byte[] ret = new byte[32];
+   for(int j=0;j<32;j++) {
+      if (j<passwd.length) ret[j]=(byte)(passwd[j] ^ SHORT_PASSWORD_ENCODING_BLOCK[(i+j)%32]);
+      else ret[j]=(byte)(0 ^ SHORT_PASSWORD_ENCODING_BLOCK[(i+j)%32]);
+   } // end-for
+   return ret;
+} // end-static-method
+
+// --------------------------------------------------------------------------
+
+/** Encrypts a password using the PalmOS pre-OS4 encoding mechanism for passwords &gt;4 characters in length.
+  * @param passwd the password to be encrypted.
+  * @return the encoded password as an array of bytes.
+  */
+private static byte[] encodeLongPasswordV1(byte[] passwd) {
+   // Pad password out to 32 bytes.
+   byte[] data = new byte[32];
+   System.arraycopy(passwd, 0, data, 0, passwd.length);
+   int len = passwd.length;
+   while (len < 32) {
+      for (int i = len; i < len * 2; ++i) {
+         if (i == 32) break;
+         data[i] = (byte)(data[i - len] + len);
+      } // end-for
+      len = len * 2;
+   } // end-while
+   
+   byte[] m1 = {2, 16, 24, 8};
+   
+   for (int j=0;j<4;j++) {
+      int m = m1[j];
+      int index = (data[m] + data[m+1]) & 0x3F;
+      int shift = (data[m+2] + data[m+3]) & 0x07;
+
+      for (int i = 0; i < 32; ++i) {
+         if (m == 32) m = 0; // wrap around to beginning
+         if (index == 64) index = 0; // wrap around to beginning
+         int temp = LONG_PASSWORD_ENCODING_BLOCK[index];
+         temp <<= 8;
+         temp |= LONG_PASSWORD_ENCODING_BLOCK[index];
+         temp >>= shift;
+         data[m] = (byte)(data[m] ^ temp);
+         m++;
+         index++;
+      } // end-for
+   } // end-for
+
+   return data;
+} // end-static-method
+
+// --------------------------------------------------------------------------
+
+/** Encodes a pasword using the pre-OS4 encoding mechanism.
+  * @param passswd the password to be encoded.
+  * @return an arrray of bytes containing the encoded password.
+  */
+public static byte[] encodePasswordV1(String passwd) {
+   if (passwd.length()<=4) return encodeShortPasswordV1(passwd.getBytes());
+   else return encodeLongPasswordV1(passwd.getBytes());
+} // end-static-method
+
+// --------------------------------------------------------------------------
+
+/** Validates the specified password.
+  * This method currently works by attempting to validate the supplied password against
+  * the stored password using both the v1 and v4 encoding mechanisms.
+  * If either encoding mechanism matches, we'll return <B>true</B>.
+  * In some future release, this behaviour will probably be changed to testing against only
+  * the mechanism in use by the handheld.
+  * @param passwd the clear-text pasword to be tested.
+  * @return <B>true</B> if one of the encoding mechanisms validates, <B>false</B> otherwise.
+  * @exception EncryptionNotSupportedException if we attempt V4 verification, and your JVM doesn't support MD5 digests.
+  */
+public boolean validatePassword(String passwd) throws EncryptionNotSupportedException {
+   return (verifyPasswordV1(passwd) || verifyPasswordV4(passwd));
+} // end-method;
+
+// --------------------------------------------------------------------------
+
+public static final void main(String args[]) {
+   // Tests password generation.
+   if (args.length == 0) return;
+   System.out.println("Got arg: "+args[0]);
+   byte[] encodedPasswd= encodePasswordV1(args[0]);
+   System.out.println(UnsignedByte.toString(encodedPasswd));
+   System.exit(0);
+} // end-method
+
 // ==========================================================================
 
 } // end-class
-
