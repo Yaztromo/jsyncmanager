@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.93 2003/01/04 16:16:48 dingodave Exp $
+// $Id: Synchronizer.java,v 2.94 2003/01/06 07:48:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 2.93 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 07:48:24 $.
+  * @version $Revision: 2.94 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.93 $";
+   protected static final String version = "$Revision: 2.94 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -826,7 +826,6 @@ private void startHotSync() {
 					// Retrieve the database Info.
 					setStatus("Retrieving Database Info...");
 					DLPDatabaseInfo dbInfoTemp;
-					DLPStorageInfo storeInfo;
 
 					databaseInfo.removeAllElements();
 					float dlpVersion;
@@ -837,16 +836,6 @@ private void startHotSync() {
 						// Assume v1.0:
 						dlpVersion=1.0f;
 					}
-
-   // .......................................................................
-
-					try {
-						storeInfo=jhsHandler.getStorageInfo((byte)0);
-					} catch(DLPFunctionCallException dlpfunctioncallexception3) {
-						setStatus("*** (4.5)Error encountered during sync initialization: " + dlpfunctioncallexception3.toString());
-					}
-					
-   // .......................................................................
 
 					int i=0, j=0;
 					do {
