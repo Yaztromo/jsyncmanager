@@ -119,6 +119,14 @@
       </javac>
    </target>
    
+   <target name="compile.release">
+   	 <antcall target="compile">
+   	    <param name="javac.optimize" value="on"/>
+   	    <param name="javac.deprecation" value="on"/>
+   	    <param name="javac.debug" value="off"/>
+   	 </antcall>
+   </target>
+   
    
    <!-- ======================================================================= -->
    <!-- DOCUMENTATION TARGETS -->
@@ -172,6 +180,9 @@
    <target name="apijar" depends="init, dist.init, compile"
             description="Creates a jar containing the org.jSyncManager.API package (and sub-packages)">
       <jar destfile="${dist.dir}/${api.jar}" manifest="${api.manifest.file}" index="true">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE.API"/>
+         </fileset>
          <fileset dir="${build.classes.dir}">
             <include name="**/org/jSyncManager/API/**"/>
             <include name="**/org/jSyncManager/Transport/**"/>
@@ -183,6 +194,9 @@
    <target name="apisrcjar" depends="dist.init"
             description="Creates a jar containing the API src files">
       <jar destfile="${dist.dir}/${apisrc.jar}">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE.API"/>
+         </fileset>
          <fileset dir="${src.dir}">
             <include name="**/org/jSyncManager/API/**"/>
             <include name="**/org/jSyncManager/Transport/**"/>
@@ -197,6 +211,9 @@
    <target name="srcjar" depends="dist.init"
             description="Creates a jar containing the src files">
       <jar destfile="${dist.dir}/${src.jar}">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE"/>
+         </fileset>
          <fileset dir="${src.dir}"/>
          <fileset dir="${img.dir}"/>
       </jar>
@@ -214,7 +231,11 @@
    
    <target name="binjar" depends="init, dist.init, compile"
             description="Creates a jar containing all compiled classes">
-      <jar destfile="${dist.dir}/${bin.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}" index="true"/>
+      <jar destfile="${dist.dir}/${bin.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}" index="true">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE"/>
+         </fileset>
+		 </jar>
    </target>
    
    <target name="dist" depends="dist.init, javadoc, binjar"
