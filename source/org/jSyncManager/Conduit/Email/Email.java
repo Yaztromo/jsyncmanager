@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.20 2003/09/15 12:05:08 dingodave Exp $
+// $Id: Email.java,v 1.21 2003/09/23 02:45:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,8 +45,8 @@ import javax.mail.internet.*;
   * This jConduit simply dumps the contents of the standard Palm application
   * databases to nicely formatted text files in the users home directory.
   * @author David Bartmess &lt;dingodave@edingo.net&gt;
-  * <br> Last modified by: $Author: dingodave $.
-  * @version $Revision: 1.20 $
+  * <br> Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.21 $
   */
 public final class Email extends AbstractConduit {
    /** Properties file name.                          */
@@ -102,7 +102,7 @@ public final class Email extends AbstractConduit {
    /** Create and return the Configuration Panel for this class.
      * @return Returns the Configuration Panel object.
      */   
-   private JPanel constructConfigPanel() {
+   protected JPanel constructConfigPanel() {
       if (configPanel == null) {
          configPanel = new ConnectionsPanel();
       }
@@ -115,7 +115,7 @@ public final class Email extends AbstractConduit {
    /** Retrieve resource bundle file name.
      * @return Returns the name of the resource bundle file.
      */   
-   private String getResourceBundleName() {
+   protected String getResourceBundleName() {
       return "org.jSyncManager.Conduit.Resources.Text.EmailConduitResources";
    } // end-method
     
