@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.14 2003/03/17 06:40:12 dingodave Exp $
+// $Id: MailRecord.java,v 1.15 2003/03/21 17:11:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/17 06:40:12 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:11:13 $.
+  * @version $Revision: 1.15 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -197,8 +197,12 @@ protected synchronized void generateData() {
    data[i++] = datetime[2];data[i++] = datetime[3];   // Date
    data[i++] = datetime[0];data[i++] = datetime[1];   // Time
 
-   // Write in all of the byte arrays
+   // Write in the flags.
+   data[i++]=flags;
+   data[i++]=(byte)0;      // Add the reserved byte
 
+   // Write in all of the byte arrays
+   
    if (subject!=null) {
       temp=subject.getBytes();
       System.arraycopy(temp, 0, data, i, temp.length);

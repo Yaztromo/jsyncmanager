@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 1.13 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: DateBookRecordEntry.java,v 1.14 2003/03/17 06:41:29 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:24:30 $.
-  * @version $Revision: 1.13 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/17 06:41:29 $.
+  * @version $Revision: 1.14 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {
@@ -689,13 +689,13 @@ public static byte[] getDateBytesFromCalendar(Calendar c) {
    int i=0;
 
    // Add in the time
-   ret[i++]=(byte)c.get(Calendar.HOUR);
+   ret[i++]=(byte)c.get(Calendar.HOUR_OF_DAY);
    ret[i++]=(byte)c.get(Calendar.MINUTE);
 
    // Calculate and add in the date
    char date='\0';
-   date|=(char)(c.get(Calendar.YEAR)<<YEAR_ROTATE);
-   date|=(char)(c.get(Calendar.MONTH)<<MONTH_ROTATE);
+   date|=(char)((c.get(Calendar.YEAR)-1904)<<YEAR_ROTATE);
+   date|=(char)((c.get(Calendar.MONTH)+1)<<MONTH_ROTATE);
    date|=(char)(c.get(Calendar.DAY_OF_MONTH)<<DAY_ROTATE);
 
    ret[i++]=(byte)((date&0xFF00)>>8);
