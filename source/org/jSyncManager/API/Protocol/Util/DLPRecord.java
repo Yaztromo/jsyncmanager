@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.3 2002/12/15 19:28:22 dingodave Exp $
+// $Id: DLPRecord.java,v 1.4 2002/12/15 19:31:45 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,8 +32,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:28:22 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/15 19:31:45 $.
+  * @version $Revision: 1.4 $
   */
   
 public class DLPRecord implements Serializable, DLP_XMLDTD_Interface  {
@@ -204,7 +204,7 @@ public String getXML(int indent) {
 	String xmlstr = new String();
 	
 	xmlstr += getIndent(indent) + "<jSyncManagerDLPRecord>\n";
-	xmlstr += getIndent(indent + 1) + "<recordID>" + getRecordID() + "</recordid>\n";
+	xmlstr += getIndent(indent + 1) + "<recordID>" + getRecordID() + "</recordID>\n";
 	xmlstr += getIndent(indent + 1) + "<index>" + ((int)getIndex()) + "</index>\n";
 	xmlstr += getIndent(indent + 1) + "<recordSize>" + ((int)getRecordSize()) + "</recordSize>\n";
 	xmlstr += getIndent(indent + 1) + "<attributes>" + getAttributes() + "</attributes>\n";
