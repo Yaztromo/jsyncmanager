@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterSelectionFrame.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: DeleterSelectionFrame.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -34,8 +34,8 @@ import javax.swing.*;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 final class DeleterSelectionFrame extends JDialog implements ActionListener, WindowListener {
@@ -46,7 +46,7 @@ final class DeleterSelectionFrame extends JDialog implements ActionListener, Win
    private Deleter deleter = null;
    private boolean state=false;
    private DeleterConfirmDialog ivjConfirmDlg = null;
-   private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
+   private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Conduit.Resources.Text.DeleterConduitResources");
 
 // ==========================================================================
 
@@ -86,15 +86,7 @@ public void actionPerformed(ActionEvent actionevent) {
 
    if(actionevent.getSource() == getDeleteSelected()) {
       getConfirmDlg().setListData(getList1().getSelectedValues());
-      return;
-   } // end-if
-
-   if(actionevent.getSource() == getDeleteSelected()) {
       getConfirmDlg().show();
-      return;
-   } // end-if
-
-   if(actionevent.getSource() == getDeleteSelected()) {
       userFinished(getConfirmDlg().getEndState());
       return;
    } // end-if

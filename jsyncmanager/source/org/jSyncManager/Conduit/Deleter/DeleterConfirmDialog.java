@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterConfirmDialog.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: DeleterConfirmDialog.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -33,8 +33,8 @@ import javax.swing.*;
 
 /** A simple dialog used by the Deleter jConduit to confirm the deletion of a given database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 final class DeleterConfirmDialog extends JDialog implements ActionListener, WindowListener {
@@ -44,7 +44,7 @@ final class DeleterConfirmDialog extends JDialog implements ActionListener, Wind
 
    private JList ivjSelectedList = null;
    private JButton ivjYesButton = null;
-   private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
+   private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Conduit.Resources.Text.DeleterConduitResources");
    private boolean endState=false;
 
 // ==========================================================================
@@ -65,24 +65,14 @@ public DeleterConfirmDialog(Dialog parent) {
 public void actionPerformed(ActionEvent actionevent) {
    if(actionevent.getSource() == getYesButton())  {
       setEndState(true);
-      return;
    } // end-if
 
    if(actionevent.getSource() == getNoButton()) {
       setEndState(false);
-      return;
    } // end-if
 
-   if(actionevent.getSource() == getYesButton()) {
-      dispose();
-      return;
-   } // end-if
-
-   if(actionevent.getSource() == getNoButton()) {
-      dispose();
-      return;
-   } // end-if
-}
+   dispose();
+} // end-method
 
 // --------------------------------------------------------------------------
 

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Deleter.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: Deleter.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -40,8 +40,8 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public final class Deleter extends AbstractConduit implements ItemListener {
@@ -106,12 +106,12 @@ public final class Deleter extends AbstractConduit implements ItemListener {
       deleterselectionframe.setDeleter(this);
 
       for(int i = 0; i < conduithandler.getDatabaseInfoList().size(); i++) {
-         if(!((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).checkDatabaseFlag('\002')) {
+         if(!((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).checkDatabaseFlag(DLPDatabase.READ_ONLY)) {
             deleterselectionframe.addEntry(((DLPDatabaseInfo)conduithandler.getDatabaseInfoList().elementAt(i)).getName());
          }
       }
 
-      deleterselectionframe.setVisible(true);
+      deleterselectionframe.setVisible(true);      
       conduithandler.stopTickles();
 
       if(deleterselectionframe.getState()) {
