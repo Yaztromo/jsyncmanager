@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DbList.java,v 1.1 2003/11/18 18:56:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package palm.conduit;import org.jSyncManager.API.Protocol.Util.*;import org.jSyncManager.API.Tools.UnsignedByte;
@@ -30,8 +30,8 @@ package palm.conduit;import org.jSyncManager.API.Protocol.Util.*;import org.j
 /** 
   *
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 18:56:20 $.
+  * @version $Revision: 1.1 $
   */
 
 public class DbList {   private int cardNum;   private short dbFlags;   private int dbType;   private String name = "";   private int creator;   private short version;   private int modNumber;   private short index;   private int createDate;   private int modDate;   private int backupDate;   private int miscFlags;   private int recCount;   private int reserved;
@@ -40,7 +40,7 @@ public class DbList {   private int cardNum;   private short dbFlags;   priva
    /**    * The default DbInfo constructor (here for compatibility).    */   public DbList() {   } // end-constructor
 
 // --------------------------------------------------------------------------
-   /**    * Converts the jSyncManager DLPDatabaseInfo object into a CDKJ DbInfo object.    * @param info the DLPDatabaseInfo object to convert to CDKJ DbList format.    */   public DbList(DLPDatabaseInfo info) {      cardNum = 0;      dbFlags=(short)info.getDatabaseFlags();      dbType=info.getType();      name=info.getName();      creator=info.getCreator();      version=(short)info.getVersion();      modNumber=info.getModificationNumber();      index=(short)info.getDatabaseIndex();      try {         createDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getCreationTime().convertToBytes()[0], info.getCreationTime().convertToBytes()[1]);         modDate=        UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getModificationTime().convertToBytes()[0], info.getModificationTime().convertToBytes()[1]);         backupDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getBackupTime().convertToBytes()[0], info.getBackupTime().convertToBytes()[1]);      } catch (InvalidDLPDateException e) {         createDate=0;         modDate=0;         backupDate=0;      }      miscFlags=info.getMiscFlags();      recCount=0;   } // end-constructor
+   /**    * Converts the jSyncManager DLPDatabaseInfo object into a CDKJ DbInfo object.    * @param info the DLPDatabaseInfo object to convert to CDKJ DbList format.    */   public DbList(DLPDatabaseInfo info) {      cardNum = 0;      dbFlags=(short)info.getDatabaseFlags();      dbType=info.getType();      name=info.getName();      creator=info.getCreator();      version=(short)info.getVersion();      modNumber=info.getModificationNumber();      index=(short)info.getDatabaseIndex();      createDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getCreationTime().convertToBytes()[0], info.getCreationTime().convertToBytes()[1]);      modDate=        UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getModificationTime().convertToBytes()[0], info.getModificationTime().convertToBytes()[1]);      backupDate=     UnsignedByte.unsignedBytes2Int((byte)0, (byte)0, info.getBackupTime().convertToBytes()[0], info.getBackupTime().convertToBytes()[1]);      miscFlags=info.getMiscFlags();      recCount=0;   } // end-constructor
 
 // ==========================================================================
 
@@ -51,4 +51,4 @@ public class DbList {   private int cardNum;   private short dbFlags;   priva
 
 // ==========================================================================
 
-} // end-class
+} // end-class

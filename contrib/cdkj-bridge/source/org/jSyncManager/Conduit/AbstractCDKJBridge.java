@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AbstractCDKJBridge.java,v 1.1 2003/11/18 18:56:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -42,8 +42,8 @@ import java.awt.event.*;
   * specification, and those conduits written to Palm's CDK-Java 
   * specification.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 18:56:20 $.
+  * @version $Revision: 1.1 $
   */
 
 public abstract class AbstractCDKJBridge extends AbstractConduit implements ActionListener {
@@ -241,7 +241,7 @@ public final void startSync(ConduitHandler conduitHandler, DLPUserInfo user) thr
 protected JPanel constructConfigPanel() {
    JPanel ret = new JPanel();
    JButton btn=new JButton(getConduitResourceBundle().getString("conduit.bridge.buttontitle"));
-   btn.setActionListener(this);
+   btn.addActionListener(this);
    ret.add(btn, BorderLayout.CENTER);
    return ret;
 } // end-method
@@ -250,6 +250,7 @@ protected JPanel constructConfigPanel() {
 
 /** Retreives the name of this jConduits resource bundle.
   * @return the name of this jConduits resource bundle.
+  */
 protected String getResourceBundleName() {
    return "org.jSyncManager.Conduit.Resources.Text.AbstractCDKJBridgeResources.properties";
 } // end-method
