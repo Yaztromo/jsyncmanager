@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.8 2003/06/18 01:54:19 dingodave Exp $
+// $Id: ConnectionsPanel.java,v 1.9 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;

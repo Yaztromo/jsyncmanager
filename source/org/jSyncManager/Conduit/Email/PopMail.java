@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PopMail.java,v 1.9 2003/06/18 01:54:19 dingodave Exp $
+// $Id: PopMail.java,v 1.10 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -91,7 +91,7 @@ public class PopMail extends Email_Base {
       Message[] messages = null;
       store.connect(getHost(), getPort(), getUserid(), getPwd());
 
-      System.err.println("Fetching from " + getHost());
+      getConduitHandler().postToLog("Fetching from " + getHost());
       // Open the default folder
       Folder folder = store.getDefaultFolder();
       if (folder == null) throw new NullPointerException("No default mail folder");
@@ -103,7 +103,7 @@ public class PopMail extends Email_Base {
       folder.open(Folder.READ_WRITE);
       int totalMessages = folder.getMessageCount();
       if (totalMessages == 0) {
-         System.err.println("No messages found in inbox");
+         getConduitHandler().postToLog("No messages found in inbox");
          folder.close(false);
          store.close();
          return getEmails();
@@ -136,7 +136,7 @@ public class PopMail extends Email_Base {
       Object genContent = message.getContent();
 
       mailrec.setSubject(message.getSubject());
-      System.err.println("Recv: " + message.getSubject());
+      getConduitHandler().postToLog("Recv: " + message.getSubject());
       mailrec.setFrom(((Address)message.getFrom()[0]).toString());
         
       Address sentTo[] = message.getRecipients(Message.RecipientType.TO);
@@ -176,20 +176,19 @@ public class PopMail extends Email_Base {
        
       if (genContent instanceof Multipart) {
          Multipart contents = (Multipart) genContent;
-         System.err.println("Multipart Email: " + contents.getCount() + " Parts");
+         getConduitHandler().postToLog("Multipart Email: " + contents.getCount() + " Parts");
             
          // Find body text (actual written message)
          for (int i = 0; i < contents.getCount(); i++) {
-            System.err.println("Content Type: " + contents.getBodyPart(i).getContentType());
             if (contents.getBodyPart(i).getContentType().indexOf("text/plain") >= 0) {
                Enumeration enum = message.getAllHeaders();
                while (enum.hasMoreElements()) {
                   System.err.println(((Header)enum.nextElement()).getName() + ": " + ((Header)enum.nextElement()).getValue());
                }
-               System.err.println("Body: " + contents.getBodyPart(i).getDataHandler().getContent());
                mailrec.setMessageBody((String)contents.getBodyPart(i).getDataHandler().getContent());
             } else {
                mailrec.setMessageBody("An undisplayable attachment was not included in the sync. User should check the email on the host machine for further information");
+               getConduitHandler().postToLog("An undisplayable attachment was not included in the sync. User should check the email on the host machine for further information");
             }
          }
       }

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email_Base.java,v 1.9 2003/05/07 05:39:10 yaztromo Exp $
+// $Id: Email_Base.java,v 1.10 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -32,6 +32,7 @@ import javax.mail.internet.*;
 
 import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
 import org.jSyncManager.API.Threads.Synchronizer;
+import org.jSyncManager.API.Conduit.ConduitHandler;
 
 // ==========================================================================
 
@@ -40,8 +41,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
   * @see org.jSyncManager.Conduit.Email.SmtpMail
   * @see org.jSyncManager.Conduit.Email.PopMail
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/07 05:39:10 $
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $
+  * @version $Revision: 1.10 $
   */
 public class Email_Base extends MailRecord implements java.io.Serializable {
    private transient java.lang.String name = null;
@@ -50,8 +51,10 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
    private transient java.lang.String userid = null;
    private transient java.lang.String pwd = null;
    private transient java.lang.String from = null;
-    
-   private Properties props = null;
+
+   private transient ConduitHandler conduitHandler = null;
+   
+   private transient Properties props = null;
     
 // ==========================================================================
     
@@ -71,7 +74,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-   public Email_Base(String newname, String address, int port, String user, String passwd, String from) {
+   public Email_Base(ConduitHandler handler, String newname, String address, int port, String user, String passwd, String from) {
       super();
       this.setName(newname);
       this.setHost(address);
@@ -79,6 +82,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
       this.setUserid(user);
       this.setPwd(passwd);
       this.setFrom(from);
+      this.setConduitHandler(handler);
       getProps().setProperty("mail.smtp.host", getHost());
       getProps().setProperty("mail.smtp.port", Integer.toString(getPort()));
       getProps().setProperty("mail.smtp.user", getUserid());
@@ -98,7 +102,13 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param from "Sent from:" email tag.
      */
    public Email_Base(String name, String address, String port, String user, String passwd, String from) {
-      this(name, address, Integer.parseInt(port), user, passwd, from);
+      super();
+      this.setName(name);
+      this.setHost(address);
+      this.setPort(port);
+      this.setUserid(user);
+      this.setPwd(passwd);
+      this.setFrom(from);
    } // end-constructor
     
 // --------------------------------------------------------------------------
@@ -112,8 +122,9 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-   public Email_Base(MailRecord record, String newname, String address, int port, String user, String passwd, String from) {
+   public Email_Base(ConduitHandler handler, MailRecord record, String newname, String address, int port, String user, String passwd, String from) {
       super(record);
+      this.setConduitHandler(handler);
       this.setName(newname);
       this.setHost(address);
       this.setPort(Integer.toString(port));
@@ -128,7 +139,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param base Email_Base to copy this class from.
      */
    public Email_Base(Email_Base base) {
-      this(base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
+      this(base.getConduitHandler(), base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
    } // end-constructor
     
 // --------------------------------------------------------------------------
@@ -138,7 +149,7 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param base Email_Base to copy this class from.
      */
    public Email_Base(MailRecord record, Email_Base base) {
-      this(record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
+      this(base.getConduitHandler(), record, base.getName(), base.getHost(), base.getPort(), base.getUserid(), base.getPwd(), base.getFrom());
    } // end-constructor
     
 // --------------------------------------------------------------------------
@@ -152,8 +163,8 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      * @param passwd Password of User on email server.
      * @param from "Sent from:" email tag.
      */
-   public Email_Base(MailRecord record, String name, String address, String port, String user, String passwd, String from) {
-      this(record, name, address, Integer.parseInt(port), user, passwd, from);
+   public Email_Base(ConduitHandler conduithandler, MailRecord record, String name, String address, String port, String user, String passwd, String from) {
+      this(conduithandler, record, name, address, Integer.parseInt(port), user, passwd, from);
    } // end-constructor
     
 // ==========================================================================
@@ -310,7 +321,25 @@ public class Email_Base extends MailRecord implements java.io.Serializable {
      */
    public void setFrom(java.lang.String from) {
       this.from = from;
-   } // end-method
+   }
+   
+   /** Getter for property conduitHandler.
+    * @return Value of property conduitHandler.
+    *
+    */
+   public org.jSyncManager.API.Conduit.ConduitHandler getConduitHandler() {
+      return conduitHandler;
+   }
+   
+   /** Setter for property conduitHandler.
+    * @param conduitHandler New value of property conduitHandler.
+    *
+    */
+   public void setConduitHandler(org.jSyncManager.API.Conduit.ConduitHandler conduitHandler) {
+      this.conduitHandler = conduitHandler;
+   }
+   
+ // end-method
     
 // ==========================================================================
     

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.8 2003/06/18 01:54:19 dingodave Exp $
+// $Id: Email.java,v 1.9 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -45,8 +45,8 @@ import javax.mail.internet.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br> Last modified by: $Author: dingodave $.
- * @version $Revision: 1.8 $
+ * <br> Last modified by: $Author: yaztromo $.
+ * @version $Revision: 1.9 $
  */
 
 public class Email extends AbstractConduit {
@@ -187,10 +187,10 @@ public class Email extends AbstractConduit {
             
          readMap();
 
-         for (int i = 0; i < getEmail_connections().size(); i++) {
-            if (getEmail_connections().elementAt(i) instanceof SmtpMail) {
+         for (int i = 0; i < getEmail_connections(conduitHdlr).size(); i++) {
+            if (getEmail_connections(conduitHdlr).elementAt(i) instanceof SmtpMail) {
                try {
-                  smtpbase = (SmtpMail)getEmail_connections().elementAt(i);
+                  smtpbase = (SmtpMail)getEmail_connections(conduitHdlr).elementAt(i);
                } catch (NoSuchProviderException exc) {
                   conduitHdlr.postToLog("Unable to reconcile POP3 Provider. Please make sure you have mail.jar installed correctly\n" + exc.getMessage() + "\n");
                } catch (MessagingException exc) {
@@ -225,13 +225,13 @@ public class Email extends AbstractConduit {
             }
          }
             
-         for (int i = 0; i < getEmail_connections().size(); i++) {
-            if (getEmail_connections().elementAt(i) instanceof PopMail) {
+         for (int i = 0; i < getEmail_connections(conduitHdlr).size(); i++) {
+            if (getEmail_connections(conduitHdlr).elementAt(i) instanceof PopMail) {
                try {
-                  popbase = (PopMail)getEmail_connections().elementAt(i);
+                  popbase = (PopMail)getEmail_connections(conduitHdlr).elementAt(i);
                   conduitHdlr.startTickles();
                   Vector tmpvec = new Vector(1,1);
-                  tmpvec.addAll(((PopMail)getEmail_connections().elementAt(i)).fetch());
+                  tmpvec.addAll(((PopMail)getEmail_connections(conduitHdlr).elementAt(i)).fetch());
                   for (int k = 0; k < tmpvec.size(); k++) {
                      PopMail tmpmail = new PopMail((MailRecord)tmpvec.elementAt(k), popbase);
                      //tmpmail.setAttributes(DLPRecord.DIRTY);
@@ -337,13 +337,13 @@ public class Email extends AbstractConduit {
     
 // --------------------------------------------------------------------------
     
-   protected Vector getEmail_connections() throws javax.mail.MessagingException, javax.mail.NoSuchProviderException, IOException {
+   protected Vector getEmail_connections(ConduitHandler handler) throws javax.mail.MessagingException, javax.mail.NoSuchProviderException, IOException {
       String name = Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + PROP_FILENAME;
       if (getEmailConns().size() <= 0) {
          try {
             getConfig().load(new java.io.FileInputStream(name));
          } catch (FileNotFoundException exc) {
-            System.err.println("No Connection Properties file found:\n\t" + name + "\n");
+            handler.postToLog("No Connection Properties file found:\n\t" + name + "\n");
             return new Vector(1,1);
          }
 
@@ -357,7 +357,8 @@ public class Email extends AbstractConduit {
             String type = getConfig().getProperty("conntype." + i);
             if (type.equals("pop3")) {
                PopMail pop = new PopMail(
-                  new Email_Base(getConfig().getProperty("name." + i), 
+                  new Email_Base(handler, 
+                                 getConfig().getProperty("name." + i), 
                                  getConfig().getProperty("host." + i), 
                                  getConfig().getProperty("port." + i), 
                                  getConfig().getProperty("userid." + i), 
@@ -366,7 +367,8 @@ public class Email extends AbstractConduit {
                addEmail_connection(pop);
             } else if (type.equals("smtp")) {
                SmtpMail smtp = new SmtpMail(
-                  new Email_Base(getConfig().getProperty("name." + i), 
+                  new Email_Base(handler,
+                                 getConfig().getProperty("name." + i), 
                                  getConfig().getProperty("host." + i), 
                                  getConfig().getProperty("port." + i), 
                                  getConfig().getProperty("userid." + i), 

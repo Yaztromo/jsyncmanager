@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpMail.java,v 1.5 2003/06/18 01:54:19 dingodave Exp $
+// $Id: SmtpMail.java,v 1.6 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -82,14 +82,14 @@ public class SmtpMail extends Email_Base {
 // --------------------------------------------------------------------------
 
    public void sendMail() throws IOException, AddressException, MessagingException {
-      System.err.println("Sending: [" + getSubject() + "]");
+      getConduitHandler().postToLog("Sending: [" + getSubject() + "]");
       MimeMessage msg = prepareHeader(getHost(), getFrom(), getTo(), getSubject());
       msg.setContent(getMessageBody(), "text/plain");
       try {
          transport.sendMessage(msg, msg.getAllRecipients());
       } catch (SendFailedException exc) {
          String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
-         System.err.println(tmpstr);
+         getConduitHandler().postToLog(tmpstr);
       }
    } // end-method
     
@@ -122,7 +122,7 @@ public class SmtpMail extends Email_Base {
          transport.send(msg);
       } catch (SendFailedException exc) {
          String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
-         System.err.println(tmpstr);
+         getConduitHandler().postToLog(tmpstr);
       }
    } // end-method
     
