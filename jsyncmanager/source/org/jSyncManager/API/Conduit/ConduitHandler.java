@@ -20,13 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.2 2003/12/21 00:59:11 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.3 2003/12/21 03:40:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
 
 import org.jSyncManager.API.Protocol.*;
 import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Protocol.Util.VFS.*;
 import java.awt.Frame;
 import java.util.Hashtable;
 import java.util.Vector;
@@ -39,8 +40,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 00:59:11 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 03:40:09 $.
+ * @version $Revision: 3.3 $
  */
 
 public final class ConduitHandler {
@@ -1329,6 +1330,93 @@ public int readFeature(String creator, char featureNum) throws ConduitHandlerExc
    return readFeature(creatorID, featureNum);
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Opens a VFS file.
+  * @param volRef the volume reference to open the file from.
+  * @param openMode the open mode flags for the file.
+  * @param pathString the path and filename of the file to open.
+  * @return the file reference to the opened file.
+  */
+public FileReference openVFSFile(char volRef, char openMode, String pathString) throws ConduitHandlerException, NotConnectedException {
+	try {
+		return jHotSync.openVFSFile(volRef, openMode, pathString);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the specified information for a database.
+  * @param dbID the database ID handle of the database to modify.
+  * @param clearFlags a set of flags to denote which fields should be cleared.
+  * @param setFlags a set of flags to denote which flags should be set.
+  * @param dbVersion the new database version.
+  * @param creationDate the new creation date for the database.
+  * @param modifiedDate the new modification date for the database.
+  * @param backupDate the new backup date for the database.
+  * @param dbTypeID the databases new type ID.
+  * @param dbCreator the new creator for the database.
+  * @param dbName the new name for the database.
+  */
+public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVersion, DLP_Date creationDate, DLP_Date modifiedDate, DLP_Date backupDate, int dbTypeID, int dbCreator, String dbName) throws ConduitHandlerException, NotConnectedException {
+	try {
+		jHotSync.setDatabaseInfo(dbID, clearFlags, setFlags, dbVersion, creationDate, modifiedDate, backupDate, dbTypeID, dbCreator, dbName);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Finds the specified database by name.
+  * @param flags the search flags to use.
+  * @param cardNumber the card number to search on.
+  * @param dbName the name of the database to find.
+  * @return the handhelds search results object.
+  */
+public DLPFindDBResponse findDatabaseByName(byte flags, byte cardNumber, String dbName) throws ConduitHandlerException, NotConnectedException {
+	try {
+		return jHotSync.findDatabaseByName(flags, cardNumber, dbName);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Finds information on a database using its open database handle.
+  * @param flags the search flags to use.
+  * @param dbID the open database handle to query.
+  * @return the handhelds search results object.
+  */
+public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws ConduitHandlerException, NotConnectedException {
+	try {
+		return jHotSync.findDatabaseByOpenHandle(flags, dbID);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Finds a database based on its creator information.
+  * @param flags the search flags to use.
+  * @param searchFlags the search flags to use.
+  * @param type the type information for the database to find.
+  * @param creator the creator ID of the database to find.
+  * @return the handhelds search results object.
+  */
+public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int type, int creator) throws ConduitHandlerException, NotConnectedException {
+	try {
+		return jHotSync.findDatabaseByCreator(flags, searchFlags, type, creator);
+	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
 // ==========================================================================
 
 } // end-class
+

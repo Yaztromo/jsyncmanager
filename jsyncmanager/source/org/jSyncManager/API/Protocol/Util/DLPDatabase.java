@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.2 2003/11/11 12:19:55 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.3 2003/11/13 22:46:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/11 12:19:55 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/13 22:46:32 $.
+  * @version $Revision: 3.3 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -98,6 +98,10 @@ public class DLPDatabase implements Serializable {
 
    /** A flag to denote that secret records should be shown.                  */
    public static final byte SHOW_SECRET = 16;
+
+   /** A flag used when calling JHotSync.setDatabaseInfo() to denote that no version change should be made.
+     */
+   public static final char NO_VERSION_CHANGE = 0xFFFF;
 
    private static final long serialVersionUID = 7721245540424622393L;
 

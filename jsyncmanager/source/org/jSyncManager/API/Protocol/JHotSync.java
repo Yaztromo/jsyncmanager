@@ -20,12 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.3 2003/12/21 15:42:58 yaztromo Exp $
+// $Id: JHotSync.java,v 3.4 2003/12/21 18:36:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
 
 import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Protocol.Util.VFS.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.util.Calendar;
@@ -35,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 15:42:58 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 18:36:01 $.
+  * @version $Revision: 3.4 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1666,13 +1667,13 @@ public int readFeature(int creator, char featureNum) throws DLPFunctionCallExcep
 
 // --------------------------------------------------------------------------
 
-/** 
-  * @param 
-  * @param 
-  * @param 
-  * @return 
+/** Opens a VFS file.
+  * @param volRef the volume reference to open the file from.
+  * @param openMode the open mode flags for the file.
+  * @param pathString the path and filename of the file to open.
+  * @return the file reference to the opened file.
   */
-public int openVFSFile(char volRef, char openMode, String pathString) throws DLPFunctionCallException, NotConnectedException {
+public FileReference openVFSFile(char volRef, char openMode, String pathString) throws DLPFunctionCallException, NotConnectedException {
    byte[][] argument = new byte[1][4+pathString.length()+1];
    int i=0;
    argument[0][i++]=(byte)((volRef & 0xFF00) >> 8);
@@ -1693,9 +1694,185 @@ public int openVFSFile(char volRef, char openMode, String pathString) throws DLP
 
       i = 0;
       byte ret[] = respPkt.readArgument(1);
-      return UnsignedByte.unsignedBytes2Int(ret[i++], ret[i++], ret[i++], ret[i++]);
+      return new FileReference(UnsignedByte.unsignedBytes2Int(ret[i++], ret[i++], ret[i++], ret[i++]));
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.openVFSFile()", dlperror.getErrorCode());
+   } /* endcatch */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the specified information for a database.
+  * @param dbID the database ID handle of the database to modify.
+  * @param clearFlags a set of flags to denote which fields should be cleared.
+  * @param setFlags a set of flags to denote which flags should be set.
+  * @param dbVersion the new database version.
+  * @param creationDate the new creation date for the database.
+  * @param modifiedDate the new modification date for the database.
+  * @param backupDate the new backup date for the database.
+  * @param dbTypeID the databases new type ID.
+  * @param dbCreator the new creator for the database.
+  * @param dbName the new name for the database.
+  */
+public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVersion, DLP_Date creationDate, DLP_Date modifiedDate, DLP_Date backupDate, int dbTypeID, int dbCreator, String dbName) throws DLPFunctionCallException, NotConnectedException {
+   int argSize = 40;
+   if (dbName!=null) {
+      argSize+=dbName.length();
+      if (!dbName.endsWith("\0")) argSize++;
+   } /* endif */
+   byte[][] argument=new byte[1][argSize];
+
+   int i=0;
+   argument[0][i++]=dbID;
+   argument[0][i++]=0;
+   argument[0][i++]=(byte)((clearFlags & 0xFF00)>>8);
+   argument[0][i++]=(byte)(clearFlags & 0x00FF);
+   argument[0][i++]=(byte)((setFlags & 0xFF00)>>8);
+   argument[0][i++]=(byte)(setFlags & 0x00FF);
+   argument[0][i++]=(byte)((dbVersion & 0xFF00)>>8);
+   argument[0][i++]=(byte)(dbVersion & 0x00FF);
+
+   byte[] dateTemp;
+
+   if (creationDate!=null) {
+      dateTemp=creationDate.convertToBytes();
+      System.arraycopy(dateTemp, 0, argument[0], i, dateTemp.length);
+      i+=8;
+   } else {
+      for (int j=0;j<8;j++) argument[0][i++]=0;
+   } /* endif */
+
+   if (modifiedDate!=null) {
+      dateTemp=modifiedDate.convertToBytes();
+      System.arraycopy(dateTemp, 0, argument[0], i, dateTemp.length);
+      i+=8;
+   } else {
+      for (int j=0;j<8;j++) argument[0][i++]=0;
+   } /* endif */
+
+   if (backupDate!=null) {
+      dateTemp=backupDate.convertToBytes();
+      System.arraycopy(dateTemp, 0, argument[0], i, dateTemp.length);
+      i+=8;
+   } else {
+      for (int j=0;j<8;j++) argument[0][i++]=0;
+   } /* endif */
+
+
+   argument[0][i++]=(byte)((dbTypeID & 0xFF000000)>>24);
+   argument[0][i++]=(byte)((dbTypeID & 0x00FF0000)>>16);
+   argument[0][i++]=(byte)((dbTypeID & 0x0000FF00)>>8);
+   argument[0][i++]=(byte)(dbTypeID & 0x000000FF);
+
+   argument[0][i++]=(byte)((dbCreator & 0xFF000000)>>24);
+   argument[0][i++]=(byte)((dbCreator & 0x00FF0000)>>16);
+   argument[0][i++]=(byte)((dbCreator & 0x0000FF00)>>8);
+   argument[0][i++]=(byte)(dbCreator & 0x000000FF);
+
+   dateTemp = dbName.getBytes();
+   System.arraycopy(dateTemp, 0, argument[0], i, dateTemp.length);
+
+   if (dateTemp[dateTemp.length-1]!='\0') argument[0][i++]=(byte)0;
+   
+   try {
+      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.SET_DB_INFO, argument);
+      reqPkt.hostSocket = SLP.DLP_SOCKET;
+      reqPkt.serverSocket = SLP.DLP_SOCKET;
+
+      cmpDlpHandler.getDLPPacket(reqPkt);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setDatabaseInfo()", dlperror.getErrorCode());
+   } /* endcatch */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Finds the specified database by name.
+  * @param flags the search flags to use.
+  * @param cardNumber the card number to search on.
+  * @param dbName the name of the database to find.
+  * @return the handhelds search results object.
+  */
+public DLPFindDBResponse findDatabaseByName(byte flags, byte cardNumber, String dbName) throws DLPFunctionCallException, NotConnectedException {
+   int i=0;
+   byte[][] argument = new byte[1][2+dbName.length()+(dbName.endsWith("\0")?0:1)];
+   argument[0][i++] = flags;
+   argument[0][i++] = cardNumber;
+   byte[] temp=dbName.getBytes();
+   System.arraycopy(temp, 0, argument[0], i, temp.length);
+   i+=temp.length;
+   if (temp[temp.length-1]!=(byte)0) argument[0][i++] = 0;
+
+   try {
+      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.FIND_DB, argument);
+      reqPkt.hostSocket = SLP.DLP_SOCKET;
+      reqPkt.serverSocket = SLP.DLP_SOCKET;
+
+      DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(reqPkt);
+      return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setDatabaseInfo()", dlperror.getErrorCode());
+   } /* endcatch */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Finds information on a database using its open database handle.
+  * @param flags the search flags to use.
+  * @param dbID the open database handle to query.
+  * @return the handhelds search results object.
+  */
+public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws DLPFunctionCallException, NotConnectedException {
+   int i=0;
+   byte[][] argument = new byte[1][2];
+   argument[0][i++] = flags;
+   argument[0][i++] = dbID;
+
+   try {
+      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.FIND_DB, argument, 2);
+      reqPkt.hostSocket = SLP.DLP_SOCKET;
+      reqPkt.serverSocket = SLP.DLP_SOCKET;
+
+      DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(reqPkt);
+      return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setDatabaseInfo()", dlperror.getErrorCode());
+   } /* endcatch */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Finds a database based on its creator information.
+  * @param flags the search flags to use.
+  * @param searchFlags the search flags to use.
+  * @param type the type information for the database to find.
+  * @param creator the creator ID of the database to find.
+  * @return the handhelds search results object.
+  */
+public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int type, int creator) throws DLPFunctionCallException, NotConnectedException {
+   int i=0;
+   byte[][] argument = new byte[1][2];
+   argument[0][i++] = flags;
+   argument[0][i++] = searchFlags;
+   argument[0][i++] = (byte)((type & 0xFF000000) >> 24);
+   argument[0][i++] = (byte)((type & 0x00FF0000) >> 16);
+   argument[0][i++] = (byte)((type & 0x0000FF00) >> 8);
+   argument[0][i++] = (byte)(type & 0x000000FF);
+
+   argument[0][i++] = (byte)((creator & 0xFF000000) >> 24);
+   argument[0][i++] = (byte)((creator & 0x00FF0000) >> 16);
+   argument[0][i++] = (byte)((creator & 0x0000FF00) >> 8);
+   argument[0][i++] = (byte)(creator & 0x000000FF);
+
+   try {
+      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.FIND_DB, argument, 3);
+      reqPkt.hostSocket = SLP.DLP_SOCKET;
+      reqPkt.serverSocket = SLP.DLP_SOCKET;
+
+      DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(reqPkt);
+      return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setDatabaseInfo()", dlperror.getErrorCode());
    } /* endcatch */
 } // end-method
 

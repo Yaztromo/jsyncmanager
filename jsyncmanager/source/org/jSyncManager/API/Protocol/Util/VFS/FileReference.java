@@ -1,0 +1,74 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published 
+// by the Free Software Foundation; either version 2.1 of the License, or 
+// (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public 
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id$
+// --------------------------------------------------------------------------
+
+package org.jSyncManager.API.Protocol.Util.VFS;
+
+// ==========================================================================
+
+/** 
+  *
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
+
+public class FileReference {
+   /** The file reference handle itself.  */
+   private int fileref = 0;
+
+   /** A flag to denote that the file should be opened in Exclusive mode.     */
+   public static final char OPEN_EXCLUSIVE_MODE_FLAG = 0x0001;
+
+   /** A flag to denote that the file should be opened for Read access.       */
+   public static final char OPEN_READ_MODE_FLAG = 0x0002;
+
+   /** A flag to denote that the file should be opened for Write access.      */
+   public static final char OPEN_WRITE_MODE_FLAG = 0x0004 | OPEN_EXCLUSIVE_MODE_FLAG;
+
+   /** A flag to denote that the file should be opened for Read/Write access. */
+   public static final char OPEN_READ_WRITE_MODE_FLAG = OPEN_READ_MODE_FLAG | OPEN_WRITE_MODE_FLAG;
+
+// ==========================================================================
+
+/** Constructs a new file reference object.
+  * @param i the file reference number.
+  */
+public FileReference(int i) {
+   fileref=i;
+} // end-constructor
+
+// ==========================================================================
+
+/** Retreives the integer representing this file reference.
+  * @return the integer representing this file reference.
+  */
+public int getFileReferenceAsInt() {
+   return fileref;
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+
