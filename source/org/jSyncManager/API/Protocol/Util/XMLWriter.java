@@ -44,7 +44,6 @@ public class XMLWriter extends org.jSyncManager.API.Protocol.Util.DLPRecordWrite
     }
     
     public void close() throws java.io.IOException {
-        write(xmltrailer);
         super.close();
     }
     

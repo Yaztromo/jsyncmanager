@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.8 2002/12/21 03:27:19 dingodave Exp $
+// $Id: JConduit.java,v 1.9 2002/12/21 17:34:10 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
   * databases to nicely formatted text files in the users home directory.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: dingodave $.
-  * @version $Revision: 1.8 $
+  * @version $Revision: 1.9 $
   */
  
 public class JConduit extends AbstractConduit {
@@ -328,14 +328,11 @@ protected void writeRecord(DLPRecord record, DLPRecord rawRecord) {
    try {
       if (toXML_CB.isSelected()) {
          xmldos.setRecord(record);
-//        if (xmlheader) {
-//            xmldos.write(record.getXMLHeader());
-//        }
          xmldos.write(record.getXML());
+         if (xmltrailer) {
+             xmldos.write(record.getXMLTrailer());
+         }
          xmldos.flush();
-//         if (xmltrailer) {
-//             xmldos.write(record.getXMLTrailer());
-//         }
       } /* endif */
    } /* endtry */
    catch (Throwable e) {
