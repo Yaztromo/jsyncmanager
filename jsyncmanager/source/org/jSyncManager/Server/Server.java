@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.15 2004/11/14 19:35:02 yaztromo Exp $
+// $Id: Server.java,v 3.16 2004/11/16 00:02:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -48,8 +48,8 @@ import java.rmi.server.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 19:35:02 $.
-  * @version $Revision: 3.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/16 00:02:45 $.
+  * @version $Revision: 3.16 $
   */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, ServerRMIInterface {
@@ -64,6 +64,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
    private ServerSocket tcpConnListener;
    private int tcpMaxConnections = -1;    // -1 == unlimited connections
    private UserValidationInterface userValidator = null;
+   private boolean logToConsole = false;
    
    /** The default filename for the jConduit serialization file.  */
    public static final String JCONDUIT_FILE = "jsyncmanserver.jconduits";
@@ -195,6 +196,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
       String logFile=props.getProperty("jsyncman.server.logFile").trim();
       if(logFile!=null) {
          if(!logFile.toUpperCase().equals("CONSOLE")) {
+            logToConsole = false;
             try {
                fos=new FileOutputStream(userHome+File.separator+logFile);
             } catch (Exception e) {
@@ -597,8 +599,14 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
       
          Synchronizer sync = new Synchronizer(st, this);
       
-         LogPrintStream lps = new LogPrintStream(System.err, -1);
-         sync.setLogStream(lps);
+         LogPrintStream lps = null;
+
+         if(fos!=null) lps=new LogPrintStream(fos, -1);
+         else if(logToConsole) {
+            lps=new LogPrintStream(System.err, -1);
+         } // end-if
+
+         if (lps!=null) sync.setLogStream(lps);
          sync.setRunOnceMode(true);
       
          Thread t = new Thread(sync);
