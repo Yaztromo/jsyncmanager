@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DefaultConduit.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: DefaultConduit.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit;
@@ -29,6 +29,7 @@ import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.NotConnectedException;
 import org.jSyncManager.API.Threads.Synchronizer;
 import org.jSyncManager.API.Conduit.*;
+import org.jSyncManager.API.Tools.StringManipulator;
 
 import java.io.*;
 import java.util.*;
@@ -40,8 +41,8 @@ import javax.swing.*;
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
 public class DefaultConduit extends AbstractConduit {
@@ -126,9 +127,9 @@ public class DefaultConduit extends AbstractConduit {
       String s2;
 
       try {
-         s2 = user.getUserName().replace(' ', '_');
+         s2 = StringManipulator.generateValidFilename(user.getUserName()).replace(' ', '_');
       } catch(NullPointerException ex) {
-         s2 = "jSyncMan";
+         s2 = "Unknown_User";
       }
    
       conduithandler.startTickles();

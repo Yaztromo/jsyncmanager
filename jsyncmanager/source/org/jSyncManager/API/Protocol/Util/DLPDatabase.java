@@ -20,12 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.2 2003/11/11 12:19:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
-import org.jSyncManager.API.Tools.UnsignedByte;
+import org.jSyncManager.API.Tools.*;
 import java.io.*;
 import java.net.URL;
 import java.util.Vector;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/11 12:19:55 $.
+  * @version $Revision: 3.2 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -284,9 +284,10 @@ private void exportPDB(String s) {
 
    String s1 = System.getProperty("file.separator");
    String s2;
+   String outFileName = StringManipulator.generateValidFilename(getDatabaseInfo().getName());
 
-   if(s.endsWith(s1)) s2 = s + getDatabaseInfo().getName() + ".PDB";
-   else s2 = s + s1 + getDatabaseInfo().getName() + ".PDB";
+   if(s.endsWith(s1)) s2 = s + outFileName + ".PDB";
+   else s2 = s + s1 + outFileName + ".PDB";
 
    try {
       FileOutputStream fos = new FileOutputStream(s2);
