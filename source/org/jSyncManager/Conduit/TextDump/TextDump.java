@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.2 2003/01/08 23:14:18 yaztromo Exp $
+// $Id: TextDump.java,v 1.3 2003/01/13 06:04:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.2 $
+ * @version $Revision: 1.3 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -87,6 +87,10 @@ public class TextDump extends AbstractConduit {
     private transient ToDoListDBXML todolistxml = null;
     private transient MemoDBXML memoxml = null;
 
+    private transient AddressDBCSV addresscsv = null;
+//    private transient DateBookDBCSV datebookcsv = null;
+//    private transient ToDoListDBCSV todolistcsv = null;
+//    private transient MemoDBCSV memocsv = null;
     // ==========================================================================
     
     /**
@@ -106,6 +110,10 @@ public class TextDump extends AbstractConduit {
         catch (org.xml.sax.SAXException exc) {
             exc.printStackTrace(System.err);
         }
+        addresscsv = new AddressDBCSV();
+//        datebookcsv = new DateBookDBCSV();
+//        todolistcsv = new ToDoListDBCSV();
+//        memocsv = new MemoDBCSV();
     } // end-constructor
     
     // ==========================================================================
@@ -185,6 +193,9 @@ public class TextDump extends AbstractConduit {
                     case 0:
                         if (addressxml != null) {
                             addressxml.writeDocument(xmldos);
+                        }
+                        if (addresscsv != null) {
+                            addresscsv.writeDocument(csvfos);
                         }
                         break;
                     case 1:
@@ -313,7 +324,7 @@ public class TextDump extends AbstractConduit {
         dirField.setEditable(false);
         
         // Not implemented yet -- disable these two options.
-        toCSV_CB.setEnabled(false);
+        //toCSV_CB.setEnabled(false);
         
         // Setup the panel
         dumpTypePanel.add(toHRF_CB);
@@ -394,15 +405,30 @@ public class TextDump extends AbstractConduit {
                 
                 xmldos.flush();
             } /* endif */
+            
+            if (toCSV_CB.isSelected()) {
+                if (record.getClass().getName().endsWith("AddressRecord")) {
+                    if (addresscsv == null) {
+                        addresscsv = new AddressDBCSV();
+                    }
+                    addresscsv.insertRecord((AddressRecord)record);
+                }
+            } /* endif */
         } /* endtry */
         catch (Throwable e) {
             try {
-                xmldos.write(e.toString()+"\n");
+                if (toXML_CB.isSelected()) {
+                    xmldos.write(e.toString()+"\n");
+                    e.printStackTrace(new java.io.PrintWriter(xmldos));
+                }
+                if (toCSV_CB.isSelected()) {
+                    csvdos.write(e.toString()+"\n");
+                    e.printStackTrace(new java.io.PrintWriter(csvdos));
+                }
             }
             catch (IOException exc) {
                 // do nothing
             }
-            e.printStackTrace(new java.io.PrintWriter(xmldos));
         } /* endcatch */
         
         try {

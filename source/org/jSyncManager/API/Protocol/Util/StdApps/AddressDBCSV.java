@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBCSV.java,v 1.1 2003/01/07 06:06:15 dingodave Exp $
+// $Id: AddressDBCSV.java,v 1.2 2003/01/08 13:41:53 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -129,7 +129,7 @@ public class AddressDBCSV extends DLPRecordCSV {
 
         col = super.insertTypes(this.record);
         
-        for (int i = 0; i < 25; i++) {
+        for (int i = 0; i < typelist.length; i++) {
             setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
         }
         return col;
@@ -141,7 +141,7 @@ public class AddressDBCSV extends DLPRecordCSV {
         
         col = super.insertTitles(this.record);
 
-        for (int i = 0; i < 25; i++) {
+        for (int i = 0; i < titles.length; i++) {
             setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
         }
         
@@ -151,10 +151,11 @@ public class AddressDBCSV extends DLPRecordCSV {
     public void insertRecord(AddressRecord rec) {
         this.record = rec;
         int col = 0;
-        int row = getDocument().size() - getHeaderrows();
 
         insertTitles(record);
         insertTypes(record);
+        
+        int row = getDocument().size() + 1;
         
         // Insert DLPRecord
         col = super.insertRecord(this.record);
@@ -162,44 +163,86 @@ public class AddressDBCSV extends DLPRecordCSV {
         if (record.checkFlags(AddressRecord.SURNAME_FLAG)) {
             setElementAt(new JSCSVCell(record.getSurname()), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.GIVENNAME_FLAG)) {
             setElementAt(new JSCSVCell(record.getGivenName()), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         if (record.checkFlags(AddressRecord.TITLE_FLAG)) {
             setElementAt(new JSCSVCell(record.getTitle()), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.ADDRESS_FLAG)) {
             setElementAt(new JSCSVCell(record.getAddress()), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         if (record.checkFlags(AddressRecord.CITY_FLAG)) {
             setElementAt(new JSCSVCell(record.getCity()), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
             setElementAt(new JSCSVCell(record.getProvince()), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
             setElementAt(new JSCSVCell(record.getCountry()), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
             setElementAt(new JSCSVCell(record.getPostalCode()), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         if (record.checkFlags(AddressRecord.COMPANY_FLAG)) {
             setElementAt(new JSCSVCell(record.getCompany()), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.PHONE1_FLAG)) {
             setElementAt(new JSCSVCell(record.getPhones(0)), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         if (record.checkFlags(AddressRecord.PHONE2_FLAG)) {
             setElementAt(new JSCSVCell(record.getPhones(1)), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.PHONE3_FLAG)) {
             setElementAt(new JSCSVCell(record.getPhones(2)), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         if (record.checkFlags(AddressRecord.PHONE4_FLAG)) {
             setElementAt(new JSCSVCell(record.getPhones(3)), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.PHONE5_FLAG)) {
             setElementAt(new JSCSVCell(record.getPhones(4)), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         for (int i = 0; i < AddressRecord.MAX_PHONES; i++) {
             setElementAt(new JSCSVCell(record.getPhoneField(i)), row, col++);
@@ -207,17 +250,32 @@ public class AddressDBCSV extends DLPRecordCSV {
         if (record.checkFlags(AddressRecord.CUSTOM1_FLAG)) {
             setElementAt(new JSCSVCell(record.getCustomField(0)), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.CUSTOM2_FLAG)) {
             setElementAt(new JSCSVCell(record.getCustomField(1)), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         if (record.checkFlags(AddressRecord.CUSTOM3_FLAG)) {
             setElementAt(new JSCSVCell(record.getCustomField(2)), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.CUSTOM4_FLAG)) {
             setElementAt(new JSCSVCell(record.getCustomField(3)), row, col++);
         }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
+        }
         if (record.checkFlags(AddressRecord.NOTE_FLAG)) {
             setElementAt(new JSCSVCell(record.getNote()), row, col++);
+        }
+        else {
+            setElementAt(new JSCSVCell(""), row, col++);
         }
         setElementAt(new JSCSVCell(record.getDisplayForList()), row, col++);
     }
