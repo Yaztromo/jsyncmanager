@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.9 2004/09/23 02:25:40 yaztromo Exp $
+// $Id: Server.java,v 3.10 2004/10/04 18:14:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -45,8 +45,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/23 02:25:40 $.
-  * @version $Revision: 3.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/04 18:14:54 $.
+  * @version $Revision: 3.10 $
   */
 
 public class Server implements SynchronizerListener {
@@ -198,9 +198,9 @@ public class Server implements SynchronizerListener {
                System.err.println("*** Unable to open the log file");
                System.err.println("The log file may be locked or in use.  The server will \ncontinue with logging disabled.");
                fos=null;
-            }
-         }
-      }
+            } // end-catch
+         } // end-if
+      } // end-if
    
       // ..........................................................................
 
