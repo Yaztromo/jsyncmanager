@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SyncManager.java,v 1.3 2004/05/06 03:27:28 yaztromo Exp $
+// $Id: SyncManager.java,v 1.4 2004/07/14 04:31:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package palm.conduit;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.*;
 /** 
   *
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/05/06 03:27:28 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:13 $.
+  * @version $Revision: 1.4 $
   */
 
 public class SyncManager {
@@ -415,17 +415,16 @@ public class SyncManager {
     *  Only supported in HotSync version 2.2 or greater.
     *  <p>
     *  Note, that in the current implementation only the field 
-    * {@link SyncDatabaseInfo#baseInfo} in the return value is populated. All other fields
+    * SyncDatabaseInfo.baseInfo in the return value is populated. All other fields
     * (ones dealing with record count, size, etc.) are set to <code>0</code>!
     * 
     *  @param optFlags in original Palm method, one of mulitple flags like 
-    * 	{@link #DB_INFO_OPT_GET_ATTRIBUTES}. This implementation
-    * 	<b>always</b> behaves as if {@link #DB_INFO_OPT_GET_ATTRIBUTES}
+    * 	DB_INFO_OPT_GET_ATTRIBUTES. This implementation
+    * 	<b>always</b> behaves as if DB_INFO_OPT_GET_ATTRIBUTES
     * 	was specified.
-    *  @param srchFlags if <code>srchFlags & 
-    *  {@link #DB_SRCH_OPT_NEW_SEARCH} == {@link #DB_SRCH_OPT_NEW_SEARCH}</code>,
+    *  @param srchFlags if <code>srchFlags & DB_SRCH_OPT_NEW_SEARCH == DB_SRCH_OPT_NEW_SEARCH</code>,
     *  the search counter is reset to the beginning of the database info array available  
-    *  through {@link ConduitHandler#getDatabaseInfoList()}.
+    *  through ConduitHandler.getDatabaseInfoList().
     *  @param type the integer type id of the Palm OS databases to search for
     *  @param creator the creator id of the Palm OS database to search for
     *  @return a SyncDatabaseInfo, whose field <code>baseInfo</code> is the only
@@ -535,10 +534,9 @@ public class SyncManager {
 
 // --------------------------------------------------------------------------
 
-   /**
-    * This method was created in VisualAge.
-    * @return java.lang.String
-    * @param id int
+   /** Converts an ID to a String.
+    * @return the ID as a String.
+    * @param id the ID to convert to String.
     */
    private static String idToString(int id) {
       byte temp[] = new byte[4];
@@ -549,9 +547,8 @@ public class SyncManager {
 
 // --------------------------------------------------------------------------
 
-   /** Get the max record size that may be allocated
-    *  on the remote device (if sufficient free space exists).
-    *  (0xFFFFFFFF = any size up to available free space; 0 = unknown)
+   /** Get the max record size that may be allocated on the remote device, if sufficient free space exists.
+    *  The value 0xFFFFFFFF = any size up to available free space; 0 = unknown.
     *  Only supported in HotSync version 2.2 or greater.
     */
 
@@ -660,8 +657,7 @@ public class SyncManager {
     *  @param reqBytesv Number of preference bytes requested
     *  @param retBytes Number of preference bytes copied to caller's buffer
     *  @param backedUp Boolean value: If true, the target pref database is the backed-up database
-    *  @param nBytes Buffer size
-    *  @param pBytes Data buffer
+    *  @param bytes Data buffer.
     *  @return AppPreferenceInfo Object containing preference information
     */
    static public AppPreferenceInfo readAppPreference(int creator, short prefId, short reqBytesv, short retBytes, boolean backedUp, byte[] bytes) throws SyncException {
@@ -689,7 +685,7 @@ public class SyncManager {
     *  database. This call instructs the Palm OS device to locate and retrieve
     *  the information stores it in the passed DbGenInfo object.
     *  @param handle Database file handle from an OpenDB or CreateDB call.
-    *  @param databasename The name of the database on which to read.
+    *  @param databaseName The name of the database on which to read.
     *  @return  Byte array containing AppInfoBlock information.
     */
 
@@ -716,7 +712,7 @@ public class SyncManager {
     *  @param cardNo Number of card to search on Palm OS device.
     *  @param startIX Beginning offset of list to search (0-based)
     *  @param bRam If TRUE, search RAM, otherwise search ROM
-    *  @param return An array of DbList objects each describing an existing database
+    *  @return An array of DbList objects each describing an existing database
     */
 
    static public DbList[] readDBList(int cardNo, int startIX, boolean bRam) throws SyncException {
@@ -938,11 +934,11 @@ public class SyncManager {
    /** Reads the PositionXMap from the device. Reads the IDs for all the
     *   records in the currently open database and returns them
     *   in the order that they appear in the database.
-    *  @param FileHandle The filehandle of the open database
-    *  @param FirstPos Offset of first position to read
-    *  @param MaxEntries The total number of record Id's to read
+    *  @param fileHandle The filehandle of the open database.
+    *  @param firstPos Offset of first position to read.
+    *  @param maxEntries The total number of record Id's to read.
     *  @return Byte array containing a list of record IDs in the
-    *   index order which they are stored in the database
+    *   index order which they are stored in the database.
     */
 
    static public byte[] readPositionXMap(byte fileHandle, short firstPos, short maxEntries) throws SyncException {
@@ -1069,9 +1065,7 @@ public class SyncManager {
     *  like preferences, images, and so on.
     *  @param handle Database file handle from an OpenDB or CreateDB call.
     *  @param record Reference to incoming Record object
-    *  @param index Reference to index of the Record object
-    *  @param bBody Indicates whether to retrieve the record (TRUE) or not
-    (FALSE). Default is TRUE.
+    *  @param bBody Indicates whether to retrieve the record (TRUE) or not (FALSE). Default is TRUE.
     */
 
    static public void readResRecordByIndex(int handle, Record record, boolean bBody) throws IOException {
@@ -1333,8 +1327,7 @@ public class SyncManager {
     *  @param creator The creator id for the AppPreferenceInfo
     *  @param prefId The identifier of the AppPreferenceInfo
     *  @param backedUp Boolean value: If true, the target pref database is the backed-up database - Supplied by caller
-    *  @param nBytes Data size
-    *  @param pBytes Data buffer
+    *  @param bytes Data buffer
     *  @return AppPreferenceInfo object containing preference information
     */
 
@@ -1435,7 +1428,6 @@ public class SyncManager {
     *  images or preferences.
     *  @param handle Database file handle from an OpenDB or CreateDB call.
     *  @param record Reference to incoming Record object
-    *  @param index Reference to index of the Record object
     */
 
    static public void writeResourceRec(int handle, Record record) throws IOException {
@@ -1469,8 +1461,7 @@ public class SyncManager {
 // --------------------------------------------------------------------------
 
    /** Writes user information to the device.
-    *  @param userName The name of the user
-    *  @param password The user's password
+    *  @param userInfo the user information object.
     */
 
    static public int writeUserID(UserInfo userInfo) throws SyncException {

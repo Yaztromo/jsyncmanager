@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractCDKJBridge.java,v 1.1 2004/07/22 18:34:32 yaztromo Exp $
+// $Id: AbstractCDKJBridge.java,v 1.2 2004/07/23 03:03:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.CDKJBridge;
@@ -32,7 +32,7 @@ import java.util.ResourceBundle;
 import org.jSyncManager.API.Protocol.NotConnectedException;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Threads.Synchronizer;
-import org.jSyncManager.API.Conduit.AbstractConduit;
+import org.jSyncManager.API.Conduit.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -46,8 +46,8 @@ import java.awt.event.*;
   * specification, and those conduits written to Palm's CDK-Java 
   * specification.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/22 18:34:32 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/23 03:03:31 $.
+  * @version $Revision: 1.2 $
   */
 
 public abstract class AbstractCDKJBridge extends AbstractConduit implements ActionListener {
@@ -169,7 +169,7 @@ protected abstract String[] getFileNames();
 // --------------------------------------------------------------------------
 
 /** This method is called when this jConduit is given the opportunity to synchronize.
-  * @param conduitHndlr he handle to the active ConduitHandler to use for synchronization.
+  * @param conduitHandler he handle to the active ConduitHandler to use for synchronization.
   * @param user the user information object for the synchronizing handheld.
   * @exception NotConnectedException thrown if the connection to the Palm is lost.
   */
