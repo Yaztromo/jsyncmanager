@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoRecord.java,v 1.5 2002/12/17 07:11:21 yaztromo Exp $
+// $Id: MemoRecord.java,v 1.6 2002/12/18 14:25:42 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/12/17 07:11:21 $.
-  * @version $Revision: 1.5 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
+  * @version $Revision: 1.6 $
   */
 
 public class MemoRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -118,6 +118,15 @@ public String toString() {
 // --------------------------------------------------------------------------
 
 /** Get DTD String to embed in the XML file from fields in class
+ * @return DTD code String
+ */
+public StringBuffer getDTD() {
+	return getDTD(0, true);
+}
+
+// --------------------------------------------------------------------------
+
+/** Get DTD String to embed in the XML file from fields in class
  * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
  * getXML(), then no, if called from another class, yes
  * @return DTD code String
@@ -130,7 +139,7 @@ public StringBuffer getDTD(int indent, boolean needHeader) {
       xmlstr.append("<!DOCTYPE jSyncManagerMemoRecord [\n");
    }
    
-   xmlstr.append(getIndent(indent)).append("<!ELEMENT jSyncManagerMemoRecord (memotext)>\n");
+   xmlstr.append(getIndent(indent)).append("<!ELEMENT jSyncManagerMemoDB(memotext)>\n");
 
    xmlstr.append(super.getDTD(indent + 1, false));
 
@@ -149,31 +158,16 @@ public StringBuffer getDTD(int indent, boolean needHeader) {
  * @return XML code String
  */
 public StringBuffer getXML() {
-   StringBuffer xmlstr = new StringBuffer();
-   
-   xmlstr.append(getXML(true));
-   
-   return xmlstr;
+   return getXML(1);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Get XML String to create XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return XML code String
- */
-public StringBuffer getXML(boolean headerNeeded) {
-   StringBuffer xmlstr = new StringBuffer();
-   
-   if (headerNeeded) {
-      xmlstr.append(getDTD(0, true));
-      xmlstr.append("<jSyncManagerMemoDB>\n");
-   }
-   xmlstr.append(getXML(1));
-   
-   return xmlstr;
-} // end-method
+public StringBuffer getXMLHeader() {
+    StringBuffer xmlstr = getDTD();
+    xmlstr.append("<jSyncManagerMemoDB>\n");
+    return xmlstr;
+}
 
 // --------------------------------------------------------------------------
 

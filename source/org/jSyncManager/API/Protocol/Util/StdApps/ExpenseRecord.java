@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.6 2002/12/18 14:25:42 dingodave Exp $
+// $Id: ExpenseRecord.java,v 1.7 2002/12/20 06:00:54 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/18 14:25:42 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/20 06:00:54 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ExpenseRecord extends DLPRecord implements DLP_XMLDTD_Interface {
@@ -417,24 +417,9 @@ public StringBuffer getXML() {
 	return getXML(1);
 }
 
-/** Get XML String to create XML file from fields in class
- * @param needHeader Whether the DOCTYPE header needs to be generated. If a standalone call to
- * getXML(), then no, if called from another class, yes
- * @return XML code String
+/** Get XML String to create XML file header
+ * @return XML code StringBuffer
  */
-public StringBuffer getXML(boolean headerNeeded) {
-	StringBuffer xmlstr = new StringBuffer();
-	
-    if (headerNeeded)
-    {
-        xmlstr.append(getDTD(0, true));
-        xmlstr.append("<jSyncManagerExpenseDB>\n");
-    }
-	xmlstr.append(getXML(1));
-	
-	return xmlstr;
-}
-
 public StringBuffer getXMLHeader() {
     StringBuffer xmlstr = getDTD();
     xmlstr.append("<jSyncManagerExpenseDB>\n");
