@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.8 2003/02/13 07:29:33 yaztromo Exp $
+// $Id: TextDump.java,v 1.9 2003/03/08 18:53:56 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import javax.swing.border.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.8 $
+ * @author Last modified by: $Author: dingodave $.
+ * @version $Revision: 1.9 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -93,9 +93,8 @@ public class TextDump extends AbstractConduit {
     private transient DateBookDBCSV datebookcsv = null;
     private transient ToDoListDBCSV todolistcsv = null;
     private transient MemoDBCSV memocsv = null;
-//    private transient MailDBCSV mailcsv = null;
+    private transient MailDBCSV mailcsv = null;
     private transient ExpenseDBCSV expensecsv = null;
-//    private transient ToDoListDBCSV todolistcsv = null;
     // ==========================================================================
     
     /**
@@ -103,8 +102,7 @@ public class TextDump extends AbstractConduit {
      */
     public TextDump() {
         super();
-//        try {
-        if (toXML_CB.isSelected()) {
+/*        if (toXML_CB.isSelected()) {
             addressxml = new AddressDBXML();
             datebookxml = new DateBookDBXML();
             todolistxml = new ToDoListDBXML();
@@ -112,20 +110,14 @@ public class TextDump extends AbstractConduit {
             expensexml = new ExpenseDBXML();
             mailxml = new MailDBXML();
         }
-//        catch (javax.xml.parsers.ParserConfigurationException exc) {
-//            exc.printStackTrace(System.err);
-//        }
-//        catch (org.xml.sax.SAXException exc) {
-//            exc.printStackTrace(System.err);
-//        }
         if (toCSV_CB.isSelected()) {
-        addresscsv = new AddressDBCSV();
-        datebookcsv = new DateBookDBCSV();
-        todolistcsv = new ToDoListDBCSV();
-        memocsv = new MemoDBCSV();
-        expensecsv = new ExpenseDBCSV();
-//        mailcsv = new MailDBCSV();
-        }
+            addresscsv = new AddressDBCSV();
+            datebookcsv = new DateBookDBCSV();
+            todolistcsv = new ToDoListDBCSV();
+            memocsv = new MemoDBCSV();
+            expensecsv = new ExpenseDBCSV();
+            mailcsv = new MailDBCSV();
+        } */
     } // end-constructor
     
     // ==========================================================================
@@ -227,12 +219,12 @@ public class TextDump extends AbstractConduit {
                         }
                         break;
                     case 3:
-//                        if (mailxml != null) {
-//                            mailxml.writeDocument(xmldos);
-//                        }
-//                        if (mailcsv != null) {
-//                            mailcsv.writeDocument(csvdos);
-//                        }
+                        if (mailxml != null) {
+                            mailxml.writeDocument(xmldos);
+                        }
+                        if (mailcsv != null) {
+                            mailcsv.writeDocument(csvdos);
+                        }
                         break;
                     case 4:
                         if (memoxml != null) {
@@ -476,12 +468,12 @@ public class TextDump extends AbstractConduit {
                     }
                     memocsv.insertRecord((MemoRecord)record);
                 }
-//                if (record.getClass().getName().endsWith("MailRecord")) {
-//                    if (mailcsv == null) {
-//                        mailcsv = new MailDBCSV();
-//                    }
-//                    mailcsv.insertRecord((MailRecord)record);
-//                }
+                if (record.getClass().getName().endsWith("MailRecord")) {
+                    if (mailcsv == null) {
+                        mailcsv = new MailDBCSV();
+                    }
+                    mailcsv.insertRecord((MailRecord)record);
+                }
                 if (record.getClass().getName().endsWith("ToDoListRecord")) {
                     if (todolistcsv == null) {
                         todolistcsv = new ToDoListDBCSV();
