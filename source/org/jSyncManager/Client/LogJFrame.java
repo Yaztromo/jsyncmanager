@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.9 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.10 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -43,14 +43,15 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The Log Frame.
   * This class contains the frame for the sync log.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+  * @version $Revision: 1.10 $
   */
 
 public class LogJFrame extends JFrame {
    //private JEditorPane textArea;
-   private JTextArea textArea;
-   private RegistrationData preferences;
+   private JTextArea textArea = null;
+   private RegistrationData preferences = null;
+   private JScrollPane scrollPane = null;
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
 // ==========================================================================
@@ -60,7 +61,7 @@ public class LogJFrame extends JFrame {
       textArea = new JTextArea();
       textArea.setLineWrap(true);
       textArea.setEditable(false);
-      JScrollPane scrollPane = new JScrollPane(textArea);
+      scrollPane = new JScrollPane(textArea);
       scrollPane.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
       this.setBackground(Color.white);
       scrollPane.setBackground(Color.white);
@@ -178,6 +179,11 @@ public class LogJFrame extends JFrame {
 
    public void appendText(String s) {
       textArea.append(s+"\n");
+
+      // If necessary, scroll the vertical scroller to the bottom
+      if (scrollPane.getVerticalScrollBar().isVisible()) {
+         scrollPane.getVerticalScrollBar().setValue(Integer.MAX_VALUE);
+      } /* endif */
    } // end-method
 
 // --------------------------------------------------------------------------
