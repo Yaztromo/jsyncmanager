@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractSettingsPanel.java,v 1.7 2003/06/05 07:20:14 dingodave Exp $
+// $Id: AbstractSettingsPanel.java,v 1.8 2003/06/13 06:48:06 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,8 +35,8 @@ import java.awt.event.*;
 /** The Abstract Settings Panel.
   * This class is the abstract parent of all settings panels.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/05 07:20:14 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/13 06:48:06 $.
+  * @version $Revision: 1.8 $
   */
 
 public abstract class AbstractSettingsPanel extends JPanel implements ActionListener {
@@ -60,19 +60,9 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
 
     this.pluginSettingsHashMap = new HashMap();
 
-    this.setLayout(new GridBagLayout());
-    GridBagConstraints constraints = new java.awt.GridBagConstraints();
-    constraints.gridx = 0;
-    constraints.gridy = 0;
-    constraints.fill = java.awt.GridBagConstraints.BOTH;
-    this.add(buildPluginSelectionPanel(), constraints);
-    constraints.gridx = 0;
-    constraints.gridy = 1;
-    constraints.fill = java.awt.GridBagConstraints.BOTH;
-    constraints.weightx = 1.0;
-    constraints.weighty = 1.0;
-    this.add(buildPluginSettingsPanel(), constraints);
-
+    this.setLayout(new BorderLayout());
+    this.add(buildPluginSelectionPanel(), BorderLayout.NORTH);
+    this.add(buildPluginSettingsPanel(), BorderLayout.CENTER);
   }
 
   /** Build a JPanel to hold information about an installed plugin. */
@@ -83,25 +73,19 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     panel.setLayout(new GridBagLayout());
 
     this.pluginSettingsPanel = new JPanel();
-    this.pluginSettingsPanel.setLayout(new GridBagLayout());
+    GridBagConstraints constraints = new GridBagConstraints();
     
     JComponent pluginDescriptionComponent = this.buildPluginDescriptionComponent();
 
-    panel.setLayout(new GridBagLayout());
-    GridBagConstraints constraints = new java.awt.GridBagConstraints();
+    JScrollPane scrollPane = new JScrollPane(pluginSettingsPanel);
     constraints.gridx = 0;
     constraints.gridy = 0;
-    constraints.fill = java.awt.GridBagConstraints.BOTH;
     constraints.weightx = 1.0;
     constraints.weighty = 1.0;
-    panel.add(pluginSettingsPanel, constraints);
-
+    constraints.fill = constraints.BOTH;
+    constraints.anchor = constraints.NORTHWEST;
+    panel.add(scrollPane, constraints);
     constraints.gridx = 1;
-    constraints.gridy = 0;
-    constraints.fill = java.awt.GridBagConstraints.BOTH;
-    constraints.weightx = 0.5;
-    constraints.weighty = 1.0;
-    constraints.insets = new java.awt.Insets(5, 5, 5, 5);
     panel.add(pluginDescriptionComponent, constraints);
 
     return panel;
@@ -132,8 +116,8 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     constraints.gridx = 0;
     constraints.gridy = 0;
     constraints.fill = java.awt.GridBagConstraints.BOTH;
-    constraints.weightx = 1.0;
-    constraints.weighty = 1.0;
+//    constraints.weightx = 1.0;
+//    constraints.weighty = 1.0;
     constraints.insets = new Insets(0,0,0,0);
     pluginSettingsPanel.add(fieldsPanel, constraints);
 
@@ -192,6 +176,7 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     while (i.hasNext()) {
       PluginSettings settings = (PluginSettings) i.next();
       JPanel fieldsPanel = settings.getFieldsJPanel();
+      fieldsPanel.invalidate();
       max = combineDimensions(max, fieldsPanel.getPreferredSize());
     }
     this.pluginSettingsPanel.setPreferredSize(max);

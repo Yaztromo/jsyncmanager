@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluginSettings.java,v 1.5 2003/05/29 05:32:32 yaztromo Exp $
+// $Id: PluginSettings.java,v 1.6 2003/06/13 06:48:07 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,8 +32,8 @@ import javax.swing.*;
 /** Plugin Settings Panel.
  * Encapsulates all of the settings information for a plugin.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 05:32:32 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/13 06:48:07 $.
+ * @version $Revision: 1.6 $
  */
 
 public class PluginSettings {
@@ -64,6 +64,7 @@ public class PluginSettings {
 // --------------------------------------------------------------------------
     
     public JPanel getFieldsJPanel() {
+        fieldsPanel.validate();
         return this.fieldsPanel;
     }
     

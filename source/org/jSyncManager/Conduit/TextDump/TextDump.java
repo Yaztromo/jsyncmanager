@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.10 2003/03/08 22:18:11 dingodave Exp $
+// $Id: TextDump.java,v 1.11 2003/04/13 22:48:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -42,8 +42,8 @@ import javax.swing.border.*;
 /** This jConduit simply dumps the contents of the standard Palm application
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.10 $
+ * @author Last modified by: $Author: yaztromo $.
+ * @version $Revision: 1.11 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -316,9 +316,17 @@ public class TextDump extends AbstractConduit {
      */
     
     protected JPanel constructConfigPanel() {
-        JPanel ret = new JPanel();
+        JPanel ret = new JPanel(new GridBagLayout());
+        GridBagConstraints constraints = new GridBagConstraints();
+
         JLabel dirLabel = new JLabel(getConduitResourceBundle().getString("textdump.dirlabel"));
         JTextField dirField = new JTextField(Synchronizer.getHomeDirectory());
+        
+        databaseList = new JList(databases);
+        databaseList.setAutoscrolls(true);
+        databaseList.setVisibleRowCount(Math.min(6, databases.length));
+        databaseList.setFixedCellHeight(databaseList.getFontMetrics(databaseList.getFont()).getHeight());
+        JScrollPane scrollPane = new JScrollPane(databaseList);
         
         toHRF_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tohrf"));
         toCSV_CB = new JCheckBox(getConduitResourceBundle().getString("textdump.tocsv"));
@@ -343,12 +351,10 @@ public class TextDump extends AbstractConduit {
         listPanel.setBorder(listPanelBorder);
         optionsPanel.setBorder(optionsPanelBorder);
         
-        databaseList = new JList(databases);
-        
-        dumpTypePanel.setLayout(new GridLayout(0, 1));
-        optionsPanel.setLayout(new GridLayout(0, 1));
-        listPanel.setLayout(new BorderLayout());
-        ret.setLayout(new BorderLayout());
+        dumpTypePanel.setLayout(new GridBagLayout());
+        optionsPanel.setLayout(new GridBagLayout());
+        listPanel.setLayout(new GridBagLayout());
+//        ret.setLayout(new BorderLayout());
         
         dirField.setEditable(false);
         
@@ -356,24 +362,82 @@ public class TextDump extends AbstractConduit {
         //toCSV_CB.setEnabled(false);
         
         // Setup the panel
-        dumpTypePanel.add(toHRF_CB);
-        dumpTypePanel.add(toCSV_CB);
-        dumpTypePanel.add(toXML_CB);
-        dumpTypePanel.add(toHex_CB);
-        optionsPanel.add(showDeleted_CB);
-        optionsPanel.add(showArchived_CB);
-        optionsPanel.add(dirtyOnly_CB);
-        optionsPanel.add(includeSecret_CB);
-        optionsPanel.add(clean_CB);
-        optionsPanel.add(resetDirty_CB);
-        optionsPanel.add(dirLabel);
-        optionsPanel.add(dirField);
-        listPanel.add(databaseList, BorderLayout.CENTER);
+        constraints.insets = new Insets(0, 0, 0, 0);
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        constraints.fill = GridBagConstraints.HORIZONTAL;
+        constraints.anchor = GridBagConstraints.NORTHWEST;
+        constraints.weightx = 1.0;
+        constraints.weighty = 1.0;
+        dumpTypePanel.add(toHRF_CB, constraints);
+        constraints.gridy = 1;
+        dumpTypePanel.add(toCSV_CB, constraints);
+        constraints.gridy = 2;
+        dumpTypePanel.add(toXML_CB, constraints);
+        constraints.gridy = 3;
+        dumpTypePanel.add(toHex_CB, constraints);
+
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        optionsPanel.add(dirtyOnly_CB, constraints);
+        constraints.gridy = 1;
+        optionsPanel.add(resetDirty_CB, constraints);
+        constraints.gridy = 2;
+        optionsPanel.add(includeSecret_CB, constraints);
+
+        JPanel directoryPanel = new JPanel(new GridBagLayout());
         
-        ret.add(dumpTypePanel, BorderLayout.CENTER);
-        ret.add(listPanel, BorderLayout.EAST);
-        ret.add(optionsPanel, BorderLayout.SOUTH);
-        
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        directoryPanel.add(dirLabel, constraints);
+        constraints.gridx = 1;
+        constraints.gridy = 0;
+        constraints.weightx = 1.0;
+        directoryPanel.add(dirField, constraints);
+
+        constraints.gridx = 0;
+        constraints.gridy = 3;
+        constraints.gridwidth = 2;
+        constraints.fill = GridBagConstraints.HORIZONTAL;
+        constraints.anchor = GridBagConstraints.NORTHWEST;
+        optionsPanel.add(directoryPanel, constraints);
+
+        constraints.gridwidth = 1;
+        constraints.gridx = 1;
+        constraints.gridy = 0;
+        optionsPanel.add(showDeleted_CB, constraints);
+        constraints.gridy = 1;
+        optionsPanel.add(showArchived_CB, constraints);
+        constraints.gridy = 2;
+        optionsPanel.add(clean_CB, constraints);
+
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        listPanel.add(scrollPane, constraints);
+
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        constraints.fill = java.awt.GridBagConstraints.BOTH;
+        constraints.insets = new java.awt.Insets(5, 0, 5, 0);
+        constraints.weightx = 0.5;
+        constraints.weighty = 0.0;
+        ret.add(dumpTypePanel, constraints);
+        constraints.gridx = 1;
+        constraints.gridy = 0;
+        constraints.fill = java.awt.GridBagConstraints.BOTH;
+        constraints.insets = new java.awt.Insets(5, 0, 5, 0);
+        constraints.weightx = 0.0;
+        constraints.weighty = 1.0;
+        ret.add(listPanel, constraints);
+        constraints.gridx = 0;
+        constraints.gridy = 1;
+        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        constraints.insets = new java.awt.Insets(5, 0, 5, 0);
+        constraints.gridwidth = 2;
+        constraints.weightx = 0.0;
+        constraints.weighty = 0.0;
+        ret.add(optionsPanel, constraints);
+
         return ret;
     } // end-method
     

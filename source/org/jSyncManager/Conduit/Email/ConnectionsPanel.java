@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.5 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: ConnectionsPanel.java,v 1.6 2003/06/13 06:48:08 dingodave Exp $
 // --------------------------------------------------------------------------
 
 /*
@@ -117,24 +117,21 @@ public class ConnectionsPanel extends javax.swing.JPanel {
 
         constraints.gridx = 0;
         constraints.gridy = 0;
+        constraints.weightx = 0.5;
+        constraints.weighty = 1.0;
         constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        constraints.insets = new java.awt.Insets(5, 5, 5, 5);
         SettingsPanel.add(lblName, constraints);
         
         txtName.setToolTipText("Name to list connection by");
         constraints.gridx = 1;
         constraints.gridy = 0;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         constraints.weightx = 1.0;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
         SettingsPanel.add(txtName, constraints);
         
         lblConnType.setText("Connection Type");
         constraints.gridx = 0;
         constraints.gridy = 1;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         constraints.weightx = 0.5;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
         SettingsPanel.add(lblConnType, constraints);
         
         ConnTypePanel.setLayout(new java.awt.GridBagLayout());
@@ -150,7 +147,6 @@ public class ConnectionsPanel extends javax.swing.JPanel {
         
         constraints.gridx = 0;
         constraints.gridy = 0;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         ConnTypePanel.add(rbPop3, constraints);
         
         rbSmtp.setText("SMTP");
@@ -164,12 +160,11 @@ public class ConnectionsPanel extends javax.swing.JPanel {
         
         constraints.gridx = 1;
         constraints.gridy = 0;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         ConnTypePanel.add(rbSmtp, constraints);
         
         constraints.gridx = 1;
         constraints.gridy = 1;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        constraints.weighty = 1.0;
         constraints.weightx = 1.0;
         SettingsPanel.add(ConnTypePanel, constraints);
         
@@ -177,24 +172,21 @@ public class ConnectionsPanel extends javax.swing.JPanel {
         lblHost.setText("Host Address");
         constraints.gridx = 0;
         constraints.gridy = 2;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
+        constraints.weighty = 1.0;
+        constraints.weightx = 0.5;
         SettingsPanel.add(lblHost, constraints);
         
         txtHost.setToolTipText("Address (site name or IP) of mail server");
         constraints.gridx = 1;
         constraints.gridy = 2;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         constraints.weightx = 1.0;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
         SettingsPanel.add(txtHost, constraints);
         
         lblPort.setLabelFor(txtPort);
         lblPort.setText("Port Number");
         constraints.gridx = 0;
         constraints.gridy = 3;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
+        constraints.weightx = 0.5;
         SettingsPanel.add(lblPort, constraints);
         
         txtPort.setToolTipText("Port number (POP3 default = 110, SMTP default = 25)");
@@ -206,63 +198,43 @@ public class ConnectionsPanel extends javax.swing.JPanel {
         
         constraints.gridx = 1;
         constraints.gridy = 3;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         constraints.weightx = 1.0;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
         SettingsPanel.add(txtPort, constraints);
         
         lblUser.setText("User Name");
-        lblUser.setMinimumSize(new java.awt.Dimension(73, 22));
         constraints.gridx = 0;
         constraints.gridy = 4;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
+        constraints.weightx = 0.5;
         SettingsPanel.add(lblUser, constraints);
         
         txtUser.setToolTipText("User ID of Email Server login");
-        txtUser.setMinimumSize(new java.awt.Dimension(73, 22));
         constraints.gridx = 1;
         constraints.gridy = 4;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         constraints.weightx = 1.0;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
         SettingsPanel.add(txtUser, constraints);
         
         lblPwd.setText("User Password");
-        lblPwd.setMinimumSize(new java.awt.Dimension(73, 22));
-        lblPwd.setPreferredSize(new java.awt.Dimension(150, 24));
         constraints.gridx = 0;
         constraints.gridy = 5;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
+        constraints.weightx = 0.5;
         SettingsPanel.add(lblPwd, constraints);
         
         txtPwd.setToolTipText("Password of Email Server login");
-        txtPwd.setMinimumSize(new java.awt.Dimension(73, 22));
-        txtPwd.setPreferredSize(new java.awt.Dimension(200, 28));
         constraints.gridx = 1;
         constraints.gridy = 5;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         constraints.weightx = 1.0;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
         SettingsPanel.add(txtPwd, constraints);
         
         lblFrom.setText("Email Address");
-        lblFrom.setPreferredSize(new java.awt.Dimension(150, 24));
         constraints.gridx = 0;
         constraints.gridy = 6;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
+        constraints.weightx = 0.5;
         SettingsPanel.add(lblFrom, constraints);
         
         txtFrom.setToolTipText("Email address to show as \"From\" in sent message");
-        txtFrom.setMinimumSize(new java.awt.Dimension(73, 22));
-        txtFrom.setPreferredSize(new java.awt.Dimension(200, 28));
         constraints.gridx = 1;
         constraints.gridy = 6;
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         constraints.weightx = 1.0;
-        constraints.insets = new java.awt.Insets(0, 5, 0, 5);
         SettingsPanel.add(txtFrom, constraints);
         
         btnAdd.setText("Add");
@@ -296,7 +268,6 @@ public class ConnectionsPanel extends javax.swing.JPanel {
         constraints.gridx = 1;
         constraints.gridy = 1;
         constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        constraints.insets = new java.awt.Insets(5, 5, 0, 5);
         ButtonPanel.add(btnRem);
         
         constraints.gridx = 0;
@@ -305,14 +276,13 @@ public class ConnectionsPanel extends javax.swing.JPanel {
         constraints.fill = java.awt.GridBagConstraints.BOTH;
         constraints.weightx = 0.5;
         constraints.weighty = 0.5;
-        constraints.insets = new java.awt.Insets(0, 0, 0, 0);
         SettingsPanel.add(ButtonPanel, constraints);
         
         constraints.gridx = 1;
         constraints.gridy = 0;
-        constraints.fill = java.awt.GridBagConstraints.VERTICAL;
+        constraints.fill = java.awt.GridBagConstraints.BOTH;
+        constraints.weightx = 1.0;
         constraints.weighty = 1.0;
-        constraints.insets = new java.awt.Insets(0, 0, 0, 0);
         connSettingsPanel.add(SettingsPanel, constraints);
         
         constraints.gridx = 1;
@@ -321,7 +291,6 @@ public class ConnectionsPanel extends javax.swing.JPanel {
         constraints.fill = java.awt.GridBagConstraints.BOTH;
         constraints.weightx = 1.0;
         constraints.weighty = 1.0;
-        constraints.insets = new java.awt.Insets(0, 0, 0, 0);
         connSettings.add(connSettingsPanel, constraints);
         
         constraints.gridx = 0;
@@ -1030,7 +999,7 @@ public class ConnectionsPanel extends javax.swing.JPanel {
     public static void main(String args[]) {
         javax.swing.JFrame frame = new javax.swing.JFrame("Test");
         frame.getContentPane().add(new ConnectionsPanel());
-        frame.setSize(500,500);
+        frame.setSize(400,400);
         frame.setVisible(true);
         frame.setDefaultCloseOperation(frame.DISPOSE_ON_CLOSE);
     }
