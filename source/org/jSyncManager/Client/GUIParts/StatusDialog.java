@@ -17,7 +17,7 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
  * @author  dingodave
  */
 //public class StatusDialog extends javax.swing.JDialog implements org.jSyncManager.API.Threads.SynchronizerListener {
-public class StatusDialog extends javax.swing.JDialog {
+public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
     
     /** Creates new form StatusDialog */
     public StatusDialog(javax.swing.JFrame parent, boolean modal) {
@@ -33,9 +33,9 @@ public class StatusDialog extends javax.swing.JDialog {
     private void initComponents() {//GEN-BEGIN:initComponents
         TextPanel = new javax.swing.JPanel();
         txtTitle = new javax.swing.JTextField();
-        txtStatus = new javax.swing.JTextField();
         ButtonPanel = new javax.swing.JPanel();
         btnCancel = new javax.swing.JButton();
+        txtStatus = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Synchronizing");
@@ -51,7 +51,7 @@ public class StatusDialog extends javax.swing.JDialog {
 
         TextPanel.setLayout(new java.awt.BorderLayout());
 
-        TextPanel.setPreferredSize(new java.awt.Dimension(300, 90));
+        TextPanel.setPreferredSize(new java.awt.Dimension(300, 99));
         txtTitle.setEditable(false);
         txtTitle.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtTitle.setText("Synchronizing");
@@ -59,12 +59,6 @@ public class StatusDialog extends javax.swing.JDialog {
         txtTitle.setFont(new java.awt.Font("Default", 3, 14));
         txtTitle.setPreferredSize(new java.awt.Dimension(150, 24));
         TextPanel.add(txtTitle, java.awt.BorderLayout.NORTH);
-
-        txtStatus.setEditable(false);
-        txtStatus.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtStatus.setBorder(new javax.swing.border.BevelBorder(javax.swing.border.BevelBorder.LOWERED));
-        txtStatus.setPreferredSize(new java.awt.Dimension(4, 30));
-        TextPanel.add(txtStatus, java.awt.BorderLayout.CENTER);
 
         btnCancel.setText("Cancel");
         btnCancel.setPreferredSize(new java.awt.Dimension(75, 28));
@@ -77,6 +71,12 @@ public class StatusDialog extends javax.swing.JDialog {
         ButtonPanel.add(btnCancel);
 
         TextPanel.add(ButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        txtStatus.setEditable(false);
+        txtStatus.setBorder(new javax.swing.border.EtchedBorder());
+        txtStatus.setMinimumSize(new java.awt.Dimension(200, 28));
+        txtStatus.setPreferredSize(new java.awt.Dimension(150, 28));
+        TextPanel.add(txtStatus, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(TextPanel, java.awt.BorderLayout.CENTER);
 
@@ -156,7 +156,7 @@ public class StatusDialog extends javax.swing.JDialog {
      *
      */
     public void setStatus(java.lang.String status) {
-        this.txtStatus.setText(status);
+        this.getTxtStatus().setText(status);
     }
     
     /** Getter for property txtTitle.
@@ -173,6 +173,10 @@ public class StatusDialog extends javax.swing.JDialog {
      */
     public void setTxtTitle(javax.swing.JTextField txtTitle) {
         this.txtTitle = txtTitle;
+    }
+    
+    public void postToLog(String in) {
+        getTxtStatus().setText(in);
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

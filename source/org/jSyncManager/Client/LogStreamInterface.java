@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogStreamInterface.java,v 1.2 2003/03/01 06:49:08 yaztromo Exp $
+// $Id: LogStreamInterface.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,11 +30,11 @@ package org.jSyncManager.Client;
 /** The Log Stream Interface.
   * This interface must be implemented by classes that wish to use the LogStream class.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 06:49:08 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.3 $
   */
 
-interface LogStreamInterface {
+public interface LogStreamInterface {
 
 // ==========================================================================
 

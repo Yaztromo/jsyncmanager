@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.10 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.11 2003/04/16 03:40:21 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.StatusDialog;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/04/16 03:40:21 $.
+  * @version $Revision: 1.11 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
@@ -56,7 +56,8 @@ public class ApplicationJFrame extends JFrame implements WindowListener, Synchro
    private Synchronizer syncEngine = null;
    private Thread syncThread = null;
    private RegistrationData prefs = null;
-   private StatusDialog statusdlg = null;
+   private StatusDialog statusdlg = new StatusDialog(this, false);
+   private PrintWriter statusStream=new PrintWriter(new org.jSyncManager.Client.LogStream(statusdlg));
 
 // ==========================================================================
 
@@ -280,6 +281,8 @@ public void startOfSync(Synchronizer s) {
    if (statusdlg == null) {
        statusdlg = new StatusDialog(this, false);
    }
+   statusdlg.setVisible(true);
+   syncEngine.setStatusStream(statusStream);
 } // end-method
 
 // --------------------------------------------------------------------------
