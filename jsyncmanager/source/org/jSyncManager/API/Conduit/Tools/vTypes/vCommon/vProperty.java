@@ -20,14 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.6 2004/08/11 22:08:59 dingodave Exp $
+// $Id: vProperty.java,v 1.7 2004/10/09 16:29:38 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.text.ParseException;
 import java.util.*;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
@@ -37,8 +36,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/11 22:08:59 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 16:29:38 $.
+ * @version $Revision: 1.7 $
  */
 public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.vObject {
    private String name = null;
@@ -73,7 +72,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     * @param lineno the line number to start the property from.
     * @throws ParseException in case of String parsing not containing valid content.
     */
-   public vProperty(vFoldedFile file) throws java.text.ParseException {
+   public vProperty(vFoldedFile file) throws vParseException {
       this();
       parse(file);
    } // end-constructor
@@ -86,7 +85,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
     * @param tmplineno the line number to start the parse from.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   protected void parse(vFoldedFile file) throws java.text.ParseException {
+   protected void parse(vFoldedFile file) throws vParseException {
       try {
          String tmpline = file.getLine();
 
@@ -107,7 +106,7 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
    
 // --------------------------------------------------------------------------
     
-   private void parseParams(String paramstr) throws ParseException {
+   private void parseParams(String paramstr) throws vParseException {
       if (paramstr != null) {
          String paramstrs[] = paramstr.split(";");
          
@@ -134,19 +133,19 @@ public class vProperty extends org.jSyncManager.API.Conduit.Tools.vTypes.vCommon
                         setValue(obj);
                      }
                      catch (ClassNotFoundException exc) {
-                        throw(new ParseException("Invalid parameter: Class Not Found Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                        throw(new vParseException("Invalid parameter: Class Not Found Exception (" + tmpstr + "):\n" + exc.getMessage()));
                      }
                      catch (java.lang.NoSuchMethodException exc) {
-                        throw(new ParseException("Invalid parameter: No Such Method Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                        throw(new vParseException("Invalid parameter: No Such Method Exception (" + tmpstr + "):\n" + exc.getMessage()));
                      }
                      catch (java.lang.InstantiationException exc) {
-                        throw(new java.text.ParseException("Invalid parameter: Instantiation Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                        throw(new vParseException("Invalid parameter: Instantiation Exception (" + tmpstr + "):\n" + exc.getMessage()));
                      }
                      catch (java.lang.IllegalAccessException exc) {
-                        throw(new java.text.ParseException("Invalid parameter: Illegal Access (" + tmpstr + "):\n" + exc.getMessage(), 0));
+                        throw(new vParseException("Invalid parameter: Illegal Access (" + tmpstr + "):\n" + exc.getMessage()));
                      }
                      catch (java.lang.reflect.InvocationTargetException exc) {
-                        throw(new java.text.ParseException("Invalid parameter invocation of " + tmpstr, 0));
+                        throw(new vParseException("Invalid parameter invocation of " + tmpstr));
                      }
                   }
                }

@@ -20,14 +20,13 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCard.java,v 1.2 2004/08/07 05:56:14 dingodave Exp $
+// $Id: vCard.java,v 1.4 2004/08/10 10:00:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes;
 
 import java.io.EOFException;
 import java.io.IOException;
-import java.text.ParseException;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -41,8 +40,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 05:56:14 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 10:00:49 $.
+ * @version $Revision: 1.4 $
  */
 public class vCard extends vObject {
    /**
@@ -71,13 +70,12 @@ public class vCard extends vObject {
    /**
     * Creates a new instance of vCard using input from BufferedReader
     * @param file a vFoldedFile instance.
-    * @param lineno the line number to use.
     * @throws ParseException Text parsing exception
     * @throws IOException IOException from BufferedReader input
     */   
-   public vCard(vFoldedFile file, Integer lineno) throws ParseException {
+   public vCard(vFoldedFile file) throws vParseException {
       this();
-      parse(file, lineno.intValue());
+      parse(file);
    } // end-constructor
    
 // --------------------------------------------------------------------------
@@ -88,7 +86,7 @@ public class vCard extends vObject {
      * @throws ParseException in case of parsing exception from AddressRecord information.
      * @throws IOException in case of I/O exception.
      */
-    public vCard(AddressRecord rec) throws ParseException, IOException {
+    public vCard(AddressRecord rec) throws vParseException, IOException {
         super(rec);
         importRecord(rec);
     } // end-constructor
@@ -222,7 +220,7 @@ public class vCard extends vObject {
                java.lang.System.out.println("toString():" + CRLF + tmp.toString());
             }
          }
-         catch (ParseException exc) {
+         catch (vParseException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }

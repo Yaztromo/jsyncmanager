@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vResource.java,v 1.2 2004/07/26 23:30:40 yaztromo Exp $
+// $Id: vResource.java,v 1.3 2004/08/07 06:00:27 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -43,6 +43,7 @@ public class vResource extends java.util.HashMap {
 
    /** Creates a new instance of vResource */
    public vResource() {
+      getAll();
    }
     
    /** Creates a new instance of vResource */
@@ -108,6 +109,7 @@ public class vResource extends java.util.HashMap {
    
   /**
    * Finds the first resource value with the given key.
+   * @param vname vObject type the key is associated with.
    * @param key String value of key to be searched for.
    * @return String value of found key, or null if not found.
    */   

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.6 2004/10/09 16:29:38 dingodave Exp $
+// $Id: vObject.java,v 1.7 2004/10/09 17:00:07 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  *
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 16:29:38 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 17:00:07 $.
+ * @version $Revision: 1.7 $
  */
 public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    /** Standard line terminator for .vcs files */
@@ -77,20 +77,20 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
    // --------------------------------------------------------------------------
    
-   public vObject(DLPRecord record) throws ParseException, IOException {
+   public vObject(DLPRecord record) throws vParseException, IOException {
       super(record);
    } //end-constructor
    
    // --------------------------------------------------------------------------
    
-   public vObject(vFoldedFile file) throws ParseException, IOException {
+   public vObject(vFoldedFile file) throws vParseException, IOException {
       this();
       parse(file);
    } //end-constructor
    
    // ==========================================================================
    
-   protected void parse(vFoldedFile file) throws ParseException {
+   protected void parse(vFoldedFile file) throws vParseException {
       String line = null;
       Vector objlines = null;
 
@@ -137,7 +137,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
    // --------------------------------------------------------------------------
    
-   public vObject getVObjectClass(vFoldedFile file) throws java.text.ParseException {
+   public vObject getVObjectClass(vFoldedFile file) throws vParseException {
       vObject obj = null;
       String tmpstr = null;
       
@@ -157,19 +157,19 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
          // do nothing
       }
       catch (java.lang.ClassNotFoundException exc) {
-         throw(new java.text.ParseException("Invalid object:\nNo such class found (" + tmpstr + "):\n" + exc.getMessage(), 0));
+         throw(new vParseException("Invalid object:\nNo such class found (" + tmpstr + "):\n" + exc.getMessage()));
       }
       catch (java.lang.NoSuchMethodException exc) {
-         throw(new java.text.ParseException("Invalid object:\nNo such constructor found (" + exc.getMessage() + ")", 0));
+         throw(new vParseException("Invalid object:\nNo such constructor found (" + exc.getMessage() + ")"));
       }
       catch (java.lang.InstantiationException exc) {
-         throw(new java.text.ParseException("Invalid object: Instantiation Exception (" + tmpstr + "):\n" + exc.getMessage(), 0));
+         throw(new vParseException("Invalid object: Instantiation Exception (" + tmpstr + "):\n" + exc.getMessage()));
       }
       catch (java.lang.IllegalAccessException exc) {
-         throw(new java.text.ParseException("Invalid object: Illegal Access (" + tmpstr + "):\n" + exc.getMessage(), 0));
+         throw(new vParseException("Invalid object: Illegal Access (" + tmpstr + "):\n" + exc.getMessage()));
       }
       catch (java.lang.reflect.InvocationTargetException exc) {
-         throw(new java.text.ParseException("Invalid invocation of " + tmpstr + "):\n", 0));
+         throw(new vParseException("Invalid invocation of " + tmpstr + "):\n"));
       }
       
       return obj;
@@ -178,7 +178,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
    // --------------------------------------------------------------------------
    
-   protected String parseName(String tmpline) throws java.text.ParseException {
+   protected String parseName(String tmpline) throws vParseException {
       String tmpname = null;
       String line = tmpline;
       
@@ -209,7 +209,7 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
             }
          }
          else {
-            throw new java.text.ParseException("Error parsing line: Invalid format\n(" + line + ")", 0);
+            throw new vParseException(line, 3);
          }
       }
       
@@ -218,14 +218,24 @@ public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPReco
    
 // --------------------------------------------------------------------------
    
-   protected void checkMandatory() throws ParseException {
+   protected void checkMandatory() throws vParseException {
+   }
+   
+// --------------------------------------------------------------------------
+   
+   protected void checkMandatoryEntry(String entry) throws vParseException {
+      if (getProperties().getProperty(entry) == null) {
+         vParseException exc = new vParseException(entry, 4);
+         throw exc;
+      }
    }
    
 // --------------------------------------------------------------------------
 
-   public void checkSingleEntry(String entry) {
+   public void checkSingleEntry(String entry) throws vParseException {
       if (getProperties().getProperties(entry).size() > 1) {
-         throw(new ParseException(entry + " is a mandatory singular entry", 0));
+         vParseException exc = new vParseException(entry, 0);
+         throw exc;
       }
    }
    

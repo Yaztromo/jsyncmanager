@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vDate.java,v 1.5 2004/10/08 05:41:46 dingodave Exp $
+// $Id: vDate.java,v 1.6 2004/10/09 15:32:39 dingodave Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
+ * @version $Revision: 1.6 $
  */
 public class vDate extends vProperty {
    private GregorianCalendar cal = null;
@@ -55,7 +55,7 @@ public class vDate extends vProperty {
 // --------------------------------------------------------------------------
     
    /** Creates a new instance of vDate */
-   public vDate(String datestr) throws java.text.ParseException {
+   public vDate(String datestr) throws vParseException {
       this();
       parse(datestr);
    } // end-constructor
@@ -65,9 +65,9 @@ public class vDate extends vProperty {
    /**
     * Creates a new instance of vProperty
     * @param file a vFoldedFile instance.
-    * @throws ParseException in case of String parsing not containing valid content.
+    * @throws vParseException in case of String parsing not containing valid content.
     */
-   public vDate(vFoldedFile file) throws java.text.ParseException {
+   public vDate(vFoldedFile file) throws vParseException {
       this();
       parse(file);
    } // end-constructor
@@ -77,9 +77,9 @@ public class vDate extends vProperty {
    /**
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
-    * @throws ParseException in case of String parsing not containing valid content.
+    * @throws vParseException in case of String parsing not containing valid content.
     */   
-   public void parse(vFoldedFile file) throws java.text.ParseException {
+   public void parse(vFoldedFile file) throws vParseException {
       int pos = 0;
       int value = 0;
       
@@ -94,9 +94,9 @@ public class vDate extends vProperty {
    /**
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
-    * @throws ParseException in case of String parsing not containing valid content.
+    * @throws vParseException in case of String parsing not containing valid content.
     */   
-   public void parse(String datestr) throws java.text.ParseException {
+   public void parse(String datestr) throws vParseException {
       int pos = 0;
       int value = 0;
 
@@ -296,7 +296,7 @@ public class vDate extends vProperty {
          System.out.println("toString(LONG, LONG): " + vdate.toString(java.text.DateFormat.LONG, java.text.DateFormat.LONG));
          System.out.println("format(): " + vdate.format());
       }
-      catch (java.text.ParseException exc) {
+      catch (vParseException exc) {
          exc.printStackTrace(System.out);
       }
     }

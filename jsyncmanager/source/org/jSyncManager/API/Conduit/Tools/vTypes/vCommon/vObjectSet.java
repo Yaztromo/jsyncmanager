@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObjectSet.java,v 1.4 2004/08/09 04:52:49 dingodave Exp $
+// $Id: vObjectSet.java,v 1.5 2004/10/09 16:29:38 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -44,14 +44,14 @@ public class vObjectSet extends LinkedList {
 // --------------------------------------------------------------------------
 
    /** Creates a new instance of vObjectSet */
-   public vObjectSet(String filepath) throws java.text.ParseException, IOException {
+   public vObjectSet(String filepath) throws vParseException, IOException {
       vFoldedFile file = new vFoldedFile(filepath);
       parse(file);
    }
    
 // ==========================================================================
    
-   protected void parse(vFoldedFile file) throws java.text.ParseException {
+   protected void parse(vFoldedFile file) throws vParseException {
       try {
          String line = (String)file.getLine();
 
@@ -59,18 +59,20 @@ public class vObjectSet extends LinkedList {
             if (line.startsWith(vObject.BEGIN + ":")) {
    //            System.err.println(lineno + ": " + line);
                vObject obj = getVObjectClass(file);
-               this.add(obj);
+               if (obj != null) {
+                  this.add(obj);
+               }
             }
             else {
                if (line.startsWith(vObject.END + ":")) {
    //               System.err.println(lineno + line);
-//                  throw new java.text.ParseException("Invalid END line outside of vObject in vObjectSet", 0);
+//                  throw new vParseException("Invalid END line outside of vObject in vObjectSet", 0);
                   break;
                }
                else {
                   if (line.length() > 0) {
    //                  System.err.println(lineno + line);
-                     throw new java.text.ParseException("Invalid line outside of vObject in vObjectSet", 0);
+                     throw new vParseException("Invalid line outside of vObject in vObjectSet", 3);
                   }
                }
             }
@@ -85,7 +87,7 @@ public class vObjectSet extends LinkedList {
     
 // --------------------------------------------------------------------------
    
-   public vObject getVObjectClass(vFoldedFile file) throws java.text.ParseException {
+   public vObject getVObjectClass(vFoldedFile file) throws vParseException {
       vObject obj = null;
       String tmpstr = null;
       
@@ -102,19 +104,19 @@ public class vObjectSet extends LinkedList {
          }
       }
       catch (java.lang.ClassNotFoundException exc) {
-         throw(new java.text.ParseException("Invalid object:\nNo such class found (" + tmpstr + "):\n" + exc.getMessage(), 0));
+         throw(new vParseException("Invalid object:\nNo such class found (" + tmpstr + "):\n" + exc.getMessage(), 3));
       }
       catch (java.lang.NoSuchMethodException exc) {
-         throw(new java.text.ParseException("Invalid object:\nNo such constructor found (" + exc.getMessage(), 0));
+         throw(new vParseException("Invalid object:\nNo such constructor found (" + exc.getMessage(), 3));
       }
       catch (java.lang.InstantiationException exc) {
-         throw(new java.text.ParseException("Invalid object: Instantiation Exception (" + tmpstr + ":\n" + exc.getMessage(), 0));
+         throw(new vParseException("Invalid object: Instantiation Exception (" + tmpstr + ":\n" + exc.getMessage(), 3));
       }
       catch (java.lang.IllegalAccessException exc) {
-         throw(new java.text.ParseException("Invalid object: Illegal Access (" + tmpstr + ":\n" + exc.getMessage(), 0));
+         throw(new vParseException("Invalid object: Illegal Access (" + tmpstr + ":\n" + exc.getMessage(), 3));
       }
       catch (java.lang.reflect.InvocationTargetException exc) {
-         throw(new java.text.ParseException("Invalid invocation of " + tmpstr + ": " + exc.getTargetException().getMessage(), 0));
+         throw(new vParseException(3));
       }
       catch (EOFException exc) {
          // Do nothing
@@ -126,10 +128,10 @@ public class vObjectSet extends LinkedList {
 
 // --------------------------------------------------------------------------
 
-   protected String parseVObjectName(String line) throws java.text.ParseException {
+   protected String parseVObjectName(String line) throws vParseException {
       String tmpname = null;
       if (line.indexOf(":") < 0) {
-         throw new java.text.ParseException("Error parsing line: Invalid format\n(" + line + ")", 0);
+         throw new vParseException(line, 3);
       }
       else {
          tmpname = line.substring(line.indexOf(":") + 1);

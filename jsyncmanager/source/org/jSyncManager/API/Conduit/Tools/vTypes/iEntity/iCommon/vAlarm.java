@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vAlarm.java,v 1.2 2004/10/08 05:41:46 dingodave Exp $
+// $Id: vAlarm.java,v 1.3 2004/10/09 15:32:39 dingodave Exp $
 // --------------------------------------------------------------------------
 
 
@@ -28,7 +28,6 @@ package org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.iCommon;
 
 import java.io.IOException;
 import java.io.EOFException;
-import java.text.ParseException;
 import java.util.*;
 
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
@@ -36,8 +35,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 /** Implements the ALARM type for the vCalendar class, according to 
  *
  * @author  dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/08 05:41:46 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/09 15:32:39 $.
+ * @version $Revision: 1.3 $
  */
 public class vAlarm extends vObject {
    private static java.util.ResourceBundle vEventResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vAlarmResources");
@@ -56,14 +55,14 @@ public class vAlarm extends vObject {
    
 // --------------------------------------------------------------------------
     
-   public vAlarm(vFoldedFile file) throws ParseException, IOException {
+   public vAlarm(vFoldedFile file) throws vParseException, IOException {
       this();
       parse(file);
    } // end-constructor
    
 // --------------------------------------------------------------------------
     
-   public vAlarm(vAlarm newname) throws java.text.ParseException {
+   public vAlarm(vAlarm newname) throws  vParseException {
       this();
    } // end-constructor
 
@@ -73,9 +72,9 @@ public class vAlarm extends vObject {
     * Parses a String for vDate values and parameters.
     * @param file a vFoldedFile instance.
     * @param tmplineno the line number to start the parse from.
-    * @throws ParseException in case of String parsing not containing valid content.
+    * @throws vParseException in case of String parsing not containing valid content.
     */   
-   public void parse(vFoldedFile file) throws java.text.ParseException {
+   public void parse(vFoldedFile file) throws  vParseException {
       super.parse(file);
    } // end-method
    
@@ -116,55 +115,69 @@ public class vAlarm extends vObject {
    /** checkMandatory() checks for mandatory elements, mutually exclusive elements,
     *  or mutually mandatory elements. 
     */
-   protected void checkMandatory() throws ParseException {
+   protected void checkMandatory() throws vParseException {
       super.checkMandatory();
 
       HashMap res = getResources().getAll(getName().toUpperCase() + ".PROPERTY");
 
-      if (getProperties().getProperty("TRIGGER") == null) {
-         throw(new ParseException("Bad format: TRIGGER must be included", 0));
-      }
-      if (getProperties().getProperties("TRIGGER").size() > 1) {
-         throw(new ParseException("Bad format: TRIGGER can only be included once", 0));
-      }
-      if (getProperties().getProperty("ACTION") == null) {
-         throw(new ParseException("Bad format: ACTION must be included", 0));
-      }
-      if (getProperties().getProperties("ACTION").size() > 1) {
-         throw(new ParseException("Bad format: ACTION canm only be included once", 0));
-      }
+      checkMandatoryEntry("TRIGGER");
+      checkSingleEntry("TRIGGER");
+      checkMandatoryEntry("ACTION");
+      checkSingleEntry("ACTION");
          
       if ((getProperties().getProperty("DURATION") != null && getProperties().getProperty("REPEAT") == null) ||
          (getProperties().getProperty("DURATION") == null && getProperties().getProperty("REPEAT") != null)) {
-            throw(new ParseException("DURATION and REPEAT must be included together", 0));
+            vParseException exc = new vParseException("DURATION and REPEAT must be included together", 0);
+            exc.addKey("DURATION");
+            exc.addKey("REPEAT");
+            throw exc;
       }
       
       vProperty action = getProperties().getProperty("ACTION");
       if (action.equals("AUDIO")) {
-         if (getProperties().getProperties("ATTACH").size() > 1) {
-            throw(new ParseException("Only one attachment may be included", 0));
-         }
+         vParseException exc = new vParseException(2);
+         exc.addKey("AUDIO");
+         exc.addKey("ATTACH");
+         throw exc;
       }
       if (action.equals("DISPLAY") && getProperties().getProperty("DESCRIPTION") == null) {
-         throw(new ParseException("Bad format: DESCRIPTION must be included", 0));
+         vParseException exc = new vParseException(2);
+         exc.addKey("DISPLAY");
+         exc.addKey("DESCRIPTION");
+         throw exc;
       }
       if (action.equals("EMAIL")) {
          if (getProperties().getProperty("DESCRIPTION") == null) {
-            throw(new ParseException("Bad format: DESCRIPTION must be included", 0));
+            vParseException exc = new vParseException(2);
+            exc.addKey("EMAIL");
+            exc.addKey("DESCRIPTION");
+            throw exc;
          }
          if (getProperties().getProperty("SUMMARY") == null) {
-            throw(new ParseException("Bad format: SUMMARY must be included", 0));
+            vParseException exc = new vParseException(2);
+            exc.addKey("EMAIL");
+            exc.addKey("SUMMARY");
+            throw exc;
          }
          if (getProperties().getProperty("ATTENDEE") == null) {
-            throw(new ParseException("Bad format: ATTENDEE must be included", 0));
+            vParseException exc = new vParseException(2);
+            exc.addKey("EMAIL");
+            exc.addKey("ATTENDEE");
+            throw exc;
          }
       }
       if (action.equals("PROCEDURE")) {
          if (getProperties().getProperty("ATTACH") == null) {
-            throw(new ParseException("Bad format: ATTACH must be included", 0));
+            vParseException exc = new vParseException(2);
+            exc.addKey("PROCEDURE");
+            exc.addKey("ATTACH");
+            throw exc;
          }
          if (getProperties().getProperties("ATTACH").size() > 1) {
-            throw(new ParseException("Only one attachment may be included", 0));
+            vParseException exc = new vParseException(2);
+            exc.addKey("PROCEDURE");
+            exc.addKey("ATTACH");
+            throw exc;
          }
       }
    }
@@ -186,7 +199,7 @@ public class vAlarm extends vObject {
                java.lang.System.out.println("toString():" + CRLF + tmp.toString());
             }
          }
-         catch (ParseException exc) {
+         catch (vParseException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }
