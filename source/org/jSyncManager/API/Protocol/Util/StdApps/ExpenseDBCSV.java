@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseDBCSV.java,v 1.8 2003/05/08 04:34:22 yaztromo Exp $
+// $Id: ExpenseDBCSV.java,v 1.9 2003/06/17 00:06:08 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -42,16 +42,13 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/17 00:06:08 $.
+ * @version $Revision: 1.9 $
  */
 public class ExpenseDBCSV extends DLPRecordCSV {
     /** org.w3c.dom.Document document */
     public static String CSVNAME = "jSyncManagerExpenseDB";
     public transient ExpenseRecord record = null;
-    private transient int phone_title_ctr = 0;
-    private transient int phone_ctr = 0;
-    private transient int custom_ctr = 0;
     
     /** Type list for a row for this database record type */
     private final static int typelist[] = {

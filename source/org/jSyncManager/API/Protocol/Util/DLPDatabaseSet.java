@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseSet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: DLPDatabaseSet.java,v 1.6 2003/05/13 07:13:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.zip.*;
   * This class does not represent any structure on the handheld.  It is a utility
   * class designed to make it easier to store and query databases.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 07:13:11 $.
+  * @version $Revision: 1.6 $
   */
 
 public class DLPDatabaseSet {
@@ -84,7 +84,7 @@ public DLPDatabaseSet(String filename) throws Exception {
 	FileInputStream fis=new FileInputStream(filename+File.separator+DB_LIST_FILENAME);
 	InflaterInputStream iis=new InflaterInputStream(fis);
 	ObjectInputStream ois=new ObjectInputStream(iis);
-	databaseInfoSet=(Vector)ois.readObject();
+	setDatabaseListGroup((Vector)ois.readObject());
 	fromDirectory=true;
 
 	ois.close();

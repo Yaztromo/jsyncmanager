@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.9 2003/05/29 17:46:54 yaztromo Exp $
+// $Id: DLP_Packet.java,v 1.10 2003/09/04 19:27:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 17:46:54 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
+  * @version $Revision: 1.10 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -749,30 +749,30 @@ public class DLP_Packet implements Serializable {
      * This value is logically OR'ed with the DLP Request value to form the
      * DLP Packet type.
      */
-	private static final byte DLP_RESPONSE_FLAG = -128;
+	private static final byte DLP_RESPONSE_FLAG = (byte)0x80;
 
    /** A masking value for easily extracting the DLP Request information from a
      * DLP Response packet.
      */
-	private static final byte DLP_FUNCTION_ID_MASK = 127;
+	private static final byte DLP_FUNCTION_ID_MASK = (byte)0x7F;
 
    /** The ID number for the first argument in any DLP packet containing arguments.
      */
-	public static final byte DLP_FIRST_ARG_ID = 32;
+	public static final byte DLP_FIRST_ARG_ID = (byte)0x20;
 
    /** A flag that denotes that this argument is a Small Argument.            */
-	private static final byte SMALL_ARGUMENT_FLAG = -128;
+	private static final byte SMALL_ARGUMENT_FLAG = (byte)0x80;
 
    /** A masking value to extract the small argument ID from its argument type.
      */
-	private static final byte SMALL_ARGUMENT_ID_MASK = 127;
+	private static final byte SMALL_ARGUMENT_ID_MASK = (byte)0x7F;
 
    /** A flag that denotes that this argument is a Long Argument.             */
-	private static final char LONG_ARGUMENT_FLAG = 49152;
+	private static final char LONG_ARGUMENT_FLAG = 0xC000;
 
    /** A masking value to extract the long argument ID from its argument type.
      */
-	private static final char LONG_ARGUMENT_ID_MASK = 16383;
+	private static final char LONG_ARGUMENT_ID_MASK = 0x3FFF;
 
    /** The maximum size of a Tiny argument.                                   */
 	private static final long MAX_TINY_ARG_SIZE = 255L;
@@ -839,7 +839,7 @@ private DLP_Packet(byte funcID, byte numArgs, byte args[]) {
   */
 private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
 	packet = new DLPResponseHeader();
-	packet.functionID = (byte)(funcID | 0xffffff80);
+	packet.functionID = (byte)(funcID & DLP_FUNCTION_ID_MASK);
 	((DLPResponseHeader)packet).errorCode = error;
 	packet.argCount = numArgs;
    if (funcID==PROCESS_RPC) {
@@ -858,7 +858,7 @@ private DLP_Packet(byte funcID, char error, byte numArgs, byte args[]) {
   */
 DLP_Packet(byte funcID, char error, byte args[][]) {
 	packet = new DLPResponseHeader();
-	packet.functionID = (byte)(funcID | 0xffffff80);
+	packet.functionID = (byte)(funcID & DLP_FUNCTION_ID_MASK);
 	((DLPResponseHeader)packet).errorCode = error;
 	if(args == null) {
 		packet.argCount = 0;
@@ -933,7 +933,7 @@ DLP_Packet(byte funcID, byte args[][], int argID) {
 static DLP_Packet bytes2Packet(byte pkt[]) {
 	DLP_Packet dlp_packet = null;
 
-	if((pkt[0] & 0xffffff80) == -128) {
+	if((pkt[0] & DLP_RESPONSE_FLAG) == DLP_RESPONSE_FLAG) {
 		byte temp[];
 		if(pkt.length == 4) {
 			temp = null;
@@ -962,23 +962,23 @@ static DLP_Packet bytes2Packet(byte pkt[]) {
 private Argument createArgument(byte data[], int i) {
 	Object obj = null;
 
-	if((long)data.length <= 255L) {
+	if((long)data.length <= MAX_TINY_ARG_SIZE) {
 		obj = new TinyArgument();
 		((TinyArgument)obj).argumentID = (byte)i;
 		((TinyArgument)obj).argumentSize = (byte)data.length;
 		((TinyArgument)obj).data = data;
 	}
 
-	if((long)data.length <= 65535L) {
+	if((long)data.length <= MAX_SMALL_ARG_SIZE) {
 		obj = new SmallArgument();
-		((SmallArgument)obj).argumentID = (byte)(i | 0xffffff80);
+		((SmallArgument)obj).argumentID = (byte)(i | SMALL_ARGUMENT_FLAG);
 		((SmallArgument)obj).argumentSize = (char)data.length;
 		((SmallArgument)obj).data = data;
 	}
 
-	if((long)data.length <= -1L) {
+	if((long)data.length <= MAX_LONG_ARG_SIZE) {
 		obj = new LongArgument();
-		((LongArgument)obj).argumentID = (char)(i | 0xc000);
+		((LongArgument)obj).argumentID = (char)(i | LONG_ARGUMENT_ID_MASK);
 		((LongArgument)obj).argumentSize = data.length;
 		((LongArgument)obj).data = data;
 	}
@@ -1042,12 +1042,12 @@ byte[] packet2Bytes() {
 private Argument parseArgument(byte inData[]) {
 	Object obj = null;
 	char c = UnsignedByte.unsignedBytes2Char(inData[0], inData[1]);
-	if((c & 0xc000) == 49152) {
+
+	if((c & LONG_ARGUMENT_FLAG) == LONG_ARGUMENT_FLAG) {
 		obj = new LongArgument();
 		obj = ((Argument) (obj)).bytes2Arg(inData);
 	} else {
-
-		if((inData[0] & 0xffffff80) == -128) {
+		if((inData[0] & DLP_RESPONSE_FLAG) == DLP_RESPONSE_FLAG) {
 			obj = new SmallArgument();
 			obj = ((Argument) (obj)).bytes2Arg(inData);
 		} else {
@@ -1067,7 +1067,6 @@ private Argument parseArgument(byte inData[]) {
 private Argument[] parseArguments(int i, byte data[]) {
 	Argument arg[] = new Argument[i];
 	int j = 0;
-	boolean flag = false;
 
 	for(int i1 = 0; i1 < i; i1++) {
 		int k = j;
@@ -1075,10 +1074,11 @@ private Argument[] parseArguments(int i, byte data[]) {
 		byte byte1 = data[j++];
 		char c = UnsignedByte.unsignedBytes2Char(byte0, byte1);
 		int l;
-		if((c & 0xc000) == 49152) {
+
+		if((c & LONG_ARGUMENT_FLAG) == LONG_ARGUMENT_FLAG) {
 			l = UnsignedByte.unsignedBytes2Int(data[j++], data[j++], data[j++], data[j++]) + 6;
 		} else {
-			if((byte0 & 0xffffff80) == -128) {
+			if((byte0 & SMALL_ARGUMENT_FLAG) == SMALL_ARGUMENT_FLAG) {
 				l = UnsignedByte.unsignedBytes2Char(data[j++], data[j++]) + 4;
 			} else {
 				l = UnsignedByte.intValue(byte1) + 2;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandlerException.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: ConduitHandlerException.java,v 1.5 2003/04/23 00:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -34,8 +34,8 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
  * methods encounters a problem or failure.  The exeception which
  * causes the ConduitHandlerException is passed with this exception.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:48 $.
+ * @version $Revision: 1.5 $
  */
 
 public class ConduitHandlerException extends Exception {
@@ -63,8 +63,8 @@ public ConduitHandlerException(String s, DLPFunctionCallException ex) {
   */
 
 public ConduitHandlerException(DLPFunctionCallException ex) {
-	super();
-	dlpException=ex;
+   super();
+   dlpException=ex;
 } // end-constructor
 
 // ==========================================================================
@@ -76,17 +76,6 @@ public ConduitHandlerException(DLPFunctionCallException ex) {
 
 public DLPFunctionCallException getDlpException() {
 	return dlpException;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/**
- * Sets the DLPFunctionCallException that generated this exception object.
- * @param newValue org.jSyncManager.API.Protocol.DLPFunctionCallException
- */
-
-private void setDlpException(DLPFunctionCallException newValue) {
-	this.dlpException = newValue;
 } // end-method
 
 // ==========================================================================

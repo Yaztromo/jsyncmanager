@@ -20,16 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.15 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: JSXMLDocument.java,v 1.16 2003/07/09 01:37:37 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.io.*;
-import java.util.List;
-import java.util.Iterator;
-import java.util.Calendar;
-import java.util.Vector;
 import java.net.URL;
 import org.jdom.*;
 
@@ -42,8 +38,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
- * @version $Revision: 1.15 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/07/09 01:37:37 $.
+ * @version $Revision: 1.16 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {

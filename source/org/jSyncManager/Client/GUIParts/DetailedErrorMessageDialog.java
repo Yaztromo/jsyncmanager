@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 1.8 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: DetailedErrorMessageDialog.java,v 1.9 2003/09/10 00:18:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas 
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
-  * @version $Revision: 1.8 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 00:18:15 $.
+  * @version $Revision: 1.9 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
@@ -52,10 +52,6 @@ public class DetailedErrorMessageDialog extends JDialog {
    private JScrollPane detailedMessageTextAreaScrollPane;
    private JButton detailsButton;
    private JButton okButton;
-
-   private String detailedMessage;
-   private String description;
-   private String error;
 
 // ==========================================================================
 

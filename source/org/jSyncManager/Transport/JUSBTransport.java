@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 1.12 2003/04/15 22:33:03 yaztromo Exp $
+// $Id: JUSBTransport.java,v 1.13 2003/08/12 06:32:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -36,11 +36,7 @@ import usb.devices.*;
 import usb.remote.*;
 import usb.util.*;
 
-import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 import org.jSyncManager.API.Transport.*;
-
-import org.jSyncManager.API.Protocol.USB_Packet;
-import org.jSyncManager.API.Tools.UnsignedByte;
 
 // ==========================================================================
 
@@ -52,19 +48,14 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * For information on the jUSB API or to download it or its sources, please see:
  * <A HREF="http://jusb.sourceforge.net">http://jusb.sourceforge.net</A>
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/15 22:33:03 $.
- * @version $Revision: 1.12 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/12 06:32:31 $.
+ * @version $Revision: 1.13 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener {
-   private boolean USBdebug = true;
-   
    private transient Host    host = null;
    private transient Bus     busses [];
    private transient Hub     hubs [];
-   
-   private transient Device      dev = null;
-   private transient usb.core.Configuration conf = null;
    
    private transient DataInputStream dis = null;
    private transient DataOutputStream dos = null;
@@ -335,7 +326,7 @@ public void deviceAdded(Device dev) {
       if (!isConnected()) {
          if (isKnownPDA(dev.getDeviceDescriptor().getVendorId(), dev.getDeviceDescriptor().getProductId())) {
             Configuration conf=dev.getConfiguration();
-            int numInterfaces = conf.getNumInterfaces();
+            //int numInterfaces = conf.getNumInterfaces();
             Interface intf=conf.getInterface(0,0);
             for (int i = 0; i < intf.getNumEndpoints(); i++) {
                Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(i);

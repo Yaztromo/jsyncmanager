@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.14 2003/08/13 02:01:50 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.15 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/13 02:01:50 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
+  * @version $Revision: 1.15 $
   */
 
 public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
@@ -61,7 +61,6 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
    private JMenuItem preferencesMenuItem;
    private JMenuItem helpTopics;
    private JMenuItem about;
-   private JMenu     onSync;
    private JsmHelpSingleton helpSingleton = null;
 
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");

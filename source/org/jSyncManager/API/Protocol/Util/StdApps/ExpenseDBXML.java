@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseDBXML.java,v 1.8 2003/05/02 18:32:47 dingodave Exp $
+// $Id: ExpenseDBXML.java,v 1.9 2003/05/08 04:34:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,7 +33,6 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
 import org.jSyncManager.API.Protocol.Util.JSXMLElement;
 import org.jSyncManager.API.Protocol.Util.JSXMLDate;
-import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
 
 import org.jdom.*;
 
@@ -47,16 +46,13 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:47 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
+ * @version $Revision: 1.9 $
  */
 public class ExpenseDBXML extends DLPRecordXML {
     /** org.w3c.dom.Document document */
     public static String XMLNAME = "jSyncManagerExpenseDB";
     ExpenseRecord record = null;
-    private static int phone_title_ctr = 0;
-    private static int phone_ctr = 0;
-    private static int custom_ctr = 0;
     
     // ==========================================================================
     

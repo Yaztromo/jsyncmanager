@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 1.6 2003/07/17 02:22:49 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 1.7 2003/09/04 19:27:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,7 +29,6 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 import java.util.Calendar;
-import java.util.Date;
 import java.security.*;
 
 // ==========================================================================
@@ -37,8 +36,8 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:49 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
+  * @version $Revision: 1.7 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */
@@ -139,9 +138,6 @@ public DLPUserInfo(int uid, int vid, int hostID, String userName) {
   */
 public DLPUserInfo(byte userBlock[]) throws DLPFunctionCallException {
 	int i = 0;
-	boolean flag = false;
-	boolean flag1 = false;
-	boolean flag2 = false;
 
 	try {
 		userID = UnsignedByte.unsignedBytes2Int(userBlock[i++], userBlock[i++], userBlock[i++], userBlock[i++]);
@@ -266,11 +262,11 @@ public byte[] object2Bytes() {
 	data[i++] = (byte)(lastSyncHostID & 0xff);
 	for(int j = 0; j < 8; j++) data[i++] = 0;
 
-	if(uidChanged) data[i] += -128;
-	if(vidChanged) data[i] += 8;
-	if(lastPCIDChanged) data[i] += 64;
-	if(uNameChanged) data[i] += 16;
-	if(lastSyncDateChanged) data[i] += 32;
+	if(uidChanged) data[i] |= CHANGE_USER_ID;
+	if(vidChanged) data[i] |= CHANGE_VIEWER_ID;
+	if(lastPCIDChanged) data[i] |= CHANGE_PC_ID;
+	if(uNameChanged) data[i] |= CHANGE_USERNAME;
+	if(lastSyncDateChanged) data[i] |= CHANGE_SYNC_DATE;
 
 	i++;
 	data[i++] = (byte)(userName.length() + 1);

@@ -20,13 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordWriter.java,v 1.4 2003/05/02 17:37:58 dingodave Exp $
+// $Id: DLPRecordWriter.java,v 1.5 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.io.*;
-import org.jSyncManager.API.Protocol.Util.DLPRecord;
 
 // ==========================================================================
 
@@ -38,8 +37,8 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see java.io.OutputStreamWriter
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:37:58 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+ * @version $Revision: 1.5 $
  */
 public class DLPRecordWriter extends Writer {
     

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoDBXML.java,v 1.9 2003/05/02 18:32:43 dingodave Exp $
+// $Id: MemoDBXML.java,v 1.10 2003/05/08 04:34:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,7 +32,6 @@ import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
 import org.jSyncManager.API.Protocol.Util.JSXMLElement;
-import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
 
 import org.jdom.*;
 
@@ -45,8 +44,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:43 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
+ * @version $Revision: 1.10 $
  */
 public class MemoDBXML extends DLPRecordXML {
     /** org.jdom.Document document */
@@ -113,7 +112,7 @@ public class MemoDBXML extends DLPRecordXML {
         
         tmpelem.addContent(new JSXMLElement("memotext", record.getMemoText()));
         
-        this.getRootElement().addContent(tmpelem);
+        elem.addContent(tmpelem);
         
         return record;
     } // end-method

@@ -20,18 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.10 2003/05/02 16:30:20 dingodave Exp $
+// $Id: JSCSVCell.java,v 1.11 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
-import java.lang.*;
 import java.io.*;
 import java.text.DateFormat;
-import java.util.Calendar;
 import java.util.GregorianCalendar;
-import java.util.StringTokenizer;
-import java.util.Vector;
 
 // ==========================================================================
 
@@ -42,8 +38,8 @@ import java.util.Vector;
  * for all the data items.
  * All binary values will be encoded using the "0x<hex>;" XML-compatible encoding.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 16:30:20 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+ * @version $Revision: 1.11 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {

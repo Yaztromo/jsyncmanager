@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.11 2003/07/17 02:22:49 yaztromo Exp $
+// $Id: SLP.java,v 1.12 2003/09/04 19:27:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:49 $.
-  * @version $Revision: 1.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
+  * @version $Revision: 1.12 $
   */
 
 public class SLP {
@@ -99,48 +99,41 @@ public class SLP {
         * @see <A HREF="http://java.sun.com/j2se/1.3/docs/api/java/lang/Thread.html#run()">java.lang.Thread.run()</A>
         */
 		public void run() {
-			boolean flag = false;
-			boolean flag1 = false;
-			boolean flag2 = false;
-			boolean flag3 = false;
-			boolean flag5 = false;
-			boolean flag7 = false;
-			boolean flag9 = false;
 			while(connected) {
-				boolean flag4 = false;
-				boolean flag6 = false;
-				boolean flag8 = false;
+				boolean flag1 = false;
+				boolean flag2 = false;
+				boolean flag3 = false;
 				SLP_Packet slp_packet = new SLP_Packet();
-				while(!((flag4 & flag6) & flag8)) {
-					boolean flag10 = false;
+				while(!((flag1 & flag2) & flag3)) {
+					boolean flag4 = false;
 					byte byte0 = transport.readByte();
 					if(byte0 == SLP_Packet.PREAMBLE[0]) {
+						flag1 = true;
 						flag4 = true;
-						flag10 = true;
 					}
 					if(byte0 == SLP_Packet.PREAMBLE[1]) {
-						flag10 = true;
-						if(flag4 & (!flag6)) {
-							flag6 = true;
+						flag4 = true;
+						if(flag1 & (!flag2)) {
+							flag2 = true;
 						} else {
-							flag4 = false;
-							flag6 = false;
+							flag1 = false;
+							flag2 = false;
 						}
 					}
 					if(byte0 == SLP_Packet.PREAMBLE[2]) {
-						flag10 = true;
-						if(flag6 & (!flag8)) {
-							flag8 = true;
+						flag4 = true;
+						if(flag2 & (!flag3)) {
+							flag3 = true;
 						} else {
-							flag4 = false;
-							flag6 = false;
-							flag8 = false;
+							flag1 = false;
+							flag2 = false;
+							flag3 = false;
 						}
 					}
-					if(!flag10) {
-						flag4 = false;
-						flag6 = false;
-						flag8 = false;
+					if(!flag4) {
+						flag1 = false;
+						flag2 = false;
+						flag3 = false;
 					}
 				}
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.12 2003/05/02 18:32:43 dingodave Exp $
+// $Id: AddressDBXML.java,v 1.13 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -43,8 +43,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 18:32:43 $.
- * @version $Revision: 1.12 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+ * @version $Revision: 1.13 $
  */
 public class AddressDBXML extends DLPRecordXML {
     /** XML Database name. */
@@ -52,9 +52,6 @@ public class AddressDBXML extends DLPRecordXML {
     /** AddressRecord type name. */
     public static String RECORDNAME = "jSyncManagerAddressRecord";
     AddressRecord record = null;
-    private static int phone_title_ctr = 0;
-    private static int phone_ctr = 0;
-    private static int custom_ctr = 0;
     
     // ==========================================================================
     

@@ -20,12 +20,11 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.18 2003/05/11 06:52:11 dingodave Exp $
+// $Id: MailRecord.java,v 1.19 2003/05/13 19:29:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
-import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Tools.UnsignedByte;
 
@@ -35,8 +34,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 06:52:11 $.
-  * @version $Revision: 1.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 19:29:46 $.
+  * @version $Revision: 1.19 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -154,7 +153,7 @@ public void setRecord(MailRecord record) {
 /** Parse the data fields.
  */
 protected void parseFields() {
-   int i=0;int j;
+   int i=0;
 
    // Check to ensure there is something to parse first.
    // There should be at least 14 bytes.

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.12 2003/07/08 20:48:31 yaztromo Exp $
+// $Id: PADP.java,v 1.13 2003/07/17 02:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/08 20:48:31 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:49 $.
+  * @version $Revision: 1.13 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
@@ -381,7 +381,6 @@ protected int incReadyQueueStart() throws PADP_QueueOverrunException {
   */
 protected byte incTransID() {
    if(more) return transID;
-   byte _tmp = transID;
    if(transID == -2) transID = 1;
 
    if(transID == 127) {
@@ -643,7 +642,7 @@ public void setDebugOutputStream(PrintStream stream) {
   */
 public synchronized void startTickles() {
    if(debugMode) out.println("[PADP] - Enabling Tickles...");
-   tickleTimer = new PacketTimer(3000L, this, false);
+   tickleTimer = new PacketTimer(TICKLE_TIME, this, false);
    tickleTimer.start();
 
    if(interPktTimer != null) {
@@ -695,7 +694,7 @@ public synchronized void timerExpired(PacketTimer packettimer) {
    if(ackTimer != null && packettimer == ackTimer) {
       if(debugMode) out.println("[PADP] - ACK Timer timed-out.  Retries=" + (retries + 1));
 
-      if(retries == 10) {
+      if(retries == maxSendRetries) {
          suspendConnection();
       } else {
          retries++;
@@ -720,7 +719,7 @@ public synchronized void timerExpired(PacketTimer packettimer) {
 
    if(tickleTimer != null && packettimer == tickleTimer) {
       sendTickle();
-      tickleTimer = new PacketTimer(3000L, this, false);
+      tickleTimer = new PacketTimer(TICKLE_TIME, this, false);
       tickleTimer.start();
    }
 } // end-method

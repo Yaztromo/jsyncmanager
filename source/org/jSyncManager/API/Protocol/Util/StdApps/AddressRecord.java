@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.23 2003/05/12 21:59:31 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.24 2003/05/13 17:36:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/12 21:59:31 $.
-  * @version $Revision: 1.23 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 17:36:09 $.
+  * @version $Revision: 1.24 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -61,7 +61,7 @@ public class AddressRecord extends DLPRecord {
    private String country = null;
    private java.lang.String[] customFields = new String[MAX_CUSTOMFIELDS];
    private String note = null;
-   private boolean[] dataFlags = new boolean[MAX_DATAFLAGS];
+   //private boolean[] dataFlags = new boolean[MAX_DATAFLAGS];
    private int contentFlags = 0;
    private int displayForList = 0;
    private int[] phoneFieldOrders = new int[MAX_PHONES];

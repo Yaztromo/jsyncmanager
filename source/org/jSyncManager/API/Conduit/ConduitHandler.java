@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.14 2003/06/17 04:47:40 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.15 2003/06/18 05:32:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 04:47:40 $.
- * @version $Revision: 1.14 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
+ * @version $Revision: 1.15 $
  */
 
 public final class ConduitHandler {
@@ -1089,8 +1089,6 @@ public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPre
 
 public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, NotConnectedException {
 	byte byte0 = 0;
-	Object obj = null;
-	Object obj1 = null;
 	DLPDatabase dbName1 = dbName;
 	DLPDatabaseInfo dbNameinfo = dbName1.getDatabaseInfo();
 

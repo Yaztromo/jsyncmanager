@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 1.7 2003/07/15 21:27:10 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 1.8 2003/09/04 17:42:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** A class to store information on a handheld database.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 17:42:23 $.
+  * @version $Revision: 1.8 $
   */
 public class DLPDatabaseInfo implements Serializable {
    /** A flag to denote that this database should be excluded from synchronization.    */
@@ -78,7 +78,6 @@ DLPDatabaseInfo() {
  */
 public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
 	int i = 0;
-	boolean flag = false;
 
 	try {
 		int j = UnsignedByte.intValue(dbInfoData[i++]);

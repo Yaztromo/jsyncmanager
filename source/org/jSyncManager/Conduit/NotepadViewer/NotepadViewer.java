@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewer.java,v 1.8 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: NotepadViewer.java,v 1.9 2003/09/10 00:18:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -29,7 +29,6 @@ import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 import org.jSyncManager.API.Protocol.NotConnectedException;
 import org.jSyncManager.API.Conduit.*;
-import org.jSyncManager.API.Threads.Synchronizer;
 
 import java.io.*;
 import java.util.*;
@@ -43,7 +42,7 @@ import java.awt.image.*;
   * in a standard graphic format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.8 $
+  * @version $Revision: 1.9 $
   */
 
 public final class NotepadViewer extends AbstractConduit {
@@ -80,7 +79,6 @@ public final class NotepadViewer extends AbstractConduit {
          byte dbID=ch.openDatabase("npadDB", (byte)(DLPDatabase.READ_MODE | DLPDatabase.WRITE_MODE));
 
          int c=ch.getOpenDatabaseInfo(dbID);
-         DLPRecord temp;
 
          npPanel.clearImages();
 

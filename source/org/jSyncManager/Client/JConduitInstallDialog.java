@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.9 2003/07/15 21:14:29 yaztromo Exp $
+// $Id: JConduitInstallDialog.java,v 1.10 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:14:29 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
+ * @version $Revision: 1.10 $
  */
 
 public final class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
@@ -55,8 +55,6 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
    JButton cancelButton  = new JButton(rb.getString("cancel_button"));
    private JRadioButton newentry = null;
    private JTextField entryField = new JTextField();
-    
-   private String selected = null;
     
    class JConduitRadioButton extends JRadioButton {
       AbstractConduit conduit = null;
@@ -204,8 +202,7 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
    protected boolean checkConduit(String name) {
       boolean result = false;
       try {
-         Class testclass = Class.forName(name);
-         //System.err.println("Loading " + name);
+         Class.forName(name);
          result = true;
       } catch (ExceptionInInitializerError err) {
          System.err.println("Error in Initializer for " + name);

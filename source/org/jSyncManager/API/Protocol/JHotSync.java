@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.14 2003/06/18 05:32:15 dingodave Exp $
+// $Id: JHotSync.java,v 1.15 2003/09/04 19:27:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,8 +28,6 @@ package org.jSyncManager.API.Protocol;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.API.Tools.UnsignedByte;
-import java.io.IOException;
-import java.io.PrintStream;
 import java.util.Calendar;
 
 // ==========================================================================
@@ -37,8 +35,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:15 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/04 19:27:20 $.
+  * @version $Revision: 1.15 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -422,7 +420,6 @@ public void disconnect(char reasonCode) throws NotConnectedException {
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public DLPBlock getApplicationBlock(byte dbID, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
-   Object obj = null;
    byte pktData1[][] = new byte[1][6];
    int k = 0;
    pktData1[0][k++] = dbID;
@@ -538,7 +535,6 @@ public SLP getSLPHandler() {
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
 public DLPBlock getSortBlock(byte dbID, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
-   Object obj = null;
    byte pktData1[][] = new byte[1][6];
    int k = 0;
    pktData1[0][k++] = dbID;

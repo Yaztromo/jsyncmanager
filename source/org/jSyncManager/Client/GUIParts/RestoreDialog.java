@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RestoreDialog.java,v 1.1 2003/07/09 09:09:39 yaztromo Exp $
+// $Id: RestoreDialog.java,v 1.2 2003/09/10 00:18:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
   * backup sets, and allow the user to select through them for one to use during
   * a backup procedure.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/09 09:09:39 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 00:18:15 $.
+  * @version $Revision: 1.2 $
   */
 
 public class RestoreDialog extends JDialog implements ActionListener, ListSelectionListener {
@@ -51,7 +51,6 @@ public class RestoreDialog extends JDialog implements ActionListener, ListSelect
    private JLabel directionsLabel = null;
    private JList backupSetList = null;
    private JPanel buttonPanel = null;
-   private String selectedElement = null;
    private JPanel mainPanel = null;
    private ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
    private DefaultListModel listModel = null;

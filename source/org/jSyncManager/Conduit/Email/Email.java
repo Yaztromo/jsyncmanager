@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Email.java,v 1.15 2003/09/09 17:17:44 yaztromo Exp $
+// $Id: Email.java,v 1.16 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 package org.jSyncManager.Conduit.Email;
 
@@ -29,7 +29,6 @@ import org.jSyncManager.API.Protocol.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 import org.jSyncManager.API.Threads.Synchronizer;
-import org.jSyncManager.API.Tools.UnsignedByte;
 
 import java.io.*;
 import java.awt.*;
@@ -46,7 +45,7 @@ import javax.mail.internet.*;
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
  * <br> Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.15 $
+ * @version $Revision: 1.16 $
  */
 
 public final class Email extends AbstractConduit {
@@ -103,7 +102,6 @@ public final class Email extends AbstractConduit {
       MailAppBlock mailAppBlock=null;
       MailRecord mailRec=null;
       byte dbHandle=0;
-      int pos;
       StringWriter sw=new StringWriter();
       PrintWriter pw=new PrintWriter(sw, true);
       String propname = Synchronizer.getHomeDirectory()+System.getProperty("file.separator")+PROP_FILENAME;
@@ -185,9 +183,6 @@ public final class Email extends AbstractConduit {
          getHandler().postToLog("INBOX: "+inbox_no+" records:");
          getHandler().postToLog("SENT: "+sent_no+" records:");
 
-         // Fetch all email
-         Vector inboxEmails = new Vector(1,1);
-            
          readMap();
 
          for (int i = 0; i < getEmail_connections(getHandler()).size(); i++) {
@@ -223,7 +218,7 @@ public final class Email extends AbstractConduit {
                   tmp.sendMail();
                   getHandler().stopTickles();
                   tmp.setCategory(sent);
-                  int newID = getHandler().writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmp);
+                  getHandler().writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmp);
                }
             }
          }
@@ -239,9 +234,9 @@ public final class Email extends AbstractConduit {
                      PopMail tmpmail = new PopMail((MailRecord)tmpvec.elementAt(k), popbase);
                      //tmpmail.setAttributes(DLPRecord.DIRTY);
                      Vector msgs = tmpmail.getMsgs();
-                     if (tmpmail.getMsgs().size() > 0 && !exists(((MimeMessage)tmpmail.getMsgs().elementAt(k)).getMessageID())) {
+                     if (msgs.size() > 0 && !exists(((MimeMessage)msgs.elementAt(k)).getMessageID())) {
                         int newID = getHandler().writeRecord(dbHandle, DLPRecord.DIRTY, (DLPRecord)tmpmail);
-                        getMap().put(Integer.toString(newID), ((MimeMessage)tmpmail.getMsgs().elementAt(k)).getMessageID());
+                        getMap().put(Integer.toString(newID), ((MimeMessage)msgs.elementAt(k)).getMessageID());
                      }
                   }
                   getHandler().stopTickles();
@@ -258,8 +253,6 @@ public final class Email extends AbstractConduit {
          getHandler().resetRecordIndex(dbHandle);
          for (int del = 0; del < getHandler().getOpenDatabaseInfo(dbHandle); del++) {
             mailRec = new MailRecord(getHandler().readRecordByIndex(dbHandle, (char)del));
-            boolean deleted = mailRec.checkAttribute(DLPRecord.DELETED);
-            boolean contained = map.containsKey(Integer.toString(mailRec.getRecordID()));
             if (mailRec.checkAttribute(DLPRecord.DELETED) && map.containsKey(Integer.toString(mailRec.getRecordID()))) {
                map.remove(Integer.toString(mailRec.getRecordID()));
             }

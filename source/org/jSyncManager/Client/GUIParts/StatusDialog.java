@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StatusDialog.java,v 1.8 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: StatusDialog.java,v 1.9 2003/09/10 00:18:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -29,18 +29,14 @@ import java.awt.*;
 import java.util.ResourceBundle;
 import javax.swing.*;
 import org.jSyncManager.Client.*;
-import org.jSyncManager.API.Threads.Synchronizer;
-import org.jSyncManager.Conduit.DefaultConduit;
-import org.jSyncManager.API.Protocol.Util.DLPDatabaseSet;
-import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
 
 // ==========================================================================
 
 /** The synchronization status pop-up dialog class.
   * This class displays the synchronization status dialog during synchronization.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 00:18:15 $.
+  * @version $Revision: 1.9 $
   */
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
    private ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
@@ -51,13 +47,6 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
    private JPanel ButtonPanel;
    private JButton btnCancel;
 
-   private JButton startSyncButton = null;
-   private JButton midSyncButton = null;
-   private JButton endSyncButton = null;
-   private ImageIcon startSyncIcon = null;
-   private ImageIcon midSyncIcon = null;
-   private ImageIcon endSyncIcon = null;
-    
 // ==========================================================================
 
    /** Creates new StatusDialog object.

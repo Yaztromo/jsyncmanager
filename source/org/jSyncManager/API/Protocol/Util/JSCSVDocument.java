@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVDocument.java,v 1.12 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: JSCSVDocument.java,v 1.13 2003/06/18 05:32:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -40,8 +40,8 @@ import java.util.Vector;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
- * @version $Revision: 1.12 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
+ * @version $Revision: 1.13 $
  */
 public class JSCSVDocument extends java.lang.Object {
     private Vector document = null;
@@ -354,8 +354,6 @@ public void writeDocument(BufferedWriter outputfile) throws java.io.IOException 
  * @exception java.io.IOException
  */
 public void writeDataRow(BufferedWriter outputfile, int row) throws java.io.IOException {
-   int indent = 0;
-        
    for (int col = 0; col < ((Vector)document.elementAt(row)).size(); col++) {
       JSCSVCell element = getCell(row, col);
       if (element != null) {
@@ -588,7 +586,6 @@ public float[] readFloatArrayCell(JSCSVCell  node) {
  * @return double value.
  */
 public double readDoubleCell(JSCSVCell  node) {
-   double tmp = (double)0.0;
    return node.unescapeDouble();
 } // end-method
     

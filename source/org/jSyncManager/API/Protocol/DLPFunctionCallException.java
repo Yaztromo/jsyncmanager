@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPFunctionCallException.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: DLPFunctionCallException.java,v 1.5 2003/04/23 00:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Protocol;
   * This exception is thrown by methods in the JHotSync class
   * whenever a DLP error is reported by the Palm.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:49 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DLPFunctionCallException extends Exception {
@@ -85,15 +85,6 @@ public DLPFunctionCallException(String s, int errorCode) {
 
 public int getErrorCode() {
 	return errorCode;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-/** Calls to this method sets the error code associated with this class.
-  * @param newValue the new error code.
-  */
-private void setErrorCode(int newValue) {
-	this.errorCode = newValue;
 } // end-method
 
 // ==========================================================================

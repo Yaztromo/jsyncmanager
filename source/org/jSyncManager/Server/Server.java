@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.10 2003/06/26 02:25:24 yaztromo Exp $
+// $Id: Server.java,v 1.11 2003/09/09 21:56:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -42,8 +42,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:24 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 21:56:47 $.
+  * @version $Revision: 1.11 $
   */
 
 public class Server implements SynchronizerListener {
@@ -53,7 +53,6 @@ public class Server implements SynchronizerListener {
    private SLPTransportInterface transports[];
    private boolean timeSync=false;
    private Properties props=new Properties();
-   private boolean enableNetSync = false;
 
 // --------------------------------------------------------------------------
 
@@ -208,16 +207,7 @@ public class Server implements SynchronizerListener {
      * @param num the instance number to configure.
      */
    private void configSynchronizer(int num) {
-      // Get the speed value for this synchronizer
-
-      try {
-         int speed=Integer.parseInt(props.getProperty("jsyncman.server.speed."+num));
-         synchronizers[num]=new Synchronizer(transports[num], this);   
-      } catch (Exception e) {
-         System.err.println("*** Property \"jsyncman.server.speed."+num+"\" contains an invalid value.");
-         System.err.println("Please make sure that the property is a positive integer and retry.");
-         System.exit(7);
-      }
+      synchronizers[num]=new Synchronizer(transports[num], this);   
    } // end-method
 
 // --------------------------------------------------------------------------

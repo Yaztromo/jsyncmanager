@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Deleter.java,v 1.10 2003/09/09 22:08:36 yaztromo Exp $
+// $Id: Deleter.java,v 1.11 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -28,10 +28,7 @@ package org.jSyncManager.Conduit.Deleter;
 import org.jSyncManager.API.Conduit.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Conduit.ConduitHandler;
-import org.jSyncManager.API.Conduit.ConduitHandlerException;
-import java.util.Vector;
 import org.jSyncManager.API.Protocol.NotConnectedException;
-import org.jSyncManager.API.Conduit.AbstractConduit;
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.BorderLayout;
@@ -43,8 +40,8 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:08:36 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
+  * @version $Revision: 1.11 $
   */
 
 public final class Deleter extends AbstractConduit implements ItemListener {

@@ -20,23 +20,20 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractInstaller.java,v 1.3 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: AbstractInstaller.java,v 1.4 2003/04/23 00:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
 
 import org.jSyncManager.API.Protocol.Util.*;
-import org.jSyncManager.API.Conduit.ConduitHandler;
-import org.jSyncManager.API.Conduit.ConduitHandlerException;
 import org.jSyncManager.API.Protocol.NotConnectedException;
-import org.jSyncManager.API.Conduit.AbstractConduit;
 
 /** An Abstract jConduit used to install whole databases to the handheld.
   * This jConduit allows you to create your own jConduit to install whole databases,
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADPFragmentSet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: PADPFragmentSet.java,v 1.6 2003/05/01 05:48:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
   * This class provides the functionality to fragment and defragment
   * PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
+  * @version $Revision: 1.6 $
   */
 
 public class PADPFragmentSet implements Serializable {
@@ -102,7 +102,6 @@ int bytesReceived() {
 static PADPFragmentSet fragmentPacket(byte data[], byte src, byte dest, byte transID) throws PADP_PacketTooBigException {
 	if(data.length > 65535) throw new PADP_PacketTooBigException("[PADP] > Packet for transmission over 64k in length.");
 	PADPFragmentSet fragSet = new PADPFragmentSet();
-	boolean flag = false;
 	int k = data.length;
 	int j;
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 1.11 2003/05/02 17:59:00 dingodave Exp $
+// $Id: DateBookDBXML.java,v 1.12 2003/05/08 04:34:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,7 +30,6 @@ import java.util.Calendar;
 import java.util.List;
 import org.jSyncManager.API.Protocol.Util.DLPRecordXML;
 
-import org.jSyncManager.API.Protocol.Util.JSXMLDocument;
 import org.jSyncManager.API.Protocol.Util.JSXMLElement;
 import org.jSyncManager.API.Protocol.Util.JSXMLDate;
 
@@ -44,8 +43,8 @@ import org.jSyncManager.API.Protocol.Util.JSXMLDate;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:59:00 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
+ * @version $Revision: 1.12 $
  */
 public class DateBookDBXML extends DLPRecordXML {
    public static String XMLNAME = "jSyncManagerDateBookDB";
@@ -106,8 +105,8 @@ public DateBookRecord insertRecord(DateBookRecord rec) {
    super.insertRecord(this.record, tmpelem);
 
    DateBookRecordEntry tmp = record.getFirstEntry();
-   if (record.getFirstEntry() != null) {
-      tmpelem.addContent(DBRecordEntry(record.getFirstEntry()));
+   if (tmp != null) {
+      tmpelem.addContent(DBRecordEntry(tmp));
    }
 
    if (record.getNote() != null && record.getNote().length() != 0) {

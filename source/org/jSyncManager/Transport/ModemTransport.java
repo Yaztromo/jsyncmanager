@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.15 2003/05/08 04:34:22 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.16 2003/06/18 05:32:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -28,7 +28,6 @@ package org.jSyncManager.Transport;
 import java.io.*;
 import java.util.*;
 import javax.comm.*;
-import org.jSyncManager.API.Tools.UnsignedByte;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -42,8 +41,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:22 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
+  * @version $Revision: 1.16 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -194,7 +193,6 @@ public String getTransportName() {
 
 private static Vector getPortNames() {
 	Vector v  = new Vector();
-	int i = 0;
 	Enumeration enumeration = null;
 
 	try {
