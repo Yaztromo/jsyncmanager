@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.7 2003/08/13 06:20:46 yaztromo Exp $
+// $Id: Launcher.java,v 1.8 2003/09/03 02:05:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -50,7 +50,7 @@ import java.util.ResourceBundle;
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.7 $
+  * @version $Revision: 1.8 $
   */
 
 public class Launcher {
@@ -120,8 +120,15 @@ public static final void main(String args[]) {
       } /* endif */
    } /* endif */
 
-   // Default -- run the Swing GUI
-   org.jSyncManager.Client.Client.main(getParams(args));
+   // If no parameters are specified, run the Swing GUI client
+   if (args==null || args.length==0 || args[0].equals("--gui")) {
+      org.jSyncManager.Client.Client.main(getParams(args));
+      return;
+   } /* endif */
+
+   // Default -- show help.
+   showHelp("jsyncman.launcher.help.");
+   System.exit(0);
 
 } // end-method
 
