@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCard.java,v 1.3 2004/06/17 05:35:43 dingodave Exp $
+// $Id: vCard.java,v 1.5 2004/07/06 02:17:17 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Protocol.Util.vTypes.vEntity.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/06/17 05:35:43 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 02:17:17 $.
+ * @version $Revision: 1.5 $
  */
 public class vCard extends vObject {
 
@@ -55,7 +55,13 @@ public class vCard extends vObject {
     * @see org.jSyncManager.API.Protocol.StdApps.AddressRecord
     */   
    public AddressRecord record = null;
-    
+
+   /** 
+    * BufferedReader variable in case a vObject is contained within this
+    * vCard, such as vAgent, etc.
+    */
+   private BufferedReader reader = null;
+   
 // ==========================================================================
     
    /**
@@ -73,7 +79,8 @@ public class vCard extends vObject {
     * @throws ParseException Text parsing exception
     * @throws IOException IOException from BufferedReader input
     */   
-   public vCard(BufferedReader reader) throws ParseException, IOException {
+   public vCard(BufferedReader tmpreader) throws ParseException, IOException {
+      this.reader = tmpreader;
       parse(reader);
    } // end-constructor
    
@@ -92,24 +99,10 @@ public class vCard extends vObject {
     
 // --------------------------------------------------------------------------
     
-   protected void parse(BufferedReader reader) throws ParseException, IOException {
-      String line = null;
+    protected void parse(String line) throws ParseException, IOException {
       vProperty tmpprop = null;
       
-      super.parse(reader);
-      
-      while ((line = reader.readLine()) != null && isStarted()) {
-         if (line.length() == 0) {
-            continue;
-         }
-         if (!isStarted()) {
-            continue;
-         }
-         if (line.trim().startsWith(END)) {
-            setStarted(false);
-            break;
-         }
-         
+      if (isStarted()) {
          if (line.trim().startsWith("AGENT:")) {
             tmpprop = new vAgent(reader);
          }
@@ -125,11 +118,11 @@ public class vCard extends vObject {
          else {
             tmpprop = new vCardProperty(line);
          }
-         
+
          if (tmpprop.isGrouped()) {
             vPropertyGroup group = findGroup(tmpprop.getGroup());
             boolean found = false;
-            
+
             for (int i = 0; i < getProperties().size(); i++) {
                if (((vPropertyGroup)getProperties().elementAt(i)) instanceof vPropertyGroup &&
                ((vPropertyGroup)getProperties().elementAt(i)).getName().equals(group.getName())) {
@@ -260,7 +253,9 @@ public class vCard extends vObject {
       while (iter.hasNext()) {
          java.lang.Object tmpobj = iter.next();
          if (tmpobj instanceof vProperty) {
-            tmpstr += ((vProperty)tmpobj).toString() + CRLF;
+            vProperty tmpobj2 = ((vProperty)tmpobj);
+            String newstr = tmpobj2.toString();
+            tmpstr += newstr + CRLF;
          }
          else {
             if (tmpobj instanceof vPropertyGroup) {
@@ -325,7 +320,9 @@ public class vCard extends vObject {
             exc.printStackTrace(System.err);
          }
       }
-   } // end-method
+   }
+   
+ // end-method
 
 // ==========================================================================
     

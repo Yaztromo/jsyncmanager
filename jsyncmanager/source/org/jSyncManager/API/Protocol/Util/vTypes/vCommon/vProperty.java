@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vProperty.java,v 1.4 2004/06/17 05:35:43 dingodave Exp $
+// $Id: vProperty.java,v 1.8 2004/07/06 01:06:31 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
@@ -38,10 +38,10 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecord.
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;.
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/06/17 05:35:43 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 01:06:31 $.
+ * @version $Revision: 1.8 $
  */
-public abstract class vProperty extends org.jSyncManager.API.Protocol.Util.vTypes.vCommon.vObject {
+public class vProperty extends org.jSyncManager.API.Protocol.Util.vTypes.vCommon.vObject {
    private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
 
    private String name = null;
@@ -92,7 +92,7 @@ public abstract class vProperty extends org.jSyncManager.API.Protocol.Util.vType
     */
    public vProperty(BufferedReader reader) throws java.text.ParseException, java.io.IOException {
       this();
-      super.parse(reader);
+      parse(reader);
    } // end-constructor
 
 // --------------------------------------------------------------------------
@@ -102,14 +102,14 @@ public abstract class vProperty extends org.jSyncManager.API.Protocol.Util.vType
     * @param newline String value of line to be parsed.
     * @throws ParseException in case of String parsing not containing valid content.
     */   
-   protected void parse(BufferedReader reader) throws java.text.ParseException, java.io.IOException {
-      String newline = null;
-      
-      super.parse(reader);
-      if ((newline = reader.readLine()) != null) {
-         parse(newline);
-      }
-   }
+//   protected void parse(BufferedReader reader) throws java.text.ParseException, java.io.IOException {
+//      String newline = null;
+//      
+//      super.parse(reader);
+//      if ((newline = readFoldedLine(reader)) != null) {
+//         parse(newline);
+//      }
+//   }
       
 // --------------------------------------------------------------------------
     
@@ -123,7 +123,7 @@ public abstract class vProperty extends org.jSyncManager.API.Protocol.Util.vType
       
       if (!(line.trim().startsWith("BEGIN") || line.trim().startsWith("END"))) {
          if (line.indexOf(":") < 0) {
-            throw new java.text.ParseException("Error parsing vProperty: Invalid format", 0);
+            throw new java.text.ParseException("Error parsing vProperty: Invalid format\n(" + line + ")", 0);
          }
          else {
             if (line.indexOf(";") > 0) {
@@ -235,6 +235,19 @@ public abstract class vProperty extends org.jSyncManager.API.Protocol.Util.vType
       }
       tmpstr += ":" + getValue().toString();
       
+      // According to RFC2445, lines should not be more than 75 "octets" long
+      if (tmpstr.length() > 75) {
+         String newstr = tmpstr;
+         tmpstr = new String();
+         while (newstr.length() > 75) {
+            if (tmpstr.length() > 0) {
+               tmpstr += System.getProperty("line.separator") + " ";
+            }
+            tmpstr += newstr.substring(0,75);
+            newstr = newstr.substring(newstr.length() > 75 ? 75 : newstr.length());
+         }
+         tmpstr += System.getProperty("line.separator") + " " + newstr;
+      }
       return tmpstr;
    } //end-method
    

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObject.java,v 1.5 2004/07/06 02:04:16 dingodave Exp $
+// $Id: vObject.java,v 1.6 2004/07/06 05:08:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.vTypes.vCommon;
@@ -35,10 +35,10 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
 /** Base object class for vTypes.
  * 
  * @author dingodave
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 02:04:16 $.
- * @version $Revision: 1.5 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/06 05:08:09 $.
+ * @version $Revision: 1.6 $
  */
-public class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
+public abstract class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
    private static java.util.ResourceBundle vObjectResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Protocol.Util.vTypes.Resources.Text.JSyncManVObjectResources");
    
    /**
@@ -100,16 +100,53 @@ public class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
       if (reader.markSupported()) {
          reader.mark(256);
       }
-      while ((line = reader.readLine()) != null) {
+      while ((line = readFoldedLine(reader)) != null) {
          if (line.trim().length() > 0) {
             if (line.trim().startsWith(BEGIN)) {
                setStarted(true);
-               break;
+               if (reader.markSupported()) {
+                  reader.mark(256);
+               }
             }
             else {
                if (line.trim().startsWith(END)) {
                   setStarted(false);
-                  break;
+                  if (reader.markSupported()) {
+                     reader.mark(256);
+                  }
+               }
+               else {
+                  parse(line);
+                  if (reader.markSupported()) {
+                     reader.mark(256);
+                  }
+               }
+            }
+         }
+      }
+   }
+   
+// --------------------------------------------------------------------------
+
+   abstract protected void parse(String line) throws java.text.ParseException, java.io.IOException;
+   
+// --------------------------------------------------------------------------
+
+   protected String readFoldedLine(BufferedReader reader) throws IOException {
+      StringBuffer line = null;
+      char ch = '\0';
+      int tmp = -1;
+
+      while ((tmp = reader.read()) != -1) {
+         ch = (char)tmp;
+         
+         if (ch == 0x0D) {
+            ch = (char)reader.read();
+            if (ch == 0x0A) {
+               reader.mark(256);
+               ch = (char)reader.read();
+               if (ch == 0x20 || ch == 0x09) {
+                  continue;
                }
                else {
                   reader.reset();
@@ -117,7 +154,30 @@ public class vObject extends org.jSyncManager.API.Protocol.Util.DLPRecord {
                }
             }
          }
+         else {
+            if (System.getProperty("line.separator").equals("\n") && ch == '\n') {
+               reader.mark(256);
+               ch = (char)reader.read();
+               if (ch == 0x20 || ch == 0x09) {
+                  continue;
+               }
+               else {
+                  reader.reset();
+                  break;
+               }
+            }
+            else {
+               if (line == null) {
+                  line = new StringBuffer();
+               }
+               line.append(ch);
+            }
+         }
       }
+
+      String result = line == null ? null : line.toString();
+      
+      return result;
    }
    
 // --------------------------------------------------------------------------
