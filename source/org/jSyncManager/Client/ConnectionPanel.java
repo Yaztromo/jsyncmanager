@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,19 +37,32 @@ import javax.swing.*;
  */
 
 import org.jSyncManager.Client.Layout.TableLayout;
+import org.jSyncManager.API.Threads.Synchronizer;
+import org.jSyncManager.Transport.*;
+import org.jSyncManager.API.Transport.*;
+import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
+
 import java.awt.*;
-import java.util.ResourceBundle;
+import java.util.*;
+import java.io.*;
 
 public class ConnectionPanel extends AbstractSettingsPanel {
 
   private JComboBox connection;
+  private SLPTransportInterface[] transports;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
+  private ResourceBundle resources=(ResourceBundle)ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
 
   public ConnectionPanel(UserPreferences preferences) {
     super(preferences);
-    this.addPluginSettings(buildDockPanel());
-    this.addPluginSettings(buildModemPanel());
-    this.addPluginSettings(buildUSBPanel());
+    try {
+      populatePanel();
+      connection.setSelectedIndex(0);
+    } /* endtry */
+    catch (Exception e) {
+       e.printStackTrace(System.err);
+       System.exit(33);
+    } /* endcatch */
   }
 
   protected Object getSelectedPlugin() {
@@ -90,90 +103,96 @@ public class ConnectionPanel extends AbstractSettingsPanel {
 
   }
 
-  protected PluginSettings buildDockPanel() {
+protected void populatePanel() throws Exception {
+   // Query the transport list from the properties file
+   StringBuffer sb=new StringBuffer();
+  	String s = Synchronizer.getHomeDirectory();
+	String s1 = System.getProperty("file.separator");
 
-    PluginSettings settings = new PluginSettings();
-    settings.setName("Java Communications Serial API");
+   sb.append(s);
+	if(!s.endsWith(s1)) {
+		sb.append(s1);
+	} 
 
-    JTextField textField = new JTextField();
-    JCheckBox box = new JCheckBox();
-    box.setOpaque(false);
+   sb.append("jsyncman_transports.properties");
+   File transFile=new File(sb.toString());
+   if (!transFile.exists()) {
+      // Transports file doesn't exist.  Create a basic one.
+      FileWriter fw=new FileWriter(transFile);
+      PrintWriter pw=new PrintWriter(fw);
+      pw.println("# jSyncManager Transport Properties File\n");
+      pw.println("jsyncman.transport.0=CommAPITransport\n");
+      pw.println("jsyncman.transport.1=ModemTransport\n");
+      pw.println("jsyncman.transport.2=JUSBTransport\n");
+      pw.flush();fw.flush();
+      pw.close();fw.close();
+   } /* endif */
 
-    JComboBox commPort = new JComboBox();
-    commPort.addItem("Comm 1");
-    commPort.addItem("Comm 3");
-    commPort.addItem("Comm 4");
-    commPort.addItem("LPTI 1");
+   FileInputStream fis;
+   try {
+      fis=new FileInputStream(transFile);
+   } /* endtry */
+   catch (FileNotFoundException e) {
+      // Properties file not found!
+       JOptionPane.showMessageDialog(null, resources.getString("comselect.transpropfoferr"),
+         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+       throw new Exception("File \"jsyncman_transports.properties\" not found!");
+   } /* endcatch */
 
-    JComboBox commSpeed = new JComboBox();
-    commSpeed.addItem("9600");
-    commSpeed.addItem("19200");
-    commSpeed.addItem("57600");
-    commSpeed.addItem("115200");
+   Properties props=new Properties();
+   props.load(fis);
 
-    settings.addField(commPort, "Comm Port");
-    settings.addField(commSpeed, "Comm Speed");
-    settings.addField(box, "Check box");
+   int i=0;
+   Vector values=new Vector();
+   String last=null;
 
-    return settings;
+   do {
+      last=props.getProperty("jsyncman.transport."+i);
+      if (last==null) break;
+      values.addElement(last);
+      i++;
+   } while (true); /* enddo */
 
-  }
+   if (i==0) {
+       JOptionPane.showMessageDialog(null, resources.getString("comselect.notransports"),
+         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+       throw new Exception("File \"jsyncman_transports.properties\" contains no transports!");
+   } /* endif */
 
-  protected PluginSettings buildModemPanel() {
+   // Load the transports
+   Vector v1=new Vector();
+   Class c;
+   for (int j=0;j<i;j++) {
+      try {
+         c=Class.forName("org.jSyncManager.Transport."+values.elementAt(j));
+         v1.addElement(c.newInstance());
+      } /* endtry */
+      catch (Throwable t) {
+         // Argh.  The user has a transport in their properties file that doesn't actually exist.
+         // We won't do anything here.  If it doesn't exist, it won't get added to the Vector.
+         System.err.println(t.toString());
+      } /* endcatch */
+   } /* endfor */
 
-    PluginSettings panel = new PluginSettings();
-    panel.setName("Java Communications Dock API");
+   if (v1.size()==0) {
+      // We didn't find any Transports...
+       JOptionPane.showMessageDialog(null, resources.getString("comselect.notransportsfound"),
+         resources.getString("comselect.transpropfoftitle"), JOptionPane.ERROR_MESSAGE);
+       throw new Exception("Couldn't find any of the transports listed in file \"jsyncman_transports.properties\"!");
+   } /* endif */
 
-    JTextField textField = new JTextField();
-    JCheckBox box = new JCheckBox();
-    box.setOpaque(false);
+   PluginSettings ps = null;
 
-    JComboBox commPort = new JComboBox();
-    commPort.addItem("Comm 1");
-    commPort.addItem("Comm 3");
-    commPort.addItem("Comm 4");
-    commPort.addItem("LPTI 1");
+   transports=new SLPTransportInterface[v1.size()];
 
-    JComboBox commSpeed = new JComboBox();
-    commSpeed.addItem("9600");
-    commSpeed.addItem("19200");
-    commSpeed.addItem("57600");
-    commSpeed.addItem("115200");
+   for (i=0;i<v1.size();i++) {
+      transports[i]=(SLPTransportInterface)v1.elementAt(i);
+      ps=new PluginSettings();
+      ps.setName(transports[i].getTransportName());
+      ps.setDescription(transports[i].getTransportDescription());
+      ps.setFieldsJPanel(transports[i].getConfigPanel());
+      addPluginSettings(ps);      
+   } /* endfor */
+} // end-method
 
-    JTextField initString = new JTextField();
-
-    panel.addField(textField, "Text Field");
-    panel.addField(commPort, "Comm Port");
-    panel.addField(commSpeed, "Comm Speed");
-    panel.addField(box, "Check box");
-    panel.setDescription("<b>About jUSB ConnectionSettings</b><br>Sing, O goddess, the anger of Achilles son of Peleus, that brought countless ills upon the Achaeans. Many a brave soul did it send hurrying down to Hades, and many a hero did it yield a prey to dogs and vultures, for so were the counsels of Jove fulfilled from the day on which the son of Atreus, king of men, and great Achilles, first fell out with one another.");
-
-    return panel;
-
-  }
-
-  protected PluginSettings buildUSBPanel() {
-
-    PluginSettings panel = new PluginSettings();
-    panel.setName("jUSB");
-
-    JTextField textField = new JTextField();
-    JCheckBox box = new JCheckBox();
-    box.setOpaque(false);
-
-    JComboBox commSpeed = new JComboBox();
-    commSpeed.addItem("Blue");
-    commSpeed.addItem("Red");
-    commSpeed.addItem("Orange");
-    commSpeed.addItem("Green");
-
-    JTextField initString = new JTextField();
-
-    panel.addField(commSpeed, "Color");
-    panel.addField(textField, "Name");
-
-    return panel;
-
-  }
-
-}
+} // end-class

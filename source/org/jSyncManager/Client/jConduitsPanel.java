@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -58,9 +58,9 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
     jConduitNames = new ArrayList();
 
     ConnectionPanel panel = new ConnectionPanel(preferences);
-    this.addPluginSettings(panel.buildDockPanel());
-    this.addPluginSettings(panel.buildModemPanel());
-    this.addPluginSettings(panel.buildUSBPanel());
+    //this.addPluginSettings(panel.buildDockPanel());
+    //this.addPluginSettings(panel.buildModemPanel());
+    //this.addPluginSettings(panel.buildUSBPanel());
 
   }
 
