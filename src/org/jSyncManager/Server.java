@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
+// $Id: Server.java,v 1.4 2002/11/02 09:28:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager;
@@ -26,8 +26,8 @@ import java.rmi.*;
 /**
  * Insert the type's description here.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
- * @version $Revision: 1.3 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 09:28:16 $.
+ * @version $Revision: 1.4 $
  */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, RemoteManagementListener {
@@ -174,7 +174,7 @@ private void configSynchronizer(int num) {
 
 	try {
 		int speed=Integer.parseInt(props.getProperty("jsyncman.server.speed."+num));
-		synchronizers[num]=new Synchronizer(transports[num], speed, this);	
+		synchronizers[num]=new Synchronizer(transports[num], this);	
 	} catch (Exception e) {
 		System.out.println("*** Property \"jsyncman.server.speed."+num+"\" contains an invalid value.");
 		System.out.println("Please make sure that the property is a positive integer and retry.");
@@ -195,43 +195,19 @@ private void configTransport(int num) {
 		System.exit(4);
 	}
 		
-	// Next get the port name
-	String port=props.getProperty("jsyncman.server.port."+num).trim();
-	if(type==null || !hasPort(type, port)) {
-		System.out.println("*** Invalid serial port was specified in property \"jsyncman.server.port."+num+"\"");
-		System.out.println("Valid ports for this transport type are:");
-		String[] portNames;
-		if(type.equals("dock")) {
-			portNames=CommAPITransport.getPortNames();
-		} else {
-			portNames=ModemTransport.getPortNames();
-		}
-		for(int i=0;i<portNames.length;i++) {
-			System.out.println("     "+portNames[i]);
-		}
-		System.exit(5);
-	}
-
-	// If type == modem, get the init string
-	String initString=null;
-	if(type.equals("modem")) {
-		initString=props.getProperty("jsyncman.server.initString."+num).trim();
-		if(initString==null) initString=new String("ATZ");
-	}
-	
 	// Initialize the transport
 	try {
 		if(type.equals("dock")) {
-			transports[num]=new CommAPITransport(port);
+			transports[num]=new CommAPITransport();
 		} else {
-			transports[num]=new ModemTransport(port, initString);
+			transports[num]=new ModemTransport();
 		}
+      transports[num].initialize(props, num);
+
 	} catch (Exception e) {
-		System.out.println("*** Caught exception initializing transport "+num+".");
-		System.out.println("The server encountered an exception while attempting to create a ");
-		System.out.println("   Type   = "+type);
-		System.out.println("   Port   = "+port);
-		if(type.toLowerCase().equals("modem")) System.out.println("   Init   = "+initString);
+		System.err.println("*** Caught exception initializing transport "+num+".");
+		System.err.println("The server encountered an exception while attempting to create a Transport.");
+		System.err.println(transports[num].toString());
 		System.out.println("   Exception: "+e.toString());
 		System.exit(6);
 	}
@@ -353,7 +329,7 @@ public static void main(java.lang.String[] args) {
 	}
 
 	try {
-		RemoteManagementListener server=new Server();
+		RemoteManagementListener server=(RemoteManagementListener)new Server();
 		if(ourHostName!=null) {
 			rmiName=new String("//"+ourHostName+"/JSyncManServer");
 			Naming.rebind(rmiName, server);
