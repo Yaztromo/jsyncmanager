@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.5 2003/03/03 06:15:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /** The Connection Panel.
   * This class handles the Connections (Transports) panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:21 $.
+  * @version $Revision: 1.5 $
   */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
@@ -54,14 +54,15 @@ public class ConnectionPanel extends AbstractSettingsPanel {
   private SLPTransportInterface transport = null;
   private TransportChangedListener transListener = null;
   private SettingsDialog parent;
+  private int index = 0;
 
 // ==========================================================================
 
-  public ConnectionPanel(UserPreferences preferences, SettingsDialog parent) {
+  public ConnectionPanel(RegistrationData preferences, SettingsDialog parent) {
     super(preferences);
     try {
       populatePanel();
-      connection.setSelectedIndex(0);
+      connection.setSelectedIndex(index);
     } /* endtry */
     catch (Exception e) {
        e.printStackTrace(System.err);
@@ -119,6 +120,7 @@ protected void populatePanel() throws Exception {
    StringBuffer sb=new StringBuffer();
   	String s = Synchronizer.getHomeDirectory();
 	String s1 = System.getProperty("file.separator");
+   SLPTransportInterface savedTransport=preferences.getTransport();
 
    sb.append(s);
 	if(!s.endsWith(s1)) {
@@ -176,7 +178,12 @@ protected void populatePanel() throws Exception {
    for (int j=0;j<i;j++) {
       try {
          c=Class.forName("org.jSyncManager.Transport."+values.elementAt(j));
-         v1.addElement(c.newInstance());
+         if (savedTransport!=null && savedTransport.getClass().equals(c)) {
+            v1.addElement(savedTransport);
+         } else {
+            v1.addElement(c.newInstance());
+         } /* endif */
+
       } /* endtry */
       catch (Throwable t) {
          // Argh.  The user has a transport in their properties file that doesn't actually exist.
@@ -198,18 +205,22 @@ protected void populatePanel() throws Exception {
 
    for (i=0;i<v1.size();i++) {
       transports[i]=(SLPTransportInterface)v1.elementAt(i);
+      if (transports[i]==savedTransport) index=i;
       ps=new PluginSettings();
       ps.setName(transports[i].getTransportName());
       ps.setDescription(transports[i].getTransportDescription());
       ps.setFieldsJPanel(transports[i].getConfigPanel());
       addPluginSettings(ps);      
    } /* endfor */
+
+   transport=savedTransport;
 } // end-method
 
 // --------------------------------------------------------------------------
 
 void setTransportListener(TransportChangedListener listener) {
    transListener=listener;
+   if (transport!=null && listener!=null) transListener.changeTransport(transport);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -231,6 +242,7 @@ public void handleActionEvent(ActionEvent ae) {
             System.err.println(e.toString());
             e.printStackTrace(System.err);
          } /* endcatch */
+         preferences.setTransport(transport);
          transListener.changeTransport(transport);
       } /* endif */
    } /* endif */

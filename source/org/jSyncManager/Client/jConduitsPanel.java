@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.5 2003/03/03 06:15:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import java.awt.event.*;
 /** The jConduits Panel.
   * This class handles the jConduits panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:22 $.
+  * @version $Revision: 1.5 $
   */
 
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener {
@@ -49,24 +49,17 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
   private SettingsDialog parent;
 
-  public jConduitsPanel(UserPreferences preferences, SettingsDialog parent) {
+  public jConduitsPanel(RegistrationData preferences, SettingsDialog parent) {
 
     super(preferences);
 
     this.parent=parent;
     isJConduitActive = new HashMap();
     jConduitNames = new ArrayList();
-
-    //ConnectionPanel panel = new ConnectionPanel(preferences);
-    //this.addPluginSettings(panel.buildDockPanel());
-    //this.addPluginSettings(panel.buildModemPanel());
-    //this.addPluginSettings(panel.buildUSBPanel());
   }
 
   protected Object getSelectedPlugin() {
     return jConduitList.getSelectedValue();
-//    CustomTableModel model = (CustomTableModel) jConduitJTable.getModel();
-//    return model.getValueAt(jConduitJTable.getSelectedRow(), jConduitJTable.getSelectedColumn());
   }
 
   protected void addPluginSettings(PluginSettings settings) {
@@ -79,7 +72,6 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
 
   protected JPanel buildPluginSelectionPanel() {
 
-//    jConduitJTable = new JTable();
     jConduitList = new JList();
     jConduitList.addListSelectionListener(this);
     jConduitList.setOpaque(false);
@@ -101,20 +93,8 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
     scrollPane.setAlignmentY(JPanel.TOP_ALIGNMENT);
 
     JPanel panel = new JPanel();
-//    final ImageIcon image = new ImageIcon("pinstripes_large.gif");
-//
-//    JPanel panel = new JPanel(){
-//      public void paintComponent(Graphics g){
-//        g.drawImage(image.getImage(), 0, 0, null);
-//        super.paintComponent(g);
-//      }
-//    };
-//    panel.setOpaque(false);
-
 
     panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
-//    java.awt.FlowLayout flow = (java.awt.FlowLayout) panel.getLayout();
-//    flow.setAlignment(flow.LEFT);
 
     panel.add(scrollPane);
     panel.add(Box.createHorizontalStrut(10));
@@ -125,12 +105,6 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
     panel.setBorder(BorderFactory.createEmptyBorder(10,10,10,9));
     panel.setBackground(java.awt.Color.white);
 
-//    JPanel wrapper = new JPanel();
-//    wrapper.add(panel);
-//    java.awt.FlowLayout flow = (java.awt.FlowLayout) wrapper.getLayout();
-//    flow.setAlignment(flow.LEFT);
-
-//    return wrapper;
     return panel;
   }
 
@@ -143,5 +117,5 @@ public void handleActionEvent(ActionEvent ae) {
 
 } // end-method
 
-}
+} // end-class
 

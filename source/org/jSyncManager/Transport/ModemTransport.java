@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.10 2003/01/21 05:11:52 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.11 2003/02/13 07:30:25 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/21 05:11:52 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:30:25 $.
+  * @version $Revision: 1.11 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
@@ -158,7 +158,7 @@ public void flush() throws TransportException {
   */
 
 public String getTransportName() {
-	return resBundle.getString("transport.modemapi.name");
+	return getResourceBundle().getString("transport.modemapi.name");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -306,9 +306,9 @@ protected JPanel constructConfigPanel() {
    //                            - a JLabel for the COM port selection.
    //                            - a JLabel for the serial speed selection.
    
-   JLabel comPortLabel = new JLabel(resBundle.getString("transport.commapi.portlabel"));
-   JLabel comSpeedLabel = new JLabel(resBundle.getString("transport.commapi.speedlabel"));
-   JLabel initStringLabel = new JLabel(resBundle.getString("transport.commapimodem.initstringlabel"));
+   JLabel comPortLabel = new JLabel(getResourceBundle().getString("transport.commapi.portlabel"));
+   JLabel comSpeedLabel = new JLabel(getResourceBundle().getString("transport.commapi.speedlabel"));
+   JLabel initStringLabel = new JLabel(getResourceBundle().getString("transport.commapimodem.initstringlabel"));
    initStringField = new JTextField(DEFAULT_INIT_STRING);
 
    Vector v=new Vector();
@@ -330,9 +330,29 @@ protected JPanel constructConfigPanel() {
    ret.add(initStringField);
 
    // Setup the initial field values
-   if (getPortNames().size()>0) portName=(String)getPortNames().elementAt(0);
-   serialSpeed=9600;
-   initString=DEFAULT_INIT_STRING;
+   if (portName==null && getPortNames().size()>0) portName=(String)getPortNames().elementAt(0);
+
+   for (int i=0;i<speedSelectBox.getItemCount();i++) {
+      try {
+         if (Integer.parseInt((String)speedSelectBox.getItemAt(i))==serialSpeed) {
+            speedSelectBox.setSelectedIndex(i);
+         } /* endif */
+      } /* endtry */
+      catch (NumberFormatException e) {
+         // Won't ever happen
+      } /* endcatch */
+   } /* endfor */
+
+   for (int i=0;i<comSelectBox.getItemCount();i++) {
+      try {
+         if (((String)comSelectBox.getItemAt(i)).equals(portName)) {
+            comSelectBox.setSelectedIndex(i);
+         } /* endif */
+      } /* endtry */
+      catch (NumberFormatException e) {
+         // Won't ever happen
+      } /* endcatch */
+   } /* endfor */
 
    return ret;
 } // end-method
@@ -397,11 +417,11 @@ public void initialize(Properties properties, int id) throws TransportException 
    } /* endfor */
    
    if (!found) {
-      StringBuffer sb=new StringBuffer(resBundle.getString("transport.commapi.server.portname_error"));
+      StringBuffer sb=new StringBuffer(getResourceBundle().getString("transport.commapi.server.portname_error"));
       sb.append("jsyncman.server.port.");
       sb.append(id);
       sb.append("\n\n");
-      sb.append(resBundle.getString("transport.commapi.server.validports"));
+      sb.append(getResourceBundle().getString("transport.commapi.server.validports"));
       sb.append("\n");
 
       for (i=0;i<v.size();i++) {
@@ -417,7 +437,7 @@ public void initialize(Properties properties, int id) throws TransportException 
    } /* endtry */
    catch (NumberFormatException e) {
       // We're unable to parse the serial speed.
-      throw new TransportException(new Exception(resBundle.getString("transport.commapi.server.portspeed_error")
+      throw new TransportException(new Exception(getResourceBundle().getString("transport.commapi.server.portspeed_error")
       +"jsyncman.server.speed."+id));
    } /* endcatch */
 
@@ -467,43 +487,43 @@ public String getTransportExceptionText(TransportException ex) {
 
    if (ex.getReasonCode()==TransportException.TRANSPORT_NOT_ENOUGH_INFO) {
       // This exception was thrown due to insufficient transport information.
-      return resBundle.getString("transport.commapi.insufficientinfo");
+      return getResourceBundle().getString("transport.commapi.insufficientinfo");
    } /* endif */
 
    if (ex.getReasonCode()==TransportException.TRANSPORT_EXCEPTION_OCCURRED) {
       // If we get here, it's because something threw an exception.
       if (ex.getException() instanceof IOException) {
          // We got here because we encountered an IOException in the close or flush method.
-         return resBundle.getString("transport.commapi.ioexceptiontext");
+         return getResourceBundle().getString("transport.commapi.ioexceptiontext");
       } /* endif */
 
       if (ex.getException() instanceof NoClassDefFoundError) {
          // This one is serious.  It will generally mean that the Java Comm API can't be located at all.
-         return resBundle.getString("transport.commapi.noapiexceptiontext");
+         return getResourceBundle().getString("transport.commapi.noapiexceptiontext");
       } /* endif */
 
       if (ex.getException() instanceof UnsupportedCommOperationException) {
          // We got here because we tried to do something to a serial port that isn't 
          // supported on this platform.
-         return resBundle.getString("transport.commapi.badcommoperation");
+         return getResourceBundle().getString("transport.commapi.badcommoperation");
       } /* endif */
 
       if (ex.getException() instanceof NoSuchPortException) {
          // We get here if the selected port doesn't exist.
-         return resBundle.getString("transport.commapi.nosuchport");
+         return getResourceBundle().getString("transport.commapi.nosuchport");
       } /* endif */
 
       if (ex.getException() instanceof PortInUseException) {
          // We get here if the selected port is being used by another application
-         return resBundle.getString("transport.commapi.portinuse");
+         return getResourceBundle().getString("transport.commapi.portinuse");
       } /* endif */
 
       // If we get here. it's because we've encountered an unknown exception.
-      return resBundle.getString("transport.commapi.unknownexception");
+      return getResourceBundle().getString("transport.commapi.unknownexception");
    } /* endif */
 
    // If we get here, it's for an unknown reason.  This should never happen.
-   return resBundle.getString("transport.commapi.undefinederror");
+   return getResourceBundle().getString("transport.commapi.undefinederror");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -544,7 +564,7 @@ public String toString() {
   */
 
 public String getTransportDescription() {
-	return resBundle.getString("transport.modemapi.description");
+	return getResourceBundle().getString("transport.modemapi.description");
 } // end-method
 
 // ==========================================================================

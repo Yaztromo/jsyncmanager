@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
+// $Id: RegistrationData.java,v 1.3 2003/02/13 07:29:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitNotFoundException;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
+  * @version $Revision: 1.3 $
   */
 
 public final class RegistrationData implements Serializable {
@@ -117,7 +117,6 @@ public int getConduitCount() {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  */
 
 public synchronized java.util.Vector getConduits() {
@@ -145,7 +144,6 @@ public boolean getManualHide() {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return boolean
  */
 public boolean getModemFlag() {
@@ -179,7 +177,6 @@ public Rectangle getWindowPosition() {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return boolean
  */
 public boolean isConfigured() {
@@ -277,8 +274,6 @@ public void setDisablePopups(boolean flag) {
 // --------------------------------------------------------------------------
 
 /**
- * Insert the method's description here.
- * Creation date: (14/05/00 12:52:21 AM)
  * @param b boolean
  */
 public void setFrameFlag(boolean b) {
@@ -318,9 +313,6 @@ public void setWindowPosition(Rectangle rectangle) {
 // --------------------------------------------------------------------------
 
 /**
- * Insert the method's description here.
- * Creation date: (14/05/00 12:51:52 AM)
- * @return boolean
  */
 public boolean useFrame() {
 	return useFrameFlag;
@@ -336,6 +328,28 @@ public SLPTransportInterface getTransport() {
 
 public void setTransport(SLPTransportInterface t) {
    transport=t;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public String toString() {
+   StringBuffer sb=new StringBuffer();
+   sb.append("==================================\n");
+   sb.append("RegistrationData settings:\n");
+   sb.append("==================================\n");
+   sb.append("User Name:         "+userName+"\n");
+   sb.append("User ID:           "+userID+"\n");
+   sb.append("Disable Popups:    "+disablePopups+"\n");
+   sb.append("Manual Hide:       "+manualHide+"\n");
+   if (windowPosition!=null) sb.append("Window Position:   "+windowPosition.toString()+"\n");
+   sb.append("Sync Time/Date:    "+syncTimeOption+"\n");
+   sb.append("Security Enabled:  "+securityEnabled+"\n");
+   sb.append("Transport:         ");
+   if (transport!=null) sb.append("\n"+transport.toString());
+   else sb.append("null\n");
+   sb.append('\n');
+
+   return sb.toString();
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.6 2003/03/03 06:40:43 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.7 2003/04/03 20:56:39 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -35,15 +35,15 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:40:43 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:39 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
 
    private ApplicationJFrame parentFrame;
    private SettingsDialog settingsDialog;
-   private UserPreferences preferences;
+   private RegistrationData preferences;
    private ButtonGroup onSyncOptionsGroup;
    private LogJFrame logFrame = null;
    private JMenuItem synchronize = null;
@@ -71,7 +71,7 @@ public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface 
 
 // ==========================================================================
 
-public ApplicationJMenuBar(ApplicationJFrame frame, UserPreferences prefs) {
+public ApplicationJMenuBar(ApplicationJFrame frame, RegistrationData prefs) {
    this.parentFrame = frame;
 
    file = new JMenu(rb.getString("file_option"));
@@ -139,6 +139,12 @@ public ApplicationJMenuBar(ApplicationJFrame frame, UserPreferences prefs) {
 
    quit.addActionListener(new java.awt.event.ActionListener() {
       public void actionPerformed(java.awt.event.ActionEvent e) {
+         try {
+            preferences.saveSettings();
+         } /* endtry */
+         catch (Throwable t) {
+            t.printStackTrace(System.err);
+         } /* endcatch */
          System.exit(1);
       }
    });
@@ -186,13 +192,13 @@ private void showSettingsDialog(String tab) {
 
 // --------------------------------------------------------------------------
 
-public UserPreferences getPreferences() {
+public RegistrationData getPreferences() {
    return this.preferences;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-public void setPreferences(UserPreferences value) {
+public void setPreferences(RegistrationData value) {
    this.preferences = value;
    this.updateValues();
 } // end-method
@@ -200,35 +206,12 @@ public void setPreferences(UserPreferences value) {
 // --------------------------------------------------------------------------
 
 public void saveUserPreferences() {
-   this.saveOnSyncValue();
-   preferences.saveChanges();
-} // end-method
-
-// --------------------------------------------------------------------------
-
-private void saveOnSyncValue() {
-   Object[] selectedObjects = this.onSyncOptionsGroup.getSelection().getSelectedObjects();
-   JMenuItem item = (JMenuItem)selectedObjects[0];
-   preferences.setTaskPerformedOnSync(item.getName());
-} // end-method
-
-// --------------------------------------------------------------------------
-
-private void updateValues() {
-   updateOnSyncValue(preferences.getTaskPerformedOnSync());
-} // end-method
-
-// --------------------------------------------------------------------------
-
-private void updateOnSyncValue(String value) {
-   java.util.Enumeration e = onSyncOptionsGroup.getElements();
-   while (e.hasMoreElements()) {
-      JMenuItem item = (JMenuItem) e.nextElement();
-      if (item.getText().equals(value)) {
-         item.setSelected(true);
-         return;
-      }
-   }
+   try {
+      preferences.saveSettings();
+   } /* endtry */
+   catch (Exception e) {
+      e.printStackTrace(System.err);
+   } /* endcatch */
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -280,6 +263,17 @@ boolean isDateTimeSyncEnabled() {
 
 void setTransportListener(TransportChangedListener listener) {
    settingsDialog.setTransportListener(listener);
+
+   if (preferences.getTransport()==null) {
+      // Display the transport settings panel
+      showSettingsDialog(SettingsDialog.CONNECTIONS_TAB);
+   } /* endif */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private void updateValues() {
+   // Setup the GUI to match the settings in the properties object.
 } // end-method
 
 // ==========================================================================

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 1.8 2003/01/22 10:38:45 yaztromo Exp $
+// $Id: JUSBTransport.java,v 1.9 2003/02/13 07:30:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -50,8 +50,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/22 10:38:45 $.
- * @version $Revision: 1.8 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:30:24 $.
+ * @version $Revision: 1.9 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener {
@@ -116,7 +116,7 @@ public String getTransportExceptionText(TransportException ex)  {
  * @return the name of this transport interface.
  */
 public String getTransportName() {
-   return resBundle.getString("transport.usb.name");
+   return getResourceBundle().getString("transport.usb.name");
 } // end-method
    
 // --------------------------------------------------------------------------
@@ -398,7 +398,7 @@ protected JPanel constructConfigPanel() {
    JPanel ret=new JPanel();
       
    // Settings for this panel:   - None
-   JLabel usbLabel = new JLabel(resBundle.getString("transport.usb.usblabel"));
+   JLabel usbLabel = new JLabel(getResourceBundle().getString("transport.usb.usblabel"));
       
    // Layout the components into the JPanel
    ret.setLayout(new GridLayout(2, 1));
@@ -416,7 +416,7 @@ protected JPanel constructConfigPanel() {
   */
 
 public String getTransportDescription() {
-	return resBundle.getString("transport.usb.description");
+	return getResourceBundle().getString("transport.usb.description");
 } // end-method
 
 // ==========================================================================

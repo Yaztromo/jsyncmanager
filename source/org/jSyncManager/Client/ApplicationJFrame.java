@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.7 2003/03/03 06:40:43 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.8 2003/04/03 20:56:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Transport.SLPTransportInterface;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:40:43 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:37 $.
+  * @version $Revision: 1.8 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener {
@@ -54,11 +54,15 @@ public class ApplicationJFrame extends JFrame implements WindowListener, Synchro
    private ApplicationJMenuBar menuBar = null;
    private Synchronizer syncEngine = null;
    private Thread syncThread = null;
+   private RegistrationData prefs = null;
 
 // ==========================================================================
 
-   public ApplicationJFrame(UserPreferences preferences) throws Exception {
+//   public ApplicationJFrame(UserPreferences preferences) throws Exception {
+
+public ApplicationJFrame(RegistrationData preferences) throws Exception {
       addWindowListener(this);
+      prefs = preferences;
 
       // This block loads from inside a jar
       // load the icon
@@ -86,16 +90,13 @@ public class ApplicationJFrame extends JFrame implements WindowListener, Synchro
       menuBar = new ApplicationJMenuBar(this, preferences);
       menuBar.setTransportListener(this);
 
-      // Pass this log object to the Synchronization engine once it's setup
-      // to allow the Log TextArea to accept logging messages.
-      log = new PrintWriter(new LogStream(menuBar), true);
-
       this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
       this.setTitle("jSyncManager "+Synchronizer.getVersion());
       this.setIconImage(icon.getImage());
       this.setJMenuBar(menuBar);
       this.getContentPane().setBackground(java.awt.Color.black);
       this.pack();
+      if (preferences.getWindowPosition()!=null) setBounds(preferences.getWindowPosition());
 } // end-constructor
 
 // ==========================================================================
@@ -114,6 +115,13 @@ public void windowActivated(WindowEvent windowevent) {
   */
 
 public void windowClosed(WindowEvent windowevent) {
+   prefs.setWindowPosition(this.getBounds());
+   try {
+      prefs.saveSettings();
+   } /* endtry */
+   catch (Throwable t) {
+      t.printStackTrace(System.err);
+   } /* endcatch */
    System.exit(0);
 }
 
@@ -186,7 +194,7 @@ public void endOfSync(Synchronizer s) {
  */
 public java.util.Vector getConduits(Synchronizer s) {
    // This method should return a Vector containing the selected jConduits.
-   return new Vector();
+   return prefs.getConduits();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -324,7 +332,7 @@ public File getRestoreDatabasePath() {
 
 public void changeTransport(SLPTransportInterface t) {
    if (syncThread!=null) syncThread.interrupt();
-
+   if (log==null) log = new PrintWriter(new LogStream(menuBar), true);
    syncEngine = new Synchronizer(t, this);
    syncEngine.setLogStream(log);
    syncThread = new Thread(syncEngine);

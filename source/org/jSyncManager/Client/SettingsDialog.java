@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SettingsDialog.java,v 1.4 2003/03/03 06:15:22 yaztromo Exp $
+// $Id: SettingsDialog.java,v 1.5 2003/03/03 06:40:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -39,8 +39,8 @@ import org.jSyncManager.Client.Layout.TableLayout;
   * Parent dialog window that manages a tabbed pane with 
   * UserPreferences, Connection, and jConduit settings panels.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:22 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:40:43 $.
+  * @version $Revision: 1.5 $
   */
 
 public class SettingsDialog extends JDialog {
@@ -51,7 +51,7 @@ public class SettingsDialog extends JDialog {
    private JButton cancel;
    private JButton help;
 
-   private UserPreferences preferences;
+   private RegistrationData preferences = null;
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
    private ConnectionPanel connections = null;
@@ -64,7 +64,7 @@ public class SettingsDialog extends JDialog {
 
 // ==========================================================================
 
-public SettingsDialog(Frame owner, UserPreferences preferences) {
+public SettingsDialog(Frame owner, RegistrationData preferences) {
    super(owner);
    this.preferences = preferences;
 

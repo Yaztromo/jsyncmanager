@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.5 2003/03/03 06:40:43 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.6 2003/04/03 20:56:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,31 +32,35 @@ import java.awt.*;
 import java.util.ResourceBundle;
 import org.jSyncManager.API.Threads.Synchronizer;
 
+// ==========================================================================
+
 /** The User Preferences Panel.
   * This class contains the user preferences panel.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:40:43 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/03 20:56:40 $.
+  * @version $Revision: 1.6 $
   */
 
 public class UserPreferencesPanel extends JPanel implements ActionListener {
 
   private JTextField dataExportDirectory;
-  private UserPreferences preferences;
+  private RegistrationData preferences;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
   private SettingsDialog parent;
   private JCheckBox useDateTimeSync = null;
 
-  public UserPreferencesPanel(UserPreferences preferences, SettingsDialog parent) {
+// ==========================================================================
+
+  public UserPreferencesPanel(RegistrationData preferences, SettingsDialog parent) {
     super();
+    this.preferences=preferences;
     JPanel exportPanel = new JPanel();
     FlowLayout flow = (FlowLayout) exportPanel.getLayout();
     flow.setAlignment(flow.LEFT);
     setLayout(new GridLayout(0, 1));
-    useDateTimeSync = new JCheckBox(rb.getString("use_date_time_sync"));
+    useDateTimeSync = new JCheckBox(rb.getString("use_date_time_sync"), preferences.getSyncTimeOption());
 
     exportPanel.add(new JLabel(rb.getString("export_dir")));
-    //exportPanel.add(buildDataExportDirectoryField(preferences.getDataExportDirectory()));
     exportPanel.add(buildDataExportDirectoryField(new File(Synchronizer.getHomeDirectory())));
 
     add(useDateTimeSync);
@@ -65,13 +69,17 @@ public class UserPreferencesPanel extends JPanel implements ActionListener {
     this.parent=parent;
   }
 
+// ==========================================================================
+
   /** Saves changes to the UserPreferences object and calls UserPreferences.saveChanges(). */
 
   public void save() {
-    File exportDir = stringToFile(dataExportDirectory.getText());
-    preferences.setDataExportDirectory(exportDir);
-    preferences.saveChanges();
+    //File exportDir = stringToFile(dataExportDirectory.getText());
+    //preferences.setDataExportDirectory(exportDir);
+    preferences.setSyncTimeOption(isDateTimeSyncEnabled());
   }
+
+// --------------------------------------------------------------------------
 
   /** If the string is empty or null, or the file doesn't exist, a
    * null object will be returned.
@@ -81,15 +89,14 @@ public class UserPreferencesPanel extends JPanel implements ActionListener {
     File file = new File(value);
     if (file.exists()) {
       return file;
-    }
-    else {
+    } else {
       return null;
     }
-
   }
 
-  private JComponent buildDataExportDirectoryField(File directory) {
+// --------------------------------------------------------------------------
 
+  private JComponent buildDataExportDirectoryField(File directory) {
     dataExportDirectory = new JTextField();
     dataExportDirectory.setColumns(20);
 
@@ -131,7 +138,7 @@ public class UserPreferencesPanel extends JPanel implements ActionListener {
 // --------------------------------------------------------------------------
 
 public void actionPerformed(ActionEvent ae) {
-
+   save();
 } // end-method
 
 // --------------------------------------------------------------------------

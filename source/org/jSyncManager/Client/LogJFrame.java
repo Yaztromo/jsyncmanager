@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.4 2003/03/01 09:18:44 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.5 2003/03/03 06:15:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,22 +36,23 @@ import java.awt.event.ActionEvent;
 import java.util.ResourceBundle;
 
 import org.jSyncManager.Client.GUIParts.*;
+import org.jSyncManager.API.Threads.Synchronizer;
 
 /** The Log Frame.
   * This class contains the frame for the sync log.
   * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/01 09:18:44 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/03 06:15:21 $.
+  * @version $Revision: 1.5 $
   */
 
 public class LogJFrame extends JFrame {
 
   //private JEditorPane textArea;
   private JTextArea textArea;
-  private UserPreferences preferences;
+  private RegistrationData preferences;
   private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
-  public LogJFrame(JFrame parent, UserPreferences preferences) {
+  public LogJFrame(JFrame parent, RegistrationData preferences) {
 
     this.preferences = preferences;
 
@@ -74,7 +75,6 @@ public class LogJFrame extends JFrame {
     textArea.setColumns(40);
     textArea.setRows(16);
     pack();
-
   }
 
   private void setSizeTo95PercentOfParent(JFrame parent) {
@@ -140,7 +140,8 @@ public class LogJFrame extends JFrame {
 
   protected void save() {
 
-    JFileChooser chooser = new JFileChooser(preferences.getLogExportFile());
+    //JFileChooser chooser = new JFileChooser(preferences.getLogExportFile());
+    JFileChooser chooser = new JFileChooser(new File(Synchronizer.getHomeDirectory()));
     chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
     int returnValue = chooser.showSaveDialog(this);
 
@@ -154,9 +155,8 @@ public class LogJFrame extends JFrame {
         out.flush();
 
         // Save the new log output file
-        preferences.setLogExportFile(file);
-        preferences.saveChanges();
-
+        //preferences.setLogExportFile(file);
+        //preferences.saveChanges();
       }
       catch (IOException e) {
          // We should use our own detailed error message dialog here.
@@ -170,4 +170,4 @@ public void appendText(String s) {
    textArea.append(s+"\n");
 } // end-method
 
-}
+} // end-class

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLPTransportInterface.java,v 1.3 2003/01/15 08:46:24 yaztromo Exp $
+// $Id: SLPTransportInterface.java,v 1.4 2003/02/13 07:22:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -38,8 +38,8 @@ import java.util.*;
   * serial interfaces, and potentially through the embedding of SLP into
   * other protocols.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/15 08:46:24 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:22:28 $.
+  * @version $Revision: 1.4 $
   */
 
 public abstract class SLPTransportInterface implements Serializable {
@@ -48,7 +48,7 @@ public abstract class SLPTransportInterface implements Serializable {
    protected transient JPanel configPanel = null;
 
    /** A handle to the transport resources file.                  */
-   protected transient ResourceBundle resBundle=null;   
+   private transient ResourceBundle resBundle=null;
    
    /** Boolean flag to determine if connection has been established    */
    protected transient boolean connected = false;
@@ -245,6 +245,25 @@ protected void setConnected(boolean connected) {
   */
 
 public abstract String getTransportDescription();
+
+// --------------------------------------------------------------------------
+
+/** Returns the handle to the current resource bundle.
+  * @return the ResourceBundle for use with this transport.
+  */
+
+protected final ResourceBundle getResourceBundle() {
+   if (resBundle==null) {
+      try {
+         loadResourceBundle();
+      } /* endtry */
+      catch (TransportException e) {
+         // This shouldn't happen...
+         e.printStackTrace(System.err);
+      } /* endcatch */
+   } /* endif */
+   return resBundle;
+} // end-method
 
 // ==========================================================================
 
