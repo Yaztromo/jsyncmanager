@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecord.java,v 1.1.1.1 2002/11/27 17:28:14 yaztromo Exp $
+// $Id: DateBookRecord.java,v 1.2 2002/12/12 12:54:55 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import java.util.*;
 
 /** INCOMPLETE.  NOT READY FOR USE.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:14 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:55 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DateBookRecord extends DLPRecord implements Enumeration,DLP_XMLDTD_Interface {
@@ -254,10 +254,10 @@ public String getDTD(int indent, boolean needHeader) {
 	
 	//Set up the DTD code embedded in the XML output
 	if (needHeader) {
-		xmlstr = "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n";
+		xmlstr = "<!DOCTYPE jSyncManagerDatebookDB[\n";
 	}
 	
-	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+	xmlstr += getIndent(indent) + "<!ELEMENT jSyncManagerDatebookRecord";
 	xmlstr += " (jSyncManagerDLPRecord, note, description, jSyncManagerDateBookRecordEntry*)>\n";
 
 	xmlstr += super.getDTD(indent, false);
@@ -266,7 +266,10 @@ public String getDTD(int indent, boolean needHeader) {
 	xmlstr += getIndent(indent + 1) + "<!ELEMENT description (#PCDATA)>\n";
 
 	DateBookRecordEntry entry = (DateBookRecordEntry)getFirstEntry();
-	xmlstr += entry.getDTD(indent + 1, false);
+	if (entry != null)
+	{
+		xmlstr += entry.getDTD(indent + 1, false);
+	}
 
 	if (needHeader) {
 		xmlstr += "]>\n";
@@ -283,7 +286,7 @@ public String getDTD(int indent, boolean needHeader) {
 public String getXML(int indent) {
 	String xmlstr = new String();
 	
-	xmlstr += getIndent(indent) + "<jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "<jSyncManagerDatebookRecord>\n";
 	
 	xmlstr += super.getXML(indent);
 
@@ -296,7 +299,7 @@ public String getXML(int indent) {
 		xmlstr += entry.getXML(indent + 1);
 	}
 	
-	xmlstr += getIndent(indent) + "</jSyncManager" + this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "</jSyncManagerDatebookRecord>\n";
 
 	return xmlstr;
 }
