@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.6 2003/07/24 18:24:47 yaztromo Exp $
+// $Id: Launcher.java,v 1.7 2003/08/13 06:20:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -41,10 +41,16 @@ import java.util.ResourceBundle;
   * <DT>Starts the MultiPort Server version of the jSyncManager</DT>
   * <DD>--help</DD>
   * <DT>Lists the possible targets.</DT>
+  * <DD>--inst-conduits</DD>
+  * <DT>Initializes the specified list of jConduits.</DT>
+  * <DD>--test-class</DD>
+  * <DT>Tests that the specified class exists.</DT>
+  * <DD>--comm-api-test</DD>
+  * <DT>Runs the Java Communications API testsuite.</DT>
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.6 $
+  * @version $Revision: 1.7 $
   */
 
 public class Launcher {
@@ -100,9 +106,16 @@ public static final void main(String args[]) {
          org.jSyncManager.Tools.ConduitInstallerTool.main(getParams(args));
          return;
       } /* endif */
+
       if (args[0].equals("--test-class")) {
          // Launch the jConduit installer.
          org.jSyncManager.Tools.TestIfClassExists.main(getParams(args));
+         return;
+      } /* endif */
+
+      if (args[0].equals("--comm-api-test")) {
+         // Launch the jConduit installer.
+         org.jSyncManager.Tools.CommAPITester.main(getParams(args));
          return;
       } /* endif */
    } /* endif */
@@ -125,7 +138,8 @@ private static String[] getParams(String[] args) {
 
    if (args[0].equals("--gui") || args[0].equals("--legacy-gui") || 
        args[0].equals("--server") || args[0].equals("--help") || args[0].equals("--inst-conduits") || 
-       args[0].equals("--warranty") || args[0].equals("--conditions") || args[0].equals("--test-class")) {
+       args[0].equals("--warranty") || args[0].equals("--conditions") || 
+       args[0].equals("--test-class") || args[0].equals("--comm-api-test")) {
 
       ret=new String[args.length-1];
       for (int i=1;i<args.length;ret[i-1]=args[i++]);
