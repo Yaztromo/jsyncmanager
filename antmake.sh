@@ -45,8 +45,12 @@ export BUILDFILE=$TOOLS_HOME/conf/build.xml
 # Notice override of CLASSPATH
 export CLASSPATH=$ANT_HOME/lib/ant.jar:$ANT_HOME/lib/optional.jar
 
-if [ -e $JAVA_HOME%/lib/tools.jar ]; then
+if [ -e $JAVA_HOME/lib/tools.jar ]; then
   export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/tools.jar
+fi
+
+if [ -e $JAVA_HOME/lib/comm.jar ]; then
+  export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/comm.jar
 fi
 
 $JRE_HOME/bin/java -Dbasedir=. -Dant.home=$ANT_HOME org.apache.tools.ant.Main \
