@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduit.java,v 1.1.1.1 2002/11/27 17:28:42 yaztromo Exp $
+// $Id: JConduit.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -45,13 +45,13 @@ import java.awt.BorderLayout;
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:42 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.2 $
   */
 
 public class JConduit extends AbstractConduit implements ItemListener {
 	private transient boolean useNextSync;
-	private transient String dbList[];
+	private transient Object dbList[];
    private transient JCheckBox checkbox=null;
 
 // ==========================================================================
@@ -83,7 +83,7 @@ public byte getPriority() {
 
 // --------------------------------------------------------------------------
 
-public void setDbList(String as[]) {
+public void setDbList(Object as[]) {
 	dbList = as;
 }
 
@@ -127,11 +127,10 @@ public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws No
 	conduithandler.stopTickles();
 
 	if(deleterselectionframe.getState()) {
-		String as[] = dbList;
-		for(int j = 0; j < as.length; j++) {
+		for(int j = 0; j < dbList.length; j++) {
 			try {
-				conduithandler.setStatus(getConduitResourceBundle().getString("deleter.deletedb") + as[j]);
-				conduithandler.deleteDatabase(as[j]);
+				conduithandler.setStatus(getConduitResourceBundle().getString("deleter.deletedb") + (String)dbList[j]);
+				conduithandler.deleteDatabase((String)dbList[j]);
 			} catch(ConduitHandlerException ex) {}
 		}
 	}

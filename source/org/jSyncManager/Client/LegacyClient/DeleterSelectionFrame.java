@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterSelectionFrame.java,v 1.1.1.1 2002/11/27 17:28:29 yaztromo Exp $
+// $Id: DeleterSelectionFrame.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -29,25 +29,25 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
 import java.util.ResourceBundle;
+import javax.swing.*;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:29 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.2 $
   */
 
-public class DeleterSelectionFrame extends Dialog implements ActionListener, WindowListener {
-	private Panel ivjButtonPanel = null;
+public class DeleterSelectionFrame extends JDialog implements ActionListener, WindowListener {
+	private JPanel ivjButtonPanel = null;
 	private GridLayout ivjButtonPanelGridLayout = null;
-	private Button ivjCancelButton = null;
-	private Panel ivjContentsPane = null;
-	private Button ivjDeleteSelected = null;
-	private List ivjList1 = null;
+	private JButton ivjCancelButton = null;
+	private JButton ivjDeleteSelected = null;
+	private JList ivjList1 = null;
 	private org.jSyncManager.Conduit.Deleter.JConduit deleter = null;
 	private boolean state=false;
-	private Frame parent = null;
 	private DeleterConfirmDialog ivjConfirmDlg = null;
 	private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
+
 /** Creates a new DeleterFrame object.
  * @param frame the frame object this dialog will use as it's parent.
  */
@@ -56,6 +56,7 @@ public DeleterSelectionFrame(Frame frame) {
 	super(frame);
 	initialize();
 }
+
 /** Creates a new DeleterFrame object.
  * @param frame the frame object this dialog will use as it's parent.
  * @param language the ResourceBundle object to use to retrieve NLV strings.
@@ -76,12 +77,12 @@ public void actionPerformed(ActionEvent actionevent) {
 	if(actionevent.getSource() == getDeleteSelected()) connEtoM1(actionevent);
 	if(actionevent.getSource() == getDeleteSelected()) connEtoC3(actionevent);
 }
-/** Adds an entry to the selection frame List.
+/** Adds an entry to the selection frame JList.
  * @param s the String to add to the list.
  */
 
 public synchronized void addEntry(String s) {
-	getList1().add(s);
+	((DefaultListModel)(getList1().getModel())).addElement(s);
 }
 private void connEtoC1(WindowEvent windowevent) {
 	try {
@@ -113,15 +114,15 @@ private void connEtoM1(ActionEvent actionevent) {
 }
 private void connEtoM2(ActionEvent actionevent) {
 	try {
-		getConfirmDlg().setListData(getList1().getSelectedItems());
+		getConfirmDlg().setListData(getList1().getSelectedValues());
 	} catch(Throwable throwable) {
 		handleException(throwable);
 	}
 }
-private Panel getButtonPanel() {
+private JPanel getButtonPanel() {
 	if(ivjButtonPanel == null) {
 		try {
-			ivjButtonPanel = new Panel();
+			ivjButtonPanel = new JPanel();
 			ivjButtonPanel.setName("ButtonPanel");
 			ivjButtonPanel.setLayout(getButtonPanelGridLayout());
 			ivjButtonPanel.add(getDeleteSelected());
@@ -142,12 +143,12 @@ private GridLayout getButtonPanelGridLayout() {
 	}
 	return gridlayout;
 }
-private Button getCancelButton() {
+private JButton getCancelButton() {
 	if(ivjCancelButton == null) {
 		try {
-			ivjCancelButton = new Button();
+			ivjCancelButton = new JButton();
 			ivjCancelButton.setName("CancelButton");
-			ivjCancelButton.setLabel(resEnglish.getString("cancelButton"));
+			ivjCancelButton.setText(resEnglish.getString("cancelButton"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
@@ -157,7 +158,7 @@ private Button getCancelButton() {
 private DeleterConfirmDialog getConfirmDlg() {
 	if(ivjConfirmDlg == null) {
 		try {
-			ivjConfirmDlg = new DeleterConfirmDialog(new Frame(), resEnglish);
+			ivjConfirmDlg = new DeleterConfirmDialog(this);
 			ivjConfirmDlg.setName("ConfirmDlg");
 		} catch(Throwable throwable) {
 			handleException(throwable);
@@ -165,50 +166,43 @@ private DeleterConfirmDialog getConfirmDlg() {
 	}
 	return ivjConfirmDlg;
 }
-private Panel getContentsPane() {
-	if(ivjContentsPane == null) {
-		try {
-			ivjContentsPane = new Panel();
-			ivjContentsPane.setName("ContentsPane");
-			ivjContentsPane.setLayout(new BorderLayout());
-			getContentsPane().add(getButtonPanel(), "South");
-			getContentsPane().add(getList1(), "Center");
-		} catch(Throwable throwable) {
-			handleException(throwable);
-		}
-	}
-	return ivjContentsPane;
+private void setupContentsPane() {
+	getContentPane().setLayout(new BorderLayout());
+	getContentPane().add(getButtonPanel(), "South");
+   JScrollPane scrollPane = new JScrollPane();
+   scrollPane.getViewport().setView(getList1());
+	getContentPane().add(scrollPane, "Center");
 }
 private org.jSyncManager.Conduit.Deleter.JConduit getDeleter() {
 	return deleter;
 }
-private Button getDeleteSelected() {
+private JButton getDeleteSelected() {
 	if(ivjDeleteSelected == null) {
 		try {
-			ivjDeleteSelected = new Button();
+			ivjDeleteSelected = new JButton();
 			ivjDeleteSelected.setName("DeleteSelected");
 			ivjDeleteSelected.setVisible(true);
-			ivjDeleteSelected.setLabel(resEnglish.getString("Delete_SelectedButton"));
+			ivjDeleteSelected.setText(resEnglish.getString("Delete_SelectedButton"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
 	return ivjDeleteSelected;
 }
-private List getList1() {
+private JList getList1() {
 	if(ivjList1 == null) {
 		try {
-			ivjList1 = new List();
+			ivjList1 = new JList(new DefaultListModel());
 			ivjList1.setName("List1");
-			ivjList1.setMultipleMode(true);
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
 	return ivjList1;
 }
-private String[] getSelectedItems() {
-	return getList1().getSelectedItems();
+
+private Object[] getSelectedItems() {
+	return getList1().getSelectedValues();
 }
 /** Returns the state of the dialog.
   * @return <B>true</B> if the dialog has completed, <B>false</B> otherwise.
@@ -218,6 +212,7 @@ public synchronized boolean getState() {
 	return state;
 }
 private void handleException(Throwable throwable) {
+   throwable.printStackTrace(System.out);
 }
 private void initConnections() {
 	addWindowListener(this);
@@ -226,10 +221,10 @@ private void initConnections() {
 }
 private void initialize() {
 	setName("DeleterSelectionFrame");
-	setLayout(new BorderLayout());
+	getContentPane().setLayout(new BorderLayout());
+   setupContentsPane();
 	setSize(426, 240);
 	setTitle(resEnglish.getString("Deleter_Selection_Frame"));
-	add(getContentsPane(), "Center");
 	initConnections();
 	setModal(true);
 	Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();

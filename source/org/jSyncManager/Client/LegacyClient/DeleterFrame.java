@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterFrame.java,v 1.1.1.1 2002/11/27 17:28:29 yaztromo Exp $
+// $Id: DeleterFrame.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -29,33 +29,28 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
 import java.util.ResourceBundle;
+import javax.swing.*;
 
 /** Creates a frame used by the Deleter jConduit's menu item actions.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:29 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
+  * @version $Revision: 1.2 $
   */
 
-public class DeleterFrame extends Frame implements ActionListener, WindowListener {
-	private Panel ivjContentsPane = null;
-	private Checkbox ivjEnabledCB = null;
-	private Button ivjOkButton = null;
+public class DeleterFrame extends JFrame implements ActionListener, WindowListener {
+	private JPanel ivjContentsPane = null;
+	private JCheckBox ivjEnabledCB = null;
+	private JButton ivjOkButton = null;
 	private static java.util.ResourceBundle resEnglish = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.LegacyClient.Resources.Text.JSyncManLegacyClientResources");
 	private org.jSyncManager.Conduit.Deleter.JConduit deleter = null;
+
 /** Creates a new deleter frame object.
   */
 
 public DeleterFrame() {
 	initialize();
 }
-/** Creates a new deleter frame object.
-  * @param language a ResourceBundle containing the language strings to display.
-  */
 
-public DeleterFrame(ResourceBundle language) {
-	resEnglish=language;
-	initialize();
-}
 /** Method to handle events for the ActionListener interface. 
   * @param actionevent java.awt.event.ActionEvent.
   */
@@ -83,19 +78,19 @@ private void connEtoM1(ActionEvent actionevent) {
 
 public void dispose() {
 	super.dispose();
-	deleter.setState(getEnabledCB().getState());
+	deleter.setState(getEnabledCB().isSelected());
 }
 /** Returns wether or not the user has specified wether the Deleter jConduit is active for this sync session.
   * @return <b>true</B> if the user has selected to run this jConduit, <B>false</B> otherwise.
   */
 
 public boolean getActiveState() {
-	return getEnabledCB().getState();
+	return getEnabledCB().isSelected();
 }
-private Panel getContentsPane() {
+private JPanel getContentsPane() {
 	if(ivjContentsPane == null) {
 		try {
-			ivjContentsPane = new Panel();
+			ivjContentsPane = new JPanel();
 			ivjContentsPane.setName("ContentsPane");
 			ivjContentsPane.setLayout(new BorderLayout());
 			ivjContentsPane.setBackground(SystemColor.control);
@@ -107,24 +102,24 @@ private Panel getContentsPane() {
 	}
 	return ivjContentsPane;
 }
-private Checkbox getEnabledCB() {
+private JCheckBox getEnabledCB() {
 	if(ivjEnabledCB == null) {
 		try {
-			ivjEnabledCB = new Checkbox();
+			ivjEnabledCB = new JCheckBox();
 			ivjEnabledCB.setName("EnabledCB");
-			ivjEnabledCB.setLabel(resEnglish.getString("DeleterMenuString"));
+			ivjEnabledCB.setText(resEnglish.getString("DeleterMenuString"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
 	}
 	return ivjEnabledCB;
 }
-private Button getOkButton() {
+private JButton getOkButton() {
 	if(ivjOkButton == null) {
 		try {
-			ivjOkButton = new Button();
+			ivjOkButton = new JButton();
 			ivjOkButton.setName("OkButton");
-			ivjOkButton.setLabel(resEnglish.getString("uinfoButtonString"));
+			ivjOkButton.setText(resEnglish.getString("uinfoButtonString"));
 		} catch(Throwable throwable) {
 			handleException(throwable);
 		}
@@ -152,7 +147,7 @@ private void initialize() {
   */
 
 public void setActiveState(boolean flag) {
-	getEnabledCB().setState(flag);
+	getEnabledCB().setSelected(flag);
 }
 /** Sets the handle to the Deleter jConduit attached ot this frame.
   * @param deleter the Deleter jConduit to use with this frame.
