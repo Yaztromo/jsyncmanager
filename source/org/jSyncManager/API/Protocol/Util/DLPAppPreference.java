@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPAppPreference.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
+// $Id: DLPAppPreference.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 /** DLPAppPreference class.
   * This class stores application preference data.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
+  * @version $Revision: 1.3 $
   */
   
 public class DLPAppPreference {
@@ -145,7 +145,7 @@ public void setVersion(char newValue) {
 public String toString() {
    StringBuffer sb=new StringBuffer();
 
-   sb.append("Actual Size:    ");sb.append(actualSize);sb.append('\n');
+   sb.append("Actual Size:    ");sb.append((int)actualSize);sb.append('\n');
    sb.append("Version:        ");sb.append((int)version);sb.append("\n\n");
 
    sb.append(UnsignedByte.toString(preference));
