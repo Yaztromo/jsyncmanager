@@ -12,7 +12,7 @@ public class ComSelectDialog extends java.awt.Dialog implements java.awt.event.I
 	private java.awt.Label ivjDialogLabel = null;
 	private java.awt.Button ivjOkButton = null;
 	private java.awt.Choice ivjSerialChoice = null;
-	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources"); //$NON-NLS-1$;
+	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources"); //$NON-NLS-1$;
 	private java.awt.CheckboxGroup ivjCheckboxGroup1 = null;
 	private java.awt.Checkbox ivjDockCheckBox = null;
 	private java.awt.Label ivjInitStringLabel = null;

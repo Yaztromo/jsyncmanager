@@ -20,7 +20,7 @@ public class RestoreDBVerifyDlg extends Frame implements ActionListener {
 	private Label ivjQuestionLabel = null;
 	private Button ivjRemoveButton = null;
 	private Button ivjYesButton = null;
-	private static ListResourceBundle resEnglish = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private static ListResourceBundle resEnglish = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 	private int resultCode=0;
 /** Creates a new Restore Database Verification Dialog.
  */

@@ -20,7 +20,7 @@ public class DBSetSelectDialog extends Dialog implements FilenameFilter {
 	private List ivjDBList = null;
 	IvjEventHandler ivjEventHandler = new IvjEventHandler();
 	private Button ivjOkButton = null;
-	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Language.JSyncManResources"); //$NON-NLS-1$;
+	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources"); //$NON-NLS-1$;
 	private String baseDir;
 	private String seperator=System.getProperty("file.separator");
 	private JSyncManagerFrame jsparent;

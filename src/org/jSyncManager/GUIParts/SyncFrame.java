@@ -15,7 +15,7 @@ import java.util.ListResourceBundle;
 
 public class SyncFrame extends Dialog implements ActionListener {
 	SyncPanel syncPanel;
-	private static ListResourceBundle resStrings = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private static ListResourceBundle resStrings = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 /** Constructs a new Synchronization Window.
   * @param frame the parent frame for this dialog.
   * @param language the language class currently in use.

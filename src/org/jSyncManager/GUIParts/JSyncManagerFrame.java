@@ -37,7 +37,7 @@ public final class JSyncManagerFrame extends Frame implements ActionListener, It
 	private Menu ivjMenu3;
 	private MenuItem ivjMenuSeparator1;
 	private CheckboxMenuItem ivjautoHidePopups;
-	private ListResourceBundle resEnglishStrings = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private ListResourceBundle resEnglishStrings = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 	private RegistrationData registry;
 	private SyncWindow ivjSyncWindow;
 	private SyncFrame ivjSyncFrame;

@@ -24,7 +24,7 @@ public class SyncPanel extends Panel {
 	private Panel ivjMainPanel = null;
 	private Panel ivjStartSyncCanvas = null;
 	private Label ivjSyncLabel = null;
-	private static ListResourceBundle resStrings = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private static ListResourceBundle resStrings = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 	private ImageCanvas ivjConnDimCanvas = null;
 	private ImageCanvas ivjConnNormalCanvas = null;
 	private ImageCanvas ivjDoneDimCanvas = null;

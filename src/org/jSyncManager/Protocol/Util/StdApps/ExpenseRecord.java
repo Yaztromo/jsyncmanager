@@ -7,7 +7,7 @@ import java.util.GregorianCalendar;
 import jSyncManager.Tools.StringManipulator;
 
 public class ExpenseRecord extends DLPRecord {
-	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");  //$NON-NLS-1$
+	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");  //$NON-NLS-1$
 	private Calendar expenseDate;
 	private byte expenseType;
 	private byte paymentType;

@@ -5,7 +5,7 @@ import jSyncManager.Protocol.Util.DLPRecord;
 import jSyncManager.Tools.*;
 
 public class AddressRecord extends DLPRecord {
-	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");  //$NON-NLS-1$
+	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");  //$NON-NLS-1$
 	private String surname = null;
 	private String givenName = null;
 	private String title = null;

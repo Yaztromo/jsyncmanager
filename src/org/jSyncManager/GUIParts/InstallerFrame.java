@@ -23,7 +23,7 @@ public class InstallerFrame extends Frame implements ActionListener, WindowListe
 	private Button ivjRemoveDatabase = null;
 	private Button ivjLoadViaURL = null;
 	private Installer installer = null;
-	private ListResourceBundle resEnglish = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private ListResourceBundle resEnglish = (ListResourceBundle)ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 /** Creates a new Installer Frame.
   */
 

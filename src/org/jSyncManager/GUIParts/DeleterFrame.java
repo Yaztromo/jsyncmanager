@@ -15,7 +15,7 @@ public class DeleterFrame extends Frame implements ActionListener, WindowListene
 	private Panel ivjContentsPane = null;
 	private Checkbox ivjEnabledCB = null;
 	private Button ivjOkButton = null;
-	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 	private Deleter deleter = null;
 /** Creates a new deleter frame object.
   */

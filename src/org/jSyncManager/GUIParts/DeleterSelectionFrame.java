@@ -22,7 +22,7 @@ public class DeleterSelectionFrame extends Dialog implements ActionListener, Win
 	private boolean state=false;
 	private Frame parent = null;
 	private DeleterConfirmDialog ivjConfirmDlg = null;
-	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 /** Creates a new DeleterFrame object.
  * @param frame the frame object this dialog will use as it's parent.
  */

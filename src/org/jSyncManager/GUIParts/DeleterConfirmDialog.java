@@ -18,7 +18,7 @@ public class DeleterConfirmDialog extends Dialog implements ActionListener, Wind
 	private GridLayout ivjPanel1GridLayout = null;
 	private List ivjSelectedList = null;
 	private Button ivjYesButton = null;
-	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Language.JSyncManResources");
+	private static java.util.ListResourceBundle resEnglish = (java.util.ListResourceBundle)java.util.ListResourceBundle.getBundle("jSyncManager.Resources.JSyncManResources");
 	private boolean endState=false;
 /** Creates a new Deleter jConduit Confirm Dialog.
   * @param parent the parent frame.
