@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransport.java,v 1.8 2002/11/16 18:01:46 dingodave Exp $
+// $Id: USBTransport.java,v 1.9 2002/11/19 00:25:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -45,20 +45,21 @@ import org.jSyncManager.GUIParts.DetailedErrorMessageDialog;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * @author Lost modified by: $Author: dingodave $ on $Date: 2002/11/16 18:01:46 $.
- * @version $Revision: 1.8 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:30 $.
+ * @version $Revision: 1.9 $
  */
 
 public class USBTransport extends SLPTransportInterface implements USBListener, ActionListener
 {
 	private static final int HANDSPRING_VENDOR_ID = 0x082d;
 	private static final int PALM_VENDOR_ID = 0x0830;
+	private static final int CLIE_VENDOR_ID = 0x054c;
 
 	private boolean USBdebug = true;
 	
-	private transient Host		host = null;
-	private transient Bus			busses [];
-	private transient Hub			hubs [];
+	private transient Host    host = null;
+	private transient Bus     busses [];
+	private transient Hub     hubs [];
 	
 	private transient Device		dev = null;
 	private transient usb.core.Configuration conf = null;
@@ -69,12 +70,16 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 	/** A button for the user to press when they want settings to take effect. */
 	protected transient JButton okButton = null;
 	
+// ==========================================================================
+
 	/** Creates a new instance of USBTransportInterface */
 	public USBTransport() throws TransportException
 	{
 		super();
 	}
 	
+// ==========================================================================
+
 	public void showInfo()
 	{
 		try
@@ -122,6 +127,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	public static void main(java.lang.String[] args)
 	{
 		try
@@ -133,6 +140,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 			System.err.println(exc);
 		}
 	}
+
+// --------------------------------------------------------------------------
 
 	/** Returns the fully-qualified classname for the resources package to use for this transport.
 	 * Your Transport implementation should return a String containing the name of your ResourceBundle
@@ -146,6 +155,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return "org.jSyncManager.Resources.Transport.USBTransportResources";
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Retrieves error information for a given TransportInitException.
 	 * To ensure that we can keep code that uses the transport subclasses as generic as possible,
 	 * this method should take a TransportInitException instance, inspect it, and provide a plaintext
@@ -159,6 +170,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return null;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Returns the name of this Transport Interface. This method will return a string containing the name of
 	 * this transport interface. This is used when searching for and selecting from one of many available
 	 * transport interfaces that are installed on the system.
@@ -170,6 +183,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return resBundle.getString("transport.usb.name");
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Initialize the port.
 	 * This method is called to initialize this transport using the objects stored settings.
 	 * You should perform whatever setup you require here.  These objects may be serialized,
@@ -185,95 +200,29 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 	 * or if another exception has occurred.
 	 *
 	 */
-	public void initialize() throws TransportException
-	{
+	public void initialize() throws TransportException {
 		System.err.println("\nBeginning USBTransport.initialize()");
-/*		if (connected)
-		{
-			close();
-		}
-*/		
-		try
-		{
-			if ((host = HostFactory.getHost()) == null)
-			{
+
+		try {
+			if ((host = HostFactory.getHost()) == null) {
 				throw new RuntimeException("transport.usb.usbunavailable");
 			}
-			busses = new Bus [0];	// NPE guard
 			host.addUSBListener(this);
-			busses = host.getBusses();
-			
-			hubs = new Hub[busses.length];
-			for (int i = 0; i < hubs.length; i++)
-			{
-				hubs[i] = new Hub(busses [i].getRootHub());
-				for (int y = 1; y < 128; y++)
-				{
-					if (hubs[i].getDevice().getBus().getDevice(y) != null)
-					{
-						Device tmpdev = hubs[i].getDevice().getBus().getDevice(y);
-						if (checkPDAType(tmpdev))
-						{
-							dev = tmpdev;
-							conf = dev.getConfiguration();
-							int numInterfaces = conf.getNumInterfaces();
-
-							break;
-						}
-					}
-				}
-			}
-			
-			if (dev != null && conf != null)
-			{
-				for (int i = 0; i < conf.getInterface(0,0).getNumEndpoints(); i++)
-				{
-					Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(i);
-					if (USBdebug == true)
-					{
-						System.err.print("Endpoint (" + i + ") type: " + end_tmp.getType());
-						if (end_tmp.isInput())
-						{
-							System.err.print(" (Input)");
-						}
-						System.err.println(" Max Packet Size: " + end_tmp.getMaxPacketSize());
-					}
-					if (end_tmp.getType().equalsIgnoreCase("bulk"))
-					{
-						if (end_tmp.isInput())
-						{
-							if (dis == null)
-							{
-								dis = new DataInputStream(end_tmp.getInputStream());
-								System.err.println("\nSocket input streams created");
-							}
-						}
-						else
-						{
-							if (dos == null)
-							{
-								dos = new DataOutputStream(end_tmp.getOutputStream());
-								System.err.println("\nSocket output streams created");
-							}
-						}
-					}
-				}
-
-				connected = true;
-			}
-		}
-		catch (Throwable e)
-		{
+		
+		} catch (Throwable e) {
 			throw (new TransportException(e));
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	public boolean checkPDAType(Device dev1)
 	{
 		boolean test = false;
 		
 		if (dev1.getDeviceDescriptor().getVendorId() == PALM_VENDOR_ID ||
-		dev1.getDeviceDescriptor().getVendorId() == HANDSPRING_VENDOR_ID)
+		dev1.getDeviceDescriptor().getVendorId() == HANDSPRING_VENDOR_ID ||
+      dev1.getDeviceDescriptor().getVendorId() == CLIE_VENDOR_ID )
 		{
 			test = true;
 		}
@@ -281,6 +230,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return test;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Initialize the port.
 	 * This initializer is called when the port needs to be configured from a properties
 	 * file.  This is necessary for when the jConduit is constructed in a text-only or daemon application,
@@ -301,6 +252,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		initialize();
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Opens a read/write connection to the implemented transport. This method should open the transport
 	 * device being implemented using default parameters.
 	 * @exception TransportException any exception the underlying code may throw.
@@ -312,6 +265,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		initialize();
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Completed on garbage removal of the implemented transport. This method should call close() on the
 	 * transport device being implemented.
 	 * @exception TransportException throws any required exception.
@@ -325,6 +280,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Closes the implemented transport. This method should close the transport device being implemented.
 	 * @exception TransportException throws any required exception.
 	 *
@@ -348,6 +305,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Flushes the input buffer of any remaining data.
 	 * @exception thrown when a problem occurs with flushing the stream.
 	 *
@@ -369,27 +328,41 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Read a single byte from the underlying data stream. This method call should abstract the underlying
 	 * data connection stream to allow the SLP protocol to read a single byte from the stream.
 	 *
 	 */
 	public byte readByte()
 	{
+
+   if (!isConnected()) {
+      synchronized(this) {
+         try {
+            System.err.println("[USB] > readByte > Waiting for initialization...");
+            wait();
+         } /* endtry */
+         catch (InterruptedException e) {
+            // Ignore
+         } /* endcatch */
+      } // end-synchronized
+      System.err.println("[USB] > readByte > Awakened!");
+   } /* endif */
+
 		try
 		{
 			return dis.readByte();
 		}
-		catch (NullPointerException exc)
-		{
-			// This is thrown because the transport is not initialized before the hotsync button is pressed!
-			return 0;
-		}
 		catch(IOException exc)
 		{
+         System.err.println("USB > readByte > "+exc);
 			return 0;
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
 	 * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
 	 * @param data the bytes to be written to the underlying stream.
@@ -406,6 +379,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	private Hub getBusOf(Device dev) throws IOException
 	{
 		Bus		bus = dev.getBus();
@@ -419,6 +394,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return null;
 	}
 	
+// --------------------------------------------------------------------------
+
 	public void busAdded(Bus bus) throws IOException
 	{
 		synchronized (busses)
@@ -448,6 +425,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	public void busRemoved(Bus bus) throws IOException
 	{
 		synchronized (busses)
@@ -479,38 +458,76 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** New device added.  */
-	public void deviceAdded(Device dev)
-	{
-		try
-		{
-			if (!isConnected())
-			{
-				open();
-			}
-		}
-		catch (TransportException exc)
-		{
+	public void deviceAdded(Device dev) {
+    System.err.println("[USB] > deviceAdded called.");
+		try {
+			if (!isConnected()) {
+            if (checkPDAType(dev)) {
+               System.err.println("[USB] > deviceAdded > Found handheld!");
+
+               Configuration conf=dev.getConfiguration();
+               int numInterfaces = conf.getNumInterfaces();
+               for (int i = 0; i < conf.getInterface(0,0).getNumEndpoints(); i++) {
+                  Endpoint end_tmp = conf.getInterface(0,0).getEndpoint(i);
+                  if (USBdebug == true) {
+                     System.err.print("Endpoint (" + i + ") type: " + end_tmp.getType());
+                     if (end_tmp.isInput()) {
+                        System.err.print(" (Input)");
+                     }
+                     System.err.println(" Max Packet Size: " + end_tmp.getMaxPacketSize());
+                  }
+                  //if (end_tmp.getType().equalsIgnoreCase("bulk") && end_tmp.getMaxPacketSize()==16) {
+                  if (end_tmp.getType().equalsIgnoreCase("bulk") && end_tmp.getMaxPacketSize()==64) {
+                     if (end_tmp.isInput()) {
+                        if (dis == null) {
+                           dis = new DataInputStream(end_tmp.getInputStream());
+                           System.err.println("\nSocket input streams created");
+                        }
+                     } else {
+                        if (dos == null) {
+                           dos = new DataOutputStream(end_tmp.getOutputStream());
+                           System.err.println("\nSocket output streams created");
+                        }
+                     }
+                     end_tmp.clearHalt();
+                  }
+               }
+
+               synchronized(this) {
+                  notifyAll();
+               } // end-synchronized
+               System.err.println("[USB] > deviceAdded > Notified locks to awaken.");
+               connected = true;
+            } /* endif */
+         }
+      } catch (Throwable exc) {
 			System.err.println(exc);
-		}
-	}
+      }
+   } // end-method
 	
+// --------------------------------------------------------------------------
+
 	/** Device removed. */
 	public void deviceRemoved(Device dev) throws IOException
 	{
-		try
-		{
-			if (isConnected())
-			{
-				close();
-			}
-		}
-		catch (TransportException exc)
-		{
-			System.err.println(exc);
-		}
+//		try
+//		{
+//			if (isConnected())
+//			{
+//				close();
+//			}
+//		}
+//		catch (TransportException exc)
+//		{
+//			System.err.println(exc);
+//		}
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Getter for property busses.
 	 * @return Value of property busses.
 	 *
@@ -520,6 +537,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return this.busses;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Setter for property busses.
 	 * @param busses New value of property busses.
 	 *
@@ -529,6 +548,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		this.busses = busses;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Getter for property host.
 	 * @return Value of property host.
 	 *
@@ -538,6 +559,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return host;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Setter for property host.
 	 * @param host New value of property host.
 	 *
@@ -547,6 +570,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		this.host = host;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Getter for property dis.
 	 * @return Value of property dis.
 	 *
@@ -556,6 +581,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return dis;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Setter for property dis.
 	 * @param dis New value of property dis.
 	 *
@@ -565,6 +592,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		this.dis = dis;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Getter for property dos.
 	 * @return Value of property dos.
 	 *
@@ -574,6 +603,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return dos;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Setter for property dos.
 	 * @param dos New value of property dos.
 	 *
@@ -583,6 +614,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		this.dos = dos;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Getter for property conf.
 	 * @return Value of property conf.
 	 *
@@ -592,6 +625,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return conf;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Setter for property conf.
 	 * @param conf New value of property conf.
 	 *
@@ -601,6 +636,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		this.conf = conf;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Getter for property dev.
 	 * @return Value of property dev.
 	 *
@@ -610,6 +647,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return dev;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Setter for property dev.
 	 * @param dev New value of property dev.
 	 *
@@ -619,6 +658,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		this.dev = dev;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Getter for property hubs.
 	 * @return Value of property hubs.
 	 *
@@ -628,6 +669,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return this.hubs;
 	}
 	
+// --------------------------------------------------------------------------
+
 	/** Setter for property hubs.
 	 * @param hubs New value of property hubs.
 	 *
@@ -637,8 +680,8 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		this.hubs = hubs;
 	}
 	
-	// --------------------------------------------------------------------------
-	
+// --------------------------------------------------------------------------
+
 	/** Constructs this transports configuration panel.
 	 * @return a javax.swing.JPanel containing the transports settings panel.
 	 */
@@ -660,7 +703,7 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 		return ret;
 	} // end-method
 	
-	// --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
 	
 	/** Method that is called whenever an action is performed.
 	 * @param the action that was performed.
@@ -686,4 +729,7 @@ public class USBTransport extends SLPTransportInterface implements USBListener, 
 			}
 		}
 	}
-}
+
+// ==========================================================================
+
+} // end-class
