@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.12 2003/06/13 06:48:07 dingodave Exp $
+// $Id: jConduitsPanel.java,v 1.13 2003/06/16 04:27:02 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
  * This class handles the jConduits panel.
  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/13 06:48:07 $.
- * @version $Revision: 1.12 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/16 04:27:02 $.
+ * @version $Revision: 1.13 $
  */
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
     protected JList jConduitList;
@@ -197,13 +197,19 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
         } /* endif */
         
         if (instDlg!=null) {
-            if (ae.getSource()==instDlg.okButton || ae.getSource()==instDlg.entryField) {
+//            if (ae.getSource()==instDlg.okButton || ae.getSource()==instDlg.getNewentry()) {
+            if (ae.getSource()==instDlg.okButton) {
                 instDlg.setVisible(false);
                 installConduit(instDlg.getSelected());
+                instDlg.getEntryField().setText("");
+                instDlg.getEntryField().setEnabled(false);
+                instDlg.getNewentry().setSelected(false);
                 return;
             } /* endif */
             if (ae.getSource()==instDlg.cancelButton) {
-                instDlg.entryField.setText("");
+                instDlg.getEntryField().setText("");
+                instDlg.getEntryField().setEnabled(false);
+                instDlg.getNewentry().setSelected(false);
                 instDlg.setVisible(false);
             } /* endif */
         } /* endif */
@@ -235,7 +241,7 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
         if (instDlg==null) instDlg = new JConduitInstallDialog(parent);
         instDlg.okButton.addActionListener(this);
         instDlg.cancelButton.addActionListener(this);
-        instDlg.entryField.addActionListener(this);
+//        instDlg.getNewentry().addActionListener(this);
         instDlg.setVisible(true);
     } // end-method
     
@@ -243,12 +249,17 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
     
     private void installConduit(String s) {
         AbstractConduit conduit;
-        DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(rb.getString("error.conduitinstaller.title"));
+        DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(instDlg, rb.getString("error.conduitinstaller.title"));
+        
         try {
             //      Class cls = Class.forName("org.jSyncManager.Conduit." +s+"."+s);
             Class cls = Class.forName(s);
             conduit = (AbstractConduit)cls.newInstance();
-        } catch(Throwable t) {
+        } 
+        catch (NullPointerException exc) {
+            return;
+        }
+        catch(Throwable t) {
             // Handle Conduit Not Found error here
             demd.setErrorText(rb.getString("error.conduitinstaller.notfound.error"));
             demd.setDescriptionText(rb.getString("error.conduitinstaller.notfound.desc"));
@@ -264,30 +275,29 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
             demd.setDescriptionText(rb.getString("error.conduitinstaller.notaconduit.desc"));
             demd.setDetailsText(rb.getString("error.conduitinstaller.notaconduit.details"));
             demd.setVisible(true);
-            return;
+        } 
+        else {
+            // Make sure this jConduit isn't already installed.
+            try {
+                preferences.getConduit(conduit.getConduitName());
+                // Conduit already installed error.
+                //demd.setErrorText(rb.getString("error.conduitinstaller.alreadyinstalled.error"));
+                //demd.setDescriptionText(rb.getString("error.conduitinstaller.alreadyinstalled.desc"));
+                //demd.setDetailsText(rb.getString("error.conduitinstaller.alreadyinstalled.details"));
+                //demd.setVisible(true);
+
+                // Install the jConduit
+                preferences.registerConduit(conduit);
+
+                // Add the jConduit info to the panel
+                PluginSettings ps=createPluginSettings(conduit);
+                ps.setAssociation(conduit);
+                if (ps!=null) addPluginSettings(ps);
+            } /* endtry */
+            catch (Throwable t) {
+                // If we get here, it's because the jConduit was /not/ found, which is what we want.
+            } /* endcatch */
         } /* endif */
-        
-        // Make sure this jConduit isn't already installed.
-        try {
-            preferences.getConduit(conduit.getConduitName());
-            // Conduit already installed error.
-            //demd.setErrorText(rb.getString("error.conduitinstaller.alreadyinstalled.error"));
-            //demd.setDescriptionText(rb.getString("error.conduitinstaller.alreadyinstalled.desc"));
-            //demd.setDetailsText(rb.getString("error.conduitinstaller.alreadyinstalled.details"));
-            //demd.setVisible(true);
-            return;
-        } /* endtry */
-        catch (Throwable t) {
-            // If we get here, it's because the jConduit was /not/ found, which is what we want.
-        } /* endcatch */
-        
-        // Install the jConduit
-        preferences.registerConduit(conduit);
-        
-        // Add the jConduit info to the panel
-        PluginSettings ps=createPluginSettings(conduit);
-        ps.setAssociation(conduit);
-        if (ps!=null) addPluginSettings(ps);
         
         // Done!
     } // end-method

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 1.4 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: DetailedErrorMessageDialog.java,v 1.5 2003/06/04 03:01:36 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas &lt;occupant@iandallas.com&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.4 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/06/04 03:01:36 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
@@ -64,16 +64,15 @@ public class DetailedErrorMessageDialog extends JDialog {
   */
 
   public DetailedErrorMessageDialog() {
-    createFields();
-    createPanels();
-    setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
   } // end-constructor
 
 // --------------------------------------------------------------------------
 
-  public DetailedErrorMessageDialog(String title) {
-    this();
-    setTitle(title);
+  public DetailedErrorMessageDialog(JDialog owner, String title) {
+    super(owner, title);
+    createFields();
+    createPanels();
+    setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
   } // end-constructor
 
 // ==========================================================================
@@ -238,7 +237,7 @@ public void setVisible(boolean b) {
 // --------------------------------------------------------------------------
 
 public static final void main(String args[]) {
-   DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog("Title");
+   DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(new javax.swing.JDialog(), "Title");
    demd.setDetailsText("Details text.");
    demd.setDescriptionText("Description Text.");
    demd.setErrorText("Error Text.");

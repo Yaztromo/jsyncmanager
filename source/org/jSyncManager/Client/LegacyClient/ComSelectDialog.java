@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ComSelectDialog.java,v 1.8 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: ComSelectDialog.java,v 1.9 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -41,8 +41,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /**
   * A dialog to permit the user to configure their serial port.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:29:02 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.9 $
   */
 
 public class ComSelectDialog extends JDialog implements ItemListener, ActionListener {
@@ -188,7 +188,7 @@ public void actionPerformed(ActionEvent e) {
          setVisible(false);
       } /* endtry */
       catch (Throwable t) {
-         DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(resources.getString("comselect.transportiniterrortitle"));
+         DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(this, resources.getString("comselect.transportiniterrortitle"));
          demd.setErrorText(resources.getString("comselect.transportiniterrortext"));
          demd.setDescriptionText(resources.getString("comselect.transportiniterrordesc"));
          demd.setDetailsText(t.toString());
