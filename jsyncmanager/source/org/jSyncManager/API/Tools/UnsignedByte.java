@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public final class UnsignedByte {
@@ -187,6 +187,23 @@ public static String toString(byte[] b, int length) {
 
 // --------------------------------------------------------------------------
 
+/** Takes an array of unsigned bytes and converts it to an array of char.
+  * Note that this method does <B>not</B> do any character conversion.
+  * It merely takes two 8-bit bytes and concatenates them into a single 16-bit word.
+  * If an odd number of bytes are input, the last byte will be ignored.
+  * @param inBuffer the input bufffer of bytes.
+  * @return the array of bytes converted to an array of char.
+  */
+public static char[] unsignedByteArrayToCharArray(byte[] inBuffer) {
+   char[] ret = new char[inBuffer.length/2];
+   int k=0;
+   
+   for(int i=0;i<ret.length;i++) ret[i]=UnsignedByte.unsignedBytes2Char(inBuffer[k++], inBuffer[k++]);
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /** Returns an array of bytes as a human-readable String.
   * This method will return a String, containing 16 hex digits per row, followed by 
   * their ASCII representation if an alpha-numeric or punctuation character, or a period ('.')
@@ -202,4 +219,3 @@ public static String toString(byte[] b) {
 // ==========================================================================
 
 } // end-class
-
