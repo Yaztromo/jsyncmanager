@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.16 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.17 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,11 +38,11 @@ import org.jSyncManager.API.Transport.*;
 // ==========================================================================
 
 /** The Connection Panel.
- * This class handles the Connections (Transports) panel.
- * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
- * @version $Revision: 1.16 $
- */
+  * This class handles the Connections (Transports) panel.
+  * @author Ian DALLAS 
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.17 $
+  */
 
 public final class ConnectionPanel extends AbstractSettingsPanel {
    private JComboBox connection;
@@ -55,7 +55,11 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
    private int index = 0;
     
 // ==========================================================================
-    
+
+   /** Creates a new ConnectionPanel instance.
+     * @param preferences the user application preferences object.
+     * @param parent the SettingsDialog parent.
+     */    
    public ConnectionPanel(RegistrationData preferences, SettingsDialog parent) {
       super(preferences);
       try {
@@ -70,13 +74,19 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
    } // end-constructor
     
 // ==========================================================================
-    
+
+   /** Retreives the selected plug-in.
+     * @return the selected plug-in object.
+     */    
    protected Object getSelectedPlugin() {
       return connection.getSelectedItem();
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Adds the specified plug-in settings to this panel.
+     * @param settings the plug-in settings to add to this panel.
+     */    
    protected void addPluginSettings(PluginSettings settings) {
       String name = settings.getName();
       this.connection.addItem(name);
@@ -85,7 +95,10 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Creates the plug-in selection panel.
+     * @return the plug-in selection panel.
+     */
    protected JPanel buildPluginSelectionPanel() {
       java.awt.GridBagConstraints gridBagConstraints;
       JPanel panel = new JPanel();
@@ -128,7 +141,10 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Populates the panel.
+     * @exception Exception thrown if any problems are encountered.
+     */    
    protected void populatePanel() throws Exception {
       // Query the transport list from the properties file
       StringBuffer sb=new StringBuffer();
@@ -232,20 +248,27 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** Sets the active transport changed listener.
+     * @param listener the transport changed listener to use when the user 
+     *        modifies their connection settings.
+     */
    void setTransportListener(TransportChangedListener listener) {
       transListener=listener;
       if (transport!=null && listener!=null) transListener.changeTransport(transport);
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
    private SLPTransportInterface getSelectedTransport() {
       return transports[connection.getSelectedIndex()];
    } // end-method
     
 // --------------------------------------------------------------------------
-    
+
+   /** A method to process an action event.
+     * @param the ActionEvent object to be processed.
+     */    
    public void handleActionEvent(ActionEvent ae) {
       if (parent!=null && ae.getSource()==parent.getOk()) {
          if (transport!=getSelectedTransport()) {
@@ -266,3 +289,4 @@ public final class ConnectionPanel extends AbstractSettingsPanel {
 // ==========================================================================
     
 } // end-class
+

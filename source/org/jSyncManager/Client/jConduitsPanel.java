@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.20 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.21 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,21 +36,21 @@ import org.jSyncManager.Client.GUIParts.*;
 // ==========================================================================
 
 /** The jConduits Panel.
- * This class handles the jConduits panel.
- * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
- * @version $Revision: 1.20 $
- */
+  * This class handles the jConduits panel.
+  * @author Ian DALLAS 
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.21 $
+  */
 public final class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
-   protected JList jConduitList;
-   protected HashMap isJConduitActive;
-   protected ArrayList jConduitNames;
+   private JList jConduitList;
+   private HashMap isJConduitActive;
+   private ArrayList jConduitNames;
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
    private SettingsDialog parent;
-   protected JButton install;
-   protected JButton remove;
-   protected DefaultListModel listModel;
-   protected JConduitInstallDialog instDlg = null;
+   private JButton install;
+   private JButton remove;
+   private DefaultListModel listModel;
+   private JConduitInstallDialog instDlg = null;
     
 // ==========================================================================
     

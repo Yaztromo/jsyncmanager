@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.15 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.16 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+  * @version $Revision: 1.16 $
   */
 
 public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
@@ -49,6 +49,8 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
    private LogJFrame logFrame = null;
    private JMenuItem synchronize = null;
    private JMenuItem backup      = null;
+
+   /** The menu item used for the restore option.        */
    JMenuItem restore     = null;
 
    private JMenu file;
@@ -65,12 +67,21 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
 
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 
+   /** The "Standard Sync" sync type button text.                    */
    public static String ON_SYNC_STANDARD_SYNC = rb.getString("standard_sync");
+
+   /** The "Restore Sync" sync type button text.                     */
    public static String ON_SYNC_RESTORE       = rb.getString("restore_sync");
+
+   /** The "Backup Sync" sync type button text.                      */
    public static String ON_SYNC_BACKUP        = rb.getString("backup_sync");
 
 // ==========================================================================
 
+   /** Creates a new instance of the jSyncManager menu bar.
+     * @param frame the ApplicationJFrame that is the parent of this menu bar.
+     * @param prefs the user application preferences object to use with this menu bar.
+     */
    public ApplicationJMenuBar(ApplicationJFrame frame, RegistrationData prefs) {
       this.parentFrame = frame;
 
@@ -204,19 +215,26 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
 
 // --------------------------------------------------------------------------
 
+   /* Retreives the user application preferences object.
+    * @return the user application preferences object.
+    */
    public RegistrationData getPreferences() {
       return this.preferences;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the user application preferences object.
+     * @param value the user application preferences object to attach to this instance.
+     */
    public void setPreferences(RegistrationData value) {
       this.preferences = value;
-      this.updateValues();
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Saves the user application preferences object.
+     */
    public void saveUserPreferences() {
       try {
          preferences.saveSettings();
@@ -228,12 +246,21 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
 
 // --------------------------------------------------------------------------
 
+   /** Post a message to the synchronization log.
+     * @param in a String containing the message to port.
+     */
    public void postToLog(String in) {
       logFrame.appendText(in);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the sync type selection.
+     * @return <B>ON_SYNC_STANDARD_SYNC</B> for standard sync, <B>ON_SYNC_BACKUP</B> for a backup sync, or <B>ON_SYNC_RESTORE</B> for a restore sync.
+     * @see ApplicationJMenuBar#ON_SYNC_STANDARD_SYNC
+     * @see ApplicationJMenuBar#ON_SYNC_BACKUP
+     * @see ApplicationJMenuBar#ON_SYNC_RESTORE
+     */
    public int getSyncTypeSelection() {
       if (backup.isSelected()) return Synchronizer.BACKUP_SYNC;
       if (restore.isSelected()) return Synchronizer.RESTORE_SYNC;
@@ -246,7 +273,6 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
      * various menu items that we don't want accessable during a synchronization.
      * @param state <b>true</b> if the menu items should be disabled, <b>false</b> if they should be re-enabled.
      */
-
    void changeMenuItemVisibility(boolean state) {
       synchronize.setEnabled(state);
       backup.setEnabled(state);
@@ -267,12 +293,18 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
 
 // --------------------------------------------------------------------------
 
+   /** Tests te see if date/time synchronization is enabled by the user.
+     * @return <b>true</b> if date/time sync is enabled, <b>false</b> otherwise.
+     */
    boolean isDateTimeSyncEnabled() {
       return settingsDialog.isDateTimeSyncEnabled();
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Setup the transport changed listener.
+     * @param listener the TransportChangedListener to use with this object.
+     */
    void setTransportListener(TransportChangedListener listener) {
       settingsDialog.setTransportListener(listener);
 
@@ -280,12 +312,6 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
          // Display the transport settings panel
          showSettingsDialog(SettingsDialog.CONNECTIONS_TAB);
       } /* endif */
-   } // end-method
-
-// --------------------------------------------------------------------------
-
-   private void updateValues() {
-      // Setup the GUI to match the settings in the properties object.
    } // end-method
 
 // ==========================================================================

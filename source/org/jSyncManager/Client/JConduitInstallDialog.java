@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.10 2003/09/09 22:42:42 yaztromo Exp $
+// $Id: JConduitInstallDialog.java,v 1.11 2003/09/10 08:23:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
+ * @version $Revision: 1.11 $
  */
 
 public final class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
@@ -51,12 +51,17 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
     
    private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
    private JLabel directionLabel = new JLabel(rb.getString("conduit.dlg.directuser"));
+
+   /** The "Ok" button instance.                      */
    JButton okButton      = new JButton(rb.getString("ok_button"));
+
+   /** The "Cancel" button instance.                      */
    JButton cancelButton  = new JButton(rb.getString("cancel_button"));
+
    private JRadioButton newentry = null;
    private JTextField entryField = new JTextField();
     
-   class JConduitRadioButton extends JRadioButton {
+   private class JConduitRadioButton extends JRadioButton {
       AbstractConduit conduit = null;
       JConduitRadioButton(AbstractConduit conduit) {
          super(conduit.getConduitName());
@@ -198,8 +203,12 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
    } // end-method
     
 // --------------------------------------------------------------------------
-    
-   protected boolean checkConduit(String name) {
+
+   /** A method to check and see if a named jConduit is loadable.
+     * @param name the fully-qualified classname of the jConduit to test.
+     * @return <b>true</b> if this jConduit is initializable, <b>false</b> otherwise.
+     */
+   private boolean checkConduit(String name) {
       boolean result = false;
       try {
          Class.forName(name);
@@ -219,8 +228,10 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
    } // end-method
     
 // --------------------------------------------------------------------------
-    
-   protected void getJConduitResources() {
+
+   /** A method to initialize the data in this panel from a jConduit properties file list.
+     */    
+   private void getJConduitResources() {
       try {
          stdjconduits = new java.util.Properties();
          java.io.FileInputStream in = new java.io.FileInputStream(Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + "jsyncman_known_jconduits.properties");
@@ -249,8 +260,8 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
    } // end-method
     
 // --------------------------------------------------------------------------
-    
-   protected void createStdJConduitResources() {
+
+   private void createStdJConduitResources() {
       String proptext[] = {
          "Alerter",
          "Deleter",
@@ -270,7 +281,7 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
     
 // --------------------------------------------------------------------------
     
-   protected void setJConduitResources() {
+   private void setJConduitResources() {
       try {
          java.io.FileOutputStream out = new java.io.FileOutputStream(Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + "jsyncman_known_jconduits.properties");
          stdjconduits.store(out, "Pre-existing Known JConduits");
@@ -378,7 +389,7 @@ public final class JConduitInstallDialog extends JDialog implements java.awt.eve
    /** Creates a JEditorPane to hold <html> text describing a plugin,
      * if such text is supplied by the plugin developer.
      */
-   protected JScrollPane buildDescriptionComponent() {
+   private JScrollPane buildDescriptionComponent() {
       descrPane = new JEditorPane("text/html", "<html></html>");
       descrPane.setEditable(false);
       descrPane.setOpaque(false);
