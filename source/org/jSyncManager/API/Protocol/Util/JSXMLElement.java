@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLElement.java,v 1.2 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: JSXMLElement.java,v 1.3 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 /*
@@ -36,9 +36,12 @@ import java.util.*;
 
 // ==========================================================================
 
-/**
- *
- * @author  dingodave
+/** A single node of the JSXML XML Tree. This node
+ * is used for all types of elements in the XML tree,
+ * including CDATA.
+ * @author David BARTMESS &lt;dingodave@edingo.net&gt;
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
+ * @version $Revision: 1.6 $
  */
 
 public class JSXMLElement extends org.jdom.Element {
@@ -52,13 +55,20 @@ public JSXMLElement() {
     
 // --------------------------------------------------------------------------
    
-/** Creates a new instance of JSXMLElement */
+/** Creates a new instance of JSXMLElement with the name given.
+ * @param name String name of element
+ */
 public JSXMLElement(String name) {
    super(name);
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the Calendar date given.
+ * @param name String name of element.
+ * @param dateentry Calendar object for date content.
+ */
 public JSXMLElement(String name, Calendar dateentry) {
    this(name);
    this.addContent(new JSXMLElement("dst", dateentry.getTimeZone().useDaylightTime()));
@@ -73,6 +83,11 @@ public JSXMLElement(String name, Calendar dateentry) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the String given.
+ * @param name String name of element.
+ * @param value String object for content.
+ */
 public JSXMLElement(String name, String value) {
    this(name);
    this.setText(value);
@@ -80,6 +95,12 @@ public JSXMLElement(String name, String value) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the String array given. Each String content element is created as its own
+ * XML Element.
+ * @param name String name of element.
+ * @param value String array of content.
+ */
 public JSXMLElement(String name, String value[]) {
    this(name);
    for (int i = 0; i < value.length; i++) {
@@ -89,18 +110,33 @@ public JSXMLElement(String name, String value[]) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the boolean given.
+ * @param name String name of element.
+ * @param value Boolean primitive type for content.
+ */
 public JSXMLElement(String name, boolean value) {
    this(name, (value ? "true" : "false"));
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the char given.
+ * @param name String name of element.
+ * @param value char primitive type for content.
+ */
 public JSXMLElement(String name, char value) {
    this(name, String.valueOf((new Integer(value)).intValue()));
 } // end-constructor
     
 // --------------------------------------------------------------------------
    
+/** Creates a new set of instances of JSXMLElement with the given name and content of
+ * the char array values given.
+ * @param name String name of element.
+ * @param value array of char primitive types for content.
+ */
 public JSXMLElement(String name, char value[]) {
    this(name);
    for (int i = 0; i < value.length; i++) {
@@ -110,12 +146,22 @@ public JSXMLElement(String name, char value[]) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the byte value given.
+ * @param name String name of element.
+ * @param value byte primitive type for content.
+ */
 public JSXMLElement(String name, byte value) {
    this(name, String.valueOf(value));
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the boolean array values given.
+ * @param name String name of element.
+ * @param value byte array of values for content.
+ */
 public JSXMLElement(String name, byte value[]) {
    this(name);
    for (int i = 0; i < value.length; i++) {
@@ -125,12 +171,22 @@ public JSXMLElement(String name, byte value[]) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the int value given.
+ * @param name String name of element.
+ * @param value int primitive type for content.
+ */
 public JSXMLElement(String name, int value) {
    this(name, String.valueOf(value));
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
+/** Creates a new set of instances of JSXMLElement with the given name and content of
+ * the int array values given.
+ * @param name String name of element.
+ * @param value int primitive type array for content.
+ */
 public JSXMLElement(String name, int value[]) {
    this(name);
    for (int i = 0; i < value.length; i++) {
@@ -140,12 +196,22 @@ public JSXMLElement(String name, int value[]) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the long given.
+ * @param name String name of element.
+ * @param value long primitive type for content.
+ */
 public JSXMLElement(String name, long value) {
    this(name, String.valueOf(value));
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the long value array given.
+ * @param name String name of element.
+ * @param value array of long primitive types for content.
+ */
 public JSXMLElement(String name, long value[]) {
    this(name);
    for (int i = 0; i < value.length; i++) {
@@ -155,12 +221,22 @@ public JSXMLElement(String name, long value[]) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the float given.
+ * @param name String name of element.
+ * @param value float primitive type for content.
+ */
 public JSXMLElement(String name, float value) {
    this(name, String.valueOf(value));
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the array of float values given.
+ * @param name String name of element.
+ * @param value float array of primitive types for content.
+ */
 public JSXMLElement(String name, float value[]) {
    this(name);
    for (int i = 0; i < value.length; i++) {
@@ -170,12 +246,22 @@ public JSXMLElement(String name, float value[]) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the double value given.
+ * @param name String name of element.
+ * @param value double primitive type for content.
+ */
 public JSXMLElement(String name, double value) {
    this(name, String.valueOf(value));
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the array of double values given.
+ * @param name String name of element.
+ * @param value double array of primitive types for content.
+ */
 public JSXMLElement(String name, double value[]) {
    this(name);
    for (int i = 0; i < value.length; i++) {
@@ -185,12 +271,21 @@ public JSXMLElement(String name, double value[]) {
     
 // --------------------------------------------------------------------------
     
+/** Creates a new instance of JSXMLElement with the given name and content of
+ * the StringBuffer value given.
+ * @param name String name of element.
+ * @param value StringBuffer type for content.
+ */
 public JSXMLElement(String name, StringBuffer value) {
    this(name, new String(value));
 } // end-constructor
     
 // ==========================================================================
     
+/** Read the Child contents of the JSXMLElement, and create a String array from
+ *  them.
+ * @return String[] An array of String values from the Children of this Element.
+ */
 public String[] readStringArrayElement() {
    List nodes = getChildren();
    String tmp[] = new String[nodes.size()];
@@ -203,7 +298,9 @@ public String[] readStringArrayElement() {
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read boolean element and return the value.
+ * @return boolean value content of the element.
+ */
 public boolean readBooleanElement() { // <city>
    boolean tmp = false;
    tmp = Boolean.valueOf(getText()).booleanValue();
@@ -212,14 +309,18 @@ public boolean readBooleanElement() { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read byte element and return the value.
+ * @return byte value content of the element.
+ */
 public byte readByteElement() { // <city>
    return Byte.valueOf(getText()).byteValue();
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read byte array element and return the value in a byte array.
+ * @return byte array value content of the element's children.
+ */
 public byte[] readByteArrayElement() { // <city>
    List nodes = getChildren();
    byte tmp[] = new byte[nodes.size()];
@@ -232,14 +333,18 @@ public byte[] readByteArrayElement() { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read char element and return the value.
+ * @return char value content of the element.
+ */
 public char readCharElement() { // <city>
    return getText().charAt(0);
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read char array element and return the value in a byte array.
+ * @return char array value content of the element's children.
+ */
 public char[] readCharArrayElement() { // <city>
    List nodes = getChildren();
    char tmp[] = new char[nodes.size()];
@@ -252,14 +357,18 @@ public char[] readCharArrayElement() { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read int element and return the value.
+ * @return int value content of the element.
+ */
 public int readIntElement() { // <city>
    return Integer.parseInt(getText());
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read int array element and return the value in a byte array.
+ * @return int array value content of the element's children.
+ */
 public int[] readIntArrayElement() { // <city>
    List nodes = getChildren();
    int tmp[] = new int[nodes.size()];
@@ -272,14 +381,18 @@ public int[] readIntArrayElement() { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read long element and return the value.
+ * @return long value content of the element.
+ */
 public long readLongElement() { // <city>
    return Long.parseLong(getText());
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read long array element and return the value in a byte array.
+ * @return long array value content of the element's children.
+ */
 public long[] readLongArrayElement() { // <city>
    List nodes = getChildren();
    long tmp[] = new long[nodes.size()];
@@ -292,14 +405,18 @@ public long[] readLongArrayElement() { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read float element and return the value.
+ * @return float value content of the element.
+ */
 public float readFloatElement() { // <city>
    return Float.parseFloat(getText());
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read float array element and return the value in a byte array.
+ * @return float array value content of the element's children.
+ */
 public float[] readFloatArrayElement() { // <city>
    List nodes = getChildren();
    float tmp[] = new float[nodes.size()];
@@ -312,14 +429,18 @@ public float[] readFloatArrayElement() { // <city>
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read double element and return the value.
+ * @return double value content of the element.
+ */
 public double readDoubleElement() { // <city>
    return Double.parseDouble(getText());
 } // end-method
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element named city. */
+/** Read double array element and return the value in a byte array.
+ * @return double array value content of the element's children.
+ */
 public double[] readDoubleArrayElement() { // <city>
    List nodes = getChildren();
    double tmp[] = new double[nodes.size()];
@@ -332,7 +453,9 @@ public double[] readDoubleArrayElement() { // <city>
 
 // --------------------------------------------------------------------------
     
-/** Scan through org.w3c.dom.Document document. */
+/** Read date element and return the Calendar value.
+ * @return Calendar value content of the element.
+ */
 public Calendar readDateElement() {
    GregorianCalendar date = new GregorianCalendar();
    List datenodes = getChildren();

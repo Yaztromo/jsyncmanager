@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDate.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: JSXMLDate.java,v 1.5 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,49 +34,49 @@ import org.jdom.*;
 
 // ==========================================================================
 
-/**
- *
- * @author  dingodave
- */
+/** A convenience class for storing and retrieving a Calendar date element.
+  * @author David BARTMESS &lt;dingodave@edingo.net&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:51 $.
+  * @version $Revision: 1.6 $
+  */
+
 public class JSXMLDate extends org.jSyncManager.API.Protocol.Util.JSXMLElement {
-   /** org.jdom.Element document */
+    /** Default XML Name for this element. */    
    public static String XMLNAME = "JSXMLDate";
    Calendar date = null;
     
 // ==========================================================================
     
-/** Create new AddressDBScanner with org.jdom.Element. */
+/** Create a default new AddressDBScanner with the default name and current date. */
 public JSXMLDate(){
    super(XMLNAME);
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with org.jdom.Element. */
+/** Create new AddressDBScanner with the given name and current date as default.
+ * @param String new name for element.
+ */
 public JSXMLDate(String name){
-   super(name);
+    this(name, new java.util.GregorianCalendar());
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with org.jdom.Element. */
+/** Create new AddressDBScanner with given name and Calendar date value. 
+ * @param String new name for element.
+ * @param rec Calendar value for element.
+ */
 public JSXMLDate(String name, Calendar rec) {
    super(name);
-   this.date = rec;
-   JSXMLElement tmpelem = new JSXMLElement(XMLNAME);
-   tmpelem.addContent(new JSXMLElement("month", date.get(Calendar.MONTH)));
-   tmpelem.addContent(new JSXMLElement("dayofmonth", date.get(Calendar.DAY_OF_MONTH)));
-   tmpelem.addContent(new JSXMLElement("year", date.get(Calendar.YEAR)));
-   tmpelem.addContent(new JSXMLElement("hour", date.get(Calendar.HOUR_OF_DAY)));
-   tmpelem.addContent(new JSXMLElement("minute", date.get(Calendar.MINUTE)));
-   tmpelem.addContent(new JSXMLElement("second", date.get(Calendar.SECOND)));
-   tmpelem.addContent(new JSXMLElement("timezone", date.getTimeZone().getDisplayName()));
-   tmpelem.addContent(new JSXMLElement("dst", (date.getTimeZone().useDaylightTime() ? "true" : "false")));
-   addContent(tmpelem);
+   setDate(rec);
 } // end-constructor
     
 // ==========================================================================
     
+/** Retrieve the DTD statement for the Date element.
+ * @return String containing the DTD for the current element.
+ */
 public String getDTD() {
    String dtd = "<!ELEMENT " + XMLNAME + " (month, dayofmonth, year, hour, minute, second, timezone, dst)>\n";
    dtd += "\t<!ELEMENT month (#PCDATA)>\n";
@@ -92,7 +92,11 @@ public String getDTD() {
 } // end-method
     
 // --------------------------------------------------------------------------
-    
+ 
+/** Insert Calendar value record into Element elem.
+ *  @param rec Calendar value to be inserted.
+ *  @param elem Element to insert value into.
+ */
 public void insertRecord(Calendar rec, Element elem) {
    Element tmpelem = null;
         
@@ -113,7 +117,10 @@ public void insertRecord(Calendar rec, Element elem) {
     
 // --------------------------------------------------------------------------
     
-/** Scan through org.jdom.Element document. */
+/** Read and parse the element given into a Calendar date
+ * @param elem base org.jdom.Element type to parse.
+ * @return Calendar value.
+ */
 public Calendar readElement(org.jdom.Element elem) {
    if ((elem != null) && elem.getName().equals("JSXMLDate")) {
       List nodes = elem.getChildren();
@@ -150,7 +157,6 @@ public Calendar readElement(org.jdom.Element elem) {
     
 /** Getter for property date.
   * @return Value of property date.
-  *
   */
 public java.util.Calendar getDate() {
    return date;
@@ -160,10 +166,19 @@ public java.util.Calendar getDate() {
     
 /** Setter for property date.
   * @param date New value of property date.
-  *
   */
 public void setDate(java.util.Calendar date) {
    this.date = date;
+   JSXMLElement tmpelem = new JSXMLElement(XMLNAME);
+   tmpelem.addContent(new JSXMLElement("month", date.get(Calendar.MONTH)));
+   tmpelem.addContent(new JSXMLElement("dayofmonth", date.get(Calendar.DAY_OF_MONTH)));
+   tmpelem.addContent(new JSXMLElement("year", date.get(Calendar.YEAR)));
+   tmpelem.addContent(new JSXMLElement("hour", date.get(Calendar.HOUR_OF_DAY)));
+   tmpelem.addContent(new JSXMLElement("minute", date.get(Calendar.MINUTE)));
+   tmpelem.addContent(new JSXMLElement("second", date.get(Calendar.SECOND)));
+   tmpelem.addContent(new JSXMLElement("timezone", date.getTimeZone().getDisplayName()));
+   tmpelem.addContent(new JSXMLElement("dst", (date.getTimeZone().useDaylightTime() ? "true" : "false")));
+   addContent(tmpelem);
 } // end-method
     
 // ==========================================================================
