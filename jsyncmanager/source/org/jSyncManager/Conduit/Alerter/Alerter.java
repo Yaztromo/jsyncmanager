@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Alerter.java,v 3.3 2004/10/08 05:24:38 yaztromo Exp $
+// $Id: Alerter.java,v 3.4 2004/10/08 06:12:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Alerter;
@@ -36,13 +36,16 @@ import javax.swing.*;
 import java.io.*;
 import java.awt.*;
 
+import javax.xml.parsers.*;
+import org.w3c.dom.*;
+
 // ==========================================================================
 
 /** This simple jConduit will alert the user when a newer version of the jSyncManager is
   * available for download from our online website.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.3 $
+  * @version $Revision: 3.4 $
   */
 
 public final class Alerter extends AbstractConduit {
@@ -87,35 +90,39 @@ public final class Alerter extends AbstractConduit {
      * @exception NotConnectedException thrown if the connection to the Palm is lost during sync.
      */
    public void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
-      // Do the following tasks:
-      //    - Read the version info file from the URL http://www.jsyncmanager.org/versioninfo.txt
-      //    - Compare the version info in the file to the version in the Synchronizer class
-      //       -- If a newer version is available, alert the user
-
       conduitHandler.startTickles();
 
       try {
-         BufferedReader br=new BufferedReader(new InputStreamReader(new URL(versionInfoURLString).openStream()));
-         String version=br.readLine();
-         br.close();
+         Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(versionInfoURLString);
+         Element docElement = doc.getDocumentElement();
+         NodeList nodes = docElement.getElementsByTagName("release");
+         
+         VersionInfo[] versions = new VersionInfo[nodes.getLength()];
+         
+         for(int i=0;i<nodes.getLength();i++) {
+            versions[i]=new VersionInfo((Element)nodes.item(i));
+         } // end-for
 
-         if (version.compareTo(VersionInfo.getCurrentVersion().toString())>0) {
-            // A new version is available -- alert the user.
-            conduitHandler.setStatus(getConduitResourceBundle().getString("alerter.newversionavailable"));
-            conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
-            conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversionavailable"));
-            conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
+         for(int i=0;i<versions.length;i++) { 
+            // We have all the version info -- now do something with it.
+            if (VersionInfo.compareVersionToCurrent(versions[i])>0) {
+               // A new version is available -- alert the user.
+               conduitHandler.setStatus(getConduitResourceBundle().getString("alerter.newversionavailable"));
+               conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
+               conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversionavailable"));
+               conduitHandler.addSyncLogEntry(getConduitResourceBundle().getString("alerter.newversion.urlinfo"));
 
-            synchronized(this) {
-               // Pause for three seconds to ensure the user can see the alert
-               try {
-                  wait(3000);
-               } /* endtry */
-               catch (InterruptedException ie) {
-                  // Who cares? :)
-               } /* endcatch */
-            } // end-synchronized
-         } /* endif */
+               synchronized(this) {
+                  // Pause for three seconds to ensure the user can see the alert
+                  try {
+                     wait(3000);
+                  } /* endtry */
+                  catch (InterruptedException ie) {
+                     // Who cares? :)
+                  } /* endcatch */
+               } // end-synchronized
+            } /* endif */
+         } /* endfor */
       } /* endtry */
       catch (NullPointerException e1) {
          conduitHandler.postToLog(getConduitResourceBundle().getString("alerter.seriouserror"));
