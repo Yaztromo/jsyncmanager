@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 3.2 2003/11/20 19:10:39 yaztromo Exp $
+// $Id: AddressRecord.java,v 3.3 2004/04/06 02:21:34 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 19:10:39 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2004/04/06 02:21:34 $.
+  * @version $Revision: 3.3 $
   */
 public class AddressRecord extends DLPRecord {
    /** The maximum number of phone/fax/mobile/e-mail fields.               */
@@ -974,7 +974,30 @@ public void setPhoneType(int newValue, int num) {
   * @param newValue a new array containing phone data.
   */
 public void setPhones(java.lang.String newValue[]) {
-    this.phones = newValue;
+   int FLAG;
+   for (int i = 0; i < MAX_PHONES; i++) {
+      String tmpstr = null;
+      if (i >= newValue.length) {
+         tmpstr = null;
+      }
+      else {
+         tmpstr = newValue[i];
+      }
+      switch (i) {
+         case 0:     FLAG=PHONE1_FLAG;
+                     break;
+         case 1:     FLAG=PHONE2_FLAG;
+                     break;
+         case 2:     FLAG=PHONE3_FLAG;
+                     break;
+         case 3:     FLAG=PHONE4_FLAG;
+                     break;
+         default:    FLAG=PHONE5_FLAG;
+       }
+
+      setFlags(FLAG, tmpstr!=null);
+      this.phones[i] = tmpstr;
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
