@@ -5,118 +5,132 @@
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
 //
-// This program is free software; you can redistribute it and/or modify it 
-// under the terms of the GNU General Public License as published by the Free 
-// Software Foundation; either version 2 of the License, or (at your option) 
+// This program is free software; you can redistribute it and/or modify it
+// under the terms of the GNU General Public License as published by the Free
+// Software Foundation; either version 2 of the License, or (at your option)
 // any later version.
 //
 // This program is distributed in the hope that it will be useful, but WITHOUT
-// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
-// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
 // more details.
 //
-// You should have received a copy of the GNU General Public License along 
-// with this program; if not, write to the Free Software Foundation, Inc., 
+// You should have received a copy of the GNU General Public License along
+// with this program; if not, write to the Free Software Foundation, Inc.,
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
+// $Id: DLPRecordXML.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.io.*;
 import java.util.Calendar;
+import java.util.List;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
-
-import org.w3c.dom.*;
-
 
 // ==========================================================================
 
 /**
- * This is a scanner of the AddressDB DOM tree.
+ * This is a scanner of the AddressDB JDOM tree.
  *
- * @see org.w3c.dom.Document
- * @see org.w3c.dom.Element
- * @see org.w3c.dom.NamedNodeMap
+ * @see JSXMLDocument
+ * @see JSXMLElement
  *
  */
 public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocument {
-    /** org.w3c.dom.Document document */
-    public static String XMLNAME = "DLPRecord";
+    /** JSXMLElement document */
+    public static String XMLNAME = "DLPRecordXML";
+    public static String RECORDNAME = "jSyncManagerDLPRecord";
     DLPRecord record = null;
-
-// ==========================================================================
-
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
-public DLPRecordXML() throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
-   super();
-} // end-constructor
-
-// --------------------------------------------------------------------------
-
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
-public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
-   this.record = rec;
-} // end-constructor
-
-// --------------------------------------------------------------------------
-
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
-public DLPRecordXML(InputStreamReader inputfile) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException, java.io.IOException {
-   super(inputfile);
-   readDocument(inputfile);
-} // end-constructor
     
-// ==========================================================================
-
-public void insertRecord(DLPRecord rec, Element elem) {
-   Element tmpelem = null;
+    // ==========================================================================
+    
+    /** Create new AddressDBScanner with JSXMLElement. */
+    public DLPRecordXML() {
+        super(XMLNAME);
+    } // end-constructor
+    
+    // --------------------------------------------------------------------------
+    
+    /** Create new AddressDBScanner with JSXMLElement. */
+    public DLPRecordXML(String name) {
+        super(name);
+    } // end-constructor
+    
+    // --------------------------------------------------------------------------
+    
+    /** Create new AddressDBScanner with JSXMLElement. */
+    public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+        this.record = rec;
+    } // end-constructor
+    
+    // --------------------------------------------------------------------------
+    
+    /** Create new AddressDBScanner with JSXMLElement. */
+    public DLPRecordXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
+        super(inputfile);
+        readDocument(inputfile);
+    } // end-constructor
+    
+    // ==========================================================================
+    
+    public void insertRecord(DLPRecord rec, JSXMLElement elem) {
+        record = rec;
         
-   record = rec;
-
-   tmpelem = createElem("jSyncManagerDLPRecord", elem);
+        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
         
-   createElem("recordID", tmpelem, record.getRecordID());
-   createElem("index", tmpelem, record.getIndex());
-   createElem("recordSize", tmpelem, record.getRecordSize());
-   createElem("attributes", tmpelem, record.getAttributes());
-   createElem("category", tmpelem, record.getCategory());
-} // end-method
+        tmpelem.addContent(new JSXMLElement("recordID", record.getRecordID()));
+        tmpelem.addContent(new JSXMLElement("index", record.getIndex()));
+        tmpelem.addContent(new JSXMLElement("recordSize", record.getRecordSize()));
+        tmpelem.addContent(new JSXMLElement("attributes", record.getAttributes()));
+        tmpelem.addContent(new JSXMLElement("category", record.getCategory()));
+        
+        elem.addContent(tmpelem);
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    public String getDTD() {
+        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*>\n";
+        dtd += "\t<!ELEMENT " + RECORDNAME + " (recordID, index, recordSize, attributes, category)>\n";
+        dtd += "\t\t<!ELEMENT recordID (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT index (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT recordSize (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT attributes (#PCDATA)>\n";
+        dtd += "\t\t<!ELEMENT category (#PCDATA)>\n";
+        
+        return dtd;
+    }
 
-// --------------------------------------------------------------------------
-
-/** Scan through org.w3c.dom.Document document. */
-public void readElement(org.w3c.dom.Element elem) throws org.xml.sax.SAXException {
-   if ((elem != null) && elem.getTagName().equals("jSyncManagerDLPRecord")) {
-      org.w3c.dom.NodeList nodes = elem.getChildNodes();
-      for (int i = 0; i < nodes.getLength(); i++) {
-         org.w3c.dom.Node node = nodes.item(i);
-         if (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
-            org.w3c.dom.Element nodeElement = (org.w3c.dom.Element)node;
-            if (nodeElement != null && nodeElement.getTagName().equals("recordID")) {
-               record.setRecordID(readIntElement(nodeElement));
+    // --------------------------------------------------------------------------
+    
+    /** Scan through JSXMLElement document. */
+    public void readDocument(JSXMLElement elem) {
+        if ((elem != null) && elem.getName().equals(RECORDNAME)) {
+            List nodes = elem.getChildren();
+            for (int i = 0; i < nodes.size(); i++) {
+                JSXMLElement node = (JSXMLElement)nodes.get(i);
+                if (node != null && node.getName().equals("recordID")) {
+                    record.setRecordID(node.readIntElement());
+                }
+                else if (node != null && node.getName().equals("index")) {
+                    record.setIndex(node.readCharElement());
+                }
+                else if (node != null && node.getName().equals("recordSize")) {
+                    record.setRecordSize(node.readCharElement());
+                }
+                else if (node != null && node.getName().equals("attributes")) {
+                    record.setAttributes(node.readByteElement());
+                }
+                else if (node != null && node.getName().equals("category")) {
+                    record.setCategory(node.readByteElement());
+                }
             }
-            if (nodeElement != null && nodeElement.getTagName().equals("index")) {
-               record.setIndex(readCharElement(nodeElement));
-            }
-            if (nodeElement != null && nodeElement.getTagName().equals("recordSize")) {
-               record.setRecordSize(readCharElement(nodeElement));
-            }
-            if (nodeElement != null && nodeElement.getTagName().equals("attributes")) {
-               record.setAttributes(readByteElement(nodeElement));
-            }
-            if (nodeElement != null && nodeElement.getTagName().equals("category")) {
-               record.setCategory(readByteElement(nodeElement));
-            }
-         }
-      }
-   } else {
-      throw( new org.xml.sax.SAXException("Expected jSyncManagerDLPRecord Element, got " + elem.getTagName()));
-   }
-} // end-method
+        }
+    } // end-method
 
 // ==========================================================================
 
