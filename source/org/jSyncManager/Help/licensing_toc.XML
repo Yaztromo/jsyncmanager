@@ -6,6 +6,7 @@
 <!DOCTYPE toc PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 1.0//EN" "http://java.sun.com/products/javahelp/toc_1_0.dtd">
 
 <toc version="1.0">
+   <tocitem target="jsm_welcome">jSyncManager Welcome</tocitem>
    <tocitem target="conditions">jSyncManager Core Application Set Licensing Conditions</tocitem>
    <tocitem target="warranty">jSyncManager Core Application Set Warranty</tocitem>
    <tocitem target="open_source">About Open Source Software</tocitem>

@@ -9,6 +9,7 @@
    <property name="src.dir"                  value="source"/>
    <property name="dist.dir"               value="dist"/>
    <property name="docs.dir"               value="docs"/>
+   <property name="help.dir"               value="docs/JavaHelp"/>
    <property name="apidocs.dir"            value="apidocs"/>
    <property name="conf.dir"               value="property_files"/>
    <property name="lib.dir"                  value="extlib"/>
@@ -60,6 +61,9 @@
             <include name="**/*.gif"/>
             <include name="**/*.png"/>
             <include name="**/*.properties"/>
+            <include name="**/*.hs"/>
+            <include name="**/*.XML"/>
+            <include name="**/*.html"/>
          </fileset>
       </copy>
    </target>

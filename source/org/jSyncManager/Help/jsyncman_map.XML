@@ -23,5 +23,6 @@
    <mapID target="view_sync_log" url="view_sync_log.html" />
    <mapID target="warranty" url="warranty.html" />
    <mapID target="credits" url="credits.html" />
+   <mapID target="jsm_welcome" url="jsm_welcome.html" />
 </map>
 
