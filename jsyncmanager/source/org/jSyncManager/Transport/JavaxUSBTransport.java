@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JavaxUSBTransport.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: JavaxUSBTransport.java,v 1.1 2004/09/02 10:42:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Transport.*;
  * This class provides a bridge between the JavaX USB API
  * and the USB Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/02 10:42:35 $.
+ * @version $Revision: 1.1 $
  */
 
 public class JavaxUSBTransport extends USBTransportInterface implements UsbServicesListener {
@@ -232,14 +232,24 @@ public byte readByte() {
    } /* endif */
 
    try {
+      if (inputBuffer == null) inputBuffer = new byte[64];
       if (bufferPtr==dataLength) {
-         // Read another packet into the buffer
-         dataLength=inPipe.syncSubmit(inputBuffer);
-         bufferPtr=0;
-      }
+         dataLength=0;
+         while (dataLength==0) {
+            // Read another packet into the buffer
+            DefaultUsbIrp irp = new DefaultUsbIrp(inputBuffer);
+            irp.setAcceptShortPacket(true);
+            //dataLength=inPipe.syncSubmit(inputBuffer);
+            inPipe.syncSubmit(irp);
+            dataLength=irp.getActualLength();
+            bufferPtr=0;
+         } // end-while
+      } // end-if
+
+      
       return inputBuffer[bufferPtr++];
-   } catch(Exception exc) {
-      System.err.println("USB > readByte > "+exc);
+   } catch(Throwable exc) {
+      System.err.println("USB < readByte > "+exc);
       return 0;
    }
 } // end-method
@@ -254,7 +264,7 @@ public void writeBytes(byte[] data) {
    if (!isConnected()) return;
    try {
       int c=outPipe.syncSubmit(data);
-   } catch (Exception exc) {
+   } catch (Throwable exc) {
       System.err.println("[USBTransport] - Failed to write data bytes!");
    }
 } // end-method
