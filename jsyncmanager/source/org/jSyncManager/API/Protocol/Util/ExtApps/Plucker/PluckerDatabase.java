@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDatabase.java,v 1.7 2005/01/17 23:08:29 yaztromo Exp $
+// $Id: PluckerDatabase.java,v 1.8 2005/02/11 20:10:45 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -45,8 +45,8 @@ import org.w3c.dom.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/17 23:08:29 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/02/11 20:10:45 $.
+  * @version $Revision: 1.8 $
   */
 
 public class PluckerDatabase extends DLPDatabase {
@@ -298,7 +298,7 @@ protected void initInstanceFromURL(URL home, int depth, PluckerAppBlock appBlock
   * <LI> The depth value is currently ignored.  This will be implemented in an upcoming release.
   * <LI> Images are currently not supported as we haven't implemented GIF/JPG/PNG to Palm Image format conversion yet.
   * </UL>
-  * @param home the URL of the root document to start parsing at.
+  * @param doc the root document to start parsing at.
   * @param depth the depth to parse down to.  A depth of 1 signifies parsing this document only, 2 includes all links, 3 includes all links of links, etc.
   * @param appBlock the Plucker App Block to use with this database.
   * @param defaultCategories the default categories to use for this database.

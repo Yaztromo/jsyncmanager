@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.10 2005/01/10 20:29:27 yaztromo Exp $
+// $Id: Bitmap.java,v 1.1 2005/01/11 18:15:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools.PalmDataTypes.Bitmaps;
@@ -67,17 +67,6 @@ import java.io.InputStream;
 /**
  * An image in Palm TBMP format. A Bitmap holds the raw TBMP data and exposes meta information such as width, height,
  * bits per pixel, and compression type.
- * <p>
- * This class is most useful when used in conjunction with an {@link net.sf.jpluck.palm.bitmap.BitmapConverter}. An BitmapConverter can, for
- * instance, convert images to Bitmaps in a batch procedure and save the TBMP data in files.
- * (For an example see {@link net.sf.jpluck.palm.tools.BatchImageConverter}.)
- * An application can then directly incorporate the TBMP data in a PDB by reading the pregenerated data from
- * those files. This may save a lot of work at runtime, as image conversion is generally the most time-consuming task
- * during PDB creation.
- * <p>
- * You can obtain a copy of the raw TBMP data using the {@link #toByteArray} method.
- * <p>
- * You can access the meta information using the various getXXX() methods.
  */
 public class Bitmap {
     public static final int FLAG_COMPRESSED = 0x8000;
