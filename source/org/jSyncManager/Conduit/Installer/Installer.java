@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Installer.java,v 1.6 2003/06/18 05:32:16 dingodave Exp $
+// $Id: Installer.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Installer;
@@ -46,8 +46,8 @@ import javax.swing.filechooser.FileFilter;
  * This jConduit allows the user to install PRC and PDB files from
  * either a local or network filesystem, or via a specified URL.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:16 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+ * @version $Revision: 1.7 $
  */
 
 public class Installer extends AbstractInstaller implements ActionListener {
@@ -61,7 +61,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
    private transient JButton urlOkButton=null;
    private transient JButton urlCancelButton=null;
    private transient JTextField urlEntryField=null;
-    
+   
    class DatabaseFileFilter extends FileFilter {
       public boolean accept(File file) {
          // Accept only PRC and PDB files
@@ -95,7 +95,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
          dbList.addElement(dlpdatabase);
          dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
       } catch(DatabaseFormatException databaseformatexception) {
-         System.err.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
+         getHandler().postToLog(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
       }
    } // end-method
     
@@ -107,7 +107,7 @@ public class Installer extends AbstractInstaller implements ActionListener {
          dbList.addElement(dlpdatabase);
          dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
       } catch(DatabaseFormatException databaseformatexception) {
-         System.err.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
+         getHandler().postToLog(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
       }
    } // end-method
     
@@ -380,8 +380,8 @@ public class Installer extends AbstractInstaller implements ActionListener {
      */
    private String getChooserDescription() {
       return getConduitResourceBundle().getString("installer.chooser.description");
-   } // end-method
-    
+   }
+   
 // ==========================================================================
     
 } // end-class
