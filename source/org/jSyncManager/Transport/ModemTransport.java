@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.3 2003/01/04 16:16:48 dingodave Exp $
+// $Id: ModemTransport.java,v 1.4 2003/01/06 04:15:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,12 +42,15 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 04:15:20 $.
+  * @version $Revision: 1.4 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
    public static final int DEFAULT_SPEED = 57600;
+
+   /** A field to store the default init String.                              */
+   public static final String DEFAULT_INIT_STRING = "ATZ";
 
 	protected transient CommPortIdentifier port = null;
 	protected transient SerialPort ser = null;
@@ -57,7 +60,7 @@ public class ModemTransport extends SLPTransportInterface implements ActionListe
 	protected transient boolean modemConnected = false;
 
    protected String portName = null;
-	protected String initString = new String("ATZ");
+	protected String initString = DEFAULT_INIT_STRING;
 	protected static int serialSpeed = DEFAULT_SPEED;
 
    /** A combo box to hold the communications port names.                     */
@@ -298,7 +301,7 @@ protected JPanel constructConfigPanel() {
    JLabel comPortLabel = new JLabel(resBundle.getString("transport.commapi.portlabel"));
    JLabel comSpeedLabel = new JLabel(resBundle.getString("transport.commapi.speedlabel"));
    JLabel initStringLabel = new JLabel(resBundle.getString("transport.commapimodem.initstringlabel"));
-   initStringField = new JTextField();
+   initStringField = new JTextField(DEFAULT_INIT_STRING);
 
    Vector v=new Vector();
    v.add("9600");
@@ -317,6 +320,11 @@ protected JPanel constructConfigPanel() {
    ret.add(speedSelectBox);
    ret.add(initStringLabel);
    ret.add(initStringField);
+
+   // Setup the initial field values
+   portName=(String)getPortNames().elementAt(0);
+   serialSpeed=9600;
+   initString=DEFAULT_INIT_STRING;
 
    return ret;
 } // end-method
