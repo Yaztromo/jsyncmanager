@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,19 +20,20 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vCard.java,v 1.1 2004/07/26 21:38:53 dingodave Exp $
+// $Id: vCard.java,v 1.2 2004/08/07 05:56:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes;
 
-import java.io.BufferedReader;
+import java.io.EOFException;
 import java.io.IOException;
 import java.text.ParseException;
-import java.util.*;
-import org.jSyncManager.API.Protocol.Util.*;
-import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vEntity.*;
+import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
 
 /**
  * vCard specification implementation for the AddressRecord API class.
@@ -40,8 +41,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.vEntity.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/07/26 21:38:53 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/08/07 05:56:14 $.
+ * @version $Revision: 1.2 $
  */
 public class vCard extends vObject {
    /**
@@ -62,14 +63,14 @@ public class vCard extends vObject {
     */
    public vCard() {
       super();
-      getResources().setAddtlResources(java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vCardResources", java.util.Locale.getDefault()));
+      getResources().setAddtlResources(ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vCardResources", Locale.getDefault()));
    } // end-constructor
    
 // --------------------------------------------------------------------------
     
    /**
     * Creates a new instance of vCard using input from BufferedReader
-    * @param file a vFoldedFile object.
+    * @param file a vFoldedFile instance.
     * @param lineno the line number to use.
     * @throws ParseException Text parsing exception
     * @throws IOException IOException from BufferedReader input
@@ -89,7 +90,7 @@ public class vCard extends vObject {
      */
     public vCard(AddressRecord rec) throws ParseException, IOException {
         super(rec);
-        insertRecord(rec);
+        importRecord(rec);
     } // end-constructor
     
 // --------------------------------------------------------------------------
@@ -140,13 +141,13 @@ public class vCard extends vObject {
     * @return vProperty value of property.
     * @param key String key checked against resource list of type names for vCard
     */
-   public vProperty getProperty(String key) {
-      vProperty tmp = null;
+   public vObject getProperty(String key) {
+      vObject tmp = null;
       
       for (int i = 0; i < properties.size(); i++) {
-         vProperty tmpprop = ((vProperty)getProperties().elementAt(i));
-         if (tmpprop.getName().equals(key)) {
-            tmp = (vProperty)getProperties().elementAt(i);
+         vObject tmpprop = ((vProperty)getProperties().elementAt(i));
+         if (tmpprop.getName().equals(key) || tmpprop.getName().equals(getName()+ "." + key)) {
+            tmp = (vObject)getProperties().elementAt(i);
          }
       }
       return tmp;
@@ -178,11 +179,15 @@ public class vCard extends vObject {
 // --------------------------------------------------------------------------
     
    /**
-    * Getter for property record.
-    * @return Value of property record.
+    * Setter for property record.
+    * @param rec New value of property record.
     */
-   public org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord getRecord() {
-      return record;
+   public AddressRecord getRecord(AddressRecord rec) {
+      rec = ((vName)getProperty("N")).getRecord(rec);
+      rec = ((vAddress)getProperty("ADR")).getRecord(rec);
+      rec = ((vOrg)getProperty("ORG")).getRecord(rec);
+      rec = ((vAgent)getProperty("AGENT")).getRecord(rec);
+      return rec;
    }
    
 // --------------------------------------------------------------------------
@@ -191,11 +196,11 @@ public class vCard extends vObject {
     * Setter for property record.
     * @param rec New value of property record.
     */
-   public void setRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
+   public void importRecord(AddressRecord rec) {
       this.record = rec;
-      ((vName)getProperty("N")).setRecord(rec);
-      ((vAddress)getProperty("ADR")).setRecord(rec);
-      ((vOrg)getProperty("ORG")).setRecord(rec);
+      ((vName)getProperty("N")).importRecord(rec);
+      ((vAddress)getProperty("ADR")).importRecord(rec);
+      ((vOrg)getProperty("ORG")).importRecord(rec);
    }
    
 // --------------------------------------------------------------------------
@@ -217,15 +222,15 @@ public class vCard extends vObject {
                java.lang.System.out.println("toString():" + CRLF + tmp.toString());
             }
          }
-         catch (java.text.ParseException exc) {
+         catch (ParseException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }
-         catch (java.io.EOFException exc) {
+         catch (EOFException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }
-         catch (java.io.IOException exc) {
+         catch (IOException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }
