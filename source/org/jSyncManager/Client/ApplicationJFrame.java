@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.17 2003/07/09 09:09:39 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.18 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/09 09:09:39 $.
-  * @version $Revision: 1.17 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+  * @version $Revision: 1.18 $
   */
 
 public class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
@@ -62,8 +62,6 @@ public class ApplicationJFrame extends JFrame implements WindowListener, Synchro
 
 // ==========================================================================
 
-//   public ApplicationJFrame(UserPreferences preferences) throws Exception {
-
 public ApplicationJFrame(RegistrationData preferences) throws Exception {
       addWindowListener(this);
       prefs = preferences;
@@ -77,10 +75,6 @@ public ApplicationJFrame(RegistrationData preferences) throws Exception {
       java.net.URL backgroundURL = AboutDialog.class.getClassLoader().getResource(BACKGROUND_IMAGE);
       ImageIcon backgroundImage = new ImageIcon(backgroundURL);
 
-//    This block loads images locally
-//    ImageIcon backgroundImage = new ImageIcon(this.BACKGROUND_IMAGE);
-//    ImageIcon icon = new ImageIcon(this.LOGO_ICON);
-
       this.getContentPane().setLayout(new java.awt.BorderLayout());
       this.getContentPane().add(new JLabel(backgroundImage), BorderLayout.CENTER);
 
@@ -88,11 +82,7 @@ public ApplicationJFrame(RegistrationData preferences) throws Exception {
       this.getContentPane().add(Box.createVerticalStrut(18), java.awt.BorderLayout.SOUTH);
 
       // Frame settings
-//    javax.swing.UIManager.setLookAndFeel(new com.incors.plaf.kunststoff.KunststoffLookAndFeel());
-//    this.setLocationRelativeTo(null); // centers in screen
-
       menuBar = new ApplicationJMenuBar(this, preferences);
-      menuBar.setTransportListener(this);
 
       restoreDlg = new RestoreDialog(this);
 
@@ -103,6 +93,8 @@ public ApplicationJFrame(RegistrationData preferences) throws Exception {
       this.getContentPane().setBackground(java.awt.Color.black);
       this.pack();
       if (preferences.getWindowPosition()!=null) setBounds(preferences.getWindowPosition());
+      setVisible(true);
+      menuBar.setTransportListener(this);
 } // end-constructor
 
 // ==========================================================================
@@ -337,8 +329,6 @@ public boolean validateUser(int userID, Synchronizer s) {
   * @return the DLPDatabaseSet object containing the databases to be restored.
   */
 public File getRestoreDatabasePath() {
-   // This method will need to be implemented to return the database set selected by the 
-   // user for the restore operation.
    return restoreDlg.getSelectedBackupSet();
 } // end-method
 

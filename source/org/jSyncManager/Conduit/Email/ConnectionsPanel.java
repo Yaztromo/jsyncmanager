@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.9 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: ConnectionsPanel.java,v 1.10 2003/07/08 23:11:59 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -893,7 +893,7 @@ public class ConnectionsPanel extends javax.swing.JPanel {
       try {
          props.load(new java.io.FileInputStream(filename));
       } catch (FileNotFoundException exc) {
-         System.err.println("ConnectionsPanel: No Connection Properties file found:\n\t" + filename + "\n" + exc.getMessage());
+         //System.err.println("ConnectionsPanel: No Connection Properties file found:\n\t" + filename + "\n" + exc.getMessage());
       } catch (IOException exc) {
          System.err.println("ConnectionsPanel: File not written:\n\t" + filename + "\n" + exc.getMessage());
       }

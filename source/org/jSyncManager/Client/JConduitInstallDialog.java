@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: JConduitInstallDialog.java,v 1.8 2003/07/09 01:31:08 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/07/09 01:31:08 $.
+ * @version $Revision: 1.8 $
  */
 
 public class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
@@ -240,13 +240,13 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
             createStdJConduitResources();
          }
       } catch (java.lang.NullPointerException exc) {
-         System.err.println(exc);
+         //System.err.println(exc);
          createStdJConduitResources();
       } catch (java.io.FileNotFoundException exc) {
-         System.err.println(exc);
+         //System.err.println(exc);
          createStdJConduitResources();
       } catch (java.io.IOException exc) {
-         System.err.println(exc);
+         //System.err.println(exc);
          createStdJConduitResources();
       }
    } // end-method

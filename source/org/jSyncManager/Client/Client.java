@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Client.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: Client.java,v 1.8 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -30,8 +30,8 @@ package org.jSyncManager.Client;
 /** The Client class.
  * This class launched the Swing GUI client.
  * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+ * @version $Revision: 1.8 $
  */
 
 public class Client {
@@ -46,7 +46,7 @@ public class Client {
    public static void main(String[] args) {
       try {
          RegistrationData preferences=RegistrationData.loadRegistrationData();
-         new ApplicationJFrame(preferences).setVisible(true);
+         new ApplicationJFrame(preferences);
       } /* endtry */
       catch (Exception e) {
          e.printStackTrace(System.err);

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.13 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.14 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,8 +41,8 @@ import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 /** The Connection Panel.
  * This class handles the Connections (Transports) panel.
  * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
- * @version $Revision: 1.13 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+ * @version $Revision: 1.14 $
  */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
@@ -203,7 +203,7 @@ public class ConnectionPanel extends AbstractSettingsPanel {
          catch (Throwable t) {
             // Argh.  The user has a transport in their properties file that doesn't actually exist.
             // We won't do anything here.  If it doesn't exist, it won't get added to the Vector.
-            System.err.println(t.toString());
+            //System.err.println(t.toString());
          } /* endcatch */
       } /* endfor */
         
