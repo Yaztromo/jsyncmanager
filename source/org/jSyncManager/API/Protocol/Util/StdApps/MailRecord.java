@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 1.9 2003/01/04 16:16:47 dingodave Exp $
+// $Id: MailRecord.java,v 1.10 2003/01/14 08:14:07 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/14 08:14:07 $.
+  * @version $Revision: 1.10 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -107,6 +107,10 @@ public MailRecord(DLPRecord record) {
   */
 private void parseFields() {
    int i=0;int j;
+
+   // Check to ensure there is something to parse first.
+   // There should be at least 14 bytes.
+   if (data==null || data.length<14 || checkAttribute(DLPRecord.DELETED)) return;
 
    // Start by parsing the date and time
    char date = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
