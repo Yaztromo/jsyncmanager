@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBCSV.java,v 1.4 2003/01/26 18:59:10 dingodave Exp $
+// $Id: DateBookDBCSV.java,v 1.1 2003/02/03 13:13:14 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -138,7 +138,7 @@ public class DateBookDBCSV extends DLPRecordCSV {
         insertTitles(record);
         insertTypes(record);
         
-        int row = getDocument().size() + 1;
+        int row = getDocument().size();
         
         // Insert DLPRecord
         col = super.insertRecord(this.record);
@@ -200,4 +200,16 @@ public class DateBookDBCSV extends DLPRecordCSV {
     public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
         super.readDocument(inputfile);
     }
+
+    // --------------------------------------------------------------------------
+    
+    /** Write out java.io.File document.  */
+    public void writeDocument(BufferedWriter outputfile) throws java.io.IOException {
+        for (int row = 0; row < getDocument().size(); row++) {
+            super.writeDataRow(outputfile, row);
+            writeDataRow(outputfile, row);
+            outputfile.write(System.getProperty("line.separator"));
+            outputfile.flush();
+        }
+    } // end-method
 }

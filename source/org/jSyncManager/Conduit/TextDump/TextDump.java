@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextDump.java,v 1.4 2003/01/26 04:36:04 dingodave Exp $
+// $Id: TextDump.java,v 1.5 2003/02/03 14:07:45 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.TextDump;
@@ -43,7 +43,7 @@ import javax.swing.border.*;
  * databases to nicely formatted text files in the users home directory.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
  * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.4 $
+ * @version $Revision: 1.5 $
  */
 
 public class TextDump extends AbstractConduit {
@@ -71,7 +71,7 @@ public class TextDump extends AbstractConduit {
     protected transient FileWriter hrffos = null;
     protected transient PrintWriter hrfdos = null;
     protected transient FileWriter csvfos = null;
-    protected transient PrintWriter csvdos = null;
+    protected transient BufferedWriter csvdos = null;
     protected transient FileWriter xmlfos = null;
     //   protected transient XMLWriter xmldos = null;
     protected transient OutputStreamWriter xmldos = null;
@@ -204,7 +204,7 @@ public class TextDump extends AbstractConduit {
                             addressxml.writeDocument(xmldos);
                         }
                         if (addresscsv != null) {
-                            addresscsv.writeDocument(csvfos);
+                            addresscsv.writeDocument(csvdos);
                         }
                         break;
                     case 1:
@@ -212,7 +212,7 @@ public class TextDump extends AbstractConduit {
                             datebookxml.writeDocument(xmldos);
                         }
                         if (datebookcsv != null) {
-                            datebookcsv.writeDocument(csvfos);
+                            datebookcsv.writeDocument(csvdos);
                         }
                         break;
                     case 2:
@@ -220,7 +220,7 @@ public class TextDump extends AbstractConduit {
                             expensexml.writeDocument(xmldos);
                         }
                         if (expensecsv != null) {
-                            expensecsv.writeDocument(csvfos);
+                            expensecsv.writeDocument(csvdos);
                         }
                         break;
                     case 3:
@@ -228,7 +228,7 @@ public class TextDump extends AbstractConduit {
 //                            mailxml.writeDocument(xmldos);
 //                        }
 //                        if (mailcsv != null) {
-//                            mailcsv.writeDocument(csvfos);
+//                            mailcsv.writeDocument(csvdos);
 //                        }
                         break;
                     case 4:
@@ -236,7 +236,7 @@ public class TextDump extends AbstractConduit {
                             memoxml.writeDocument(xmldos);
                         }
                         if (memocsv != null) {
-                            memocsv.writeDocument(csvfos);
+                            memocsv.writeDocument(csvdos);
                         }
                         break;
                     case 5:
@@ -244,7 +244,7 @@ public class TextDump extends AbstractConduit {
                             todolistxml.writeDocument(xmldos);
                         }
 //                        if (todolistcsv != null) {
-//                            todolistcsv.writeDocument(xmldos);
+//                            todolistcsv.writeDocument(csvdos);
 //                        }
                         break;
                 }
@@ -528,7 +528,7 @@ public class TextDump extends AbstractConduit {
         
         if (toCSV_CB.isSelected()) {
             csvfos=new FileWriter(Synchronizer.getHomeDirectory()+s1+DUMP_DIRNAME+s1+rootName+".CSV");
-            csvdos=new PrintWriter(csvfos);
+            csvdos=new BufferedWriter(csvfos);
         } /* endif */
         
         if (toXML_CB.isSelected()) {
@@ -552,7 +552,7 @@ public class TextDump extends AbstractConduit {
         } /* endif */
         
         if (toCSV_CB.isSelected()) {
-            csvdos=new PrintWriter(out);
+            csvdos=new BufferedWriter(out);
         } /* endif */
         
         if (toXML_CB.isSelected()) {

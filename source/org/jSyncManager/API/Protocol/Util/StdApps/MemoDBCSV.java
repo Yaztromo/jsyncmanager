@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoDBCSV.java,v 1.4 2003/01/26 18:59:10 dingodave Exp $
+// $Id: MemoDBCSV.java,v 1.1 2003/02/03 14:08:51 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -107,7 +107,8 @@ public class MemoDBCSV extends DLPRecordCSV {
         insertTitles(record);
         insertTypes(record);
         
-        int row = getDocument().size() + 1;
+//        int row = getDocument().size() + 1;
+        int row = getDocument().size();
         
         // Insert DLPRecord
         col = super.insertRecord(this.record);
