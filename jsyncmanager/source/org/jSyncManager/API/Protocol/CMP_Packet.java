@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Packet.java,v 3.5 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: CMP_Packet.java,v 3.6 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,11 +33,11 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_Packet class.
   * This class provides the class representation of a CMP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.6 $
   */
 
-public class CMP_Packet implements Serializable {
+class CMP_Packet implements CMPPacketInterface, Serializable {
 
    /** A flag to denote a change of baud rate is requested.
      * All serial dock based HotSyncs start off at 9600bps.  This flag is
@@ -60,19 +60,6 @@ public class CMP_Packet implements Serializable {
      */
    public static final byte LONG_PACKET_SUPPORT = (byte)0x10;
    
-
-   /** The CMP packet type value for a wakeup packet.                */
-	public static final byte CMP_WAKEUP = 1;
-
-   /** The CMP packet type value for a initialization packet.        */
-	public static final byte CMP_INIT = 2;
-
-   /** The CMP packet type value for an abort packet.                */
-	public static final byte CMP_ABORT = 3;
-
-   /** The CMP packet type value for a extended CMP packet.          */
-	public static final byte CMP_EXTENDED = 4;
-
    /** The transactiod ID used for the CMP Wakeup packet.            */
 	public static final byte WAKEUP_TID = -1;
 
@@ -84,10 +71,10 @@ public class CMP_Packet implements Serializable {
 	public static final int DEFAULT_SPEED = 9600;
 
    /** A field to contain the packet type value.
-     * @see CMP_Packet#CMP_WAKEUP
-     * @see CMP_Packet#CMP_INIT
-     * @see CMP_Packet#CMP_ABORT
-     * @see CMP_Packet#CMP_EXTENDED
+     * @see CMPPacketInterface#CMP_WAKEUP
+     * @see CMPPacketInterface#CMP_INIT
+     * @see CMPPacketInterface#CMP_ABORT
+     * @see CMPPacketInterface#CMP_EXTENDED
      */
 	public byte packetType;
 
@@ -141,8 +128,9 @@ CMP_Packet(byte pktType, byte flgs, byte majorVer, byte minorVer, int baud) {
   * @param pkt the byte array containing a CMP packet to convert.
   * @return the CMP_Packet object containing the data from the byte array.
   */
-static CMP_Packet bytes2Packet(byte pkt[]) throws CMPWrongPacketTypeException {
-   if (pkt[0]==CMP_EXTENDED) throw new CMPWrongPacketTypeException();
+static CMPPacketInterface bytes2Packet(byte pkt[]) {
+   if (pkt[0]==CMPPacketInterface.CMP_EXTENDED) return CMP_Extended_Packet.bytes2Packet(pkt);
+   
 	CMP_Packet cmpPkt = new CMP_Packet();
 	cmpPkt.packetType = pkt[0];
 	cmpPkt.flags = pkt[1];
@@ -158,7 +146,7 @@ static CMP_Packet bytes2Packet(byte pkt[]) throws CMPWrongPacketTypeException {
   * @return an array of bytes containing the byte representation of this packet object.
   */
 
-byte[] packet2Bytes() {
+public byte[] packet2Bytes() {
 	byte data[] = new byte[10];
 	data[0] = packetType;
 	data[1] = flags;
@@ -184,4 +172,3 @@ public boolean testFlag(byte flag) {
 // ==========================================================================
 
 } // end-class
-

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Extended_Packet.java,v 3.2 2004/08/03 02:35:10 yaztromo Exp $
+// $Id: CMP_Extended_Packet.java,v 3.3 2004/08/05 07:54:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -34,10 +34,10 @@ import org.jSyncManager.API.Protocol.Util.*;
 /** CMP_Extended Packet class.
   * This class provides the class representation of a CMP Extended packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 07:54:50 $.
+  * @version $Revision: 3.3 $
   */
-public class CMP_Extended_Packet implements Serializable {
+class CMP_Extended_Packet implements CMPPacketInterface, Serializable {
 
    /** A constant flag used to denote this is a response packet.  */
    public static final byte RESPONSE_PACKET = (byte)0x80;
@@ -80,9 +80,9 @@ public class CMP_Extended_Packet implements Serializable {
 
    /** A field to contain the packet type value.
      * For this class, this value should be set to CMP_Packet.CMP_EXTENDED
-     * @see CMP_Packet#CMP_EXTENDED
+     * @see CMPPacketInterface#CMP_EXTENDED
      */
-	public byte packetType = CMP_Packet.CMP_EXTENDED;
+	public byte packetType = CMPPacketInterface.CMP_EXTENDED;
 
    /** The command being sent via this CMP packet. */
    byte command;
@@ -132,8 +132,8 @@ CMP_Extended_Packet(byte cmd, byte[][] args) {
   * @param pkt the byte array containing a CMP packet to convert.
   * @return the CMP_Extended_Packet object containing the data from the byte array.
   */
-static CMP_Extended_Packet bytes2Packet(byte pkt[]) throws CMPWrongPacketTypeException {
-   if (pkt[0]!=CMP_Packet.CMP_EXTENDED) throw new CMPWrongPacketTypeException();
+static CMPPacketInterface bytes2Packet(byte pkt[]) {
+   if (pkt[0]!=CMPPacketInterface.CMP_EXTENDED) return CMP_Packet.bytes2Packet(pkt);
 
    CMP_Extended_Packet ret = new CMP_Extended_Packet();
    ret.packetType = pkt[0];
@@ -159,7 +159,7 @@ static CMP_Extended_Packet bytes2Packet(byte pkt[]) throws CMPWrongPacketTypeExc
   * @return an array of bytes containing the byte representation of this packet object.
   */
 
-byte[] packet2Bytes() {
+public byte[] packet2Bytes() {
    byte[] ret;
    int pktSize = 10; // The base packet size
    for (int k=0;k<arguments.length;k++) pktSize+=arguments[k].getSize();

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.11 2004/08/20 04:40:31 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.12 2004/08/20 04:43:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 04:40:31 $.
-  * @version $Revision: 3.11 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 04:43:04 $.
+  * @version $Revision: 3.12 $
   */
 
 public class CMP_DLP {
@@ -97,14 +97,16 @@ public void connect() throws NotConnectedException {
             continue;
          } /* endif */
       
-         try {
-            cmpPkt = CMP_Packet.bytes2Packet(pkt.data);
+         CMPPacketInterface cmpPktI = CMP_Packet.bytes2Packet(pkt.data);
+         if (cmpPktI instanceof CMP_Packet) { 
+            cmpPkt = (CMP_Packet) cmpPktI;
             break;
-         } catch (CMPWrongPacketTypeException wrongType) {
+         } else {
             // We weren't expecting a CMP Extended packet here.  Report the eror and return.
             System.err.println("CMP > Received a CMP Extended Packet when we were expecting a CMP Basic Packet.");
+            System.err.println(cmpPktI.toString());
             continue;
-         }
+         } /* endif */
       } /* endwhile */
       
       if(speed!=9600) flags = CMP_Packet.CHANGE_BAUD_RATE;
