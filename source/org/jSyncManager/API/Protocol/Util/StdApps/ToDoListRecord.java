@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.15 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 1.16 2003/04/23 00:22:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,10 +32,10 @@ import java.util.*;
 
 // ==========================================================================
 
-/**
+/** This class represents a ToDoList record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:53 $.
+  * @version $Revision: 1.16 $
   */
 
 public class ToDoListRecord extends DLPRecord {
@@ -48,6 +48,8 @@ public class ToDoListRecord extends DLPRecord {
 
 // ==========================================================================
 
+/** ToDoListRecord default constructor.
+ */
 public ToDoListRecord() {
    dueDateFlag = true;
    noDueDate();
@@ -58,7 +60,7 @@ public ToDoListRecord() {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Create a ToDoListRecord using the given DLPRecord.
  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
  */
 
@@ -74,6 +76,8 @@ public ToDoListRecord(DLPRecord record) {
 
 // ==========================================================================
 
+/** Generate the raw data block from the existing fields.
+ */
 protected synchronized void generateData() {
    data = new byte[6 + description.length() + note.length()];
    int k = 0;
@@ -94,49 +98,64 @@ protected synchronized void generateData() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the description of this ToDoListRecord.
+ * @return String String value of the description.
+ */
 public String getDescription() {
    return description;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the Calendar value of the DueDate field.
+ * @return Calendar.
+ */
 public Calendar getDueDate() {
    return dueDate;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the associated note field of this record.
+ * @return String.
+ */
 public String getNote() {
    return note;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get the Priority byte value for this record.
+ * @return byte.
+ */
 public byte getPriority() {
    return (byte)(priority & 0xffffff7f);
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get a boolean value denoting whether this record has a due date.
+ * @return boolean.
+ */
 public boolean hasDueDate() {
    return dueDateFlag;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Get a boolean value denoting whether this ToDoList record item is completed.
+ * @return boolean.
+ */
 public boolean isCompleted() {
    return (priority & 0x80) > 0;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the duedate flag to show no due date for this record.
+ */
 public void noDueDate() {
    dueDateFlag = false;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Parse the data fields.
+ */
 protected void parseFields() {
    int j = 2;
 
@@ -166,7 +185,9 @@ protected void parseFields() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the boolean flag to denote this records completion state.
+ * @param flag boolean value of the completion state.
+ */
 public void setCompletionState(boolean flag) {
    if(flag) {
       priority |= 0x80;
@@ -176,13 +197,17 @@ public void setCompletionState(boolean flag) {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the description field of this record.
+ * @param s String description value.
+ */
 public void setDescription(String s) {
    description = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set due date value from a Calendar object,
+ * @param calendar Calendar value of the due date field.
+ */
 public void setDueDate(Calendar calendar) {
    dueDate = calendar;
    dueDateFlag = true;
@@ -190,19 +215,24 @@ public void setDueDate(Calendar calendar) {
 
 // --------------------------------------------------------------------------
 
+/** Set the associated note for this record.
+ * @param s java.lang.String
+ */
 public void setNote(String s) {
    note = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the priority field of this record.
+ * @param c char value of the priority.
+ */
 public void setPriority(char c) {
    priority = (byte)(c |(isCompleted()?0x80:0));
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return a String representation of this record.
  * @return java.lang.String
  */
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 1.6 2003/04/23 00:22:53 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 1.7 2003/04/23 03:20:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -30,10 +30,10 @@ import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
 
-/**
+/** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:53 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:24 $.
+  * @version $Revision: 1.7 $
   */
 
 public class ToDoListAppBlock extends DLPBlock {
@@ -50,13 +50,15 @@ public class ToDoListAppBlock extends DLPBlock {
 
 // ==========================================================================
 
+/** ExpenseAppBlock default constructor.
+ */
 public ToDoListAppBlock() {
 	categories = new CategoryInfo[16];
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/**
+/** ToDoListAppBlock constructor with given DLPBlock.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
  */
 public ToDoListAppBlock(DLPBlock block) {
@@ -67,6 +69,10 @@ public ToDoListAppBlock(DLPBlock block) {
 
 // ==========================================================================
 
+/** Find the category info block given the category ID.
+ * @param i int Requested category ID.
+ * @return int Index of requested category.
+ */
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
@@ -78,6 +84,8 @@ public int findCategoryInfo(int i) {
 
 // --------------------------------------------------------------------------
 
+/** Generate the raw data block from the existing fields.
+ */
 protected void generateData() {
 	data = new byte[392];
 	int l = 0;
@@ -113,6 +121,10 @@ protected void generateData() {
 
 // --------------------------------------------------------------------------
 
+/** Get the category info block given the category index.
+ * @param i int index to the desired category info.
+ * @return CategoryInfo
+ */
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
@@ -123,7 +135,7 @@ public CategoryInfo getCategoryInfo(int i) {
 
 // --------------------------------------------------------------------------
 
-/**
+/** Generate and return the data block.
  * @return byte[]
  */
 public byte[] getData() {
@@ -133,19 +145,25 @@ public byte[] getData() {
 
 // --------------------------------------------------------------------------
 
+/** Get the designator for Whether the app info has changed and needs to be refreshed.
+ * @return char Dirty App info indicator.
+ */
 public int getDirtyAppInfo() {
 	return dirtyAppInfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Get the last unique ID.
+ * @return byte Last unique ID.
+ */
 public byte getLastUniqueID() {
 	return lastUniqueID;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Return the number of categories.
  * @return int
  */
 public int getNumCategories() {
@@ -154,12 +172,17 @@ public int getNumCategories() {
 
 // --------------------------------------------------------------------------
 
+/** Get the sort order for the data records.
+ * @return byte Sort order.
+ */
 public byte getSortOrder() {
 	return sortOrder;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Parse the data fields.
+ */
 protected void parseFields() {
 	int i1 = 0;
 
@@ -185,19 +208,25 @@ protected void parseFields() {
 
 // --------------------------------------------------------------------------
 
+/** Set the category info block, given the index.
+ * @param i int Index of the category info slot.
+ */
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Set the designator for Whether the app info has changed and needs to be refreshed.
+ * @param char Dirty App info indicator.
+ */
 public void setDirtyAppInfo(int i) {
 	dirtyAppInfo = i;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
+/** Set the number of categories.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
@@ -206,6 +235,9 @@ private void setNumCategories(int newValue) {
 
 // --------------------------------------------------------------------------
 
+/** Set the sort order of this application block.
+ * @param byte0 byte representation of the sort order.
+ */
 public void setSortOrder(byte byte0) {
 	sortOrder = byte0;
 } // end-method
