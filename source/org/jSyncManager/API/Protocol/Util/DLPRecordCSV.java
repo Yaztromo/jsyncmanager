@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.1 2003/01/07 06:06:24 dingodave Exp $
+// $Id: DLPRecordCSV.java,v 1.2 2003/01/07 06:17:41 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -28,6 +28,9 @@ package org.jSyncManager.API.Protocol.Util;
 import java.io.*;
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
+
+
+// ==========================================================================
 
 /**
  * This is a scanner of the AddressDB DOM tree.
@@ -56,81 +59,103 @@ public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocume
         "DLPRecord_Category"
     };
     
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public DLPRecordCSV()  {
-        super();
-    }
-    
-    /** Create new DLPRecordCSV with java.io.File. */
-    public DLPRecordCSV(DLPRecord rec)  {
-        this.record = rec;
-        insertRecord(record);
-    }
-    
-    /** Create new DLPRecordCSV with java.io.File. */
-    public DLPRecordCSV(File document) throws java.io.IOException {
-        super(document);
-    }
-    
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public DLPRecordCSV(InputStreamReader inputfile) throws java.io.IOException {
-        super(inputfile);
-    }
-    
-    /** Scan through JSCSVDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
-        super.readDocument(inputfile);
-    }
-    
-    /** Scan through CSV document. */
-    public void readDocument(int row) {
-        record.setRecordID(((JSCSVCell)elementAt(row, 0)).unescapeInt());
-        record.setIndex(((JSCSVCell)elementAt(row, 0)).unescapeChar());
-        record.setRecordSize(((JSCSVCell)elementAt(row, 0)).unescapeChar());
-        record.setAttributes(((JSCSVCell)elementAt(row, 0)).unescapeByte());
-        record.setCategory(((JSCSVCell)elementAt(row, 0)).unescapeByte());
-    }
-    
-    public int insertRecord(DLPRecord rec) {
-        record = rec;
-        int col = 0;
-        int row = getDocument().size();
-        if (row <= 0) {
-            insertTypes(record);
-            row++;
-            if (isShowtitles()) {
-                insertTitles(record);
-                row++;
-            }
-        }
-        
-        setElementAt(new JSCSVCell(record.getRecordID()), row, col++);
-        setElementAt(new JSCSVCell(record.getIndex()), row, col++);
-        setElementAt(new JSCSVCell(record.getRecordSize()), row, col++);
-        setElementAt(new JSCSVCell(record.getAttributes()), row, col++);
-        setElementAt(new JSCSVCell(record.getCategory()), row, col++);
-        
-        return col;
-    }
 
-    public int insertTypes(DLPRecord rec) {
-        record = rec;
-        int col = 0;
+// ==========================================================================
 
-        for (int i = 0; i < dlprecordtypes.length; i++) {
-            setElementAt(new JSCSVCell(dlprecordtypes[i]), DATATYPE_ROW, col++);
-        }
-        return col;
-    }
+/** Create new AddressDBScanner with org.w3c.dom.Document. */
+public DLPRecordCSV()  {
+   super();
+} // end-constructor
     
-    public int insertTitles(DLPRecord rec) {
-        record = rec;
-        int col = 0;
+// --------------------------------------------------------------------------
+
+/** Create new DLPRecordCSV with java.io.File. */
+public DLPRecordCSV(DLPRecord rec)  {
+   this.record = rec;
+   insertRecord(record);
+} // end-constructor
+    
+// --------------------------------------------------------------------------
+
+/** Create new DLPRecordCSV with java.io.File. */
+public DLPRecordCSV(File document) throws java.io.IOException {
+   super(document);
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+/** Create new AddressDBScanner with org.w3c.dom.Document. */
+public DLPRecordCSV(InputStreamReader inputfile) throws java.io.IOException {
+   super(inputfile);
+} // end-constructor
+
+// ==========================================================================
+
+/** Scan through JSCSVDocument document. */
+public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
+   super.readDocument(inputfile);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Scan through CSV document. */
+public void readDocument(int row) {
+   record.setRecordID(((JSCSVCell)elementAt(row, 0)).unescapeInt());
+   record.setIndex(((JSCSVCell)elementAt(row, 0)).unescapeChar());
+   record.setRecordSize(((JSCSVCell)elementAt(row, 0)).unescapeChar());
+   record.setAttributes(((JSCSVCell)elementAt(row, 0)).unescapeByte());
+   record.setCategory(((JSCSVCell)elementAt(row, 0)).unescapeByte());
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int insertRecord(DLPRecord rec) {
+   record = rec;
+   int col = 0;
+   int row = getDocument().size();
+   if (row <= 0) {
+      insertTypes(record);
+      row++;
+      if (isShowtitles()) {
+         insertTitles(record);
+         row++;
+      }
+   }
         
-        for (int i = 0; i < dlprecordtitles.length; i++) {
-            setElementAt(new JSCSVCell(dlprecordtitles[i]), TITLE_ROW, col++);
-        }
+   setElementAt(new JSCSVCell(record.getRecordID()), row, col++);
+   setElementAt(new JSCSVCell(record.getIndex()), row, col++);
+   setElementAt(new JSCSVCell(record.getRecordSize()), row, col++);
+   setElementAt(new JSCSVCell(record.getAttributes()), row, col++);
+   setElementAt(new JSCSVCell(record.getCategory()), row, col++);
         
-        return col;
-    }
-}
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int insertTypes(DLPRecord rec) {
+   record = rec;
+   int col = 0;
+
+   for (int i = 0; i < dlprecordtypes.length; i++) {
+      setElementAt(new JSCSVCell(dlprecordtypes[i]), DATATYPE_ROW, col++);
+   }
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int insertTitles(DLPRecord rec) {
+   record = rec;
+   int col = 0;
+        
+   for (int i = 0; i < dlprecordtitles.length; i++) {
+      setElementAt(new JSCSVCell(dlprecordtitles[i]), TITLE_ROW, col++);
+   }
+        
+   return col;
+} // end-method
+
+// ==========================================================================
+
+} // end-class

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseListGroup.java,v 1.1.1.1 2002/11/27 17:28:08 yaztromo Exp $
+// $Id: DLPDatabaseListGroup.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,11 +29,14 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.util.Enumeration;
 
+
+// ==========================================================================
+
 /** DLPDatabaseList Group class.
   * This class holds information on a group of databases.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:08 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DLPDatabaseListGroup implements Enumeration {
@@ -43,6 +46,8 @@ public class DLPDatabaseListGroup implements Enumeration {
 	public static final byte MORE_DATABASES = -128;
 	private int nextPtr;
 	private DLPDatabaseInfo dbInfo[];
+
+// ==========================================================================
 
 public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
 	lastIndex = 0;
@@ -76,56 +81,83 @@ public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
 	} catch(Throwable throwable) {
 		throw new DLPFunctionCallException("DLPDatabaseListGroup caught exception: " + throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-constructor
+
+
+// ==========================================================================
 
 public static DLPDatabaseListGroup bytes2DBList(byte abyte0[]) throws DLPFunctionCallException {
 	return new DLPDatabaseListGroup(abyte0);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public boolean checkFlag(byte byte0) {
 	return (flags & byte0) != 0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public byte getActualCount() {
 	return actualCount;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public DLPDatabaseInfo getElement(int i) {
 	return dbInfo[i];
-}
+} // end-method
 
- public byte getFlags() {
+// --------------------------------------------------------------------------
+
+public byte getFlags() {
 	return flags;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public char getLastIndex() {
 	return lastIndex;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public boolean hasMoreElements() {
 	return flags == -128;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public Object nextElement() {
 	return dbInfo[nextPtr++];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 private void setActualCount(byte byte0) {
 	actualCount = byte0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 private void setFlags(byte byte0) {
 	flags = byte0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 private void setLastIndex(char c) {
 	lastIndex = c;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	for(int i = 0; i < dbInfo.length; i++) stringbuffer.append(dbInfo[i].toString());
 	return stringbuffer.toString();
-}
+} // end-method
 
-}
+// ==========================================================================
+
+} // end-class

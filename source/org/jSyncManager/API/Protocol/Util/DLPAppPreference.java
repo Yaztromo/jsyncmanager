@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPAppPreference.java,v 1.1.1.1 2002/11/27 17:28:05 yaztromo Exp $
+// $Id: DLPAppPreference.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -28,11 +28,13 @@ package org.jSyncManager.API.Protocol.Util;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 
+// ==========================================================================
+
 /** DLPAppPreference class.
   * This class stores application preference data.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:05 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DLPAppPreference {
@@ -43,16 +45,22 @@ public class DLPAppPreference {
 	// Statics
 	public final static char READ_ACTUAL_SIZE = 0xFFFF;
 	public final static byte REQUEST_BACKUP_PREF = (byte)0x80;
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
- */
+  * 
+  */
 public DLPAppPreference() {
 	super();
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @param data byte[]
- */
+  * 
+  * @param data byte[]
+  */
 
 public DLPAppPreference(byte[] data) throws DLPFunctionCallException {
 	int i=0, j=0;
@@ -66,47 +74,85 @@ public DLPAppPreference(byte[] data) throws DLPFunctionCallException {
 	} catch (Throwable t) {
 		throw new DLPFunctionCallException("*** Unable to parse Preference: "+t.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-constructor
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
- * @return char
- */
+  * 
+  * @return char
+  */
 public char getActualSize() {
 	return actualSize;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return byte[]
- */
+  * 
+  * @return byte[]
+  */
 public byte[] getPreference() {
 	return preference;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return char
- */
+  * 
+  * @return char
+  */
 public char getVersion() {
 	return version;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @param newValue char
- */
+  * 
+  * @param newValue char
+  */
 public void setActualSize(char newValue) {
 	this.actualSize = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @param newValue byte[]
- */
+  * 
+  * @param newValue byte[]
+  */
 public void setPreference(byte[] newValue) {
 	this.preference = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @param newValue char
- */
+  * 
+  * @param newValue char
+  */
 public void setVersion(char newValue) {
 	this.version = newValue;
-}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * This method was created in VisualAge.
+ * @return java.lang.String
+ */
+public String toString() {
+   StringBuffer sb=new StringBuffer();
+
+   sb.append("Actual Size:    ");sb.append(actualSize);sb.append('\n');
+   sb.append("Version:        ");sb.append((int)version);sb.append("\n\n");
+
+   sb.append(UnsignedByte.toString(preference));
+
+   return sb.toString();
+} // end-method
+
+// ==========================================================================
+
+} // end-class

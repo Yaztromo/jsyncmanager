@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 1.1.1.1 2002/11/27 17:28:11 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,11 +32,13 @@ import java.util.Calendar;
 import java.util.Date;
 import java.security.*;
 
+// ==========================================================================
+
 /** DLPUserInfo class.
   * This class holds the user information.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:11 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DLPUserInfo implements Serializable {
@@ -58,13 +60,18 @@ public class DLPUserInfo implements Serializable {
 	private static final byte CHANGE_SYNC_DATE = 32;
 	private static final byte CHANGE_USERNAME = 16;
 	private static final byte CHANGE_VIEWER_ID = 8;
+
+// ==========================================================================
+
 private DLPUserInfo() {
 	uidChanged = false;
 	vidChanged = false;
 	lastPCIDChanged = false;
 	uNameChanged = false;
 	lastSyncDateChanged = false;
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
 
 public DLPUserInfo(int i, int j, int k, String s) {
 	uidChanged = false;
@@ -83,7 +90,10 @@ public DLPUserInfo(int i, int j, int k, String s) {
 			setUserName(s.substring(0, 40));
 		} catch(Exception ex2) {}
 	}
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 public DLPUserInfo(byte userBlock[]) throws DLPFunctionCallException {
 	uidChanged = false;
 	vidChanged = false;
@@ -133,28 +143,52 @@ public DLPUserInfo(byte userBlock[]) throws DLPFunctionCallException {
 	} catch(InvalidDLPDateException invaliddlpdateexception) {
 		throw new DLPFunctionCallException("Invalid parameter present: " + invaliddlpdateexception.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-constructor
+
+// ==========================================================================
+
 public byte[] getEncryptedPassword() {
 	return password;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getLastHostID() {
 	return lastSyncHostID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public Calendar getLastSuccessfulSyncDate() {
 	return lastGoodSync;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public Calendar getLastSyncDate() {
 	return lastSync;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getUserID() {
 	return userID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getUserName() {
 	return userName;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getViewerID() {
 	return viewerID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte[] object2Bytes() {
 	byte data[] = new byte[22 + userName.length() + 1];
 	int i = 0;
@@ -187,19 +221,31 @@ public byte[] object2Bytes() {
 
 	data[i++] = 0;
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setLastHostID(int i) {
 	lastSyncHostID = i;
 	lastPCIDChanged = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setLastSyncDate(Calendar calendar) {
 	lastSync = calendar;
 	lastSyncDateChanged = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setUserID(int i) {
 	userID = i;
 	uidChanged = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setUserName(String s) throws DLPFunctionCallException {
 	if(s.length() > 41) {
 		throw new DLPFunctionCallException("User Name is too long (" + s.length() + " > 41)", DLPFunctionCallException.NO_DLP_ERROR);
@@ -208,11 +254,17 @@ public void setUserName(String s) throws DLPFunctionCallException {
 		uNameChanged = true;
 		return;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setViewerID(int i) {
 	viewerID = i;
 	vidChanged = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String toString() {
 	String s;
 
@@ -229,7 +281,9 @@ public String toString() {
 	} catch(NullPointerException nullpointerexception) {
 		return nullpointerexception.toString();
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /** Method to encrypt a password String.
   * This method will encrypt a password in the manner used by the PalmOS v4.
@@ -249,6 +303,8 @@ public static byte[] encryptPasswordV4(String passwd) throws EncryptionNotSuppor
 
    return md.digest();
 } // end-method
+
+// --------------------------------------------------------------------------
 
 /** This method is called to test to see if the supplied password matches the
   * password stored within this DLPUserInfo object.
@@ -272,5 +328,7 @@ public boolean verifyPassword(String passwd) throws EncryptionNotSupportedExcept
 
    return true;
 } // end-method
+
+// ==========================================================================
 
 } // end-class

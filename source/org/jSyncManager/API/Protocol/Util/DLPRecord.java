@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecord.java,v 1.12 2003/01/02 14:14:14 dingodave Exp $
+// $Id: DLPRecord.java,v 1.13 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** DLPRecord class.
   * This class holds a single record of data.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/02 14:14:14 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.13 $
   */
   
 public class DLPRecord implements Serializable {
@@ -306,7 +306,6 @@ public StringBuffer getXML() {
    return xmlstr;
 } // end-method
 
-
 // --------------------------------------------------------------------------
 
 /** Get XML String to create XML file from fields in class
@@ -353,25 +352,21 @@ protected static StringBuffer getIndent(int newlevel) {
 
 // --------------------------------------------------------------------------
 
-/**
- * Escapes any html characters in the input string.
- *
- * @param in
- * @return StringBuffer
- */
+/** Escapes any html characters in the input string.
+  * @param in
+  * @return StringBuffer
+  */
 public StringBuffer escape(String in) {
     StringBuffer out = new StringBuffer(in);
     return escape(out);
-}
+} // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * Escapes any html characters in the input string.
- *
- * @param in
- * @return StringBuffer
- */
+/** Escapes any html characters in the input string.
+  * @param in
+  * @return StringBuffer
+  */
 public StringBuffer escape(StringBuffer in) {
     StringBuffer out = new StringBuffer();
 
@@ -404,14 +399,15 @@ public StringBuffer escape(StringBuffer in) {
     }
 
     return out;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public StringBuffer getDTD() {
     return new StringBuffer();
-}
-
-// --------------------------------------------------------------------------
+} // end-method
 
 // ==========================================================================
 
 } // end-class
+

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 1.1.1.1 2002/11/27 17:28:11 yaztromo Exp $
+// $Id: DLP_Date.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,11 +29,14 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 import java.util.*;
 
+
+// ==========================================================================
+
 /** DLP_Date class.
   * This class holds date information.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:11 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DLP_Date implements Serializable {
@@ -43,6 +46,9 @@ public class DLP_Date implements Serializable {
 	private byte hour;
 	private byte minute;
 	private byte second;
+
+// ==========================================================================
+
 public DLP_Date() {
 	GregorianCalendar gregoriancalendar = new GregorianCalendar();
 	gregoriancalendar.setTime(new Date());
@@ -53,7 +59,10 @@ public DLP_Date() {
 	if(hour == 24) hour = 0;
 	minute = (byte)gregoriancalendar.get(12);
 	second = (byte)gregoriancalendar.get(13);
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 public DLP_Date(Calendar calendar) throws InvalidDLPDateException {
 	if(calendar == null) throw new InvalidDLPDateException("Calendar object is null.");
 	year = (char)calendar.get(1);
@@ -63,10 +72,13 @@ public DLP_Date(Calendar calendar) throws InvalidDLPDateException {
 	if(hour == 24) hour = 0;
 	minute = (byte)calendar.get(12);
 	second = (byte)calendar.get(13);
-}
-public DLP_Date(byte abyte0[]) throws InvalidDLPDateException {
-	if(abyte0.length != 8) throw new InvalidDLPDateException("This is not a date array!");
-	year = (char)(UnsignedByte.intValue(abyte0[0]) * 256 + UnsignedByte.intValue(abyte0[1]));
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+public DLP_Date(byte data[]) throws InvalidDLPDateException {
+	if(data.length != 8) throw new InvalidDLPDateException("This is not a date array!");
+	year = (char)(UnsignedByte.intValue(data[0]) * 256 + UnsignedByte.intValue(data[1]));
 
 	if(year < '\u076C') {
 		year = 0;
@@ -78,18 +90,21 @@ public DLP_Date(byte abyte0[]) throws InvalidDLPDateException {
 		return;
 	}
 
-	month = abyte0[2];
-	day = abyte0[3];
-	hour = abyte0[4];
-	minute = abyte0[5];
-	second = abyte0[6];
+	month = data[2];
+	day = data[3];
+	hour = data[4];
+	minute = data[5];
+	second = data[6];
 
 	if(((((((((((year < '\u076C') | (month < 1)) | (month > 12)) | (day < 1)) | (day > 31)) | (hour < 0)) | (hour > 23)) | (minute < 0)) | (minute > 59)) | (second < 0)) | (second > 59)) {
 		throw new InvalidDLPDateException("Invalid date array values detected!");
 	} else {
 		return;
 	}
-}
+} // end-constructor
+
+// ==========================================================================
+
 public static char calendar2DateType(Calendar calendar) {
 	int i = 0;
 	int j = calendar.get(1) - 1904;
@@ -99,24 +114,33 @@ public static char calendar2DateType(Calendar calendar) {
 	i += k * 32;
 	i += l;
 	return (char)i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte[] convertToBytes() throws InvalidDLPDateException {
-	byte abyte0[] = new byte[8];
-	abyte0[0] = (byte)(year / 256);
-	abyte0[1] = (byte)(year % 256);
-	abyte0[2] = month;
-	abyte0[3] = day;
-	abyte0[4] = hour;
-	abyte0[5] = minute;
-	abyte0[6] = second;
-	abyte0[7] = 0;
-	return abyte0;
-}
+	byte data[] = new byte[8];
+	data[0] = (byte)(year / 256);
+	data[1] = (byte)(year % 256);
+	data[2] = month;
+	data[3] = day;
+	data[4] = hour;
+	data[5] = minute;
+	data[6] = second;
+	data[7] = 0;
+	return data;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public Calendar convertToCalendar() throws InvalidDLPDateException {
 	GregorianCalendar gregoriancalendar = new GregorianCalendar();
 	gregoriancalendar.set(year, month - 1, day, hour, minute, second);
 	return gregoriancalendar;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int convertToSeconds() {
 	long l;
 
@@ -131,16 +155,22 @@ public int convertToSeconds() {
 
 	long l2 = new GregorianCalendar(1904, 0, 1, 0, 0, 0).getTime().getTime();
 	return (int)(l - l2);
-}
-public static Calendar dateType2Calendar(byte abyte0[], int i) {
-	char c = UnsignedByte.unsignedBytes2Char(abyte0[i], abyte0[i + 1]);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public static Calendar dateType2Calendar(byte data[], int i) {
+	char c = UnsignedByte.unsignedBytes2Char(data[i], data[i + 1]);
 	int j = 1904;
 	int k = -1;
 	j += (c & 0xfe00) / 512;
 	k += (c & 0x1e0) / 32;
 	int l = c & 0x1f;
 	return new GregorianCalendar(j, k, l);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 static Calendar seconds2Calendar(int i) {
 	GregorianCalendar gregoriancalendar = new GregorianCalendar(1904, 0, 1, 0, 0, 0);
 	GregorianCalendar gregoriancalendar1 = new GregorianCalendar();
@@ -148,7 +178,10 @@ static Calendar seconds2Calendar(int i) {
 	date.setTime((long)i + gregoriancalendar.getTime().getTime());
 	gregoriancalendar1.setTime(date);
 	return gregoriancalendar1;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String toString() {
 	if(year != 0) {
 		try {
@@ -159,5 +192,8 @@ public String toString() {
 	} else {
 		return "null";
 	}
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class

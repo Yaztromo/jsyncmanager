@@ -20,31 +20,42 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DatabaseFormatException.java,v 1.1.1.1 2002/11/27 17:28:05 yaztromo Exp $
+// $Id: DatabaseFormatException.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
+
+// ==========================================================================
 
 /** The DatabaseFormatException class.
   * This exeception is generated when there is a problem with 
   * the format of a database object.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:05 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DatabaseFormatException extends Exception {
+
+// ==========================================================================
 
 /** Constructs a new DatabaseFormatException object.
   */
 
 public DatabaseFormatException() {
-}
+   super();
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /** Constructs a new DatabaseFormatException object with the given message.
   * @param s a String containing the exeception message text.
   */
 
 public DatabaseFormatException(String s) {
 	super(s);
-}
-}
+} // end-constructor
+
+// ==========================================================================
+
+} // end-class

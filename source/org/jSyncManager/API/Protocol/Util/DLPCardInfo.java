@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPCardInfo.java,v 1.1.1.1 2002/11/27 17:28:06 yaztromo Exp $
+// $Id: DLPCardInfo.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,11 +29,14 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 
+
+// ==========================================================================
+
 /** DLPCardInfo class.
   * This class hold info on memory card information.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:06 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DLPCardInfo implements Serializable {
@@ -45,6 +48,9 @@ public class DLPCardInfo implements Serializable {
 	private int freeRam;
 	private String cardName;
 	private String cardManufacturer;
+
+// ==========================================================================
+
 private DLPCardInfo() {
 	cardNumber = 0;
 	cardVersion = 0;
@@ -53,8 +59,11 @@ private DLPCardInfo() {
 	ramSize = 0;
 	freeRam = 0;
 	cardName = null;
-}
-public DLPCardInfo(byte abyte0[]) throws DLPFunctionCallException {
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+public DLPCardInfo(byte data[]) throws DLPFunctionCallException {
 	cardNumber = 0;
 	cardVersion = 0;
 	creationTime = null;
@@ -67,78 +76,126 @@ public DLPCardInfo(byte abyte0[]) throws DLPFunctionCallException {
 
 	try {
 		i++;
-		setCardNumber(UnsignedByte.intValue(abyte0[i++]));
-		setCardVersion(UnsignedByte.intValue(abyte0[i++]) * 256 + UnsignedByte.intValue(abyte0[i++]));
-		//for(int j = 0; j < 8; j++) abyte1[j] = abyte0[i++];
-		System.arraycopy(abyte0, i, abyte1, 0, 8);
+		setCardNumber(UnsignedByte.intValue(data[i++]));
+		setCardVersion(UnsignedByte.intValue(data[i++]) * 256 + UnsignedByte.intValue(data[i++]));
+		System.arraycopy(data, i, abyte1, 0, 8);
 
 		setCreationTime(new DLP_Date(abyte1));
-		setRomSize(UnsignedByte.unsignedBytes2Int(abyte0[i++], abyte0[i++], abyte0[i++], abyte0[i++]));
-		setRamSize(UnsignedByte.unsignedBytes2Int(abyte0[i++], abyte0[i++], abyte0[i++], abyte0[i++]));
-		setFreeRam(UnsignedByte.unsignedBytes2Int(abyte0[i++], abyte0[i++], abyte0[i++], abyte0[i++]));
-		i = UnsignedByte.intValue(abyte0[i++]);
+		setRomSize(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
+		setRamSize(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
+		setFreeRam(UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]));
+		i = UnsignedByte.intValue(data[i++]);
 		abyte1 = new byte[i];
-		//for(int k = 0; k < i; k++) abyte1[k] = abyte0[26 + k];
-		System.arraycopy(abyte0, 26, abyte1, 0, i);
+		System.arraycopy(data, 26, abyte1, 0, i);
 		
 		setCardName(new String(abyte1));
-		abyte1 = new byte[UnsignedByte.intValue(abyte0[25])];
-		//for(int l = 0; l < abyte1.length; l++) abyte1[l] = abyte0[26 + i + l];
-		System.arraycopy(abyte0, 26+i, abyte1, 0, abyte1.length);
+		abyte1 = new byte[UnsignedByte.intValue(data[25])];
+		System.arraycopy(data, 26+i, abyte1, 0, abyte1.length);
 		
 		setCardManufacturer(new String(abyte1));
 	} catch(Exception exception) {
 		throw new DLPFunctionCallException(exception.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-constructor
+
+// ==========================================================================
+
 public String getCardManufacturer() {
 	return cardManufacturer;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getCardName() {
 	return cardName;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getCardNumber() {
 	return cardNumber;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getCardVersion() {
 	return cardVersion;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLP_Date getCreationTime() {
 	return creationTime;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getFreeRam() {
 	return freeRam;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getRamSize() {
 	return ramSize;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getRomSize() {
 	return romSize;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setCardManufacturer(String s) {
 	cardManufacturer = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setCardName(String s) {
 	cardName = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setCardNumber(int i) {
 	cardNumber = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setCardVersion(int i) {
 	cardVersion = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setCreationTime(DLP_Date dlp_date) {
 	creationTime = dlp_date;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setFreeRam(int i) {
 	freeRam = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setRamSize(int i) {
 	ramSize = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setRomSize(int i) {
 	romSize = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	stringbuffer.append("  Card Number:        " + cardNumber + "\n");
@@ -150,5 +207,8 @@ public String toString() {
 	stringbuffer.append("  Card Name:          " + cardName + "\n");
 	stringbuffer.append("  Card Manufacturer:  " + cardManufacturer + "\n");
 	return stringbuffer.toString();
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class

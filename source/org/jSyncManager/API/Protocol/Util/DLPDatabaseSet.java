@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseSet.java,v 1.1.1.1 2002/11/27 17:28:09 yaztromo Exp $
+// $Id: DLPDatabaseSet.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,11 +29,14 @@ import java.io.*;
 import java.util.*;
 import java.util.zip.*;
 
+
+// ==========================================================================
+
 /** DLPDatabaseSet class.
   * This class holds several databases.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:09 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DLPDatabaseSet {
@@ -44,11 +47,17 @@ public class DLPDatabaseSet {
 	private boolean fromDirectory=false;
 	private String filename;
 	private String seperator=System.getProperty("file.separator");
+
+// ==========================================================================
+
 public DLPDatabaseSet() {
 	databases = new Vector();
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param filename java.lang.String
  */
 
@@ -63,7 +72,10 @@ public DLPDatabaseSet(String filename) throws Exception {
 	ois.close();
 	iis.close();
 	fis.close();
-}
+} // end-constructor
+
+// ==========================================================================
+
 public void addDatabase(DLPDatabase db) {
 	modifiedFlag=true;
 	addDatabaseInfo(db.getDatabaseInfo());
@@ -86,18 +98,27 @@ public void addDatabase(DLPDatabase db) {
 			return;
 		}
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param dbInfo jSyncManager.Protocol.Util.DLPDatabaseInfo
  */
 
 private void addDatabaseInfo(DLPDatabaseInfo dbInfo) {
 	databaseInfoSet.addElement(dbInfo);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int databaseCount() {
 	return getDatabaseInfoSet().size();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLPDatabase getDatabase(int i) {
 	if (!fromDirectory) {
 		return (DLPDatabase)databases.elementAt(i%databaseCount());
@@ -117,22 +138,31 @@ public DLPDatabase getDatabase(int i) {
 			return null;
 		}
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLPDatabase getDatabase(String s) {
 	for(int i = 0; i < databases.size(); i++) {
 		if(getDatabase(i).getDatabaseInfo().getName().equals(s)) return getDatabase(i);
 	}
 	return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return jSyncManager.Protocol.Util.DLPDatabaseInfo
  * @param dbNum int
  */
 
 public DLPDatabaseInfo getDatabaseInfo(int dbNum) {
 	return (DLPDatabaseInfo)databaseInfoSet.elementAt(dbNum);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLPDatabaseInfo getDatabaseInfo(String s) {
 	if (fromDirectory) {
 		for(int i = 0; i < databaseInfoSet.size(); i++) {
@@ -145,29 +175,41 @@ public DLPDatabaseInfo getDatabaseInfo(String s) {
 	}
 
 	return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return java.util.Vector
  */
 
 private java.util.Vector getDatabaseInfoSet() {
 	return databaseInfoSet;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean hasDatabase(String s) {
 	for(int i=0;i<databaseCount();i++) {
 		if (getDatabaseInfo(i).getName().equals(s)) return true;
 	}
 	return false;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return boolean
  */
 
 public boolean isModified() {
 	return modifiedFlag;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void removeDatabase(int i) {
 	modifiedFlag=true;
 	DLPDatabaseInfo temp=getDatabaseInfo(i);
@@ -180,7 +222,10 @@ public void removeDatabase(int i) {
 		File file=new File(filename+seperator+temp.getUniqueDBID());
 		file.delete();
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void removeDatabase(String s) {
 	if (!fromDirectory) {
 		for(int i = 0; i < databases.size(); i++) {
@@ -197,23 +242,32 @@ public void removeDatabase(String s) {
 			}
 		}
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param dbNum int
  */
 
 private void removeDatabaseInfo(int dbNum) {
 	databaseInfoSet.removeElementAt(dbNum);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @param newValue java.util.Vector
  */
 
 private void setDatabaseListGroup(java.util.Vector newValue) {
 	this.databaseInfoSet = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void writeToFile(String filename) throws IOException {
 	File file=new File(filename);
 	if (!file.exists()) {
@@ -253,5 +307,8 @@ public void writeToFile(String filename) throws IOException {
 		fos.close();
 
 	}
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPStorageInfo.java,v 1.1.1.1 2002/11/27 17:28:09 yaztromo Exp $
+// $Id: DLPStorageInfo.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,11 +29,13 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 
+// ==========================================================================
+
 /** DLPStorageInfo class.
   * This class holds information on the available system storage.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:09 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DLPStorageInfo implements Serializable {
@@ -43,6 +45,9 @@ public class DLPStorageInfo implements Serializable {
 	private int romDataBaseCount=0;
 	private int ramDatabaseCount=0;
 	private boolean extResponse=false;
+
+// ==========================================================================
+
 public DLPStorageInfo(byte arg1[], byte arg2[]) throws DLPFunctionCallException {
 	int i = 0;
 
@@ -56,12 +61,7 @@ public DLPStorageInfo(byte arg1[], byte arg2[]) throws DLPFunctionCallException 
 
 		for(int k = 0; k < j; k++) {
 			byte temp[] = new byte[UnsignedByte.intValue(arg1[m])];
-
-			//for(int l = 0; l < 26 + UnsignedByte.intValue(arg1[m + 24]) + UnsignedByte.intValue(arg1[m + 25]); l++) {
-			//	temp[l] = arg1[m + l];
-			//}
 			System.arraycopy(arg1, m, temp, 0, 26 + UnsignedByte.intValue(arg1[m + 24]) + UnsignedByte.intValue(arg1[m + 25]));
-
 			cards[k] = new DLPCardInfo(temp);
 			m += UnsignedByte.intValue(arg1[m + 24]) + UnsignedByte.intValue(arg1[m + 25]);
 		}
@@ -74,41 +74,74 @@ public DLPStorageInfo(byte arg1[], byte arg2[]) throws DLPFunctionCallException 
 	} catch(Throwable t) {
 		throw new DLPFunctionCallException("DLPStorageInfo caught throwable: " + t.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-constructor
+
+// ==========================================================================
+
 public DLPCardInfo getCardInfo(int i) throws DLPFunctionCallException {
 	try {
 		return cards[i];
 	} catch(Throwable ex) {
 		throw new DLPFunctionCallException("Invalid Card ID number: " + i, DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean getHasMoreCards() {
 	return hasMoreCards;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getNumCards() {
 	return numCards;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getRamDatabaseCount() {
 	return ramDatabaseCount;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getRomDatabaseCount() {
 	return romDataBaseCount;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean hasExtendedResponse() {
 	return extResponse;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setHasMoreCards(boolean flag) {
 	hasMoreCards = flag;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setNumCards(int i) {
 	numCards = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setRamDatabaseCount(int i) {
 	ramDatabaseCount = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setRomDatabaseCount(int i) {
 	romDataBaseCount = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	stringbuffer.append("Number of Cards:    " + numCards + "\n");
@@ -125,5 +158,8 @@ public String toString() {
 	}
 
 	return stringbuffer.toString();
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class

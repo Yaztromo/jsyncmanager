@@ -20,55 +20,271 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailAppBlock.java,v 1.1.1.1 2002/11/27 17:28:17 yaztromo Exp $
+// $Id: MailAppBlock.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
 
 import org.jSyncManager.API.Protocol.Util.*;
-import org.jSyncManager.API.Tools.UnsignedByte;
+import org.jSyncManager.API.Tools.*;
+
+// ==========================================================================
 
 /**
- * INCOMPLETE.  NOT READY FOR USE.
+  * 
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:17 $.
-  * @version $Revision: 1.1.1.1 $
- */
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
+  */
 
 public class MailAppBlock extends DLPBlock {
+	private CategoryInfo[] categories = new CategoryInfo[16];
+   private byte lastUniqueID = (byte)0;
+   private char dirtyAppInfo = 0;
+   private byte sortOrder = 0;
+   private long unsentMessage = 0L;
+   private char signatureOffset = '\0';
+   private int  numCategories = 0;
+
+   public static final byte SORT_BY_DATE     = (byte)0;
+   public static final byte SORT_BY_FROM     = (byte)1;
+   public static final byte SORT_BY_SUBJECT  = (byte)2;
+   public static final byte NO_UNSENT_MESSAGES = (byte)-1;
+
+// ==========================================================================
 
 /**
- * MailAppBlock constructor comment.
- */
+  * MailAppBlock constructor comment.
+  */
 
 public MailAppBlock() {
+   super();
+} // end-constructor
 
-}
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
- */
+  * 
+  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
+  */
 public MailAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
- */
+  * 
+  */
 private void generateData() {
-}
+	// Determine the size of the data array
+	int size=0, i=0;
+
+	// Add in the fixed fields
+	size+=17;
+
+	// Add in the variant fields
+	size+=CategoryInfo.MAX_CATEGORIES*CategoryInfo.MAX_NAME_LENGTH;
+	size+=CategoryInfo.MAX_CATEGORIES;
+
+	data=new byte[size];
+
+	// First, add in the renamed categories char
+	// These should be null, as the host should already know about
+	// the change
+	data[i++]=0;
+	data[i++]=0;
+
+	// Next, add in the category names
+	for(int j=0;j<CategoryInfo.MAX_CATEGORIES;j++) {
+		byte[] temp=categories[j].getCategoryName().getBytes();
+		for(int k=0;k<temp.length;k++) {
+			data[i++]=temp[k];
+		}
+		for(int k=0;k<CategoryInfo.MAX_NAME_LENGTH-temp.length;k++) {
+			data[i++]=0;
+		}
+	}
+
+	// Next, add in the category IDs
+	for(int j=0;j<CategoryInfo.MAX_CATEGORIES;j++) {
+		data[i++]=categories[j].getCategoryID();
+	}
+
+	// Next, add in the last category ID value
+	data[i++]=lastUniqueID;
+
+	// Next, add in the three reserved (null) bytes
+	data[i++]=0;
+	data[i++]=0;
+	data[i++]=0;
+
+   // Next, add the two bytes for the dirty app info
+   data[i++]=(byte)((dirtyAppInfo & 0xFF00)>>8);
+   data[i++]=(byte)(dirtyAppInfo & 0x00FF);
+
+   //Next, add in the sort order byte
+   data[i++]=sortOrder;
+
+   // Next, add in the unsentMessage bytes
+   data[i++]=(byte)((unsentMessage & 0x0000FF0000000000L) >> 40);
+   data[i++]=(byte)((unsentMessage & 0x000000FF00000000L) >> 32);
+   data[i++]=(byte)((unsentMessage & 0x00000000FF000000L) >> 24);
+   data[i++]=(byte)((unsentMessage & 0x0000000000FF0000L) >> 16);
+   data[i++]=(byte)((unsentMessage & 0x000000000000FF00L) >> 8);
+   data[i++]=(byte)(unsentMessage & 0x00000000000000FFL);
+
+   // Lastly, add in the signature offset
+   data[i++]=(byte)((signatureOffset & 0xFF00)>>8);
+   data[i++]=(byte)(signatureOffset & 0x00FF);
+
+   // Done!
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- * @return byte[]
- */
+  * 
+  * @return byte[]
+  */
 public byte[] getData() {
 	generateData();
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
- */
+  * 
+  */
 private void parseFields() {
-}
-}
+	// Convert from a byte array to an AddressAppBlock object.
+	char renamedCatsBitmap;
+	String[] catNames=new String[CategoryInfo.MAX_CATEGORIES];
+	byte[] catIDs=new byte[CategoryInfo.MAX_CATEGORIES];
+	int i=0;
+
+	// Start by reading the renamed category bitmap
+	renamedCatsBitmap=UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
+
+	// Next read the category names
+	for (int j=0;j<CategoryInfo.MAX_CATEGORIES;j++) {
+		byte[] tempName=new byte[CategoryInfo.MAX_NAME_LENGTH];
+		for (int k=0;k<CategoryInfo.MAX_NAME_LENGTH;k++) {
+			tempName[k]=data[i++];
+		}
+		catNames[j]=StringManipulator.strip(new String(tempName));
+		if (catNames[j].length()>0) numCategories++;
+	}
+
+	// Next read the category ID bitmap
+	for(int j=0;j<CategoryInfo.MAX_CATEGORIES;j++) {
+		catIDs[j]=data[i++];
+	}
+
+	lastUniqueID=data[i++];
+
+	// All of the category info has now been read.  Build a CategoryInfo array
+	
+	for(int j=0;j<CategoryInfo.MAX_CATEGORIES;j++) {
+		categories[j]=new CategoryInfo();
+		categories[j].setCategoryID(catIDs[j]);
+		categories[j].setCategoryName(catNames[j]);
+		categories[j].setModifiedFlag((renamedCatsBitmap&(char)Math.pow(2, j))>0);
+	}
+
+	i+=3;						// Skip 3 reserved bytes
+
+   // Read the dirtyAppInfo bytes
+   dirtyAppInfo = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
+
+   // Read the sort order byte
+   sortOrder=data[i++];
+
+   // Read in the unsentMessage long
+   unsentMessage=(long)UnsignedByte.unsignedBytes2Char(data[i++], data[i++])*0x0000010000000000L;
+   unsentMessage+=UnsignedByte.unsignedBytes2Int(data[i++], data[i++], data[i++], data[i++]);
+
+   // Lastly, read in the signatureOffset
+   signatureOffset = UnsignedByte.unsignedBytes2Char(data[i++], data[i++]);
+
+   // Done!
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int getNumCategories() {
+   return numCategories;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public byte getSortOrder() {
+   return sortOrder;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setSortOrder(byte b) {
+   sortOrder=b;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public byte getLastUniqueID() {
+   return lastUniqueID;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setLastUniqueID(byte b) {
+   lastUniqueID=b;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public CategoryInfo[] getCategories() {
+   return categories;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public char getDirtyAppInfo() {
+   return dirtyAppInfo;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setDirtyAppInfo(char c) {
+   dirtyAppInfo=c;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public char getSignatureOffset() {
+   return signatureOffset;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setSignatureOffset(char c) {
+   signatureOffset=c;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public long getUnsentMessage() {
+   return unsentMessage;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setUnsentMessage(long l) {
+   unsentMessage=l;
+} // end-method
+
+// ==========================================================================
+
+} // end-class

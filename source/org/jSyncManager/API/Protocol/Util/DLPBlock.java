@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPBlock.java,v 1.1.1.1 2002/11/27 17:28:06 yaztromo Exp $
+// $Id: DLPBlock.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,46 +29,90 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 
+// ==========================================================================
+
 /** DLPBlock class.
   * This class stores a data block.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:06 $.
-  * @version $Revision: 1.1.1.1 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DLPBlock implements Serializable {
 	protected int blockSize;
 	protected byte data[];
+
+// ==========================================================================
+
 public DLPBlock() {
 	blockSize = 0;
-}
-public DLPBlock(byte abyte0[]) throws DLPFunctionCallException {
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+public DLPBlock(byte inputData[]) throws DLPFunctionCallException {
 	blockSize = 0;
-	data = new byte[abyte0.length - 2];
+	data = new byte[inputData.length - 2];
 	int i = 0;
 
 	try {
-		setBlockSize(UnsignedByte.unsignedBytes2Char(abyte0[i++], abyte0[i++]));
-		//for(int j = 0; j < data.length; j++) data[j] = abyte0[i++];
-		System.arraycopy(abyte0, i, data, 0, data.length);
+		setBlockSize(UnsignedByte.unsignedBytes2Char(inputData[i++], inputData[i++]));
+		System.arraycopy(inputData, i, data, 0, data.length);
 	} catch(Throwable throwable) {
 		throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-constructor
+
+// ==========================================================================
+
 private void generateData() {
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getBlockSize() {
 	return blockSize;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte[] getData() {
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void parseFields() {
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setBlockSize(int i) {
 	blockSize = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setData(byte data[]) {
 	this.data = data;
-}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * This method was created in VisualAge.
+ * @return java.lang.String
+ */
+public String toString() {
+   StringBuffer sb=new StringBuffer();
+
+   sb.append("Block Size:     ");sb.append(blockSize);sb.append("\n\n");
+   sb.append(UnsignedByte.toString(data));
+
+   return sb.toString();
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

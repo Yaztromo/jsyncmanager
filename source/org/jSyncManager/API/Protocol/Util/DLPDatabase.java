@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.1.1.1 2002/11/27 17:28:07 yaztromo Exp $
+// $Id: DLPDatabase.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -31,11 +31,13 @@ import java.io.*;
 import java.net.URL;
 import java.util.Vector;
 
+// ==========================================================================
+
 /** DLPDatabase class.
   * This class holds a single database.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:07 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DLPDatabase implements Serializable {
@@ -60,13 +62,19 @@ public class DLPDatabase implements Serializable {
 	public static final byte WRITE_MODE = 64;
 	public static final byte EXCLUSIVE_MODE = 32;
 	public static final byte SHOW_SECRET = 16;
+
+// ==========================================================================
+
 private DLPDatabase() {
 	isResourceDB = false;
 	data = new Vector();
 	databaseInfo = null;
 	applicationBlock = null;
 	sortBlock = null;
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 public DLPDatabase(boolean flag, DLPDatabaseInfo dlpdatabaseinfo) {
 	isResourceDB = false;
 	data = new Vector();
@@ -75,16 +83,28 @@ public DLPDatabase(boolean flag, DLPDatabaseInfo dlpdatabaseinfo) {
 	sortBlock = null;
 	setIsResourceDB(flag);
 	setDatabaseInfo(dlpdatabaseinfo);
-}
+} // end-constructor
+
+// ==========================================================================
+
 public void addElement(DLPRecord dlprecord) {
 	data.addElement(dlprecord);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void addElement(DLPResource dlpresource) {
 	data.addElement(dlpresource);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte[] convert2File() {
 	return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void exportDatabase(String s) {
 	java.io.File file=new java.io.File(s);
 	if (file.isFile()) file.delete();
@@ -92,123 +112,123 @@ public void exportDatabase(String s) {
 	
 	if(isResourceDB()) exportPRC(s);
 	else exportPDB(s);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void exportPDB(String s) {
 	int i = 78 + 10 * getElements();
 	if(getApplicationBlock() != null) i += getApplicationBlock().getData().length;
 	if(getSortBlock() != null) i += getSortBlock().getData().length;
 	for(int j = 0; j < getElements(); j++) i += ((DLPRecord)getElement(j)).getData().length;
 
-	byte abyte3[] = new byte[i];
+	byte data1[] = new byte[i];
 	int k = 0;
-	byte abyte4[] = getDatabaseInfo().getName().getBytes();
+	byte data2[] = getDatabaseInfo().getName().getBytes();
 
-	//for(int l = 0; l < abyte4.length; l++) abyte3[k++] = abyte4[l];
-	System.arraycopy(abyte4, 0, abyte3, k, abyte4.length);
-	k+=abyte4.length;
+	System.arraycopy(data2, 0, data1, k, data2.length);
+	k+=data2.length;
 
-	for(int i1 = abyte4.length; i1 < 32; i1++) abyte3[k++] = 0;
+	for(int i1 = data2.length; i1 < 32; i1++) data1[k++] = 0;
 
 	char c = getDatabaseInfo().getDatabaseFlags();
-	abyte3[k++] = (byte)((c & 0xff00) / 256);
-	abyte3[k++] = (byte)((c & 0xff) / 1);
+	data1[k++] = (byte)((c & 0xff00) / 256);
+	data1[k++] = (byte)((c & 0xff) / 1);
 	c = (char)getDatabaseInfo().getVersion();
-	abyte3[k++] = (byte)((c & 0xff00) / 256);
-	abyte3[k++] = (byte)((c & 0xff) / 1);
+	data1[k++] = (byte)((c & 0xff00) / 256);
+	data1[k++] = (byte)((c & 0xff) / 1);
 	DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
 	int i3 = dlp_date.convertToSeconds();
-	abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-	abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-	abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-	abyte3[k++] = (byte)((i3 & 0xff) / 1);
+	data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+	data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+	data1[k++] = (byte)((i3 & 0xff00) / 256);
+	data1[k++] = (byte)((i3 & 0xff) / 1);
 	dlp_date = getDatabaseInfo().getModificationTime();
 	i3 = dlp_date.convertToSeconds();
-	abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-	abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-	abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-	abyte3[k++] = (byte)((i3 & 0xff) / 1);
+	data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+	data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+	data1[k++] = (byte)((i3 & 0xff00) / 256);
+	data1[k++] = (byte)((i3 & 0xff) / 1);
 	dlp_date = getDatabaseInfo().getBackupTime();
 	i3 = dlp_date.convertToSeconds();
-	abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-	abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-	abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-	abyte3[k++] = (byte)((i3 & 0xff) / 1);
+	data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+	data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+	data1[k++] = (byte)((i3 & 0xff00) / 256);
+	data1[k++] = (byte)((i3 & 0xff) / 1);
 	i3 = getDatabaseInfo().getModificationNumber();
-	abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-	abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-	abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-	abyte3[k++] = (byte)((i3 & 0xff) / 1);
+	data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+	data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+	data1[k++] = (byte)((i3 & 0xff00) / 256);
+	data1[k++] = (byte)((i3 & 0xff) / 1);
 	int l2 = 78 + getElements() * 10;
 
 	if(getApplicationBlock() != null) {
 		i3 = l2;
-		abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-		abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-		abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-		abyte3[k++] = (byte)((i3 & 0xff) / 1);
+		data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+		data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+		data1[k++] = (byte)((i3 & 0xff00) / 256);
+		data1[k++] = (byte)((i3 & 0xff) / 1);
 		l2 += getApplicationBlock().getData().length;
 	}
 
 	if(getSortBlock() != null) {
 		i3 = l2;
-		abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-		abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-		abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-		abyte3[k++] = (byte)((i3 & 0xff) / 1);
+		data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+		data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+		data1[k++] = (byte)((i3 & 0xff00) / 256);
+		data1[k++] = (byte)((i3 & 0xff) / 1);
 		l2 += getSortBlock().getData().length;
 	}
 
 	i3 = getDatabaseInfo().getType();
-	abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-	abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-	abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-	abyte3[k++] = (byte)((i3 & 0xff) / 1);
+	data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+	data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+	data1[k++] = (byte)((i3 & 0xff00) / 256);
+	data1[k++] = (byte)((i3 & 0xff) / 1);
 	i3 = getDatabaseInfo().getCreator();
-	abyte3[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-	abyte3[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-	abyte3[k++] = (byte)((i3 & 0xff00) / 256);
-	abyte3[k++] = (byte)((i3 & 0xff) / 1);
-	for(int j1 = 0; j1 < 8; j1++) abyte3[k++] = 0;
+	data1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+	data1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+	data1[k++] = (byte)((i3 & 0xff00) / 256);
+	data1[k++] = (byte)((i3 & 0xff) / 1);
+	for(int j1 = 0; j1 < 8; j1++) data1[k++] = 0;
 
 	c = (char)getElements();
-	abyte3[k++] = (byte)((c & 0xff00) / 256);
-	abyte3[k++] = (byte)((c & 0xff) / 1);
+	data1[k++] = (byte)((c & 0xff00) / 256);
+	data1[k++] = (byte)((c & 0xff) / 1);
 
 	for(int k1 = 0; k1 < getElements(); k1++) {
 		DLPRecord dlprecord = (DLPRecord)getElement(k1);
 		int j3 = l2;
-		abyte3[k++] = (byte)((j3 & 0xff000000) / 0x1000000);
-		abyte3[k++] = (byte)((j3 & 0xff0000) / 0x10000);
-		abyte3[k++] = (byte)((j3 & 0xff00) / 256);
-		abyte3[k++] = (byte)((j3 & 0xff) / 1);
-		abyte3[k++] = dlprecord.getAttributes();
+		data1[k++] = (byte)((j3 & 0xff000000) / 0x1000000);
+		data1[k++] = (byte)((j3 & 0xff0000) / 0x10000);
+		data1[k++] = (byte)((j3 & 0xff00) / 256);
+		data1[k++] = (byte)((j3 & 0xff) / 1);
+		data1[k++] = dlprecord.getAttributes();
 		char c1 = (char)dlprecord.getRecordID();
-		abyte3[k++] = 0;
-		abyte3[k++] = (byte)((c1 & 0xff00) / 256);
-		abyte3[k++] = (byte)((c1 & 0xff) / 1);
+		data1[k++] = 0;
+		data1[k++] = (byte)((c1 & 0xff00) / 256);
+		data1[k++] = (byte)((c1 & 0xff) / 1);
 		l2 += dlprecord.getData().length;
 	}
 
 	if(getApplicationBlock() != null) {
-		byte abyte0[] = getApplicationBlock().getData();
-		//for(int l1 = 0; l1 < abyte0.length; l1++) abyte3[k++] = abyte0[l1];
-		System.arraycopy(abyte0, 0, abyte3, k, abyte0.length);
-		k+=abyte0.length;
+		byte data10[] = getApplicationBlock().getData();
+		//for(int l1 = 0; l1 < data10.length; l1++) data1[k++] = data10[l1];
+		System.arraycopy(data10, 0, data1, k, data10.length);
+		k+=data10.length;
 	}
 
 	if(getSortBlock() != null) {
-		byte abyte1[] = getSortBlock().getData();
-		//for(int i2 = 0; i2 < abyte1.length; i2++) abyte3[k++] = abyte1[i2];
-		System.arraycopy(abyte1, 0, abyte3, k, abyte1.length);
-		k+=abyte1.length;
+		byte data11[] = getSortBlock().getData();
+		System.arraycopy(data11, 0, data1, k, data11.length);
+		k+=data11.length;
 	}
 
 	for(int j2 = 0; j2 < getElements(); j2++) {
 		DLPRecord dlprecord1 = (DLPRecord)getElement(j2);
-		byte abyte2[] = dlprecord1.getData();
-		//for(int k2 = 0; k2 < abyte2.length; k2++) abyte3[k++] = abyte2[k2];
-		System.arraycopy(abyte2, 0, abyte3, k, abyte2.length);
-		k+=abyte2.length;
+		byte data12[] = dlprecord1.getData();
+		System.arraycopy(data12, 0, data1, k, data12.length);
+		k+=data12.length;
 	}
 
 	String s1 = System.getProperty("file.separator");
@@ -219,98 +239,101 @@ private void exportPDB(String s) {
 
 	try {
 		FileOutputStream fileoutputstream = new FileOutputStream(s2);
-		fileoutputstream.write(abyte3);
+		fileoutputstream.write(data1);
 		fileoutputstream.close();
 	} catch(Exception exception) {
 		System.out.println("Unable to write database due to exception: " + exception.toString());
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void exportPRC(String s) {
 	int i = 78 + 10 * getElements();
 	for(int j = 0; j < getElements(); j++) i += ((DLPResource)getElement(j)).getData().length;
 
-	byte abyte1[] = new byte[i];
+	byte data11[] = new byte[i];
 	int k = 0;
-	byte abyte2[] = getDatabaseInfo().getName().getBytes();
+	byte data12[] = getDatabaseInfo().getName().getBytes();
 
-	//for(int l = 0; l < abyte2.length; l++) abyte1[k++] = abyte2[l];
-	System.arraycopy(abyte2, 0, abyte1, k, abyte2.length);
-	k+=abyte2.length;
+	//for(int l = 0; l < data12.length; l++) data11[k++] = data12[l];
+	System.arraycopy(data12, 0, data11, k, data12.length);
+	k+=data12.length;
 	
-	for(int i1 = abyte2.length; i1 < 32; i1++) abyte1[k++] = 0;
+	for(int i1 = data12.length; i1 < 32; i1++) data11[k++] = 0;
 
 	char c = getDatabaseInfo().getDatabaseFlags();
-	abyte1[k++] = (byte)((c & 0xff00) / 256);
-	abyte1[k++] = (byte)((c & 0xff) / 1);
+	data11[k++] = (byte)((c & 0xff00) / 256);
+	data11[k++] = (byte)((c & 0xff) / 1);
 	c = (char)getDatabaseInfo().getVersion();
-	abyte1[k++] = (byte)((c & 0xff00) / 256);
-	abyte1[k++] = (byte)((c & 0xff) / 1);
+	data11[k++] = (byte)((c & 0xff00) / 256);
+	data11[k++] = (byte)((c & 0xff) / 1);
 	DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
 	int l2 = dlp_date.convertToSeconds();
-	abyte1[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-	abyte1[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-	abyte1[k++] = (byte)((l2 & 0xff00) / 256);
-	abyte1[k++] = (byte)((l2 & 0xff) / 1);
+	data11[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
+	data11[k++] = (byte)((l2 & 0xff0000) / 0x10000);
+	data11[k++] = (byte)((l2 & 0xff00) / 256);
+	data11[k++] = (byte)((l2 & 0xff) / 1);
 	dlp_date = getDatabaseInfo().getModificationTime();
 	l2 = dlp_date.convertToSeconds();
-	abyte1[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-	abyte1[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-	abyte1[k++] = (byte)((l2 & 0xff00) / 256);
-	abyte1[k++] = (byte)((l2 & 0xff) / 1);
+	data11[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
+	data11[k++] = (byte)((l2 & 0xff0000) / 0x10000);
+	data11[k++] = (byte)((l2 & 0xff00) / 256);
+	data11[k++] = (byte)((l2 & 0xff) / 1);
 	dlp_date = getDatabaseInfo().getBackupTime();
 	l2 = dlp_date.convertToSeconds();
-	abyte1[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-	abyte1[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-	abyte1[k++] = (byte)((l2 & 0xff00) / 256);
-	abyte1[k++] = (byte)((l2 & 0xff) / 1);
+	data11[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
+	data11[k++] = (byte)((l2 & 0xff0000) / 0x10000);
+	data11[k++] = (byte)((l2 & 0xff00) / 256);
+	data11[k++] = (byte)((l2 & 0xff) / 1);
 	l2 = getDatabaseInfo().getModificationNumber();
-	abyte1[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-	abyte1[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-	abyte1[k++] = (byte)((l2 & 0xff00) / 256);
-	abyte1[k++] = (byte)((l2 & 0xff) / 1);
-	for(int j1 = 0; j1 < 8; j1++) abyte1[k++] = 0;
+	data11[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
+	data11[k++] = (byte)((l2 & 0xff0000) / 0x10000);
+	data11[k++] = (byte)((l2 & 0xff00) / 256);
+	data11[k++] = (byte)((l2 & 0xff) / 1);
+	for(int j1 = 0; j1 < 8; j1++) data11[k++] = 0;
 
 	l2 = getDatabaseInfo().getType();
-	abyte1[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-	abyte1[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-	abyte1[k++] = (byte)((l2 & 0xff00) / 256);
-	abyte1[k++] = (byte)((l2 & 0xff) / 1);
+	data11[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
+	data11[k++] = (byte)((l2 & 0xff0000) / 0x10000);
+	data11[k++] = (byte)((l2 & 0xff00) / 256);
+	data11[k++] = (byte)((l2 & 0xff) / 1);
 	l2 = getDatabaseInfo().getCreator();
-	abyte1[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-	abyte1[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-	abyte1[k++] = (byte)((l2 & 0xff00) / 256);
-	abyte1[k++] = (byte)((l2 & 0xff) / 1);
-	for(int k1 = 0; k1 < 8; k1++) abyte1[k++] = 0;
+	data11[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
+	data11[k++] = (byte)((l2 & 0xff0000) / 0x10000);
+	data11[k++] = (byte)((l2 & 0xff00) / 256);
+	data11[k++] = (byte)((l2 & 0xff) / 1);
+	for(int k1 = 0; k1 < 8; k1++) data11[k++] = 0;
 
 	c = (char)getElements();
-	abyte1[k++] = (byte)((c & 0xff00) / 256);
-	abyte1[k++] = (byte)((c & 0xff) / 1);
+	data11[k++] = (byte)((c & 0xff00) / 256);
+	data11[k++] = (byte)((c & 0xff) / 1);
 	int k2 = k + getElements() * 10;
 
 	for(int l1 = 0; l1 < getElements(); l1++) {
 		DLPResource dlpresource = (DLPResource)getElement(l1);
 		int i3 = dlpresource.getResourceType();
-		abyte1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-		abyte1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-		abyte1[k++] = (byte)((i3 & 0xff00) / 256);
-		abyte1[k++] = (byte)((i3 & 0xff) / 1);
+		data11[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+		data11[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+		data11[k++] = (byte)((i3 & 0xff00) / 256);
+		data11[k++] = (byte)((i3 & 0xff) / 1);
 		char c1 = dlpresource.getResourceID();
-		abyte1[k++] = (byte)((c1 & 0xff00) / 256);
-		abyte1[k++] = (byte)((c1 & 0xff) / 1);
+		data11[k++] = (byte)((c1 & 0xff00) / 256);
+		data11[k++] = (byte)((c1 & 0xff) / 1);
 		i3 = k2;
-		abyte1[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-		abyte1[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-		abyte1[k++] = (byte)((i3 & 0xff00) / 256);
-		abyte1[k++] = (byte)((i3 & 0xff) / 1);
+		data11[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
+		data11[k++] = (byte)((i3 & 0xff0000) / 0x10000);
+		data11[k++] = (byte)((i3 & 0xff00) / 256);
+		data11[k++] = (byte)((i3 & 0xff) / 1);
 		k2 += dlpresource.getData().length;
 	}
 
 	for(int i2 = 0; i2 < getElements(); i2++) {
 		DLPResource dlpresource1 = (DLPResource)getElement(i2);
-		byte abyte0[] = dlpresource1.getData();
-		//for(int j2 = 0; j2 < abyte0.length; j2++) abyte1[k++] = abyte0[j2];
-		System.arraycopy(abyte0, 0, abyte1, k, abyte0.length);
-		k+=abyte0.length;
+		byte data10[] = dlpresource1.getData();
+		//for(int j2 = 0; j2 < data10.length; j2++) data11[k++] = data10[j2];
+		System.arraycopy(data10, 0, data11, k, data10.length);
+		k+=data10.length;
 	}
 
 	String s1 = System.getProperty("file.separator");
@@ -321,35 +344,56 @@ private void exportPRC(String s) {
 	
 	try {
 		FileOutputStream fileoutputstream = new FileOutputStream(s2);
-		fileoutputstream.write(abyte1);
+		fileoutputstream.write(data11);
 		fileoutputstream.close();
 	} catch(Exception exception) {
 		System.out.println("Unable to write database due to exception: " + exception.toString());
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLPBlock getApplicationBlock() {
 	return applicationBlock;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLPDatabaseInfo getDatabaseInfo() {
 	return databaseInfo;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public Object getElement(int i) {
 	if(i >= data.size()) return null;
 	else return data.elementAt(i);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getElements() {
 	return data.size();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLPBlock getSortBlock() {
 	return sortBlock;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return java.lang.String
  */
 String getUniqueDBID() {
 	return getDatabaseInfo().getUniqueDBID();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private static DLPDatabase importDB(InputStream inputStream) throws DatabaseFormatException {
 	DLPDatabase db = new DLPDatabase();
 	DLPDatabaseInfo dbinfo = new DLPDatabaseInfo();
@@ -450,11 +494,15 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
 	} catch (Throwable throwable) {
 		throw new DatabaseFormatException(throwable.toString());
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public static DLPDatabase importFromFile(String filename) throws DatabaseFormatException {
    return importFromFile(new File(filename));
 } // end-method
+
+// --------------------------------------------------------------------------
 
 public static DLPDatabase importFromFile(File filename) throws DatabaseFormatException {
 	FileInputStream inputStream;
@@ -479,7 +527,9 @@ public static DLPDatabase importFromFile(File filename) throws DatabaseFormatExc
 		}
 		throw new DatabaseFormatException(throwable.toString());
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public static DLPDatabase importFromURL(URL url) throws DatabaseFormatException {
 	DLPDatabase db;
@@ -503,10 +553,16 @@ public static DLPDatabase importFromURL(URL url) throws DatabaseFormatException 
 		}
 		throw new DatabaseFormatException(throwable.toString());
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean isResourceDB() {
 	return isResourceDB;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private static byte[] readStream(InputStream stream) throws Exception {
 	byte buffer[] = null;
 
@@ -545,17 +601,32 @@ private static byte[] readStream(InputStream stream) throws Exception {
 		buffer = temp;
 	}
 	return buffer;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setApplicationBlock(DLPBlock dlpblock) {
 	applicationBlock = dlpblock;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setDatabaseInfo(DLPDatabaseInfo dlpdatabaseinfo) {
 	databaseInfo = dlpdatabaseinfo;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void setIsResourceDB(boolean flag) {
 	isResourceDB = flag;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setSortBlock(DLPBlock dlpblock) {
 	sortBlock = dlpblock;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class

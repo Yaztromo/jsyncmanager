@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 1.1.1.1 2002/11/27 17:28:08 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -29,11 +29,14 @@ import org.jSyncManager.API.Protocol.DLPFunctionCallException;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 
+
+// ==========================================================================
+
 /** DLPDatabaseInfo class.
   * This class holds the information on a single database.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:08 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DLPDatabaseInfo implements Serializable {
@@ -52,8 +55,15 @@ public class DLPDatabaseInfo implements Serializable {
 	private DLP_Date modificationTime=null;
 	private String name=null;
 	private char databaseIndex=0;
+
+// ==========================================================================
+
 DLPDatabaseInfo() {
-}
+   super();
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
 	int i = 0;
 	boolean flag = false;
@@ -93,99 +103,182 @@ public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
 	} catch(Throwable throwable) {
 		throw new DLPFunctionCallException(throwable.toString(), DLPFunctionCallException.NO_DLP_ERROR);
 	}
-}
+} // end-constructor
+
+// ==========================================================================
 
 public boolean checkDatabaseFlag(char c) {
 	return (databaseFlags & c) != 0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean checkMiscFlag(byte byte0) {
 	return (miscFlags & byte0) != 0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLP_Date getBackupTime() {
 	return backupTime;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLP_Date getCreationTime() {
 	return creationTime;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getCreator() {
 	return creator;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getCreatorID() {
 	byte abyte0[] = new byte[4];
 	int i = 0;
 	for(int j = 0x1000000; j > 0; j /= 256) abyte0[i++] = (byte)((creator & j * 255) / j);
 	return new String(abyte0);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public char getDatabaseFlags() {
 	return databaseFlags;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public char getDatabaseIndex() {
 	return databaseIndex;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getMiscFlags() {
 	return miscFlags;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getModificationNumber() {
 	return modificationNumber;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLP_Date getModificationTime() {
 	return modificationTime;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getName() {
 	return name.trim();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getType() {
 	return type;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getTypeID() {
 	byte abyte0[] = new byte[4];
 	int i = 0;
 	for(int j = 0x1000000; j > 0; j /= 256) abyte0[i++] = (byte)((type & j * 255) / j);
 	return new String(abyte0);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
+ * 
  * @return java.lang.String
  */
 String getUniqueDBID() {
 	return getName().replace(' ', '_');
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getVersion() {
 	return version;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setBackupTime(DLP_Date dlp_date) {
 	backupTime = dlp_date;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setCreationTime(DLP_Date dlp_date) {
 	creationTime = dlp_date;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setCreator(int i) {
 	creator = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setDatabaseFlags(char c) {
 	databaseFlags = c;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setDatabaseIndex(char c) {
 	databaseIndex = c;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setMiscFlags(byte byte0) {
 	miscFlags = byte0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setModificationNumber(int i) {
 	modificationNumber = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setModificationTime(DLP_Date dlp_date) {
 	modificationTime = dlp_date;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setName(String s) {
 	name = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setType(int i) {
 	type = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setVersion(int i) {
 	version = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	stringbuffer.append("  Database Flags:      ");
@@ -220,5 +313,8 @@ public String toString() {
 	else stringbuffer.append((int)getDatabaseIndex());
 
 	return stringbuffer.toString();
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class

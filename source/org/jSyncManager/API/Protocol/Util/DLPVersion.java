@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,42 +20,56 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPVersion.java,v 1.1.1.1 2002/11/27 17:28:11 yaztromo Exp $
+// $Id: DLPVersion.java,v 1.2 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
 
 import java.io.Serializable;
 
+// ==========================================================================
+
 /** DLPVersion class.
   * This class holds version information.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:11 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.2 $
   */
 
 public class DLPVersion implements Serializable {
 	private int majorVersion=1;
 	private int minorVersion=0;
 
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
- */
+  * 
+  */
 DLPVersion() {
-}
+   super();
+} // end-constructor
+
+// --------------------------------------------------------------------------
 
 public DLPVersion(int i, int j) {
 	majorVersion = i;
 	minorVersion = j;
-}
+} // end-constructor
+
+// ==========================================================================
 
 public int getMajorVersion() {
 	return majorVersion;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public int getMinorVersion() {
 	return minorVersion;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /**
  * Insert the method's description here.
@@ -64,19 +78,27 @@ public int getMinorVersion() {
  */
 public float getVersion() {
 	return (float)majorVersion+((float)minorVersion/10.0f);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public void setMajorVersion(int i) {
 	majorVersion = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public void setMinorVersion(int i) {
 	minorVersion = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public String toString() {
 	return new String("Major Version: " + majorVersion + "\nMinor Version: " + minorVersion + "\n");
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public byte[] versionAsBytes() {
    byte[] ret=new byte[4];
@@ -86,4 +108,7 @@ public byte[] versionAsBytes() {
    ret[3] = (byte)(getMinorVersion() % 256);
    return ret;
 } // end-method
+
+// ==========================================================================
+
 } // end-class
