@@ -1,6 +1,6 @@
 Manifest-Version: 1.0
 Created-By: Brad BARCLAY <bbarclay@jsyncmanager.org>
-Implementation-Version: $Revision: 1.1 $
+Implementation-Version: $Revision: 1.2 $
 Specification-Title: The jSyncManager jConduits.
 Specification-Version: 1.0
 Extension-Name: org.jSyncManager.Conduit
@@ -8,3 +8,4 @@ Implementation-Vendor-Id: org.jsyncmanager
 Implementation-Vendor: The jSyncManager Project.
 Specification-Vendor: The jSyncManager Project.
 Sealed: false
+Class-Path: jsyncmanager-api.jar
