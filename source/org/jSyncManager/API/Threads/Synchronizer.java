@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 2.102 2003/09/10 08:23:20 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.103 2003/09/13 19:08:28 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -36,13 +36,13 @@ import java.io.*;
 
 // ==========================================================================
 
-/**
+/** The jSyncManager Data Synchronization Engine class.
   * This class encapsulates the jSyncManagers synchronization engine as
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/10 08:23:20 $.
-  * @version $Revision: 2.102 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:28 $.
+  * @version $Revision: 2.103 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -54,7 +54,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
    public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 2.102 $";
+   protected static final String version = "$Revision: 2.103 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -82,7 +82,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    private String userPath;
    private StringBuffer palmSyncLogBuffer = null;
 
-   class ConduitList {
+   private class ConduitList {
       AbstractConduit conduit=null;
       ConduitList next=null;
 
