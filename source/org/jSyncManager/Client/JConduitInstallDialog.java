@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JConduitInstallDialog.java,v 1.4 2003/06/17 04:47:40 yaztromo Exp $
+// $Id: JConduitInstallDialog.java,v 1.5 2003/06/17 15:55:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -38,13 +38,15 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The jConduit Install Dialog.
  * This class prompts the user to select the jConduit they wish to install.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 04:47:40 $.
- * @version $Revision: 1.4 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/17 15:55:18 $.
+ * @version $Revision: 1.5 $
  */
 
 public class JConduitInstallDialog extends JDialog implements java.awt.event.ActionListener {
     private static java.util.Properties stdjconduits = null;
     private JConduitRadioButton conduitbuttons[] = null;
+    private JEditorPane descrPane = null;
+    private JScrollPane descrComp = null;
     private java.util.Map conduitmap = null;
     
     private static ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
@@ -57,13 +59,17 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
     private String selected = null;
     
     class JConduitRadioButton extends JRadioButton {
-       AbstractConduit conduit = null;
-       JConduitRadioButton(AbstractConduit conduit) {
-          super(conduit.getConduitName());
-          this.conduit=conduit;
-       } // end-inner-constructor
+        AbstractConduit conduit = null;
+        JConduitRadioButton(AbstractConduit conduit) {
+            super(conduit.getConduitName());
+            this.conduit=conduit;
+        } // end-inner-constructor
+        
+        public AbstractConduit getConduit() {
+            return conduit;
+        }
     } // end-inner-class
-
+    
     // ==========================================================================
     
     /** Construct a new JConduitInstallDialog using the specified owner Frame.
@@ -85,46 +91,45 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
         GridBagLayout layout = new GridBagLayout();
         GridBagConstraints constraints = new GridBagConstraints();
         cp.setLayout(layout);
+        int row = 0;
         
         constraints.gridx = 0;
-        constraints.gridy = 0;
+        constraints.gridy = row++;
+        constraints.gridwidth = 2;
         constraints.insets = new Insets(5, 5, 5, 5);
         cp.add(directionLabel, constraints);
         
-        JPanel rbpanel = new JPanel();
-        rbpanel.setLayout(layout);
-        
         ButtonGroup bg = new ButtonGroup();
-
+        
         getJConduitResources();
         
-        int row = 0;
         try {
             conduitbuttons = new JConduitRadioButton[stdjconduits.size()];
             conduitmap = new java.util.HashMap();
-            for (int i = 0; i < stdjconduits.size(); i++, row++) {
+            for (int i = 0; i < stdjconduits.size(); i++) {
                 String name = stdjconduits.getProperty(new String("JCONDUIT." + i));
-
+                
                 try {
-                  // Attempt to load the jConduit
-                  Class cls = Class.forName("org.jSyncManager.Conduit." +name+"."+name);
-                  AbstractConduit conduit = (AbstractConduit)cls.newInstance();
-                  conduitbuttons[i] = new JConduitRadioButton(conduit);
-                  bg.add(conduitbuttons[i]);
-                  conduitmap.put(conduitbuttons[i], name);
-                  conduitbuttons[i].addActionListener(this);
+                    // Attempt to load the jConduit
+                    Class cls = Class.forName("org.jSyncManager.Conduit." +name+"."+name);
+                    AbstractConduit conduit = (AbstractConduit)cls.newInstance();
+                    conduitbuttons[i] = new JConduitRadioButton(conduit);
+                    bg.add(conduitbuttons[i]);
+                    conduitmap.put(conduitbuttons[i], name);
+                    conduitbuttons[i].addActionListener(this);
                 } /* endtry */
                 catch (Throwable t) {
-                   System.err.println(t);
-                   continue;
+                    System.err.println(t);
+                    continue;
                 } /* endcatch */
-
+                
                 constraints.gridx = 0;
-                constraints.gridy = row;
+                constraints.gridy = row++;
+                constraints.gridwidth = 1;
                 constraints.insets = new Insets(0, 0, 0, 0);
                 constraints.fill = GridBagConstraints.HORIZONTAL;
                 constraints.anchor = GridBagConstraints.NORTHWEST;
-                rbpanel.add(conduitbuttons[i], constraints);
+                cp.add(conduitbuttons[i], constraints);
             }
         }
         catch (NullPointerException exc) {
@@ -133,63 +138,60 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
             constraints.gridy = row++;
             constraints.gridwidth = 2;
             constraints.insets = new Insets(10, 10, 10, 10);
-            rbpanel.add(new JLabel(rb.getString("conduit.dlg.noentry")), constraints);
-            rbpanel.setPreferredSize(new Dimension(400, (int)cp.getPreferredSize().getHeight()+30));
+            cp.add(new JLabel(rb.getString("conduit.dlg.noentry")), constraints);
         }
-
-        JPanel otherPanel = new JPanel(new GridBagLayout());
-        GridBagConstraints otherconstraints = new GridBagConstraints();
-
+        
         newentry = new JRadioButton(rb.getString("conduit.dlg.newentry"));
         bg.add(newentry);
         conduitmap.put(newentry, rb.getString("conduit.dlg.enternewconduit"));
-
+        
         newentry.addActionListener(this);
-
-        otherconstraints.gridx = 0;
-        otherconstraints.gridy = 0;
-        otherconstraints.insets = new Insets(0, 0, 0, 0);
-        otherconstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        otherconstraints.anchor = GridBagConstraints.NORTHWEST;
-        otherPanel.add(newentry, otherconstraints);
-
+        
+        constraints.gridx = 0;
+        constraints.gridy = row;
+        constraints.insets = new Insets(0, 0, 0, 0);
+        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        constraints.anchor = GridBagConstraints.NORTHWEST;
+        cp.add(newentry, constraints);
+        
         entryField.getPreferredSize().setSize(200, entryField.getPreferredSize().getHeight());
         
-        otherconstraints.gridx = 1;
-        otherconstraints.gridy = 0;
-        otherconstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        otherconstraints.weightx = 1.0;
-        otherconstraints.anchor = GridBagConstraints.NORTHWEST;
-        otherPanel.add(entryField, otherconstraints);
+        constraints.gridx = 1;
+        constraints.gridy = row++;
+        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        constraints.weightx = 1.0;
+        constraints.anchor = GridBagConstraints.NORTHWEST;
+        cp.add(entryField, constraints);
+        
+        descrComp = buildDescriptionComponent();
+        descrComp.setPreferredSize(new Dimension(200, (int)descrComp.getPreferredSize().getHeight()));
+        constraints.gridx = 1;
+        constraints.gridy = 1;
+        constraints.weightx = 0.5;
+        constraints.weighty = 0.5;
+        constraints.gridheight = row-2;
+        constraints.insets = new Insets(0, 0, 0, 0);
+        constraints.fill = java.awt.GridBagConstraints.BOTH;
+        cp.add(descrComp, constraints);
+        
+        JPanel buttonPanel = new JPanel(new GridBagLayout());
+        GridBagConstraints btnConstraints = new GridBagConstraints();
+        btnConstraints.gridx = 0;
+        btnConstraints.gridy = 0;
+        btnConstraints.weightx = 0.0;
+        buttonPanel.add(okButton, btnConstraints);
+        btnConstraints.gridx = 1;
+        btnConstraints.gridy = 0;
+        buttonPanel.add(cancelButton, btnConstraints);
 
         constraints.gridx = 0;
         constraints.gridy = row;
+        constraints.gridwidth = 2;
         constraints.weightx = 1.0;
-        constraints.insets = new Insets(0, 0, 0, 0);
-        constraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        rbpanel.add(otherPanel, constraints);
-
-        constraints.gridx = 0;
-        constraints.gridy = 1;
-        constraints.insets = new Insets(5, 5, 0, 5);
-        constraints.fill = GridBagConstraints.HORIZONTAL;
-        cp.add(rbpanel, constraints);
-        
-        final JDialog temp = this;
-        JPanel btnPanel=new JPanel();
-        btnPanel.setLayout(new FlowLayout());
-        btnPanel.add(okButton);
-        
-        btnPanel.add(cancelButton);
-//        cancelButton.addActionListener(new ActionListener() {
-//            public void actionPerformed(ActionEvent e) {
-//                ((JDialog)((JButton)e.getSource()).getParent()).dispose();
-//            }
-//        });
-        
-        constraints.gridx = 0;
-        constraints.gridy = 3;
-        cp.add(btnPanel, constraints);
+        constraints.weighty = 1.0;
+        constraints.fill = java.awt.GridBagConstraints.BOTH;
+        constraints.anchor = GridBagConstraints.CENTER;
+        cp.add(buttonPanel, constraints);
         
         pack();
         
@@ -199,7 +201,7 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
     } // end-method
     
     // --------------------------------------------------------------------------
-
+    
     protected boolean checkConduit(String name) {
         boolean result = false;
         try {
@@ -234,8 +236,7 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
             
             for (int i = 0; i < stdjconduits.size(); i++) {
                 String name = stdjconduits.getProperty(new String("JCONDUIT." + i));
-                if (!checkConduit("org.jSyncManager.Conduit."+name+"."+name))
-                {
+                if (!checkConduit("org.jSyncManager.Conduit."+name+"."+name)) {
                     stdjconduits.remove(conduitbuttons[i]);
                 }
             }
@@ -261,10 +262,10 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
     
     protected void createStdJConduitResources() {
         String proptext[] = {
-            "Alerter", 
-            "Deleter", 
-            "Email", 
-            "Installer", 
+            "Alerter",
+            "Deleter",
+            "Email",
+            "Installer",
             "TextDump",
             "NotepadViewer"
         };
@@ -273,12 +274,12 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
         for (int i = 0; i < proptext.length; i++) {
             stdjconduits.put(new String("JCONDUIT." + i), proptext[i]);
         }
-
+        
         setJConduitResources();
     }
     
     // --------------------------------------------------------------------------
-
+    
     protected void setJConduitResources() {
         try {
             java.io.FileOutputStream out = new java.io.FileOutputStream(Synchronizer.getHomeDirectory() + System.getProperty("file.separator") + "jsyncman_known_jconduits.properties");
@@ -334,7 +335,7 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
      */
     public AbstractConduit getSelected() {
         java.util.Iterator keyset = conduitmap.keySet().iterator();
-
+        
         AbstractConduit ret = null;
         while (keyset.hasNext()) {
             JRadioButton tmpbtn = (JRadioButton)keyset.next();
@@ -342,13 +343,13 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
                 if (tmpbtn == newentry && !entryField.getText().equals(rb.getString("conduit.dlg.enternewconduit"))) {
                     String name = entryField.getText();
                     try {
-                       // Attempt to load the jConduit
-                       Class cls = Class.forName("org.jSyncManager.Conduit." +name+"."+name);
-                       ret = (AbstractConduit)cls.newInstance();
+                        // Attempt to load the jConduit
+                        Class cls = Class.forName("org.jSyncManager.Conduit." +name+"."+name);
+                        ret = (AbstractConduit)cls.newInstance();
                     } /* endtry */
                     catch (Throwable t) {
-                       t.printStackTrace(System.err);
-                       return null;
+                        t.printStackTrace(System.err);
+                        return null;
                     } /* endcatch */
                 }
                 else {
@@ -381,11 +382,43 @@ public class JConduitInstallDialog extends JDialog implements java.awt.event.Act
     }
     
     public void actionPerformed(ActionEvent e) {
-        entryField.setEnabled(newentry.isSelected());
-        if (entryField.getText().length() > 0) {
-            entryField.setText("");
+        if (e.getSource() == newentry) {
+            setDescription("");
+            entryField.setEnabled(newentry.isSelected());
+            if (entryField.getText().length() > 0) {
+                entryField.setText("");
+            }
+        }
+        else if (e.getSource() instanceof JConduitRadioButton) {
+            setDescription(((JConduitRadioButton)e.getSource()).getConduit().getConduitDescription());
         }
     }
+    
+    /** Creates a JEditorPane to hold <html> text describing a plugin,
+     * if such text is supplied by the plugin developer.
+     */
+    protected JScrollPane buildDescriptionComponent() {
+        descrPane = new JEditorPane("text/html", "<html></html>");
+        descrPane.setEditable(false);
+        descrPane.setOpaque(false);
+        
+        descrComp = new JScrollPane(descrPane);
+        descrComp.setBorder(null);
+        
+        return descrComp;
+    }
+    
+    private void setDescription(String value) {
+        // If a description has been supplied, show it
+        if (value != null) {
+            descrPane.setText(value);
+        }
+        else {
+            descrPane.setText("");
+        }
+    }
+    
+    
     
     // ==========================================================================
     
