@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date$
+Date:  $Date: 2004/08/16 19:50:45 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -29,8 +29,8 @@ CONTENTS
 
 A.0      -- APPENDICES
    A.1   -- Appendix 1 -- Acknowledgements
-   A.2   -- Appendix 2 -- what's new since alpha 01
-
+   A.2   -- Appendix 2 -- What's New since alpha 01
+   A.3   -- Appendix 3 -- What's New since alpha 02
 
 1.0 -- NOTICES
 ==============
@@ -178,9 +178,13 @@ some which are optional depending on what type of code you're developing.
          -- http://www.jdom.org
          -- Required for use of the jSyncManager XML objects.
 
+      - Javax-USB (JSR-080)
+         -- http://www.java-usb.org
+         -- For accessing USB based handheld docks.
+
       - jUSB
          -- http://jusb.sourceforge.net
-         -- Required for access to USB based handheld docks.
+         -- Alternate API for access to USB based handheld docks.         
 
       - Java Mail API
          -- http://java.sun.com/products/javamail/
@@ -237,3 +241,10 @@ This release sees some major additions over alpha 01, including:
  - Loads of bug fixes and performance enhancements.  
 
 Please see the release change log for full information and details on what's been modified since alpha 01.
+
+A.3 -- Appendix 3 -- What's New since alpha 02
+----------------------------------------------
+
+This release sees some major additions over alpha 02, including:
+
+ - Added support for the javax.usb API for USB device access.
