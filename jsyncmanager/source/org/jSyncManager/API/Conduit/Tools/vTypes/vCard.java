@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -25,15 +25,14 @@
 
 package org.jSyncManager.API.Conduit.Tools.vTypes;
 
-import java.io.EOFException;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.text.ParseException;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import java.util.*;
+import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vCommon.*;
 import org.jSyncManager.API.Conduit.Tools.vTypes.vEntity.*;
-import org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord;
 
 /**
  * vCard specification implementation for the AddressRecord API class.
@@ -51,8 +50,8 @@ public class vCard extends vObject {
    public static String RECORDNAME = "jSyncManagerAddressRecord";
     
    /**
-    * org.jSyncManager.API.Protocol.StdApps.AddressRecord variable.
-    * @see org.jSyncManager.API.Protocol.StdApps.AddressRecord
+    * AddressRecord variable.
+    * @see org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord
     */   
    public AddressRecord record = null;
 
@@ -63,14 +62,15 @@ public class vCard extends vObject {
     */
    public vCard() {
       super();
-      getResources().setAddtlResources(ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vCardResources", Locale.getDefault()));
+      getResources().setAddtlResources(java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.vCardResources", java.util.Locale.getDefault()));
    } // end-constructor
    
 // --------------------------------------------------------------------------
     
    /**
     * Creates a new instance of vCard using input from BufferedReader
-    * @param reader BufferedReader input stream
+    * @param file a vFoldedFile object.
+    * @param lineno the line number to use.
     * @throws ParseException Text parsing exception
     * @throws IOException IOException from BufferedReader input
     */   
@@ -89,7 +89,7 @@ public class vCard extends vObject {
      */
     public vCard(AddressRecord rec) throws ParseException, IOException {
         super(rec);
-        importRecord(rec);
+        insertRecord(rec);
     } // end-constructor
     
 // --------------------------------------------------------------------------
@@ -140,13 +140,13 @@ public class vCard extends vObject {
     * @return vProperty value of property.
     * @param key String key checked against resource list of type names for vCard
     */
-   public vObject getProperty(String key) {
-      vObject tmp = null;
+   public vProperty getProperty(String key) {
+      vProperty tmp = null;
       
       for (int i = 0; i < properties.size(); i++) {
-         vObject tmpprop = ((vProperty)getProperties().elementAt(i));
-         if (tmpprop.getName().equals(key) || tmpprop.getName().equals(getName()+ "." + key)) {
-            tmp = (vObject)getProperties().elementAt(i);
+         vProperty tmpprop = ((vProperty)getProperties().elementAt(i));
+         if (tmpprop.getName().equals(key)) {
+            tmp = (vProperty)getProperties().elementAt(i);
          }
       }
       return tmp;
@@ -178,15 +178,11 @@ public class vCard extends vObject {
 // --------------------------------------------------------------------------
     
    /**
-    * Setter for property record.
-    * @param rec New value of property record.
+    * Getter for property record.
+    * @return Value of property record.
     */
-   public AddressRecord getRecord(AddressRecord rec) {
-      rec = ((vName)getProperty("N")).getRecord(rec);
-      rec = ((vAddress)getProperty("ADR")).getRecord(rec);
-      rec = ((vOrg)getProperty("ORG")).getRecord(rec);
-      rec = ((vAgent)getProperty("AGENT")).getRecord(rec);
-      return rec;
+   public org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord getRecord() {
+      return record;
    }
    
 // --------------------------------------------------------------------------
@@ -195,11 +191,11 @@ public class vCard extends vObject {
     * Setter for property record.
     * @param rec New value of property record.
     */
-   public void importRecord(AddressRecord rec) {
+   public void setRecord(org.jSyncManager.API.Protocol.Util.StdApps.AddressRecord rec) {
       this.record = rec;
-      ((vName)getProperty("N")).importRecord(rec);
-      ((vAddress)getProperty("ADR")).importRecord(rec);
-      ((vOrg)getProperty("ORG")).importRecord(rec);
+      ((vName)getProperty("N")).setRecord(rec);
+      ((vAddress)getProperty("ADR")).setRecord(rec);
+      ((vOrg)getProperty("ORG")).setRecord(rec);
    }
    
 // --------------------------------------------------------------------------
@@ -221,15 +217,15 @@ public class vCard extends vObject {
                java.lang.System.out.println("toString():" + CRLF + tmp.toString());
             }
          }
-         catch (ParseException exc) {
+         catch (java.text.ParseException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }
-         catch (EOFException exc) {
+         catch (java.io.EOFException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }
-         catch (IOException exc) {
+         catch (java.io.IOException exc) {
             System.err.println(exc.getMessage());
             exc.printStackTrace(System.err);
          }

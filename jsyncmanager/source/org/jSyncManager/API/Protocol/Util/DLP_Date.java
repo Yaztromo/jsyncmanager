@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 3.4 2004/08/03 05:00:05 yaztromo Exp $
+// $Id: DLP_Date.java,v 3.5 2004/08/05 15:50:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:00:05 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:13 $.
+  * @version $Revision: 3.5 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -252,8 +252,8 @@ public String toString() {
 
 // --------------------------------------------------------------------------
 
-/** Creates a new empty DLP Date object, i. e. a DLP date with year (and
-  * all other fields) set to 0.
+/** Creates a new empty DLP Date object.
+  * This constructor will create a DLP date with year (and all other fields) set to 0.
   * @return a new empty DLP Date object.
   */
 public static DLP_Date emptyDate() {

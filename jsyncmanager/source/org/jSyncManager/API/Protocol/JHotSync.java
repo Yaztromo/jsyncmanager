@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.13 2004/08/05 15:50:12 yaztromo Exp $
+// $Id: JHotSync.java,v 3.14 2004/08/09 04:33:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:12 $.
-  * @version $Revision: 3.13 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:33:43 $.
+  * @version $Revision: 3.14 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1613,7 +1613,7 @@ public int readFeature(int creator, char featureNum) throws DLPFunctionCallExcep
   * @param openMode the open mode flags for the file.
   * @param pathString the path and filename of the file to open.
   * @return the file reference to the opened file.
-  * @see org.jSyncManager.API.Protocol.Util.FileReference
+  * @see org.jSyncManager.API.Protocol.Util.VFS.FileReference
   * @exception DLPFunctionCallException thrown if a DLP error results from this request.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
@@ -2272,7 +2272,7 @@ public void setVFSFileAttributes(FileReference file, int attributes) throws DLPF
 /** Retrieves a file date for the specified file.
   * This method can return three possible file dates:  the creation date, modified date, and last accessed date.
   * To specify which to return, use one of the date constants in the FileReference class.
-  * @see org.jSyncManager.API.Protocol.Util.FileReference
+  * @see org.jSyncManager.API.Protocol.Util.VFS.FileReference
   * @param file the file reference of the file to query.
   * @param dateType the date type to return.
   * @return a long containing the requested date.
@@ -2302,7 +2302,7 @@ public long getVFSFileDate(FileReference file, char dateType) throws DLPFunction
 /** Sets the specified date for the specified file.
   * This method can set three possible file dates:  the creation date, modified date, and last accessed date.
   * To specify which to set, use one of the date constants in the FileReference class.
-  * @see org.jSyncManager.API.Protocol.Util.FileReference
+  * @see org.jSyncManager.API.Protocol.Util.VFS.FileReference
   * @param file the file reference of the file to query.
   * @param dateType the date type to be set.
   * @param newValue the new value for the specified date.

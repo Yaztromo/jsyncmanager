@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.12 2004/08/05 15:50:12 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.13 2004/08/09 04:33:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -40,8 +40,8 @@ import java.util.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/05 15:50:12 $.
- * @version $Revision: 3.12 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:33:53 $.
+ * @version $Revision: 3.13 $
  */
 
 public final class ConduitHandler {
@@ -1832,7 +1832,7 @@ public void setVFSFileDate(FileReference file, char dateType, Calendar newValue)
 // --------------------------------------------------------------------------
 
 /** Formats the specified VFS volume.
-  * @param filesystemRefNum the filesystem reference number to use to do the formatting.
+  * @param mountParams the mount parameters to use to do the formatting.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */  
