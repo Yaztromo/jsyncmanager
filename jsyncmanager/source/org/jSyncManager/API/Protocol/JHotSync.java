@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.18 2004/08/11 16:20:05 yaztromo Exp $
+// $Id: JHotSync.java,v 3.19 2004/08/12 02:14:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.io.*;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/11 16:20:05 $.
-  * @version $Revision: 3.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 02:14:21 $.
+  * @version $Revision: 3.19 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -2748,6 +2748,54 @@ public DirectoryEntryEnumeration enumerateDirectory(FileReference file, int iter
       return new DirectoryEntryEnumeration(pkt.readArgument(1));
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.enumerateDirectory()", dlperror.getErrorCode());
+   }   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the volume information for the specified volume.
+  * @param volRef the volume reference to query.
+  * @return the VolumeInfo object for this volume.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public VolumeInfo getVFSVolumeInfo(VolumeReference volRef)  throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][4];
+   volRef.putToByteArray(pktData[0]);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_VOLUME_INFO, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt=cmpDlpHandler.getDLPPacket(dlp_packet);
+      return new VolumeInfo(pkt.readArgument(1));
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSVolumeInfo()", dlperror.getErrorCode());
+   }   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the volume size information for the specified volume.
+  * @param volRef the volume reference to query.
+  * @return the VolumeSize object for this volume.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public VolumeSize getVFSVolumeSize(VolumeReference volRef)  throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][4];
+   volRef.putToByteArray(pktData[0]);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_VOLUME_SIZE, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt=cmpDlpHandler.getDLPPacket(dlp_packet);
+      return new VolumeSize(pkt.readArgument(1));
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSVolumeSize()", dlperror.getErrorCode());
    }   
 } // end-method
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.18 2004/08/12 02:14:32 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.19 2004/08/12 18:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 02:14:32 $.
- * @version $Revision: 3.18 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 18:35:10 $.
+ * @version $Revision: 3.19 $
  */
 
 public final class ConduitHandler {
@@ -1960,6 +1960,38 @@ public int writeVFSFileFromStream(FileReference file, InputStream stream, int le
 public DirectoryEntryEnumeration enumerateDirectory(FileReference file, int iterator)  throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.enumerateDirectory(file, iterator);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the volume information for the specified volume.
+  * @param volRef the volume reference to query.
+  * @return the VolumeInfo object for this volume.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public VolumeInfo getVFSVolumeInfo(VolumeReference volRef)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.getVFSVolumeInfo(volRef);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the volume size information for the specified volume.
+  * @param volRef the volume reference to query.
+  * @return the VolumeSize object for this volume.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public VolumeSize getVFSVolumeSize(VolumeReference volRef)  throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.getVFSVolumeSize(volRef);
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
    } // end-catch
