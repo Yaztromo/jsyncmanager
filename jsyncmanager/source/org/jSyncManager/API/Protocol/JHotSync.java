@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.19 2004/08/12 02:14:21 yaztromo Exp $
+// $Id: JHotSync.java,v 3.20 2004/08/12 21:03:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.io.*;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 02:14:21 $.
-  * @version $Revision: 3.19 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 21:03:12 $.
+  * @version $Revision: 3.20 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -2796,6 +2796,39 @@ public VolumeSize getVFSVolumeSize(VolumeReference volRef)  throws DLPFunctionCa
       return new VolumeSize(pkt.readArgument(1));
    } catch(DLPError dlperror) {
       throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.getVFSVolumeSize()", dlperror.getErrorCode());
+   }   
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Write the specified data of specified length to a VFS file.
+  * @param file the file reference to write to.
+  * @param data the data to be written.
+  * @param dataLen the number of bytes in the buffer to be written.
+  * @return the response from the handheld write proccess.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public int writeVFSFile(FileReference file, byte[] data, int dataLen)  throws DLPFunctionCallException, NotConnectedException {
+   byte[][] pktData = new byte[1][8];
+   byte[] txData = new byte[dataLen];
+   file.putToByteArray(pktData[0]);
+   UnsignedByte.copyIntToByteArray(dataLen, pktData[0], 4);
+
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.VFS_FILE_WRITE, pktData);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      DLP_Packet pkt=cmpDlpHandler.getDLPPacket(dlp_packet);
+      System.arraycopy(data, 0, txData, 0, dataLen);
+      cmpDlpHandler.writeRawPacket(txData, SLP.DLP_SOCKET, SLP.DLP_SOCKET);
+      
+      pkt = cmpDlpHandler.getDLPPacket();
+      byte[] arg = pkt.readArgument(1);
+      return UnsignedByte.unsignedBytes2Int(arg[0], arg[1], arg[2], arg[3]);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.writeVFSFile()", dlperror.getErrorCode());
    }   
 } // end-method
 

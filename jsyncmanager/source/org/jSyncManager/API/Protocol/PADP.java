@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.3 2004/07/07 23:37:59 yaztromo Exp $
+// $Id: PADP.java,v 3.4 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/07 23:37:59 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.4 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
@@ -101,12 +101,6 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
    /** A queue to hold packets that have been received                     */
    //private volatile GenericPacket readyPackets[] = new GenericPacket[queueLength];
    private CircularQueue readyPackets;
-
-   /** A pointer to the start of the packet input queue.                   */
-   //private volatile int readyQueueStart=0;
-
-   /** A pointer to the end of the packet input queue.                     */
-   //private volatile int readyQueueEnd=0;
 
    /** The maximum number of attempts that should be made to resend 
      * a packet before giving up and assuming the connection has been lost.

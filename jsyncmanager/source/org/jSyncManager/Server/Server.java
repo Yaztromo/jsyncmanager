@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.6 2004/07/14 04:43:20 yaztromo Exp $
+// $Id: Server.java,v 3.7 2004/08/12 21:44:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -44,8 +44,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:43:20 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 21:44:02 $.
+  * @version $Revision: 3.7 $
   */
 
 public class Server implements SynchronizerListener {
@@ -112,6 +112,7 @@ public class Server implements SynchronizerListener {
                handleIncomingSocketReq(s);
             } catch (IOException e) {
                // Do nothing
+               e.printStackTrace(System.err);
             } /* endcatch */
          } /* endwhile */
       } /* endmethod */
@@ -315,8 +316,6 @@ public class Server implements SynchronizerListener {
       
       if (sso != null) {
          freeSocketThreads.addElement(sso);
-         s.stopSync();
-         sso.syncThread.interrupt();         
       }
    } // end-method
 
@@ -569,6 +568,7 @@ public class Server implements SynchronizerListener {
       
          LogPrintStream lps = new LogPrintStream(System.err, -1);
          sync.setLogStream(lps);
+         sync.setRunOnceMode(true);
       
          Thread t = new Thread(sync);
       
@@ -580,6 +580,7 @@ public class Server implements SynchronizerListener {
          SocketSyncObject sso = (SocketSyncObject)freeSocketThreads.elementAt(0);
          sso.transport.setSocket(sock);
          freeSocketThreads.removeElementAt(0);
+         sso.syncThread = new Thread(sso.syncEngine);
          sso.syncThread.start();
       } /* endif */
    } // end-method
@@ -587,4 +588,3 @@ public class Server implements SynchronizerListener {
 // ==========================================================================
 
 } // end-class
-

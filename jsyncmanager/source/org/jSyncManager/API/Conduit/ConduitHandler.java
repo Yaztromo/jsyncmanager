@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.19 2004/08/12 18:35:10 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.20 2004/08/12 21:03:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 18:35:10 $.
- * @version $Revision: 3.19 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 21:03:40 $.
+ * @version $Revision: 3.20 $
  */
 
 public final class ConduitHandler {
@@ -1992,6 +1992,33 @@ public VolumeInfo getVFSVolumeInfo(VolumeReference volRef)  throws ConduitHandle
 public VolumeSize getVFSVolumeSize(VolumeReference volRef)  throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.getVFSVolumeSize(volRef);
+   } catch (DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+   } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Write the specified data stream to a VFS file.
+  * This method will write the supplied data stream as a series of 1KB packets.
+  * This is convienent if you don't know the length of the data in the stream beforehand,
+  * however it is somewhat slower due to all of the extra protocol handler packet overhead.
+  * @param file the file reference to write to.
+  * @param stream the data stream to be written from.
+  * @return the response from the handheld write proccess.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public int writeVFSFileFromStream(FileReference file, InputStream stream)  throws ConduitHandlerException, NotConnectedException, IOException {
+   try {
+      byte[] buffer = new byte[1024];
+      int bytesRead = 0;
+      int ret = 0;
+      
+      while((bytesRead = stream.read(buffer)) != -1) {
+         ret += jHotSync.writeVFSFile(file, buffer, bytesRead);
+      } // end-while
+      return ret;
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
    } // end-catch

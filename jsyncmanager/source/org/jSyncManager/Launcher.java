@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 3.0001 2003/10/29 19:39:12 yaztromo Exp $
+// $Id: Launcher.java,v 3.2 2004/07/14 04:31:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -48,7 +48,7 @@ import java.util.ResourceBundle;
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.0001 $
+  * @version $Revision: 3.2 $
   */
 
 public final class Launcher {
@@ -56,7 +56,7 @@ public final class Launcher {
 
 // ==========================================================================
 
-/** Private constructor.  this class is not intended for construction.
+/** Private constructor.  This class is not intended for construction.
   */
 private Launcher() {
 } // end-constructor

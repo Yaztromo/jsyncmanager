@@ -61,8 +61,8 @@
             <include name="**/*.jar"/>
          </fileset>
       </path>
-      <!-- <property name="compile.classpath" refid="classpath.id"/> -->
-      <property name="compile.classpath" value=""/>
+      <property name="compile.classpath" refid="classpath.id"/>
+      <!-- <property name="compile.classpath" value=""/> -->
    </target>
 
    <target name="copy.resources">

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.7 2004/08/10 23:27:10 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.8 2004/08/11 16:20:05 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 23:27:10 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/11 16:20:05 $.
+  * @version $Revision: 3.8 $
   */
 
 public class CMP_DLP {
@@ -71,7 +71,6 @@ protected CMP_DLP() {
 
 public CMP_DLP(CMPDLPTransferInterface padp) {
 	padpHandler = padp;
-	padpHandler.connect();
 } // end-constructor
 
 // ==========================================================================
@@ -86,6 +85,8 @@ public CMP_DLP(CMPDLPTransferInterface padp) {
 public void connect() throws NotConnectedException {
    byte flags = 0;
 
+	if (!padpHandler.isConnected()) padpHandler.connect();
+   
    if (padpHandler instanceof PADP) {
       GenericPacket pkt;
       CMP_Packet cmpPkt;
@@ -120,6 +121,7 @@ public void connect() throws NotConnectedException {
       } /* endtry */
       catch (Exception e) {
          System.out.println("[CMP-DLP] - Caught Exception "+e);
+         e.printStackTrace(System.err);
       } /* endcatch */
    } /* endif */
 	

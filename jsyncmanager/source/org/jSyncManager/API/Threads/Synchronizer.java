@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.7 2004/08/03 07:03:41 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.8 2004/08/10 23:27:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 07:03:41 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 23:27:21 $.
+  * @version $Revision: 3.8 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -53,7 +53,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
    public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 3.7 $";
+   protected static final String version = "$Revision: 3.8 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -80,6 +80,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    private DLPDatabaseListGroup dbList;
    private String userPath;
    private StringBuffer palmSyncLogBuffer = null;
+   private boolean runOnce = false;
 
    private class ConduitList {
       AbstractConduit conduit=null;
@@ -950,15 +951,16 @@ private void startHotSync() {
          endHotSync(false);
          continue;
       } 
-   } while(running);
+   } while(running & !runOnce);
 
    // If we get here, the synchronizer thread is being shut-down, so clean everything up, and close off the transport.
-   try {   
+   try {
+      running=false; // Added in case Run-Once was enabled and the reason for falling through.
       jhsHandler.disconnect();
       transport.close();
    } /* endtry */
    catch (Exception e) {
-      System.err.println("A synchronizer thread was unable to close down the protocol stack or its transport due to:");
+      System.err.println("\nA synchronizer thread was unable to close down the protocol stack or its transport due to:");
       e.printStackTrace(System.err);
    } /* endcatch */
 } /* end-method */
@@ -1017,7 +1019,15 @@ public static String getHomeDirectory() {
    return homeDirectory;
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Sets this synchronizers run once mode.
+  * @param mode <B>true</B> if this Synchronizer should run only once, <B>false</B> otherwise.
+  */
+public void setRunOnceMode(boolean mode) {
+   runOnce = mode;
+} // end-method
+
 // ==========================================================================
 
 } /* end-class */
-
