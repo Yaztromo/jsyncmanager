@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.7 2004/07/16 05:58:07 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.8 2004/07/20 01:22:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/16 05:58:07 $.
- * @version $Revision: 3.7 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
+ * @version $Revision: 3.8 $
  */
 
 public final class ConduitHandler {
@@ -1501,6 +1501,27 @@ public DLPExpansionCardInfo getExpansionCardInfo(int cardRef) throws ConduitHand
       char val = (char)(cardRef & 0x0000FFFF);
       return jHotSync.getExpansionCardInfo(val);
 	} catch(DLPFunctionCallException e) {
+		throw new ConduitHandlerException(e.toString(), e);
+	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** VFS File custom control method.
+  * Calls to this method will make the corresponding custom control calls to the handhelds
+  * VFS Manager filesystem API.
+  * @param fsCreator the fsCreator value.
+  * @param apiCreator the apiCreator value.
+  * @param apiSelector the API Selector
+  * @param buffer the data to transmit with this request.
+  * @return an array of char containing the returned data.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public char[] makeVFSCustomControlRequest(int fsCreator, int apiCreator, char apiSelector, char[] buffer) throws ConduitHandlerException, NotConnectedException {
+   try {
+      return jHotSync.makeVFSCustomControlRequest(fsCreator, apiCreator, apiSelector, buffer);
+   } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
 } // end-method
