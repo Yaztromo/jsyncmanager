@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.2 2003/01/02 06:53:19 dingodave Exp $
+// $Id: DLPRecordCSV.java,v 1.1 2003/01/07 06:06:24 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -84,11 +84,11 @@ public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocume
     
     /** Scan through CSV document. */
     public void readDocument(int row) {
-        record.setRecordID(unescapeInt(((JSCSVCell)elementAt(row, 0)).getValue()));
-        record.setIndex(unescapeChar(((JSCSVCell)elementAt(row, 0)).getValue()));
-        record.setRecordSize(unescapeChar(((JSCSVCell)elementAt(row, 0)).getValue()));
-        record.setAttributes(unescapeByte(((JSCSVCell)elementAt(row, 0)).getValue()));
-        record.setCategory(unescapeByte(((JSCSVCell)elementAt(row, 0)).getValue()));
+        record.setRecordID(((JSCSVCell)elementAt(row, 0)).unescapeInt());
+        record.setIndex(((JSCSVCell)elementAt(row, 0)).unescapeChar());
+        record.setRecordSize(((JSCSVCell)elementAt(row, 0)).unescapeChar());
+        record.setAttributes(((JSCSVCell)elementAt(row, 0)).unescapeByte());
+        record.setCategory(((JSCSVCell)elementAt(row, 0)).unescapeByte());
     }
     
     public int insertRecord(DLPRecord rec) {
