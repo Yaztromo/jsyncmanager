@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.15 2004/10/21 13:24:34 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.16 2004/11/08 14:25:18 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/21 13:24:34 $.
-  * @version $Revision: 3.15 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/08 14:25:18 $.
+  * @version $Revision: 3.16 $
   */
 
 public class CMP_DLP {
@@ -110,8 +110,14 @@ public void connect() throws NotConnectedException {
       } /* endwhile */
       
       if(speed!=9600) flags = CMP_Packet.CHANGE_BAUD_RATE;
-      //if(cmpPkt.testFlag(CMP_Packet.LONG_PACKET_SUPPORT)) flags |= CMP_Packet.LONG_PACKET_SUPPORT;
-
+      
+      if(cmpPkt.testFlag(CMP_Packet.LONG_PACKET_SUPPORT)) {
+         flags |= CMP_Packet.LONG_PACKET_SUPPORT;
+         padpHandler.useLongPackets(true);
+      } else {
+         padpHandler.useLongPackets(false);
+      } // end-if
+      
       try {
          padpHandler.transmitPacket(new CMP_Packet(CMP_Packet.CMP_INIT, flags, (byte)0, (byte)0, speed).packet2Bytes(), (byte)3, (byte)3);
       } catch(PADP_PacketTooBigException ex) {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.8 2004/10/07 06:30:26 yaztromo Exp $
+// $Id: USB.java,v 3.9 2004/10/12 20:37:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,7 +36,7 @@ import java.io.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.8 $
+  * @version $Revision: 3.9 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -113,7 +113,7 @@ public synchronized void enableDebugMode() {
       } // end-catch
    } // end-if
 
-	out.println("[USB]  - USB Debugging Mode enabled.  Build $Date: 2004/10/07 06:30:26 $");
+	out.println("[USB]  - USB Debugging Mode enabled.  Build $Date: 2004/10/12 20:37:30 $");
 	debugMode = true;
 
 } // end-method
@@ -209,6 +209,17 @@ public void suspendConnection() {
   */
 public boolean isConnected() {
    return connected;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets the use of long packets.
+  * As this protocol always uses long packets anyhow, calling this method in this class is a no-op.
+  * It's implemented here as it's part of the implemented interface.
+  * @param flag <B>true</B> if we should use long packet support, <B>false</B> otherwise.
+  */
+public void useLongPackets(boolean flag) {
+   // Do nothing
 } // end-method
 
 // ==========================================================================

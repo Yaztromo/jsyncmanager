@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 3.10 2004/10/07 06:30:26 yaztromo Exp $
+// $Id: PADP.java,v 3.11 2004/10/12 20:37:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.*;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/07 06:30:26 $.
-  * @version $Revision: 3.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 20:37:30 $.
+  * @version $Revision: 3.11 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default queue length.                                           */
@@ -132,6 +132,9 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
    /** The interval at which to send tickle packets to the remote end.     */
    private static final long TICKLE_TIME = 3000L;
 
+   /** A flag to denote whether or not we're using long packet support.    */
+   private boolean useLongPackets = false;
+
 // ==========================================================================
 
    static {
@@ -216,7 +219,7 @@ public void enableDebugMode() {
       } // end-catch
    } // end-if
 
-   out.println("[PADP] - PADP Debugging Mode enabled.  Build $Date: 2004/10/07 06:30:26 $");
+   out.println("[PADP] - PADP Debugging Mode enabled.  Build $Date: 2004/10/12 20:37:30 $");
    debugMode = true;
 } // end-method
 
@@ -740,11 +743,11 @@ protected synchronized void transmitPacket(byte data[], byte hostSocket, byte se
       tickleTimer = null;
    }
 
-   byte byte2 = flag ? -1 : incTransID();
-   if(debugMode) out.println("[PADP] - transmitPacket called to transmit packet of length " + data.length + " with TID#" + (byte2 < 0 ? byte2 + 256 : byte2) + ".");
+   byte transID = flag ? -1 : incTransID();
+   if(debugMode) out.println("[PADP] - transmitPacket called to transmit packet of length " + data.length + " with TID#" + (transID < 0 ? transID + 256 : transID) + ".");
 
    try {
-      outputQueue = PADPFragmentSet.fragmentPacket(data, hostSocket, serverSocket, byte2);
+      outputQueue = PADPFragmentSet.fragmentPacket(data, hostSocket, serverSocket, transID, useLongPackets);
       if(debugMode) out.println("[PADP] - Fragmented packet into " + outputQueue.getSize() + " fragments.");
    } catch(Exception exception) {
       if(debugMode) out.println("[PADP] - Exception encountered while fragmenting packet: " + exception.toString());
@@ -772,7 +775,15 @@ protected synchronized void transmitPacket(byte data[], byte hostSocket, byte se
    else return;
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Sets the use of long packets.
+  * @param flag <B>true</B> if we should use long packet support, <B>false</B> otherwise.
+  */
+public void useLongPackets(boolean flag) {
+   useLongPackets = flag;
+} // end-method
+
 // ==========================================================================
 
 } // end-class
-

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMPDLPTransferInterface.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: CMPDLPTransferInterface.java,v 3.3 2004/08/16 03:10:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,7 +32,7 @@ package org.jSyncManager.API.Protocol;
  * This interface needs to be implemented by any protocol that sits underneath the CMP-DLP layer.
  * @author Brad BARCLAY &gt;bbarclay@jsyncmanager.org&lt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 3.2 $
+ * @version $Revision: 3.3 $
  */
 
 public interface CMPDLPTransferInterface {
@@ -77,6 +77,13 @@ public void suspendConnection();
   * @return <B>true</B> if this protocol layer is connected, <B>false</B> otherwise.
   */
 public boolean isConnected();
+
+// --------------------------------------------------------------------------
+
+/** Sets the use of long packets.
+  * @param flag <B>true</B> if we should use long packet support, <B>false</B> otherwise.
+  */
+void useLongPackets(boolean flag);
 
 // ==========================================================================
 

@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/10/29 16:08:25 $
+Date:  $Date: 2004/11/03 10:21:06 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -318,3 +318,5 @@ This release sees some major additions over alpha 02, including:
  - Added API.Protocol.Util.ParseException for the parseFields() methods in all of the *Block and *Record classes.
  
  - Added some preliminary support for handling Plucker records.
+ 
+ - Added support for long PAD Packets in the serial protocol stack for both send and receive.

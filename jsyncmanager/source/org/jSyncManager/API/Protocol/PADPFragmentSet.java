@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADPFragmentSet.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: PADPFragmentSet.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
   * This class provides the functionality to fragment and defragment
   * PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
+  * @version $Revision: 3.2 $
   */
 
 public class PADPFragmentSet implements Serializable {
@@ -97,10 +97,13 @@ int bytesReceived() {
   * @param src the source socket for the data to be transmitted.
   * @param dest the destination socket for the data to be transmitted.
   * @param transID the transaction ID for the data to be transmitted.
+  * @param enableLong <B>true</B> if long packet support is enabled, <B>false</B> otherwise.
   * @return a PADP Fragment Set containing the PADP Packets for the data to be transmitted.
   */
-static PADPFragmentSet fragmentPacket(byte data[], byte src, byte dest, byte transID) throws PADP_PacketTooBigException {
-	if(data.length > 65535) throw new PADP_PacketTooBigException("[PADP] > Packet for transmission over 64k in length.");
+static PADPFragmentSet fragmentPacket(byte data[], byte src, byte dest, byte transID, boolean enableLong) throws PADP_PacketTooBigException {
+	if(!enableLong && data.length > 65535) throw new PADP_PacketTooBigException("[PADP] > Packet for transmission over 64k in length.");
+	if(enableLong && data.length > Integer.MAX_VALUE) throw new PADP_PacketTooBigException("[PADP] > Packet for transmission over 4GB in length.");
+
 	PADPFragmentSet fragSet = new PADPFragmentSet();
 	int k = data.length;
 	int j;
@@ -115,6 +118,8 @@ static PADPFragmentSet fragmentPacket(byte data[], byte src, byte dest, byte tra
 		System.arraycopy(data, (data.length - k), pkt.data, 0, j);
 
 		k -= j;
+      
+      if (enableLong) pkt.flags |= PADP_Packet.LONG_PACKET;
 		pkt.packetType = 1;
 		pkt.packetSize = (char)l;
 		pkt.sourceSocket = src;
@@ -123,9 +128,9 @@ static PADPFragmentSet fragmentPacket(byte data[], byte src, byte dest, byte tra
 		fragSet.addFragment(pkt);
 	}
 
-	fragSet.getPacket(0).flags |= 0x80;
-	fragSet.getPacket(0).packetSize = (char)data.length;
-	fragSet.getPacket(fragSet.getSize() - 1).flags |= 0x40;
+	fragSet.getPacket(0).flags |= PADP_Packet.FIRST_FRAGMENT;
+	fragSet.getPacket(0).packetSize = data.length;
+	fragSet.getPacket(fragSet.getSize() - 1).flags |= PADP_Packet.LAST_FRAGMENT;
 	return fragSet;
 } // end-method
 

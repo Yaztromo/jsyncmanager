@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP_Packet.java,v 3.4 2004/09/28 23:04:46 yaztromo Exp $
+// $Id: PADP_Packet.java,v 3.5 2004/10/12 20:37:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** PADP_Packet class.
   * This class provides the class representation of a PADP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/09/28 23:04:46 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 20:37:30 $.
+  * @version $Revision: 3.5 $
   */
 
 public class PADP_Packet implements Serializable {
@@ -84,6 +84,12 @@ public class PADP_Packet implements Serializable {
      */
    public static final byte OUT_OF_MEMORY = (byte)0x20;
 
+   /** A flag to denote that this packet is in long packet format.
+     * If this flag is set, this packet is using a 4-byte packet size field instead of
+     * the default two byte size.
+     */
+   public static final byte LONG_PACKET = (byte)0x10;
+
    /** A field to hold the packet type for this packet.                    */
    public byte packetType;
 
@@ -91,7 +97,7 @@ public class PADP_Packet implements Serializable {
    public byte flags=0;
 
    /** A field to hold the size of this packet.                            */
-   public char packetSize;
+   public int packetSize;
 
    /** A field to hold the data encapsulated within this packet.           */
    public byte data[];
@@ -166,10 +172,18 @@ static PADP_Packet bytes2Packet(byte pkt[]) {
    int i = 0;
    padp_packet.packetType = pkt[i++];
    padp_packet.flags = pkt[i++];
-   padp_packet.packetSize = UnsignedByte.unsignedBytes2Char(pkt[i++], pkt[i++]);
-   if(pkt.length == 4) return padp_packet;
-   byte data[] = new byte[pkt.length - 4];
-   System.arraycopy(pkt, 4, data, 0, pkt.length-4);
+   
+   if (padp_packet.hasFlag(LONG_PACKET)) padp_packet.packetSize = UnsignedByte.unsignedBytes2Int(pkt[i++], pkt[i++], pkt[i++], pkt[i++]);
+   else padp_packet.packetSize = UnsignedByte.unsignedBytes2Char(pkt[i++], pkt[i++]);
+
+   int headerSize;
+   if (padp_packet.hasFlag(LONG_PACKET)) headerSize = 6;
+   else headerSize = 4;
+
+   if (pkt.length == headerSize) return padp_packet;
+   
+   byte data[] = new byte[pkt.length - headerSize];
+   System.arraycopy(pkt, headerSize, data, 0, pkt.length-headerSize);
 
    padp_packet.data = data;
    return padp_packet;
@@ -183,14 +197,20 @@ static PADP_Packet bytes2Packet(byte pkt[]) {
 byte[] packet2Bytes() {
    byte pktdata[];
 
-   if(data != null) pktdata = new byte[4 + data.length];
-   else pktdata = new byte[4];
+   int headerSize;
+   if (hasFlag(LONG_PACKET)) headerSize = 6;
+   else headerSize = 4;
+
+   if(data != null) pktdata = new byte[headerSize + data.length];
+   else pktdata = new byte[headerSize];
 
    pktdata[0] = packetType;
    pktdata[1] = flags;
-   UnsignedByte.copyCharToByteArray(packetSize, pktdata, 2);
+   
+   if (hasFlag(LONG_PACKET)) UnsignedByte.copyIntToByteArray(packetSize, pktdata, 2);
+   else UnsignedByte.copyCharToByteArray((char)packetSize, pktdata, 2);
 
-   if(data != null) System.arraycopy(data, 0, pktdata, 4, data.length);
+   if(data != null) System.arraycopy(data, 0, pktdata, headerSize, data.length);
    return pktdata;
 } // end-method
 
@@ -220,6 +240,7 @@ public String toString() {
    if (hasFlag(FIRST_FRAGMENT)) stringbuffer.append("FIRST_FRAGMENT ");
    if (hasFlag(LAST_FRAGMENT)) stringbuffer.append("LAST_FRAGMENT ");
    if (hasFlag(OUT_OF_MEMORY)) stringbuffer.append("OUT_OF_MEMORY ");   
+   if (hasFlag(LONG_PACKET)) stringbuffer.append("LONG_PACKET");
    
 	stringbuffer.append("\n  Packet Type:        ");
 	switch (packetType) {
@@ -237,7 +258,8 @@ public String toString() {
 	} // end-switch
 	stringbuffer.append("\n  Body Size:          "+(int)packetSize).append("\n\n");
 
-   stringbuffer.append(UnsignedByte.toString(data, data.length));
+   if (data==null || data.length == 0) stringbuffer.append("Data is NULL!");
+   else stringbuffer.append(UnsignedByte.toString(data, data.length));
 
 	stringbuffer.append("\n");
 	stringbuffer.append("PADP Packet - End:   ---------------------------\n\n");
