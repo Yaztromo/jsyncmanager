@@ -20,16 +20,20 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractCDKJBridge.java,v 1.3 2003/11/18 20:03:33 yaztromo Exp $
+// $Id: AbstractCDKJBridge.java,v 1.1 2003/11/19 17:20:36 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
 
 import palm.conduit.*;
-import org.jSyncManager.API.Conduit.*;
 import java.io.Serializable;
+import java.util.MissingResourceException;
+import java.util.ResourceBundle;
+
 import org.jSyncManager.API.Protocol.NotConnectedException;
 import org.jSyncManager.API.Protocol.Util.*;
+import org.jSyncManager.API.Threads.Synchronizer;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -42,19 +46,19 @@ import java.awt.event.*;
   * specification, and those conduits written to Palm's CDK-Java 
   * specification.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 20:03:33 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/19 17:20:36 $.
+  * @version $Revision: 1.1 $
   */
 
 public abstract class AbstractCDKJBridge extends AbstractConduit implements ActionListener {
-	private transient palm.conduit.Conduit cdkjConduit=null;
+   private transient palm.conduit.Conduit cdkjConduit=null;
 
 // ==========================================================================
 
 /** AbstractCDKJBridge constructor.
   */
 public AbstractCDKJBridge() {
-	super();
+   super();
 } // end-constructor
 
 // ==========================================================================
@@ -64,22 +68,21 @@ public AbstractCDKJBridge() {
 public void actionPerformed(ActionEvent ae) {
    if (!(ae.getSource() instanceof JButton)) return;
 
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
-	String s1 = System.getProperty("file.separator");
+   String s = Synchronizer.getHomeDirectory();
+   String s1 = System.getProperty("file.separator");
 
-	ConfigureConduitInfo cci=new ConfigureConduitInfo();
-	cci.version=getConduitVersion();
-	cci.size=0;
-	cci.creatorId=getCreatorID();
-	cci.pathName=s;
-	cci.user="jSyncManager";
-	cci.userId=0;
-	cci.syncPermanent=0;
-	cci.syncPref=0;
-	cci.syncTemporary=0;
+   ConfigureConduitInfo cci=new ConfigureConduitInfo();
+   cci.version=getConduitVersion();
+   cci.size=0;
+   cci.creatorId=getCreatorID();
+   cci.pathName=s;
+   cci.user="jSyncManager";
+   cci.userId=0;
+   cci.syncPermanent=0;
+   cci.syncPref=0;
+   cci.syncTemporary=0;
 
-	getConduit().configure(cci);
+   getConduit().configure(cci);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -103,15 +106,15 @@ protected abstract String getCDKJConduitClassName();
   * @return the CDK-J conduit to be bridged.
   */
 private palm.conduit.Conduit getConduit() {
-	if (cdkjConduit==null) {
-		try {
-			cdkjConduit=(palm.conduit.Conduit)(Class.forName(getCDKJConduitClassName()).newInstance());
-		} catch (Exception e) {
-			System.out.println("Caught exception in CDKJ Config: "+e.toString());
-			return null;
-		}
-	}
-	return cdkjConduit;
+   if (cdkjConduit==null) {
+      try {
+         cdkjConduit=(palm.conduit.Conduit)(Class.forName(getCDKJConduitClassName()).newInstance());
+      } catch (Exception e) {
+         System.out.println("Caught exception in CDKJ Config: "+e.toString());
+         return null;
+      }
+   }
+   return cdkjConduit;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -135,7 +138,7 @@ protected abstract int getCreatorID();
   * @return the name of the database at the specified index.
   */
 protected String getDBName(int num) {
-	return getDBNames()[num];
+   return getDBNames()[num];
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -152,7 +155,7 @@ protected abstract String[] getDBNames();
   * @return the filename at the specified index.
   */
 protected String getFileName(int num) {
-	return getFileNames()[num];
+   return getFileNames()[num];
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -170,67 +173,67 @@ protected abstract String[] getFileNames();
   * @exception NotConnectedException thrown if the connection to the Palm is lost.
   */
 public final void startSync(ConduitHandler conduitHandler, DLPUserInfo user) throws NotConnectedException {
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
-	String s1 = System.getProperty("file.separator");
-	DLPBlock tempBlock;
-	byte dbID;
+   String s = Synchronizer.getHomeDirectory();
+   String s1 = System.getProperty("file.separator");
+   DLPBlock tempBlock;
+   byte dbID;
 
-	conduitHandler.setStatus("Running CDK-J Conduit "+getConduitName());
-	
-	try {
-		SyncManager.setConduitHandler(conduitHandler);
-		for(int i=0;i<getDBNames().length;i++) {
-			SyncProperties sp=new SyncProperties();
-			sp.cardNo=0;
-			sp.connType=0;
-			sp.creator=getCreatorID();
-			sp.dbType=(conduitHandler.getDatabaseInfo(getDBName(i)).checkDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)?1:0);
-			sp.firstDevice=0;
-			sp.hKey=0;
-			try {
-				sp.localName=getFileName(i);
-			} catch (Throwable t) {
-				sp.localName=null;
-			}
-			sp.pathName=s+s1;
-			sp.registry="null";
-			sp.remoteNames=new String[1];
-			sp.remoteNames[i]=getDBName(i);
-			sp.syncType=(doFastSync()?0:1);
+   conduitHandler.setStatus(getConduitResourceBundle().getString("conduit.bridge.running")+" "+getConduitName());
+   
+   try {
+      SyncManager.setConduitHandler(conduitHandler);
+      SyncProperties sp=new SyncProperties();
+      sp.cardNo=0;
+      sp.connType=0;
+      sp.creator=getCreatorID();
+      sp.dbType=(conduitHandler.getDatabaseInfo(getDBName(0)).checkDatabaseFlag(DLPDatabase.RESOURCE_DATABASE)?1:0);
+      sp.firstDevice=0;
+      sp.hKey=0;
+      try {
+         sp.localName=getFileName(0);
+      } catch (Throwable t) {
+         sp.localName=null;
+      }
+      sp.pathName=s+s1;
+      sp.registry="null";
+      int len = getDBNames().length;
+      sp.remoteNames=new String[len];
+      for(int i=0;i<len;i++) {
+         sp.remoteNames[i]=getDBName(i);
+      }
+      sp.syncType=(doFastSync()?0:1);
 
-			sp.userName=user.getUserName();
+      sp.userName=user.getUserName();
 
-			dbID=conduitHandler.openDatabase(getDBName(i), DLPDatabase.READ_MODE);
+      dbID=conduitHandler.openDatabase(getDBName(0), DLPDatabase.READ_MODE);
 
-			try {
-				tempBlock=conduitHandler.getSortBlock(dbID);
-				sp.sortInfoSize=tempBlock.getData().length;
-			} catch (ConduitHandlerException e) {
-				sp.sortInfoSize=0;
-			}
+      try {
+         tempBlock=conduitHandler.getSortBlock(dbID);
+         sp.sortInfoSize=tempBlock.getData().length;
+      } catch (ConduitHandlerException e) {
+         sp.sortInfoSize=0;
+      }
 
-			try {
-				tempBlock=conduitHandler.getApplicationBlock(dbID);
-				sp.appInfoSize=tempBlock.getData().length;
-			} catch (ConduitHandlerException e) {
-				sp.appInfoSize=0;
-			}
+      try {
+         tempBlock=conduitHandler.getApplicationBlock(dbID);
+         sp.appInfoSize=tempBlock.getData().length;
+      } catch (ConduitHandlerException e) {
+         sp.appInfoSize=0;
+      }
 
-			conduitHandler.closeDatabase(dbID);
+      conduitHandler.closeDatabase(dbID);
 
-			// We now have a fully generated SyncProperties file.
-			// Fire it off to the Conduit.
-			getConduit().open(sp);
-		}
-	} catch (ConduitHandlerException e) {
-		conduitHandler.setStatus("CDK-J Conduit "+getConduitName()+" ran into an exception:\n"+e.toString()+"\nAborting...");
-		try {
-			conduitHandler.closeAllDatabases();
-		} catch (ConduitHandlerException e1) {
-			// Do nothing
-		}
-	}
+      // We now have a fully generated SyncProperties file.
+      // Fire it off to the Conduit.
+      getConduit().open(sp);
+   } catch (ConduitHandlerException e) {
+      conduitHandler.setStatus("CDK-J Conduit "+getConduitName()+" ran into an exception:\n"+e.toString()+"\nAborting...");
+      try {
+         conduitHandler.closeAllDatabases();
+      } catch (ConduitHandlerException e1) {
+         // Do nothing
+      }
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -252,10 +255,9 @@ protected JPanel constructConfigPanel() {
   * @return the name of this jConduits resource bundle.
   */
 protected String getResourceBundleName() {
-   return "org.jSyncManager.Conduit.Resources.Text.AbstractCDKJBridgeResources";
+   return "org.jSyncManager.API.Conduit.Resources.Text.AbstractCDKJBridgeResources";
 } // end-method
 
 // ==========================================================================
 
 } // end-class
-
