@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AboutDialog.java,v 1.7 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: AboutDialog.java,v 1.8 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The About Dialog.
   * This class contains the data from the jSyncManager About Dialog.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
+  * @version $Revision: 1.8 $
   */
 
 public final class AboutDialog extends JDialog {
@@ -46,6 +46,9 @@ public final class AboutDialog extends JDialog {
 
 // ==========================================================================
 
+   /** Constructs a new About Dialog with the specified parent frame.
+     * @param frame the parent frame for this dialog.
+     */
    public AboutDialog(Frame frame) {
       super(frame);
 
@@ -72,3 +75,4 @@ public final class AboutDialog extends JDialog {
 // ==========================================================================
 
 } // end-class
+

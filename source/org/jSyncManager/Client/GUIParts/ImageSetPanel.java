@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ImageSetPanel.java,v 1.6 2003/06/18 05:32:16 dingodave Exp $
+// $Id: ImageSetPanel.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 
@@ -31,12 +31,12 @@ import javax.swing.*;
 
 // ==========================================================================
 
-/*
- * ImagePanel.java
- *
- * Created on April 22, 2003, 7:28 AM
- * @author  dingodave
- */
+/** The ImageSet Panel class.
+  * This class is used to hold a set of images for display.
+  * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 public class ImageSetPanel extends javax.swing.JPanel {
    private static final int START_NORM = 0;
    private static final int START_DIM = 1;
@@ -54,7 +54,8 @@ public class ImageSetPanel extends javax.swing.JPanel {
     
 // ==========================================================================
 
-   /** Creates new form ImagePanel */
+   /** Creates a new ImagePanel object.
+     */
    public ImageSetPanel() {
       super();
       initComponents();
@@ -62,8 +63,7 @@ public class ImageSetPanel extends javax.swing.JPanel {
     
 // ==========================================================================
 
-   /** This method is called from within the constructor to
-     * initialize the form.
+   /** This method is called from within the constructor to initialize this panel.
      */
    private void initComponents() {
       loadImages();
@@ -109,6 +109,8 @@ public class ImageSetPanel extends javax.swing.JPanel {
 
 // --------------------------------------------------------------------------
 
+   /** Sets the start-of-sync images.
+     */
    public synchronized void setStartImages() {
       startSyncButton.setEnabled(true);
       midSyncButton.setEnabled(false);
@@ -118,6 +120,8 @@ public class ImageSetPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
+   /** Sets the synchronization images.
+     */
    public synchronized void setSyncImages() {
       startSyncButton.setEnabled(false);
       midSyncButton.setEnabled(true);
@@ -126,6 +130,8 @@ public class ImageSetPanel extends javax.swing.JPanel {
     
 // --------------------------------------------------------------------------
 
+   /** Sets the end-of-sync images.
+     */
    public synchronized void setEndImages() {
       midSyncButton.setEnabled(false);
       endSyncButton.setEnabled(true);

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NotepadViewerJPanel.java,v 1.4 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: NotepadViewerJPanel.java,v 1.5 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -37,9 +37,8 @@ import org.jSyncManager.API.Protocol.Util.StdApps.NotepadRecord;
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * @version $Revision: 1.5 $
   */
-
 final class NotepadViewerJPanel extends JPanel implements ActionListener {
    private ResourceBundle rb = ResourceBundle.getBundle("org.jSyncManager.Conduit.Resources.Text.NotepadViewerConduitResources");
    private JButton nextButton = null;
@@ -62,7 +61,9 @@ final class NotepadViewerJPanel extends JPanel implements ActionListener {
 
 // ==========================================================================
 
-   public NotepadViewerJPanel() {
+   /** Constructs a new NotepadViewer JPanel object.
+     */
+   NotepadViewerJPanel() {
       super();
 
       // Put together the panel here.
@@ -116,6 +117,9 @@ final class NotepadViewerJPanel extends JPanel implements ActionListener {
 
 // ==========================================================================
 
+   /** Adds the specified Notepad Record to this panel.
+     * @param img the Notepad Record containing the image data to be painted.
+     */
    void addImage(NotepadRecord img) {
       images.addElement(img);
 
@@ -132,6 +136,8 @@ final class NotepadViewerJPanel extends JPanel implements ActionListener {
 
 // --------------------------------------------------------------------------
 
+   /** Clears out all of the images in this panel.
+     */
    void clearImages() {
       nextButton.setEnabled(false);
       prevButton.setEnabled(false);
@@ -141,13 +147,19 @@ final class NotepadViewerJPanel extends JPanel implements ActionListener {
 
 // --------------------------------------------------------------------------
 
-   protected int getImageCount() {
+   /** Gets the count of the number of images in this panel.
+     * @return the number of images currently in this panel.
+     */
+   private int getImageCount() {
       return images.size();
    } // end-method
 
 // --------------------------------------------------------------------------
 
-   protected void showImage(int i) {
+   /** Dislays the specified image.
+     * @param i the image number to display.
+     */
+   private void showImage(int i) {
       NotepadRecord data= (NotepadRecord)images.elementAt(i);
 
       imgPanel.setImage(imgPanel.createImage(data.getImage()));
@@ -168,14 +180,18 @@ final class NotepadViewerJPanel extends JPanel implements ActionListener {
 
 // --------------------------------------------------------------------------
 
-   protected void showNextImage() {
+   /** Displays the next image in this panel.
+     */
+   private void showNextImage() {
       if (++currentImage>=getImageCount()) currentImage=0;
       showImage(currentImage);
    } // end-method
 
 // --------------------------------------------------------------------------
 
-   protected void showPreviousImage() {
+   /** Displays the previous image in this panel.
+     */
+   private void showPreviousImage() {
       --currentImage;
       if (currentImage<0) currentImage=0;
       showImage(currentImage);
@@ -183,6 +199,9 @@ final class NotepadViewerJPanel extends JPanel implements ActionListener {
 
 // --------------------------------------------------------------------------
 
+   /** This method is called when an action event is generated against it.
+     * @param ae the ActionEvent that precipitated the call to this method.
+     */
    public void actionPerformed(ActionEvent ae) {
       if (!(ae.getSource() instanceof JButton)) return;
       JButton source=(JButton)ae.getSource();

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JsmHelpSingleton.java,v 1.1 2003/08/12 22:28:27 yaztromo Exp $
+// $Id: JsmHelpSingleton.java,v 1.2 2003/09/09 22:42:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,8 +32,8 @@ import javax.help.*;
 
 /** A class for a singleton instance of the JavaHelp subsystem for use by the jSyncManager GUI classes.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/12 22:28:27 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/09 22:42:42 $.
+  * @version $Revision: 1.2 $
   */
 
 final class JsmHelpSingleton {
@@ -43,6 +43,8 @@ final class JsmHelpSingleton {
 
 // ==========================================================================
 
+   /** Constructs a new jSyncManager Help Singleton.
+     */
    private JsmHelpSingleton() {
       super();
       // Create new helpset stuff
@@ -59,6 +61,9 @@ final class JsmHelpSingleton {
 
 // ==========================================================================
 
+   /** Gets the singleton instance to the jSyncManager Help system.
+     * @return the jSyncManager Help Singleton for use in this instance of the jSyncManager.
+     */
    static JsmHelpSingleton getHelpSingleton() {
       if (helpSingleton==null) helpSingleton = new JsmHelpSingleton();
       return helpSingleton;
@@ -66,12 +71,18 @@ final class JsmHelpSingleton {
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the Help Set for this singleton.
+     * @return the Help Set for this singleton.
+     */
    HelpSet getHelpSet() {
       return jsmHelpSet;
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Retreives the Help Broker for this singleton.
+     * @return the Help Broker for this singleton.
+     */
    HelpBroker getHelpBroker() {
       return jsmHelpBroker;
    } // end-method

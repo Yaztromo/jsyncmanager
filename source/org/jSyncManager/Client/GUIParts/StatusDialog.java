@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StatusDialog.java,v 1.7 2003/06/17 20:00:21 yaztromo Exp $
+// $Id: StatusDialog.java,v 1.8 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -36,12 +36,12 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
 
 // ==========================================================================
 
-/*
- * StatusDialog.java
- * Created on April 3, 2003, 1:19 PM
- * @author  dingodave
- */
-
+/** The synchronization status pop-up dialog class.
+  * This class displays the synchronization status dialog during synchronization.
+  * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
    private ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
    private JPanel MainPanel;
@@ -60,9 +60,9 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
     
 // ==========================================================================
 
-   /** Creates new form StatusDialog 
-     *  @param parent JFrame parent of dialog
-     *  @param modal Boolean denoting whether dialog should be modal or not
+   /** Creates new StatusDialog object.
+     * @param parent JFrame parent of dialog.
+     * @param modal <b>true</b> if this dialog should be modal, <b>false</b> otherwise.
      */
    public StatusDialog(javax.swing.JFrame parent, boolean modal) {
       super(parent, modal);
@@ -299,6 +299,9 @@ public class StatusDialog extends javax.swing.JDialog implements LogStreamInterf
 
 // --------------------------------------------------------------------------
 
+   /** Sets the visibility of this dialog.
+     * @param b <b>true</b> if this dialog should be visible, <b>false</b> otherwise.
+     */
    public void setVisible(boolean b) {
       if (b) {
          java.awt.Rectangle rect=getBounds();

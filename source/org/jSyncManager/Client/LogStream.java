@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogStream.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
+// $Id: LogStream.java,v 1.4 2003/06/26 02:25:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,18 +32,21 @@ import java.io.*;
   * complete lines to a method provided by a LogStreamInterface implementor.
   * @see LogStreamInterface
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
+  * @version $Revision: 1.4 $
   */
 
 // ==========================================================================
 
 class LogStream extends OutputStream {
-   StringBuffer in;	// Input buffer
-   LogStreamInterface log=null;
+   private StringBuffer in;	// Input buffer
+   private LogStreamInterface log=null;
 
 // ==========================================================================
 
+   /** Constructs a new instance of the Log Stream.
+     * @param l the instance of the LogStreamInterface to send logging lines of data to.
+     */
    public LogStream(LogStreamInterface l) {
       in=new StringBuffer();
       log=l;
@@ -51,6 +54,10 @@ class LogStream extends OutputStream {
 		
 // ==========================================================================
 
+   /** Writes a byte to the stream.
+     * @param b the byte to write to the stream.
+     * @exception IOException thrown if an I/O exception is encountered.
+     */
    public void write(int b) throws IOException {
       if(b!=(int)'\n' && b!=(int)'\r') in.append((char)b);
          else {

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ImagePanel.java,v 1.2 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: ImagePanel.java,v 1.3 2003/07/03 03:22:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NotepadViewer;
@@ -34,14 +34,18 @@ import javax.swing.*;
 /** This class provides a Panel which can paint an Image object inside itself.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 class ImagePanel extends JPanel {
-   Image image=null;
+   /** Stores a handle to the image to be pointed.       */
+   private Image image=null;
 
 // ==========================================================================
 
+   /** Constructs a new ImagePanel with the specified image.
+     * @param img the image to be painted into the panel.
+     */
    public ImagePanel(Image img) {
       super();
       image=img;
@@ -49,18 +53,26 @@ class ImagePanel extends JPanel {
 
 // --------------------------------------------------------------------
 
+   /** Constructs a new ImagePanel with a null image.
+     */
    public ImagePanel() {
       super();
    } // end-constructor
 
 // ==========================================================================
 
+   /** Sets the image to be painted onto this panel.
+     * @param img the image to be painted into the panel.
+     */
    public void setImage(Image i) {
       image=i;
    } // end-method
 
 // --------------------------------------------------------------------
 
+   /** Causes the panel to be painted.
+     * @param g the Graphics object to use for the image painting.
+     */
    public void paintComponent(Graphics g) {
       super.paintComponent(g); //paint background
       if (image!=null) g.drawImage(image, 0, 0, this);

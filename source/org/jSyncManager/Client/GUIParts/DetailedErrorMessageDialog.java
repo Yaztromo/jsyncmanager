@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DetailedErrorMessageDialog.java,v 1.7 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: DetailedErrorMessageDialog.java,v 1.8 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -33,8 +33,8 @@ import java.util.*;
 
 /** A class to provide an error dialog that can contain a detailed error message.
   * @author Ian Dallas 
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
-  * @version $Revision: 1.7 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DetailedErrorMessageDialog extends JDialog {
@@ -66,6 +66,10 @@ public class DetailedErrorMessageDialog extends JDialog {
 
 // --------------------------------------------------------------------------
 
+   /** Constructs a new instance of the DetailedErrorMessageDialog with the specified owner and title.
+     * @param owner the JDialog that owns this dialog.
+     * @param title the title to use on this dialog.
+     */
    public DetailedErrorMessageDialog(JDialog owner, String title) {
       super(owner, title);
       createFields();
@@ -141,30 +145,45 @@ public class DetailedErrorMessageDialog extends JDialog {
 
 // --------------------------------------------------------------------------
 
+   /** Sets the text describing the details of the error.
+     * @param message text describing the details of the error.
+     */
    public void setDetailsText(String message) {
       detailedMessageTextArea.setText(message);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the text describing the details of the error.
+     * @param t a Throwable object containing the details of the error.
+     */
    public void setDetailsText(Throwable t) {
        setDetailsText(t.toString());
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the text describing the description of the error.
+     * @param message text describing the description of the error.
+     */
    public void setDescriptionText(String description) {
       setLabelText(descriptionLabel, descriptionName, description);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the text describing the error message.
+     * @param message text describing the error message.
+     */
    public void setErrorText(String error) {
       setLabelText(errorLabel, errorName, error);
    } // end-method
 
 // --------------------------------------------------------------------------
 
+   /** Sets the text describing the error message.
+     * @param t a Throwable object containing the error message.
+     */
    public void setErrorText(Throwable error) {
       setLabelText(errorLabel, errorName, error.toString());
    } // end-method
@@ -222,6 +241,8 @@ public class DetailedErrorMessageDialog extends JDialog {
 
 // --------------------------------------------------------------------------
 
+   /** Sets the visibility of this dialog.
+     * @param b <b>true</b> if this dialog should be visible, <b>false</b> otherwise.
    public void setVisible(boolean b) {
       super.setVisible(b);
       pack();
@@ -229,6 +250,10 @@ public class DetailedErrorMessageDialog extends JDialog {
 
 // --------------------------------------------------------------------------
 
+   /** A main entry point for testing this dialog class.
+     * If you're not sure what will go where when you create this dialog class, run this method for a demo.
+     * @param args this method ignores all arguments.
+     */
    public static final void main(String args[]) {
       DetailedErrorMessageDialog demd=new DetailedErrorMessageDialog(new javax.swing.JDialog(), "Title");
       demd.setDetailsText("Details text.");
