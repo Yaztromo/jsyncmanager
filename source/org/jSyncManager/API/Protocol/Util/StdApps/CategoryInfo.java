@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 1.1.1.1 2002/11/27 17:28:14 yaztromo Exp $
+// $Id: CategoryInfo.java,v 1.2 2002/12/12 12:54:09 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -29,8 +29,8 @@ import org.jSyncManager.API.Protocol.Util.DLP_XMLDTD_Interface;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:14 $.
-  * @version $Revision: 1.1.1.1 $
+  * @author Lost modified by: $Author: dingodave $ on $Date: 2002/12/12 12:54:09 $.
+  * @version $Revision: 1.2 $
   */
 
 public class CategoryInfo implements DLP_XMLDTD_Interface {
@@ -73,8 +73,8 @@ public String getDTD(int indent, boolean needHeader) {
 	
 	//Set up the DTD code embedded in the XML output
 	if (needHeader) {
-		xmlstr = getIndent(indent) + "<!DOCTYPE jSyncManager" + this.getClass().getName() + "[\n" + 
-				getIndent(indent + 1) + "<!ELEMENT jSyncManager" + this.getClass().getName();
+		xmlstr = getIndent(indent) + "<!DOCTYPE jSyncManagerCategoryInfo [\n" + 
+				getIndent(indent + 1) + "<!ELEMENT jSyncManagerCategoryInfo";
 	}
 	xmlstr += " (categoryname, categoryid, modifiedflag)>\n";
 	
@@ -99,13 +99,13 @@ public String getDTD(int indent, boolean needHeader) {
 public String getXML(int indent) {
 	String xmlstr = new String();
 
-	xmlstr += getIndent(indent) + "<jSyncManager"+this.getClass().getName();
+	xmlstr += getIndent(indent) + "<jSyncManagerCategoryInfo";
 	xmlstr += " MAX_CATEGORIES=" + MAX_CATEGORIES;
 	xmlstr += " MAX_NAME_LENGTH=" + MAX_NAME_LENGTH + ">\n";
 	xmlstr += getIndent(indent + 1) + "<categoryname>" + getCategoryName() + "</categoryname>\n";
 	xmlstr += getIndent(indent + 1) + "<categoryID>" + getCategoryID() + "</categoryID>\n";
 	xmlstr += getIndent(indent + 1) + "<modifiedflag>" + getModifiedFlag() + "</modifiedflag>\n";
-	xmlstr += getIndent(indent) + "</jSyncManager"+this.getClass().getName() + ">\n";
+	xmlstr += getIndent(indent) + "</jSyncManagerCategoryInfo>\n";
 	
 	return xmlstr;
 }
