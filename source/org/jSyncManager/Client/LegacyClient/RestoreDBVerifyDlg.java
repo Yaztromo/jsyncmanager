@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RestoreDBVerifyDlg.java,v 1.2 2003/01/04 16:16:48 dingodave Exp $
+// $Id: RestoreDBVerifyDlg.java,v 1.3 2003/01/06 07:48:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.LegacyClient;
@@ -32,9 +32,9 @@ import java.util.*;
 import javax.swing.*;
 
 /** A simple dialog to verify a restore procedure from the Default Conduit.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:48 $.
-  * @version $Revision: 1.2 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/06 07:48:24 $.
+  * @version $Revision: 1.3 $
   */
 
 public class RestoreDBVerifyDlg extends JFrame implements ActionListener {
