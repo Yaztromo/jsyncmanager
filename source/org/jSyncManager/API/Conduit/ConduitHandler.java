@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.11 2003/05/01 05:48:04 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.12 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
- * @version $Revision: 1.11 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+ * @version $Revision: 1.12 $
  */
 
 public final class ConduitHandler {
@@ -138,11 +138,15 @@ public void closeDatabase(byte dbID) throws ConduitHandlerException, NotConnecte
 // --------------------------------------------------------------------------
 
 /** Creates a new database with the specified parameters.
+  * The newly created database will automatically be open.  The returned byte will contain the database handle
+  * for use with subsequent read and write requests (don't forget to close the database when you're finished with it,
+  * otherwise you risk causing a "too many databases open" error during subsequent attempts to open databases).
   * @param creator the 4 character creator ID for the database being created (if more than 4 characters are present, only the first four will be used).
   * @param type the 4 character database type identifier for the database being created (if more than 4 characters are present, only the first four will be used).
   * @param dbName the name of the database to create.
   * @param flags the database creation flags.
   * @param version the version number for the database being created.
+  * @return the database handle for the newly created database.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   */

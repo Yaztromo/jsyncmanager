@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.7 2003/04/24 05:12:23 yaztromo Exp $
+// $Id: DLP_Packet.java,v 1.8 2003/05/01 05:48:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/24 05:12:23 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
+  * @version $Revision: 1.8 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -667,78 +667,78 @@ public class DLP_Packet implements Serializable {
 
 	// Error codes
 
-   /** An error code signifying that no error has occured.                    */
+   /** An error code signifying that no error has occured (0).                      */
 	public static final char ERR_NONE = 0;
 
-   /** An error code signifying that the handheld encountered a system error. */
+   /** An error code signifying that the handheld encountered a system error (1).   */
 	public static final char ERR_SYSTEM_ERROR = 1;
 
-   /** An error code signifying that an illegal request was made.             */
+   /** An error code signifying that an illegal request was made (2).               */
 	public static final char ERR_ILLEGAL_REQUEST = 2;
 
-   /** An error code signifying that a memory error has occurred on the handheld.
+   /** An error code signifying that a memory error has occurred on the handheld (3).
      */
 	public static final char ERR_MEMORY_ERROR = 3;
 
-   /** An error code signifying that an invalid parameter was passed.         */
+   /** An error code signifying that an invalid parameter was passed (4).           */
 	public static final char ERR_INVALID_PARAMETER = 4;
 
-   /** An error code signifying that the requested item could not be found.   */
+   /** An error code signifying that the requested item could not be found (5).     */
 	public static final char ERR_NOT_FOUND = 5;
 
-   /** An error code signifying that no databases are open.                   */
+   /** An error code signifying that no databases are open (6).                     */
 	public static final char ERR_NONE_OPEN = 6;
 
-   /** An error code signifying that a database is already open.              */
+   /** An error code signifying that a database is already open (7).                */
 	public static final char ERR_DATABASE_OPEN = 7;
 
-   /** An error code signifying that too many databases are already open.     */
+   /** An error code signifying that too many databases are already open (8).       */
 	public static final char ERR_TOO_MANY_OPEN_DBS = 8;
 
-   /** An error code signifying that an element being created already exists. */
+   /** An error code signifying that an element being created already exists (9).   */
 	public static final char ERR_ALREADY_EXISTS = 9;
 
-   /** An error code signifying that the handheld was unable to open a database. 
+   /** An error code signifying that the handheld was unable to open a database (10). 
      */
 	public static final char ERR_UNABLE_TO_OPEN = 10;
 
-   /** An error code signifying that a requested record has been deleted.     */
+   /** An error code signifying that a requested record has been deleted (11).      */
 	public static final char ERR_RECORD_DELETED = 11;
 
-   /** An error code signifying that the requested record is busy.            */
+   /** An error code signifying that the requested record is busy (12).             */
 	public static final char ERR_RECORD_BUSY = 12;
 
-   /** An error code signifying that a request is not supported.              */
+   /** An error code signifying that a request is not supported (13).               */
 	public static final char ERR_NOT_SUPPORTED = 13;
 
    /** An error code signifying that the database to be written to is ROM based,
-     * and thus isn't writable.
+     * and thus isn't writable (14).
      */
 	public static final char ERR_ROM_BASED = 14;
 
-   /** An error code signifying that a write attempt was made to a read-only piece of data.
+   /** An error code signifying that a write attempt was made to a read-only piece of data (15).
      */
 	public static final char ERR_READ_ONLY = 15;
 
-   /** An error code signifying that there is insufficient space to process the request.
+   /** An error code signifying that there is insufficient space to process the request (16).
      */
 	public static final char ERR_INSUFFICIENT_SPACE = 16;
 
-   /** An error code signifying that a limit has been exceeded.               */
+   /** An error code signifying that a limit has been exceeded (17).                */
 	public static final char ERR_LIMIT_EXCEEDED = 17;
 
    /** An error code signifying that the synchronization has been cancelled 
-     * by the user on the handheld end of the sync.
+     * by the user on the handheld end of the sync (18).
      */
 	public static final char ERR_CANCEL_SYNC = 18;
 
-   /** An error code signifying that a bad wrapper was detected.              */
+   /** An error code signifying that a bad wrapper was detected (19).               */
 	public static final char ERR_BAD_WRAPPER = 19;
 
-   /** An error code signifying that an argument was missing from a request.  */
+   /** An error code signifying that an argument was missing from a request (20).   */
 	public static final char ERR_ARG_MISSING = 20;
 
-   /** An error code signifying that an invalid argument size was detected.   */
+   /** An error code signifying that an invalid argument size was detected (21).    */
 	public static final char ERR_INVALID_ARG_SIZE = 21;
 
 // --------------------------------------------------------------------------
