@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DateBookDBXML.java,v 3.2 2003/12/21 16:46:51 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -43,8 +43,8 @@ import org.jSyncManager.API.Protocol.Util.JSXMLDate;
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
- * @version $Revision: 3.0001 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/21 16:46:51 $.
+ * @version $Revision: 3.2 $
  */
 public class DateBookDBXML extends DLPRecordXML {
    public static String XMLNAME = "jSyncManagerDateBookDB";
@@ -199,7 +199,7 @@ public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMExcept
    super.readDocument(inputfile);
    JSXMLElement element = (JSXMLElement)this.getRootElement();
    if ((element != null) && element.getName().equals(XMLNAME)) {
-      List nodes = element.getChildElements();
+      List nodes = element.getChildren();
       for (int i = 0; i < nodes.size(); i++) {
          JSXMLElement node = (JSXMLElement)nodes.get(i);
          if (node != null) {
@@ -222,7 +222,7 @@ public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMExcept
  */
 void readElement_jSyncManagerDatebookRecord(JSXMLElement element) {
    // element.getValue();
-   List nodes = element.getChildElements();
+   List nodes = element.getChildren();
    for (int i = 0; i < nodes.size(); i++) {
       JSXMLElement node = (JSXMLElement)nodes.get(i);
       if (node != null) {
@@ -249,16 +249,16 @@ void readElement_jSyncManagerDateBookRecordEntry(JSXMLElement element) {
    // element.getValue();
    dbentry = new DateBookRecordEntry();
         
-   List nodes = element.getChildElements();
+   List nodes = element.getChildren();
    for (int i = 0; i < nodes.size(); i++) {
       JSXMLElement node = (JSXMLElement)nodes.get(i);
       if (node != null) {
          JSXMLElement nodeElement = (JSXMLElement)node;
          if (nodeElement.getName().equals("startTime")) {
-            dbentry.setStartTime(new JSXMLDate().readElement(nodeElement.getChildElement("JSXMLDate")));
+            dbentry.setStartTime(new JSXMLDate().readElement(nodeElement.getChild("JSXMLDate")));
          }
          if (nodeElement.getName().equals("endTime")) {
-            dbentry.setEndTime(new JSXMLDate().readElement(nodeElement.getChildElement("JSXMLDate")));
+            dbentry.setEndTime(new JSXMLDate().readElement(nodeElement.getChild("JSXMLDate")));
          }
          if (nodeElement.getName().equals("apptflags")) {
             dbentry.setApptFlags(nodeElement.readByteElement());
@@ -276,7 +276,7 @@ void readElement_jSyncManagerDateBookRecordEntry(JSXMLElement element) {
                dbentry.setRepeatType(nodeElement.readByteElement());
             }
             if (nodeElement.getName().equals("repeatEndDate")) {
-               dbentry.setRepeatEndDate(new JSXMLDate().readElement(nodeElement.getChildElement("JSXMLDate")));
+               dbentry.setRepeatEndDate(new JSXMLDate().readElement(nodeElement.getChild("JSXMLDate")));
             }
             if (nodeElement.getName().equals("repeatFrequency")) {
                dbentry.setRepeatFrequency(nodeElement.readByteElement());
@@ -292,8 +292,8 @@ void readElement_jSyncManagerDateBookRecordEntry(JSXMLElement element) {
             if (nodeElement.getName().equals("exceptionEntryList")) {
                dbentry.setExceptionList(nodeElement.readBooleanElement());
             }
-            if (nodeElement.getChildElements().size() > 0) {
-               List exclist = nodeElement.getChildElements();
+            if (nodeElement.getChildren().size() > 0) {
+               List exclist = nodeElement.getChildren();
                for (int x = 0; x < exclist.size(); x++) {
                   JSXMLDate tmpdate = (JSXMLDate)exclist.get(x);
                   dbentry.addExceptionEntry(tmpdate.getDate());

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDate.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: JSXMLDate.java,v 3.2 2003/12/21 16:46:51 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import org.jdom.*;
 
 /** A convenience class for storing and retrieving a Calendar date element.
   * @author David BARTMESS &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/21 16:46:51 $.
+  * @version $Revision: 3.2 $
   */
 
 public class JSXMLDate extends org.jSyncManager.API.Protocol.Util.JSXMLElement {
@@ -123,7 +123,7 @@ public void insertRecord(Calendar rec, Element elem) {
  */
 public Calendar readElement(org.jdom.Element elem) {
    if ((elem != null) && elem.getName().equals("JSXMLDate")) {
-      List nodes = elem.getChildElements();
+      List nodes = elem.getChildren();
       for (int i = 0; i < nodes.size(); i++) {
          JSXMLElement node = (JSXMLElement)nodes.get(i);
          if (node != null && node.getName().equals("month")) {
