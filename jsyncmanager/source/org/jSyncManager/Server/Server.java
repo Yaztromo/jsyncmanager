@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.7 2004/08/12 21:44:02 yaztromo Exp $
+// $Id: Server.java,v 3.8 2004/08/16 03:10:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -30,6 +30,7 @@ import org.jSyncManager.API.Threads.*;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.Transport.*;
+import org.jSyncManager.API.Security.*;
 import java.net.*;
 import java.util.*;
 import java.io.*;
@@ -44,8 +45,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 21:44:02 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:40 $.
+  * @version $Revision: 3.8 $
   */
 
 public class Server implements SynchronizerListener {
@@ -59,6 +60,7 @@ public class Server implements SynchronizerListener {
    private Properties props=new Properties();
    private ServerSocket tcpConnListener;
    private int tcpMaxConnections = -1;    // -1 == unlimited connections
+   private UserValidationInterface userValidator = null;
    
    /** The default filename for the jConduit serialization file.  */
    public static final String JCONDUIT_FILE = "jsyncmanserver.jconduits";
@@ -199,6 +201,21 @@ public class Server implements SynchronizerListener {
             }
          }
       }
+   
+      // ..........................................................................
+
+      String userValidatorClassName=props.getProperty("jsyncman.server.user_validator").trim();
+      if(userValidatorClassName!=null) {
+         try {
+            Class validatorClass = Class.forName(userValidatorClassName);
+            userValidator = (UserValidationInterface)validatorClass.newInstance();
+         } catch (Throwable t) {
+            System.err.println("*** User validation class \""+userValidatorClassName+"\" cound not be initialized.  Continuing without user validation.");
+            System.err.println("*** Exception which caused the above message is:\n"+t.toString());
+            t.printStackTrace(System.err);
+            userValidator = null;
+         } // end-class
+      } // end-if
    
       // ..........................................................................
 
@@ -516,9 +533,10 @@ public class Server implements SynchronizerListener {
      * @param s the synchronization engine making the request.
      * @return <b>true</b> if this user is allowed to synchronize, <b>false</b> otherwise.
      */
-   public synchronized boolean validateUser(int userID, Synchronizer s) {
+   public synchronized boolean validateUser(DLPUserInfo user, Synchronizer s) {
       // Security validate the user ID here.
-      return true;
+      if (userValidator == null) return true;
+      else return userValidator.isSyncUserPermitted(user);
    } // end-method
 
 // --------------------------------------------------------------------------

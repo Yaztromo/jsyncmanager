@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 3.8 2004/08/10 23:27:21 yaztromo Exp $
+// $Id: Synchronizer.java,v 3.9 2004/08/16 03:10:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -40,8 +40,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/10 23:27:21 $.
-  * @version $Revision: 3.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:51 $.
+  * @version $Revision: 3.9 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -53,7 +53,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
    public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 3.8 $";
+   protected static final String version = "$Revision: 3.9 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
    public static final String author = new String("The jSyncManager Team <http://www.jsyncmanager.org>");
 
@@ -764,7 +764,7 @@ private void startHotSync() {
 
    // .......................................................................
 
-         if((userInfo==null && parent.getSyncType(this)!=RESTORE_SYNC) || !parent.validateUser(userInfo.getUserID(), this)) {
+         if((userInfo==null && parent.getSyncType(this)!=RESTORE_SYNC) || !parent.validateUser(userInfo, this)) {
             // jSyncManager Security Check
             setStatus(rb.getString("engine.sync.userinfo.notallowed"));
             try {

@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 02 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/08/16 19:50:45 $
+Date:  $Date: 2004/09/03 02:09:41 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -248,3 +248,11 @@ A.3 -- Appendix 3 -- What's New since alpha 02
 This release sees some major additions over alpha 02, including:
 
  - Added support for the javax.usb API for USB device access.
+
+ - Added a new package org.jSyncManager.API.Security
+
+ - Changed the SynchronizerListener interfaces validateUser method to accept a DLPUserInfo object,
+   instead of just a user ID integer.
+   
+ - Added a new interface to permit second- and third-party classes to handle user validation in 
+   the MultiPort Server.

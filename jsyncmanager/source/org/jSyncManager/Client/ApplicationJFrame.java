@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -43,8 +43,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public final class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
@@ -300,15 +300,11 @@ public boolean useTimeSync(Synchronizer s) {
 // --------------------------------------------------------------------------
 
 /** Requests user validation from the implementing application.
-  * An application implementing synchronization functionality through the Synchronizer class
-  * has the option of accepting or rejecting users based on their user ID.
-  * Note that it is perfectly acceptable to hard-code this call to return <b>true</b> to allow anyone to sync.
-  * However, hard-coding to always return <b>false</b> will prevent anyone from ever synchronizing.
-  * @param userID int
-  * @param s a reference to the Synchronizer that has completed a sync job.
-  * @return <b>true</b> if the application is willing to allow this user to sync, <b>false</b> otherwise.
+  * @param user the DLPUserInfo object to validate.
+  * @param s a reference to the active Synchronizer.
+  * @return <b>true</b>, as this implementation always permits synchronization.
   */
-public boolean validateUser(int userID, Synchronizer s) {
+public boolean validateUser(DLPUserInfo user, Synchronizer s) {
    return true;
 } // end-method
 

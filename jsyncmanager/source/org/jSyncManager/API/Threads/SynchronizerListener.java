@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SynchronizerListener.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
+// $Id: SynchronizerListener.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -41,8 +41,8 @@ import org.jSyncManager.API.Protocol.Util.*;
   * Note that every call provides as a parameter the Synchronizer that generated the call.
   * Applications that implement multiple Synchronizers should use this to differentiate between them.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.2 $
   */
 
 public interface SynchronizerListener {
@@ -153,10 +153,10 @@ boolean useTimeSync(Synchronizer s);
  * Note that it is perfectly acceptable to hard-code this call to return <b>true</b> to allow anyone to sync.
  * However, hard-coding to always return <b>false</b> will prevent anyone from ever synchronizing.
  * @return <b>true</b> if the application is willing to allow this user to sync, <b>false</b> otherwise.
- * @param userID int
- * @param s a reference to the Synchronizer that has completed a sync job.
+ * @param user the DLPUserInfo object to validate.
+ * @param s a reference to the Synchronizer that is requesting the validation.
  */
-boolean validateUser(int userID, Synchronizer s);
+boolean validateUser(DLPUserInfo user, Synchronizer s);
 
 // --------------------------------------------------------------------------
 
