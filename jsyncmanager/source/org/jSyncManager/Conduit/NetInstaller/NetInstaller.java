@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetInstaller.java,v 1.3 2004/12/04 03:04:27 yaztromo Exp $
+// $Id: NetInstaller.java,v 1.4 2005/02/18 15:18:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.NetInstaller;
@@ -47,7 +47,7 @@ import java.awt.*;
   * version of the database available.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.3 $
+  * @version $Revision: 1.4 $
   */
 
 public class NetInstaller extends AbstractInstaller implements ActionListener {
@@ -82,7 +82,18 @@ protected DLPDatabase[] getDatabaseList(DLPUserInfo userInfo) {
       BufferedReader br = new BufferedReader(new InputStreamReader(is));
       Vector v = new Vector();
       String temp;
-      while((temp=br.readLine())!=null) v.addElement(new URL(temp));
+      
+      while((temp=br.readLine())!=null) {
+         try {
+            v.addElement(new URL(temp));
+         } catch (MalformedURLException e) {
+            System.err.println("NetInstaller detected a malformed URL:");
+            System.err.println("Input data was: \""+temp+"\"");
+            System.err.println(e);
+            e.printStackTrace(System.err);
+         } // end-catch
+      } // end-while
+      
       if (v.size() == 0) return null;
          
       // We should now have a list of URLs in the vector.  Load each one.
