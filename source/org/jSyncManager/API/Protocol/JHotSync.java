@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.9 2003/04/23 00:22:49 yaztromo Exp $
+// $Id: JHotSync.java,v 1.10 2003/05/01 05:48:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,26 +37,44 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:49 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
+  * @version $Revision: 1.10 $
   */
-
 public class JHotSync {
-   SLP slpHandler = null;
-   PADP padpHandler = null;
-   CMP_DLP cmpDlpHandler = null;
-   SLPTransportInterface transport = null;
+   /** The transport class to use for all protocol I/O.                    */
+   private SLPTransportInterface transport = null;
+
+   /** The SLP handler class to be used by the protocol stack.             */
+   private SLP slpHandler = null;
+
+   /** The PADP handler class to be used by the protocol stack.            */
+   private PADP padpHandler = null;
+
+   /** The CMP_DLP handler class to be used by the protocol stack.         */
+   private CMP_DLP cmpDlpHandler = null;
+
+   /** The USB handler class to be used by the protocol stack.             */
+   private USB usbHandler=null;
+
+   /** The DLP version to claim at sync time.                              */
    final static DLPVersion DLP_VERSION = new DLPVersion(1,3);
-   USB usbHandler=null;
 
 // ==========================================================================
 
+/** Construct a new JHotSync object with the specified CMP_DLP object.
+  * @param cmp_dlp the CMP_DLP handler to use for I/O.
+  */
 public JHotSync(CMP_DLP cmp_dlp) {
    cmpDlpHandler = cmp_dlp;
 }  // end-constructor
 
 // ==========================================================================
 
+/** Construct a new JHotSync object using the provided transport object.
+  * This construct will create all of the necessary protocol objects, and connect them
+  * so they're ready for a synchronization session.
+  * @param transport the transport class to use for synchronization.
+  */
 public JHotSync(SLPTransportInterface transport) {
    transport = transport;
 
@@ -76,6 +94,11 @@ public JHotSync(SLPTransportInterface transport) {
 
 // ==========================================================================
 
+/** Add an entry to the handhelds sync log.
+  * @param s the data to append to the handheld's synchronization log.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void addSyncLogEntry(String s) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[] = s.getBytes();
    byte pktData1[][] = new byte[1][pktData0.length + 1];
@@ -84,8 +107,8 @@ public void addSyncLogEntry(String s) throws DLPFunctionCallException, NotConnec
 
    pktData1[0][i] = 0;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.ADD_SYNC_LOG_ENTRY, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -96,12 +119,19 @@ public void addSyncLogEntry(String s) throws DLPFunctionCallException, NotConnec
 
 // --------------------------------------------------------------------------
 
+/** Cleans up the specified database.
+  * Calling this method calls the specified database to remove all records flagged 
+  * as deleted, and to reset all modification flags.
+  * @param dbID the database identification handle.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void cleanupDatabase(byte dbID) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[][] = new byte[1][1];
    pktData0[0][0] = dbID;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CLEANUP_DATABASE, pktData0);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -112,10 +142,14 @@ public void cleanupDatabase(byte dbID) throws DLPFunctionCallException, NotConne
 
 // --------------------------------------------------------------------------
 
+/** Close all open databases.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void closeAllDatabases() throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CLOSE_DATABASE, null, 33);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -126,12 +160,17 @@ public void closeAllDatabases() throws DLPFunctionCallException, NotConnectedExc
 
 // --------------------------------------------------------------------------
 
+/** Close the specified daatabase.
+  * @param dbID the database identification handle.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void closeDatabase(byte dbID) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[][] = new byte[1][1];
    pktData0[0][0] = dbID;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CLOSE_DATABASE, pktData0);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -142,6 +181,10 @@ public void closeDatabase(byte dbID) throws DLPFunctionCallException, NotConnect
 
 // --------------------------------------------------------------------------
 
+/** Connect the protocol stack, and start listening for a synchronization request.
+  * Calls to this method block until a connection is established.
+  * @exception NotConnectedException if the connection is lost during processing.
+  */
 public void connect() throws NotConnectedException {
    try {
       transport.flush();
@@ -165,6 +208,17 @@ public void connect() throws NotConnectedException {
 
 // --------------------------------------------------------------------------
 
+/** Creates a database with the specified parameters.
+  * @param card the card number to create the database on.
+  * @param creator the creator ID for this database.
+  * @param type the database type.
+  * @param dbName the name of the database.
+  * @param flags the flags to use in database creation.
+  * @param version the databases version.
+  * @return the database ID of the created database.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public byte createDatabase(byte card, int creator, int type, String dbName, char flags, char version) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][15 + dbName.length()];
@@ -189,8 +243,8 @@ public byte createDatabase(byte card, int creator, int type, String dbName, char
 
    pktData1[0][k++] = 0;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CREATE_DATABASE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -204,6 +258,17 @@ public byte createDatabase(byte card, int creator, int type, String dbName, char
 
 // --------------------------------------------------------------------------
 
+/** Creates a database with the specified parameters.
+  * @param card the card number to create the database on.
+  * @param creator the database creator.
+  * @param type the databases type.
+  * @param dbName the name of the database.
+  * @param flags the flags to use during database creation.
+  * @param version the database version.
+  * @return 
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public byte createDatabase(byte card, String creator, String type, String dbName, char flags, char version) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][15 + dbName.length()];
@@ -225,8 +290,8 @@ public byte createDatabase(byte card, String creator, String type, String dbName
 
    pktData1[0][i++] = 0;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.CREATE_DATABASE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -240,6 +305,12 @@ public byte createDatabase(byte card, String creator, String type, String dbName
 
 // --------------------------------------------------------------------------
 
+/** Deletes the database with the specified properties.
+  * @param card the card number to delete the database from.
+  * @param dbName the name of the database.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void deleteDatabase(byte card, String dbName) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[] = dbName.getBytes();
    byte pktData1[][] = new byte[1][2 + dbName.length() + 1];
@@ -250,8 +321,8 @@ public void deleteDatabase(byte card, String dbName) throws DLPFunctionCallExcep
 
    pktData1[0][i++] = 0;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.DELETE_DATABASE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -262,6 +333,13 @@ public void deleteDatabase(byte card, String dbName) throws DLPFunctionCallExcep
 
 // --------------------------------------------------------------------------
 
+/** Delete a record from the handheld.
+  * @param dbID the database identification handle.
+  * @param flags the record deletion flags.
+  * @param recordID the ID number for the record to delete.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void deleteRecord(byte dbID, byte flags, int recordID) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[][] = new byte[1][6];
    int j = 0;
@@ -272,8 +350,8 @@ public void deleteRecord(byte dbID, byte flags, int recordID) throws DLPFunction
    pktData0[0][j++] = (byte)((recordID & 0xff00) / 256);
    pktData0[0][j++] = (byte)((recordID & 0xff) / 1);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.DELETE_RECORD, pktData0);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -284,6 +362,14 @@ public void deleteRecord(byte dbID, byte flags, int recordID) throws DLPFunction
 
 // --------------------------------------------------------------------------
 
+/** Delete the specified resource from the handheld.
+  * @param dbID the database identification handle.
+  * @param flags the resource deletion flags.
+  * @param type the type information for the resource to delete.
+  * @param resourceID the resource ID to delete.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void deleteResource(byte dbID, byte flags, int type, char resourceID) throws DLPFunctionCallException, NotConnectedException {
    byte adbID[][] = new byte[1][8];
    int j = 0;
@@ -296,8 +382,8 @@ public void deleteResource(byte dbID, byte flags, int type, char resourceID) thr
    adbID[0][j++] = (byte)((resourceID & 0xff00) / 256);
    adbID[0][j++] = (byte)((resourceID & 0xff) / 1);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.DELETE_RESOURCE, adbID);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -308,18 +394,33 @@ public void deleteResource(byte dbID, byte flags, int type, char resourceID) thr
 
 // --------------------------------------------------------------------------
 
+/** Disconnects the protocol stack from the remote end.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void disconnect() throws NotConnectedException {
    cmpDlpHandler.disconnect();
 } //end-method
 
 // --------------------------------------------------------------------------
 
+/** Disconnects the protocol stack for the supplied reason code.
+  * @param reasonCode the reason for the disconnect.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void disconnect(char reasonCode) throws NotConnectedException {
    cmpDlpHandler.disconnect(reasonCode);
 } //end-method
 
 // --------------------------------------------------------------------------
 
+/** Retrieve the specified application block.
+  * @param dbID the database identification handle.
+  * @param offset the offset into the data to start reading from.
+  * @param length the number of bytes to read, or 0xFFFF to read to the end.
+  * @return the block object for the requested application block.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPBlock getApplicationBlock(byte dbID, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
    Object obj = null;
    byte pktData1[][] = new byte[1][6];
@@ -331,8 +432,8 @@ public DLPBlock getApplicationBlock(byte dbID, char offset, char length) throws 
    pktData1[0][k++] = (byte)((length & 0xff00) / 256);
    pktData1[0][k++] = (byte)(length & 0xff);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_APP_BLOCK, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       DLP_Packet dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -345,6 +446,9 @@ public DLPBlock getApplicationBlock(byte dbID, char offset, char length) throws 
 
 // --------------------------------------------------------------------------
 
+/** Retreives the CMP_DLP handler in use by the protocol stack.
+  * @return the CMP_DLP handler in use by the protocol stack.
+  */
 public CMP_DLP getCmpDlpHandler() {
    return cmpDlpHandler;
 } //end-method
@@ -356,12 +460,11 @@ public CMP_DLP getCmpDlpHandler() {
   * @param cardNumber  the card number to read database information objects from. 
   * @param startIndex  the start index for reading database information objects. 
   * @return the DLPDatabaseListGroup object containing the read database information objects. 
-  * @exception  DLPFunctionCallException Thrown if there is an error in processing the request.
+  * @exception  DLPFunctionCallException thrown if there is an error in processing the request.
   * @exception  NotConnectedException thrown if the connection is lost while processing this command.
   * @see org.jSyncManager.API.Protocol.Util.DLPDatabaseListGroup
   * @see org.jSyncManager.API.Protocol.Util.DLPDatabase 
   */
-
 public DLPDatabaseListGroup getDatabaseList(byte searchFlags, byte cardNumber, char startIndex) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte temp[][] = new byte[1][4];
@@ -370,8 +473,8 @@ public DLPDatabaseListGroup getDatabaseList(byte searchFlags, byte cardNumber, c
    temp[0][2] = (byte)((startIndex & 0xff00) / 256);
    temp[0][3] = (byte)(startIndex & 0xff);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_DATABASE_LIST, temp);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -383,13 +486,19 @@ public DLPDatabaseListGroup getDatabaseList(byte searchFlags, byte cardNumber, c
 
 // --------------------------------------------------------------------------
 
+/** Gets the number of records/resources in an open database.
+  * @param dbID the database identification handle.
+  * @return the number of records or resources in the specified database.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public int getOpenDatabaseInfo(byte dbID) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][1];
    pktData1[0][0] = dbID;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_OPEN_DB_INFO, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -402,18 +511,32 @@ public int getOpenDatabaseInfo(byte dbID) throws DLPFunctionCallException, NotCo
 
 // --------------------------------------------------------------------------
 
+/** Gets the PADP protocol in use by the active protocol stack.
+  * @return the PADP protocol in use by the active protocol stack.
+  */
 public PADP getPADPHandler() {
    return padpHandler;
 } //end-method
 
 // --------------------------------------------------------------------------
 
+/** Gets the SLP protocol in use by the active protocol stack.
+  * @return the SLP protocol in use by the active protocol stack.
+  */
 public SLP getSLPHandler() {
    return slpHandler;
 } //end-method
 
 // --------------------------------------------------------------------------
 
+/** Gets the sort block for the specified database.
+  * @param dbID the database identification handle.
+  * @param offset the offset into the data to start reading from.
+  * @param length the number of bytes to read, or 0xFFFF to read to the end.
+  * @return the requested sort block.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPBlock getSortBlock(byte dbID, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
    Object obj = null;
    byte pktData1[][] = new byte[1][6];
@@ -425,8 +548,8 @@ public DLPBlock getSortBlock(byte dbID, char offset, char length) throws DLPFunc
    pktData1[0][k++] = (byte)((length & 0xff00) / 256);
    pktData1[0][k++] = (byte)(length & 0xff);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_SORT_BLOCK, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       DLP_Packet dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -439,9 +562,10 @@ public DLPBlock getSortBlock(byte dbID, char offset, char length) throws DLPFunc
 
 // --------------------------------------------------------------------------
 
-/**
- * @return int
- */
+/** Retreives the speed of the synchronization.
+  * Note that this value will only be valid for serial based synchronizations.
+  * @return the speed of the serial connection.
+  */
 
 public int getSpeed() {
    return cmpDlpHandler.getSpeed();
@@ -449,14 +573,20 @@ public int getSpeed() {
 
 // --------------------------------------------------------------------------
 
+/** Retreives the storage information for the specified card.
+  * @param card the card number to read the storage info from.
+  * @return the storage information for the specified card.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPStorageInfo getStorageInfo(byte card) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet respPkt = null;
    byte pktData[][] = new byte[1][2];
    pktData[0][0] = card;
    pktData[0][1] = 0;
    DLP_Packet reqPkt = new DLP_Packet(DLP_Packet.READ_STORAGE_INFO, pktData);
-   reqPkt.hostSocket = 3;
-   reqPkt.serverSocket = 3;
+   reqPkt.hostSocket = SLP.DLP_SOCKET;
+   reqPkt.serverSocket = SLP.DLP_SOCKET;
 
    try {
       respPkt = cmpDlpHandler.getDLPPacket(reqPkt);
@@ -470,14 +600,19 @@ public DLPStorageInfo getStorageInfo(byte card) throws DLPFunctionCallException,
 
 // --------------------------------------------------------------------------
 
+/** Retreives the handhelds system information.
+  * @return the handhelds system information.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPSystemInfo getSystemInfo() throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet respPkt = null;
    byte pktData[][] = new byte[1][4];
    pktData[0]=DLP_VERSION.versionAsBytes();
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_SYSTEM_INFO, pktData);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       respPkt = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -490,11 +625,16 @@ public DLPSystemInfo getSystemInfo() throws DLPFunctionCallException, NotConnect
 
 // --------------------------------------------------------------------------
 
+/** Retreives the date and time reported by the handheld.
+  * @return the date and time reported by the handheld.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public Calendar getTime() throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.GET_TIME, null);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -512,11 +652,16 @@ public Calendar getTime() throws DLPFunctionCallException, NotConnectedException
 
 // --------------------------------------------------------------------------
 
+/** Retreives the user information for the handheld.
+  * @return the user information for the handheld.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPUserInfo getUserInfo() throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_USER_INFO, null);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -528,12 +673,22 @@ public DLPUserInfo getUserInfo() throws DLPFunctionCallException, NotConnectedEx
 
 // --------------------------------------------------------------------------
 
+/** Checks to see if the protocol stack is currently connected and active.
+  * @return <b>true</b> if the protocol stack is connected, <b>false</b> otherwise.
+  */
 public boolean isConnected() {
    return cmpDlpHandler.isConnected();
 } //end-method
 
 // --------------------------------------------------------------------------
 
+/** Moves the specified category from one ID to another.
+  * @param dbID the database identification handle.
+  * @param from the category ID to move from.
+  * @param to the category ID to move to.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void moveCategory(byte dbID, byte from, byte to) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[][] = new byte[1][4];
    pktData0[0][0] = dbID;
@@ -541,8 +696,8 @@ public void moveCategory(byte dbID, byte from, byte to) throws DLPFunctionCallEx
    pktData0[0][2] = from;
    pktData0[0][3] = 0;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.MOVE_CATEGORY, pktData0);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -553,10 +708,15 @@ public void moveCategory(byte dbID, byte from, byte to) throws DLPFunctionCallEx
 
 // --------------------------------------------------------------------------
 
+/** Informs the handheld that a conduit is about to be opened.
+  * Calling this function allows the handheld to update it display, and do a bit of cleanup.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void openConduit() throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.OPEN_CONDUIT, null);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -567,6 +727,14 @@ public void openConduit() throws DLPFunctionCallException, NotConnectedException
 
 // --------------------------------------------------------------------------
 
+/** Open the specified database using the specified I/O mode.
+  * @param card the card number holding the database to be opened.
+  * @param mode the I/O mode for the database.
+  * @param dbName the name of the database.
+  * @return the database ID handle for further database I/O.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public byte openDatabase(byte card, byte mode, String dbName) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][3 + dbName.length()];
@@ -578,8 +746,8 @@ public byte openDatabase(byte card, byte mode, String dbName) throws DLPFunction
    pktData1[0][i++] = 0;
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.OPEN_DATABASE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -593,14 +761,15 @@ public byte openDatabase(byte card, byte mode, String dbName) throws DLPFunction
 
 // --------------------------------------------------------------------------
 
-/**
- * @return DLPAppPreference
- * @param creatorID int
- * @param prefID char
- * @param size char
- * @param flags byte
- */
-
+/** Reads an application preference from the handheld.
+  * @param creatorID the preference creator.
+  * @param prefID the preference ID.
+  * @param size the number of bytes to be read.
+  * @param flags the preference read flags.
+  * @return the requested preference data.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPAppPreference readAppPreference(int creatorID, char prefID, char size, byte flags) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][10];
@@ -617,8 +786,8 @@ public DLPAppPreference readAppPreference(int creatorID, char prefID, char size,
    pktData1[0][j++] = (byte)0;
    
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_APP_PREFERENCE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -631,13 +800,19 @@ public DLPAppPreference readAppPreference(int creatorID, char prefID, char size,
 
 // --------------------------------------------------------------------------
 
+/** Read the next modified record from the specified database.
+  * @param dbID the database identification handle.
+  * @return the next modified record in the database.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPRecord readNextModifiedRecord(byte dbID) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet pkt = null;
    byte data[][] = new byte[1][1];
    data[0][0] = dbID;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_NEXT_MOD_REC, data);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       pkt = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -650,6 +825,13 @@ public DLPRecord readNextModifiedRecord(byte dbID) throws DLPFunctionCallExcepti
 
 // --------------------------------------------------------------------------
 
+/** Reads the next modified record in the specified category.
+  * @param dbID the database identification handle.
+  * @param category the category to read from.
+  * @return the next modified record in the specified category.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPRecord readNextModifiedRecordInCategory(byte dbID, byte category) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][2];
@@ -657,8 +839,8 @@ public DLPRecord readNextModifiedRecordInCategory(byte dbID, byte category) thro
    pktData1[0][i++] = dbID;
    pktData1[0][i++] = category;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_NEXT_MOD_REC_IN_CAT, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
    
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -672,6 +854,13 @@ public DLPRecord readNextModifiedRecordInCategory(byte dbID, byte category) thro
 
 // --------------------------------------------------------------------------
 
+/** Reads the next record in the specified category.
+  * @param dbID the database identification handle.
+  * @param category the category to read from.
+  * @return the next record in the specified category.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][2];
@@ -679,8 +868,8 @@ public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws DLPFu
    pktData1[0][i++] = dbID;
    pktData1[0][i++] = category;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_NEXT_REC_IN_CAT, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
    
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -694,6 +883,15 @@ public DLPRecord readNextRecordInCategory(byte dbID, byte category) throws DLPFu
 
 // --------------------------------------------------------------------------
 
+/** Read a record from the specified database.
+  * @param dbID the database identification handle.
+  * @param index the record index to be read.
+  * @param offset the offset into the data to start reading from.
+  * @param length the number of bytes to read, or 0xFFFF to read to the end.
+  * @return the request record object.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPRecord readRecord(byte dbID, char index, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][8];
@@ -707,8 +905,8 @@ public DLPRecord readRecord(byte dbID, char index, char offset, char length) thr
    pktData1[0][i++] = (byte)((length & 0xff00) / 256);
    pktData1[0][i++] = (byte)((length & 0xff) / 1);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RECORD, pktData1, 33);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -722,6 +920,15 @@ public DLPRecord readRecord(byte dbID, char index, char offset, char length) thr
 
 // --------------------------------------------------------------------------
 
+/** Read a record from the specified database.
+  * @param dbID the database identification handle.
+  * @param id the ID number for the record to be read.
+  * @param offset the offset into the data to start reading from.
+  * @param length the number of bytes to read, or 0xFFFF to read to the end.
+  * @return the requested record object.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPRecord readRecord(byte dbID, int id, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][10];
@@ -737,8 +944,8 @@ public DLPRecord readRecord(byte dbID, int id, char offset, char length) throws 
    pktData1[0][j++] = (byte)((length & 0xff00) / 256);
    pktData1[0][j++] = (byte)((length & 0xff) / 1);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RECORD, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -752,6 +959,15 @@ public DLPRecord readRecord(byte dbID, int id, char offset, char length) throws 
 
 // --------------------------------------------------------------------------
 
+/** Reads the list of record IDs from the specified database.
+  * @param dbID the database identification handle.
+  * @param flags the read flags to be used.
+  * @param start the first entry to start reading from.
+  * @param maxEntries the maximum number of entries to return.
+  * @return an int array containing all of the requested record ID numbers.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public int[] readRecordIDList(byte dbID, byte flags, char start, char maxEntries) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][6];
@@ -763,8 +979,8 @@ public int[] readRecordIDList(byte dbID, byte flags, char start, char maxEntries
    pktData1[0][i++] = (byte)((maxEntries & 0xff00) / 256);
    pktData1[0][i++] = (byte)((maxEntries & 0xff) / 1);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_REC_ID_LIST, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -785,6 +1001,15 @@ public int[] readRecordIDList(byte dbID, byte flags, char start, char maxEntries
 
 // --------------------------------------------------------------------------
 
+/** Read a resource from the specified database by index.
+  * @param dbID the database identification handle.
+  * @param index the record index to be read.
+  * @param offset the offset into the data to start reading from.
+  * @param length the number of bytes to read, or 0xFFFF to read to the end.
+  * @return the requested resource. 
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPResource readResource(byte dbID, char index, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][8];
@@ -798,8 +1023,8 @@ public DLPResource readResource(byte dbID, char index, char offset, char length)
    pktData1[0][i++] = (byte)((length & 0xff00) / 256);
    pktData1[0][i++] = (byte)((length & 0xff) / 1);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RESOURCE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -813,6 +1038,16 @@ public DLPResource readResource(byte dbID, char index, char offset, char length)
 
 // --------------------------------------------------------------------------
 
+/** Read a resource from the specified database by resource ID.
+  * @param dbID the database identification handle.
+  * @param type the resource type information.
+  * @param id the ID number for the record to be read.
+  * @param offset the offset into the data to start reading from.
+  * @param length the number of bytes to read, or 0xFFFF to read to the end.
+  * @return the requested resource.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public DLPResource readResource(byte dbID, int type, char id, char offset, char length) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][12];
@@ -830,8 +1065,8 @@ public DLPResource readResource(byte dbID, int type, char id, char offset, char 
    pktData1[0][j++] = (byte)((length & 0xff00) / 256);
    pktData1[0][j++] = (byte)((length & 0xff) / 1);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RESOURCE, pktData1, 33);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -845,12 +1080,19 @@ public DLPResource readResource(byte dbID, int type, char id, char offset, char 
 
 // --------------------------------------------------------------------------
 
+/** Reset the record index.
+  * This is used when calling one of the "readNext..." methods to reset the 
+  * record index back to the beginning.
+  * @param dbID the database identification handle.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void resetRecordIndex(byte dbID) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[][] = new byte[1][1];
    pktData0[0][0] = dbID;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.RESET_RECORD_INDEX, pktData0);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -861,12 +1103,17 @@ public void resetRecordIndex(byte dbID) throws DLPFunctionCallException, NotConn
 
 // --------------------------------------------------------------------------
 
+/** Reset the synchronization flags for the given database.
+  * @param dbID the database identification handle.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void resetSyncFlags(byte dbID) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[][] = new byte[1][1];
    pktData0[0][0] = dbID;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.RESET_SYNC_FLAGS, pktData0);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -877,11 +1124,15 @@ public void resetSyncFlags(byte dbID) throws DLPFunctionCallException, NotConnec
 
 // --------------------------------------------------------------------------
 
+/** Request that the handheld reset itself at the end of synchronization.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void resetSystem() throws DLPFunctionCallException, NotConnectedException {
    System.out.println("*** resetSystem() called.");
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.RESET_SYSTEM, null);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -892,6 +1143,11 @@ public void resetSystem() throws DLPFunctionCallException, NotConnectedException
 
 // --------------------------------------------------------------------------
 
+/** Sets the date and time on the handheld.
+  * @param time the date/time to set the handheld to.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void setTime(Calendar time) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[][] = null;
 
@@ -904,8 +1160,8 @@ public void setTime(Calendar time) throws DLPFunctionCallException, NotConnected
    }
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.SET_TIME, pktData0);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -916,9 +1172,9 @@ public void setTime(Calendar time) throws DLPFunctionCallException, NotConnected
 
 // --------------------------------------------------------------------------
 
-/**
- * @param t org.jSyncManager.API.Transport.SLPTransportInterface
- */
+/** Set the transport for the protocol stack to use.
+  * @param t the transport for the protocol stack to use.
+  */
 public void setTransport(SLPTransportInterface t) {
    transport = t;
 
@@ -938,13 +1194,18 @@ public void setTransport(SLPTransportInterface t) {
 
 // --------------------------------------------------------------------------
 
+/** Set the user information for the handheld.
+  * @param userInfo the user information object to write to the handheld.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void setUserInfo(DLPUserInfo userInfo) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[] = userInfo.object2Bytes();
    byte pktData1[][] = new byte[1][pktData0.length];
    pktData1[0] = pktData0;
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_USER_INFO, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -955,18 +1216,28 @@ public void setUserInfo(DLPUserInfo userInfo) throws DLPFunctionCallException, N
 
 // --------------------------------------------------------------------------
 
+/** Start sending tickle packets.
+  */
 public void startTickles() {
    if (padpHandler!=null) padpHandler.startTickles();
 } //end-method
 
 // --------------------------------------------------------------------------
 
+/** Stop sending tickle packets.
+  */
 public void stopTickles() {
    if (padpHandler!=null) padpHandler.stopTickles();
 } //end-method
 
 // --------------------------------------------------------------------------
 
+/** Put the protocol stack into suspended mode.
+  * Suspending the protocol stack causes its state to be reset to the beginning, and
+  * for it to start listening for the next synchronization request.  This is more efficient
+  * then disconnecting the protocol stack and reconnecting it.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void suspend() throws NotConnectedException {
    cmpDlpHandler.suspend();
 
@@ -985,6 +1256,12 @@ public void suspend() throws NotConnectedException {
 
 // --------------------------------------------------------------------------
 
+/** Write an application block to the specified database.
+  * @param dbID the database identification handle.
+  * @param appBlock the application block to be written.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws DLPFunctionCallException, NotConnectedException {
    byte temp[] = appBlock.getData();
    int i = temp.length;
@@ -997,8 +1274,8 @@ public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws DLPFuncti
    System.arraycopy(temp, 0, ret[0], j, i);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_APP_BLOCK, ret);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1009,6 +1286,12 @@ public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws DLPFuncti
 
 // --------------------------------------------------------------------------
 
+/** Write the specified application block to the specified database.
+  * @param data the application block to be written.
+  * @param dbID the database identification handle.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void writeApplicationBlock(byte dbID, byte data[]) throws DLPFunctionCallException, NotConnectedException {
    int i = data.length;
    byte pktData1[][] = new byte[1][i + 4];
@@ -1020,8 +1303,8 @@ public void writeApplicationBlock(byte dbID, byte data[]) throws DLPFunctionCall
    System.arraycopy(data, 0, pktData1[0], j, i);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_APP_BLOCK, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1032,13 +1315,14 @@ public void writeApplicationBlock(byte dbID, byte data[]) throws DLPFunctionCall
 
 // --------------------------------------------------------------------------
 
-/**
- * @param creatorID int
- * @param prefID char
- * @param preference org.jSyncManager.API.Protocol.Util.DLPAppPreference
- * @exception org.jSyncManager.API.Protocol.DLPFunctionCallException The exception description.
- */
-
+/** Write an application preference.
+  * @param creatorID the preference creator.
+  * @param prefID the preference ID.
+  * @param flags the preference flags.
+  * @param preference the application preference to be written.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPreference preference) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][12+preference.getPreference().length];
@@ -1059,8 +1343,8 @@ public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPre
    System.arraycopy(preference.getPreference(), i, pktData1[0], j, preference.getPreference().length-j);
    
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_APP_PREFERENCE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1071,6 +1355,17 @@ public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPre
 
 // --------------------------------------------------------------------------
 
+/** Write a record to the specified database.
+  * @param dbID the database identification handle.
+  * @param flags the record write flags.
+  * @param id the ID number for the record to be written.
+  * @param attributes the record attributes.
+  * @param category the category to read from.
+  * @param data the record data to be written.
+  * @return the records ID number.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public int writeRecord(byte dbID, byte flags, int id, byte attributes, byte category, byte data[]) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte pktData2[][] = new byte[1][data.length + 8];
@@ -1086,8 +1381,8 @@ public int writeRecord(byte dbID, byte flags, int id, byte attributes, byte cate
    System.arraycopy(data, 0, pktData2[0], j, data.length);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_RECORD, pktData2);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1102,6 +1397,14 @@ public int writeRecord(byte dbID, byte flags, int id, byte attributes, byte cate
 
 // --------------------------------------------------------------------------
 
+/** Write a record to the specified database.
+  * @param dbID the database identification handle.
+  * @param flags 
+  * @param record the recond object to be written.
+  * @return the records ID number.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public int writeRecord(byte dbID, byte flags, DLPRecord record) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet tempPacket = null;
    byte recData[] = record.getData();
@@ -1119,8 +1422,8 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws DLPFuncti
    System.arraycopy(recData, 0, pktData[0], i, recData.length);
    
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_RECORD, pktData);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       tempPacket = cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1135,6 +1438,14 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws DLPFuncti
 
 // --------------------------------------------------------------------------
 
+/** Write a resource to the specified database
+  * @param dbID the database identification handle.
+  * @param type the resource type.
+  * @param id the ID number for the resource to be written.
+  * @param data the resource data to be written.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void writeResource(byte dbID, int type, char id, byte data[]) throws DLPFunctionCallException, NotConnectedException {
    int j = data.length;
    byte pktData1[][] = new byte[1][j + 10];
@@ -1152,8 +1463,8 @@ public void writeResource(byte dbID, int type, char id, byte data[]) throws DLPF
    System.arraycopy(data, 0, pktData1[0], k, j);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_RESOURCE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1164,6 +1475,12 @@ public void writeResource(byte dbID, int type, char id, byte data[]) throws DLPF
 
 // --------------------------------------------------------------------------
 
+/** Write a resource to the specified database
+  * @param dbID the database identification handle.
+  * @param res the resource data to be written.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void writeResource(byte dbID, DLPResource res) throws DLPFunctionCallException, NotConnectedException {
    byte pktData0[] = res.getData();
    int i = res.getResourceType();
@@ -1184,8 +1501,8 @@ public void writeResource(byte dbID, DLPResource res) throws DLPFunctionCallExce
    System.arraycopy(pktData0, 0, pktData1[0], k, j);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_RESOURCE, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1196,6 +1513,12 @@ public void writeResource(byte dbID, DLPResource res) throws DLPFunctionCallExce
 
 // --------------------------------------------------------------------------
 
+/** Writes a sort block to the specified database.
+  * @param dbID the database identification handle.
+  * @param sortBlock the block object to be written.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws DLPFunctionCallException, NotConnectedException {
    byte blockData[] = sortBlock.getData();
    int i = blockData.length;
@@ -1208,8 +1531,8 @@ public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws DLPFunctionCall
    System.arraycopy(blockData, 0, pktData[0], j, i);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_SORT_BLOCK, pktData);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1220,6 +1543,12 @@ public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws DLPFunctionCall
 
 // --------------------------------------------------------------------------
 
+/** Writes a sort block to the specified database.
+  * @param dbID the database identification handle.
+  * @param data the sort block to be written.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public void writeSortBlock(byte dbID, byte data[]) throws DLPFunctionCallException, NotConnectedException {
    int i = data.length;
    byte pktData1[][] = new byte[1][i + 4];
@@ -1231,8 +1560,8 @@ public void writeSortBlock(byte dbID, byte data[]) throws DLPFunctionCallExcepti
    System.arraycopy(data, 0, pktData1[0], j, i);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_SORT_BLOCK, pktData1);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       cmpDlpHandler.getDLPPacket(dlp_packet);
@@ -1243,13 +1572,19 @@ public void writeSortBlock(byte dbID, byte data[]) throws DLPFunctionCallExcepti
 
 // --------------------------------------------------------------------------
 
+/** Processen a Remote Procedure Call request.
+  * @param data the RPC request to transmit.
+  * @return the result of the RPC request.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
 public byte[] processRPC(byte[] data) throws DLPFunctionCallException, NotConnectedException {
    DLP_Packet dlp_packet1 = null;
    byte[][] args=new byte[1][data.length];
    System.arraycopy(data, 0, args[0], 0, data.length);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.PROCESS_RPC, args);
-   dlp_packet.hostSocket = 3;
-   dlp_packet.serverSocket = 3;
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
 
    try {
       dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);

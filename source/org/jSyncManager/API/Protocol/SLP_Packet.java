@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP_Packet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: SLP_Packet.java,v 1.6 2003/05/01 05:48:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,11 +33,14 @@ import java.io.Serializable;
 /** SLP_Packet class.
   * This class provides the class representation of an SLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
+  * @version $Revision: 1.6 $
   */
   
 public class SLP_Packet implements Serializable {
+   /** Denotes the initial transaction ID for the first packet.         */
+   public static final byte FIRST_TRANSACTION_ID   = -1;
+
    /** Denotes that the packet type is System Packet.                   */
 	public static final byte SYSTEM_PACKET = 0;
 
