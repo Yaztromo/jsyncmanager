@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.10 2003/07/03 19:39:35 yaztromo Exp $
+// $Id: PADP.java,v 1.11 2003/07/08 19:13:26 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** The Packet Assembly/Disassembly Protocol Handler class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/03 19:39:35 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/08 19:13:26 $.
+  * @version $Revision: 1.11 $
   */
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
    /** The default length for all PADP I/O queues.                         */
@@ -139,7 +139,6 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
    static {
       try {
          queueLength = Integer.parseInt(System.getProperty("jsyncman.queuelength"));
-         System.out.println("[PADP] - Queue length now "+queueLength);
       } /* endtry */
       catch (NumberFormatException e) {
          queueLength=3;
