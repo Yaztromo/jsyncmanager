@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: iCalendar.java,v 1.3 2004/10/16 18:43:32 dingodave Exp $
+// $Id: iCalendar.java,v 1.4 2004/11/15 09:19:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Conduit.Tools.vTypes.iEntity.*;
  * @see org.jSyncManager.API.Protocol.Util.StdApps.DateBookRecord
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2004/10/16 18:43:32 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/15 09:19:15 $.
+ * @version $Revision: 1.4 $
  */
 public class iCalendar extends vObject {
    private static java.util.ResourceBundle iCalendarResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Conduit.Tools.vTypes.Resources.Text.iCalendarResources");
@@ -94,11 +94,11 @@ public class iCalendar extends vObject {
 // --------------------------------------------------------------------------
 
    /** Creates a new instance of iCalendar using the input from the provided stream.
-     * @param stream the InputStreamReader to use for input.
+     * @param reader the Reader to use for input.
      * @exception vParseException thrown in the event of a parsing exception.
      */
-   public iCalendar(InputStreamReader stream) throws vParseException, IOException {
-      this(new vFoldedFile(stream));
+   public iCalendar(Reader reader) throws vParseException, IOException {
+      this(new vFoldedFile(reader));
    } // end-constructor
 
 // ==========================================================================

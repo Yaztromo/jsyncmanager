@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vFoldedFile.java,v 1.5 2004/11/05 16:06:09 dingodave Exp $
+// $Id: vFoldedFile.java,v 1.6 2004/11/15 09:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -55,7 +55,7 @@ public class vFoldedFile extends java.util.LinkedList {
 // --------------------------------------------------------------------------
    
    /** Creates a new instance of vFoldedLine */
-   public vFoldedFile(InputStreamReader inputfile) throws java.io.IOException {
+   public vFoldedFile(Reader inputfile) throws java.io.IOException {
       this(new BufferedReader(inputfile));
    }   
 

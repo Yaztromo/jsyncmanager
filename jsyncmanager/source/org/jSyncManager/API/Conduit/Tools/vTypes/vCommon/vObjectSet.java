@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: vObjectSet.java,v 1.8 2004/10/23 06:07:46 dingodave Exp $
+// $Id: vObjectSet.java,v 1.9 2004/11/15 09:19:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools.vTypes.vCommon;
@@ -52,9 +52,9 @@ public class vObjectSet extends LinkedList {
 // --------------------------------------------------------------------------
 
    /** Creates a new instance of vObjectSet using an InputStreamReader for input.
-     * @param reader the InputStreamReader to use for input.
+     * @param reader the Reader to use for input.
      */
-   public vObjectSet(InputStreamReader reader) throws vParseException, IOException {
+   public vObjectSet(Reader reader) throws vParseException, IOException {
       vFoldedFile file = new vFoldedFile(reader);
       parse(file);
    } // end-constructor
