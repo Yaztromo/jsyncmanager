@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.21 2003/05/02 17:41:53 dingodave Exp $
+// $Id: AddressRecord.java,v 1.22 2003/05/12 19:05:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,14 +32,20 @@ import org.jSyncManager.API.Tools.*;
 
 /** A class to represent the structure and data of a record from the Address handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/02 17:41:53 $.
-  * @version $Revision: 1.21 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/12 19:05:49 $.
+  * @version $Revision: 1.22 $
   */
 public class AddressRecord extends DLPRecord {
-   // MAX NUMBER of ARRAY FIELDS
+   /** The maximum number of phone/fax/mobile/e-mail/etc. fields.          */
    public static final int MAX_PHONES = 5;
+
+   /** The maximum number of custom fields allowed.                        */
    public static final int MAX_CUSTOMFIELDS = 4;
+
+   /** The maximum number of data flags allowed.                           */
    public static final int MAX_DATAFLAGS = 32;
+
+   /** The maximum number of phone labels allowed.                         */
    public static final int MAX_PHONELABELS = 8;
    
    private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
@@ -62,49 +68,102 @@ public class AddressRecord extends DLPRecord {
 
    // Record flags
    // Note:  the first 13 bits are currently unused.
-   public static final int NOTE_FLAG      =   0x00040000;
-   public static final int CUSTOM4_FLAG   =   0x00020000;
-   public static final int CUSTOM3_FLAG   =   0x00010000;
-   public static final int CUSTOM2_FLAG   =   0x00008000;
-   public static final int CUSTOM1_FLAG   =   0x00004000;
-   public static final int TITLE_FLAG      =   0x00002000;
-   public static final int COUNTRY_FLAG   =   0x00001000;
+
+   /** A flag to denote that a note is present in this record.                */
+   public static final int NOTE_FLAG         =   0x00040000;
+
+   /** A flag to denote that the 1st Custom field is present in this record.  */
+   public static final int CUSTOM1_FLAG      =   0x00004000;
+
+   /** A flag to denote that the 2nd Custom field is present in this record.  */
+   public static final int CUSTOM2_FLAG      =   0x00008000;
+
+   /** A flag to denote that the 3rd Custom field is present in this record.  */
+   public static final int CUSTOM3_FLAG      =   0x00010000;
+
+   /** A flag to denote that the 4th Custom field is present in this record.  */
+   public static final int CUSTOM4_FLAG      =   0x00020000;
+
+   /** A flag to denote that a title (honourific) is present in this record.  */
+   public static final int TITLE_FLAG        =   0x00002000;
+
+   /** A flag to denote that a country is present in this record.             */
+   public static final int COUNTRY_FLAG      =   0x00001000;
+
+   /** A flag to denote that a postal code is present in this record.         */
    public static final int POSTALCODE_FLAG   =   0x00000800;
-   public static final int PROVINCE_FLAG   =   0x00000400;
-   public static final int CITY_FLAG      =   0x00000200;
-   public static final int ADDRESS_FLAG   =   0x00000100;
-   public static final int PHONE5_FLAG      =   0x00000080;
-   public static final int PHONE4_FLAG      =   0x00000040;
-   public static final int PHONE3_FLAG      =   0x00000020;
-   public static final int PHONE2_FLAG      =   0x00000010;
-   public static final int PHONE1_FLAG      =   0x00000008;
-   public static final int COMPANY_FLAG   =   0x00000004;
-   public static final int GIVENNAME_FLAG   =   0x00000002;
-   public static final int SURNAME_FLAG   =   0x00000001;
+
+   /** A flag to denote that a province/state is present is this record.      */
+   public static final int PROVINCE_FLAG     =   0x00000400;
+
+   /** A flag to denote that a cite is present is this record.                */
+   public static final int CITY_FLAG         =   0x00000200;
+
+   /** A flag to denote that an address is present in this record.            */
+   public static final int ADDRESS_FLAG      =   0x00000100;
+
+   /** A flag to denote that phone entry #1 is present in this record.        */
+   public static final int PHONE1_FLAG       =   0x00000008;
+
+   /** A flag to denote that phone entry #2 is present in this record.        */
+   public static final int PHONE2_FLAG       =   0x00000010;
+
+   /** A flag to denote that phone entry #3 is present in this record.        */
+   public static final int PHONE3_FLAG       =   0x00000020;
+
+   /** A flag to denote that phone entry #4 is present in this record.        */
+   public static final int PHONE4_FLAG       =   0x00000040;
+
+   /** A flag to denote that phone entry #5 is present in this record.        */
+   public static final int PHONE5_FLAG       =   0x00000080;
+
+   /** A flag to denote that a company name is present in this record.        */
+   public static final int COMPANY_FLAG      =   0x00000004;
+
+   /** A flag to denote that a given name is present in this record.          */
+   public static final int GIVENNAME_FLAG    =   0x00000002;
+
+   /** A flag to denote that a sur/family name is present in this record.     */
+   public static final int SURNAME_FLAG      =   0x00000001;
 
    // Phone field label entry values
-   public static final int WORK_LABEL   =   0;
-   public static final int HOME_LABEL   =   1;
-   public static final int FAX_LABEL      =   2;
-   public static final int OTHER_LABEL   =   3;
-   public static final int EMAIL_LABEL   =   4;
-   public static final int MAIN_LABEL      =   5;
-   public static final int PAGER_LABEL   =   6;
-   public static final int MOBILE_LABEL   =   7;
+
+   /** Denotes that this phone field is a work telephone number.              */
+   public static final int WORK_LABEL     = 0;
+
+   /** Denotes that this phone field is a home telephone number.              */
+   public static final int HOME_LABEL     = 1;
+
+   /** Denotes that this phone field is a facsimilie (fax) telephone number.  */
+   public static final int FAX_LABEL      = 2;
+
+   /** Denotes that this phone field is an "other" phone number.              */
+   public static final int OTHER_LABEL    = 3;
+
+   /** Denotes that this phone field is an e-mail address.                    */
+   public static final int EMAIL_LABEL    = 4;
+
+   /** Denotes that this phone field is a "main" telephone number.            */
+   public static final int MAIN_LABEL     = 5;
+
+   /** Denotes that this phone field is a pager telephone number.             */
+   public static final int PAGER_LABEL    = 6;
+
+   /** Denotes that this phone field is a mobile/cellular telephone number.   */
+   public static final int MOBILE_LABEL   = 7;
 
 // ==========================================================================
 
-/**
- */
+/** Construct a new, empty address record with null/default values.
+  */
 public AddressRecord() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
 
-/**
- * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
- */
-
+/** Construct a new Address Record object based on the provided record input from the handheld.
+  * @param record a DLPRecord object containing an Address record byte array.
+  */
 public AddressRecord(DLPRecord record) {
    this.recordID=record.getRecordID();
    this.index=record.getIndex();
@@ -118,9 +177,9 @@ public AddressRecord(DLPRecord record) {
 // --------------------------------------------------------------------------
 
 /** Check flags input integer and return whether the flags are set or not.
- * @param flags int
- * @return boolean
- */
+  * @param flags the flag to test.
+  * @return <b>true</b> if this flag is set, <b>false</b> otherwise.
+  */
 public boolean checkFlags(int flags) {
    return (contentFlags&flags) > 0;
 } // end-method
@@ -145,6 +204,10 @@ public void setFlags(int flags, boolean value) {
 
 // --------------------------------------------------------------------------
 
+/** Generates a byte array representation of this object, storing it in this objects
+  * data byte array.
+  * @see AddressRecord#data
+  */
 protected synchronized void generateData() {
    // Generate the byte data array from the data contained within this class
    // First, determine the size of the byte array
@@ -307,190 +370,211 @@ protected synchronized void generateData() {
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the address information from this record, if present.
+  * If address data is not present, null will be returned.
+  * @return the information from the address field, or null if it's not present.
+  */
 public String getAddress() {
    return address;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the city information from this record, if present.
+  * If city data is not present, null will be returned.
+  * @return the information from the city field, or null if it's not present.
+  */
 public String getCity() {
    return city;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the company information from this record, if present.
+  * If company data is not present, null will be returned.
+  * @return the information from the company field, or null if it's not present.
+  */
 public String getCompany() {
    return company;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the country information from this record, if present.
+  * If country data is not present, null will be returned.
+  * @return the information from the country field, or null if it's not present.
+  */
 public String getCountry() {
    return country;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String[]
- */
+/** Gets the specified custom field information from this record, if present.
+  * If the specified custom field data is not present, null will be returned.
+  * @param i the custom field to retreive data from.
+  * @return the information from the specified custom field, or null if it's not present.
+  */
 public java.lang.String getCustomField(int i) {
    return customFields[i];
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String[]
- */
+/** Gets the custom field information from this record, if present.
+  * @return the custom field information from this record, if present.
+  */
 public java.lang.String[] getCustomFields() {
    return customFields;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return int
- */
+/** Returns the value of the "Display For List" flagset.
+  * This flagset is used to determine which fields should be displayed as a part of the phone list.
+  * @return the value of the "Display For List" flagset.
+  */
 public int getDisplayForList() {
    return displayForList;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the given (first) name information from this record, if present.
+  * If given name data is not present, null will be returned.
+  * @return the information from the given name field, or null if it's not present.
+  */
 public String getGivenName() {
    return givenName;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the note information from this record, if present.
+  * If note data is not present, null will be returned.
+  * @return the information from the note, or null if it's not present.
+  */
 public String getNote() {
    return note;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return int
- * @param i int
- */
+/** Gets the phone field type information.
+  * This method returns an array listing the phone fields in use for this record, in order.
+  * @return the phone field information.
+  */
 public int[] getPhoneFields() {
    return phoneFieldOrders;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return int
- * @param i int
- */
+/** Gets the specified phone field type.
+  * @param i the index of the phone field tyte to query.
+  * @return the phone field type indentifier.
+  */
 public int getPhoneField(int i) {
    return phoneFieldOrders[i%MAX_PHONES];
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- * @param fieldID int
- */
+/** Gets the title for the specified phone field.
+  * This method will check the phone field type for the selected field ID, and will return the
+  * name of this field.
+  * @param fieldID the ID of the field to retreive the name for.
+  * @return the title for the specified phone field.
+  */
 public String getPhoneFieldTitle(int fieldID) {
    switch(fieldID % MAX_PHONELABELS) {
-      case 0:   return resJSyncManResources.getString("Work_Phone"); 
-      case 1:    return resJSyncManResources.getString("Home_Phone"); 
-      case 2:   return resJSyncManResources.getString("Fax"); 
-      case 3:    return resJSyncManResources.getString("Other"); 
-      case 4:    return resJSyncManResources.getString("E-Mail"); 
-      case 5:    return resJSyncManResources.getString("Main_Phone"); 
-      case 6:    return resJSyncManResources.getString("Pager"); 
-      case 7:    return resJSyncManResources.getString("Mobile_Phone"); 
-      default:   return resJSyncManResources.getString("Unknown")+" ("+fieldID+"):"; 
+      case 0:  return resJSyncManResources.getString("Work_Phone"); 
+      case 1:  return resJSyncManResources.getString("Home_Phone"); 
+      case 2:  return resJSyncManResources.getString("Fax"); 
+      case 3:  return resJSyncManResources.getString("Other"); 
+      case 4:  return resJSyncManResources.getString("E-Mail"); 
+      case 5:  return resJSyncManResources.getString("Main_Phone"); 
+      case 6:  return resJSyncManResources.getString("Pager"); 
+      case 7:  return resJSyncManResources.getString("Mobile_Phone"); 
+      default: return resJSyncManResources.getString("Unknown")+" ("+fieldID+"):"; 
    }
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String[]
- */
+/** Gets all telephone data in this record, as Strings.
+  * @return all telephone data in this record, as Strings.
+  */
 public java.lang.String[] getPhones() {
    return phones;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String[]
- */
+/** Get the phone information for the specified field.
+  * @param i the index of the phone field to query.
+  * @return the phone information for the specified field.
+  */
 public java.lang.String getPhones(int i) {
    return phones[i%5];
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the postal (zip) code information from this record, if present.
+  * If postal code data is not present, null will be returned.
+  * @return the information from the postal code field, or null if it's not present.
+  */
 public String getPostalCode() {
    return postalCode;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the province information from this record, if present.
+  * If province data is not present, null will be returned.
+  * @return the information from the province field, or null if it's not present.
+  */
 public String getProvince() {
    return province;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the state information from this record, if present.
+  * If state data is not present, null will be returned.
+  * Note that this method is identical to calling getProvince().
+  * @return the information from the state field, or null if it's not present.
+  * @see AddressRecord#getProvince
+  */
 public String getState() {
    return province;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the surname (family name) information from this record, if present.
+  * If surname data is not present, null will be returned.
+  * @return the information from the surname field, or null if it's not present.
+  */
 public String getSurname() {
    return surname;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Gets the title (honourific) information from this record, if present.
+  * If title data is not present, null will be returned.
+  * @return the information from the title field, or null if it's not present.
+  */
 public String getTitle() {
    return title;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Parses the data array into a series of fields.
+  */
 protected void parseFields() {
    // Parse out the record data from an array of bytes
    int i=0;
@@ -734,9 +818,9 @@ protected void parseFields() {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the address line for this record.
+  * @param newValue the address line for this record.
+  */
 public void setAddress(String newValue) {
    setFlags(ADDRESS_FLAG, newValue!=null);
    this.address = newValue;
@@ -744,9 +828,9 @@ public void setAddress(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the city line for this record.
+  * @param newValue the city line for this record.
+  */
 public void setCity(String newValue) {
    setFlags(CITY_FLAG, newValue!=null);
    this.city = newValue;
@@ -754,9 +838,9 @@ public void setCity(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the company line for this record.
+  * @param newValue the company line for this record.
+  */
 public void setCompany(String newValue) {
    setFlags(COMPANY_FLAG, newValue!=null);
    this.company = newValue;
@@ -764,9 +848,9 @@ public void setCompany(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the country line for this record.
+  * @param newValue the country line for this record.
+  */
 public void setCountry(String newValue) {
    setFlags(COUNTRY_FLAG, newValue!=null);
    this.country = newValue;
@@ -774,19 +858,19 @@ public void setCountry(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String[]
- * TODO: set flags
- */
+/** Sets the custom fields for this record.
+  * @param newValue an array containing the data for the custom fields.
+  */
 public void setCustomFields(java.lang.String newValue[]) {
     customFields = newValue;
 }
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String[]
- */
+/** Sets the specified custom field to the specified data.
+  * @param newValue the data to set in the specified custom field.
+  * @param the custom field index to write the data to.
+  */
 public void setCustomField(java.lang.String newValue, int num) {
    if (num < 0 || num > MAX_CUSTOMFIELDS) return;
    int FLAG;
@@ -807,18 +891,18 @@ public void setCustomField(java.lang.String newValue, int num) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue int
- */
+/** Sets the display for list bitmap to the specified value.
+  * @param newValue the new value for the display for list bitmap.
+  */
 public void setDisplayForList(int newValue) {
    this.displayForList = newValue;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the given name field for this record.
+  * @param newValue the given name field for this record.
+  */
 public void setGivenName(String newValue) {
    setFlags(GIVENNAME_FLAG, newValue!=null);
    this.givenName = newValue;
@@ -826,9 +910,9 @@ public void setGivenName(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the note for this record.
+  * @param newValue the note for this record.
+  */
 public void setNote(String newValue) {
    setFlags(NOTE_FLAG, newValue!=null);
    this.note = newValue;
@@ -836,54 +920,51 @@ public void setNote(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param num int[]
- */
+/** Sets the telephone fields for this record.
+  * @param tmpOrders the new phone field orders for this object.
+  */
 public void setPhoneFields(int tmpOrders[]) {
     phoneFieldOrders = tmpOrders;
-}
+} // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * sets the type of a phone
- * @param num which phone entry
- * @param newValue the new type for the given phone entry 
- * @deprecated use setPhoneType (changed parameter sequence matching  
- * setPhone to avoid confusion)
- */
+/** Sets the type of a phone.
+  * @param num the phone entry index to set.
+  * @param newValue the new type for the given phone entry.
+  * @deprecated use setPhoneType (changed parameter sequence matching setPhone to avoid confusion).
+  */
 public void setPhoneField(int num, int newValue) {
    if (num < 0 || num > MAX_PHONES) return;
    phoneFieldOrders[num % MAX_PHONES]=newValue;
-}
+} // end-method
 
 //--------------------------------------------------------------------------
 
-/**
- * sets the type of a phone
- * @param newValue the new type for the given phone entry 
- * @param num which phone entry
- */
+/** Sets the type of a phone field.
+  * @param newValue the new type for the given phone entry. 
+  * @param num the index number for the phone type to set.
+  */
 public void setPhoneType(int newValue, int num) {
    if (num < 0 || num > MAX_PHONES) return;
    phoneFieldOrders[num % MAX_PHONES]=newValue;
-}
+} // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String[]
- * TODO: set flags
- */
+/** Set the phone data array to the specified value.
+  * @param newValue a new array containing phone data.
+  */
 public void setPhones(java.lang.String newValue[]) {
     this.phones = newValue;
-}
+} // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String[]
- */
+/** Sets the specified phone field to the specified value.
+  * @param newValue the data to write to the specified phone entry.
+  * @param num the index of the phone entry to write the specified data to.
+  */
 public void setPhone(java.lang.String newValue, int num) {
     if (num<0 || num > MAX_PHONES) return;
     int FLAG;
@@ -906,9 +987,9 @@ public void setPhone(java.lang.String newValue, int num) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the postal (zip) code line for this record.
+  * @param newValue the postal code line for this record.
+  */
 public void setPostalCode(String newValue) {
    setFlags(POSTALCODE_FLAG, newValue!=null);
    this.postalCode = newValue;
@@ -916,9 +997,9 @@ public void setPostalCode(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the province line for this record.
+  * @param newValue the province line for this record.
+  */
 public void setProvince(String newValue) {
    setFlags(PROVINCE_FLAG, newValue!=null);
    this.province = newValue;
@@ -926,18 +1007,20 @@ public void setProvince(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the state line for this record.
+  * Note that this method is functionally identical to setProvince().
+  * @see AddressRecord#setProvince
+  * @param newValue the state line for this record.
+  */
 public void setState(String newValue) {
    setProvince(newValue);
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the surname (family name) line for this record.
+  * @param newValue the surname line for this record.
+  */
 public void setSurname(String newValue) {
    setFlags(SURNAME_FLAG, newValue!=null);
    this.surname = newValue;
@@ -945,9 +1028,9 @@ public void setSurname(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @param newValue java.lang.String
- */
+/** Sets the title (honourific) line for this record.
+  * @param newValue the title line for this record.
+  */
 public void setTitle(String newValue) {
    setFlags(TITLE_FLAG, newValue!=null);
    this.title = newValue;
@@ -955,9 +1038,9 @@ public void setTitle(String newValue) {
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- */
+/** Converts this address record to a human-readable String.
+  * @return this address record as a human-readable String.
+  */
 public String toString() {
    if (checkAttribute(DLPRecord.DELETED)) return resJSyncManResources.getString("Deleted")+"\n";
 
@@ -990,10 +1073,12 @@ public String toString() {
 
 // --------------------------------------------------------------------------
 
-/**
- * @return java.lang.String
- * @param appBlock jSyncManager.Protocol.Util.StdApps.AddressAppBlock
- */
+/** Converts this address record to a human-readable String, 
+  * using the specified Address Application Block object.
+  * Calls to this toString method, with a valid Address App Block object are more specific,
+  * as we are able to retreive custom field titles, and other database-global information.
+  * @return this address record as a human-readable String.
+  */
 public String toString(AddressAppBlock appBlock) {
    if (checkAttribute(DLPRecord.DELETED)) return resJSyncManResources.getString("Deleted")+"\n";
    if (appBlock==null) return toString();
