@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.21 2004/08/16 03:11:00 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.22 2004/10/21 10:03:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:11:00 $.
- * @version $Revision: 3.21 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/21 10:03:56 $.
+ * @version $Revision: 3.22 $
  */
 
 public final class ConduitHandler {
@@ -1161,6 +1161,10 @@ public void writeDatabase(DLPDatabase dbName) throws ConduitHandlerException, No
   * @param recordID the ID of the record to be written.
   * Set to 0 to allow the remote device to assign a suitable ID number.
   * @param attributes the record attributes.  See DLPRecord for valid attributes.
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#ARCHIVED
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#DELETED 
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#DIRTY
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#SECRET
   * @param category the category ID to write to.
   * @param data the record data to be written.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
@@ -1183,6 +1187,10 @@ public int writeRecord(byte dbID, byte flags, int recordID, byte attributes, byt
   * This method will write the specified record to the remote device.
   * @param dbID the open database handle to write to.
   * @param flags the record writing flags.  See DLPRecord for valid flags.
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#ARCHIVED
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#DELETED 
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#DIRTY
+  * @see org.jSyncManager.API.Protocol.Util.DLPRecord#SECRET
   * @param record the DLPRecord object to write.
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
