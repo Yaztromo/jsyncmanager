@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ParagraphData.java,v 1.1 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: ParagraphData.java,v 1.2 2004/12/15 03:36:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -33,16 +33,17 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 03:24:11 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 03:36:10 $.
+  * @version $Revision: 1.2 $
   */
 
 // ==========================================================================
 
 public class ParagraphData {
 
+   protected int size = 0;
    protected char attributes; // Extra spacing [0 - 7].
-   
+
    protected Vector functionVector = new Vector();
 
 // ==========================================================================
@@ -54,6 +55,97 @@ public ParagraphData() {
 // --------------------------------------------------------------------------
 
 public ParagraphData(char size, char attributes, byte[] buffer, byte offset) {
+   this.attributes = attributes;
+   parseParagraphData(buffer, offset);
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+public ParagraphData(char size, char attributes) {
+   this.attributes = attributes;
+   this.size = size;
+} // end-constructor
+
+// ==========================================================================
+
+public int getSize() {
+   int size = 0;
+   for(Enumeration e=functionVector.elements();e.hasMoreElements();) {
+      size+=((AbstractTextFunction)e.nextElement()).getLength();
+   } // end-for
+   
+   return size;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int getExtraSpacing() {
+   return attributes & 0x00000007;
+} // end-method
+ 
+// --------------------------------------------------------------------------
+
+public char getAttributes() {
+   return attributes;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void setExtraSpacing(int spacing) {
+   attributes = (char)((spacing > 7)?spacing%8:spacing);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public AbstractTextFunction getFunctionByIndex(int i) {
+   return (AbstractTextFunction)functionVector.elementAt(i);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int getFunctionCount() {
+   return functionVector.size();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public Enumeration getElements() {
+   return functionVector.elements();
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void addElement(AbstractTextFunction function) {
+   functionVector.addElement(function);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void removeElement(AbstractTextFunction function) {
+   functionVector.removeElement(function);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public void removeElementByIndex(int index) {
+   functionVector.removeElementAt(index);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int writeAsBytes(byte[] buffer, int offset) {
+   int i=offset;
+   
+   for(Enumeration e=functionVector.elements();e.hasMoreElements();) {
+      i = ((AbstractTextFunction)e.nextElement()).writeAsBytes(buffer, i);
+   } // end-for
+   
+   return i;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+public int parseParagraphData(byte[] buffer, int offset) {
    int i = offset;
    this.attributes = attributes;
    
@@ -156,81 +248,6 @@ public ParagraphData(char size, char attributes, byte[] buffer, byte offset) {
       i+=next.getLength();
       functionVector.addElement(next);
    } // end-while
-} // end-method
-
-// ==========================================================================
-
-public int getSize() {
-   int size = 0;
-   for(Enumeration e=functionVector.elements();e.hasMoreElements();) {
-      size+=((AbstractTextFunction)e.nextElement()).getLength();
-   } // end-for
-   
-   return size;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public int getExtraSpacing() {
-   return attributes & 0x00000007;
-} // end-method
- 
-// --------------------------------------------------------------------------
-
-public char getAttributes() {
-   return attributes;
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public void setExtraSpacing(int spacing) {
-   attributes = (char)((spacing > 7)?spacing%8:spacing);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public AbstractTextFunction getFunctionByIndex(int i) {
-   return (AbstractTextFunction)functionVector.elementAt(i);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public int getFunctionCount() {
-   return functionVector.size();
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public Enumeration getElements() {
-   return functionVector.elements();
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public void addElement(AbstractTextFunction function) {
-   functionVector.addElement(function);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public void removeElement(AbstractTextFunction function) {
-   functionVector.removeElement(function);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public void removeElementByIndex(int index) {
-   functionVector.removeElementAt(index);
-} // end-method
-
-// --------------------------------------------------------------------------
-
-public int writeAsBytes(byte[] buffer, int offset) {
-   int i=offset;
-   
-   for(Enumeration e=functionVector.elements();e.hasMoreElements();) {
-      i = ((AbstractTextFunction)e.nextElement()).writeAsBytes(buffer, i);
-   } // end-for
    
    return i;
 } // end-method

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerURLDataRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
+// $Id: PluckerURLDataRecord.java,v 1.3 2004/11/28 04:49:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerURLDataRecord extends PluckerAbstractDataRecord {
@@ -130,7 +130,11 @@ protected void parseFields() throws ParseException {
       System.arraycopy(data, PluckerAbstractDataRecord.PACKET_HEADER_SIZE, temp, 0, temp.length);
       
       try {
-         workingData = PluckerAbstractDataRecord.zlibDecompress(temp, decompressedDataSize);
+         if (getIndexRecord().getCompressionType() == PluckerIndexRecord.ZLIB_COMPRESSED) {
+            workingData = PluckerAbstractDataRecord.zlibDecompress(temp, decompressedDataSize);
+         } else if (getIndexRecord().getCompressionType() == PluckerIndexRecord.DOC_COMPRESSION) {
+            workingData = PluckerAbstractDataRecord.docDecompress(temp);
+         } // end-if
       } catch (java.util.zip.DataFormatException e) {
          throw new ParseException(e.toString());
       } // end-catch
