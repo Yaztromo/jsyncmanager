@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.5 2003/04/13 22:48:08 yaztromo Exp $
+// $Id: DLPDatabase.java,v 1.6 2003/05/12 14:20:26 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.util.Vector;
 /** DLPDatabase class.
   * This class holds a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/12 14:20:26 $.
+  * @version $Revision: 1.6 $
   */
   
 public class DLPDatabase implements Serializable {
@@ -409,7 +409,7 @@ public int getElements() {
 
 // --------------------------------------------------------------------------
 /** Get sort block in the form of a DLPBlock.
- * @retyrn DLPBlock.
+ * @return DLPBlock.
  */
 public DLPBlock getSortBlock() {
 	return sortBlock;
