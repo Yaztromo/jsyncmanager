@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookRecordEntry.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: DateBookRecordEntry.java,v 3.3 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A single entry record for a DateBookRecord.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.3 $
   */
 
 public class DateBookRecordEntry implements java.io.Serializable {
@@ -709,9 +709,7 @@ public String toString() {
    sb.append('\n');   
 
    return sb.toString();
-}
-
- // end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
