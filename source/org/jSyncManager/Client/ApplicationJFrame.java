@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -41,12 +41,13 @@ import org.jSyncManager.API.Threads.*;
  * @version 1.0
  */
 
-public class ApplicationJFrame extends JFrame {
+public class ApplicationJFrame extends JFrame implements WindowListener {
 
   private final static String LOGO_ICON = "org/jSyncManager/Client/Resources/Images/logo_small.png";
   private final static String BACKGROUND_IMAGE = "org/jSyncManager/Client/Resources/Images/background.png";
 
   public ApplicationJFrame(UserPreferences preferences) throws Exception {
+    addWindowListener(this);
 
     // This block loads from inside a jar
     // load the icon
@@ -82,5 +83,49 @@ public class ApplicationJFrame extends JFrame {
     this.pack();
 
   }
+
+/** Method to handle events for the WindowListener interface. 
+  * @param windowevent java.awt.event.WindowEvent.
+  */
+
+public void windowActivated(WindowEvent windowevent) {
+}
+/** Method to handle events for the WindowListener interface. 
+  * @param windowevent java.awt.event.WindowEvent.
+  */
+
+public void windowClosed(WindowEvent windowevent) {
+   System.exit(0);
+}
+/** Method to handle events for the WindowListener interface. 
+  * @param windowevent java.awt.event.WindowEvent.
+  */
+
+public void windowClosing(WindowEvent windowevent) {
+}
+/** Method to handle events for the WindowListener interface. 
+  * @param windowevent java.awt.event.WindowEvent.
+  */
+
+public void windowDeactivated(WindowEvent windowevent) {
+}
+/** Method to handle events for the WindowListener interface. 
+  * @param windowevent java.awt.event.WindowEvent.
+  */
+
+public void windowDeiconified(WindowEvent windowevent) {
+}
+/** Method to handle events for the WindowListener interface. 
+  * @param windowevent java.awt.event.WindowEvent.
+  */
+
+public void windowIconified(WindowEvent windowevent) {
+}
+/** Method to handle events for the WindowListener interface. 
+  * @param windowevent java.awt.event.WindowEvent.
+  */
+
+public void windowOpened(WindowEvent windowevent) {
+}
 
 }
