@@ -20,25 +20,23 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AboutDialog.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
+// $Id: AboutDialog.java,v 1.3 2003/03/01 01:35:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
-
-/**
- * <p>Title: </p>
- * <p>Description: </p>
- * <p>Copyright: Copyright (c) 2003</p>
- * <p>Company: </p>
- * @author unascribed
- * @version 1.0
- */
 
 import javax.swing.*;
 import java.awt.Frame;
 import java.util.ResourceBundle;
 
 import org.jSyncManager.API.Threads.Synchronizer;
+
+/** The About Dialog.
+  * This class contains the data from the jSyncManager About Dialog.
+  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class AboutDialog extends JDialog {
 

@@ -20,12 +20,21 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: LogStream.java,v 1.1 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
 import java.io.*;
+
+/** The Log Stream class.
+  * This class acts as a standard Output Stream implementation that can send
+  * complete lines to a method provided by a LogStreamInterface implementor.
+  * @see LogStreamInterface
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 // ==========================================================================
 

@@ -20,22 +20,20 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 1.3 2003/03/01 06:49:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
-/**
- * <p>Title: </p>
- * <p>Description: </p>
- * <p>Copyright: Copyright (c) 2003</p>
- * <p>Company: </p>
- * @author unascribed
- * @version 1.0
- */
-
 import javax.swing.*;
 import java.util.ResourceBundle;
+
+/** The main menu bar class.
+  * This class handled the menu bar for the jSyncmanager Swing GUI.
+  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
 

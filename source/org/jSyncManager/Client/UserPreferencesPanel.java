@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UserPreferencesPanel.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
+// $Id: UserPreferencesPanel.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -31,14 +31,12 @@ import java.io.File;
 import java.awt.FlowLayout;
 import java.util.ResourceBundle;
 
-/**
- * <p>Title: </p>
- * <p>Description: </p>
- * <p>Copyright: Copyright (c) 2003</p>
- * <p>Company: </p>
- * @author unascribed
- * @version 1.0
- */
+/** The User Preferences Panel.
+  * This class contains the user preferences panel.
+  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class UserPreferencesPanel extends JPanel {
 

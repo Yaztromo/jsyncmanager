@@ -20,19 +20,10 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
+// $Id: LogJFrame.java,v 1.3 2003/03/01 06:49:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
-
-/**
- * <p>Title: </p>
- * <p>Description: </p>
- * <p>Copyright: Copyright (c) 2003</p>
- * <p>Company: </p>
- * @author unascribed
- * @version 1.0
- */
 
 import javax.swing.*;
 import java.io.IOException;
@@ -45,6 +36,13 @@ import java.awt.event.ActionEvent;
 import java.util.ResourceBundle;
 
 import org.jSyncManager.Client.GUIParts.*;
+
+/** The Log Frame.
+  * This class contains the frame for the sync log.
+  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class LogJFrame extends JFrame {
 

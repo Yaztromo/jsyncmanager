@@ -20,21 +20,15 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionPanel.java,v 1.2 2003/03/01 01:17:20 yaztromo Exp $
+// $Id: ConnectionPanel.java,v 1.3 2003/03/01 02:59:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
 import javax.swing.*;
-
-/**
- * <p>Title: </p>
- * <p>Description: </p>
- * <p>Copyright: Copyright (c) 2003</p>
- * <p>Company: </p>
- * @author unascribed
- * @version 1.0
- */
+import java.awt.*;
+import java.util.*;
+import java.io.*;
 
 import org.jSyncManager.Client.Layout.TableLayout;
 import org.jSyncManager.API.Threads.Synchronizer;
@@ -42,9 +36,12 @@ import org.jSyncManager.Transport.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.Client.GUIParts.DetailedErrorMessageDialog;
 
-import java.awt.*;
-import java.util.*;
-import java.io.*;
+/** The Connection Panel.
+  * This class handles the Connections (Transports) panel.
+  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class ConnectionPanel extends AbstractSettingsPanel {
 

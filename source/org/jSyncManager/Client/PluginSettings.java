@@ -20,25 +20,22 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddConduitDialog.java,v 1.4 2003/02/13 07:29:02 yaztromo Exp $
+// $Id: PluginSettings.java,v 1.1 2003/02/28 04:11:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
 
-import javax.swing.JPanel;
-
-/**
- * <p>Title: Plugin Settings Panel</p>
- * <p>Description: Encapsulates all of the settings information for a plugin. </p>
- * <p>Copyright: Copyright (c) 2003</p>
- * <p>Company: </p>
- * @author unascribed
- * @version 1.0
- */
-
-import org.jSyncManager.Client.Layout.TableLayout;
 import javax.swing.*;
 import java.awt.FlowLayout;
+
+import org.jSyncManager.Client.Layout.TableLayout;
+
+/** Plugin Settings Panel.
+  * Encapsulates all of the settings information for a plugin. 
+  * @author Ian DALLAS &lt;occupant@iandallas.com&gt;
+  * <br>Last modified by: $Author$ on $Date$.
+  * @version $Revision$
+  */
 
 public class PluginSettings {
 
