@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: BeginTableRowFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: BeginTableRowFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class BeginTableRowFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x90; 	//Begin new table row 	0 	 
+   public static final byte FUNCTION_ID = (byte)0x90; 	//Begin new table row 	0 	 
    protected static final int SIZE_BEGIN_TABLE_ROW = 2;
 
 // ==========================================================================
@@ -39,7 +39,7 @@ public BeginTableRowFunction() {
 
 // --------------------------------------------------------------------------
 
-BeginTableRowFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public BeginTableRowFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

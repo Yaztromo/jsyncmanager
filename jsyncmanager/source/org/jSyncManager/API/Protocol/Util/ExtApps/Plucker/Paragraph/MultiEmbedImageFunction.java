@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MultiEmbedImageFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: MultiEmbedImageFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class MultiEmbedImageFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x5C; 	//Multiple embedded image 	4 	alternate image record ID, image record ID
+   public static final byte FUNCTION_ID = (byte)0x5C; 	//Multiple embedded image 	4 	alternate image record ID, image record ID
    protected static final int SIZE_MULTI_EMBED_IMAGE = 6;
    
    protected char altImageRecordID;
@@ -46,7 +46,7 @@ public MultiEmbedImageFunction(char altID, char imgID) {
 
 // --------------------------------------------------------------------------
 
-MultiEmbedImageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public MultiEmbedImageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

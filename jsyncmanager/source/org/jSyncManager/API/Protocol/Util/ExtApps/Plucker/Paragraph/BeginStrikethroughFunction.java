@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: BeginStrikethroughFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: BeginStrikethroughFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class BeginStrikethroughFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x70; 	//Strike-through text begins 	0 	no data
+   public static final byte FUNCTION_ID = (byte)0x70; 	//Strike-through text begins 	0 	no data
    protected static final int SIZE_BEGIN_STRIKETHROUGH = 2;
 
 // ==========================================================================
@@ -39,7 +39,7 @@ public BeginStrikethroughFunction() {
 
 // --------------------------------------------------------------------------
 
-BeginStrikethroughFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public BeginStrikethroughFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

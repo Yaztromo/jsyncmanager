@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnicodeChar32Function.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: UnicodeChar32Function.java,v 1.3 2004/12/15 07:11:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class UnicodeChar32Function extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x85; 	//32-bit Unicode character 	5 	alternate text length, 32-bit unicode character
+   public static final byte FUNCTION_ID = (byte)0x85; 	//32-bit Unicode character 	5 	alternate text length, 32-bit unicode character
    protected static final int SIZE_UNICODE_CHAR_32 = 7;
    
    protected byte alternateTextLength;
@@ -46,7 +46,7 @@ public UnicodeChar32Function(byte length, int c) {
 
 // --------------------------------------------------------------------------
 
-UnicodeChar32Function(byte[] buffer, int offset) throws InvalidFunctionException {
+public UnicodeChar32Function(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SetTextColourFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: SetTextColourFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -32,7 +32,7 @@ import java.awt.Color;
 // ==========================================================================
 
 public class SetTextColourFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x53; 	//Set text color 	3 	8-bit red, 8-bit green, 8-bit blue
+   public static final byte FUNCTION_ID = (byte)0x53; 	//Set text color 	3 	8-bit red, 8-bit green, 8-bit blue
    protected static final int SIZE_SET_TEXT_COLOUR = 5;
    
    protected byte red;
@@ -59,7 +59,7 @@ public SetTextColourFunction(Color c) {
 
 // --------------------------------------------------------------------------
 
-SetTextColourFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public SetTextColourFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ChangeFontPageFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: ChangeFontPageFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class ChangeFontPageFunction extends AbstractTextFunction {
-   protected static final byte FUNCTION_ID = (byte)0x8A; 	//Change font page 	2 	font record ID
+   public static final byte FUNCTION_ID = (byte)0x8A; 	//Change font page 	2 	font record ID
    protected static final int SIZE_CHANGE_FONT_PAGE = 4;
    
    protected char recordID;
@@ -44,7 +44,7 @@ public ChangeFontPageFunction(char recID) {
 
 // --------------------------------------------------------------------------
 
-ChangeFontPageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public ChangeFontPageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

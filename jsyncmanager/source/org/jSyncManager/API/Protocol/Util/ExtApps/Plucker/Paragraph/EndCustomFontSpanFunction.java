@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: EndCustomFontSpanFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: EndCustomFontSpanFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class EndCustomFontSpanFunction extends AbstractTextFunction {
-   protected static final byte FUNCTION_ID = (byte)0x88; 	//End custom font span 	0 	 
+   public static final byte FUNCTION_ID = (byte)0x88; 	//End custom font span 	0 	 
    protected static final int SIZE_END_CUSTOM_FONT_SPAN = 2;
    
    protected char recordID;
@@ -41,7 +41,7 @@ public EndCustomFontSpanFunction(char recID) {
 
 // --------------------------------------------------------------------------
 
-EndCustomFontSpanFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public EndCustomFontSpanFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

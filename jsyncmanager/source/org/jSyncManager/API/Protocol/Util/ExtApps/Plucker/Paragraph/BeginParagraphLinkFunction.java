@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: BeginParagraphLinkFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: BeginParagraphLinkFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class BeginParagraphLinkFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x0C; 	//Paragraph link begins 	4 	record ID, paragraph offset
+   public static final byte FUNCTION_ID = (byte)0x0C; 	//Paragraph link begins 	4 	record ID, paragraph offset
    protected static final byte SIZE_BEGIN_PARAGRAPH_LINK = 6;
    
    protected char recordID;
@@ -46,7 +46,7 @@ public BeginParagraphLinkFunction(char recID, char offset) {
 
 // --------------------------------------------------------------------------
 
-BeginParagraphLinkFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public BeginParagraphLinkFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

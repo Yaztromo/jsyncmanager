@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextString.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: TextString.java,v 1.3 2004/12/15 07:11:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -31,7 +31,7 @@ import org.jSyncManager.API.Tools.StringManipulator;
 
 public class TextString extends AbstractTextFunction {
 
-   static final byte FUNCTION_ID = -1;
+   public static final byte FUNCTION_ID = -1;
    
    protected String text;
 
@@ -44,7 +44,7 @@ public TextString(String s) {
 
 // --------------------------------------------------------------------------
 
-TextString(byte[] buffer, int offset) {
+public TextString(byte[] buffer, int offset) {
    super(FUNCTION_ID);
 
    int len = StringManipulator.getCharArrayLength(buffer, offset);

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SetFontFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: SetFontFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class SetFontFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x11; 	//Set font 	1 	font specifier
+   public static final byte FUNCTION_ID = (byte)0x11; 	//Set font 	1 	font specifier
    protected static final int SIZE_SET_FONT =  3;
    
    public static final byte REGULAR_TEXT = 0; 	// Regular text. 	stdFont 	stdFont
@@ -57,7 +57,7 @@ public SetFontFunction(byte fontID) {
 
 // --------------------------------------------------------------------------
 
-SetFontFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public SetFontFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

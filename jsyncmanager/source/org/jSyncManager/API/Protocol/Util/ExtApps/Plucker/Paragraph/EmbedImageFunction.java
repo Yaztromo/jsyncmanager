@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: EmbedImageFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: EmbedImageFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class EmbedImageFunction extends AbstractTextFunction {
-   protected static final byte FUNCTION_ID = (byte)0x1A;  	//Embedded image 	2 	image record ID
+   public static final byte FUNCTION_ID = (byte)0x1A;  	//Embedded image 	2 	image record ID
    protected static final int SIZE_EMBED_IMAGE = 4;
    
    protected char recordID;
@@ -44,7 +44,7 @@ public EmbedImageFunction(char recID) {
 
 // --------------------------------------------------------------------------
 
-EmbedImageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public EmbedImageFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

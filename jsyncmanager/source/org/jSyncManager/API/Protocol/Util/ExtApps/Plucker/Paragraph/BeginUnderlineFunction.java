@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: BeginUnderlineFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: BeginUnderlineFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class BeginUnderlineFunction extends AbstractTextFunction {
-   protected static final byte FUNCTION_ID = (byte)0x60; 	//Underline text begins 	0 	no data
+   public static final byte FUNCTION_ID = (byte)0x60; 	//Underline text begins 	0 	no data
    protected static final int SIZE_BEGIN_UNDERLINE = 2;
 
 // ==========================================================================
@@ -39,7 +39,7 @@ public BeginUnderlineFunction() {
 
 // --------------------------------------------------------------------------
 
-BeginUnderlineFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public BeginUnderlineFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: EndLinkFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: EndLinkFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class EndLinkFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x08; 	//Link ends 	0 	no data
+   public static final byte FUNCTION_ID = (byte)0x08; 	//Link ends 	0 	no data
    protected static final int SIZE_END_LINK = 2;
    
    protected char recordID;
@@ -41,7 +41,7 @@ public EndLinkFunction() {
 
 // --------------------------------------------------------------------------
 
-EndLinkFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public EndLinkFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: BeginCustomFontSpanFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: BeginCustomFontSpanFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class BeginCustomFontSpanFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x8E; 	//Begin custom font span 	6 	font page record ID, X page position, Y page position
+   public static final byte FUNCTION_ID = (byte)0x8E; 	//Begin custom font span 	6 	font page record ID, X page position, Y page position
    protected static final int SIZE_BEGIN_CUSTOM_FONT_SPAN = 8;
    
    protected char recordID;
@@ -48,7 +48,7 @@ public BeginCustomFontSpanFunction(char recID, char x, char y) {
 
 // --------------------------------------------------------------------------
 
-BeginCustomFontSpanFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public BeginCustomFontSpanFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

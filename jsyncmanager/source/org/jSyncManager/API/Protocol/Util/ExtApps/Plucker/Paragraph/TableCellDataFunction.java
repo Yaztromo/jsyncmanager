@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TableCellDataFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: TableCellDataFunction.java,v 1.3 2004/12/15 07:11:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class TableCellDataFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x97; 	//Table cell data 	7 	8-bit alignment, 16-bit image record ID, 8-bit columns, 8-bit rows, 16-bit text length
+   public static final byte FUNCTION_ID = (byte)0x97; 	//Table cell data 	7 	8-bit alignment, 16-bit image record ID, 8-bit columns, 8-bit rows, 16-bit text length
    protected static final int SIZE_TABLE_CELL_DATA = 9;
 
    protected byte alignment;
@@ -52,7 +52,7 @@ public TableCellDataFunction(byte alignment, char imageRecordID, byte columns, b
 
 // --------------------------------------------------------------------------
 
-TableCellDataFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public TableCellDataFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

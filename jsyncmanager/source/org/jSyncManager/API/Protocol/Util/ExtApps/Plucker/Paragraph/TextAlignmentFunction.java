@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TextAlignmentFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: TextAlignmentFunction.java,v 1.3 2004/12/15 07:11:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -30,7 +30,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 // ==========================================================================
 
 public class TextAlignmentFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x29; 	//Alignment of text 	1 	alignment
+   public static final byte FUNCTION_ID = (byte)0x29; 	//Alignment of text 	1 	alignment
    protected static final int SIZE_TEXT_ALIGNMENT = 3;
    
    public static final byte LEFT_ALIGNMENT = 0;
@@ -49,7 +49,7 @@ public TextAlignmentFunction(byte alignment) {
 
 // --------------------------------------------------------------------------
 
-TextAlignmentFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public TextAlignmentFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 

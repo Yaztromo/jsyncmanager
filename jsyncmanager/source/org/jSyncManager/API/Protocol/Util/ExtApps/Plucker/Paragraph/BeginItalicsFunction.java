@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: BeginItalicsFunction.java,v 1.2 2004/12/15 03:24:11 yaztromo Exp $
+// $Id: BeginItalicsFunction.java,v 1.3 2004/12/15 07:11:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Paragraph;
 // ==========================================================================
 
 public class BeginItalicsFunction extends AbstractTextFunction {
-   static final byte FUNCTION_ID = (byte)0x40; 	//Italic text begins 	0 	no data
+   public static final byte FUNCTION_ID = (byte)0x40; 	//Italic text begins 	0 	no data
    protected static final int SIZE_BEGIN_ITALICS = 2;
 
 // ==========================================================================
@@ -39,7 +39,7 @@ public BeginItalicsFunction() {
 
 // --------------------------------------------------------------------------
 
-BeginItalicsFunction(byte[] buffer, int offset) throws InvalidFunctionException {
+public BeginItalicsFunction(byte[] buffer, int offset) throws InvalidFunctionException {
    super(FUNCTION_ID);
    int i=offset;
 
