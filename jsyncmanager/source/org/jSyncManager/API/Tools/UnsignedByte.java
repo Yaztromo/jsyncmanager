@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 3.6 2004/08/03 05:13:22 yaztromo Exp $
+// $Id: UnsignedByte.java,v 3.7 2004/08/22 23:33:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 05:13:22 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/22 23:33:44 $.
+  * @version $Revision: 3.7 $
   */
 
 public final class UnsignedByte {
@@ -59,7 +59,7 @@ private UnsignedByte() {
 public static byte increment(byte b) {
 	if(b == 127) return -128;
 	else return ++b;
-}
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ public static byte increment(byte b) {
 public static int intValue(byte b) {
 	if(b >= 0) return b;
 	else return 256 + b;
-}
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ public static String toString(byte b) {
 	else c1 = (char)(i % 16 + 55);
 
 	return new String("" + c + "" + c1);
-}
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -104,7 +104,7 @@ public static String toString(byte b) {
 
 public static char unsignedBytes2Char(byte b1, byte b2) {
    return (char)((intValue(b1) << 8) | intValue(b2));
-}
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -118,7 +118,7 @@ public static char unsignedBytes2Char(byte b1, byte b2) {
 
 public static int unsignedBytes2Int(byte b1, byte b2, byte b3, byte b4) {
    return (intValue(b1) << 24) | (intValue(b2) << 16) | (intValue(b3) << 8) | intValue(b4);
-}
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -133,7 +133,7 @@ public static int unsignedBytes2Int(byte b1, byte b2, byte b3, byte b4) {
 
 public static String toString(byte[] b, int length) {
    return toString(b, 0, length);
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -200,7 +200,7 @@ public static String toString(byte[] b, int startPos, int length) {
    } /* endif */
 
    return sb.toString();   
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -217,7 +217,7 @@ public static char[] unsignedByteArrayToCharArray(byte[] inBuffer) {
    
    for(int i=0;i<ret.length;i++) ret[i]=UnsignedByte.unsignedBytes2Char(inBuffer[k++], inBuffer[k++]);
    return ret;
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -231,7 +231,7 @@ public static char[] unsignedByteArrayToCharArray(byte[] inBuffer) {
 
 public static String toString(byte[] b) {
    return UnsignedByte.toString(b, b.length);
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -245,7 +245,7 @@ public static int copyCharToByteArray(char value, byte[] dest, int index) {
    dest[index] = (byte)((value & 0xFF00) >> 8);
    dest[index+1] = (byte)(value & 0x00FF);
    return index+2;
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -262,7 +262,7 @@ public static int copyIntToByteArray(int value, byte[] dest, int index) {
    dest[index+3] = (byte)((value & 0x000000FF));
    
    return index+4;
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -281,7 +281,7 @@ public static int copyLongToByteArray4(long value, byte[] dest, int index) {
    dest[index+3] = (byte)((value & 0x00000000000000FFL));
    
    return index+4;
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -304,7 +304,7 @@ public static int copyLongToByteArray(long value, byte[] dest, int index) {
    dest[index+7] = (byte)((value & 0x00000000000000FFL));
    
    return index+8;
-} // end-method
+} // end-static-method
 
 // --------------------------------------------------------------------------
 
@@ -320,7 +320,7 @@ public static long unsignedBytes2Long4(byte b1, byte b2, byte b3, byte b4) {
          | ((long)b2 << 16)
          | ((long)b3 << 8)
          | (long)b4);
-} // end-method
+} // end-static-method
 
 // ==========================================================================
 
