@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitManager.java,v 1.6 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: ConduitManager.java,v 1.7 2003/09/13 19:08:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Protocol.Util.*;
  * a mechanism for the ConduitHandler to ruquest this information from the
  * underlying synchronization application.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/09/13 19:08:27 $.
+ * @version $Revision: 1.7 $
  */
 
 public interface ConduitManager {
@@ -54,7 +54,6 @@ public interface ConduitManager {
  * @param text an entry for the Palm's sync log.  Note that in general these
  * are provided without a carrige return or linefeed at the end, so you'll
  * have to provide them yourself, as necessary.
- * @param text the String to append to the Palm sync log.
  */
 
 void appendToPalmSyncLog(String text);
