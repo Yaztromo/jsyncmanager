@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPCardInfo.java,v 1.5 2003/04/23 03:20:19 yaztromo Exp $
+// $Id: DLPCardInfo.java,v 1.6 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -31,13 +31,14 @@ import java.io.Serializable;
 
 // ==========================================================================
 
-/** DLPCardInfo class.
-  * This class hold info on memory card information.
+/** A class to hold information on a handheld memory card.
+  * This class hold info on memory card information.  As this information is 
+  * typically burned into the memory card itself, instancef of 
+  * this class is not writable to the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:19 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+  * @version $Revision: 1.6 $
   */
-
 public class DLPCardInfo implements Serializable {
    /** A field to store the card number.                                   */
 	private int cardNumber=0;

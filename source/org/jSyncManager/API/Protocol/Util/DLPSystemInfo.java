@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPSystemInfo.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DLPSystemInfo.java,v 1.5 2003/05/13 07:13:12 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,10 +35,9 @@ import java.io.Serializable;
 /** The DLP System Info object class.
   * This class holds system information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 07:13:12 $.
+  * @version $Revision: 1.5 $
   */
-
 public class DLPSystemInfo implements Serializable {
    /** The ROM version of the device.                                   */
 	private int romVersion=0;

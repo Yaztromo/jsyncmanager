@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPResource.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DLPResource.java,v 1.5 2003/05/08 04:34:21 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -31,11 +31,11 @@ import java.io.Serializable;
 
 // ==========================================================================
 
-/** DLPResource class.
+/** A class to store a handheld database resource.
   * This class holds a single data resource.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
+  * @version $Revision: 1.5 $
   */
 public class DLPResource implements Serializable {
    /** A field to hold the resource type value.                            */

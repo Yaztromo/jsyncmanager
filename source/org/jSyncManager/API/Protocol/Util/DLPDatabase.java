@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.7 2003/05/12 14:22:15 dingodave Exp $
+// $Id: DLPDatabase.java,v 1.8 2003/05/12 14:28:00 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -33,13 +33,14 @@ import java.util.Vector;
 
 // ==========================================================================
 
-/** DLPDatabase class.
-  * This class holds a single database.
+/** A class representing an entire handheld database.
+  * This class holds a single database.  Note that this construct is not directly 
+  * readable or writable to or from a handheld device -- instead it's a container class 
+  * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/12 14:22:15 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/12 14:28:00 $.
+  * @version $Revision: 1.8 $
   */
-  
 public class DLPDatabase implements Serializable {
 	private boolean isResourceDB;
 	private Vector data;
@@ -47,23 +48,60 @@ public class DLPDatabase implements Serializable {
 	private DLPBlock applicationBlock;
 	private DLPBlock sortBlock;
 
-	public static final byte RAM_BASED_DB_FLAG = -128;
-	public static final byte ROM_BASED_DB_FLAG = 64;
-	public static final byte READ_MULTI_FLAG = 32;
+   /** A flag to denate that this is a RAM-based database.                    */
+	public static final byte RAM_BASED_DB_FLAG = (byte)0x80;
+
+   /** A flag to denate that this is a ROM-based database.                    */
+	public static final byte ROM_BASED_DB_FLAG = (byte)0x40;
+
+   /** A flag to denote that during a call to read the database list, multiple
+     * entries are allowed in the response.
+     */
+	public static final byte READ_MULTI_FLAG = (byte)0x20;
+
+   /** A flag to denote that this is a resource (application) database.       */
 	public static final char RESOURCE_DATABASE = 1;
+
+   /** A flag to denote that this database is flagged as read-only.           */
 	public static final char READ_ONLY = 2;
+
+   /** A flag to denote that the app info block is dirty (modified).          */
 	public static final char APP_INFO_DIRTY = 4;
+
+   /** A flag to denote that this database should be backed up at sync time.  */
 	public static final char BACKUP_FLAG = 8;
+
+   /** A flag to denote that it's okay to write a newer version of this database
+     * with a different name if this database is currently open.
+     */
 	public static final char INSTALL_NEWER = 16;
+
+   /** A flag to denote that the handheld should be reset after the installation of this database.
+     */
 	public static final char RESET_AFTER_INSTALL = 32;
+
+   /** A flag to denote that this database should employ copy protection.
+     * Copy protection is typically used to prevent IR beaming of the database.
+     */
 	public static final char COPY_PREVENTION = 128;
+
+   /** A flag to denote that the database is open.                            */
 	public static final char DB_OPEN = 32768;
+
+   /** A flag to denote that the database should be opened in read mode.      */
 	public static final byte READ_MODE = -128;
+
+   /** A flag to denote that the database should be opened in write mode.     */
 	public static final byte WRITE_MODE = 64;
+
+   /** A flag to denote that the database should be opened in exclusive mode. */
 	public static final byte EXCLUSIVE_MODE = 32;
+
+   /** A flag to denote that secret records should be shown.                  */
 	public static final byte SHOW_SECRET = 16;
 
 // ==========================================================================
+
 /** DLPDatabase default constructor
  */
 private DLPDatabase() {
@@ -75,6 +113,7 @@ private DLPDatabase() {
 } // end-constructor
 
 // --------------------------------------------------------------------------
+
 /** DLPDatabase constructor, with a flag denoting whether this is a resource DB 
  * or not, and the DLPDatabaseInfo block.
  * @param flag boolean flag denoting whether this is a resource DB or not.
@@ -91,6 +130,7 @@ public DLPDatabase(boolean flag, DLPDatabaseInfo dlpdatabaseinfo) {
 } // end-constructor
 
 // ==========================================================================
+
 /** Add an element in the form of a DLPRecord to the database.
  * @param dlprecord DLPRecord to be inserted.
  */
@@ -108,6 +148,7 @@ public void addElement(DLPResource dlpresource) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Convert a byte array block to a file.
  * This returns null.
  */
@@ -116,6 +157,7 @@ public byte[] convert2File() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Export a database to a java.io.File.
  * @param s String name of file to export to.
  */
@@ -129,6 +171,7 @@ public void exportDatabase(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Export a database to a PDB-format file.
  * @param s String name of file to export to.
  */
@@ -267,6 +310,7 @@ private void exportPDB(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Export a PRC-format file.
  * @param s String name of file to export to.
  */
@@ -374,6 +418,7 @@ private void exportPRC(String s) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get DLPBlock application block.
  * @return DLPBlock.
  */
@@ -382,6 +427,7 @@ public DLPBlock getApplicationBlock() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get DLPDatabaseInfo object.
  * @return DLPDatabaseInfo.
  */
@@ -390,6 +436,7 @@ public DLPDatabaseInfo getDatabaseInfo() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get an element from the database by index <code>i</code>.
  * @param i int index to element requested.
  * @return java.lang.Object.
@@ -400,6 +447,7 @@ public Object getElement(int i) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get number of elements in the database.
  * @return int.
  */
@@ -408,6 +456,7 @@ public int getElements() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Get sort block in the form of a DLPBlock.
  * @return DLPBlock.
  */
@@ -425,6 +474,7 @@ String getUniqueDBID() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Import a database from an InputStream.
  * @param inputStream InputStream to read for import.
  * @throws DatabaseFormatException.
@@ -534,6 +584,7 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Import DLPDatabase from File given the String filename.
  * @param filename String filename to import from.
  * @throws DatabaseFormatException.
@@ -607,6 +658,7 @@ public static DLPDatabase importFromURL(URL url) throws DatabaseFormatException 
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Return boolean denoting whether this is a Resource DB or not.
  * @return boolean.
  */
@@ -615,6 +667,7 @@ public boolean isResourceDB() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Read a stream input and return a byte[] buffer for parsing.
  * @param stream java.io.InputStream stream to be read..
  * @throws java.lang.Exception.
@@ -661,6 +714,7 @@ private static byte[] readStream(InputStream stream) throws Exception {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the ApplicationBlock from a DLPBlock object.
  * @param dlpblock DLPBlock.
  */
@@ -669,6 +723,7 @@ public void setApplicationBlock(DLPBlock dlpblock) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the Database Info object from a DLPDatabaseInfo object.
  * @param dlpdatabaseinfo DLPDatabaseInfo.
  */
@@ -677,6 +732,7 @@ private void setDatabaseInfo(DLPDatabaseInfo dlpdatabaseinfo) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the flag denoting whether this is a Resource DB or not.
  * @param flag boolean.
  */
@@ -685,6 +741,7 @@ private void setIsResourceDB(boolean flag) {
 } // end-method
 
 // --------------------------------------------------------------------------
+
 /** Set the Sort Block from a DLPBLock object.
  * @param dlpblock DLPBlock.
  */
@@ -695,3 +752,4 @@ public void setSortBlock(DLPBlock dlpblock) {
 // ==========================================================================
 
 } // end-class
+
