@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseInfo.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLPDatabaseInfo.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** DLPDatabaseInfo class.
   * This class holds the information on a single database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
   
 public class DLPDatabaseInfo implements Serializable {
@@ -57,13 +57,17 @@ public class DLPDatabaseInfo implements Serializable {
 	private char databaseIndex=0;
 
 // ==========================================================================
-
+/** DLPDatabaseInfo default constructor.
+ */
 DLPDatabaseInfo() {
    super();
 } // end-constructor
 
 // --------------------------------------------------------------------------
-
+/** DLPDatabaseInfo constructor, given the byte array data block.
+ * @param dbInfoData byte[] data block.
+ * @throws DLPFunctionCallException.
+ */
 public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
 	int i = 0;
 	boolean flag = false;
@@ -106,37 +110,55 @@ public DLPDatabaseInfo(byte dbInfoData[]) throws DLPFunctionCallException {
 } // end-constructor
 
 // ==========================================================================
-
+/** Check the database flags against a char indicator to see if the flag is set.
+ * @param c char flag to check if set.
+ * @return boolean.
+ */
 public boolean checkDatabaseFlag(char c) {
 	return (databaseFlags & c) != 0;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Check the Misc flags against a byte indicator to see if the flag is set.
+ * @param byte0 byte flag to check if set.
+ * @return boolean.
+ */
 public boolean checkMiscFlag(byte byte0) {
 	return (miscFlags & byte0) != 0;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the last backup time in DLP_Date format.
+ * @return DLP_Date.
+ */
 public DLP_Date getBackupTime() {
 	return backupTime;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Return the creation time of this database in DLP_Date format.
+ * @return DLP_Date.
+ */
 public DLP_Date getCreationTime() {
 	return creationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Return the creator ID for this database as an int value.
+ * @return int.
+ */
 public int getCreator() {
 	return creator;
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Return the creator ID for this database as an String value.
+ * @return java.lang.String.
+ */
 public String getCreatorID() {
 	byte abyte0[] = new byte[4];
 	int i = 0;
@@ -145,49 +167,65 @@ public String getCreatorID() {
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/* Return the database flags as a char value.
+ * @return char databaseFlags.
+ */
 public char getDatabaseFlags() {
 	return databaseFlags;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the database index as a char value.
+ * @return char databaseIndex.
+ */
 public char getDatabaseIndex() {
 	return databaseIndex;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the Misc flags as a byte value.
+ * @return byte miscFlags.
+ */
 public byte getMiscFlags() {
 	return miscFlags;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the modification number of this database as an int value.
+ * @return int modificationNumber.
+ */
 public int getModificationNumber() {
 	return modificationNumber;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the last modification time of this database as a DLP_Date object.
+ * @return DLP_Date modificationTime.
+ */
 public DLP_Date getModificationTime() {
 	return modificationTime;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the name of this database as a String value.
+ * @return java.lang.String name.
+ */
 public String getName() {
 	return name.trim();
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the type of this database as an int value.
+ * @return int type.
+ */
 public int getType() {
 	return type;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the type ID of this database as a String value.
+ * @return java.lang.String type ID.
+ */
 public String getTypeID() {
 	byte abyte0[] = new byte[4];
 	int i = 0;
@@ -197,88 +235,113 @@ public String getTypeID() {
 
 // --------------------------------------------------------------------------
 
-/**
- * 
- * @return java.lang.String
+/** Return the unique DB ID of this database as a String value.
+ * @return java.lang.String.
  */
 String getUniqueDBID() {
 	return getName().replace(' ', '_');
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return the version of this database as an int value.
+ * @return int version.
+ */
 public int getVersion() {
 	return version;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the backup time from a DLP_Date object.
+ * @param dlp_date DLP_Date object.
+ */
 void setBackupTime(DLP_Date dlp_date) {
 	backupTime = dlp_date;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the creation time from a DLP_Date object.
+ * @param dlp_date DLP_Date object.
+ */
 void setCreationTime(DLP_Date dlp_date) {
 	creationTime = dlp_date;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the creator ID from an int value.
+ * @param i int value of new creator ID.
+ */
 void setCreator(int i) {
 	creator = i;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the database flags from a char value.
+ * @param c char value of database flags.
+ */
 void setDatabaseFlags(char c) {
 	databaseFlags = c;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the database index from a char value.
+ * @param c char value of new database index.
+ */
 void setDatabaseIndex(char c) {
 	databaseIndex = c;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the misc flags from a byte value.
+ * @param byte0 byte value of misc flags.
+ */
 void setMiscFlags(byte byte0) {
 	miscFlags = byte0;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the modification number from an int value.
+ * @param i int value of new modification number.
+ */
 void setModificationNumber(int i) {
 	modificationNumber = i;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the modification number from an DLP_Date value.
+ * @param dlp_date new DLP_Date modification time value.
+ */
 void setModificationTime(DLP_Date dlp_date) {
 	modificationTime = dlp_date;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the name of this database.
+ * @param s String new name.
+ */
 void setName(String s) {
 	name = s;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the type of this database from an int value.
+ * @param i int new type value.
+ */
 void setType(int i) {
 	type = i;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Set the version of this database from an int value.
+ * @param i int new version value.
+ */
 void setVersion(int i) {
 	version = i;
 } // end-method
 
 // --------------------------------------------------------------------------
-
+/** Return a String representation of this database info object.
+ * @return String.
+ */
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer();
 	stringbuffer.append("  Database Flags:      ");
