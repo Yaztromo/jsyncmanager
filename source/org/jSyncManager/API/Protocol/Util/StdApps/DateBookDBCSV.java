@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBCSV.java,v 1.4 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: DateBookDBCSV.java,v 1.5 2003/02/21 11:02:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,12 +32,12 @@ import org.jSyncManager.API.Protocol.Util.JSCSVCell;
 import org.jSyncManager.API.Protocol.Util.DLPRecordCSV;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
-/**
- * This is a scanner of the DateBookDB CSV tree.
- * <br><br>
+/** This is a scanner of the DateBookDB CSV tree.
+ * <p>
  * The records are repeated in the case of the record.hasExceptions(), because
  * the CSV document cannot be more than 2-dimensional. Therefore, the complete 
- * record is repeated for each exception. <br>
+ * record is repeated for each exception.
+ * <p>
  * When the document is read into the DateBookCSV object, a check is made on the
  * next record through the exceptionno column, to see if the next record should 
  * be included as an exception within the first record of its type. If the 
