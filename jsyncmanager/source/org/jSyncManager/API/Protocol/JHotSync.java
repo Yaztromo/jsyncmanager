@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.4 2003/12/21 18:36:01 yaztromo Exp $
+// $Id: JHotSync.java,v 3.5 2003/12/21 21:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 18:36:01 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 21:48:09 $.
+  * @version $Revision: 3.5 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1809,9 +1809,10 @@ public DLPFindDBResponse findDatabaseByName(byte flags, byte cardNumber, String 
       reqPkt.serverSocket = SLP.DLP_SOCKET;
 
       DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(reqPkt);
-      return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
+      if (respPkt.getArgCount()==0) return null;
+      else return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
    } catch(DLPError dlperror) {
-      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setDatabaseInfo()", dlperror.getErrorCode());
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.findDatabaseByName()", dlperror.getErrorCode());
    } /* endcatch */
 } // end-method
 
@@ -1829,14 +1830,15 @@ public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws 
    argument[0][i++] = dbID;
 
    try {
-      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.FIND_DB, argument, 2);
+      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.FIND_DB, argument, DLP_Packet.DLP_FIRST_ARG_ID+1);
       reqPkt.hostSocket = SLP.DLP_SOCKET;
       reqPkt.serverSocket = SLP.DLP_SOCKET;
 
       DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(reqPkt);
-      return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
+      if (respPkt.getArgCount()==0) return null;
+      else return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
    } catch(DLPError dlperror) {
-      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setDatabaseInfo()", dlperror.getErrorCode());
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.findDatabaseByOpenHandle()", dlperror.getErrorCode());
    } /* endcatch */
 } // end-method
 
@@ -1851,7 +1853,7 @@ public DLPFindDBResponse findDatabaseByOpenHandle(byte flags, byte dbID) throws 
   */
 public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int type, int creator) throws DLPFunctionCallException, NotConnectedException {
    int i=0;
-   byte[][] argument = new byte[1][2];
+   byte[][] argument = new byte[1][10];
    argument[0][i++] = flags;
    argument[0][i++] = searchFlags;
    argument[0][i++] = (byte)((type & 0xFF000000) >> 24);
@@ -1865,14 +1867,15 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int
    argument[0][i++] = (byte)(creator & 0x000000FF);
 
    try {
-      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.FIND_DB, argument, 3);
+      DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.FIND_DB, argument, DLP_Packet.DLP_FIRST_ARG_ID+2);
       reqPkt.hostSocket = SLP.DLP_SOCKET;
       reqPkt.serverSocket = SLP.DLP_SOCKET;
 
       DLP_Packet respPkt=cmpDlpHandler.getDLPPacket(reqPkt);
-      return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
+      if (respPkt.getArgCount()==0) return null;
+      else return new DLPFindDBResponse(respPkt.readArgument(1), respPkt.readArgument(2));
    } catch(DLPError dlperror) {
-      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.setDatabaseInfo()", dlperror.getErrorCode());
+      throw new DLPFunctionCallException("*** Caught DLP Error number " + dlperror.getErrorCode() + " in JHotSync.findDatabaseByCreator()", dlperror.getErrorCode());
    } /* endcatch */
 } // end-method
 

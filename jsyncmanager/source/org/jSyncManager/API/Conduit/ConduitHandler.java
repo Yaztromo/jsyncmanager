@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.3 2003/12/21 03:40:09 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.4 2003/12/21 21:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -40,8 +40,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 03:40:09 $.
- * @version $Revision: 3.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 21:48:09 $.
+ * @version $Revision: 3.4 $
  */
 
 public final class ConduitHandler {
@@ -1326,7 +1326,7 @@ public int readFeature(int creator, char featureNum) throws ConduitHandlerExcept
   */
 public int readFeature(String creator, char featureNum) throws ConduitHandlerException, NotConnectedException {
    byte[] creatorIDBytes=creator.getBytes();
-   int creatorID = (creatorIDBytes[0]<<24) & (creatorIDBytes[1]<<16) & (creatorIDBytes[2]<<8) & (creatorIDBytes[3]<<24);
+   int creatorID = (creatorIDBytes[0]<<24) | (creatorIDBytes[1]<<16) | (creatorIDBytes[2]<<8) | (creatorIDBytes[3]);
    return readFeature(creatorID, featureNum);
 } // end-method
 
@@ -1414,6 +1414,24 @@ public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, int
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Finds a database based on its creator information.
+  * @param flags the search flags to use.
+  * @param searchFlags the search flags to use.
+  * @param type the type information for the database to find.
+  * @param creator the creator ID of the database to find.
+  * @return the handhelds search results object.
+  */
+public DLPFindDBResponse findDatabaseByCreator(byte flags, byte searchFlags, String type, String creator) throws ConduitHandlerException, NotConnectedException {
+   byte[] typeBytes=type.getBytes();
+   int typeInt = (typeBytes[0]<<24) | (typeBytes[1]<<16) | (typeBytes[2]<<8) | (typeBytes[3]);
+
+   byte[] creatorIDBytes=creator.getBytes();
+   int creatorID = (creatorIDBytes[0]<<24) | (creatorIDBytes[1]<<16) | (creatorIDBytes[2]<<8) | (creatorIDBytes[3]);
+   return findDatabaseByCreator(flags, searchFlags, typeInt, creatorID);
 } // end-method
 
 // ==========================================================================
