@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.3 2003/01/03 14:17:29 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.4 2003/01/04 16:16:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import org.xml.sax.*;
 /** JSXMLDocument class.
   * This class holds a single record of data.
   * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/03 14:17:29 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/01/04 16:16:47 $.
+  * @version $Revision: 1.4 $
   */
   
 public class JSXMLDocument extends java.lang.Object {
@@ -281,7 +281,15 @@ public class JSXMLDocument extends java.lang.Object {
 
     protected Element createElem(String name, Element toElem, String value) {
         Element tmpelem = getDocument().createElement(name);
-        Text valueElem = getDocument().createTextNode(escape(value));
+        Text valueElem = null;
+        
+        if (value.substring(0, 4).equalsIgnoreCase("&#0x")) {
+            valueElem = getDocument().createTextNode(value);
+        }
+        else {
+            valueElem = getDocument().createTextNode(escape(value));
+        }
+        
         if (valueElem != null) {
             tmpelem.appendChild(valueElem);
         }
