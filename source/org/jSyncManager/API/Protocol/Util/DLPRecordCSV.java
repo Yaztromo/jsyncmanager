@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordCSV.java,v 1.2 2003/01/07 06:17:41 dingodave Exp $
+// $Id: DLPRecordCSV.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,7 +41,7 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  *
  */
 public class DLPRecordCSV extends org.jSyncManager.API.Protocol.Util.JSCSVDocument {
-    private DLPRecord record = null;
+    private transient DLPRecord record = null;
     
     private final static int dlprecordtypes[] = {
         JSCSVCell.INT,

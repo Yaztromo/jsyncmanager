@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBCSV.java,v 1.2 2003/01/08 13:41:53 dingodave Exp $
+// $Id: AddressDBCSV.java,v 1.3 2003/01/26 04:36:04 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -41,10 +41,10 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 public class AddressDBCSV extends DLPRecordCSV {
     /** org.w3c.dom.Document document */
     public static String XMLNAME = "jSyncManagerAddressDB";
-    AddressRecord record = null;
-    private static int phone_title_ctr = 0;
-    private static int phone_ctr = 0;
-    private static int custom_ctr = 0;
+    public transient AddressRecord record = null;
+    private transient int phone_title_ctr = 0;
+    private transient int phone_ctr = 0;
+    private transient int custom_ctr = 0;
 
     private final static int typelist[] = {
         JSCSVCell.STRING, 
