@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2005/01/04 19:08:45 $
+Date:  $Date: 2005/01/23 23:07:50 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -347,3 +347,14 @@ This release sees some major additions over alpha 03, including:
 
  - Added the ContactRecord class, to support the new Tungsten T5 address record format,
    with thanks to Torsten Kunkel <torsten@tkunkel.de>.
+   
+ - Changed the method signature for AbstractInstaller.getDatabaseList().  It now accepts the DLPUserInfo
+   of the synchronizing user as a parameter, so developers may build user-specific database lists at
+   sync time.
+   
+ - SLPTransportInterface's readByte() and writeBytes() methods now permit the throwing of the checked
+   exception TransportException.  This has been implemented to permit better handling of I/O errors
+   when using the USB protocol stack.  Both the USB and SLP protocol handler classes have been modified
+   to reflect this change.  USB now throws a NotConnectedException, and SLP simply consumes the
+   exception (as the SLP and PADP handler classes already detect and manage connectivity problems through
+   a CRC check and packet timeouts).
