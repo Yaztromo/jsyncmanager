@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CommAPITransport.java,v 1.14 2003/04/07 22:56:38 yaztromo Exp $
+// $Id: CommAPITransport.java,v 1.15 2003/04/13 22:48:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Transport.*;
 /** Sun Communications API Transport. This class provides a bridge between Sun Microsystem's Java
   * Communications API and the SLP Protocol class. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:38 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
+  * @version $Revision: 1.15 $
   */
 
 public class CommAPITransport extends SerialTransportInterface implements ActionListener {
@@ -70,6 +70,8 @@ public class CommAPITransport extends SerialTransportInterface implements Action
 /** Create a new instance of the Comm API Transport. This constructor creates a new instance of the
   * Comm API Transport. 
   * @param portName A string representing the Comm Port to be used. 
+  * @exception TransportException thrown if the Java Comm API cannot be found,
+  * or if the Java Comm API can't find any serial ports on the users system.
   */
 
 public CommAPITransport() throws TransportException {
@@ -160,6 +162,7 @@ public String getTransportName() {
 /** Returns an array of Strings representing the names of available ports. This method will return to the
   * caller an array of strings representing the serial ports available on this system. 
   * @return an array of String representing the names of the available ports.
+  * @exception NoClassDefFoundError thrown if the Java Comm API isn't installed correctly.
   */
 
 private static Vector getPortNames() throws NoClassDefFoundError {

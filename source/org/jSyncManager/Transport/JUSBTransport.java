@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 1.10 2003/04/07 22:56:38 yaztromo Exp $
+// $Id: JUSBTransport.java,v 1.11 2003/04/13 22:48:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -49,9 +49,11 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * USB Transport Class.
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
+ * For information on the jUSB API or to download it or its sources, please see:
+ * <A HREF="http://jusb.sourceforge.net">http://jusb.sourceforge.net</A>
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:38 $.
- * @version $Revision: 1.10 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
+ * @version $Revision: 1.11 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener {
@@ -89,7 +91,6 @@ public JUSBTransport() throws TransportException {
  * class here.
  * @return a String object containing the fully qualified classname for a ResoureBundle
  * class to use for this transport.
- *
  */
 public String getResourceBundleName() {
    return "org.jSyncManager.Transport.Resources.Text.JUSBTransportResources";
@@ -150,6 +151,9 @@ public void initialize() throws TransportException {
    
 // --------------------------------------------------------------------------
 
+/** Checks to see wether or not the newly attached device is a recognised PDA.
+  * @return <b>true</b> if we recognise this device as a PDA, <b>false</b> otherwise.
+  */
 public boolean checkPDAType(Device dev1) {
    boolean test = false;
       
@@ -199,7 +203,6 @@ public void open() throws TransportException {
 /** Completed on garbage removal of the implemented transport. This method should call close() on the
  * transport device being implemented.
  * @exception TransportException throws any required exception.
- *
  */
 public void finalize() throws TransportException {
    if (isConnected()) close();
@@ -209,7 +212,6 @@ public void finalize() throws TransportException {
 
 /** Closes the implemented transport. This method should close the transport device being implemented.
  * @exception TransportException throws any required exception.
- *
  */
 public void close() throws TransportException {
    if (isConnected()) {
@@ -229,7 +231,6 @@ public void close() throws TransportException {
 
 /** Flushes the input buffer of any remaining data.
  * @exception thrown when a problem occurs with flushing the stream.
- *
  */
 public void flush() throws TransportException {
    if (!isConnected()) return;
@@ -245,7 +246,6 @@ public void flush() throws TransportException {
 
 /** Read a single byte from the underlying data stream. This method call should abstract the underlying
  * data connection stream to allow the SLP protocol to read a single byte from the stream.
- *
  */
 public byte readByte() {
    if (!isConnected()) {
@@ -272,7 +272,6 @@ public byte readByte() {
 /** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
  * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
  * @param data the bytes to be written to the underlying stream.
- *
  */
 public void writeBytes(byte[] data) {
    if (!isConnected()) return;
@@ -286,17 +285,9 @@ public void writeBytes(byte[] data) {
    
 // --------------------------------------------------------------------------
 
-private Hub getBusOf(Device dev) throws IOException {
-   Bus      bus = dev.getBus();
-      
-   for (int i = 0; i < busses.length; i++) {
-      if (bus == busses [i]) return hubs [i];
-   }
-   return null;
-} // end-method
-   
-// --------------------------------------------------------------------------
-
+/** Called when a new USB bus is added to the system.
+  * @exception IOException thrown if there is an IO error of any sort.
+  */
 public void busAdded(Bus bus) throws IOException {
    synchronized (busses) {
       Bus      newBusses [] = new Bus [busses.length + 1];
@@ -322,6 +313,9 @@ public void busAdded(Bus bus) throws IOException {
    
 // --------------------------------------------------------------------------
 
+/** Called when a bus is removed from the system.
+  * @exception IOException thrown if there is an IO error of any sort.
+  */
 public void busRemoved(Bus bus) throws IOException {
    synchronized (busses) {
       Bus      newBusses [] = new Bus[busses.length - 1];
@@ -348,7 +342,10 @@ public void busRemoved(Bus bus) throws IOException {
    
 // --------------------------------------------------------------------------
 
-/** New device added.  */
+/** New device added.
+  * This method is called by JUSB when a new USB device is added to an existing bus.
+  * @param dev the Device descriptor for the USB device that was added to the bus.
+  */
 public void deviceAdded(Device dev) {
    try {
       if (!isConnected()) {
@@ -384,7 +381,10 @@ public void deviceAdded(Device dev) {
    
 // --------------------------------------------------------------------------
 
-/** Device removed. */
+/** Device removed.
+  * This method is called by JUSB when a new USB device is removed from an existing bus.
+  * @param dev the Device descriptor for the USB device that was removed from the bus.
+  */
 public void deviceRemoved(Device dev) throws IOException {
 } // end-method
    
@@ -414,7 +414,6 @@ protected JPanel constructConfigPanel() {
   * this transport interface.
   * @return the description for this transport interface.
   */
-
 public String getTransportDescription() {
 	return getResourceBundle().getString("transport.usb.description");
 } // end-method

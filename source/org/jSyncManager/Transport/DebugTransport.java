@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DebugTransport.java,v 1.4 2003/02/13 07:30:24 yaztromo Exp $
+// $Id: DebugTransport.java,v 1.5 2003/04/13 22:48:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -36,8 +36,8 @@ import javax.swing.JPanel;
   * routines to dump the incoming and outgoing byte data to stdout.
   * Note that applications shouldn't try to instantiate this class -- it won't work.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:30:24 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DebugTransport extends SLPTransportInterface {
@@ -49,6 +49,9 @@ public class DebugTransport extends SLPTransportInterface {
 
 // ==========================================================================
 
+/** Constructs a new Debug Transport.
+  * @exception TransportException thrown by the parent class if there is an initialization error.
+  */
 public DebugTransport(SLPTransportInterface transport) throws TransportException {
    realTransport=transport;
 } // end-constructor
@@ -101,6 +104,7 @@ public void open() throws TransportException {
 
 /** Read a single byte from the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to read a single byte from the stream.
+  * @return the byte that was read from the underlying transport.
   */
 
 public byte readByte() {
@@ -136,9 +140,8 @@ public void writeBytes(byte data[]) {
 // --------------------------------------------------------------------------
 
 /** Constructs this transports configuration panel.
-  * @return a javax.swing.JPanel containing the transports settings panel.
+  * @return a null object -- this class doesn't provide a configuration JPanel.
   */
-
 protected JPanel constructConfigPanel() {
    return null;
 } // end-method
@@ -149,7 +152,6 @@ protected JPanel constructConfigPanel() {
   * @exception TransportException thrown if there isn't sufficient info to setup the transport,
   * or if another exception has occurred.
   */
-
 public void initialize() throws TransportException {
    realTransport.initialize();
 } // end-method
@@ -161,7 +163,6 @@ public void initialize() throws TransportException {
   * @param id the transport ID number to load data for.
   * @exception TransportException if there is a problem initializing the transport.
   */
-
 public void initialize(Properties properties, int id) throws TransportException {
    realTransport.initialize(properties, id);
 } // end-method
@@ -172,7 +173,6 @@ public void initialize(Properties properties, int id) throws TransportException 
   * @param ex the TransportInitException to be inspected.
   * @return a String object containing a text explaination for the exception.
   */
-
 public String getTransportExceptionText(TransportException ex) {
    return realTransport.getTransportExceptionText(ex);
 } // end-method
@@ -184,7 +184,6 @@ public String getTransportExceptionText(TransportException ex) {
   * @return a String object containing the fully qualified classname for a ResoureBundle 
   * class to use for this transport.
   */
-
 public String getResourceBundleName() {
    return "org.jSyncManager.Transport.Resources.Text.CommAPITransport";
 } // end-method
@@ -196,7 +195,6 @@ public String getResourceBundleName() {
   * this transport interface.
   * @return the description for this transport interface.
   */
-
 public String getTransportDescription() {
 	return realTransport.getTransportDescription();
 } // end-method

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.12 2003/04/07 22:56:38 yaztromo Exp $
+// $Id: ModemTransport.java,v 1.13 2003/04/13 22:48:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -42,25 +42,50 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:38 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:11 $.
+  * @version $Revision: 1.13 $
   */
 
 public class ModemTransport extends SLPTransportInterface implements ActionListener {
+
+   /** The default serial speed to use if none is specified.                  */
    public static final int DEFAULT_SPEED = 57600;
 
-   /** A field to store the default init String.                              */
+   /** The default init string to use if none is specified by the user.       */
    public static final String DEFAULT_INIT_STRING = "ATZ";
 
+
+   /** Hold a handle to the underlying CommPortIdentifier object for the 
+     * selected serial port.  
+     */
 	protected transient CommPortIdentifier port = null;
+
+   /** The selected serial port object.                                       */
 	protected transient SerialPort ser = null;
+
+   /** The input data stream attached to the selected serial port.            */
 	protected transient DataInputStream dis = null;
+
+   /** The output data stream attached to the selected serial port.           */
 	protected transient DataOutputStream dos = null;
+
+   /** Serial connectivity flag.  <b>true</b> if we have an active serial port 
+     * connection, <b>false</b> otherwise.
+     */
 	protected transient boolean connected = false;
+
+   /** Modem connectivity flag.  <b>true</b> if we have an active modem 
+     * connection, <b>false</b> otherwise.
+     */
 	protected transient boolean modemConnected = false;
 
+   /** The platform-specific name of the serial port in use.                  */
    protected String portName = null;
+
+   /** The initialization string used to setup the modem.                     */
 	protected String initString = DEFAULT_INIT_STRING;
+
+   /** The serial speed to use for the serial port connected to the modem.    */
 	protected static int serialSpeed = DEFAULT_SPEED;
 
    /** A combo box to hold the communications port names.                     */
@@ -69,14 +94,14 @@ public class ModemTransport extends SLPTransportInterface implements ActionListe
    /** A combo box to hold the serial port speeds.                            */
    protected transient JComboBox speedSelectBox = null;
 
+   /** A GUI field to display/edit/modify the modem init string.              */
    protected transient JTextField initStringField = null;
 
 // ==========================================================================
 
-/**
- * Creates a new instance of the ModemTransport class.
- * @exception TransportException any exception thrown by the underlying serial handler.
- */
+/** Creates a new instance of the ModemTransport class.
+  * @exception TransportException any exception thrown by the underlying serial handler.
+  */
 
 public ModemTransport() throws TransportException {
 	super();
@@ -111,12 +136,11 @@ public void close() throws TransportException {
 
 // --------------------------------------------------------------------------
 
-/**
- * This method is used to flag that the modem is disconnected.
- * NOTE:  this method does not actually cause the modem to hang up.
- * It is currently assumed that the Palm will drop the connection, and
- * that the modem hardware will automatically hangup in response.
- */
+/** This method is used to flag that the modem is disconnected.
+  * NOTE:  this method does not actually cause the modem to hang up.
+  * It is currently assumed that the Palm will drop the connection, and
+  * that the modem hardware will automatically hangup in response.
+  */
 
 public void disconnect() {
 	modemConnected=false;
@@ -124,9 +148,9 @@ public void disconnect() {
 
 // --------------------------------------------------------------------------
 
-/**
- * Finalizes this ModemTransport object by closing it's connection.
- */
+/** Finalizes this ModemTransport object by closing it's connection.
+  * @exception Throwable as per Object.finalize().
+  */
 
 protected void finalize() throws Throwable {
 	close();
@@ -218,8 +242,8 @@ public void open() throws TransportException {
 // --------------------------------------------------------------------------
 
 /** Read a single byte from the Java COMM API port.
+  * @return the byte read from the data input stream attached to the serial port.
   */
-
 public byte readByte() {
 	waitForModemConnection();
 	
@@ -233,9 +257,8 @@ public byte readByte() {
 
 // --------------------------------------------------------------------------
 
-/**
- * Waits for the modem to connect.
- */
+/** Waits for the modem to connect.
+  */
 
 private void waitForModemConnection() {
 	int stage=0;
@@ -451,7 +474,7 @@ public void initialize(Properties properties, int id) throws TransportException 
 // --------------------------------------------------------------------------
 
 /** Method that is called whenever an action is performed.
-  * @param the action that was performed.
+  * @param e the ActionEvent object for the event to be processed.
   */
 
 public void actionPerformed(ActionEvent e) {
@@ -562,7 +585,6 @@ public String toString() {
   * this transport interface.
   * @return the description for this transport interface.
   */
-
 public String getTransportDescription() {
 	return getResourceBundle().getString("transport.modemapi.description");
 } // end-method
