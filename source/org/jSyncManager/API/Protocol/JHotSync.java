@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 1.13 2003/06/12 05:51:16 yaztromo Exp $
+// $Id: JHotSync.java,v 1.14 2003/06/18 05:32:15 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/12 05:51:16 $.
-  * @version $Revision: 1.13 $
+  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/06/18 05:32:15 $.
+  * @version $Revision: 1.14 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -223,19 +223,19 @@ public byte createDatabase(byte card, int creator, int type, String dbName, char
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][15 + dbName.length()];
    int k = 0;
-   pktData1[0][k++] = (byte)((creator & 0xff000000) / 0x1000000);
-   pktData1[0][k++] = (byte)((creator & 0xff0000) / 0x10000);
-   pktData1[0][k++] = (byte)((creator & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((creator & 0xff000000) >> 24);
+   pktData1[0][k++] = (byte)((creator & 0xff0000) >> 16);
+   pktData1[0][k++] = (byte)((creator & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(creator & 0xff);
-   pktData1[0][k++] = (byte)((type & 0xff000000) / 0x1000000);
-   pktData1[0][k++] = (byte)((type & 0xff0000) / 0x10000);
-   pktData1[0][k++] = (byte)((type & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((type & 0xff000000) >> 24);
+   pktData1[0][k++] = (byte)((type & 0xff0000) >> 16);
+   pktData1[0][k++] = (byte)((type & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(type & 0xff);
    pktData1[0][k++] = card;
    pktData1[0][k++] = 0;
-   pktData1[0][k++] = (byte)((flags & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((flags & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(flags & 0xff);
-   pktData1[0][k++] = (byte)((version & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((version & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(version & 0xff);
    byte pktData0[] = dbName.getBytes();
 
@@ -281,9 +281,9 @@ public byte createDatabase(byte card, String creator, String type, String dbName
 
    pktData1[0][i++] = card;
    pktData1[0][i++] = 0;
-   pktData1[0][i++] = (byte)((flags & 0xff00) / 256);
+   pktData1[0][i++] = (byte)((flags & 0xff00) >> 8);
    pktData1[0][i++] = (byte)(flags & 0xff);
-   pktData1[0][i++] = (byte)((version & 0xff00) / 256);
+   pktData1[0][i++] = (byte)((version & 0xff00) >> 8);
    pktData1[0][i++] = (byte)(version & 0xff);
    pktData0 = dbName.getBytes();
    for(int l = 0; l < pktData0.length; l++) pktData1[0][i++] = pktData0[l];
@@ -345,10 +345,10 @@ public void deleteRecord(byte dbID, byte flags, int recordID) throws DLPFunction
    int j = 0;
    pktData0[0][j++] = dbID;
    pktData0[0][j++] = flags;
-   pktData0[0][j++] = (byte)((recordID & 0xff000000) / 0x1000000);
-   pktData0[0][j++] = (byte)((recordID & 0xff0000) / 0x10000);
-   pktData0[0][j++] = (byte)((recordID & 0xff00) / 256);
-   pktData0[0][j++] = (byte)((recordID & 0xff) / 1);
+   pktData0[0][j++] = (byte)((recordID & 0xff000000) >> 24);
+   pktData0[0][j++] = (byte)((recordID & 0xff0000) >> 16);
+   pktData0[0][j++] = (byte)((recordID & 0xff00) >> 8);
+   pktData0[0][j++] = (byte)((recordID & 0xff));
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.DELETE_RECORD, pktData0);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -375,12 +375,12 @@ public void deleteResource(byte dbID, byte flags, int type, char resourceID) thr
    int j = 0;
    adbID[0][j++] = dbID;
    adbID[0][j++] = flags;
-   adbID[0][j++] = (byte)((type & 0xff000000) / 0x1000000);
-   adbID[0][j++] = (byte)((type & 0xff0000) / 0x10000);
-   adbID[0][j++] = (byte)((type & 0xff00) / 256);
-   adbID[0][j++] = (byte)((type & 0xff) / 1);
-   adbID[0][j++] = (byte)((resourceID & 0xff00) / 256);
-   adbID[0][j++] = (byte)((resourceID & 0xff) / 1);
+   adbID[0][j++] = (byte)((type & 0xff000000) >> 24);
+   adbID[0][j++] = (byte)((type & 0xff0000) >> 16);
+   adbID[0][j++] = (byte)((type & 0xff00) >> 8);
+   adbID[0][j++] = (byte)((type & 0xff));
+   adbID[0][j++] = (byte)((resourceID & 0xff00) >> 8);
+   adbID[0][j++] = (byte)((resourceID & 0xff));
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.DELETE_RESOURCE, adbID);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -427,9 +427,9 @@ public DLPBlock getApplicationBlock(byte dbID, char offset, char length) throws 
    int k = 0;
    pktData1[0][k++] = dbID;
    pktData1[0][k++] = 0;
-   pktData1[0][k++] = (byte)((offset & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((offset & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(offset & 0xff);
-   pktData1[0][k++] = (byte)((length & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((length & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(length & 0xff);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_APP_BLOCK, pktData1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
@@ -470,7 +470,7 @@ public DLPDatabaseListGroup getDatabaseList(byte searchFlags, byte cardNumber, c
    byte temp[][] = new byte[1][4];
    temp[0][0] = searchFlags;
    temp[0][1] = cardNumber;
-   temp[0][2] = (byte)((startIndex & 0xff00) / 256);
+   temp[0][2] = (byte)((startIndex & 0xff00) >> 8);
    temp[0][3] = (byte)(startIndex & 0xff);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_DATABASE_LIST, temp);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
@@ -543,9 +543,9 @@ public DLPBlock getSortBlock(byte dbID, char offset, char length) throws DLPFunc
    int k = 0;
    pktData1[0][k++] = dbID;
    pktData1[0][k++] = 0;
-   pktData1[0][k++] = (byte)((offset & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((offset & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(offset & 0xff);
-   pktData1[0][k++] = (byte)((length & 0xff00) / 256);
+   pktData1[0][k++] = (byte)((length & 0xff00) >> 8);
    pktData1[0][k++] = (byte)(length & 0xff);
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_SORT_BLOCK, pktData1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
@@ -774,14 +774,14 @@ public DLPAppPreference readAppPreference(int creatorID, char prefID, char size,
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][10];
    int j = 0;
-   pktData1[0][j++] = (byte)((creatorID & 0xff000000) / 0x1000000);
-   pktData1[0][j++] = (byte)((creatorID & 0xff0000) / 0x10000);
-   pktData1[0][j++] = (byte)((creatorID & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((creatorID & 0xff) / 1);
-   pktData1[0][j++] = (byte)((prefID & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((prefID & 0xff) / 1);
-   pktData1[0][j++] = (byte)((size & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((size & 0xff) / 1);
+   pktData1[0][j++] = (byte)((creatorID & 0xff000000) >> 24);
+   pktData1[0][j++] = (byte)((creatorID & 0xff0000) >> 16);
+   pktData1[0][j++] = (byte)((creatorID & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((creatorID & 0xff));
+   pktData1[0][j++] = (byte)((prefID & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((prefID & 0xff));
+   pktData1[0][j++] = (byte)((size & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((size & 0xff));
    pktData1[0][j++] = flags;
    pktData1[0][j++] = (byte)0;
    
@@ -898,12 +898,12 @@ public DLPRecord readRecord(byte dbID, char index, char offset, char length) thr
    int i = 0;
    pktData1[0][i++] = dbID;
    pktData1[0][i++] = 0;
-   pktData1[0][i++] = (byte)((index & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((index & 0xff) / 1);
-   pktData1[0][i++] = (byte)((offset & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((offset & 0xff) / 1);
-   pktData1[0][i++] = (byte)((length & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((length & 0xff) / 1);
+   pktData1[0][i++] = (byte)((index & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((index & 0xff));
+   pktData1[0][i++] = (byte)((offset & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((offset & 0xff));
+   pktData1[0][i++] = (byte)((length & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((length & 0xff));
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RECORD, pktData1, 33);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -935,14 +935,14 @@ public DLPRecord readRecord(byte dbID, int id, char offset, char length) throws 
    int j = 0;
    pktData1[0][j++] = dbID;
    pktData1[0][j++] = 0;
-   pktData1[0][j++] = (byte)((id & 0xff000000) / 0x1000000);
-   pktData1[0][j++] = (byte)((id & 0xff0000) / 0x10000);
-   pktData1[0][j++] = (byte)((id & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((id & 0xff) / 1);
-   pktData1[0][j++] = (byte)((offset & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((offset & 0xff) / 1);
-   pktData1[0][j++] = (byte)((length & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((length & 0xff) / 1);
+   pktData1[0][j++] = (byte)((id & 0xff000000) >> 24);
+   pktData1[0][j++] = (byte)((id & 0xff0000) >> 16);
+   pktData1[0][j++] = (byte)((id & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((id & 0xff));
+   pktData1[0][j++] = (byte)((offset & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((offset & 0xff));
+   pktData1[0][j++] = (byte)((length & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((length & 0xff));
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RECORD, pktData1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -974,10 +974,10 @@ public int[] readRecordIDList(byte dbID, byte flags, char start, char maxEntries
    int i = 0;
    pktData1[0][i++] = dbID;
    pktData1[0][i++] = flags;
-   pktData1[0][i++] = (byte)((start & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((start & 0xff) / 1);
-   pktData1[0][i++] = (byte)((maxEntries & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((maxEntries & 0xff) / 1);
+   pktData1[0][i++] = (byte)((start & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((start & 0xff));
+   pktData1[0][i++] = (byte)((maxEntries & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((maxEntries & 0xff));
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_REC_ID_LIST, pktData1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -1016,12 +1016,12 @@ public DLPResource readResource(byte dbID, char index, char offset, char length)
    int i = 0;
    pktData1[0][i++] = dbID;
    pktData1[0][i++] = 0;
-   pktData1[0][i++] = (byte)((index & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((index & 0xff) / 1);
-   pktData1[0][i++] = (byte)((offset & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((offset & 0xff) / 1);
-   pktData1[0][i++] = (byte)((length & 0xff00) / 256);
-   pktData1[0][i++] = (byte)((length & 0xff) / 1);
+   pktData1[0][i++] = (byte)((index & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((index & 0xff));
+   pktData1[0][i++] = (byte)((offset & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((offset & 0xff));
+   pktData1[0][i++] = (byte)((length & 0xff00) >> 8);
+   pktData1[0][i++] = (byte)((length & 0xff));
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RESOURCE, pktData1);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -1054,16 +1054,16 @@ public DLPResource readResource(byte dbID, int type, char id, char offset, char 
    int j = 0;
    pktData1[0][j++] = dbID;
    pktData1[0][j++] = 0;
-   pktData1[0][j++] = (byte)((type & 0xff000000) / 0x1000000);
-   pktData1[0][j++] = (byte)((type & 0xff0000) / 0x10000);
-   pktData1[0][j++] = (byte)((type & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((type & 0xff) / 1);
-   pktData1[0][j++] = (byte)((id & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((id & 0xff) / 1);
-   pktData1[0][j++] = (byte)((offset & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((offset & 0xff) / 1);
-   pktData1[0][j++] = (byte)((length & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((length & 0xff) / 1);
+   pktData1[0][j++] = (byte)((type & 0xff000000) >> 24);
+   pktData1[0][j++] = (byte)((type & 0xff0000) >> 16);
+   pktData1[0][j++] = (byte)((type & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((type & 0xff));
+   pktData1[0][j++] = (byte)((id & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((id & 0xff));
+   pktData1[0][j++] = (byte)((offset & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((offset & 0xff));
+   pktData1[0][j++] = (byte)((length & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((length & 0xff));
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.READ_RESOURCE, pktData1, 33);
    dlp_packet.hostSocket = SLP.DLP_SOCKET;
    dlp_packet.serverSocket = SLP.DLP_SOCKET;
@@ -1268,7 +1268,7 @@ public void writeApplicationBlock(byte dbID, DLPBlock appBlock) throws DLPFuncti
    int j = 0;
    ret[0][j++] = dbID;
    ret[0][j++] = 0;
-   ret[0][j++] = (byte)((i & 0xff00) / 256);
+   ret[0][j++] = (byte)((i & 0xff00) >> 8);
    ret[0][j++] = (byte)(i & 0xff);
    System.arraycopy(temp, 0, ret[0], j, i);
 
@@ -1297,7 +1297,7 @@ public void writeApplicationBlock(byte dbID, byte data[]) throws DLPFunctionCall
    int j = 0;
    pktData1[0][j++] = dbID;
    pktData1[0][j++] = 0;
-   pktData1[0][j++] = (byte)((i & 0xff00) / 256);
+   pktData1[0][j++] = (byte)((i & 0xff00) >> 8);
    pktData1[0][j++] = (byte)(i & 0xff);
    System.arraycopy(data, 0, pktData1[0], j, i);
 
@@ -1326,16 +1326,16 @@ public void writeAppPreference(int creatorID, char prefID, byte flags, DLPAppPre
    DLP_Packet dlp_packet1 = null;
    byte pktData1[][] = new byte[1][12+preference.getPreference().length];
    int j=0, i=0;
-   pktData1[0][j++] = (byte)((creatorID & 0xff000000) / 0x1000000);
-   pktData1[0][j++] = (byte)((creatorID & 0xff0000) / 0x10000);
-   pktData1[0][j++] = (byte)((creatorID & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((creatorID & 0xff) / 1);
-   pktData1[0][j++] = (byte)((prefID & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((prefID & 0xff) / 1);
-   pktData1[0][j++] = (byte)((preference.getVersion() & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((preference.getVersion() & 0xff) / 1);
-   pktData1[0][j++] = (byte)((preference.getPreference().length & 0xff00) / 256);
-   pktData1[0][j++] = (byte)((preference.getPreference().length & 0xff) / 1);
+   pktData1[0][j++] = (byte)((creatorID & 0xff000000) >> 24);
+   pktData1[0][j++] = (byte)((creatorID & 0xff0000) >> 16);
+   pktData1[0][j++] = (byte)((creatorID & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((creatorID & 0xff));
+   pktData1[0][j++] = (byte)((prefID & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((prefID & 0xff));
+   pktData1[0][j++] = (byte)((preference.getVersion() & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((preference.getVersion() & 0xff));
+   pktData1[0][j++] = (byte)((preference.getPreference().length & 0xff00) >> 8);
+   pktData1[0][j++] = (byte)((preference.getPreference().length & 0xff));
    pktData1[0][j++] = flags;
    pktData1[0][j++] = (byte)0;
 
@@ -1371,10 +1371,10 @@ public int writeRecord(byte dbID, byte flags, int id, byte attributes, byte cate
    int j = 0;
    pktData2[0][j++] = dbID;
    pktData2[0][j++] = flags;
-   pktData2[0][j++] = (byte)((id & 0xff000000) / 0x1000000);
-   pktData2[0][j++] = (byte)((id & 0xff0000) / 0x10000);
-   pktData2[0][j++] = (byte)((id & 0xff00) / 256);
-   pktData2[0][j++] = (byte)((id & 0xff) / 1);
+   pktData2[0][j++] = (byte)((id & 0xff000000) >> 24);
+   pktData2[0][j++] = (byte)((id & 0xff0000) >> 16);
+   pktData2[0][j++] = (byte)((id & 0xff00) >> 8);
+   pktData2[0][j++] = (byte)((id & 0xff));
    pktData2[0][j++] = attributes;
    pktData2[0][j++] = category;
    System.arraycopy(data, 0, pktData2[0], j, data.length);
@@ -1412,10 +1412,10 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws DLPFuncti
    int k = record.getRecordID();
    pktData[0][i++] = dbID;
    pktData[0][i++] = flags;
-   pktData[0][i++] = (byte)((k & 0xff000000) / 0x1000000);
-   pktData[0][i++] = (byte)((k & 0xff0000) / 0x10000);
-   pktData[0][i++] = (byte)((k & 0xff00) / 256);
-   pktData[0][i++] = (byte)((k & 0xff) / 1);
+   pktData[0][i++] = (byte)((k & 0xff000000) >> 24);
+   pktData[0][i++] = (byte)((k & 0xff0000) >> 16);
+   pktData[0][i++] = (byte)((k & 0xff00) >> 8);
+   pktData[0][i++] = (byte)((k & 0xff));
    pktData[0][i++] = record.getAttributes();
    pktData[0][i++] = record.getCategory();
    System.arraycopy(recData, 0, pktData[0], i, recData.length);
@@ -1451,14 +1451,14 @@ public void writeResource(byte dbID, int type, char id, byte data[]) throws DLPF
    int k = 0;
    pktData1[0][k++] = dbID;
    pktData1[0][k++] = 0;
-   pktData1[0][k++] = (byte)((type & 0xff000000) / 0x1000000);
-   pktData1[0][k++] = (byte)((type & 0xff0000) / 0x10000);
-   pktData1[0][k++] = (byte)((type & 0xff00) / 256);
-   pktData1[0][k++] = (byte)((type & 0xff) / 1);
-   pktData1[0][k++] = (byte)((id & 0xff00) / 256);
-   pktData1[0][k++] = (byte)((id & 0xff) / 1);
-   pktData1[0][k++] = (byte)((j & 0xff00) / 256);
-   pktData1[0][k++] = (byte)((j & 0xff) / 1);
+   pktData1[0][k++] = (byte)((type & 0xff000000) >> 24);
+   pktData1[0][k++] = (byte)((type & 0xff0000) >> 16);
+   pktData1[0][k++] = (byte)((type & 0xff00) >> 8);
+   pktData1[0][k++] = (byte)((type & 0xff));
+   pktData1[0][k++] = (byte)((id & 0xff00) >> 8);
+   pktData1[0][k++] = (byte)((id & 0xff));
+   pktData1[0][k++] = (byte)((j & 0xff00) >> 8);
+   pktData1[0][k++] = (byte)((j & 0xff));
    System.arraycopy(data, 0, pktData1[0], k, j);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_RESOURCE, pktData1);
@@ -1489,14 +1489,14 @@ public void writeResource(byte dbID, DLPResource res) throws DLPFunctionCallExce
    int k = 0;
    pktData1[0][k++] = dbID;
    pktData1[0][k++] = 0;
-   pktData1[0][k++] = (byte)((i & 0xff000000) / 0x1000000);
-   pktData1[0][k++] = (byte)((i & 0xff0000) / 0x10000);
-   pktData1[0][k++] = (byte)((i & 0xff00) / 256);
-   pktData1[0][k++] = (byte)((i & 0xff) / 1);
-   pktData1[0][k++] = (byte)((c & 0xff00) / 256);
-   pktData1[0][k++] = (byte)((c & 0xff) / 1);
-   pktData1[0][k++] = (byte)((j & 0xff00) / 256);
-   pktData1[0][k++] = (byte)((j & 0xff) / 1);
+   pktData1[0][k++] = (byte)((i & 0xff000000) >> 24);
+   pktData1[0][k++] = (byte)((i & 0xff0000) >> 16);
+   pktData1[0][k++] = (byte)((i & 0xff00) >> 8);
+   pktData1[0][k++] = (byte)((i & 0xff));
+   pktData1[0][k++] = (byte)((c & 0xff00) >> 8);
+   pktData1[0][k++] = (byte)((c & 0xff));
+   pktData1[0][k++] = (byte)((j & 0xff00) >> 8);
+   pktData1[0][k++] = (byte)((j & 0xff));
    System.arraycopy(pktData0, 0, pktData1[0], k, j);
 
    DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.WRITE_RESOURCE, pktData1);
@@ -1525,7 +1525,7 @@ public void writeSortBlock(byte dbID, DLPBlock sortBlock) throws DLPFunctionCall
    int j = 0;
    pktData[0][j++] = dbID;
    pktData[0][j++] = 0;
-   pktData[0][j++] = (byte)((i & 0xff00) / 256);
+   pktData[0][j++] = (byte)((i & 0xff00) >> 8);
    pktData[0][j++] = (byte)(i & 0xff);
    System.arraycopy(blockData, 0, pktData[0], j, i);
 
@@ -1554,7 +1554,7 @@ public void writeSortBlock(byte dbID, byte data[]) throws DLPFunctionCallExcepti
    int j = 0;
    pktData1[0][j++] = dbID;
    pktData1[0][j++] = 0;
-   pktData1[0][j++] = (byte)((i & 0xff00) / 256);
+   pktData1[0][j++] = (byte)((i & 0xff00) >> 8);
    pktData1[0][j++] = (byte)(i & 0xff);
    System.arraycopy(data, 0, pktData1[0], j, i);
 

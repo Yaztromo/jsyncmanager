@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.17 2003/05/11 16:59:16 dingodave Exp $
+// $Id: ToDoListRecord.java,v 1.18 2003/05/14 03:24:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /** This class represents a ToDoList record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $ on $Date: 2003/05/11 16:59:16 $.
-  * @version $Revision: 1.17 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:24:24 $.
+  * @version $Revision: 1.18 $
   */
 public class ToDoListRecord extends DLPRecord {
    private Calendar dueDate;
@@ -81,9 +81,9 @@ protected synchronized void generateData() {
    int k = 0;
    int l = 65535;
    if(hasDueDate()) l = DLP_Date.calendar2DateType(dueDate);
-   data[k++] = (byte)((l & 0xff00) / 256);
+   data[k++] = (byte)((l & 0xff00) >> 8);
    data[k++] = (byte)(l & 0xff);
-   data[k++] = (byte)((priority & 0xff00) / 256);
+   data[k++] = (byte)((priority & 0xff00) >> 8);
    data[k++] = (byte)(priority & 0xff);
    byte abyte0[] = description.getBytes();
    for(int i = 0; i < abyte0.length; i++) data[k++] = abyte0[i];

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 1.7 2003/05/14 03:51:27 yaztromo Exp $
+// $Id: DLP_Date.java,v 1.8 2003/07/15 21:27:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
+  * @version $Revision: 1.8 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -100,7 +100,7 @@ public DLP_Date(Calendar calendar) throws InvalidDLPDateException {
   */
 public DLP_Date(byte data[]) throws InvalidDLPDateException {
    if(data.length != 8) throw new InvalidDLPDateException("This is not a date array!");
-   year = (char)(UnsignedByte.intValue(data[0]) * 256 + UnsignedByte.intValue(data[1]));
+   year = UnsignedByte.unsignedBytes2Char(data[0], data[1]);
 
    if(year < '\u076C') {
       year = 0;
@@ -149,8 +149,8 @@ public static char calendar2DateType(Calendar calendar) {
   */
 public byte[] convertToBytes() {
    byte data[] = new byte[8];
-   data[0] = (byte)(year / 256);
-   data[1] = (byte)(year % 256);
+   data[0] = (byte)(year >> 8);
+   data[1] = (byte)(year & 0x00FF);
    data[2] = month;
    data[3] = day;
    data[4] = hour;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPSystemInfo.java,v 1.5 2003/05/13 07:13:12 yaztromo Exp $
+// $Id: DLPSystemInfo.java,v 1.6 2003/05/14 03:51:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.io.Serializable;
 /** The DLP System Info object class.
   * This class holds system information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 07:13:12 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
+  * @version $Revision: 1.6 $
   */
 public class DLPSystemInfo implements Serializable {
    /** The ROM version of the device.                                   */
@@ -89,8 +89,8 @@ public DLPSystemInfo(byte arg1[], byte arg2[]) throws DLPFunctionCallException {
 		if(arg2 != null) {
 			int j = 0;
 			extInfo = true;
-			setDlpVersion(new DLPVersion(UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++]), UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++])));
-			setCompatibilityVersion(new DLPVersion(UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++]), UnsignedByte.intValue(arg2[j++]) * 256 + UnsignedByte.intValue(arg2[j++])));
+         setDlpVersion(new DLPVersion(UnsignedByte.unsignedBytes2Char(arg2[j++], arg2[j++]), UnsignedByte.unsignedBytes2Char(arg2[j++], arg2[j++])));
+         setCompatibilityVersion(new DLPVersion(UnsignedByte.unsignedBytes2Char(arg2[j++], arg2[j++]), UnsignedByte.unsignedBytes2Char(arg2[j++], arg2[j++])));
 			setMaxRecordSize(UnsignedByte.unsignedBytes2Int(arg2[j++], arg2[j++], arg2[j++], arg2[j++]));
 		}
 	} catch(Throwable t) {

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: UnsignedByte.java,v 1.6 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: UnsignedByte.java,v 1.7 2003/04/22 20:49:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools;
@@ -32,8 +32,8 @@ package org.jSyncManager.API.Tools;
   * This class is populated with static methods, and thus 
   * cannot be instantiated.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/22 20:49:30 $.
+  * @version $Revision: 1.7 $
   */
 
 public final class UnsignedByte {
@@ -103,7 +103,7 @@ public static String toString(byte b) {
   */
 
 public static char unsignedBytes2Char(byte b1, byte b2) {
-	return (char)(intValue(b1) * 256 + intValue(b2));
+   return (char)((intValue(b1) << 8) | intValue(b2));
 }
 
 // --------------------------------------------------------------------------
@@ -117,7 +117,7 @@ public static char unsignedBytes2Char(byte b1, byte b2) {
   */
 
 public static int unsignedBytes2Int(byte b1, byte b2, byte b3, byte b4) {
-	return intValue(b1) * 0x1000000 + intValue(b2) * 0x10000 + intValue(b3) * 256 + intValue(b4);
+   return (intValue(b1) << 24) | (intValue(b2) << 16) | (intValue(b3) << 8) | intValue(b4);
 }
 
 // --------------------------------------------------------------------------

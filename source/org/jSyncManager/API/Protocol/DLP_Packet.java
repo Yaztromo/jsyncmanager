@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 1.8 2003/05/01 05:48:04 yaztromo Exp $
+// $Id: DLP_Packet.java,v 1.9 2003/05/29 17:46:54 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
-  * @version $Revision: 1.8 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/29 17:46:54 $.
+  * @version $Revision: 1.9 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -161,8 +161,8 @@ public class DLP_Packet implements Serializable {
 			int i = 0;
 			ret[i++] = functionID;
 			ret[i++] = argCount;
-			ret[i++] = (byte)(errorCode / 256);
-			ret[i++] = (byte)(errorCode % 256);
+			ret[i++] = (byte)(errorCode >> 8);
+			ret[i++] = (byte)(errorCode & 0x00FF);
 			if(args != null) {
 				for(int j = 0; j < argCount; j++) {
 					byte temp[] = args[j].arg2Bytes();
@@ -402,14 +402,14 @@ public class DLP_Packet implements Serializable {
 				ret = new byte[4];
 				ret[0] = argumentID;
 				ret[1] = 0;
-				ret[2] = (byte)(argumentSize / 256);
-				ret[3] = (byte)(argumentSize % 256);
+				ret[2] = (byte)(argumentSize >> 8);
+				ret[3] = (byte)(argumentSize & 0x00FF);
 			} else {
 				ret = new byte[data.length + 4];
 				ret[0] = argumentID;
 				ret[1] = 0;
-				ret[2] = (byte)(argumentSize / 256);
-				ret[3] = (byte)(argumentSize % 256);
+				ret[2] = (byte)(argumentSize >> 8);
+				ret[3] = (byte)(argumentSize & 0x00FF);
 				System.arraycopy(data, 0, ret, 4, ret.length-4);
 			}
 			return ret;
@@ -478,19 +478,19 @@ public class DLP_Packet implements Serializable {
 			byte ret[];
 			if(data == null) {
 				ret = new byte[6];
-				ret[0] = (byte)(argumentID / 256);
-				ret[1] = (byte)(argumentID % 256);
-				ret[2] = (byte)(argumentSize / 0x1000000);
-				ret[3] = (byte)((argumentSize & 0xff0000) / 0x10000);
-				ret[4] = (byte)((argumentSize & 0xff00) / 256);
+				ret[0] = (byte)(argumentID >> 8);
+				ret[1] = (byte)(argumentID & 0x00FF);
+				ret[2] = (byte)(argumentSize >> 24);
+				ret[3] = (byte)((argumentSize & 0xff0000) >> 16);
+				ret[4] = (byte)((argumentSize & 0xff00) >> 8);
 				ret[5] = (byte)(argumentSize & 0xff);
 			} else {
 				ret = new byte[data.length + 6];
-				ret[0] = (byte)(argumentID / 256);
-				ret[1] = (byte)(argumentID % 256);
-				ret[2] = (byte)(argumentSize / 0x1000000);
-				ret[3] = (byte)((argumentSize & 0xff0000) / 0x10000);
-				ret[4] = (byte)((argumentSize & 0xff00) / 256);
+				ret[0] = (byte)(argumentID >> 8);
+				ret[1] = (byte)(argumentID & 0x00FF);
+				ret[2] = (byte)(argumentSize >> 24);
+				ret[3] = (byte)((argumentSize & 0xff0000) >> 16);
+				ret[4] = (byte)((argumentSize & 0xff00) >> 8);
 				ret[5] = (byte)(argumentSize & 0x100);
 				System.arraycopy(data, 0, ret, 6, ret.length-6);
 			}
@@ -941,7 +941,7 @@ static DLP_Packet bytes2Packet(byte pkt[]) {
 			temp = new byte[pkt.length - 4];
          System.arraycopy(pkt, 4, temp, 0, pkt.length-4);
 		}
-		dlp_packet = new DLP_Packet((byte)(pkt[0] & 0x7f), (char)(pkt[2] * 256 + pkt[3]), pkt[1], temp);
+      dlp_packet = new DLP_Packet((byte)(pkt[0] & 0x7f), UnsignedByte.unsignedBytes2Char(pkt[2], pkt[3]), pkt[1], temp);
 	} else {
 		byte data[] = new byte[pkt.length - 2];
 		System.arraycopy(pkt, 2, data, 0, pkt.length-2);

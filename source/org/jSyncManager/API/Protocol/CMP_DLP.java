@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 1.7 2003/04/23 03:20:16 yaztromo Exp $
+// $Id: CMP_DLP.java,v 1.8 2003/07/17 02:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.PrintStream;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 03:20:16 $.
-  * @version $Revision: 1.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:49 $.
+  * @version $Revision: 1.8 $
   */
 
 public class CMP_DLP {
@@ -139,8 +139,8 @@ public void disconnect() {
 
 public void disconnect(char c) {
 	byte data[][] = new byte[1][2];
-	data[0][0] = (byte)(c / 256);
-	data[0][1] = (byte)(c % 256);
+	data[0][0] = (byte)(c >> 8);
+	data[0][1] = (byte)(c & 0x00FF);
 
 	if(connected) {
 		DLP_Packet dlp_packet = new DLP_Packet((byte)47, data);

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 1.12 2003/07/15 21:27:10 yaztromo Exp $
+// $Id: DLPDatabase.java,v 1.13 2003/07/21 20:41:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 21:27:10 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/21 20:41:20 $.
+  * @version $Revision: 1.13 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -175,41 +175,41 @@ private void exportPDB(String s) {
    for(int i1 = dbName.length; i1 < 32; i1++) output[k++] = 0;
 
    char c = getDatabaseInfo().getDatabaseFlags();
-   output[k++] = (byte)((c & 0xff00) / 256);
+   output[k++] = (byte)((c & 0xff00) >> 8);
    output[k++] = (byte)((c & 0xff));
    c = (char)getDatabaseInfo().getVersion();
-   output[k++] = (byte)((c & 0xff00) / 256);
+   output[k++] = (byte)((c & 0xff00) >> 8);
    output[k++] = (byte)((c & 0xff));
    DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
    int temp = dlp_date.convertToSeconds();
-   output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-   output[k++] = (byte)((temp & 0xff00) / 256);
+   output[k++] = (byte)((temp & 0xff000000) >> 24);
+   output[k++] = (byte)((temp & 0xff0000) >> 16);
+   output[k++] = (byte)((temp & 0xff00) >> 8);
    output[k++] = (byte)((temp & 0xff));
    dlp_date = getDatabaseInfo().getModificationTime();
    temp = dlp_date.convertToSeconds();
-   output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-   output[k++] = (byte)((temp & 0xff00) / 256);
+   output[k++] = (byte)((temp & 0xff000000) >> 24);
+   output[k++] = (byte)((temp & 0xff0000) >> 16);
+   output[k++] = (byte)((temp & 0xff00) >> 8);
    output[k++] = (byte)((temp & 0xff));
    dlp_date = getDatabaseInfo().getBackupTime();
    temp = dlp_date.convertToSeconds();
-   output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-   output[k++] = (byte)((temp & 0xff00) / 256);
+   output[k++] = (byte)((temp & 0xff000000) >> 24);
+   output[k++] = (byte)((temp & 0xff0000) >> 16);
+   output[k++] = (byte)((temp & 0xff00) >> 8);
    output[k++] = (byte)((temp & 0xff));
    temp = getDatabaseInfo().getModificationNumber();
-   output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-   output[k++] = (byte)((temp & 0xff00) / 256);
+   output[k++] = (byte)((temp & 0xff000000) >> 24);
+   output[k++] = (byte)((temp & 0xff0000) >> 16);
+   output[k++] = (byte)((temp & 0xff00) >> 8);
    output[k++] = (byte)((temp & 0xff));
    int nextPtr = 80 + numElements * 8;
 
    if(getApplicationBlock() != null) {
       temp = nextPtr;
-      output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-      output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-      output[k++] = (byte)((temp & 0xff00) / 256);
+      output[k++] = (byte)((temp & 0xff000000) >> 24);
+      output[k++] = (byte)((temp & 0xff0000) >> 16);
+      output[k++] = (byte)((temp & 0xff00) >> 8);
       output[k++] = (byte)((temp & 0xff));
       nextPtr += getApplicationBlock().getData().length;
    } else {
@@ -218,9 +218,9 @@ private void exportPDB(String s) {
 
    if(getSortBlock() != null) {
       temp = nextPtr;
-      output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-      output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-      output[k++] = (byte)((temp & 0xff00) / 256);
+      output[k++] = (byte)((temp & 0xff000000) >> 24);
+      output[k++] = (byte)((temp & 0xff0000) >> 16);
+      output[k++] = (byte)((temp & 0xff00) >> 8);
       output[k++] = (byte)((temp & 0xff));
       nextPtr += getSortBlock().getData().length;
    } else {
@@ -228,32 +228,32 @@ private void exportPDB(String s) {
    } /* endif */
 
    temp = getDatabaseInfo().getType();
-   output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-   output[k++] = (byte)((temp & 0xff00) / 256);
+   output[k++] = (byte)((temp & 0xff000000) >> 24);
+   output[k++] = (byte)((temp & 0xff0000) >> 16);
+   output[k++] = (byte)((temp & 0xff00) >> 8);
    output[k++] = (byte)((temp & 0xff));
    temp = getDatabaseInfo().getCreator();
-   output[k++] = (byte)((temp & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((temp & 0xff0000) / 0x10000);
-   output[k++] = (byte)((temp & 0xff00) / 256);
+   output[k++] = (byte)((temp & 0xff000000) >> 24);
+   output[k++] = (byte)((temp & 0xff0000) >> 16);
+   output[k++] = (byte)((temp & 0xff00) >> 8);
    output[k++] = (byte)((temp & 0xff));
    for(int j1 = 0; j1 < 8; j1++) output[k++] = 0;
 
    c = (char)numElements;
-   output[k++] = (byte)((c & 0xff00) / 256);
+   output[k++] = (byte)((c & 0xff00) >> 8);
    output[k++] = (byte)((c & 0xff));
 
    for(int k1 = 0; k1 < numElements; k1++) {
       DLPRecord dlprecord = (DLPRecord)getElement(k1);
       int j3 = nextPtr;
-      output[k++] = (byte)((j3 & 0xff000000) / 0x1000000);
-      output[k++] = (byte)((j3 & 0xff0000) / 0x10000);
-      output[k++] = (byte)((j3 & 0xff00) / 256);
+      output[k++] = (byte)((j3 & 0xff000000) >> 24);
+      output[k++] = (byte)((j3 & 0xff0000) >> 16);
+      output[k++] = (byte)((j3 & 0xff00) >> 8);
       output[k++] = (byte)((j3 & 0xff));
       output[k++] = dlprecord.getAttributes();
       char c1 = (char)dlprecord.getRecordID();
       output[k++] = 0;
-      output[k++] = (byte)((c1 & 0xff00) / 256);
+      output[k++] = (byte)((c1 & 0xff00) >> 8);
       output[k++] = (byte)((c1 & 0xff));
       nextPtr += dlprecord.getData().length;
    }
@@ -317,67 +317,67 @@ private void exportPRC(String s) {
    for(int i1 = dbName.length; i1 < 32; i1++) output[k++] = 0;
 
    char c = getDatabaseInfo().getDatabaseFlags();
-   output[k++] = (byte)((c & 0xff00) / 256);
+   output[k++] = (byte)((c & 0xff00) >> 8);
    output[k++] = (byte)((c & 0xff));
    c = (char)getDatabaseInfo().getVersion();
-   output[k++] = (byte)((c & 0xff00) / 256);
+   output[k++] = (byte)((c & 0xff00) >> 8);
    output[k++] = (byte)((c & 0xff));
    DLP_Date dlp_date = getDatabaseInfo().getCreationTime();
    int l2 = dlp_date.convertToSeconds();
-   output[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-   output[k++] = (byte)((l2 & 0xff00) / 256);
+   output[k++] = (byte)((l2 & 0xff000000) >> 24);
+   output[k++] = (byte)((l2 & 0xff0000) >> 16);
+   output[k++] = (byte)((l2 & 0xff00) >> 8);
    output[k++] = (byte)((l2 & 0xff));
    dlp_date = getDatabaseInfo().getModificationTime();
    l2 = dlp_date.convertToSeconds();
-   output[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-   output[k++] = (byte)((l2 & 0xff00) / 256);
+   output[k++] = (byte)((l2 & 0xff000000) >> 24);
+   output[k++] = (byte)((l2 & 0xff0000) >> 16);
+   output[k++] = (byte)((l2 & 0xff00) >> 8);
    output[k++] = (byte)((l2 & 0xff));
    dlp_date = getDatabaseInfo().getBackupTime();
    l2 = dlp_date.convertToSeconds();
-   output[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-   output[k++] = (byte)((l2 & 0xff00) / 256);
+   output[k++] = (byte)((l2 & 0xff000000) >> 24);
+   output[k++] = (byte)((l2 & 0xff0000) >> 16);
+   output[k++] = (byte)((l2 & 0xff00) >> 8);
    output[k++] = (byte)((l2 & 0xff));
    l2 = getDatabaseInfo().getModificationNumber();
-   output[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-   output[k++] = (byte)((l2 & 0xff00) / 256);
+   output[k++] = (byte)((l2 & 0xff000000) >> 24);
+   output[k++] = (byte)((l2 & 0xff0000) >> 16);
+   output[k++] = (byte)((l2 & 0xff00) >> 8);
    output[k++] = (byte)((l2 & 0xff));
    for(int j1 = 0; j1 < 8; j1++) output[k++] = 0;
 
    l2 = getDatabaseInfo().getType();
-   output[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-   output[k++] = (byte)((l2 & 0xff00) / 256);
+   output[k++] = (byte)((l2 & 0xff000000) >> 24);
+   output[k++] = (byte)((l2 & 0xff0000) >> 16);
+   output[k++] = (byte)((l2 & 0xff00) >> 8);
    output[k++] = (byte)((l2 & 0xff));
    l2 = getDatabaseInfo().getCreator();
-   output[k++] = (byte)((l2 & 0xff000000) / 0x1000000);
-   output[k++] = (byte)((l2 & 0xff0000) / 0x10000);
-   output[k++] = (byte)((l2 & 0xff00) / 256);
+   output[k++] = (byte)((l2 & 0xff000000) >> 24);
+   output[k++] = (byte)((l2 & 0xff0000) >> 16);
+   output[k++] = (byte)((l2 & 0xff00) >> 8);
    output[k++] = (byte)((l2 & 0xff));
    for(int k1 = 0; k1 < 8; k1++) output[k++] = 0;
 
    c = (char)numElements;
-   output[k++] = (byte)((c & 0xff00) / 256);
+   output[k++] = (byte)((c & 0xff00) >> 8);
    output[k++] = (byte)((c & 0xff));
    int nextPtr = k + 2 + numElements * 10;
 
    for(int l1 = 0; l1 < numElements; l1++) {
       DLPResource dlpresource = (DLPResource)getElement(l1);
       int i3 = dlpresource.getResourceType();
-      output[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-      output[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-      output[k++] = (byte)((i3 & 0xff00) / 256);
+      output[k++] = (byte)((i3 & 0xff000000) >> 24);
+      output[k++] = (byte)((i3 & 0xff0000) >> 16);
+      output[k++] = (byte)((i3 & 0xff00) >> 8);
       output[k++] = (byte)((i3 & 0xff));
       char c1 = dlpresource.getResourceID();
-      output[k++] = (byte)((c1 & 0xff00) / 256);
+      output[k++] = (byte)((c1 & 0xff00) >> 8);
       output[k++] = (byte)((c1 & 0xff));
       i3 = nextPtr;
-      output[k++] = (byte)((i3 & 0xff000000) / 0x1000000);
-      output[k++] = (byte)((i3 & 0xff0000) / 0x10000);
-      output[k++] = (byte)((i3 & 0xff00) / 256);
+      output[k++] = (byte)((i3 & 0xff000000) >> 24);
+      output[k++] = (byte)((i3 & 0xff0000) >> 16);
+      output[k++] = (byte)((i3 & 0xff00) >> 8);
       output[k++] = (byte)((i3 & 0xff));
       nextPtr += dlpresource.getData().length;
    }

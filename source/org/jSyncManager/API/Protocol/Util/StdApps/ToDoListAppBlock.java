@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 1.9 2003/05/13 00:00:08 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 1.10 2003/05/14 03:24:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 00:00:08 $.
-  * @version $Revision: 1.9 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:24:24 $.
+  * @version $Revision: 1.10 $
   */
 public class ToDoListAppBlock extends DLPBlock {
 	private CategoryInfo categories[];
@@ -122,9 +122,9 @@ protected void generateData() {
 	data[l++] = 0;
 	data[l++] = 0;
 	data[l++] = 0;
-	data[l++] = (byte)((dirtyAppInfo & 0xff000000) / 0x1000000);
-	data[l++] = (byte)((dirtyAppInfo & 0xff0000) / 0x10000);
-	data[l++] = (byte)((dirtyAppInfo & 0xff00) / 256);
+	data[l++] = (byte)((dirtyAppInfo & 0xff000000) >> 24);
+	data[l++] = (byte)((dirtyAppInfo & 0xff0000) >> 16);
+	data[l++] = (byte)((dirtyAppInfo & 0xff00) >> 8);
 	data[l++] = (byte)(dirtyAppInfo & 0xff);
 	data[l++] = sortOrder;
 } // end-method

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.18 2003/05/13 06:19:42 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.19 2003/05/13 19:29:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,8 +36,8 @@ import java.util.GregorianCalendar;
 
 /** Expense Record for the Palm Expense database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 06:19:42 $.
-  * @version $Revision: 1.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 19:29:46 $.
+  * @version $Revision: 1.19 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -195,7 +195,7 @@ protected synchronized void generateData() {
    data = new byte[i];
    char c = DLP_Date.calendar2DateType(getExpenseDate());
    int j = 0;
-   data[j++] = (byte)((c & 0xff00) / 256);
+   data[j++] = (byte)((c & 0xff00) >> 8);
    data[j++] = (byte)(c & 0xff);
    data[j++] = getExpenseType();
    data[j++] = getPaymentType();

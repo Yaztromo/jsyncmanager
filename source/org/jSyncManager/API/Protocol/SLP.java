@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.10 2003/07/08 19:13:26 yaztromo Exp $
+// $Id: SLP.java,v 1.11 2003/07/17 02:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/08 19:13:26 $.
-  * @version $Revision: 1.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:49 $.
+  * @version $Revision: 1.11 $
   */
 
 public class SLP {
@@ -150,7 +150,7 @@ public class SLP {
 				slp_packet.packetType = transport.readByte();
 				byte byte1 = transport.readByte();
 				byte byte3 = transport.readByte();
-				slp_packet.bodySize = (char)(UnsignedByte.intValue(byte1) * 256 + UnsignedByte.intValue(byte3));
+				slp_packet.bodySize = UnsignedByte.unsignedBytes2Char(byte1, byte3);
 				if(debugMode) out.println("[SLP]  - Header says this packet contains " + (int)slp_packet.bodySize + " bytes of data. (Size bytes: " + byte1 + ", " + byte3 + ")");
 				slp_packet.transactionID = transport.readByte();
 				slp_packet.checksum = transport.readByte();
@@ -169,7 +169,7 @@ public class SLP {
 					for(char c = 0; c < slp_packet.bodySize; c++) slp_packet.data[c] = transport.readByte();
 					byte byte2 = transport.readByte();
 					byte byte4 = transport.readByte();
-					slp_packet.CRC = (char)(UnsignedByte.intValue(byte2) * 256 + UnsignedByte.intValue(byte4));
+               slp_packet.CRC = UnsignedByte.unsignedBytes2Char(byte2, byte4);
 					if(!slp_packet.checkCRC()) {
 						if(debugMode) {
 							out.println("[SLP]  < Received packet with CRC mismatch error. (Expecting " + (int)slp_packet.calcCRC() + ", but got " + (int)slp_packet.CRC + ".  Individual bytes: " + UnsignedByte.toString(byte2) + " " + UnsignedByte.toString(byte4) + ").");

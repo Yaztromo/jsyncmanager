@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP_Packet.java,v 1.6 2003/05/01 05:48:04 yaztromo Exp $
+// $Id: SLP_Packet.java,v 1.7 2003/05/01 23:53:59 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** SLP_Packet class.
   * This class provides the class representation of an SLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 23:53:59 $.
+  * @version $Revision: 1.7 $
   */
   
 public class SLP_Packet implements Serializable {
@@ -133,8 +133,8 @@ byte calcHeaderChecksum() {
 	for(int j = 0; j < 3; j++) i += UnsignedByte.intValue(PREAMBLE[j]);
 
 	i += UnsignedByte.intValue(destinationSocket) + UnsignedByte.intValue(sourceSocket) + UnsignedByte.intValue(packetType) + UnsignedByte.intValue(transactionID);
-	i += UnsignedByte.intValue((byte)(bodySize / 256)) + UnsignedByte.intValue((byte)(bodySize % 256));
-	return (byte)(i % 256);
+	i += UnsignedByte.intValue((byte)(bodySize >> 8)) + UnsignedByte.intValue((byte)(bodySize & 0x00FF));
+	return (byte)(i & 0x00FF);
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -188,7 +188,7 @@ byte[] packet2Bytes(boolean flag) {
 	pkt[j++] = destinationSocket;
 	pkt[j++] = sourceSocket;
 	pkt[j++] = packetType;
-	pkt[j++] = (byte)(bodySize / 256);
+	pkt[j++] = (byte)(bodySize >> 8);
 	pkt[j++] = (byte)(bodySize & 0xff);
 	pkt[j++] = transactionID;
 	pkt[j++] = checksum;
@@ -196,8 +196,8 @@ byte[] packet2Bytes(boolean flag) {
 	j+=data.length;
 
 	if(flag) {
-		pkt[j++] = (byte)(CRC / 256);
-		pkt[j++] = (byte)(CRC % 256);
+		pkt[j++] = (byte)(CRC >> 8);
+		pkt[j++] = (byte)(CRC & 0x00FF);
 	} /* endif */
 
 	return pkt;

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP_Packet.java,v 1.5 2003/04/23 00:22:50 yaztromo Exp $
+// $Id: PADP_Packet.java,v 1.6 2003/05/01 05:48:04 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** PADP_Packet class.
   * This class provides the class representation of a PADP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/23 00:22:50 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/01 05:48:04 $.
+  * @version $Revision: 1.6 $
   */
 
 public class PADP_Packet implements Serializable {
@@ -188,7 +188,7 @@ byte[] packet2Bytes() {
 
    pktdata[0] = packetType;
    pktdata[1] = flags;
-   pktdata[2] = (byte)(packetSize / 256);
+   pktdata[2] = (byte)(packetSize >> 8);
    pktdata[3] = (byte)(packetSize & 0xff);
 
    if(data != null) System.arraycopy(data, 0, pktdata, 4, data.length);

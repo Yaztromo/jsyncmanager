@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPCardInfo.java,v 1.6 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: DLPCardInfo.java,v 1.7 2003/05/14 03:51:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -36,8 +36,8 @@ import java.io.Serializable;
   * typically burned into the memory card itself, instancef of 
   * this class is not writable to the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
+  * @version $Revision: 1.7 $
   */
 public class DLPCardInfo implements Serializable {
    /** A field to store the card number.                                   */
@@ -84,7 +84,7 @@ public DLPCardInfo(byte data[]) throws DLPFunctionCallException {
 	try {
 		i++;
 		setCardNumber(UnsignedByte.intValue(data[i++]));
-		setCardVersion(UnsignedByte.intValue(data[i++]) * 256 + UnsignedByte.intValue(data[i++]));
+      setCardVersion(UnsignedByte.unsignedBytes2Char(data[i++], data[i++]));
 		System.arraycopy(data, i, temp, 0, 8);
 
 		setCreationTime(new DLP_Date(temp));

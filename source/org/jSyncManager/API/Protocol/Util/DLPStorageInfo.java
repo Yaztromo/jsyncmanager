@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPStorageInfo.java,v 1.5 2003/05/13 07:13:11 yaztromo Exp $
+// $Id: DLPStorageInfo.java,v 1.6 2003/05/14 03:51:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -34,8 +34,8 @@ import java.io.Serializable;
 /** The DLP Storage Information class.
   * This class holds information on the available system storage.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 07:13:11 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
+  * @version $Revision: 1.6 $
   */
 public class DLPStorageInfo implements Serializable {
    /** A field to store the number of cards present on the system.         */
@@ -88,8 +88,8 @@ public DLPStorageInfo(byte arg1[], byte arg2[]) throws DLPFunctionCallException 
 
 		if(arg2 != null) {
 			extResponse = true;
-			setRomDatabaseCount(UnsignedByte.intValue(arg2[0]) * 256 + UnsignedByte.intValue(arg2[1]));
-			setRamDatabaseCount(UnsignedByte.intValue(arg2[2]) * 256 + UnsignedByte.intValue(arg2[3]));
+			setRomDatabaseCount(UnsignedByte.unsignedBytes2Char(arg2[0], arg2[1]));
+			setRamDatabaseCount(UnsignedByte.unsignedBytes2Char(arg2[2], arg2[3]));
 		}
 	} catch(Throwable t) {
 		throw new DLPFunctionCallException("DLPStorageInfo caught throwable: " + t.toString(), DLPFunctionCallException.NO_DLP_ERROR);

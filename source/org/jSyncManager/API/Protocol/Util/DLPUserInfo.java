@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPUserInfo.java,v 1.5 2003/05/13 07:13:12 yaztromo Exp $
+// $Id: DLPUserInfo.java,v 1.6 2003/07/17 02:22:49 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.security.*;
 /** The DLP User Information class.
   * This class holds the user information for the handheld.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/13 07:13:12 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/17 02:22:49 $.
+  * @version $Revision: 1.6 $
   */
 public class DLPUserInfo implements Serializable {
    /** The user ID for the handheld user.                                     */
@@ -252,17 +252,17 @@ public int getViewerID() {
 public byte[] object2Bytes() {
 	byte data[] = new byte[22 + userName.length() + 1];
 	int i = 0;
-	data[i++] = (byte)(userID / 0x1000000);
-	data[i++] = (byte)((userID & 0xff0000) / 0x10000);
-	data[i++] = (byte)((userID & 0xff00) / 256);
+	data[i++] = (byte)(userID >> 24);
+	data[i++] = (byte)((userID & 0xff0000) >> 16);
+	data[i++] = (byte)((userID & 0xff00) >> 8);
 	data[i++] = (byte)(userID & 0xff);
-	data[i++] = (byte)(viewerID / 0x1000000);
-	data[i++] = (byte)((viewerID & 0xff0000) / 0x10000);
-	data[i++] = (byte)((viewerID & 0xff00) / 256);
+	data[i++] = (byte)(viewerID >> 24);
+	data[i++] = (byte)((viewerID & 0xff0000) >> 16);
+	data[i++] = (byte)((viewerID & 0xff00) >> 8);
 	data[i++] = (byte)(viewerID & 0xff);
-	data[i++] = (byte)(lastSyncHostID / 0x1000000);
-	data[i++] = (byte)((lastSyncHostID & 0xff0000) / 0x10000);
-	data[i++] = (byte)((lastSyncHostID & 0xff00) / 256);
+	data[i++] = (byte)(lastSyncHostID >> 24);
+	data[i++] = (byte)((lastSyncHostID & 0xff0000) >> 16);
+	data[i++] = (byte)((lastSyncHostID & 0xff00) >> 8);
 	data[i++] = (byte)(lastSyncHostID & 0xff);
 	for(int j = 0; j < 8; j++) data[i++] = 0;
 

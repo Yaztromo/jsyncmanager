@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabaseListGroup.java,v 1.5 2003/05/08 04:34:21 yaztromo Exp $
+// $Id: DLPDatabaseListGroup.java,v 1.6 2003/05/14 03:51:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.Enumeration;
 /** A class to store a group of database information objects.
   * This class holds information on a group of databases.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/08 04:34:21 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/05/14 03:51:27 $.
+  * @version $Revision: 1.6 $
   */
 public class DLPDatabaseListGroup implements Enumeration {
    /** A field to hold the last index represented by this Database List Group object.  */
@@ -70,7 +70,7 @@ public DLPDatabaseListGroup(byte groupData[]) throws DLPFunctionCallException {
 	int i = 0;
 
 	try {
-		setLastIndex((char)(UnsignedByte.intValue(groupData[i++]) * 256 + UnsignedByte.intValue(groupData[i++])));
+      setLastIndex(UnsignedByte.unsignedBytes2Char(groupData[i++], groupData[i++]));
 		setFlags(groupData[i++]);
 		setActualCount(groupData[i++]);
   		dbInfo = new DLPDatabaseInfo[UnsignedByte.intValue(getActualCount())];
