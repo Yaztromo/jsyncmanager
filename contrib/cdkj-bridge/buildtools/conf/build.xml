@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="cdkj-bridge" default="compile" basedir="../..">
+
+   <property name="tools.dir"               value="buildtools"/>
+   <property name="tools.conf.dir"         value="${tools.dir}/conf"/>
+   <property file="${tools.conf.dir}/build.properties"/>
+   <property file="${tools.conf.dir}/deploy.properties"/>
+   <property file="${tools.conf.dir}/autobuild.properties"/>
+   <property name="src.dir"                  value="source"/>
+   <property name="dist.dir"               value="dist"/>
+   <property name="apidocs.dir"            value="apidocs"/>
+   <property name="build.dir"               value="build"/>
+   <property name="build.classes.dir"   value="${build.dir}/classes"/>
+   <property name="build.apidocs.dir"   value="${build.dir}/${apidocs.dir}"/>
+   <property name="src.jar"                  value="${ant.project.name}-src.jar"/>
+   <property name="doc.jar"               value="${ant.project.name}-docs.jar"/>
+   <property name="bin.jar"                  value="${ant.project.name}.jar"/>
+   <property name="manifest.file"         value="${tools.conf.dir}/manifest.cdkjbridge"/>
+   <property name="dist.zip"               value="${ant.project.name}.zip"/>
+   <property name="compile.classpath" value="../../jsyncmanager/build/classes"/>
+
+   <!-- ======================================================================= -->
+   
+   <property name="javac.debug"            value="on"/>
+   <property name="javac.deprecation"      value="on"/>
+   <property name="javac.optimize"         value="off"/>
+   <property name="build.compiler"         value="modern"/>
+   <property name="build.compiler.name"   value="modern"/>
+   
+   <!-- ======================================================================= -->
+   
+   <!-- MISCELLANEOUS TARGETS -->
+   <target name="init">
+      <!-- Create the time stamp -->
+      <tstamp/>
+      <echo message="Using ${ant.version}"/>
+      <mkdir dir="${build.dir}"/>
+      <mkdir dir="${build.lib.dir}"/>
+   </target>
+   
+   <target name="copy.resources">
+      <copy todir="${build.classes.dir}">
+         <fileset dir="${src.dir}">
+            <include name="**/*.gif"/>
+            <include name="**/*.png"/>
+            <include name="**/*.properties"/>
+            <include name="**/*.hs"/>
+            <include name="**/*.XML"/>
+            <include name="**/*.html"/>
+         </fileset>
+      </copy>
+   </target>
+   
+   <!-- ======================================================================= -->
+   <!-- COMPILATION TARGETS -->
+   <!-- TODO: complete the following compile targets as and when more info is gathered -->
+   <target name="compile.init" depends="init">
+      <!-- Create the build directory structure used by compile -->
+      <mkdir dir="${build.classes.dir}"/>
+      <antcall target="copy.resources"/>
+   </target>
+   
+   <target name="compile" depends="compile.init, compile.core"
+      description="Compiles all the source files"/>
+   
+   <target name="compile.core" depends="compile.init" description="Compiles the CDKJ Bridge class">
+      <javac   destdir="${build.classes.dir}" debug="${javac.debug}"
+               optimize="${javac.optimize}" deprecation="${javac.deprecation}"
+               classpath="${compile.classpath}" target="1.3">
+         <src path="${src.dir}"/>
+      </javac>
+   </target>
+   
+   <!-- ======================================================================= -->
+   <!-- DOCUMENTATION TARGETS -->
+   <target name="javadoc.init">
+      <mkdir dir="${build.apidocs.dir}"/>
+      <property name="javadoc.windowtitle" value="jSyncManager API"/>
+      <property name="javadoc.doctitle" value="&lt;h1&gt;CDKJ Bridge API Documentation&lt;/h1&gt;"/>
+      <property name="javadoc.header" value="jSyncManager"/>
+      <property name="javadoc.bottom" value="&lt;i&gt;Copyright (c) 1998 - 2004 Brad BARCLAY and others. All Rights Reserved.&lt;/i&gt;"/>
+      <condition property="isOs2">
+         <os family="os/2"/>
+      </condition>
+   </target>
+   
+   <target name="javadoc" depends="init, javadoc.init" description="Generates the JavaDoc">
+      <antcall target="javadoc-regular"/>
+      <antcall target="javadoc-os2"/>
+   </target>
+   
+   <target name="javadoc-regular" unless="isOs2">
+      <javadoc   destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
+                  author="true" version="true" access="package" use="true"
+                  splitindex="true" nodeprecatedlist="true"
+                  windowtitle="${javadoc.windowtitle}" failonerror="true">
+         <packageset dir="${src.dir}" defaultexcludes="yes"/>
+         <doctitle><![CDATA[${javadoc.doctitle}]]></doctitle>
+         <header>${javadoc.header}</header>
+         <bottom><![CDATA[${javadoc.bottom}]]></bottom>
+      </javadoc>
+   </target>
+
+   <target name="javadoc-os2" if="isOs2">
+      <javadoc   destdir="${build.apidocs.dir}" classpath="${compile.classpath}"
+                  author="true" version="true" access="package" use="true"
+                  splitindex="true" nodeprecatedlist="true"
+                  windowtitle="&quot;${javadoc.windowtitle}&quot;" failonerror="true">
+         <packageset dir="${src.dir}" defaultexcludes="yes"/>
+         <doctitle><![CDATA["${javadoc.doctitle}"]]></doctitle>
+         <header>${javadoc.header}</header>
+         <bottom><![CDATA["${javadoc.bottom}"]]></bottom>
+      </javadoc>
+   </target>
+   
+   
+   <!-- ======================================================================= -->
+   <!-- DISTRIBUTION TARGETS -->
+   <target name="dist.init">
+      <mkdir dir="${dist.dir}"/>
+   </target>
+   
+   <target name="srcjar" depends="dist.init"
+            description="Creates a jar containing the src files">
+      <jar destfile="${dist.dir}/${src.jar}">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE.CDKJ-BRIDGE"/>
+         </fileset>
+         <fileset dir="${src.dir}"/>
+      </jar>
+   </target>
+   
+   <target name="docjar" depends="javadoc, dist.init"
+            description="Creates a jar containing all documentation">
+      <jar destfile="${dist.dir}/${doc.jar}">
+         <!-- fileset dir="${docs.dir}"/ -->
+         <fileset dir="${build.dir}">
+            <include name="**/${apidocs.dir}/**"/>
+         </fileset>
+      </jar>
+   </target>
+   
+   <target name="binjar" depends="init, dist.init, compile"
+            description="Creates a jar containing all compiled classes">
+      <jar destfile="${dist.dir}/${bin.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}" index="true">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE.CDKJ-BRIDGE"/>
+         </fileset>
+		 </jar>
+   </target>
+   
+   <target name="dist" depends="dist.init, javadoc, binjar"
+            description="Creates a zip file containing src files, documentation, and compiled binaries">
+      <zip destfile="${dist.dir}/${dist.zip}">
+         <zipfileset dir="${src.dir}" prefix="${ant.project.name}/src"/>
+         <!-- zipfileset dir="${docs.dir}" prefix="${ant.project.name}/docs"/ -->
+         <zipfileset dir="${build.apidocs.dir}" prefix="${ant.project.name}/docs/apidocs"/>
+         <zipfileset dir="${dist.dir}" prefix="${ant.project.name}/lib">
+            <include name="**/${bin.jar}"/>
+         </zipfileset>
+      </zip>
+   </target>
+
+   
+   <!-- ======================================================================= -->
+   <!-- CLEAN TARGETS -->
+   <target name="clean.dist" description="Deletes the distribution directory">
+      <delete dir="${dist.dir}"/>
+   </target>
+
+   <target name="clean.javadoc" description="Deletes the generated javadocs directory">
+      <delete dir="${build.apidocs.dir}"/>
+   </target>
+
+   <target name="clean.compile" depends="clean"/>
+
+   <target name="clean" description="Deletes the build directory">
+      <delete dir="${build.dir}"/>
+   </target>
+
+   <target name="clean.all" depends="clean.javadoc, clean.compile, clean.dist"
+            description="Deletes build, dist directories"/>
+
+   <!-- ======================================================================= -->
+</project>

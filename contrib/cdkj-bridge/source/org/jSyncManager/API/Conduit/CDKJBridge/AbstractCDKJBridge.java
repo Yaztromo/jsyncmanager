@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractCDKJBridge.java,v 1.6 2004/07/14 04:31:13 yaztromo Exp $
+// $Id: AbstractCDKJBridge.java,v 1.1 2004/07/22 18:34:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.CDKJBridge;
@@ -32,6 +32,7 @@ import java.util.ResourceBundle;
 import org.jSyncManager.API.Protocol.NotConnectedException;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Threads.Synchronizer;
+import org.jSyncManager.API.Conduit.AbstractConduit;
 
 import javax.swing.*;
 import java.awt.*;
@@ -45,8 +46,8 @@ import java.awt.event.*;
   * specification, and those conduits written to Palm's CDK-Java 
   * specification.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:13 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/22 18:34:32 $.
+  * @version $Revision: 1.1 $
   */
 
 public abstract class AbstractCDKJBridge extends AbstractConduit implements ActionListener {
