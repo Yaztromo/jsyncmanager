@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.21 2004/08/16 03:10:29 yaztromo Exp $
+// $Id: JHotSync.java,v 3.22 2004/10/12 20:37:30 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.io.*;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:10:29 $.
-  * @version $Revision: 3.21 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 20:37:30 $.
+  * @version $Revision: 3.22 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1529,6 +1529,32 @@ public byte[] processRPC(byte[] data) throws DLPFunctionCallException, NotConnec
    }
 
    return dlp_packet1.readArgument(1);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Process a Remote Procedure Call request.
+  * @param pkt the RPC Packet object to transmit.
+  * @return the result of the RPC request.
+  * @exception DLPFunctionCallException thrown if a DLP error results from this request.
+  * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
+  */
+public RPCPacket processRPC(RPCPacket pkt) throws DLPFunctionCallException, NotConnectedException {
+   DLP_Packet dlp_packet1 = null;
+   byte[] data = pkt.packet2bytes();
+   byte[][] args=new byte[1][data.length];
+   System.arraycopy(data, 0, args[0], 0, data.length);
+   DLP_Packet dlp_packet = new DLP_Packet(DLP_Packet.PROCESS_RPC, args);
+   dlp_packet.hostSocket = SLP.DLP_SOCKET;
+   dlp_packet.serverSocket = SLP.DLP_SOCKET;
+
+   try {
+      dlp_packet1 = cmpDlpHandler.getDLPPacket(dlp_packet);
+   } catch(DLPError dlperror) {
+      throw new DLPFunctionCallException("*** Unable to process RPC: " + dlperror.toString(), dlperror.getErrorCode());
+   } // end-catch
+
+   return new RPCPacket(dlp_packet1.readArgument(1));
 } // end-method
 
 // --------------------------------------------------------------------------

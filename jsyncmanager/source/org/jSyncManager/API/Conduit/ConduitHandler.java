@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.20 2004/08/12 21:03:40 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.21 2004/08/16 03:11:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 21:03:40 $.
- * @version $Revision: 3.20 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/16 03:11:00 $.
+ * @version $Revision: 3.21 $
  */
 
 public final class ConduitHandler {
@@ -1285,15 +1285,21 @@ public void writeSortBlock(byte dbID, byte sortBlock[]) throws ConduitHandlerExc
   */
 
 public  String getDeviceSerialNumber() throws ConduitHandlerException, NotConnectedException {
-   byte[] data={  (byte)0x00, (byte)0x00, (byte)0xA0, (byte)0x26, (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x00,
-                  (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x03, (byte)0x00, (byte)0x04, 
-                  (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x0C, (byte)0x00, (byte)0x04, (byte)0x10, (byte)0x00, 
-                  (byte)0x80, (byte)0x06, (byte)0x01, (byte)0x0C, (byte)0x9F, (byte)0x6D, (byte)0x00, (byte)0x40, 
-                  (byte)0xB8, (byte)0x24, (byte)0x01, (byte)0x40, (byte)0x0B, (byte)0x00, (byte)0x00, (byte)0x00};
-   byte[] ret=null;
+   byte[] param0 = { (byte)0x00, (byte)0x00, (byte)0x00, (byte)0x0C };
+   byte[] param1 = { (byte)0x10, (byte)0x00, (byte)0x80, (byte)0x06 };
+   byte[] param2 = { (byte)0x9F, (byte)0x6D, (byte)0x00, (byte)0x40,
+                     (byte)0xB8, (byte)0x24, (byte)0x01, (byte)0x40,
+                     (byte)0x0B, (byte)0x00, (byte)0x00, (byte)0x00 };
+   
+   RPCPacket pkt = new RPCPacket((byte)0, (char)0xA026, 0, 0);
+   pkt.addParameter((byte)0, param0);
+   pkt.addParameter((byte)0, param1);
+   pkt.addParameter((byte)1, param2);
+   
    try {
-      ret=jHotSync.processRPC(data);
-      return new String(ret, 28, 12);
+      RPCPacket ret=jHotSync.processRPC(pkt);
+      // Parameter 2 has what we requested.
+      return new String(ret.getParamData(2));
 	} catch(DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
 	}
