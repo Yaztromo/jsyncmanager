@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.5 2003/06/18 05:32:16 dingodave Exp $
+// $Id: Launcher.java,v 1.6 2003/07/24 18:24:47 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -43,8 +43,8 @@ import java.util.ResourceBundle;
   * <DT>Lists the possible targets.</DT>
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: dingodave $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $.
+  * @version $Revision: 1.6 $
   */
 
 public class Launcher {
@@ -100,10 +100,14 @@ public static final void main(String args[]) {
          org.jSyncManager.Tools.ConduitInstallerTool.main(getParams(args));
          return;
       } /* endif */
+      if (args[0].equals("--test-class")) {
+         // Launch the jConduit installer.
+         org.jSyncManager.Tools.TestIfClassExists.main(getParams(args));
+         return;
+      } /* endif */
    } /* endif */
 
    // Default -- run the Swing GUI
-
    org.jSyncManager.Client.Client.main(getParams(args));
 
 } // end-method
@@ -121,7 +125,7 @@ private static String[] getParams(String[] args) {
 
    if (args[0].equals("--gui") || args[0].equals("--legacy-gui") || 
        args[0].equals("--server") || args[0].equals("--help") || args[0].equals("--inst-conduits") || 
-       args[0].equals("--warranty") || args[0].equals("--conditions")) {
+       args[0].equals("--warranty") || args[0].equals("--conditions") || args[0].equals("--test-class")) {
 
       ret=new String[args.length-1];
       for (int i=1;i<args.length;ret[i-1]=args[i++]);
