@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JUSBTransport.java,v 1.6 2003/01/08 21:32:25 yaztromo Exp $
+// $Id: JUSBTransport.java,v 1.7 2003/01/15 08:46:24 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -50,8 +50,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/08 21:32:25 $.
- * @version $Revision: 1.6 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/15 08:46:24 $.
+ * @version $Revision: 1.7 $
  */
 
 public class JUSBTransport extends USBTransportInterface implements USBListener {
@@ -187,7 +187,11 @@ public void initialize(Properties properties, int id) throws TransportException 
  * @exception TransportException any exception the underlying code may throw.
  */
 public void open() throws TransportException {
-   //initialize();
+	if(connected) {
+		return;
+	} else {
+    initialize();
+	}
 } // end-method
    
 // --------------------------------------------------------------------------
