@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_Packet.java,v 1.3 2003/02/12 23:12:30 yaztromo Exp $
+// $Id: CMP_Packet.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,11 +28,13 @@ package org.jSyncManager.API.Protocol;
 import java.io.Serializable;
 import org.jSyncManager.API.Tools.UnsignedByte;
 
+// ==========================================================================
+
 /** CMP_Packet class.
   * This class provides the class representation of a CMP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:30 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
 
 public class CMP_Packet implements Serializable {
@@ -51,15 +53,24 @@ public class CMP_Packet implements Serializable {
 	public byte majorVersion;
 	public byte minorVersion;
 	public int baudRate=9600;
+
+// ==========================================================================
+
 CMP_Packet() {
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 CMP_Packet(byte pktType, byte flgs, byte majorVer, byte minorVer, int baud) {
 	packetType = pktType;
 	flags = flgs;
 	majorVersion = majorVer;
 	minorVersion = minorVer;
 	baudRate = baud;
-}
+} // end-constructor
+
+// ==========================================================================
+
 static CMP_Packet bytes2Packet(byte pkt[]) {
 	CMP_Packet cmpPkt = new CMP_Packet();
 	cmpPkt.packetType = pkt[0];
@@ -68,7 +79,10 @@ static CMP_Packet bytes2Packet(byte pkt[]) {
 	cmpPkt.minorVersion = pkt[3];
 	cmpPkt.baudRate = UnsignedByte.unsignedBytes2Int(pkt[6], pkt[7], pkt[8], pkt[9]);
 	return cmpPkt;
-}
+} // end-static-method
+
+// --------------------------------------------------------------------------
+
 byte[] packet2Bytes() {
 	byte data[] = new byte[10];
 	data[0] = packetType;
@@ -82,5 +96,9 @@ byte[] packet2Bytes() {
 	data[8] = (byte)((baudRate & 0xff00) / 256);
 	data[9] = (byte)(baudRate & 0xff);
 	return data;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

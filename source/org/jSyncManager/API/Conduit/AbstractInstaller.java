@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractInstaller.java,v 1.2 2003/02/12 23:12:26 yaztromo Exp $
+// $Id: AbstractInstaller.java,v 1.3 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -36,7 +36,7 @@ import org.jSyncManager.API.Conduit.AbstractConduit;
   * simply by providing an array of databases to be installed, and a bit of decision making logic.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.2 $
+  * @version $Revision: 1.3 $
   */
 
 // ==========================================================================
@@ -128,7 +128,7 @@ protected abstract void exceptionInstallingDatabase(DLPDatabase db, ConduitHandl
   * @exception NotConnectedException thrown if the connection to the Palm is lost.
   */
 
-public void startSync(ConduitHandler cHandler, DLPUserInfo user) throws NotConnectedException {
+public final void startSync(ConduitHandler cHandler, DLPUserInfo user) throws NotConnectedException {
    DLPDatabase[] dbList=getDatabaseList();
 
 	for(int i = 0; i < dbList.length; i++) {

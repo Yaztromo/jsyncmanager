@@ -20,19 +20,21 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADPFragmentSet.java,v 1.3 2003/02/12 23:12:34 yaztromo Exp $
+// $Id: PADPFragmentSet.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
 
 import java.io.Serializable;
 
+// ==========================================================================
+
 /** PADPFragmentSet class.
   * This class provides the functionality to fragment and defragment
   * PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:34 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PADPFragmentSet implements Serializable {
@@ -40,13 +42,19 @@ public class PADPFragmentSet implements Serializable {
 	private int fragmentPtr;
 	private int size;
 	private int bytesReceived;
+
+// ==========================================================================
+
 PADPFragmentSet() {
 	packets = null;
 	fragmentPtr = 0;
 	size = 0;
 	bytesReceived = 0;
 	packets = new PADP_Packet[64];
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 PADPFragmentSet(PADP_Packet apadp_packet[]) {
 	packets = null;
 	fragmentPtr = 0;
@@ -54,14 +62,23 @@ PADPFragmentSet(PADP_Packet apadp_packet[]) {
 	bytesReceived = 0;
 	packets = apadp_packet;
 	size = apadp_packet.length;
-}
+} // end-constructor
+
+// ==========================================================================
+
 void addFragment(PADP_Packet padp_packet) {
 	packets[size++] = padp_packet;
 	bytesReceived += padp_packet.data.length;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 int bytesReceived() {
 	return bytesReceived;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 static PADPFragmentSet fragmentPacket(byte abyte0[], byte byte0, byte byte1, byte byte2) throws PADP_PacketTooBigException {
 	if(abyte0.length > 65535) throw new PADP_PacketTooBigException("[PADP] > Packet for transmission over 64k in length.");
 	PADPFragmentSet padpfragmentset = new PADPFragmentSet();
@@ -92,24 +109,42 @@ static PADPFragmentSet fragmentPacket(byte abyte0[], byte byte0, byte byte1, byt
 	padpfragmentset.getPacket(0).packetSize = (char)abyte0.length;
 	padpfragmentset.getPacket(padpfragmentset.getSize() - 1).flags |= 0x40;
 	return padpfragmentset;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 PADP_Packet getCurrentFragment() {
 	if(fragmentPtr < packets.length) return packets[fragmentPtr];
 	else return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 PADP_Packet getNextFragment() {
 	if(fragmentPtr < size) return packets[fragmentPtr++];
 	else return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 PADP_Packet getPacket(int i) {
 	return packets[i];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 int getSize() {
 	return size;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 boolean hasMoreFragments() {
 	return fragmentPtr < packets.length;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 GenericPacket rebuildPacket() {
 	int k = 0;
 	byte abyte0[] = new byte[packets[0].packetSize];
@@ -121,8 +156,15 @@ GenericPacket rebuildPacket() {
 	}
 
 	return new GenericPacket(abyte0, packets[0].sourceSocket, packets[0].destinationSocket);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 void setSize(int i) {
 	size = i;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

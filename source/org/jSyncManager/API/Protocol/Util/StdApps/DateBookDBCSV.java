@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBCSV.java,v 1.6 2003/02/21 15:11:47 dingodave Exp $
+// $Id: DateBookDBCSV.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,6 +31,8 @@ import java.util.Vector;
 import org.jSyncManager.API.Protocol.Util.JSCSVCell;
 import org.jSyncManager.API.Protocol.Util.DLPRecordCSV;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
+
+// ==========================================================================
 
 /** This is a scanner of the DateBookDB CSV tree.
  * <p>
@@ -49,155 +51,172 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  *
  */
 public class DateBookDBCSV extends DLPRecordCSV {
-    /** org.w3c.dom.Document document */
-    public static String CSVNAME = "jSyncManagerDateBookDB";
-    public transient DateBookRecord record = null;
+   /** org.w3c.dom.Document document */
+   public static String CSVNAME = "jSyncManagerDateBookDB";
+   public transient DateBookRecord record = null;
 
-    private final static int typelist[] = {
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING,
-        JSCSVCell.DATE,
-        JSCSVCell.DATE,
-        JSCSVCell.BYTE,
-        JSCSVCell.BYTE,
-        JSCSVCell.BYTE,
-        JSCSVCell.DATE,
-        JSCSVCell.BYTE,
-        JSCSVCell.BYTE,
-        JSCSVCell.BYTE,
-        JSCSVCell.BOOLEAN,
-        JSCSVCell.DATE
-    };
+   private final static int typelist[] = {
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING,
+      JSCSVCell.DATE,
+      JSCSVCell.DATE,
+      JSCSVCell.BYTE,
+      JSCSVCell.BYTE,
+      JSCSVCell.BYTE,
+      JSCSVCell.DATE,
+      JSCSVCell.BYTE,
+      JSCSVCell.BYTE,
+      JSCSVCell.BYTE,
+      JSCSVCell.BOOLEAN,
+      JSCSVCell.DATE
+   };
     
-    private static String titles[] = {
-        "note", 
-        "description", 
-        "starttime", 
-        "endtime", 
-        "alarmunittype", 
-        "alarmadvance", 
-        "repeattype", 
-        "repeatenddate", 
-        "repeatfrequency", 
-        "repeaton", 
-        "repeatstartofweek", 
-        "hasexceptions", 
-        "exceptionentry"
-    };
-    
-    /** Create new DateBookDBCSV */
-    public DateBookDBCSV()  {
-        super();
-    }
-    
-    /** Create new DateBookDBCSV */
-    public DateBookDBCSV(DateBookRecord rec)  {
-        this.record = rec;
-    }
-    
-    /** Create new DateBookDBSCSV */
-    public DateBookDBCSV(File document) throws java.io.IOException {
-        super(document);
-    }
-    
-    /** Create new DateBookDBCSV */
-    public DateBookDBCSV(InputStreamReader inputfile) throws java.io.IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    }
-    
-    public int insertTypes(DateBookRecord rec) {
-        record = rec;
-        int col = 0;
+   private static String titles[] = {
+      "note", 
+      "description", 
+      "starttime", 
+      "endtime", 
+      "alarmunittype", 
+      "alarmadvance", 
+      "repeattype", 
+      "repeatenddate", 
+      "repeatfrequency", 
+      "repeaton", 
+      "repeatstartofweek", 
+      "hasexceptions", 
+      "exceptionentry"
+   };
 
-        col = super.insertTypes(this.record);
+// ==========================================================================
+    
+/** Create new DateBookDBCSV */
+public DateBookDBCSV()  {
+   super();
+} // end-constructor
+
+// --------------------------------------------------------------------------
+    
+/** Create new DateBookDBCSV */
+public DateBookDBCSV(DateBookRecord rec)  {
+   this.record = rec;
+} // end-constructor
+
+// --------------------------------------------------------------------------
+    
+/** Create new DateBookDBSCSV */
+public DateBookDBCSV(File document) throws java.io.IOException {
+   super(document);
+} // end-constructor
+
+// --------------------------------------------------------------------------
+    
+/** Create new DateBookDBCSV */
+public DateBookDBCSV(InputStreamReader inputfile) throws java.io.IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
+
+// ==========================================================================
+    
+public int insertTypes(DateBookRecord rec) {
+   record = rec;
+   int col = 0;
+
+   col = super.insertTypes(this.record);
+       
+   for (int i = 0; i < typelist.length; i++) {
+      setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
+   }
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+public int insertTitles(DateBookRecord rec) {
+   record = rec;
+   int col = 0;
         
-        for (int i = 0; i < typelist.length; i++) {
-            setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
-        }
-        return col;
-    }
+   col = super.insertTitles(this.record);
+
+   for (int i = 0; i < titles.length; i++) {
+      setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
+   }
+        
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
     
-    public int insertTitles(DateBookRecord rec) {
-        record = rec;
-        int col = 0;
-        
-        col = super.insertTitles(this.record);
+public void insertRecord(DateBookRecord rec) {
+   this.record = rec;
+   int col = 0;
 
-        for (int i = 0; i < titles.length; i++) {
-            setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
-        }
+   insertTitles(record);
+   insertTypes(record);
         
-        return col;
-    }
-    
-    public void insertRecord(DateBookRecord rec) {
-        this.record = rec;
-        int col = 0;
-
-        insertTitles(record);
-        insertTypes(record);
+   int row = getDocument().size();
         
-        int row = getDocument().size();
-        
-        // Insert DLPRecord
-        col = super.insertRecord(this.record);
+   // Insert DLPRecord
+   col = super.insertRecord(this.record);
 
-        if (record.getNote() != null && record.getNote().length() != 0) {
-            setElementAt(new JSCSVCell(record.getNote()), row, col++);
-        }
-        if (record.getDescription() != null && record.getDescription().length() != 0) {
-            setElementAt(new JSCSVCell(record.getDescription()), row, col++);
-        }
+   if (record.getNote() != null && record.getNote().length() != 0) {
+      setElementAt(new JSCSVCell(record.getNote()), row, col++);
+   }
+   if (record.getDescription() != null && record.getDescription().length() != 0) {
+      setElementAt(new JSCSVCell(record.getDescription()), row, col++);
+   }
 
-        DateBookRecordEntry tmp = record.getFirstEntry();
-        if (record.getFirstEntry() != null) {
-            setElementAt(new JSCSVCell((GregorianCalendar)tmp.getStartTime()), row, col++);
-            setElementAt(new JSCSVCell((GregorianCalendar)tmp.getEndTime()), row, col++);
-            setElementAt(new JSCSVCell(tmp.getApptFlags()), row, col++);
-            if (tmp.hasAlarmSet()) {
-                setElementAt(new JSCSVCell(tmp.getAlarmUnitType()), row, col++);
-                setElementAt(new JSCSVCell(tmp.getAlarmAdvance()), row, col++);
+   DateBookRecordEntry tmp = record.getFirstEntry();
+   if (record.getFirstEntry() != null) {
+      setElementAt(new JSCSVCell((GregorianCalendar)tmp.getStartTime()), row, col++);
+      setElementAt(new JSCSVCell((GregorianCalendar)tmp.getEndTime()), row, col++);
+      setElementAt(new JSCSVCell(tmp.getApptFlags()), row, col++);
+      if (tmp.hasAlarmSet()) {
+         setElementAt(new JSCSVCell(tmp.getAlarmUnitType()), row, col++);
+         setElementAt(new JSCSVCell(tmp.getAlarmAdvance()), row, col++);
+      } else {
+         setElementAt(new JSCSVCell(""), row, col++);
+         setElementAt(new JSCSVCell(""), row, col++);
+      }
+      if (tmp.isRepeating()) {
+         setElementAt(new JSCSVCell(tmp.getRepeatType()), row, col++);
+         setElementAt(new JSCSVCell((GregorianCalendar)tmp.getRepeatEndDate()), row, col++);
+         setElementAt(new JSCSVCell(tmp.getRepeatFrequency()), row, col++);
+         setElementAt(new JSCSVCell(tmp.getRepeatOn()), row, col++);
+         setElementAt(new JSCSVCell(tmp.getRepeatStartOfWeek()), row, col++);
+         if (tmp.hasExceptionList()) {
+            int excno = 0;
+            for (; excno < tmp.getExceptionEntryCount(); excno++) {
+               if (excno != 0) {
+                  for (int newrowcolumn = 0; newrowcolumn < col; newrowcolumn++) {
+                     setElementAt(getCell(row,  col), row + excno, newrowcolumn);
+                  }
+               }
+               setElementAt(new JSCSVCell((GregorianCalendar)tmp.getExceptionEntry(excno)), row + excno, col);
             }
-            else {
-                setElementAt(new JSCSVCell(""), row, col++);
-                setElementAt(new JSCSVCell(""), row, col++);
-            }
-            if (tmp.isRepeating()) {
-                setElementAt(new JSCSVCell(tmp.getRepeatType()), row, col++);
-                setElementAt(new JSCSVCell((GregorianCalendar)tmp.getRepeatEndDate()), row, col++);
-                setElementAt(new JSCSVCell(tmp.getRepeatFrequency()), row, col++);
-                setElementAt(new JSCSVCell(tmp.getRepeatOn()), row, col++);
-                setElementAt(new JSCSVCell(tmp.getRepeatStartOfWeek()), row, col++);
-                if (tmp.hasExceptionList()) {
-                    int excno = 0;
-                    for (; excno < tmp.getExceptionEntryCount(); excno++) {
-                        if (excno != 0) {
-                            for (int newrowcolumn = 0; newrowcolumn < col; newrowcolumn++) {
-                                setElementAt(getCell(row,  col), row + excno, newrowcolumn);
-                            }
-                        }
-                        setElementAt(new JSCSVCell((GregorianCalendar)tmp.getExceptionEntry(excno)), row + excno, col);
-                    }
-                    col++;
-                }
-                else {
-                    setElementAt(new JSCSVCell(""), row, col++);
-                }
-            }
-            else {
-                setElementAt(new JSCSVCell(""), row, col++);
-                setElementAt(new JSCSVCell(""), row, col++);
-                setElementAt(new JSCSVCell(""), row, col++);
-                setElementAt(new JSCSVCell(""), row, col++);
-                setElementAt(new JSCSVCell(""), row, col++);
-                setElementAt(new JSCSVCell(""), row, col++);
-            }
-        }
-    }
+            col++;
+         } else {
+            setElementAt(new JSCSVCell(""), row, col++);
+         }
+      } else {
+         setElementAt(new JSCSVCell(""), row, col++);
+         setElementAt(new JSCSVCell(""), row, col++);
+         setElementAt(new JSCSVCell(""), row, col++);
+         setElementAt(new JSCSVCell(""), row, col++);
+         setElementAt(new JSCSVCell(""), row, col++);
+         setElementAt(new JSCSVCell(""), row, col++);
+      }
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
     
-    /** Scan through JSCSVDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
-        super.readDocument(inputfile);
-    }
-}
+/** Scan through JSCSVDocument document. */
+public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
+   super.readDocument(inputfile);
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

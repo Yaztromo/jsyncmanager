@@ -20,13 +20,15 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitManager.java,v 1.3 2003/02/12 23:12:28 yaztromo Exp $
+// $Id: ConduitManager.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
 
 import java.util.Vector;
 import org.jSyncManager.API.Protocol.Util.*;
+
+// ==========================================================================
 
 /**
  * An interface for applications that wish to manage Conduit access.
@@ -36,11 +38,12 @@ import org.jSyncManager.API.Protocol.Util.*;
  * a mechanism for the ConduitHandler to ruquest this information from the
  * underlying synchronization application.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:28 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+ * @version $Revision: 1.4 $
  */
 
 public interface ConduitManager {
+
 /**
  * Appends a string to the Palm's Sync Log.
  * To increase speed and reduce packet overhead, the jSyncManager does
@@ -55,6 +58,9 @@ public interface ConduitManager {
  */
 
 void appendToPalmSyncLog(String text);
+
+// --------------------------------------------------------------------------
+
 /** Retrieves the database info vector.
   * At the start of synchronization, the jSyncManager queries all
   * of the databases for their information, and stores them in a
@@ -67,6 +73,9 @@ void appendToPalmSyncLog(String text);
   */
 
 public Vector getDBInfo();
+
+// --------------------------------------------------------------------------
+
 /** Returns a database information object for the specified, named database.
   * This method will return the DLPDatabaseInfo object corresponding the the specified
   * named database, if it exists.  Note that in the typical jSyncManager
@@ -79,6 +88,9 @@ public Vector getDBInfo();
   */
 
 DLPDatabaseInfo getDBInfo(String s) throws DatabaseNotFoundException;
+
+// --------------------------------------------------------------------------
+
 /** Retrieves the DLP version number.
   * Some jCondiuts may want to call methods which are only available on
   * specific versions of the DLP protocol.  At the start of sync, the jSyncManager
@@ -88,6 +100,9 @@ DLPDatabaseInfo getDBInfo(String s) throws DatabaseNotFoundException;
   */
 
 DLPVersion getDLPVersion();
+
+// --------------------------------------------------------------------------
+
 /**
  * Returns the desired popup state.
  * Some jConduits may want to display their own GUI progress panels.  
@@ -96,10 +111,13 @@ DLPVersion getDLPVersion();
  * to determine wether or not to display their panels.
  * GUI synchronizers should set this to the value specified by the user.
  * Note that non-GUI synchronizers should set this to <b>false</b>.
- * @return <b>true</b> if the user will allow popups, <b>false</b> otherwise.
+ * @return <b>true</b> if the user (and application) will allow popups, <b>false</b> otherwise.
  */
 
 boolean getPopupState();
+
+// --------------------------------------------------------------------------
+
 /**
  * Retrieves the storage information object from the remote device.
  * Typically, this data is read at the start of sync by the synchronization
@@ -108,12 +126,18 @@ boolean getPopupState();
  */
 
 DLPStorageInfo getStorageInfo();
+
+// --------------------------------------------------------------------------
+
 /**
  * Retrieves hardware system information from the remote device.
  * @return the DLPSystemInfo object associated with the remote device.
  */
 
 DLPSystemInfo getSystemInfo();
+
+// --------------------------------------------------------------------------
+
 /** Retrieves the user info object for the remote device.
   * User information is read and stored at the start of sync.  
   * This method allows jConduits to query this information.
@@ -121,6 +145,9 @@ DLPSystemInfo getSystemInfo();
   */
 
 DLPUserInfo getUserInfo();
+
+// --------------------------------------------------------------------------
+
 /**
  * This method is used to determine if this jSyncManager instance
  * is listening to a serial port with a cradle, or a serial port with
@@ -129,6 +156,9 @@ DLPUserInfo getUserInfo();
  */
 
 boolean isModemListener();
+
+// --------------------------------------------------------------------------
+
 /** Posts the desired string to the synchronization log.
   * Calls to this method add the specified string to the host-side
   * synchronization log.
@@ -136,6 +166,9 @@ boolean isModemListener();
   */
 
 void postToLog(String s);
+
+// --------------------------------------------------------------------------
+
 /** Sets the desired status message on the host side status display.
   * Calls to this method are similar to postToLog, however they are intended
   * for important status update information.  Note that it most implementations,
@@ -144,4 +177,8 @@ void postToLog(String s);
   */
 
 void setStatus(String s);
-}
+
+// ==========================================================================
+
+} // end-interface
+

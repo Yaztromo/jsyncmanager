@@ -20,17 +20,19 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPFunctionCallException.java,v 1.3 2003/02/12 23:12:31 yaztromo Exp $
+// $Id: DLPFunctionCallException.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
+
+// ==========================================================================
 
 /** The DLPFunctionCallException class.
   * This exception is thrown by methods in the JHotSync class
   * whenever a DLP error is reported by the Palm.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:31 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DLPFunctionCallException extends Exception {
@@ -40,7 +42,11 @@ public class DLPFunctionCallException extends Exception {
 	  */
 	public static final int NO_DLP_ERROR = Integer.MAX_VALUE;
 
+   /** The error code associated with this function call exception.  */
 	private int errorCode;
+
+// ==========================================================================
+
 /** Constructs a new DLPFunctionCallException object with the given DLP
   * error code.
   * See the DLP_Packet class for a list of error codes.
@@ -51,7 +57,10 @@ public class DLPFunctionCallException extends Exception {
 public DLPFunctionCallException(int errorCode) {
 	super();
 	this.errorCode=errorCode;
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /** Constructs a new DLPFunctionCallException object with the given DLP
   * error code and text message.
   * @param s a String containing a description of the exception caught.
@@ -63,7 +72,10 @@ public DLPFunctionCallException(int errorCode) {
 public DLPFunctionCallException(String s, int errorCode) {
 	super(s);
 	this.errorCode=errorCode;
-}
+} // end-constructor
+
+// ==========================================================================
+
 /**
  * Returns the error code associated with this DLPFunctionCallException.
  * @return the error code associated with this DLPFunctionCallException.
@@ -73,12 +85,18 @@ public DLPFunctionCallException(String s, int errorCode) {
 
 public int getErrorCode() {
 	return errorCode;
-}
-/**
- * This method was created in VisualAge.
- * @param newValue int
- */
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Calls to this method sets the error code associated with this class.
+  * @param newValue the new error code.
+  */
 private void setErrorCode(int newValue) {
 	this.errorCode = newValue;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

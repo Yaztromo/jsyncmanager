@@ -20,12 +20,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PacketTimer.java,v 1.3 2003/02/12 23:12:37 yaztromo Exp $
+// $Id: PacketTimer.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
 
 import java.io.PrintStream;
+
+// ==========================================================================
 
 /** The PacketTimer class.
   * This class provides timer services to the PADP layer, including
@@ -33,8 +35,8 @@ import java.io.PrintStream;
   * Additional classes wishing to use this timer should implement
   * the PacketTimerInterface.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:37 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   * @see PacketTimerInterface
   */
 
@@ -42,6 +44,9 @@ public class PacketTimer extends Thread {
 	private long timeout;
 	private PacketTimerInterface timerWatcher;
 	private volatile boolean debugMode=false;
+
+// ==========================================================================
+
 /** Creates a new PacketTimer with the specified parameters.
   * @param time the time to wait before timeout.
   * @param watcher the class to notify when this timer times out.
@@ -54,7 +59,10 @@ PacketTimer(long time, PacketTimerInterface watcher, boolean flag) {
 	setDaemon(true);
 	debugMode = flag;
 	if(flag) System.out.println("[Timer] > Timer " + time + " constructed.");
-}
+} // end-constructor
+
+// ==========================================================================
+
 /** Runs the packet timer.
   * <B>Note:</B> this method should <I>not</I> be called by application 
   * developers.  Please call start() instead, as this is a Thread subclass.
@@ -72,5 +80,9 @@ public void run() {
 	}
 	if(debugMode) System.out.println("[Timer] > Timer ID " + timeout + " expired.");
 	timerWatcher.timerExpired(this);
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

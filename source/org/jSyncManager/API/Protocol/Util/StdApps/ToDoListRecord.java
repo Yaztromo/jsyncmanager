@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 1.14 2003/03/21 17:19:02 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 1.15 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -34,8 +34,8 @@ import java.util.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:19:02 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.15 $
   */
 
 public class ToDoListRecord extends DLPRecord {
@@ -59,7 +59,6 @@ public ToDoListRecord() {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
  */
 
@@ -204,7 +203,6 @@ public void setPriority(char c) {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 
@@ -225,3 +223,4 @@ public String toString() {
 // ==========================================================================
 
 } // end-class
+

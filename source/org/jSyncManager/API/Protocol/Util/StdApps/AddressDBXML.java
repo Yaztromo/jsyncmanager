@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.6 2003/03/20 20:30:32 dingodave Exp $
+// $Id: AddressDBXML.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -51,215 +51,217 @@ public class AddressDBXML extends DLPRecordXML {
     private static int phone_ctr = 0;
     private static int custom_ctr = 0;
     
-    // ==========================================================================
+// ==========================================================================
     
-    /** Create new AddressDBScanner with JSXMLDocument. */
-    public AddressDBXML() {
-        super(XMLNAME);
-        setDTD(XMLNAME);
-    }
+/** Create new AddressDBScanner with JSXMLDocument. */
+public AddressDBXML() {
+   super(XMLNAME);
+   setDTD(XMLNAME);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with JSXMLDocument. */
-    public AddressDBXML(AddressRecord rec) {
-        this();
-        this.record = rec;
-    }
+/** Create new AddressDBScanner with JSXMLDocument. */
+public AddressDBXML(AddressRecord rec) {
+   this();
+   this.record = rec;
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with JSXMLDocument. */
-    public AddressDBXML(JSXMLDocument document) {
-        setDocument(document);
-    }
+/** Create new AddressDBScanner with JSXMLDocument. */
+public AddressDBXML(JSXMLDocument document) {
+   setDocument(document);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with JSXMLDocument. */
-    public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    }
+/** Create new AddressDBScanner with JSXMLDocument. */
+public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
     
-    // ==========================================================================
+// ==========================================================================
     
-    public AddressRecord insertRecord(AddressRecord rec) {
-        this.record = rec;
+public AddressRecord insertRecord(AddressRecord rec) {
+   this.record = rec;
 
-        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
+   JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
+      
+   // Insert DLPRecord
+   super.insertRecord(this.record, tmpelem);
         
-        // Insert DLPRecord
-        super.insertRecord(this.record, tmpelem);
+   if (record.checkFlags(AddressRecord.SURNAME_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("surname", record.getSurname()));
+   }
+   if (record.checkFlags(AddressRecord.GIVENNAME_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("givenname", record.getGivenName()));
+   }
+   if (record.checkFlags(AddressRecord.TITLE_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("title", record.getTitle()));
+   }
+   if (record.checkFlags(AddressRecord.COMPANY_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("company", record.getCompany()));
+   }
+   if (record.checkFlags(AddressRecord.ADDRESS_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("address", record.getAddress()));
+   }
+   if (record.checkFlags(AddressRecord.CITY_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("city", record.getCity()));
+   }
+   if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("province", record.getProvince()));
+   }
+   if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("postalCode", record.getPostalCode()));
+   }
+   if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("country", record.getCountry()));
+   }
+   if (record.checkFlags(AddressRecord.PHONE1_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("phone", record.getPhones(0)));
+   }
+   if (record.checkFlags(AddressRecord.PHONE2_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("phone", record.getPhones(1)));
+   }
+   if (record.checkFlags(AddressRecord.PHONE3_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("phone", record.getPhones(2)));
+   }
+   if (record.checkFlags(AddressRecord.PHONE4_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("phone", record.getPhones(3)));
+   }
+   if (record.checkFlags(AddressRecord.PHONE5_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("phone", record.getPhones(4)));
+   }
+   for (int i = 0; i < AddressRecord.MAX_PHONES; i++) {
+      tmpelem.addContent(new JSXMLElement("phoneField", record.getPhoneField(i)));
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM1_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(0)));
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM2_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(1)));
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM3_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(2)));
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM4_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(3)));
+   }
+   tmpelem.addContent(new JSXMLElement("displayforlist", record.getDisplayForList()));
+   if (record.checkFlags(AddressRecord.NOTE_FLAG)) {
+      tmpelem.addContent(new JSXMLElement("note", record.getNote()));
+   }
         
-        if (record.checkFlags(AddressRecord.SURNAME_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("surname", record.getSurname()));
-        }
-        if (record.checkFlags(AddressRecord.GIVENNAME_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("givenname", record.getGivenName()));
-        }
-        if (record.checkFlags(AddressRecord.TITLE_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("title", record.getTitle()));
-        }
-        if (record.checkFlags(AddressRecord.COMPANY_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("company", record.getCompany()));
-        }
-        if (record.checkFlags(AddressRecord.ADDRESS_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("address", record.getAddress()));
-        }
-        if (record.checkFlags(AddressRecord.CITY_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("city", record.getCity()));
-        }
-        if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("province", record.getProvince()));
-        }
-        if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("postalCode", record.getPostalCode()));
-        }
-        if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("country", record.getCountry()));
-        }
-        if (record.checkFlags(AddressRecord.PHONE1_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(0)));
-        }
-        if (record.checkFlags(AddressRecord.PHONE2_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(1)));
-        }
-        if (record.checkFlags(AddressRecord.PHONE3_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(2)));
-        }
-        if (record.checkFlags(AddressRecord.PHONE4_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(3)));
-        }
-        if (record.checkFlags(AddressRecord.PHONE5_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("phone", record.getPhones(4)));
-        }
-        for (int i = 0; i < AddressRecord.MAX_PHONES; i++) {
-            tmpelem.addContent(new JSXMLElement("phoneField", record.getPhoneField(i)));
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM1_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(0)));
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM2_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(1)));
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM3_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(2)));
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM4_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("customfield", record.getCustomField(3)));
-        }
-        tmpelem.addContent(new JSXMLElement("displayforlist", record.getDisplayForList()));
-        if (record.checkFlags(AddressRecord.NOTE_FLAG)) {
-            tmpelem.addContent(new JSXMLElement("note", record.getNote()));
-        }
+   this.getRootElement().addContent(tmpelem);
         
-        this.getRootElement().addContent(tmpelem);
-        
-        return record;
-    }
+   return record;
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
-        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
-        dtd += "surname*, givenname*, title*, company*, address*, city*, ";
-        dtd += "province*, postalCode*, country*, phone*, phoneField*,";
-        dtd += "customfield*, displayforlist, note*)>\n";
-        dtd += super.getDTD();
-        dtd += "\t\t<!ELEMENT surname (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT givenname (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT title (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT company (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT address (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT city (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT province (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT postalCode (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT country (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT phone (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT phoneField (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT customfield (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT displayforlist (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
+public String getDTD() {
+   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+   dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
+   dtd += "surname*, givenname*, title*, company*, address*, city*, ";
+   dtd += "province*, postalCode*, country*, phone*, phoneField*,";
+   dtd += "customfield*, displayforlist, note*)>\n";
+   dtd += super.getDTD();
+   dtd += "\t\t<!ELEMENT surname (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT givenname (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT title (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT company (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT address (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT city (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT province (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT postalCode (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT country (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT phone (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT phoneField (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT customfield (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT displayforlist (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
         
-        return dtd;
-    }
+   return dtd;
+} // end-method
 
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through JSXMLDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-        super.readDocument(inputfile);
-        JSXMLElement element = (JSXMLElement)this.getRootElement();
-        if ((element != null) && element.getName().equals(XMLNAME)) {
-            List nodes = element.getChildren();
-            for (int i = 0; i < nodes.size(); i++) {
-                JSXMLElement node = (JSXMLElement)nodes.get(i);
-                if (node.getName().equals(super.RECORDNAME)) {
-                    super.readDocument(node);
-                }
-                if (node.getName().equals(RECORDNAME)) {
-                    readJSXMLElement_jSyncManagerAddressRecord(node);
-                }
-            }
-        }
-    }
+/** Scan through JSXMLDocument document. */
+public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+   super.readDocument(inputfile);
+   JSXMLElement element = (JSXMLElement)this.getRootElement();
+   if ((element != null) && element.getName().equals(XMLNAME)) {
+      List nodes = element.getChildren();
+      for (int i = 0; i < nodes.size(); i++) {
+         JSXMLElement node = (JSXMLElement)nodes.get(i);
+         if (node.getName().equals(super.RECORDNAME)) {
+            super.readDocument(node);
+         }
+         if (node.getName().equals(RECORDNAME)) {
+            readJSXMLElement_jSyncManagerAddressRecord(node);
+         }
+      }
+   }
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through JSXMLElement named jSyncManagerAddressRecord. */
-    void readJSXMLElement_jSyncManagerAddressRecord(JSXMLElement element) { // <jSyncManagerAddressRecord>
-        // element.getValue();
-        List nodes = element.getChildren();
-        for (int i = 0; i < nodes.size(); i++) {
-            JSXMLElement node = (JSXMLElement)nodes.get(i);
-            if (element != null) {
-                if (node.getName().equals("surname")) {
-                    record.setSurname(node.getText());
-                }
-                if (node.getName().equals("givenname")) {
-                    record.setGivenName(node.getText());
-                }
-                if (node.getName().equals("company")) {
-                    record.setCompany(node.getText());
-                }
-                if (node.getName().equals("address")) {
-                    record.setAddress(node.getText());
-                }
-                if (node.getName().equals("city")) {
-                    record.setCity(node.getText());
-                }
-                if (node.getName().equals("province")) {
-                    record.setProvince(node.getText());
-                }
-                if (node.getName().equals("postalCode")) {
-                    record.setPostalCode(node.getText());
-                }
-                if (node.getName().equals("country")) {
-                    record.setCountry(node.getText());
-                }
-                if (node.getName().equals("phonefieldtitle")) {
-                    record.setPhoneFields(node.readIntArrayElement());
-                }
-                if (node.getName().equals("phoneField")) {
-                    record.setPhones(node.readStringArrayElement());
-                }
-                if (node.getName().equals("customfield")) {
-                    record.setCustomFields(node.readStringArrayElement());
-                }
-                if (node.getName().equals("displayforlist")) {
-                    record.setDisplayForList(node.readIntElement());
-                }
-                if (node.getName().equals("note")) {
-                    record.setNote(node.getText());
-                }
-                if (node.getName().equals("title")) {
-                    record.setTitle(node.getText());
-                }
-            }
-        }
-    }
+/** Scan through JSXMLElement named jSyncManagerAddressRecord. */
+void readJSXMLElement_jSyncManagerAddressRecord(JSXMLElement element) { // <jSyncManagerAddressRecord>
+   // element.getValue();
+   List nodes = element.getChildren();
+   for (int i = 0; i < nodes.size(); i++) {
+      JSXMLElement node = (JSXMLElement)nodes.get(i);
+      if (element != null) {
+         if (node.getName().equals("surname")) {
+            record.setSurname(node.getText());
+         }
+         if (node.getName().equals("givenname")) {
+            record.setGivenName(node.getText());
+         }
+         if (node.getName().equals("company")) {
+            record.setCompany(node.getText());
+         }
+         if (node.getName().equals("address")) {
+            record.setAddress(node.getText());
+         }
+         if (node.getName().equals("city")) {
+            record.setCity(node.getText());
+         }
+         if (node.getName().equals("province")) {
+            record.setProvince(node.getText());
+         }
+         if (node.getName().equals("postalCode")) {
+            record.setPostalCode(node.getText());
+         }
+         if (node.getName().equals("country")) {
+            record.setCountry(node.getText());
+         }
+         if (node.getName().equals("phonefieldtitle")) {
+            record.setPhoneFields(node.readIntArrayElement());
+         }
+         if (node.getName().equals("phoneField")) {
+            record.setPhones(node.readStringArrayElement());
+         }
+         if (node.getName().equals("customfield")) {
+            record.setCustomFields(node.readStringArrayElement());
+         }
+         if (node.getName().equals("displayforlist")) {
+            record.setDisplayForList(node.readIntElement());
+         }
+         if (node.getName().equals("note")) {
+            record.setNote(node.getText());
+         }
+         if (node.getName().equals("title")) {
+            record.setTitle(node.getText());
+         }
+      }
+   }
+} // end-method
 
-    // ==========================================================================
-}
+// ==========================================================================
+
+} // end-class
+

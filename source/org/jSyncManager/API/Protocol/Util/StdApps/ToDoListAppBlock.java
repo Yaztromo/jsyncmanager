@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 1.5 2003/04/16 04:56:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -28,10 +28,12 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
 import org.jSyncManager.API.Tools.*;
 
+// ==========================================================================
+
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
+  * @version $Revision: 1.5 $
   */
 
 public class ToDoListAppBlock extends DLPBlock {
@@ -45,9 +47,15 @@ public class ToDoListAppBlock extends DLPBlock {
 	public static final byte CATEGORY_PRIORITY = 2;
 	public static final byte CATEGORY_DUEDATE = 3;
 	private int numCategories = 0;
+
+// ==========================================================================
+
 public ToDoListAppBlock() {
 	categories = new CategoryInfo[16];
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
  * This method was created in VisualAge.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
@@ -56,7 +64,10 @@ public ToDoListAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
@@ -64,7 +75,10 @@ public int findCategoryInfo(int i) {
 		}
 	}
 	return 0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void generateData() {
 	data = new byte[392];
 	int l = 0;
@@ -96,38 +110,57 @@ protected void generateData() {
 	data[l++] = (byte)((dirtyAppInfo & 0xff00) / 256);
 	data[l++] = (byte)(dirtyAppInfo & 0xff);
 	data[l++] = sortOrder;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
 	} catch(Throwable ex) {
 		return null;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return byte[]
  */
 public byte[] getData() {
 	generateData();
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public int getDirtyAppInfo() {
 	return dirtyAppInfo;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getLastUniqueID() {
 	return lastUniqueID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return int
  */
 public int getNumCategories() {
 	return numCategories;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getSortOrder() {
 	return sortOrder;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void parseFields() {
 	int i1 = 0;
 
@@ -149,21 +182,36 @@ protected void parseFields() {
 	i1 += 3;
 	dirtyAppInfo = UnsignedByte.unsignedBytes2Int(data[i1++], data[i1++], data[i1++], data[i1++]);
 	sortOrder = data[i1++];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setDirtyAppInfo(int i) {
 	dirtyAppInfo = i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
 	this.numCategories = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setSortOrder(byte byte0) {
 	sortOrder = byte0;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

@@ -20,31 +20,42 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP_QueueOverrunException.java,v 1.3 2003/02/13 07:27:24 yaztromo Exp $
+// $Id: SLP_QueueOverrunException.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
+
+// ==========================================================================
 
 /** The SLP_QueueOverrunException class.
   * This exeception is generated when the SLP packet incoming or outgoing
   * queue is overrun.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:27:24 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
 
 public class SLP_QueueOverrunException extends Exception {
+
+// ==========================================================================
 
 /** Constructs a new SLP_QueueOverrunException object.
   */
 
 public SLP_QueueOverrunException() {
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /** Constructs a new SLP_QueueOverrunException object with the given message.
   * @param s a String containing the exeception message text.
   */
 
 public SLP_QueueOverrunException(String s) {
 	super(s);
-}
-}
+} // end-constructor
+
+// ==========================================================================
+
+} // end-class
+

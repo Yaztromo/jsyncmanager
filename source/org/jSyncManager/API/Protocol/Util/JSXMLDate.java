@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDate.java,v 1.3 2003/03/08 22:16:35 dingodave Exp $
+// $Id: JSXMLDate.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -39,133 +39,134 @@ import org.jdom.*;
  * @author  dingodave
  */
 public class JSXMLDate extends org.jSyncManager.API.Protocol.Util.JSXMLElement {
-    /** org.jdom.Element document */
-    public static String XMLNAME = "JSXMLDate";
-    Calendar date = null;
+   /** org.jdom.Element document */
+   public static String XMLNAME = "JSXMLDate";
+   Calendar date = null;
     
-    // ==========================================================================
+// ==========================================================================
     
-    /** Create new AddressDBScanner with org.jdom.Element. */
-    public JSXMLDate(){
-        super(XMLNAME);
-    } // end-constructor
+/** Create new AddressDBScanner with org.jdom.Element. */
+public JSXMLDate(){
+   super(XMLNAME);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with org.jdom.Element. */
-    public JSXMLDate(String name){
-        super(name);
-    } // end-constructor
+/** Create new AddressDBScanner with org.jdom.Element. */
+public JSXMLDate(String name){
+   super(name);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with org.jdom.Element. */
-    public JSXMLDate(String name, Calendar rec) {
-        super(name);
-        this.date = rec;
-        JSXMLElement tmpelem = new JSXMLElement(XMLNAME);
-        tmpelem.addContent(new JSXMLElement("month", date.get(Calendar.MONTH)));
-        tmpelem.addContent(new JSXMLElement("dayofmonth", date.get(Calendar.DAY_OF_MONTH)));
-        tmpelem.addContent(new JSXMLElement("year", date.get(Calendar.YEAR)));
-        tmpelem.addContent(new JSXMLElement("hour", date.get(Calendar.HOUR_OF_DAY)));
-        tmpelem.addContent(new JSXMLElement("minute", date.get(Calendar.MINUTE)));
-        tmpelem.addContent(new JSXMLElement("second", date.get(Calendar.SECOND)));
-        tmpelem.addContent(new JSXMLElement("timezone", date.getTimeZone().getDisplayName()));
-        tmpelem.addContent(new JSXMLElement("dst", (date.getTimeZone().useDaylightTime() ? "true" : "false")));
-        addContent(tmpelem);
-    } // end-constructor
+/** Create new AddressDBScanner with org.jdom.Element. */
+public JSXMLDate(String name, Calendar rec) {
+   super(name);
+   this.date = rec;
+   JSXMLElement tmpelem = new JSXMLElement(XMLNAME);
+   tmpelem.addContent(new JSXMLElement("month", date.get(Calendar.MONTH)));
+   tmpelem.addContent(new JSXMLElement("dayofmonth", date.get(Calendar.DAY_OF_MONTH)));
+   tmpelem.addContent(new JSXMLElement("year", date.get(Calendar.YEAR)));
+   tmpelem.addContent(new JSXMLElement("hour", date.get(Calendar.HOUR_OF_DAY)));
+   tmpelem.addContent(new JSXMLElement("minute", date.get(Calendar.MINUTE)));
+   tmpelem.addContent(new JSXMLElement("second", date.get(Calendar.SECOND)));
+   tmpelem.addContent(new JSXMLElement("timezone", date.getTimeZone().getDisplayName()));
+   tmpelem.addContent(new JSXMLElement("dst", (date.getTimeZone().useDaylightTime() ? "true" : "false")));
+   addContent(tmpelem);
+} // end-constructor
     
-    // ==========================================================================
+// ==========================================================================
     
-    public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + " (month, dayofmonth, year, hour, minute, second, timezone, dst)>\n";
-        dtd += "\t<!ELEMENT month (#PCDATA)>\n";
-        dtd += "\t<!ELEMENT dayofmonth (#PCDATA)>\n";
-        dtd += "\t<!ELEMENT year (#PCDATA)>\n";
-        dtd += "\t<!ELEMENT hour (#PCDATA)>\n";
-        dtd += "\t<!ELEMENT minute (#PCDATA)>\n";
-        dtd += "\t<!ELEMENT second (#PCDATA)>\n";
-        dtd += "\t<!ELEMENT timezone (#PCDATA)>\n";
-        dtd += "\t<!ELEMENT dst (#PCDATA)>\n";
+public String getDTD() {
+   String dtd = "<!ELEMENT " + XMLNAME + " (month, dayofmonth, year, hour, minute, second, timezone, dst)>\n";
+   dtd += "\t<!ELEMENT month (#PCDATA)>\n";
+   dtd += "\t<!ELEMENT dayofmonth (#PCDATA)>\n";
+   dtd += "\t<!ELEMENT year (#PCDATA)>\n";
+   dtd += "\t<!ELEMENT hour (#PCDATA)>\n";
+   dtd += "\t<!ELEMENT minute (#PCDATA)>\n";
+   dtd += "\t<!ELEMENT second (#PCDATA)>\n";
+   dtd += "\t<!ELEMENT timezone (#PCDATA)>\n";
+   dtd += "\t<!ELEMENT dst (#PCDATA)>\n";
         
-        return dtd;
-    }
+   return dtd;
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    public void insertRecord(Calendar rec, Element elem) {
-        Element tmpelem = null;
+public void insertRecord(Calendar rec, Element elem) {
+   Element tmpelem = null;
         
-        this.date = rec;
+   this.date = rec;
+      
+   tmpelem = new JSXMLElement("JSXMLDate");
         
-        tmpelem = new JSXMLElement("JSXMLDate");
+   tmpelem.addContent(new JSXMLElement("month", date.get(Calendar.MONTH)));
+   tmpelem.addContent(new JSXMLElement("dayofmonth", date.get(Calendar.DAY_OF_MONTH)));
+   tmpelem.addContent(new JSXMLElement("year", date.get(Calendar.YEAR)));
+   tmpelem.addContent(new JSXMLElement("hour", date.get(Calendar.HOUR_OF_DAY)));
+   tmpelem.addContent(new JSXMLElement("minute", date.get(Calendar.MINUTE)));
+   tmpelem.addContent(new JSXMLElement("second", date.get(Calendar.SECOND)));
+   tmpelem.addContent(new JSXMLElement("timezone", date.getTimeZone().getDisplayName()));
+   tmpelem.addContent(new JSXMLElement("dst", (date.getTimeZone().useDaylightTime() ? "true" : "false")));
+   elem.addContent(tmpelem);
+} // end-method
+    
+// --------------------------------------------------------------------------
+    
+/** Scan through org.jdom.Element document. */
+public Calendar readElement(org.jdom.Element elem) {
+   if ((elem != null) && elem.getName().equals("JSXMLDate")) {
+      List nodes = elem.getChildren();
+      for (int i = 0; i < nodes.size(); i++) {
+         JSXMLElement node = (JSXMLElement)nodes.get(i);
+         if (node != null && node.getName().equals("month")) {
+            date.set(Calendar.MONTH, node.readIntElement());
+         }
+         if (node != null && node.getName().equals("dayofmonth")) {
+            date.set(Calendar.DAY_OF_MONTH, node.readIntElement());
+         }
+         if (node != null && node.getName().equals("year")) {
+            date.set(Calendar.YEAR, node.readIntElement());
+         }
+         if (node != null && node.getName().equals("hour")) {
+            date.set(Calendar.HOUR_OF_DAY, node.readIntElement());
+         }
+         if (node != null && node.getName().equals("minute")) {
+            date.set(Calendar.MINUTE, node.readIntElement());
+         }
+         if (node != null && node.getName().equals("second")) {
+            date.set(Calendar.SECOND, node.readIntElement());
+         }
+         if (node != null && node.getName().equals("timezone")) {
+            date.setTimeZone(TimeZone.getTimeZone(node.getText()));
+         }
+      }
+   }
         
-        tmpelem.addContent(new JSXMLElement("month", date.get(Calendar.MONTH)));
-        tmpelem.addContent(new JSXMLElement("dayofmonth", date.get(Calendar.DAY_OF_MONTH)));
-        tmpelem.addContent(new JSXMLElement("year", date.get(Calendar.YEAR)));
-        tmpelem.addContent(new JSXMLElement("hour", date.get(Calendar.HOUR_OF_DAY)));
-        tmpelem.addContent(new JSXMLElement("minute", date.get(Calendar.MINUTE)));
-        tmpelem.addContent(new JSXMLElement("second", date.get(Calendar.SECOND)));
-        tmpelem.addContent(new JSXMLElement("timezone", date.getTimeZone().getDisplayName()));
-        tmpelem.addContent(new JSXMLElement("dst", (date.getTimeZone().useDaylightTime() ? "true" : "false")));
-        elem.addContent(tmpelem);
-    } // end-method
+   return date;
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through org.jdom.Element document. */
-    public Calendar readElement(org.jdom.Element elem) {
-        if ((elem != null) && elem.getName().equals("JSXMLDate")) {
-            List nodes = elem.getChildren();
-            for (int i = 0; i < nodes.size(); i++) {
-                JSXMLElement node = (JSXMLElement)nodes.get(i);
-                if (node != null && node.getName().equals("month")) {
-                    date.set(Calendar.MONTH, node.readIntElement());
-                }
-                if (node != null && node.getName().equals("dayofmonth")) {
-                    date.set(Calendar.DAY_OF_MONTH, node.readIntElement());
-                }
-                if (node != null && node.getName().equals("year")) {
-                    date.set(Calendar.YEAR, node.readIntElement());
-                }
-                if (node != null && node.getName().equals("hour")) {
-                    date.set(Calendar.HOUR_OF_DAY, node.readIntElement());
-                }
-                if (node != null && node.getName().equals("minute")) {
-                    date.set(Calendar.MINUTE, node.readIntElement());
-                }
-                if (node != null && node.getName().equals("second")) {
-                    date.set(Calendar.SECOND, node.readIntElement());
-                }
-                if (node != null && node.getName().equals("timezone")) {
-                    date.setTimeZone(TimeZone.getTimeZone(node.getText()));
-                }
-            }
-        }
-        
-        return date;
-    } // end-method
+/** Getter for property date.
+  * @return Value of property date.
+  *
+  */
+public java.util.Calendar getDate() {
+   return date;
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Getter for property date.
-     * @return Value of property date.
-     *
-     */
-    public java.util.Calendar getDate() {
-        return date;
-    } // end-method
+/** Setter for property date.
+  * @param date New value of property date.
+  *
+  */
+public void setDate(java.util.Calendar date) {
+   this.date = date;
+} // end-method
     
-    // --------------------------------------------------------------------------
-    
-    /** Setter for property date.
-     * @param date New value of property date.
-     *
-     */
-    public void setDate(java.util.Calendar date) {
-        this.date = date;
-    } // end-method
-    
-    // ==========================================================================
+// ==========================================================================
     
 } // end-class
+

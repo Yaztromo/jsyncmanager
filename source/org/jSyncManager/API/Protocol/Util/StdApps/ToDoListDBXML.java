@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 1.6 2003/03/20 20:30:34 dingodave Exp $
+// $Id: ToDoListDBXML.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -43,127 +43,128 @@ import org.jdom.*;
  *
  */
 public class ToDoListDBXML extends DLPRecordXML {
-    public static String XMLNAME = "jSyncManagerToDoListDB";
-    public static String RECORDNAME = "jSyncManagerToDoListRecord";
-    ToDoListRecord record = null;
+   public static String XMLNAME = "jSyncManagerToDoListDB";
+   public static String RECORDNAME = "jSyncManagerToDoListRecord";
+   ToDoListRecord record = null;
     
-    // ==========================================================================
+// ==========================================================================
     
-    /** Create new ToDoListDBScanner with JSXMLDocument. */
-    public ToDoListDBXML() {
-        super(XMLNAME);
-        super.setDTD(XMLNAME);
-    }
+/** Create new ToDoListDBScanner with JSXMLDocument. */
+public ToDoListDBXML() {
+   super(XMLNAME);
+   super.setDTD(XMLNAME);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new ToDoListDBScanner with JSXMLDocument. */
-    public ToDoListDBXML(ToDoListRecord rec) {
-        this();
-        this.record = rec;
-    }
+/** Create new ToDoListDBScanner with JSXMLDocument. */
+public ToDoListDBXML(ToDoListRecord rec) {
+   this();
+   this.record = rec;
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new ToDoListDBScanner with JSXMLDocument. */
-    public ToDoListDBXML(JSXMLDocument document) {
-        this();
-        setDocument(document);
-    }
+/** Create new ToDoListDBScanner with JSXMLDocument. */
+public ToDoListDBXML(JSXMLDocument document) {
+   this();
+   setDocument(document);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new ToDoListDBScanner with JSXMLDocument. */
-    public ToDoListDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    }
+/** Create new ToDoListDBScanner with JSXMLDocument. */
+public ToDoListDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
     
-    // ==========================================================================
+// ==========================================================================
     
-    public ToDoListRecord insertRecord(ToDoListRecord rec) {
-        this.record = rec;
+public ToDoListRecord insertRecord(ToDoListRecord rec) {
+   this.record = rec;
 
-        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
+   JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
         
-        // Insert DLPRecord
-        super.insertRecord(this.record, tmpelem);
+   // Insert DLPRecord
+   super.insertRecord(this.record, tmpelem);
 
-        if (record.hasDueDate()) {
-            tmpelem.addContent(new JSXMLDate("duedate", record.getDueDate()));
-        }
-        if (record.getDescription()!=null && record.getDescription().length()!=0) {
-            tmpelem.addContent(new JSXMLElement("description", record.getDescription()));
-        }
-        tmpelem.addContent(new JSXMLElement("priority", record.getPriority()));
-        if (record.getNote()!=null && record.getNote().length()!=0) {
-            tmpelem.addContent(new JSXMLElement("note", record.getNote()));
-        }
+   if (record.hasDueDate()) {
+      tmpelem.addContent(new JSXMLDate("duedate", record.getDueDate()));
+   }
+   if (record.getDescription()!=null && record.getDescription().length()!=0) {
+      tmpelem.addContent(new JSXMLElement("description", record.getDescription()));
+   }
+   tmpelem.addContent(new JSXMLElement("priority", record.getPriority()));
+   if (record.getNote()!=null && record.getNote().length()!=0) {
+      tmpelem.addContent(new JSXMLElement("note", record.getNote()));
+   }
         
-        this.getRootElement().addContent(tmpelem);
+   this.getRootElement().addContent(tmpelem);
         
-        return record;
-    }
+   return record;
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
-        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", duedate*, description*, priority, note*)>\n";
-        dtd += super.getDTD();
-        dtd += "\t\t<!ELEMENT duedate (JSXMLDate)>\n";
-        dtd += "\t\t<!ELEMENT description (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT priority (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
-        dtd += new JSXMLDate().getDTD();
+public String getDTD() {
+   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+   dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", duedate*, description*, priority, note*)>\n";
+   dtd += super.getDTD();
+   dtd += "\t\t<!ELEMENT duedate (JSXMLDate)>\n";
+   dtd += "\t\t<!ELEMENT description (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT priority (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT note (#PCDATA)>\n";
+   dtd += new JSXMLDate().getDTD();
         
-        return dtd;
-    }
+   return dtd;
+} // end-method
 
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through JSXMLDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws IOException{
-        readDocument(inputfile);
-        JSXMLElement element = (JSXMLElement)this.getRootElement();
-        if ((element != null) && element.getName().equals(XMLNAME)) {
-            List nodes = element.getChildren();
-            for (int i = 0; i < nodes.size(); i++) {
-                JSXMLElement node = (JSXMLElement)nodes.get(i);
-                if (node.getName().equals(super.RECORDNAME)) {
-                    super.readDocument(node);
-                }
-                if (node.getName().equals(RECORDNAME)) {
-                    readJSXMLElement_jSyncManagerToDoListRecord(node);
-                }
-            }
-        }
-    }
+/** Scan through JSXMLDocument document. */
+public void readDocument(InputStreamReader inputfile) throws IOException{
+   readDocument(inputfile);
+   JSXMLElement element = (JSXMLElement)this.getRootElement();
+   if ((element != null) && element.getName().equals(XMLNAME)) {
+      List nodes = element.getChildren();
+      for (int i = 0; i < nodes.size(); i++) {
+         JSXMLElement node = (JSXMLElement)nodes.get(i);
+         if (node.getName().equals(super.RECORDNAME)) {
+            super.readDocument(node);
+         }
+         if (node.getName().equals(RECORDNAME)) {
+            readJSXMLElement_jSyncManagerToDoListRecord(node);
+         }
+      }
+   }
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through JSXMLElement named jSyncManagerToDoListRecord. */
-    void readJSXMLElement_jSyncManagerToDoListRecord(JSXMLElement element) { // <jSyncManagerToDoListRecord>
-        // element.getValue();
-        List nodes = element.getChildren();
-        for (int i = 0; i < nodes.size(); i++) {
-            JSXMLElement node = (JSXMLElement)nodes.get(i);
-            if (element != null) {
-                if (node.getName().equals("duedate")) {
-                    record.setDueDate(node.readDateElement());
-                }
-                if (node.getName().equals("description")) {
-                    record.setDescription(node.getText());
-                }
-                if (node.getName().equals("priority")) {
-                    record.setPriority(node.readCharElement());
-                }
-                if (node.getName().equals("note")) {
-                    record.setNote(node.getText());
-                }
-            }
-        }
-    }
+/** Scan through JSXMLElement named jSyncManagerToDoListRecord. */
+void readJSXMLElement_jSyncManagerToDoListRecord(JSXMLElement element) { // <jSyncManagerToDoListRecord>
+   List nodes = element.getChildren();
+   for (int i = 0; i < nodes.size(); i++) {
+      JSXMLElement node = (JSXMLElement)nodes.get(i);
+      if (element != null) {
+         if (node.getName().equals("duedate")) {
+            record.setDueDate(node.readDateElement());
+         }
+         if (node.getName().equals("description")) {
+            record.setDescription(node.getText());
+         }
+         if (node.getName().equals("priority")) {
+            record.setPriority(node.readCharElement());
+         }
+         if (node.getName().equals("note")) {
+            record.setNote(node.getText());
+         }
+      }
+   }
+} // end-method
 
-    // ==========================================================================
-}
+// ==========================================================================
+
+} // end-class
+

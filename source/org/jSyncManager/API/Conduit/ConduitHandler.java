@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.7 2003/04/11 19:54:04 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.8 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -39,8 +39,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/11 19:54:04 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+ * @version $Revision: 1.8 $
  */
 
 public final class ConduitHandler {
@@ -58,8 +58,8 @@ public final class ConduitHandler {
 /** Constructs a new Conduit Handler object, using the specified
   * jSyncManager instance as its parent, and the specified
   * jHotSync instance for Palm communications.
-  * @param jsyncmanager a handle to the active jSyncManager.
-  * @param jhotsync a handle to the active jHotSync object.
+  * @param cmanager a handle to the active instance of ConduitManager.
+  * @param jhotsync a handle to the active JHotSync object.
   */
 
 public ConduitHandler(ConduitManager cmanager, JHotSync jhotsync) {

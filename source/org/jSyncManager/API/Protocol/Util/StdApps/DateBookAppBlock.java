@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DateBookAppBlock.java,v 1.5 2003/04/16 04:56:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -28,10 +28,12 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
 import org.jSyncManager.API.Tools.StringManipulator;
 
+// ==========================================================================
+
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
+  * @version $Revision: 1.5 $
   */
 
 public class DateBookAppBlock extends DLPBlock {
@@ -39,15 +41,20 @@ public class DateBookAppBlock extends DLPBlock {
 	private byte lastUniqueID;
 	private int numCategories = 0;
 	private byte startOfWeek;
+
+// ==========================================================================
+
 /**
  * DateBookAppBlock constructor comment.
  */
 
 public DateBookAppBlock() {
 	super();
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
  */
 
@@ -55,7 +62,10 @@ public DateBookAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
@@ -63,9 +73,11 @@ public int findCategoryInfo(int i) {
 		}
 	}
 	return 0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  */
 
 protected void generateData() {
@@ -93,42 +105,56 @@ protected void generateData() {
 	data[l++] = 0;
 	data[l++] = 0;
 	data[l++] = startOfWeek;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
 	} catch(Throwable ex) {
 		return null;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return byte[]
  */
 public byte[] getData() {
 	generateData();
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getLastUniqueID() {
 	return lastUniqueID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return int
  */
 public int getNumCategories() {
 	return numCategories;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return byte
  */
 
 public byte getStartOfWeek() {
 	return startOfWeek;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  */
 protected void parseFields() {
 	int counter = 0;
@@ -150,23 +176,34 @@ protected void parseFields() {
 	lastUniqueID = data[counter++];
 	counter += 3;
 	startOfWeek = data[counter++];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
 	this.numCategories = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue byte
  */
 
 public void setStartOfWeek(byte newValue) {
 	this.startOfWeek = newValue;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP_Packet.java,v 1.3 2003/02/13 07:27:24 yaztromo Exp $
+// $Id: SLP_Packet.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,11 +28,13 @@ package org.jSyncManager.API.Protocol;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.Serializable;
 
+// ==========================================================================
+
 /** SLP_Packet class.
   * This class provides the class representation of an SLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:27:24 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
   
 public class SLP_Packet implements Serializable {
@@ -49,8 +51,14 @@ public class SLP_Packet implements Serializable {
 	public byte checksum;
 	public byte data[];
 	public char CRC;
+
+// ==========================================================================
+
 public SLP_Packet() {
-}
+} // end-constructor
+
+// ==========================================================================
+
 char calcCRC() {
 	byte abyte0[] = packet2Bytes(false);
 	int i = 0;
@@ -64,9 +72,11 @@ char calcCRC() {
 			else i <<= 1;
 		}
 	}
-
 	return (char)(i & 0xffff);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 byte calcHeaderChecksum() {
 	int i = 0;
 	for(int j = 0; j < 3; j++) i += UnsignedByte.intValue(PREAMBLE[j]);
@@ -74,16 +84,28 @@ byte calcHeaderChecksum() {
 	i += UnsignedByte.intValue(destinationSocket) + UnsignedByte.intValue(sourceSocket) + UnsignedByte.intValue(packetType) + UnsignedByte.intValue(transactionID);
 	i += UnsignedByte.intValue((byte)(bodySize / 256)) + UnsignedByte.intValue((byte)(bodySize % 256));
 	return (byte)(i % 256);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 boolean checkCRC() {
 	return calcCRC() == CRC;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 boolean checkHeaderChecksum() {
 	return checksum == calcHeaderChecksum();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 GenericPacket getGenericPacket() {
 	return new GenericPacket(data, sourceSocket, destinationSocket, transactionID);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 byte[] packet2Bytes(boolean flag) {
 	int i = 0;
 
@@ -112,7 +134,10 @@ byte[] packet2Bytes(boolean flag) {
 	}
 
 	return pkt;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String toString() {
 	StringBuffer stringbuffer = new StringBuffer("");
 	stringbuffer.append("SLP Packet - Begin: ----------------------------\n");
@@ -145,5 +170,9 @@ public String toString() {
 	stringbuffer.append("\n");
 	stringbuffer.append("SLP Packet - End:   ----------------------------\n\n");
 	return stringbuffer.toString();
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoDBCSV.java,v 1.3 2003/02/13 07:24:31 yaztromo Exp $
+// $Id: MemoDBCSV.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -29,6 +29,8 @@ import java.io.*;
 import org.jSyncManager.API.Protocol.Util.JSCSVCell;
 import org.jSyncManager.API.Protocol.Util.DLPRecordCSV;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
+
+// ==========================================================================
 
 /**
  * This is a scanner of the MemoDB CSV tree.
@@ -39,85 +41,104 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  *
  */
 public class MemoDBCSV extends DLPRecordCSV {
-    /** org.w3c.dom.Document document */
-    public static String XMLNAME = "jSyncManagerMemoDB";
-    public transient MemoRecord record = null;
-    private transient int phone_title_ctr = 0;
-    private transient int phone_ctr = 0;
-    private transient int custom_ctr = 0;
+   /** org.w3c.dom.Document document */
+   public static String XMLNAME = "jSyncManagerMemoDB";
+   public transient MemoRecord record = null;
+   private transient int phone_title_ctr = 0;
+   private transient int phone_ctr = 0;
+   private transient int custom_ctr = 0;
 
-    private final static int typelist[] = {
-        JSCSVCell.STRING
-    };
+   private final static int typelist[] = {
+      JSCSVCell.STRING
+   };
     
-    private static String titles[] = {
-        "memotext"    
-    };
-    
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-        public MemoDBCSV()  {
-        super();
-    }
-    
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-        public MemoDBCSV(MemoRecord rec)  {
-        this.record = rec;
-    }
-    
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-        public MemoDBCSV(File document) throws java.io.IOException {
-        super(document);
-    }
-    
-    /** Create new MemoDBScanner with org.w3c.dom.Document. */
-        public MemoDBCSV(InputStreamReader inputfile) throws java.io.IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    }
-    
-    public int insertTypes(MemoRecord rec) {
-        record = rec;
-        int col = 0;
+   private static String titles[] = {
+      "memotext"    
+   };
 
-        col = super.insertTypes(this.record);
-        
-        for (int i = 0; i < typelist.length; i++) {
-            setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
-        }
-        return col;
-    }
+// ==========================================================================
     
-    public int insertTitles(MemoRecord rec) {
-        record = rec;
-        int col = 0;
-        
-        col = super.insertTitles(this.record);
+/** Create new MemoDBScanner with org.w3c.dom.Document. */
+public MemoDBCSV()  {
+   super();
+} // end-constructor
 
-        for (int i = 0; i < titles.length; i++) {
-            setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
-        }
-        
-        return col;
-    }
+// --------------------------------------------------------------------------
     
-    public void insertRecord(MemoRecord rec) {
-        this.record = rec;
-        int col = 0;
+/** Create new MemoDBScanner with org.w3c.dom.Document. */
+public MemoDBCSV(MemoRecord rec)  {
+   this.record = rec;
+} // end-constructor
 
-        insertTitles(record);
-        insertTypes(record);
-        
-//        int row = getDocument().size() + 1;
-        int row = getDocument().size();
-        
-        // Insert DLPRecord
-        col = super.insertRecord(this.record);
-        
-        setElementAt(new JSCSVCell(record.getMemoText()), row, col++);
-    }
+// --------------------------------------------------------------------------
     
-    /** Scan through JSCSVDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
-        super.readDocument(inputfile);
-    }
-}
+/** Create new MemoDBScanner with org.w3c.dom.Document. */
+public MemoDBCSV(File document) throws java.io.IOException {
+   super(document);
+} // end-constructor
+
+// --------------------------------------------------------------------------
+    
+/** Create new MemoDBScanner with org.w3c.dom.Document. */
+public MemoDBCSV(InputStreamReader inputfile) throws java.io.IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
+
+// ==========================================================================
+    
+public int insertTypes(MemoRecord rec) {
+   record = rec;
+   int col = 0;
+
+   col = super.insertTypes(this.record);
+        
+   for (int i = 0; i < typelist.length; i++) {
+      setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
+   }
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+public int insertTitles(MemoRecord rec) {
+   record = rec;
+   int col = 0;
+        
+   col = super.insertTitles(this.record);
+
+   for (int i = 0; i < titles.length; i++) {
+      setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
+   }
+        
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+public void insertRecord(MemoRecord rec) {
+   this.record = rec;
+   int col = 0;
+
+   insertTitles(record);
+   insertTypes(record);
+        
+   int row = getDocument().size();
+        
+   // Insert DLPRecord
+   col = super.insertRecord(this.record);
+        
+   setElementAt(new JSCSVCell(record.getMemoText()), row, col++);
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+/** Scan through JSCSVDocument document. */
+public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
+   super.readDocument(inputfile);
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

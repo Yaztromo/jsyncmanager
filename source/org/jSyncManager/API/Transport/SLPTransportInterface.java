@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLPTransportInterface.java,v 1.5 2003/04/07 22:56:37 yaztromo Exp $
+// $Id: SLPTransportInterface.java,v 1.6 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -38,8 +38,8 @@ import java.util.*;
   * serial interfaces, and potentially through the embedding of SLP into
   * other protocols.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/07 22:56:37 $.
-  * @version $Revision: 1.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.6 $
   */
 
 public abstract class SLPTransportInterface implements Serializable {
@@ -56,8 +56,12 @@ public abstract class SLPTransportInterface implements Serializable {
 // ==========================================================================
 
 /** Creates a new SLPTransportInterface.
- * @param portName the device-dependent name of the port to open.
- */
+  * Subclasses should throw a TransportException if the underlying communications API is not available,
+  * or can't be properly constructed.  It is suggested that transport developers attempt to dynamically 
+  * load one of the core underlying API classes, and throw a TransportException if it isn't available,
+  * or isn't setup/configured correctly by the user.
+  * @exception TransportException thrown if there is any error during construction of the transport.
+  */
 
 public SLPTransportInterface() throws TransportException {
    super();
@@ -103,6 +107,8 @@ public abstract void open() throws TransportException;
 
 /** Read a single byte from the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to read a single byte from the stream.
+  * This method shouldn't throw any exceptions.  Instead, if you can't read data, return 0.  The protocol
+  * stack will eventually detect that no valid data is being transmitted and will time-out automatically.
   */
 
 public abstract byte readByte(); 
@@ -111,6 +117,9 @@ public abstract byte readByte();
 
 /** Write an array of bytes to the underlying data stream. This method call should abstract the underlying
   * data connection stream to allow the SLP protocol to write an array of bytes to the stream.
+  * This method shouldn't throw any exceptions.  If the data cannot be written, it should be discarded.
+  * The protocol stack will eventually detect that its transmissions are no longer acknowledged,
+  * and will time out automatically.
   * @param data the bytes to be written to the underlying stream.
   */
 
@@ -119,6 +128,8 @@ public abstract void writeBytes(byte data[]);
 // --------------------------------------------------------------------------
 
 /** Gets a handle to this transports configuration panel.
+  * This method is final.  Do not override this.  If you wish to provide a configurating JPanel,
+  * implement <i>constructConfigPanel</i> instead.
   * @return a javax.swing.JPanel containing the transports settings panel.
   */
 
@@ -218,21 +229,21 @@ public final void loadResourceBundle() throws TransportException {
 
 // --------------------------------------------------------------------------
 
-/** Getter for property connected.
-  * @return Value of property connected.
+/** Getter for connected property.
+  * @return <b>true</b> if this transport is connected to the remote device, <b>false</b> otherwise.
   */
 
-public boolean isConnected() {
+public final boolean isConnected() {
 	return connected;
 } // end-method
 
 // --------------------------------------------------------------------------
 
-/** Setter for property connected.
-  * @param connected New value of property connected.
+/** Setter for the connected property.
+  * @param connected <b>true</b> if this transport is now connected, <b>false</b> otherwise.
   */
 
-protected void setConnected(boolean connected) {
+protected final void setConnected(boolean connected) {
 	this.connected = connected;
 } // end-method
 
@@ -268,3 +279,4 @@ protected final ResourceBundle getResourceBundle() {
 // ==========================================================================
 
 } // end-class
+

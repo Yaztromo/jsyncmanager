@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPRecordXML.java,v 1.6 2003/03/20 20:39:10 dingodave Exp $
+// $Id: DLPRecordXML.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -41,96 +41,96 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  *
  */
 public class DLPRecordXML extends org.jSyncManager.API.Protocol.Util.JSXMLDocument {
-    /** JSXMLElement document */
-    public static String XMLNAME = "DLPRecordXML";
-    public static String RECORDNAME = "jSyncManagerDLPRecord";
-    DLPRecord record = null;
+   /** JSXMLElement document */
+   public static String XMLNAME = "DLPRecordXML";
+   public static String RECORDNAME = "jSyncManagerDLPRecord";
+   DLPRecord record = null;
     
-    // ==========================================================================
+// ==========================================================================
     
-    /** Create new AddressDBScanner with JSXMLElement. */
-    public DLPRecordXML() {
-        super(XMLNAME);
-    } // end-constructor
+/** Create new AddressDBScanner with JSXMLElement. */
+public DLPRecordXML() {
+   super(XMLNAME);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with JSXMLElement. */
-    public DLPRecordXML(String name) {
-        super(name);
-    } // end-constructor
+/** Create new AddressDBScanner with JSXMLElement. */
+public DLPRecordXML(String name) {
+   super(name);
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with JSXMLElement. */
-    public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
-        this.record = rec;
-    } // end-constructor
+/** Create new AddressDBScanner with JSXMLElement. */
+public DLPRecordXML(DLPRecord rec) throws javax.xml.parsers.ParserConfigurationException, org.xml.sax.SAXException {
+   this.record = rec;
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Create new AddressDBScanner with JSXMLElement. */
-    public DLPRecordXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    } // end-constructor
+/** Create new AddressDBScanner with JSXMLElement. */
+public DLPRecordXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
     
-    // ==========================================================================
+// ==========================================================================
     
-    public void insertRecord(DLPRecord rec, JSXMLElement elem) {
-        record = rec;
+public void insertRecord(DLPRecord rec, JSXMLElement elem) {
+   record = rec;
         
-        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
+   JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
         
-        tmpelem.addContent(new JSXMLElement("recordID", record.getRecordID()));
-        tmpelem.addContent(new JSXMLElement("index", record.getIndex()));
-        tmpelem.addContent(new JSXMLElement("recordSize", record.getRecordSize()));
-        tmpelem.addContent(new JSXMLElement("attributes", record.getAttributes()));
-        tmpelem.addContent(new JSXMLElement("category", record.getCategory()));
+   tmpelem.addContent(new JSXMLElement("recordID", record.getRecordID()));
+   tmpelem.addContent(new JSXMLElement("index", record.getIndex()));
+   tmpelem.addContent(new JSXMLElement("recordSize", record.getRecordSize()));
+   tmpelem.addContent(new JSXMLElement("attributes", record.getAttributes()));
+   tmpelem.addContent(new JSXMLElement("category", record.getCategory()));
         
-        elem.addContent(tmpelem);
-    } // end-method
+   elem.addContent(tmpelem);
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
-        dtd += "\t<!ELEMENT " + RECORDNAME + " (recordID, index, recordSize, attributes, category)>\n";
-        dtd += "\t\t<!ELEMENT recordID (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT index (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT recordSize (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT attributes (#PCDATA)>\n";
-        dtd += "\t\t<!ELEMENT category (#PCDATA)>\n";
+public String getDTD() {
+   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+   dtd += "\t<!ELEMENT " + RECORDNAME + " (recordID, index, recordSize, attributes, category)>\n";
+   dtd += "\t\t<!ELEMENT recordID (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT index (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT recordSize (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT attributes (#PCDATA)>\n";
+   dtd += "\t\t<!ELEMENT category (#PCDATA)>\n";
         
-        return dtd;
-    }
+   return dtd;
+}
 
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through JSXMLElement document. */
-    public void readDocument(JSXMLElement elem) throws IOException{
-        if ((elem != null) && elem.getName().equals(RECORDNAME)) {
-            List nodes = elem.getChildren();
-            for (int i = 0; i < nodes.size(); i++) {
-                JSXMLElement node = (JSXMLElement)nodes.get(i);
-                if (node != null && node.getName().equals("recordID")) {
-                    record.setRecordID(node.readIntElement());
-                }
-                else if (node != null && node.getName().equals("index")) {
-                    record.setIndex(node.readCharElement());
-                }
-                else if (node != null && node.getName().equals("recordSize")) {
-                    record.setRecordSize(node.readCharElement());
-                }
-                else if (node != null && node.getName().equals("attributes")) {
-                    record.setAttributes(node.readByteElement());
-                }
-                else if (node != null && node.getName().equals("category")) {
-                    record.setCategory(node.readByteElement());
-                }
-            }
-        }
-    } // end-method
+/** Scan through JSXMLElement document. */
+public void readDocument(JSXMLElement elem) throws IOException{
+   if ((elem != null) && elem.getName().equals(RECORDNAME)) {
+      List nodes = elem.getChildren();
+      for (int i = 0; i < nodes.size(); i++) {
+         JSXMLElement node = (JSXMLElement)nodes.get(i);
+         if (node != null && node.getName().equals("recordID")) {
+            record.setRecordID(node.readIntElement());
+         }
+         else if (node != null && node.getName().equals("index")) {
+            record.setIndex(node.readCharElement());
+         }
+         else if (node != null && node.getName().equals("recordSize")) {
+            record.setRecordSize(node.readCharElement());
+         }
+         else if (node != null && node.getName().equals("attributes")) {
+            record.setAttributes(node.readByteElement());
+         }
+         else if (node != null && node.getName().equals("category")) {
+            record.setCategory(node.readByteElement());
+         }
+      }
+   }
+} // end-method
 
 // ==========================================================================
 

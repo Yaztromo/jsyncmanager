@@ -20,10 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPError.java,v 1.3 2003/02/12 23:12:30 yaztromo Exp $
+// $Id: DLPError.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
+
+// ==========================================================================
 
 /** DLPError class.
   * This class is used to store DLPError information.
@@ -31,12 +33,16 @@ package org.jSyncManager.API.Protocol;
   * function is not available, or when it cannot complete due to an error.
   * see the DLP_Packet class for a list of error codes.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:30 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DLPError extends Exception {
+   /** The DLP_Packet that generated this exception.     */
 	private DLP_Packet pkt;
+
+// ==========================================================================
+
 /** Create a new DLPError object with the given DLP_Packet which
   * generated the error and a String containing an error message.
   * @param s a String containing an error message.
@@ -46,7 +52,10 @@ public class DLPError extends Exception {
 DLPError(String s, DLP_Packet dlp_packet) {
 	super(s);
 	pkt = dlp_packet;
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /** Create a new DLPError object with the given DLP_Packet which
   * generated the error.
   * @param dlp_packet the DLPPacket object which reported the error.
@@ -54,7 +63,10 @@ DLPError(String s, DLP_Packet dlp_packet) {
 
 DLPError(DLP_Packet dlp_packet) {
 	pkt = dlp_packet;
-}
+} // end-constructor
+
+// ==========================================================================
+
 /** Returns the DLP error code.
   * See the DLP_Packet class for a list of error codes.
   * @see DLP_Packet
@@ -63,19 +75,29 @@ DLPError(DLP_Packet dlp_packet) {
 
 int getErrorCode() {
 	return pkt.getErrorCode();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /** Returns the responce packet containing the error.
   * @return the DLP_Packet containing the error this class represents.
   */
 
 DLP_Packet getResponsePacket() {
 	return pkt;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /** Returns a string explaining this DLP_Error object.
   * @return a string explaining this DLP_Error object.
   */
 
 public String toString() {
 	return new String("Message: \"" + super.toString() + "\", ErrorCode: " + getErrorCode());
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

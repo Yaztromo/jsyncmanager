@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetSynchronizer.java,v 1.3 2003/02/13 07:23:45 yaztromo Exp $
+// $Id: NetSynchronizer.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Threads;
@@ -35,15 +35,18 @@ import java.util.*;
 import java.io.*;
 import java.net.*;
 
+// ==========================================================================
+
 /**
   * This class encapsulates the jSyncManagers synchronization engine as
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization sockets at once.
   * It differs from the Synchronizer class in that it communicates with a remote
   * jSyncManager session over a TCP/IP based network.
+  * WARNING:  EXPERIMENTAL!
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:23:45 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
  
 public class NetSynchronizer extends Synchronizer implements Runnable {
@@ -51,12 +54,14 @@ public class NetSynchronizer extends Synchronizer implements Runnable {
 	private Socket socket;
 	private JHotSync jhsManager;
 	private SynchronizerListener listener;
-/**
- * Insert the method's description here.
- * Creation date: (09/04/00 7:50:39 PM)
- * @param skt java.net.Socket
- * @param listener jSyncManager.Threads.SynchronizerListener
- */
+
+// ==========================================================================
+
+/** Create a new instance of the NetSynchronizer.
+  * @param skt The Socket to communicate through.
+  * @param listener the listener class for this NetSynchronizer instance.
+  * @exception Exception in the event any exceptions are generated during initialization.
+  */
 
 public NetSynchronizer(Socket skt, SynchronizerListener listener) throws Exception {
 	super();
@@ -64,11 +69,18 @@ public NetSynchronizer(Socket skt, SynchronizerListener listener) throws Excepti
 	socket=skt;
 	cmpDlp=new NetCMP_DLP_Server(skt);
 	jhsManager=new JHotSync(cmpDlp);
-}
-/**
- * isModemListener method comment.
- */
+} // end-constructor
+
+// ==========================================================================
+
+/** Informs any jConduits that the connection is not via a modem.
+  * @return <b>false</b>.
+  */
 public boolean isModemListener() {
 	return false;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

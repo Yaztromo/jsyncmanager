@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PADP.java,v 1.4 2003/02/12 23:12:33 yaztromo Exp $
+// $Id: PADP.java,v 1.5 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,11 +28,13 @@ package org.jSyncManager.API.Protocol;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.PrintStream;
 
+// ==========================================================================
+
 /** PADP class.
   * This class provides the black-box for handling PADP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:33 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.5 $
   */
 
 public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransferInterface {
@@ -65,6 +67,8 @@ public class PADP extends Thread implements PacketTimerInterface, CMPDLPTransfer
 	private volatile boolean tx;
 	private static final long TICKLE_TIME = 3000L;
 
+// ==========================================================================
+
 public PADP(SLP slp) {
 	transID = -1;
 	lastFragSent = null;
@@ -85,7 +89,9 @@ public PADP(SLP slp) {
       System.getProperty("jsyncman.padpdebug").toLowerCase().equals("true")) {
       enableDebugMode();
 	}
-}
+} // end-constructor
+
+// ==========================================================================
 
 public void connect() {
 	// we start in suspended mode - if we're already at this state
@@ -99,7 +105,10 @@ public void connect() {
 	slpHandler.connect();
 	connectState = 1;
 	start();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public synchronized void disconnect() {
 	ackTimer = null;
 	interPktTimer = null;
@@ -114,17 +123,23 @@ public synchronized void disconnect() {
 	slpHandler.disconnect();
 	connectState--;
 	notifyAll();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public void enableDebugMode() {
 	out.println("[PADP] > PADP Debugging Mode enabled.  Build 2002-10-31-0558");
 	debugMode = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected void handleAbort(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] < Received Abort Packet...");
 	selfDisconnect();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected void handleACK(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] < Received ACK packet...");
@@ -158,7 +173,10 @@ protected void handleACK(PADP_Packet padp_packet) {
 			notifyAll();
 		}
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void handleData(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] < Received Data Packet...");
 	if(interPktTimer != null && interPktTimer.isAlive()) interPktTimer.interrupt();
@@ -203,16 +221,25 @@ protected void handleData(PADP_Packet padp_packet) {
 			disconnect();
 		}
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void handleNACK(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] < Received NACK packet...");
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void handleTickle(PADP_Packet padp_packet) {
 	if(debugMode) System.out.println("[PADP] < Received Tickle Packet...");
 	if(interPktTimer!=null && interPktTimer.isAlive()) interPktTimer.interrupt();
 	interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
 	interPktTimer.start();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected int incReadyQueueEnd() throws PADP_QueueOverrunException {
 	int i = readyQueueEnd;
 	if((readyQueueEnd + 1) % 4 == readyQueueStart) {
@@ -221,7 +248,10 @@ protected int incReadyQueueEnd() throws PADP_QueueOverrunException {
 		readyQueueEnd = (readyQueueEnd + 1) % 4;
 		return i;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected int incReadyQueueStart() throws PADP_QueueOverrunException {
 	int i = readyQueueStart;
 	if(readyQueueStart == readyQueueEnd) {
@@ -230,7 +260,10 @@ protected int incReadyQueueStart() throws PADP_QueueOverrunException {
 		readyQueueStart = (readyQueueStart + 1) % 4;
 		return i;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected byte incTransID() {
 	if(more) return transID;
 	byte _tmp = transID;
@@ -247,10 +280,16 @@ protected byte incTransID() {
 	}
 	if(debugMode) out.println("[PADP] - Transaction ID is now " + UnsignedByte.intValue(transID));
 	return transID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public boolean isConnected() {
 	return connectState>0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected PADP_Packet parsePADPacket(GenericPacket genericpacket) {
 	if(debugMode) out.println("[PADP] - Parsing incoming PAD Packet...");
 	PADP_Packet padp_packet = PADP_Packet.bytes2Packet(genericpacket.data);
@@ -258,7 +297,10 @@ protected PADP_Packet parsePADPacket(GenericPacket genericpacket) {
 	padp_packet.destinationSocket = genericpacket.destination;
 	padp_packet.transactionID = genericpacket.transactionID;
 	return padp_packet;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected synchronized void processPacket(PADP_Packet padp_packet) {
 	if(padp_packet.packetType == 2) {
 		handleACK(padp_packet);
@@ -286,7 +328,9 @@ protected synchronized void processPacket(PADP_Packet padp_packet) {
 	} else {
 		return;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized GenericPacket readPacket() throws NotConnectedException {
 	if(connectState<1) throw new NotConnectedException("[PADP] - Not connected.");
@@ -314,7 +358,9 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
 		genericpacket = null;
 	}
 	return genericpacket;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public void run() {
 	if(debugMode) out.println("[PADP] - Incoming packet thread started...");
@@ -358,7 +404,9 @@ public void run() {
 	}
 
 	if(debugMode) out.println("[PADP] - PADP Read Thread ending...");
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected synchronized void selfDisconnect() {
 	if(connectState<1) return;
@@ -368,7 +416,9 @@ protected synchronized void selfDisconnect() {
 	slpHandler.disconnect();
 	suspendConnection();
 	notifyAll();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected void sendAck(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] > Sending ACKnowledgement...");
@@ -386,7 +436,9 @@ protected void sendAck(PADP_Packet padp_packet) {
 	} catch(NotConnectedException ex) {
 		if(debugMode) out.println("[PADP] > ACK not sent due to not connected exception.");
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected void sendPacket(PADP_Packet padp_packet) throws NotConnectedException {
 	if(padp_packet == null) return;
@@ -423,7 +475,10 @@ protected void sendPacket(PADP_Packet padp_packet) throws NotConnectedException 
 		}
 	}
 	tx = false;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void sendTickle() {
 	PADP_Packet padp_packet = new PADP_Packet((byte)4, (byte)-64, null, (byte)3, (byte)3, incTransID());
 	if(debugMode) out.println("[PADP] > Sending Tickle...");
@@ -432,10 +487,16 @@ protected void sendTickle() {
 	} catch(NotConnectedException ex) {
 		if(debugMode) out.println("[PADP] - Tickle not sent due to not connected exception.");
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setDebugOutputStream(PrintStream printstream) {
 	out = printstream;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public synchronized void startTickles() {
 	if(debugMode) out.println("[PADP] - Enabling Tickles...");
 	tickleTimer = new PacketTimer(3000L, this, false);
@@ -445,7 +506,10 @@ public synchronized void startTickles() {
 		interPktTimer.interrupt();
 		interPktTimer = null;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public synchronized void stopTickles() {
 	if(debugMode) out.println("[PADP] - Disabling Tickles...");
 
@@ -458,7 +522,9 @@ public synchronized void stopTickles() {
 		interPktTimer = new PacketTimer(IP_TIMEOUT, this, false);
 		interPktTimer.start();
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized void suspendConnection() {
 	connectState=1;
@@ -466,7 +532,9 @@ public synchronized void suspendConnection() {
 	ackTimer = null;
 	interPktTimer = null;
 	notifyAll();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized void timerExpired(PacketTimer packettimer) {
 	if(ackTimer != null && packettimer == ackTimer) {
@@ -500,20 +568,25 @@ public synchronized void timerExpired(PacketTimer packettimer) {
 		tickleTimer = new PacketTimer(3000L, this, false);
 		tickleTimer.start();
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * Insert the method's description here.
- * Creation date: (08/04/00 10:06:48 PM)
- * @param pkt jSyncManager.Protocol.GenericPacket
- */
+  * @param pkt jSyncManager.Protocol.GenericPacket
+  */
 
 public synchronized void transmitPacket(GenericPacket pkt) throws NotConnectedException, PADP_PacketTooBigException {
 	transmitPacket(pkt.data, pkt.source, pkt.destination, false);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized void transmitPacket(byte data[], byte hostSocket, byte serverSocket) throws NotConnectedException, PADP_PacketTooBigException {
 	transmitPacket(data, hostSocket, serverSocket, false);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected synchronized void transmitPacket(byte data[], byte hostSocket, byte serverSocket, boolean flag) throws NotConnectedException, PADP_PacketTooBigException {
 	if(connectState<1) throw new NotConnectedException("[PADP] - Connection was lost.");
@@ -553,5 +626,9 @@ protected synchronized void transmitPacket(byte data[], byte hostSocket, byte se
 
 	if(connectState<2) throw new NotConnectedException("[PADP] - Connection was lost.");
 	else return;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

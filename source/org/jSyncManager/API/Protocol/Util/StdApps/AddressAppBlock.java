@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: AddressAppBlock.java,v 1.5 2003/04/16 04:56:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -28,10 +28,12 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
 import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Tools.*;
 
+// ==========================================================================
+
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
+  * @version $Revision: 1.5 $
   */
 
 public class AddressAppBlock extends DLPBlock {
@@ -88,30 +90,40 @@ public class AddressAppBlock extends DLPBlock {
 	private boolean viewByCompany = false;
 	private byte lastUniqueID = 0;
 	private int numCategories = 0;
+
+// ==========================================================================
+
 /**
  * AddressAppBlock constructor comment.
  */
 
 public AddressAppBlock() {
 	super();
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
  */
 public AddressAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
 /**
- * This method was created in VisualAge.
  * @return int
  * @param value int
  */
 private int convertBitmapToOffset(int value) {
 	return (int)(Math.log((double)value)/Math.log(2.0d));
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void generateData() 	{
 	// Determine the size of the data array
 	int size=0, i=0;
@@ -189,75 +201,96 @@ protected void generateData() 	{
 	data[i++]=0;
 
 	// Done!	
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return jSyncManager.Protocol.Util.StdApps.CategoryInfo
  * @param i int
  */
 public CategoryInfo getCategoryInfo(int i) {
 	return categories[i%16];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return byte
  */
 public byte getCountryCode() {
 	return countryCode;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return byte[]
  */
 public byte[] getData() {
 	generateData();
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  * @param i int
  */
 public String getFieldLabel(int i) {
 	return fieldLabels[i%NUM_FIELD_LABELS];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  * @param i int
  */
 public String getFieldLabelByBitmap(int i) {
 	return fieldLabels[convertBitmapToOffset(i)%NUM_FIELD_LABELS];
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return byte
  */
 public byte getLastUniqueID() {
 	return lastUniqueID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return int
  */
 public int getNumCategories() {
 	return numCategories;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return boolean
  */
 public boolean getViewByCompany() {
 	return viewByCompany;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return boolean
  * @param category int
  */
 public boolean isFieldModified(int category) {
 	return (modifiedFieldLabelBitmap&category)>0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void parseFields() 	{
 	// Convert from a byte array to an AddressAppBlock object.
 	char renamedCatsBitmap;
@@ -313,49 +346,65 @@ protected void parseFields() 	{
 
 	// Finally, set the View By Company Flag
 	if (data[i++]!=(byte)0) viewByCompany=true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param info jSyncManager.Protocol.Util.StdApps.CategoryInfo
  * @param i int
  */
 public void setCategoryInfo(CategoryInfo info, int i) {
 	categories[i%16]=info;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue byte
  */
 public void setCountryCode(byte newValue) {
 	this.countryCode = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param label java.lang.String
  * @param i int
  */
 public void setFieldLabel(String label, int i) {
 	fieldLabels[(i+1)%NUM_FIELD_LABELS]=label;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue byte
  */
 public void setLastUniqueID(byte newValue) {
 	this.lastUniqueID = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
 	this.numCategories = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue boolean
  */
 public void setViewByCompany(boolean newValue) {
 	this.viewByCompany = newValue;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

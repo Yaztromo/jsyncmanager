@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPVersion.java,v 1.3 2003/01/17 10:12:08 yaztromo Exp $
+// $Id: DLPVersion.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -32,14 +32,13 @@ import java.io.Serializable;
 /** DLPVersion class.
   * This class holds version information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/01/17 10:12:08 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.4 $
   */
 
 public class DLPVersion implements Serializable {
 	private int majorVersion=1;
 	private int minorVersion=0;
-
 
 // ==========================================================================
 
@@ -72,8 +71,6 @@ public int getMinorVersion() {
 // --------------------------------------------------------------------------
 
 /**
- * Insert the method's description here.
- * Creation date: (08/04/00 8:08:58 PM)
  * @return float
  */
 public float getVersion() {
@@ -112,3 +109,4 @@ public byte[] versionAsBytes() {
 // ==========================================================================
 
 } // end-class
+

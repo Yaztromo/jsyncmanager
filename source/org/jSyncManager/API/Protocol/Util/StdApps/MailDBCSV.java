@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailDBCSV.java,v 1.1 2003/02/21 14:16:41 dingodave Exp $
+// $Id: MailDBCSV.java,v 1.2 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -29,6 +29,8 @@ import java.io.*;
 import org.jSyncManager.API.Protocol.Util.JSCSVCell;
 import org.jSyncManager.API.Protocol.Util.DLPRecordCSV;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
+
+// ==========================================================================
 
 /**
  * This is a scanner of the MailDB CSV tree.
@@ -39,141 +41,155 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  *
  */
 public class MailDBCSV extends DLPRecordCSV {
-    /** org.w3c.dom.Document document */
-    public static String XMLNAME = "jSyncManagerMailDB";
-    public transient MailRecord record = null;
-    private transient int phone_title_ctr = 0;
-    private transient int phone_ctr = 0;
-    private transient int custom_ctr = 0;
+   /** org.w3c.dom.Document document */
+   public static String XMLNAME = "jSyncManagerMailDB";
+   public transient MailRecord record = null;
+   private transient int phone_title_ctr = 0;
+   private transient int phone_ctr = 0;
+   private transient int custom_ctr = 0;
 
-    private final static int typelist[] = {
-        JSCSVCell.BYTE, 
-        JSCSVCell.DATE, 
-        JSCSVCell.BYTE, 
-        JSCSVCell.BYTE, 
-        JSCSVCell.FLOAT, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING
-    };
+   private final static int typelist[] = {
+      JSCSVCell.BYTE, 
+      JSCSVCell.DATE, 
+      JSCSVCell.BYTE, 
+      JSCSVCell.BYTE, 
+      JSCSVCell.FLOAT, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING
+   };
     
-    private static String titles[] = {
-        "datetime", 
-        "flags", 
-        "subject", 
-        "from", 
-        "to", 
-        "cc", 
-        "bcc", 
-        "replyto", 
-        "sentto", 
-        "message"
-    };
-    
-    /** Create new MailDBScanner with org.w3c.dom.Document. */
-        public MailDBCSV()  {
-        super();
-    }
-    
-    /** Create new MailDBScanner with org.w3c.dom.Document. */
-        public MailDBCSV(MailRecord rec)  {
-        this.record = rec;
-    }
-    
-    /** Create new MailDBScanner with org.w3c.dom.Document. */
-        public MailDBCSV(File document) throws java.io.IOException {
-        super(document);
-    }
-    
-    /** Create new MailDBScanner with org.w3c.dom.Document. */
-        public MailDBCSV(InputStreamReader inputfile) throws java.io.IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    }
-    
-    public int insertTypes(MailRecord rec) {
-        record = rec;
-        int col = 0;
+   private static String titles[] = {
+      "datetime", 
+      "flags", 
+      "subject", 
+      "from", 
+      "to", 
+      "cc", 
+      "bcc", 
+      "replyto", 
+      "sentto", 
+      "message"
+   };
 
-        col = super.insertTypes(this.record);
-        
-        for (int i = 0; i < typelist.length; i++) {
-            setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
-        }
-        return col;
-    }
+// ==========================================================================
     
-    public int insertTitles(MailRecord rec) {
-        record = rec;
-        int col = 0;
-        
-        col = super.insertTitles(this.record);
+/** Create new MailDBScanner with org.w3c.dom.Document. */
+public MailDBCSV()  {
+   super();
+} // end-constructor
+    
+// --------------------------------------------------------------------------
 
-        for (int i = 0; i < titles.length; i++) {
-            setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
-        }
-        
-        return col;
-    }
-    
-    public void insertRecord(MailRecord rec) {
-        this.record = rec;
-        int col = 0;
+/** Create new MailDBScanner with org.w3c.dom.Document. */
+public MailDBCSV(MailRecord rec)  {
+   this.record = rec;
+} // end-constructor
 
-        insertTitles(record);
-        insertTypes(record);
-        
-        int row = getDocument().size();
-        
-        // Insert DLPRecord
-        col = super.insertRecord(this.record);
-        
-        setElementAt(new JSCSVCell((java.util.GregorianCalendar)record.getTime()), row, col++);
-        setElementAt(new JSCSVCell(record.getFlags()), row, col++);
-        if (record.getSubject() != null) {
-            setElementAt(new JSCSVCell(record.getSubject()), row, col++);
-        }
-        if (record.getFrom() != null) {
-            setElementAt(new JSCSVCell(record.getFrom()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.getTo() != null) {
-            setElementAt(new JSCSVCell(record.getTo()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.getCC() != null) {
-            setElementAt(new JSCSVCell(record.getCC()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.getBCC() != null) {
-            setElementAt(new JSCSVCell(record.getBCC()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.getReplyTo() != null) {
-            setElementAt(new JSCSVCell(record.getReplyTo()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.getSentTo() != null) {
-            setElementAt(new JSCSVCell(record.getSentTo()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        setElementAt(new JSCSVCell(record.getMessageBody()), row, col++);
-    }
+// --------------------------------------------------------------------------
     
-    /** Scan through JSCSVDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
-        super.readDocument(inputfile);
-    }
-}
+/** Create new MailDBScanner with org.w3c.dom.Document. */
+public MailDBCSV(File document) throws java.io.IOException {
+   super(document);
+} // end-constructor
+
+// --------------------------------------------------------------------------
+    
+/** Create new MailDBScanner with org.w3c.dom.Document. */
+public MailDBCSV(InputStreamReader inputfile) throws java.io.IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
+
+// ==========================================================================
+    
+public int insertTypes(MailRecord rec) {
+   record = rec;
+   int col = 0;
+
+   col = super.insertTypes(this.record);
+        
+   for (int i = 0; i < typelist.length; i++) {
+      setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
+   }
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+public int insertTitles(MailRecord rec) {
+   record = rec;
+   int col = 0;
+        
+   col = super.insertTitles(this.record);
+
+   for (int i = 0; i < titles.length; i++) {
+      setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
+   }
+        
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+public void insertRecord(MailRecord rec) {
+   this.record = rec;
+   int col = 0;
+
+   insertTitles(record);
+   insertTypes(record);
+        
+   int row = getDocument().size();
+       
+   // Insert DLPRecord
+   col = super.insertRecord(this.record);
+        
+   setElementAt(new JSCSVCell((java.util.GregorianCalendar)record.getTime()), row, col++);
+   setElementAt(new JSCSVCell(record.getFlags()), row, col++);
+   if (record.getSubject() != null) {
+      setElementAt(new JSCSVCell(record.getSubject()), row, col++);
+   }
+   if (record.getFrom() != null) {
+      setElementAt(new JSCSVCell(record.getFrom()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.getTo() != null) {
+      setElementAt(new JSCSVCell(record.getTo()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.getCC() != null) {
+      setElementAt(new JSCSVCell(record.getCC()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+  if (record.getBCC() != null) {
+     setElementAt(new JSCSVCell(record.getBCC()), row, col++);
+  } else {
+     setElementAt(new JSCSVCell(""), row, col++);
+  }
+  if (record.getReplyTo() != null) {
+     setElementAt(new JSCSVCell(record.getReplyTo()), row, col++);
+  } else {
+     setElementAt(new JSCSVCell(""), row, col++);
+  }
+  if (record.getSentTo() != null) {
+     setElementAt(new JSCSVCell(record.getSentTo()), row, col++);
+  } else {
+     setElementAt(new JSCSVCell(""), row, col++);
+  }
+  setElementAt(new JSCSVCell(record.getMessageBody()), row, col++);
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+/** Scan through JSCSVDocument document. */
+public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
+   super.readDocument(inputfile);
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

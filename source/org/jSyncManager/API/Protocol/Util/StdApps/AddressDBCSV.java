@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBCSV.java,v 1.7 2003/02/13 07:24:30 yaztromo Exp $
+// $Id: AddressDBCSV.java,v 1.8 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -29,6 +29,8 @@ import java.io.*;
 import org.jSyncManager.API.Protocol.Util.JSCSVCell;
 import org.jSyncManager.API.Protocol.Util.DLPRecordCSV;
 import org.jSyncManager.API.Protocol.Util.StdApps.*;
+
+// ==========================================================================
 
 /**
  * This is a scanner of the AddressDB CSV tree.
@@ -39,249 +41,250 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  *
  */
 public class AddressDBCSV extends DLPRecordCSV {
-    /** org.w3c.dom.Document document */
-    public static String XMLNAME = "jSyncManagerAddressDB";
-    public transient AddressRecord record = null;
-    private transient int phone_title_ctr = 0;
-    private transient int phone_ctr = 0;
-    private transient int custom_ctr = 0;
+   /** org.w3c.dom.Document document */
+   public static String XMLNAME = "jSyncManagerAddressDB";
+   public transient AddressRecord record = null;
+   private transient int phone_title_ctr = 0;
+   private transient int phone_ctr = 0;
+   private transient int custom_ctr = 0;
 
-    private final static int typelist[] = {
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.INT, 
-        JSCSVCell.INT, 
-        JSCSVCell.INT, 
-        JSCSVCell.INT, 
-        JSCSVCell.INT, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.STRING, 
-        JSCSVCell.INT 
-    };
+   private final static int typelist[] = {
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.INT, 
+      JSCSVCell.INT, 
+      JSCSVCell.INT, 
+      JSCSVCell.INT, 
+      JSCSVCell.INT, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.STRING, 
+      JSCSVCell.INT 
+   };
     
-    private static String titles[] = {
-        "surname", 
-        "givenname", 
-        "title", 
-        "address", 
-        "city", 
-        "province", 
-        "country", 
-        "postal", 
-        "company", 
-        "phone1", 
-        "phone2", 
-        "phone3", 
-        "phone4", 
-        "phone5", 
-        "phoneField1", 
-        "phoneField2", 
-        "phoneField3", 
-        "phoneField4", 
-        "phoneField5", 
-        "customfield1", 
-        "customfield2", 
-        "customfield3", 
-        "customfield4", 
-        "note", 
-        "displayforlist", 
-    };
-    
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBCSV()  {
-        super();
-    }
-    
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBCSV(AddressRecord rec)  {
-        this.record = rec;
-    }
-    
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBCSV(File document) throws java.io.IOException {
-        super(document);
-    }
-    
-    /** Create new AddressDBScanner with org.w3c.dom.Document. */
-    public AddressDBCSV(InputStreamReader inputfile) throws java.io.IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    }
-    
-    public int insertTypes(AddressRecord rec) {
-        record = rec;
-        int col = 0;
+   private static String titles[] = {
+      "surname", 
+      "givenname", 
+      "title", 
+      "address", 
+      "city", 
+      "province", 
+      "country", 
+      "postal", 
+      "company", 
+      "phone1", 
+      "phone2", 
+      "phone3", 
+      "phone4", 
+      "phone5", 
+      "phoneField1", 
+      "phoneField2", 
+      "phoneField3", 
+      "phoneField4", 
+      "phoneField5", 
+      "customfield1", 
+      "customfield2", 
+      "customfield3", 
+      "customfield4", 
+      "note", 
+      "displayforlist", 
+   };
 
-        col = super.insertTypes(this.record);
-        
-        for (int i = 0; i < typelist.length; i++) {
-            setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
-        }
-        return col;
-    }
+// ==========================================================================
     
-    public int insertTitles(AddressRecord rec) {
-        record = rec;
-        int col = 0;
-        
-        col = super.insertTitles(this.record);
+/** Create new AddressDBScanner with org.w3c.dom.Document. */
+public AddressDBCSV()  {
+   super();
+} // end-constructor
 
-        for (int i = 0; i < titles.length; i++) {
-            setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
-        }
-        
-        return col;
-    }
+// --------------------------------------------------------------------------
     
-    public void insertRecord(AddressRecord rec) {
-        this.record = rec;
-        int col = 0;
+/** Create new AddressDBScanner with org.w3c.dom.Document. */
+public AddressDBCSV(AddressRecord rec)  {
+   this.record = rec;
+} // end-constructor
 
-        insertTitles(record);
-        insertTypes(record);
-        
-        int row = getDocument().size();
-        
-        // Insert DLPRecord
-        col = super.insertRecord(this.record);
-        
-        if (record.checkFlags(AddressRecord.SURNAME_FLAG)) {
-            setElementAt(new JSCSVCell(record.getSurname()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.GIVENNAME_FLAG)) {
-            setElementAt(new JSCSVCell(record.getGivenName()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.TITLE_FLAG)) {
-            setElementAt(new JSCSVCell(record.getTitle()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.ADDRESS_FLAG)) {
-            setElementAt(new JSCSVCell(record.getAddress()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.CITY_FLAG)) {
-            setElementAt(new JSCSVCell(record.getCity()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
-            setElementAt(new JSCSVCell(record.getProvince()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
-            setElementAt(new JSCSVCell(record.getCountry()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
-            setElementAt(new JSCSVCell(record.getPostalCode()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.COMPANY_FLAG)) {
-            setElementAt(new JSCSVCell(record.getCompany()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.PHONE1_FLAG)) {
-            setElementAt(new JSCSVCell(record.getPhones(0)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.PHONE2_FLAG)) {
-            setElementAt(new JSCSVCell(record.getPhones(1)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.PHONE3_FLAG)) {
-            setElementAt(new JSCSVCell(record.getPhones(2)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.PHONE4_FLAG)) {
-            setElementAt(new JSCSVCell(record.getPhones(3)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.PHONE5_FLAG)) {
-            setElementAt(new JSCSVCell(record.getPhones(4)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        for (int i = 0; i < AddressRecord.MAX_PHONES; i++) {
-            setElementAt(new JSCSVCell(record.getPhoneField(i)), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM1_FLAG)) {
-            setElementAt(new JSCSVCell(record.getCustomField(0)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM2_FLAG)) {
-            setElementAt(new JSCSVCell(record.getCustomField(1)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM3_FLAG)) {
-            setElementAt(new JSCSVCell(record.getCustomField(2)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.CUSTOM4_FLAG)) {
-            setElementAt(new JSCSVCell(record.getCustomField(3)), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        if (record.checkFlags(AddressRecord.NOTE_FLAG)) {
-            setElementAt(new JSCSVCell(record.getNote()), row, col++);
-        }
-        else {
-            setElementAt(new JSCSVCell(""), row, col++);
-        }
-        setElementAt(new JSCSVCell(record.getDisplayForList()), row, col++);
-    }
+// --------------------------------------------------------------------------
     
-    /** Scan through JSCSVDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
-        super.readDocument(inputfile);
-    }
-}
+/** Create new AddressDBScanner with org.w3c.dom.Document. */
+public AddressDBCSV(File document) throws java.io.IOException {
+   super(document);
+} // end-constructor
+
+// --------------------------------------------------------------------------
+    
+/** Create new AddressDBScanner with org.w3c.dom.Document. */
+public AddressDBCSV(InputStreamReader inputfile) throws java.io.IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
+
+// ==========================================================================
+    
+public int insertTypes(AddressRecord rec) {
+   record = rec;
+   int col = 0;
+
+   col = super.insertTypes(this.record);
+       
+   for (int i = 0; i < typelist.length; i++) {
+      setElementAt(new JSCSVCell(typelist[i]), DATATYPE_ROW, col++);
+   }
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+public int insertTitles(AddressRecord rec) {
+   record = rec;
+   int col = 0;
+        
+   col = super.insertTitles(this.record);
+
+   for (int i = 0; i < titles.length; i++) {
+      setElementAt(new JSCSVCell(titles[i]), TITLE_ROW, col++);
+   }
+        
+   return col;
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+public void insertRecord(AddressRecord rec) {
+   this.record = rec;
+   int col = 0;
+
+   insertTitles(record);
+   insertTypes(record);
+        
+   int row = getDocument().size();
+        
+   // Insert DLPRecord
+   col = super.insertRecord(this.record);
+        
+   if (record.checkFlags(AddressRecord.SURNAME_FLAG)) {
+      setElementAt(new JSCSVCell(record.getSurname()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.GIVENNAME_FLAG)) {
+      setElementAt(new JSCSVCell(record.getGivenName()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.TITLE_FLAG)) {
+      setElementAt(new JSCSVCell(record.getTitle()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.ADDRESS_FLAG)) {
+      setElementAt(new JSCSVCell(record.getAddress()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.CITY_FLAG)) {
+      setElementAt(new JSCSVCell(record.getCity()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.PROVINCE_FLAG)) {
+      setElementAt(new JSCSVCell(record.getProvince()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.COUNTRY_FLAG)) {
+      setElementAt(new JSCSVCell(record.getCountry()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.POSTALCODE_FLAG)) {
+      setElementAt(new JSCSVCell(record.getPostalCode()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.COMPANY_FLAG)) {
+      setElementAt(new JSCSVCell(record.getCompany()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.PHONE1_FLAG)) {
+      setElementAt(new JSCSVCell(record.getPhones(0)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.PHONE2_FLAG)) {
+      setElementAt(new JSCSVCell(record.getPhones(1)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.PHONE3_FLAG)) {
+      setElementAt(new JSCSVCell(record.getPhones(2)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.PHONE4_FLAG)) {
+      setElementAt(new JSCSVCell(record.getPhones(3)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.PHONE5_FLAG)) {
+      setElementAt(new JSCSVCell(record.getPhones(4)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   for (int i = 0; i < AddressRecord.MAX_PHONES; i++) {
+      setElementAt(new JSCSVCell(record.getPhoneField(i)), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM1_FLAG)) {
+      setElementAt(new JSCSVCell(record.getCustomField(0)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM2_FLAG)) {
+      setElementAt(new JSCSVCell(record.getCustomField(1)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM3_FLAG)) {
+      setElementAt(new JSCSVCell(record.getCustomField(2)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.CUSTOM4_FLAG)) {
+      setElementAt(new JSCSVCell(record.getCustomField(3)), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   if (record.checkFlags(AddressRecord.NOTE_FLAG)) {
+      setElementAt(new JSCSVCell(record.getNote()), row, col++);
+   } else {
+      setElementAt(new JSCSVCell(""), row, col++);
+   }
+   setElementAt(new JSCSVCell(record.getDisplayForList()), row, col++);
+} // end-method
+
+// --------------------------------------------------------------------------
+    
+/** Scan through JSCSVDocument document. */
+public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
+   super.readDocument(inputfile);
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

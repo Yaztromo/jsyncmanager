@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 1.3 2003/02/13 07:26:30 yaztromo Exp $
+// $Id: SLP.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -31,14 +31,18 @@ import org.jSyncManager.Transport.DebugTransport;
 import org.jSyncManager.API.Tools.UnsignedByte;
 import java.io.PrintStream;
 
+// ==========================================================================
+
 /** SLP class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:26:30 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
 
 public class SLP {
+
+// ..........................................................................
 
 	// --- Output Handler Class begins
 	class OutputHandler extends Thread {
@@ -73,8 +77,10 @@ public class SLP {
 				}
 			}
 		}
-	}
+	} // end-inner-class
 	// --- Output Handler Class ends
+
+// ..........................................................................
 
 	// --- Input Handler Class begins	
 	class InputHandler extends Thread {
@@ -185,9 +191,10 @@ public class SLP {
 			}
 
 		}
-	}
+	} // end-inner-class
 	// --- Input Handler Class ends	
 
+// ..........................................................................
 
 	// Class variables
 	public static final byte DEBUG_SOCKET = 0;
@@ -212,6 +219,8 @@ public class SLP {
 	private OutputHandler outputThread;
 	private InputHandler inputThread;
 	private PrintStream out = System.out;
+
+// ==========================================================================
 
 public SLP(SLPTransportInterface slptransportinterface) {
 	connected = false;
@@ -244,7 +253,9 @@ public SLP(SLPTransportInterface slptransportinterface) {
 	}
 
 	if (ENABLE_PKT_DUMP) enableDebugMode();
-}
+} // end-constructor
+
+// ==========================================================================
 
 public synchronized void connect() {
 	try {
@@ -262,7 +273,9 @@ public synchronized void connect() {
 
 	outputThread.start();
 	inputThread.start();
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized void disconnect() {
 	if(!connected) return;
@@ -291,12 +304,16 @@ public synchronized void disconnect() {
 	} catch(Exception exception) {
 		out.println("*** Unable to close the connection to the transport: " + exception.toString());
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized void enableDebugMode() {
 	out.println("[SLP]  > SLP Debugging Mode enabled.  Build 2002-10-31-0536");
 	debugMode = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected void handleCMPPacket(SLP_Packet slp_packet) {
 	if(debugMode) {
@@ -305,7 +322,9 @@ protected void handleCMPPacket(SLP_Packet slp_packet) {
 		out.println("*** This packet type is no longer valid.  Please upgrade your");
 		out.println("*** PalmPilot to the latest ROM revision to avoid this error.");
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected synchronized void handlePADPacket(SLP_Packet slp_packet) {
 	if(debugMode) out.println("[SLP]  > Received PAD Packet...");
@@ -320,19 +339,25 @@ protected synchronized void handlePADPacket(SLP_Packet slp_packet) {
 		if(debugMode) out.println("[SLP]  > SLP Input Queue Overrun!");
 		disconnect();
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected void handleSystemPacket(SLP_Packet slp_packet) {
 	if(debugMode) out.println("[SLP]  > Received System Packet...");
 
 	if(slp_packet.packetType != 0) return;
 	else return;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected void handleTestPacket(SLP_Packet slp_packet) {
 	if(slp_packet.packetType != 3) return;
 	else return;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected int incInputQueueEnd() throws SLP_QueueOverrunException {
 	int i = inputQueueEnd;
@@ -340,7 +365,9 @@ protected int incInputQueueEnd() throws SLP_QueueOverrunException {
 	inputQueueEnd = (inputQueueEnd + 1) % 4;
 	if(debugMode) out.println("[SLP]  - Incrementing Input Queue End Ptr from " + i + " to " + inputQueueEnd);
 	return i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected int incInputQueueStart() throws SLP_QueueOverrunException {
 	int i = inputQueueStart;
@@ -348,7 +375,9 @@ protected int incInputQueueStart() throws SLP_QueueOverrunException {
 	inputQueueStart = (inputQueueStart + 1) % 4;
 	if(debugMode) out.println("[SLP]  - Incrementing Receive Start Ptr from " + i + " to " + inputQueueStart);
 	return i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected int incOutputQueueEnd() throws SLP_QueueOverrunException {
 	int i = outputQueueEnd;
@@ -356,7 +385,9 @@ protected int incOutputQueueEnd() throws SLP_QueueOverrunException {
 	outputQueueEnd = (outputQueueEnd + 1) % 4; 
 	if(debugMode) out.println("[SLP]  - Incrementing Output Queue End Ptr from " + i + " to " + outputQueueEnd);
 	return i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 protected int incOutputQueueStart() throws SLP_QueueOverrunException {
 	int i = outputQueueStart;
@@ -364,7 +395,9 @@ protected int incOutputQueueStart() throws SLP_QueueOverrunException {
 	outputQueueStart = (outputQueueStart + 1) % 4;
 	if(debugMode) out.println("[SLP]  - Incrementing Output Queue Start Ptr from " + i + " to " + outputQueueStart);
 	return i;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized GenericPacket readPacket() throws NotConnectedException {
 	if(!connected) throw new NotConnectedException("[SLP]  - No connection.");
@@ -379,13 +412,16 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
 		} catch(InterruptedException ex) {
 			throw new NotConnectedException("[SLP]  - No connection.");
 		}
-	}
-	while(true);
-}
+	} while(true);
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public void setDebugOutputStream(PrintStream printstream) {
 	out = printstream;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public synchronized void writePacket(byte abyte0[], byte byte0, byte byte1, byte byte2) throws NotConnectedException {
 	if(!connected) throw new NotConnectedException("[SLP]  - Not connected.");
@@ -410,5 +446,9 @@ public synchronized void writePacket(byte abyte0[], byte byte0, byte byte1, byte
 		if(debugMode) out.println("[SLP]  > Unable to send packet - output queue full!");
 		disconnect();
 	}
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

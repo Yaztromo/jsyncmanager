@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseRecord.java,v 1.14 2003/03/21 17:19:01 yaztromo Exp $
+// $Id: ExpenseRecord.java,v 1.15 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,10 +31,12 @@ import java.util.Calendar;
 import java.util.GregorianCalendar;
 import org.jSyncManager.API.Tools.StringManipulator;
 
+// ==========================================================================
+
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/03/21 17:19:01 $.
-  * @version $Revision: 1.14 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.15 $
   */
 
 public class ExpenseRecord extends DLPRecord {
@@ -89,6 +91,8 @@ public class ExpenseRecord extends DLPRecord {
 	public static final byte TOLLS = 26;
 	public static final byte TRAIN = 27;
 
+// ==========================================================================
+
 public ExpenseRecord() {
 	expenseDate = new GregorianCalendar();
 	expenseType = 0;
@@ -99,9 +103,11 @@ public ExpenseRecord() {
 	expenseCity = "null";//$NON-NLS-1$
 	expenseAttendees = "null";//$NON-NLS-1$
 	expenseNote = "";//$NON-NLS-1$
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
  */
 
@@ -113,7 +119,10 @@ public ExpenseRecord(DLPRecord record) {
 	this.category=record.getCategory();
 	this.data=record.getData();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
 protected synchronized void generateData() {
 	int i = 10 + getExpenseAmount().length() + getExpenseVendor().length() + getExpenseCity().length() + getExpenseAttendees().length() + getExpenseNote().length();
 	data = new byte[i];
@@ -144,12 +153,17 @@ protected synchronized void generateData() {
 	for(int k1 = 0; k1 < abyte0.length; k1++) data[j++] = abyte0[k1];
 
 	data[j++] = 0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getCurrencyType() {
 	return currencyType;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getCurrencyTypeAsString() {
@@ -181,35 +195,57 @@ public String getCurrencyTypeAsString() {
 		case 24:	return resJSyncManResources.getString("None"); //$NON-NLS-1$
 		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
 
 public String getExpenseAmount() {
 	return expenseAmount;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public float getExpenseAmountAsFloat() {
 	try {
 		return Float.valueOf(expenseAmount).floatValue();
 	} catch(NumberFormatException ex) {
 		return 0.0F;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getExpenseAttendees() {
 	return expenseAttendees;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getExpenseCity() {
 	return expenseCity;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public Calendar getExpenseDate() {
 	return expenseDate;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getExpenseNote() {
 	return expenseNote;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getExpenseType() {
 	return expenseType;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getExpenseTypeAsString() {
@@ -244,15 +280,23 @@ public String getExpenseTypeAsString() {
 		case 27:	return resJSyncManResources.getString("Train"); //$NON-NLS-1$
 		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getExpenseVendor() {
 	return expenseVendor;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getPaymentType() {
 	return paymentType;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getPaymentTypeAsString() {
@@ -267,7 +311,10 @@ public String getPaymentTypeAsString() {
 		case 7:		return resJSyncManResources.getString("Unfiled"); //$NON-NLS-1$
 		default:	return resJSyncManResources.getString("Unknown"); //$NON-NLS-1$
 	}	
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void parseFields() {
 	int i = 2;
 	expenseDate=DLP_Date.dateType2Calendar(data, 0);
@@ -295,39 +342,71 @@ protected void parseFields() {
 	i += j;
 	j = DLPRecord.getLength(data, i);
 	expenseNote=StringManipulator.strip(new String(data, i, j));
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setCurrencyType(byte byte0) {
 	currencyType = byte0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseAmount(float f) {
 	expenseAmount = Float.toString(f);
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseAmount(String s) {
 	expenseAmount = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseAttendees(String s) {
 	expenseAttendees = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseCity(String s) {
 	expenseCity = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseDate(Calendar calendar) {
 	expenseDate = calendar;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseNote(String s) {
 	expenseNote = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseType(byte byte0) {
 	expenseType = byte0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setExpenseVendor(String s) {
 	expenseVendor = s;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setPaymentType(byte byte0) {
 	paymentType = byte0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 
@@ -347,5 +426,9 @@ public String toString() {
 	buf.append("\n\n");//$NON-NLS-1$
 	
 	return buf.toString();
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

@@ -20,25 +20,33 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitNotFoundException.java,v 1.3 2003/02/12 23:12:28 yaztromo Exp $
+// $Id: ConduitNotFoundException.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
+
+// ==========================================================================
 
 /** The ConduitNotFoundException.
  * This exception is generated when the user specifies the installation
  * of a jConduit which cannot be found.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:28 $.
- * @version $Revision: 1.3 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+ * @version $Revision: 1.4 $
  */
   
 public class ConduitNotFoundException extends Exception {
+
+// ==========================================================================
+
 /** Constructs a new ConduitNotFoundException object.
   */
-
 public ConduitNotFoundException() {
-}
+   super();
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /** Constructs a new ConduitNotFoundException object, using the
   * specified message text.
   * @param s a text message to accompiany this exception.
@@ -46,5 +54,9 @@ public ConduitNotFoundException() {
 
 public ConduitNotFoundException(String s) {
 	super(s);
-}
-}
+} // end-constructor
+
+// ==========================================================================
+
+} // end-class
+

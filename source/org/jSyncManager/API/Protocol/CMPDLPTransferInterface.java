@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMPDLPTransferInterface.java,v 1.2 2003/02/12 23:12:28 yaztromo Exp $
+// $Id: CMPDLPTransferInterface.java,v 1.3 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,7 +32,7 @@ package org.jSyncManager.API.Protocol;
  * This interface needs to be implemented by any protocol that sits underneath the CMP-DLP layer.
  * @author Brad BARCLAY &gt;bbarclay@jsyncmanager.org&lt;
  * @author Last modified by: $Author: yaztromo $.
- * @version $Revision: 1.2 $
+ * @version $Revision: 1.3 $
  */
 
 public interface CMPDLPTransferInterface {
@@ -74,3 +74,4 @@ public void suspendConnection();
 // ==========================================================================
 
 } // end-interface
+

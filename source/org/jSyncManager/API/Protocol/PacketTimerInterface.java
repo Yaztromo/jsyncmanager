@@ -20,21 +20,26 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PacketTimerInterface.java,v 1.2 2003/02/14 07:17:16 yaztromo Exp $
+// $Id: PacketTimerInterface.java,v 1.3 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
+
+// ==========================================================================
 
 /** The PacketTimerInterface Interface.
   * This interface should be implemented by all classes wishing to listen
   * to the PacketTimer class when timing events occur.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2003/02/14 07:17:16 $.
-  * @version $Revision: 1.2 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.3 $
   * @see PacketTimer
   */
 
 public interface PacketTimerInterface {
+
+// ==========================================================================
+
 /** This method is called by the PacketTimer when its activated
   * timer times out.  Note that slasses can use multiple packet timers
   * at once, and can identify them by the packettimer parameter.
@@ -42,4 +47,8 @@ public interface PacketTimerInterface {
   */
 
 public abstract void timerExpired(PacketTimer packettimer);
-}
+
+// ==========================================================================
+
+} // end-class
+

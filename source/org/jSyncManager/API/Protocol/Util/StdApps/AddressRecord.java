@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressRecord.java,v 1.18 2003/04/11 19:54:05 yaztromo Exp $
+// $Id: AddressRecord.java,v 1.19 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.*;
 
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/11 19:54:05 $.
-  * @version $Revision: 1.18 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+  * @version $Revision: 1.19 $
   */
 
 public class AddressRecord extends DLPRecord {
@@ -42,7 +42,6 @@ public class AddressRecord extends DLPRecord {
 	public static final int MAX_CUSTOMFIELDS = 4;
 	public static final int MAX_DATAFLAGS = 32;
 	public static final int MAX_PHONELABELS = 8;
-
 	
 	private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
 	private String surname = null;
@@ -97,41 +96,40 @@ public class AddressRecord extends DLPRecord {
 // ==========================================================================
 
 /**
- * This method was created in VisualAge.
  */
 public AddressRecord() {
-} //end-method
+} // end-constructor
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param record org.jSyncManager.API.Protocol.Util.DLPRecord
  */
 
 public AddressRecord(DLPRecord record) {
-    this.recordID=record.getRecordID();
+   this.recordID=record.getRecordID();
 	this.index=record.getIndex();
 	this.recordSize=record.getRecordSize();
 	this.attributes=record.getAttributes();
 	this.category=record.getCategory();
 	this.data=record.getData();
 	parseFields();
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return boolean
  * @param flags int
  */
 public boolean checkFlags(int flags) {
 	return (contentFlags&flags) > 0;
-} //end-method
+} // end-method
+
+// --------------------------------------------------------------------------
 
 /**
- * sets or resets the given flags in contentFlags depending on value. 
+ * Sets or resets the given flags in contentFlags depending on value. 
  * If value == true, all flags are set to 1 (true) in contentFlags, otherwise 
  * they are are set to 0 (false).
  *    
@@ -144,7 +142,7 @@ public void setFlags(int flags, boolean value) {
 	} else {
 		contentFlags &= ~flags;
 	}
-}
+} // end-method
 
 // --------------------------------------------------------------------------
 
@@ -306,124 +304,112 @@ protected synchronized void generateData() {
 		data[i++]=0;
 	}
 	
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getAddress() {
 	return address;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getCity() {
 	return city;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getCompany() {
 	return company;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getCountry() {
 	return country;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String[]
  */
 public java.lang.String getCustomField(int i) {
 	return customFields[i];
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String[]
  */
 public java.lang.String[] getCustomFields() {
 	return customFields;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return int
  */
 public int getDisplayForList() {
 	return displayForList;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getGivenName() {
 	return givenName;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getNote() {
 	return note;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return int
  * @param i int
  */
 public int[] getPhoneFields() {
 	return phoneFieldOrders;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return int
  * @param i int
  */
 public int getPhoneField(int i) {
 	return phoneFieldOrders[i%MAX_PHONES];
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  * @param fieldID int
  */
@@ -439,77 +425,70 @@ public String getPhoneFieldTitle(int fieldID) {
 		case 7: 	return resJSyncManResources.getString("Mobile_Phone"); //$NON-NLS-1$
 		default:	return resJSyncManResources.getString("Unknown")+" ("+fieldID+"):";//$NON-NLS-3$//$NON-NLS-2$ //$NON-NLS-1$
 	}
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String[]
  */
 public java.lang.String[] getPhones() {
 	return phones;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String[]
  */
 public java.lang.String getPhones(int i) {
 	return phones[i%5];
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getPostalCode() {
 	return postalCode;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getProvince() {
 	return province;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getState() {
 	return province;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getSurname() {
 	return surname;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String getTitle() {
 	return title;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
@@ -752,56 +731,51 @@ protected void parseFields() {
 		i++;
 		note=StringManipulator.strip(new String(temp));
 	}
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setAddress(String newValue) {
 	setFlags(ADDRESS_FLAG, newValue!=null);
 	this.address = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setCity(String newValue) {
 	setFlags(CITY_FLAG, newValue!=null);
 	this.city = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setCompany(String newValue) {
 	setFlags(COMPANY_FLAG, newValue!=null);
 	this.company = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setCountry(String newValue) {
 	setFlags(COUNTRY_FLAG, newValue!=null);
 	this.country = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String[]
  * TODO: set flags
  */
@@ -812,7 +786,6 @@ public void setCustomFields(java.lang.String newValue[]) {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created getCustomFin VisualAge.
  * @param newValue java.lang.String[]
  */
 public void setCustomField(java.lang.String newValue, int num) {
@@ -831,44 +804,40 @@ public void setCustomField(java.lang.String newValue, int num) {
 				
 	setFlags(FLAG, newValue!=null);
 	this.customFields[num % MAX_CUSTOMFIELDS] = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue int
  */
 public void setDisplayForList(int newValue) {
 	this.displayForList = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setGivenName(String newValue) {
 	setFlags(GIVENNAME_FLAG, newValue!=null);
 	this.givenName = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setNote(String newValue) {
 	setFlags(NOTE_FLAG, newValue!=null);
 	this.note = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param num int[]
  */
 public void setPhoneFields(int tmpOrders[]) {
@@ -904,7 +873,6 @@ public void setPhoneType(int newValue, int num) {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String[]
  * TODO: set flags
  */
@@ -915,7 +883,6 @@ public void setPhones(java.lang.String newValue[]) {
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String[]
  */
 public void setPhone(java.lang.String newValue, int num) {
@@ -936,66 +903,60 @@ public void setPhone(java.lang.String newValue, int num) {
 
 	setFlags(FLAG, newValue!=null);
 	this.phones[num % MAX_PHONES] = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setPostalCode(String newValue) {
 	setFlags(POSTALCODE_FLAG, newValue!=null);
 	this.postalCode = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setProvince(String newValue) {
 	setFlags(PROVINCE_FLAG, newValue!=null);
 	this.province = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setState(String newValue) {
 	setProvince(newValue);
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setSurname(String newValue) {
 	setFlags(SURNAME_FLAG, newValue!=null);
 	this.surname = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @param newValue java.lang.String
  */
 public void setTitle(String newValue) {
 	setFlags(TITLE_FLAG, newValue!=null);
 	this.title = newValue;
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  */
 public String toString() {
@@ -1026,12 +987,11 @@ public String toString() {
 	if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");//$NON-NLS-2$//$NON-NLS-1$
 	
 	return buf.toString();
-} //end-method
+} // end-method
 
 // --------------------------------------------------------------------------
 
 /**
- * This method was created in VisualAge.
  * @return java.lang.String
  * @param appBlock jSyncManager.Protocol.Util.StdApps.AddressAppBlock
  */
@@ -1070,8 +1030,8 @@ public String toString(AddressAppBlock appBlock) {
 	if(getNote()!=null) buf.append("Note:                    "+getNote()+"\n");//$NON-NLS-2$//$NON-NLS-1$
 	
 	return buf.toString();
-} //end-method
+} // end-method
 
 // ==========================================================================
 
-}
+} // end-class

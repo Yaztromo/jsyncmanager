@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TransportException.java,v 1.2 2003/02/13 07:22:28 yaztromo Exp $
+// $Id: TransportException.java,v 1.3 2003/04/13 22:48:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -29,11 +29,12 @@ package org.jSyncManager.API.Transport;
 
 /** An exception class for dealing with errors while initializing the transport class.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/02/13 07:22:28 $.
-  * @version $Revision: 1.2 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:10 $.
+  * @version $Revision: 1.3 $
   */
 
 public class TransportException extends Exception {
+
    /** A constant used to denote that this exception was generated for an undefined reason.
      * Use of this type should be carefully considered, and avoided whenever possible.
      * As this reason code doesn't allow you to attach any other information, it's generally
@@ -120,6 +121,10 @@ public Throwable getException() {
 } // end-method
 
 // --------------------------------------------------------------------------
+
+/** Converts this transport exception to a human-readable String.
+  * @return a human-readable String describing this TransportException.
+  */
 
 public java.lang.String toString() {
    String exceptionText;

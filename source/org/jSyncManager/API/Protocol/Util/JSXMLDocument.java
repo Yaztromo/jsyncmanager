@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.9 2003/03/20 20:32:57 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.10 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,74 +37,76 @@ import org.jdom.*;
 /** JSXMLDocument class.
  * This class holds a single record of data.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/20 20:32:57 $.
- * @version $Revision: 1.9 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
+ * @version $Revision: 1.10 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
     
-    // ==========================================================================
+// ==========================================================================
     
-    /** Scan through org.jdom.Document document. */
-    public JSXMLDocument() {
-        super();
-    } // end-constructor
+/** Scan through org.jdom.Document document. */
+public JSXMLDocument() {
+   super();
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through org.jdom.Document document. */
-    public JSXMLDocument(String name) {
-        super(new JSXMLElement(name));
-    } // end-constructor
+/** Scan through org.jdom.Document document. */
+public JSXMLDocument(String name) {
+   super(new JSXMLElement(name));
+} // end-constructor
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through org.jdom.Document document. */
-    public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOException {
-        this();
-        readDocument(inputfile);
-    } // end-constructor
+/** Scan through org.jdom.Document document. */
+public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOException {
+   this();
+   readDocument(inputfile);
+} // end-constructor
     
-    // ==========================================================================
+// ==========================================================================
 
-    /** Scan through org.jdom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-        org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(true);
-        Document doc = sax.build(inputfile);
-        this.setContent(doc.getContent());
-    } // end-method
+/** Scan through org.jdom.Document document. */
+public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+   org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(true);
+   Document doc = sax.build(inputfile);
+   this.setContent(doc.getContent());
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Write out org.jdom.Document document.  */
-    public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOException {
-        org.jdom.output.XMLOutputter output = new org.jdom.output.XMLOutputter("   ", true);
-        output.output(this, outputfile);
-    } // end-method
+/** Write out org.jdom.Document document.  */
+public void writeDocument(OutputStreamWriter outputfile) throws java.io.IOException {
+   org.jdom.output.XMLOutputter output = new org.jdom.output.XMLOutputter("   ", true);
+   output.output(this, outputfile);
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Setter for property document.
-     * @param document New value of property document.
-     *
-     */
-    public void setDocument(org.jdom.Document document) {
-        this.setContent(document.getContent());
-    } // end-method
+/** Setter for property document.
+  * @param document New value of property document.
+  *
+  */
+public void setDocument(org.jdom.Document document) {
+   this.setContent(document.getContent());
+} // end-method
 
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    public String getDTD() {
-        return null;
-    }
-    // --------------------------------------------------------------------------
+public String getDTD() {
+   return null;
+} // end-method
+
+// --------------------------------------------------------------------------
     
-    public void setDTD(String dtdname) {
-            DocType doctype = new DocType(dtdname);
-            doctype.setInternalSubset(getDTD());
-            this.setDocType(doctype);
-    }
+public void setDTD(String dtdname) {
+   DocType doctype = new DocType(dtdname);
+   doctype.setInternalSubset(getDTD());
+   this.setDocType(doctype);
+}
     
-    // ==========================================================================
+// ==========================================================================
 
 } // end-class
+

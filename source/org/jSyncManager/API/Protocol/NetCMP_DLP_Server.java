@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetCMP_DLP_Server.java,v 1.3 2003/02/12 23:12:33 yaztromo Exp $
+// $Id: NetCMP_DLP_Server.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -29,18 +29,23 @@ import java.net.*;
 import java.io.*;
 import org.jSyncManager.API.Tools.*;
 
+// ==========================================================================
+
 /** NetCMP_DLP_Server class.
   * This class provides the server functionality for
   * the remote handling of CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:33 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
   
 public class NetCMP_DLP_Server extends CMP_DLP {
 	Socket socket=null;
 	private ObjectOutputStream oos=null;
 	private ObjectInputStream ois=null;
+
+// ==========================================================================
+
 /**
  * NetCMP_DLP_Server constructor comment.
  * @param padp jSyncManager.Protocol.PADP
@@ -50,7 +55,10 @@ public NetCMP_DLP_Server(Socket skt) throws IOException {
 
 	oos=new ObjectOutputStream(skt.getOutputStream());
 	ois=new ObjectInputStream(skt.getInputStream());
-}
+} // end-constructor
+
+// ==========================================================================
+
 public void connect() throws NotConnectedException {
 	byte speedFlag = 0;
 	
@@ -67,13 +75,19 @@ public void connect() throws NotConnectedException {
 	} 
 	
 	connected = true;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void disconnect(char c) {
 	super.disconnect(c);
 	try {
 		socket.close();
 	} catch(IOException ex) {}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public DLP_Packet getDLPPacket(DLP_Packet pkt) throws NotConnectedException, DLPError {
 	GenericPacket tmpPkt;
 	if(!connected) throw new NotConnectedException("Not connected.");
@@ -110,8 +124,15 @@ public DLP_Packet getDLPPacket(DLP_Packet pkt) throws NotConnectedException, DLP
 	} else {
 		return dlpPkt;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void suspend() throws NotConnectedException {
 	disconnect((char)0);
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

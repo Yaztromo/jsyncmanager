@@ -20,17 +20,19 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: GenericPacket.java,v 1.3 2003/02/12 23:12:32 yaztromo Exp $
+// $Id: GenericPacket.java,v 1.4 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
+
+// ==========================================================================
 
 /** The GenericPacket class.
   * This class represents a generic packet structure.  It is used for
   * passing packets between protocol layers for encoding and decoding.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:32 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.4 $
   */
 
 public class GenericPacket implements java.io.Serializable {
@@ -45,6 +47,9 @@ public class GenericPacket implements java.io.Serializable {
 
 	/** The transaction ID for this packet. */
 	public byte transactionID=(byte)0;
+
+// ==========================================================================
+
 /** Constructs a new GenericPacket
   * @param data a byte array containing the packet data.
   * @param sourceSocket the source socket for this packet.
@@ -55,7 +60,10 @@ GenericPacket(byte data[], byte sourceSocket, byte destSocket) {
 	this.data = data;
 	source = sourceSocket;
 	destination = destSocket;
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /** Constructs a new GenericPacket
   * @param data a byte array containing the packet data.
   * @param sourceSocket the source socket for this packet.
@@ -68,5 +76,9 @@ GenericPacket(byte data[], byte sourceSocket, byte destSocket, byte transID) {
 	this.source = sourceSocket;
 	this.destination = destSocket;
 	this.transactionID = transID;
-}
-}
+} // end-constructor
+
+// ==========================================================================
+
+} // end-class
+

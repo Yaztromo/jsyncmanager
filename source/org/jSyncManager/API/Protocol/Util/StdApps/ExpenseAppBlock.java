@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ExpenseAppBlock.java,v 1.4 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: ExpenseAppBlock.java,v 1.5 2003/04/16 04:56:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -28,13 +28,18 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
 import org.jSyncManager.API.Tools.StringManipulator;
 
+// ==========================================================================
+
 /**
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:09 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/16 04:56:35 $.
+  * @version $Revision: 1.5 $
   */
 
 public class ExpenseAppBlock extends DLPBlock {
+
+// ==========================================================================
+
 	class CurrencyInfo {
 		String country;
 		String symbol;
@@ -88,8 +93,9 @@ public class ExpenseAppBlock extends DLPBlock {
 			exchangeRate = new String(abyte1);
 			i1++;
 		}
-	}
+	} // end-inner-class
 
+// ..........................................................................
 
 	private CategoryInfo categories[];
 	private byte lastUniqueID;
@@ -102,19 +108,27 @@ public class ExpenseAppBlock extends DLPBlock {
 	public static final byte SYMBOL = 11;
 	public static final byte EXCHANGE_RATE = 12;
 	private int numCategories=0;
+
+// ==========================================================================
+
 public ExpenseAppBlock() {
 	categories = new CategoryInfo[16];
 	currencies = new CurrencyInfo[4];
-}
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param block org.jSyncManager.API.Protocol.Util.DLPBlock
  */
 public ExpenseAppBlock(DLPBlock block) {
 	this.data=block.getData();
 	this.blockSize=block.getBlockSize();
 	parseFields();
-}
+} // end-constructor
+
+// ==========================================================================
+
 public int findCategoryInfo(int i) {
 	for(int j = 0; j < 16; j++) {
 		if(categories[j].getCategoryID() == i) {
@@ -122,7 +136,10 @@ public int findCategoryInfo(int i) {
 		}
 	}
 	return 0;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void generateData() {
 	data = new byte[392];
 	int j1 = 0;
@@ -155,14 +172,20 @@ protected void generateData() {
 			byte abyte1[] = currencies[k].toBytes();
 			for(int i1 = 0; i1 < abyte1.length; i1++) data[j1++] = abyte1[i1];
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public CategoryInfo getCategoryInfo(int i) {
 	try {
 		return categories[i];
 	} catch(Throwable ex) {
 		return null;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public String getCurrencyInfo(byte byte0, int i) {
 	switch(byte0) {
 		case 10: /* '\n' */
@@ -176,28 +199,41 @@ public String getCurrencyInfo(byte byte0, int i) {
 	}
 
 	return null;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return byte[]
  */
 public byte[] getData() {
 	generateData();
 	return data;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getLastUniqueID() {
 	return lastUniqueID;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @return int
  */
 public int getNumCategories() {
 	return numCategories;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public byte getSortOrder() {
 	return sortOrder;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 protected void parseFields() {
 	int count1 = 0;
 
@@ -223,10 +259,16 @@ protected void parseFields() {
 		currencies[l] = new CurrencyInfo(data, count1);
 		count1 += 28;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setCategoryInfo(CategoryInfo categoryinfo, int i) {
 	categories[i] = categoryinfo;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setCurrencyInfo(byte byte0, int i, String s) {
 	switch(byte0) {
 		case 10: /* '\n' */
@@ -241,15 +283,24 @@ public void setCurrencyInfo(byte byte0, int i, String s) {
 		default:
 			return;
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
- * This method was created in VisualAge.
  * @param newValue int
  */
 private void setNumCategories(int newValue) {
 	this.numCategories = newValue;
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 public void setSortOrder(byte byte0) {
 	sortOrder = byte0;
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

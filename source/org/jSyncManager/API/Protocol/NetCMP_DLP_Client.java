@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: NetCMP_DLP_Client.java,v 1.4 2003/02/12 23:12:32 yaztromo Exp $
+// $Id: NetCMP_DLP_Client.java,v 1.5 2003/04/13 22:48:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,12 +28,14 @@ package org.jSyncManager.API.Protocol;
 import java.net.*;
 import java.io.*;
 
+// ==========================================================================
+
 /**
   * This class provides CMP_DLP functionality to the client side of a
   * network synchronization routine.  
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/02/12 23:12:32 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/04/13 22:48:08 $.
+  * @version $Revision: 1.5 $
   */
 
 public class NetCMP_DLP_Client extends CMP_DLP {
@@ -42,6 +44,8 @@ public class NetCMP_DLP_Client extends CMP_DLP {
 	public static final int REMOTE_PORT = 27123;
 	private ObjectOutputStream oos=null;
 	private ObjectInputStream ois=null;
+
+// ..........................................................................
 
 	class SendThread extends Thread {
 		public void run() {
@@ -53,10 +57,12 @@ public class NetCMP_DLP_Client extends CMP_DLP {
 				} catch (Exception e1) {
 					connected=false;
 					return;
-				}
-			}
-		}
-	}
+				} /* endcatch */
+			} /* endwhile */
+		} // end-inner-method
+	} // end-inner-class
+
+// ..........................................................................
 
 	class ReceiveThread extends Thread {
 		public void run() {
@@ -68,13 +74,16 @@ public class NetCMP_DLP_Client extends CMP_DLP {
 				} catch (Exception e) {
 					connected=false;
 					return;
-				}
-			}
-		}
-	}
+				} /* endcatch */
+			} /* endwhile */
+		} // end-inner-method
+	} // end-inner-class
 
 	private SendThread sendThread=new SendThread();
 	private ReceiveThread receiveThread=new ReceiveThread();
+
+// ==========================================================================
+
 /**
  * NetCMP_DLP_Client constructor comment.
  * @param padp jSyncManager.Protocol.PADP
@@ -84,7 +93,10 @@ public NetCMP_DLP_Client(PADP padp, InetAddress serverAddress) {
 	remoteAddress=serverAddress;
 	PADP.ACK_TIMEOUT = 10000L;
 	PADP.IP_TIMEOUT = 60000L;
-}
+} // end-constructor
+
+// ==========================================================================
+
 public void connect() throws NotConnectedException {
 	super.connect();
 
@@ -98,7 +110,10 @@ public void connect() throws NotConnectedException {
 	} catch (Exception e) {
 		throw new NotConnectedException(e.toString());
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (09/04/00 3:17:05 PM)
@@ -110,5 +125,9 @@ public void disconnect(char reasonCode) {
 		ois.close();
 		socket.close();
 	} catch (IOException e) {}
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class
+

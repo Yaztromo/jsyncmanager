@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoDBXML.java,v 1.6 2003/03/20 20:30:34 dingodave Exp $
+// $Id: MemoDBXML.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -46,92 +46,94 @@ import org.jdom.*;
  *
  */
 public class MemoDBXML extends DLPRecordXML {
-    /** org.jdom.Document document */
-    public static String XMLNAME = "jSyncManagerMemoDB";
-    public static String RECORDNAME = "jSyncManagerMemoRecord";
-    MemoRecord record = null;
+   /** org.jdom.Document document */
+   public static String XMLNAME = "jSyncManagerMemoDB";
+   public static String RECORDNAME = "jSyncManagerMemoRecord";
+   MemoRecord record = null;
     
-    // ==========================================================================
+// ==========================================================================
+   
+/** Create new MemoDBScanner with org.jdom.Document. */
+public MemoDBXML() {
+   super(XMLNAME);
+   super.setDTD(XMLNAME);
+} // end-constructor
     
-    /** Create new MemoDBScanner with org.jdom.Document. */
-    public MemoDBXML() {
-        super(XMLNAME);
-        super.setDTD(XMLNAME);
-    }
+// --------------------------------------------------------------------------
     
-    // --------------------------------------------------------------------------
+/** Create new MemoDBScanner with org.jdom.Document. */
+public MemoDBXML(MemoRecord rec) {
+   this();
+   this.record = rec;
+} // end-constructor
     
-    /** Create new MemoDBScanner with org.jdom.Document. */
-    public MemoDBXML(MemoRecord rec) {
-        this();
-        this.record = rec;
-    }
+// --------------------------------------------------------------------------
     
-    // --------------------------------------------------------------------------
+/** Create new MemoDBScanner with org.jdom.Document. */
+public MemoDBXML(org.jdom.Document document) {
+   this();
+   setDocument(document);
+} // end-constructor
     
-    /** Create new MemoDBScanner with org.jdom.Document. */
-    public MemoDBXML(org.jdom.Document document) {
-        this();
-        setDocument(document);
-    }
+// --------------------------------------------------------------------------
     
-    // --------------------------------------------------------------------------
-    
-    /** Create new MemoDBScanner with org.jdom.Document. */
-    public MemoDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-        super(inputfile);
-        readDocument(inputfile);
-    }
+/** Create new MemoDBScanner with org.jdom.Document. */
+public MemoDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+   super(inputfile);
+   readDocument(inputfile);
+} // end-constructor
 
-    // ==========================================================================
+// ==========================================================================
     
-    public MemoRecord insertRecord(MemoRecord rec) {
-        JSXMLElement elem = (JSXMLElement)this.getRootElement();
+public MemoRecord insertRecord(MemoRecord rec) {
+   JSXMLElement elem = (JSXMLElement)this.getRootElement();
 
-        this.record = rec;
+   this.record = rec;
 
-        JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
+   JSXMLElement tmpelem = new JSXMLElement(RECORDNAME);
         
-        // Insert DLPRecord
-        super.insertRecord(this.record, tmpelem);
+   // Insert DLPRecord
+   super.insertRecord(this.record, tmpelem);
 
-        tmpelem.addContent(new JSXMLElement("memotext", record.getMemoText()));
+   tmpelem.addContent(new JSXMLElement("memotext", record.getMemoText()));
 
-        this.getRootElement().addContent(tmpelem);
+   this.getRootElement().addContent(tmpelem);
         
-        return record;
-    }
+   return record;
+} // end-method
     
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    public String getDTD() {
-        String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
-        dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", memotext)>\n";
-        dtd += super.getDTD();
-        dtd += "\t\t<!ELEMENT memotext (#PCDATA)>\n";
+public String getDTD() {
+   String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
+   dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", memotext)>\n";
+   dtd += super.getDTD();
+   dtd += "\t\t<!ELEMENT memotext (#PCDATA)>\n";
         
-        return dtd;
-    }
+   return dtd;
+} // end-method
 
-    // --------------------------------------------------------------------------
+// --------------------------------------------------------------------------
     
-    /** Scan through org.jdom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
-        super.readDocument(inputfile);
-        JSXMLElement element = (JSXMLElement)this.getRootElement();
-        if ((element != null) && element.getName().equals(XMLNAME)) {
-            List nodes = element.getChildren();
-            for (int i = 0; i < nodes.size(); i++) {
-                JSXMLElement node = (JSXMLElement)nodes.get(i);
-                if (node.getName().equals(super.RECORDNAME)) {
-                    super.readDocument(node);
-                }
-                if (node.getName().equals(RECORDNAME)) {
-                    record.setMemoText(node.getText());
-                }
-            }
-        }
-    }
+/** Scan through org.jdom.Document document. */
+public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+   super.readDocument(inputfile);
+   JSXMLElement element = (JSXMLElement)this.getRootElement();
+   if ((element != null) && element.getName().equals(XMLNAME)) {
+      List nodes = element.getChildren();
+      for (int i = 0; i < nodes.size(); i++) {
+         JSXMLElement node = (JSXMLElement)nodes.get(i);
+         if (node.getName().equals(super.RECORDNAME)) {
+            super.readDocument(node);
+         }
+         if (node.getName().equals(RECORDNAME)) {
+            record.setMemoText(node.getText());
+         }
+      }
+   }
+} // end-method
 
-    // ==========================================================================
-}
+// ==========================================================================
+
+} // end-class
+
