@@ -20,15 +20,34 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SerialReleaseException.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial;
 
+// ==========================================================================
+
+/** An exception to be thrown when the serial port can't be released.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:03:53 $.
+  * @version $Revision: 1.1 $
+  */
 public class SerialReleaseException extends Exception {
-   // The following constructor is a messageless exception.
+
+// ==========================================================================
+
+   /** The following constructor is a messageless exception.
+     */
    public SerialReleaseException() { super(); }
-   // The following constructor builds an exception with a given message.
+
+// --------------------------------------------------------------------------
+
+   /** The following constructor builds an exception with a given message.
+     * @param s the message to include with this exception.
+     */
    public SerialReleaseException(String s) { super(s); }
-} /* end-class */
+
+// ==========================================================================
+
+} // end-class
 

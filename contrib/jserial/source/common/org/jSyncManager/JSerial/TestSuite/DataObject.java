@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DataObject.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial.TestSuite;
@@ -69,7 +69,6 @@ public int getCounter() {
 	return counter;
 }
    /** A method for retrieving the last Date/Timestamp object.
-	** @see CA.BrockU.cosc.ObjectPasser
 	** @returns the last received date/timestamp object.
 	*/
 

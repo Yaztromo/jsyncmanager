@@ -20,22 +20,34 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SerialStopBitException.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial;
 
-/** 
-  *
-  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
-  */
+// ==========================================================================
 
+/** An exception to be thrown when the serial stop bit setting is invalid.
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:03:53 $.
+  * @version $Revision: 1.1 $
+  */
 public class SerialStopBitException extends Exception {
-   // The following constructor is a messageless exception.
+
+// ==========================================================================
+
+   /** The following constructor is a messageless exception.
+     */
    public SerialStopBitException() { super(); }
-   // The following constructor builds an exception with a given message.
+
+// --------------------------------------------------------------------------
+
+   /** The following constructor builds an exception with a given message.
+     * @param s the message to include with this exception.
+     */
    public SerialStopBitException(String s) { super(s); }
-} /* end-class */
+
+// ==========================================================================
+
+} // end-class
 

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: TerminalUI.java,v 1.1 2003/10/31 05:03:53 yaztromo Exp $
+// $Id: TerminalUI.java,v 1.2 2003/11/18 19:25:06 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.JSerial.TestSuite;
@@ -350,7 +350,7 @@ private void connectToPort() {
 }
 /**
  * Return the AboutBox1 property value.
- * @return CA.BrockU.cosc.TestSuite.AboutBox
+ * @return AboutBox
  */
 /* WARNING: THIS METHOD WILL BE REGENERATED. */
 private AboutBox getAboutBox1() {
@@ -392,7 +392,7 @@ private java.awt.CheckboxMenuItem getCheckboxMenuItem1() {
 
 /**
  * Return the CommSettingsPanel1 property value.
- * @return CA.BrockU.cosc.TestSuite.CommSettingsPanel
+ * @return CommSettingsPanel
  */
 /* WARNING: THIS METHOD WILL BE REGENERATED. */
 private CommSettingsPanel getCommSettingsPanel1() {

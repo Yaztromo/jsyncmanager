@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSerialTransport.java,v 1.2 2003/11/18 20:17:27 yaztromo Exp $
+// $Id: JSerialTransport.java,v 1.3 2003/11/18 20:55:58 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -39,8 +39,8 @@ import java.awt.*;
   * interface based on the J-HotSync Protocol stack's SLPTransportInterface Interface, providing hardware serial
   * port access through the Java Serial Handler, written by Brad BARCLAY. 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 20:17:27 $.
-  * @version $Revision: 1.2 $
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/11/18 20:55:58 $.
+  * @version $Revision: 1.3 $
   */
   
 public class JSerialTransport extends SerialTransportInterface implements ActionListener {
@@ -63,7 +63,6 @@ public class JSerialTransport extends SerialTransportInterface implements Action
 /** Construct a new instance of the JSerial Transport. 
   * @exception TransportException thrown if any problems occur during construction.
   */
-
 public JSerialTransport() throws TransportException {
    super();
    try {
@@ -78,9 +77,8 @@ public JSerialTransport() throws TransportException {
 
 /** Closes the JSerial Transport. 
   * This method closes the JSerial Transport.
-  * @exception Exception this just throws any exceptions that occur during closure.
+  * @exception TransportException this just throws any exceptions that occur during closure.
   */
-
 public void close() throws TransportException {
    try {
       openState = false;
@@ -96,9 +94,8 @@ public void close() throws TransportException {
 // --------------------------------------------------------------------------
 
 /** Flushes the input buffer of any remaining data. 
-  * @exception IOException thrown when a problem occurs with flushing the stream.
+  * @exception TransportException thrown when a problem occurs with flushing the stream.
   */
-
 public void flush() throws TransportException {
    try {
       dis.skip(dis.available());
@@ -114,7 +111,6 @@ public void flush() throws TransportException {
   * the JSerial handler. 
   * @return the name of the local JSerial handler.
   */
-
 public String getTransportName() {
    return getResourceBundle().getString("jserial.transport.name");
 } // end-method
@@ -123,9 +119,8 @@ public String getTransportName() {
 
 /** Opens a read/write connection to the JSerial Transport. This method will open the serial port for
   * communications.
-  * @exception Exception throws any exceptions encountered while opening the port.
+  * @exception TransportException throws any exceptions encountered while opening the port.
   */
-
 public void open() throws TransportException {
    if (serial==null) initialize();
    try {
@@ -143,7 +138,6 @@ public void open() throws TransportException {
   * byte in the stream.
   * @return the next byte from the underlying serial buffer/port.
   */
-
 public byte readByte() {
    if(!openState) return 0;
    try {
@@ -158,9 +152,8 @@ public byte readByte() {
 /** Changes the speed of the serial port. This method will tell the JSerial handler to change to the specified
   * speed. 
   * @param speed The speed to set the transport to.
-  * @exception Exception any exception encountered while setting the speed is rethrown.
+  * @exception TransportException any exception encountered while setting the speed is rethrown.
   */
-
 protected void setSpeed(int speed) throws TransportException {
    try {
       flush();
@@ -177,7 +170,6 @@ protected void setSpeed(int speed) throws TransportException {
   * the underlying serial data stream.
   * @param data the array of bytes to be written.
   */
-
 public void writeBytes(byte data[]) {
    if(!openState) return;
    try {
@@ -187,6 +179,9 @@ public void writeBytes(byte data[]) {
 
 // --------------------------------------------------------------------------
 
+/** Constructs the configuration JPanel for this transport.
+  * @return the configuration JPanel for this transport.
+  */
 protected JPanel constructConfigPanel() {
    JPanel ret=new JPanel();
 
@@ -260,7 +255,6 @@ protected JPanel constructConfigPanel() {
 /** Method that is called whenever an action is performed.
   * @param e the action that was performed.
   */
-
 public void actionPerformed(ActionEvent e) {
    if (!(e.getSource() instanceof JComboBox)) return;
    JComboBox cb = (JComboBox)e.getSource();
@@ -284,6 +278,9 @@ public void actionPerformed(ActionEvent e) {
 
 // --------------------------------------------------------------------------
 
+/** Initializes this transport.
+  * @exception TransportException thrown if any initialization problems occur.
+  */
 public void initialize() throws TransportException {
    if (portName==null) {
       // If the port name isn't set, tell the implementing application that 
@@ -307,6 +304,11 @@ public void initialize() throws TransportException {
 
 // --------------------------------------------------------------------------
 
+/** Initializes this transport from a properties object.
+  * @param properties the Properties object containing the settings for this transport.
+  * @param id the ID number for this transports settings.
+  * @exception TransportException thrown if any initialization problems occur.
+  */
 public void initialize(Properties properties, int id) throws TransportException {
    // First, get the port name.
    portName=properties.getProperty("jsyncman.server.port."+id);
@@ -325,6 +327,10 @@ public void initialize(Properties properties, int id) throws TransportException 
 
 // --------------------------------------------------------------------------
 
+/** Retreives descripitive text for a given transport exception.
+  * @param ex the TransportException to examine.
+  * @return descripitive text for a given transport exception.
+  */
 public String getTransportExceptionText(TransportException ex) {
    if (ex==null) return null;
 
@@ -355,18 +361,27 @@ public String getTransportExceptionText(TransportException ex) {
 
 // --------------------------------------------------------------------------
 
+/** Retreives the resource bundle name for use with this transport.
+  * @return the resource bundle name for use with this transport.
+  */
 public java.lang.String getResourceBundleName() {
    return "org.jSyncManager.Transport.Resources.Text.JSerialTransportResources";
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the description for this transport.
+  * @return the resource bundle name for use with this transport.
+  */
 public java.lang.String getTransportDescription() {
    return getResourceBundle().getString("transport.jserial.description");
 } // end-method
 
 // --------------------------------------------------------------------------
 
+/** Retreives the preferred (user-specified) sync speed to use with this transport.
+  * @return the user preferred sync speed.
+  */
 public int getPreferredSyncSpeed() {
    return serialSpeed;
 } // end-method
