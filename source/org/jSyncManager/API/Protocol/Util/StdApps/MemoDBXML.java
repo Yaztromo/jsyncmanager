@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoDBXML.java,v 1.4 2003/03/08 18:37:50 dingodave Exp $
+// $Id: MemoDBXML.java,v 1.5 2003/03/08 22:16:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -78,7 +78,7 @@ public class MemoDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Create new MemoDBScanner with org.jdom.Document. */
-    public MemoDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public MemoDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
         readDocument(inputfile);
     }
@@ -116,7 +116,7 @@ public class MemoDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Scan through org.jdom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super.readDocument(inputfile);
         JSXMLElement element = (JSXMLElement)this.getRootElement();
         if ((element != null) && element.getName().equals(XMLNAME)) {

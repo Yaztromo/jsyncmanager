@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.4 2003/03/08 18:37:50 dingodave Exp $
+// $Id: AddressDBXML.java,v 1.5 2003/03/08 22:16:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -77,7 +77,7 @@ public class AddressDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Create new AddressDBScanner with JSXMLDocument. */
-    public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
         readDocument(inputfile);
     }
@@ -189,8 +189,8 @@ public class AddressDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Scan through JSXMLDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
-        readDocument(inputfile);
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+        super.readDocument(inputfile);
         JSXMLElement element = (JSXMLElement)this.getRootElement();
         if ((element != null) && element.getName().equals(XMLNAME)) {
             List nodes = element.getChildren();

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBXML.java,v 1.5 2003/03/08 18:37:50 dingodave Exp $
+// $Id: DateBookDBXML.java,v 1.6 2003/03/08 22:16:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -76,7 +76,7 @@ public class DateBookDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Create new DateBookDBScanner with JSXMLDocument. */
-    public DateBookDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public DateBookDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
         readDocument(inputfile);
     }
@@ -171,8 +171,8 @@ public class DateBookDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Scan through JSXMLDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
-        readDocument(inputfile);
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
+        super.readDocument(inputfile);
         JSXMLElement element = (JSXMLElement)this.getRootElement();
         if ((element != null) && element.getName().equals(XMLNAME)) {
             List nodes = element.getChildren();
@@ -264,7 +264,7 @@ public class DateBookDBXML extends DLPRecordXML {
                     if (nodeElement.getName().equals("exceptionEntryList")) {
                         dbentry.setExceptionList(nodeElement.readBooleanElement());
                     }
-                    if (nodeElement.hasChildren()) {
+                    if (nodeElement.getChildren().size() > 0) {
                         List exclist = nodeElement.getChildren();
                         for (int x = 0; x < exclist.size(); x++) {
                             JSXMLDate tmpdate = (JSXMLDate)exclist.get(x);

@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 1.4 2003/03/08 18:37:50 dingodave Exp $
+// $Id: ToDoListDBXML.java,v 1.5 2003/03/08 22:16:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -74,7 +74,7 @@ public class ToDoListDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Create new ToDoListDBScanner with JSXMLDocument. */
-    public ToDoListDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public ToDoListDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
         readDocument(inputfile);
     }
@@ -123,7 +123,7 @@ public class ToDoListDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Scan through JSXMLDocument document. */
-    public void readDocument(InputStreamReader inputfile) {
+    public void readDocument(InputStreamReader inputfile) throws IOException{
         readDocument(inputfile);
         JSXMLElement element = (JSXMLElement)this.getRootElement();
         if ((element != null) && element.getName().equals(XMLNAME)) {

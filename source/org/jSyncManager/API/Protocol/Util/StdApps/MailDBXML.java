@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailDBXML.java,v 1.5 2003/03/08 18:37:50 dingodave Exp $
+// $Id: MailDBXML.java,v 1.6 2003/03/08 22:16:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -78,7 +78,7 @@ public class MailDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Create new MailDBScanner with JSXMLDocument. */
-    public MailDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public MailDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super(inputfile);
         readDocument(inputfile);
     }
@@ -164,7 +164,7 @@ public class MailDBXML extends DLPRecordXML {
     // --------------------------------------------------------------------------
     
     /** Scan through JSXMLDocument document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         super.readDocument(inputfile);
         JSXMLElement element = (JSXMLElement)this.getRootElement();
         if ((element != null) && element.getName().equals(XMLNAME)) {

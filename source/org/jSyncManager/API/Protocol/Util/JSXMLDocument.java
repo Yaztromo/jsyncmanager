@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSXMLDocument.java,v 1.7 2003/03/08 18:47:21 dingodave Exp $
+// $Id: JSXMLDocument.java,v 1.8 2003/03/08 22:16:35 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import org.jdom.*;
 /** JSXMLDocument class.
  * This class holds a single record of data.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/08 18:47:21 $.
- * @version $Revision: 1.7 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2003/03/08 22:16:35 $.
+ * @version $Revision: 1.8 $
  */
 
 public class JSXMLDocument extends org.jdom.Document {
@@ -60,7 +60,7 @@ public class JSXMLDocument extends org.jdom.Document {
     // --------------------------------------------------------------------------
     
     /** Scan through org.jdom.Document document. */
-    public JSXMLDocument(InputStreamReader inputfile) throws JDOMException {
+    public JSXMLDocument(InputStreamReader inputfile) throws JDOMException, IOException {
         this();
         readDocument(inputfile);
     } // end-constructor
@@ -68,7 +68,7 @@ public class JSXMLDocument extends org.jdom.Document {
     // ==========================================================================
 
     /** Scan through org.jdom.Document document. */
-    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException {
+    public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
         org.jdom.input.SAXBuilder sax = new org.jdom.input.SAXBuilder(true);
         Document doc = sax.build(inputfile);
         this.setContent(doc.getContent());
