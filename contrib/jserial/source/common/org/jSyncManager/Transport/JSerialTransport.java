@@ -1,65 +1,96 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
-// This file is licensed under the GNU General Public License, version 2.
-// http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: JSerialTransport.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
+//
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published 
+// by the Free Software Foundation; either version 2.1 of the License, or 
+// (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public 
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id$
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
 
-import org.jSyncManager.JSerial.SerialInterface;
+import org.jSyncManager.JSerial.*;
 import org.jSyncManager.API.Transport.*;
 import java.io.*;
-import java.util.Properties;
+import java.util.*;
 import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
 
 // ==========================================================================
 
 /** JSerial Transport implementation of the J-HotSync SLPTransport Interface. This class defines the transport
   * interface based on the J-HotSync Protocol stack's SLPTransportInterface Interface, providing hardware serial
   * port access through the Java Serial Handler, written by Brad BARCLAY. 
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * @author Last modified by: $Author: yaztromo $ on $Date: 2003/10/31 05:03:53 $.
+  * @version $Revision: 1.1 $
   */
   
-public class JSerialTransport extends SerialTransportInterface {
-	private transient SerialInterface serial;
-	private transient DataInputStream dis;
-	private transient DataOutputStream dos;
-	private transient boolean openState;
+public class JSerialTransport extends SerialTransportInterface implements ActionListener {
+   private transient SerialInterface serial = null;
+   private transient DataInputStream dis = null;
+   private transient DataOutputStream dos = null;
+   private transient boolean openState = false;
+
+   /** A combo box to hold the communications port names.            */
+   protected transient JComboBox comSelectBox = null;
+
+   /** A combo box to hold the serial port speeds.                   */
+   protected transient JComboBox speedSelectBox = null;
+
+   /** The name of the port selected for I/O.                        */
+   protected String portName = null;
 
 // ==========================================================================
 
-/** Construct a new instance of the JSerial Transport. This constructor initiates a new instance of the
-  * JSerial Handler, for the requested port, at 9600bps, 8-N-1. 
-  * @param portName - a String representing the port to use. 
-  * @exception Exception This constructor just passes on any exception thrown by the JSerial constructor.
+/** Construct a new instance of the JSerial Transport. 
+  * @exception TransportException thrown if any problems occur during construction.
   */
 
 public JSerialTransport() throws TransportException {
-	super();
-	openState = false;
-	//byte temp = Byte.valueOf(portName.substring(7)).byteValue();
-	//serial = new SerialInterface(temp);
-	//serial.setRTSCTS(true);
+   super();
+   try {
+      Class.forName("org.jSyncManager.JSerial.SerialInterface");
+   } /* endtry */
+   catch (Exception e) {
+      throw new TransportException(e);
+   } /* endcatch */
 } // end-constructor
 
 // ==========================================================================
 
-/** Closes the JSerial Transport. This method closes the JSerial Transport.
+/** Closes the JSerial Transport. 
+  * This method closes the JSerial Transport.
   * @exception Exception this just throws any exceptions that occur during closure.
   */
 
 public void close() throws TransportException {
-	openState = false;
-	dos.close();
-	dis.skip(dis.available());
-	dis.close();
+   try {
+      openState = false;
+      dos.close();
+      dis.skip(dis.available());
+      dis.close();
+   } /* endtry */
+   catch (Exception e) {
+      throw new TransportException(e);
+   } /* endcatch */
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -69,7 +100,12 @@ public void close() throws TransportException {
   */
 
 public void flush() throws TransportException {
-	dis.skip(dis.available());
+   try {
+      dis.skip(dis.available());
+   } /* endtry */
+   catch (Exception e) {
+      throw new TransportException(e);
+   } /* endcatch */
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -80,7 +116,7 @@ public void flush() throws TransportException {
   */
 
 public String getTransportName() {
-	return SerialInterface.getPlatformName();
+   return getResourceBundle().getString("jserial.transport.name");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -91,10 +127,13 @@ public String getTransportName() {
   */
 
 public void open() throws TransportException {
-	dis = new DataInputStream(serial.getInputStream());
-	dos = new DataOutputStream(serial.getOutputStream());
-	if(!openState) serial.grabPort();
-	openState = true;
+   try {
+      if(!openState) serial.grabPort();
+      openState = true;
+   } /* endtry */
+   catch (Exception e) {
+      throw new TransportException(e);
+   } /* endcatch */
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -105,13 +144,12 @@ public void open() throws TransportException {
   */
 
 public byte readByte() {
-	if(!openState) return 0;
-	try {
-		byte byte0 = dis.readByte();
-		return byte0;
-	} catch(IOException ex) {
-		return 0;
-	}
+   if(!openState) return 0;
+   try {
+      return dis.readByte();
+   } catch(IOException ex) {
+      return 0;
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -123,8 +161,13 @@ public byte readByte() {
   */
 
 protected void setSpeed(int speed) throws TransportException {
-	flush();
-	serial.setCurrentSpeed(speed);
+   try {
+      flush();
+      serial.setCurrentSpeed(speed);
+   } /* endtry */
+   catch (Exception e) {
+      throw new TransportException(e);
+   } /* endcatch */
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -135,52 +178,196 @@ protected void setSpeed(int speed) throws TransportException {
   */
 
 public void writeBytes(byte data[]) {
-	if(!openState) return;
-	try {
-		dos.write(data, 0, data.length);
-	} catch(IOException ex) {}
+   if(!openState) return;
+   try {
+      dos.write(data, 0, data.length);
+   } catch(IOException ex) {}
 } // end-method
 
 // --------------------------------------------------------------------------
 
 protected JPanel constructConfigPanel() {
+   JPanel ret=new JPanel();
 
+   // Settings for this panel:   - a JComboBox containing the COM ports.
+   //                            - a JComboBox containing the serial speeds.
+   //                            - a JLabel for the COM port selection.
+   //                            - a JLabel for the serial speed selection.
+   
+   JLabel comPortLabel = new JLabel(getResourceBundle().getString("transport.jserial.portlabel"));
+   JLabel comSpeedLabel = new JLabel(getResourceBundle().getString("transport.jserial.speedlabel"));
+
+   Vector v=new Vector();
+   v.addElement("9600");
+   v.addElement("19200");
+   v.addElement("57600");
+   v.addElement("115200");
+
+   Vector pnV=new Vector();
+   pnV.addElement("Serial 0");
+   pnV.addElement("Serial 1");
+   pnV.addElement("Serial 2");
+   pnV.addElement("Serial 3");
+   pnV.addElement("Serial 4");
+   pnV.addElement("Serial 5");
+   pnV.addElement("Serial 6");
+   pnV.addElement("Serial 7");
+
+   comSelectBox = new JComboBox(pnV);
+   speedSelectBox = new JComboBox(v);
+
+   comSelectBox.addActionListener(this);
+   speedSelectBox.addActionListener(this);
+
+   // Layout the components into the JPanel
+   ret.setLayout(new GridLayout(5, 1));
+   ret.add(comPortLabel);
+   ret.add(comSelectBox);
+   ret.add(comSpeedLabel);
+   ret.add(speedSelectBox);
+
+   // Initialize the fields
+   if (portName==null) portName=(String)pnV.elementAt(0);
+
+   for (int i=0;i<speedSelectBox.getItemCount();i++) {
+      try {
+         if (Integer.parseInt((String)speedSelectBox.getItemAt(i))==serialSpeed) {
+            speedSelectBox.setSelectedIndex(i);
+         } /* endif */
+      } /* endtry */
+      catch (NumberFormatException e) {
+         // Won't ever happen
+      } /* endcatch */
+   } /* endfor */
+
+   for (int i=0;i<comSelectBox.getItemCount();i++) {
+      try {
+         if (((String)comSelectBox.getItemAt(i)).equals(portName)) {
+            comSelectBox.setSelectedIndex(i);
+         } /* endif */
+      } /* endtry */
+      catch (NumberFormatException e) {
+         // Won't ever happen
+      } /* endcatch */
+   } /* endfor */
+
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Method that is called whenever an action is performed.
+  * @param e the action that was performed.
+  */
+
+public void actionPerformed(ActionEvent e) {
+   if (!(e.getSource() instanceof JComboBox)) return;
+   JComboBox cb = (JComboBox)e.getSource();
+
+   if (cb==comSelectBox) {
+      portName=(String)comSelectBox.getSelectedItem();
+      return;
+   } /* endif */
+
+   if (cb==speedSelectBox) {
+      try {
+         serialSpeed = Integer.parseInt((String)speedSelectBox.getSelectedItem());
+      } /* endtry */
+      catch (NumberFormatException ex) {
+         // This should never happen, but if it does, we'll just use the default of 9600bps.
+         System.err.println("*** A JSerialTransport parse error has occurred. Forcing 9600bps..."); 
+         serialSpeed=INITIAL_SERIAL_SPEED;
+      } /* endcatch */
+   } /* endif */
 } // end-method
 
 // --------------------------------------------------------------------------
 
 public void initialize() throws TransportException {
+   if (portName==null) {
+      // If the port name isn't set, tell the implementing application that 
+      // it should request the user to setup the transport.
+      throw new TransportException(TransportException.TRANSPORT_NOT_ENOUGH_INFO);
+   } /* endif */
 
+   try {
+      byte temp = Byte.valueOf(portName.substring(7)).byteValue();
+      serial = new SerialInterface(temp);
+      serial.setRTSCTS(true);
+
+      dis = new DataInputStream(serial.getInputStream());
+      dos = new DataOutputStream(serial.getOutputStream());
+   } /* endtry */
+   catch (Throwable t) {
+      // We ran into an error -- rethrow the exception so the calling app can process.
+      throw new TransportException(t);
+   } /* endcatch */
 } // end-method
 
 // --------------------------------------------------------------------------
 
 public void initialize(Properties properties, int id) throws TransportException {
+   // First, get the port name.
+   portName=properties.getProperty("jsyncman.server.port."+id);
 
+   try {
+      serialSpeed = Integer.parseInt(properties.getProperty("jsyncman.server.speed."+id));
+   } /* endtry */
+   catch (NumberFormatException e) {
+      // We're unable to parse the serial speed.
+      throw new TransportException(new Exception(getResourceBundle().getString("transport.jserial.server.portspeed_error")
+      +"jsyncman.server.speed."+id));
+   } /* endcatch */
+
+   initialize();
 } // end-method
 
 // --------------------------------------------------------------------------
 
 public String getTransportExceptionText(TransportException ex) {
+   if (ex==null) return null;
 
+   if (ex.getReasonCode()==TransportException.TRANSPORT_NOT_ENOUGH_INFO) {
+      // This exception was thrown due to insufficient transport information.
+      return getResourceBundle().getString("transport.jserial.insufficientinfo");
+   } /* endif */
+
+   if (ex.getReasonCode()==TransportException.TRANSPORT_EXCEPTION_OCCURRED) {
+      // If we get here, it's because something threw an exception.
+      if (ex.getException() instanceof IOException) {
+         // We got here because we encountered an IOException in the close or flush method.
+         return getResourceBundle().getString("transport.jserial.ioexceptiontext");
+      } /* endif */
+
+      if (ex.getException() instanceof NoClassDefFoundError) {
+         // This one is serious.  It will generally mean that the Java Comm API can't be located at all.
+         return getResourceBundle().getString("transport.jserial.noapiexceptiontext");
+      } /* endif */
+
+      // If we get here. it's because we've encountered an unknown exception.
+      return getResourceBundle().getString("transport.jserial.unknownexception");
+   } /* endif */
+
+   // If we get here, it's for an unknown reason.  This should never happen.
+   return getResourceBundle().getString("transport.jserial.undefinederror");
 } // end-method
 
 // --------------------------------------------------------------------------
 
 public java.lang.String getResourceBundleName() {
-
+   return "org.jSyncManager.Transport.Resources.Text.JSerialTransportResources";
 } // end-method
 
 // --------------------------------------------------------------------------
 
 public java.lang.String getTransportDescription() {
-
+   return getResourceBundle().getString("transport.jserial.description");
 } // end-method
 
 // --------------------------------------------------------------------------
 
 public int getPreferredSyncSpeed() {
-
+   return serialSpeed;
 } // end-method
 
 // ==========================================================================
