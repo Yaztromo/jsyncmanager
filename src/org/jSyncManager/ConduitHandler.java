@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: ConduitHandler.java,v 1.5 2002/11/19 17:48:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -38,8 +38,8 @@ import java.util.Vector;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
- * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
- * @version $Revision: 1.4 $
+ * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:51 $.
+ * @version $Revision: 1.5 $
  */
 
 public final class ConduitHandler {
@@ -273,7 +273,7 @@ public Object getProperty(Object key) {
 }
 /** Returns the number of records in the specified database.
   * @param dbID the handle of the open database to query.
-  * @depricated as of v1.1, this method has been renamed to getOpenDatabaseInfo.
+  * @deprecated as of v1.1, this method has been renamed to getOpenDatabaseInfo.
   * @see ConduitHandler#getOpenDatabaseInfo
   * @throws ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @throws NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
@@ -299,7 +299,7 @@ public DLPBlock getSortBlock(byte dbID) throws ConduitHandlerException, NotConne
  * Retrieves the storage info object obtained at the beginning of the synchronization.
  * @return the DLPStorageInfo object representing the storage information at the start of the synchronization.
  * @deprecated This method is no longer suggested for use, as it only returns storage information from the beginning of the synchronization process.  Please use <I>getStorageInfo(byte)</I> instead.
- * @see ConduitHandler#storageInfo(byte)
+ * @see ConduitHandler#getStorageInfo(byte)
  */
  
 public DLPStorageInfo getStorageInfo() {

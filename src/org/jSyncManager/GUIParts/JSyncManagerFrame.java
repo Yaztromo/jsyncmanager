@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.8 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.9 2002/11/19 17:48:53 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.GUIParts;
@@ -44,8 +44,8 @@ import javax.swing.*;
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.8 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 17:48:53 $.
+  * @version $Revision: 1.9 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -370,7 +370,6 @@ private void displayTransportError() {
 /**
  * Disposes of the jSyncManager frame, and exits the application.
  * This method will save all preferences and jConduits prior to exiting.
- * @see java.awt.Component#dispose
  */
 
 public void dispose() {
