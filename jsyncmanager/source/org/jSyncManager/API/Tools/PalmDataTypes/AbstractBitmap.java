@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MemoAppBlock.java,v 3.4 2004/10/12 17:35:39 yaztromo Exp $
+// $Id: AbstractBitmap.java,v 1.1 2004/10/29 16:08:37 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Tools.PalmDataTypes;
@@ -38,11 +38,11 @@ import java.awt.image.*;
   * of compression.  Implementation of all of these different types is planned for a future release.
   * For now, you can load an existing PalmOS-format bitmap and store it in this object for convenience.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 16:08:37 $.
+  * @version $Revision: 1.1 $
   */
 
-public class Bitmap {
+public class AbstractBitmap {
    /** The data for this Palm icon.                */
    private byte[] data;
 
@@ -51,7 +51,7 @@ public class Bitmap {
 /** Constructs a Palm bitmap based on the byte array passed.
   * @param data the byte array representing the bitmap data.
   */
-public Bitmap(byte[] data) {
+public AbstractBitmap(byte[] data) {
    this.data = data;
 } // end-constructor
 
