@@ -25,6 +25,10 @@ public class SLP {
 						stringbuffer.append(nextPktObj.toString());
 						System.out.println(stringbuffer.toString());
 					}
+               if (this.interrupted()) {
+                  // This thread has been interrupted -- abort output.
+                  continue;
+               } /* endif */
 					transport.writeBytes(nextPkt);
 					if(debugMode) out.println("[SLP]  > Output Handler wrote packet containing " + nextPkt.length + " bytes.");
 				} catch(SLP_QueueOverrunException ex) {
@@ -33,7 +37,7 @@ public class SLP {
 						try {
 							wait();
 						} catch (InterruptedException e) {
-							// Do nothing							
+							// Do nothing
 						} finally {
 							if(debugMode) out.println("[SLP]  > Output Handler resuming...");
 						}
@@ -180,11 +184,12 @@ public class SLP {
 	private OutputHandler outputThread;
 	private InputHandler inputThread;
 	private PrintStream out = System.out;
+
 public SLP(SLPTransportInterface slptransportinterface) {
 	connected = false;
 	debugMode = false;
-	outputQueue = new SLP_Packet[4];
-	inputQueue = new SLP_Packet[4];
+	outputQueue = new SLP_Packet[queueLength];
+	inputQueue = new SLP_Packet[queueLength];
 	outputThread = new OutputHandler();
 	inputThread = new InputHandler();
 	transport = slptransportinterface;
@@ -199,6 +204,7 @@ public SLP(SLPTransportInterface slptransportinterface) {
 
 	if (ENABLE_PKT_DUMP) enableDebugMode();
 }
+
 public synchronized void connect() {
 	try {
 		outputQueueStart = 0;
@@ -216,16 +222,21 @@ public synchronized void connect() {
 	outputThread.start();
 	inputThread.start();
 }
+
 public synchronized void disconnect() {
 	if(!connected) return;
 	if(debugMode) out.println("[SLP]  - SLP received disconnect command...");
 	connected = false;
 
+   for (int i=0;i<queueLength;i++) {
+      outputQueue[i]=null;
+      inputQueue[i]=null;
+   } /* endfor */
+
 	try {
 		synchronized(outputThread) {
 			if(debugMode) out.println("[SLP]  - Stopping output thread...");
 			outputThread.interrupt();
-			//outputThread.join();
 		}
 
 		synchronized(inputThread) {
@@ -240,10 +251,12 @@ public synchronized void disconnect() {
 		out.println("*** Unable to close the connection to the transport: " + exception.toString());
 	}
 }
+
 public synchronized void enableDebugMode() {
-	out.println("[SLP]  > SLP Debugging Mode enabled.  Build 2000-09-19-1955");
+	out.println("[SLP]  > SLP Debugging Mode enabled.  Build 2002-10-31-0536");
 	debugMode = true;
 }
+
 protected void handleCMPPacket(SLP_Packet slp_packet) {
 	if(debugMode) {
 		out.println("[SLP]  > Received CMP packet...");
@@ -252,6 +265,7 @@ protected void handleCMPPacket(SLP_Packet slp_packet) {
 		out.println("*** PalmPilot to the latest ROM revision to avoid this error.");
 	}
 }
+
 protected synchronized void handlePADPacket(SLP_Packet slp_packet) {
 	if(debugMode) out.println("[SLP]  > Received PAD Packet...");
 	if(slp_packet.packetType != 2) return;
@@ -266,16 +280,19 @@ protected synchronized void handlePADPacket(SLP_Packet slp_packet) {
 		disconnect();
 	}
 }
+
 protected void handleSystemPacket(SLP_Packet slp_packet) {
 	if(debugMode) out.println("[SLP]  > Received System Packet...");
 
 	if(slp_packet.packetType != 0) return;
 	else return;
 }
+
 protected void handleTestPacket(SLP_Packet slp_packet) {
 	if(slp_packet.packetType != 3) return;
 	else return;
 }
+
 protected int incInputQueueEnd() throws SLP_QueueOverrunException {
 	int i = inputQueueEnd;
 	if((inputQueueEnd + 1) % 4 == inputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Input Queue end pointer over start pointer!");
@@ -283,6 +300,7 @@ protected int incInputQueueEnd() throws SLP_QueueOverrunException {
 	if(debugMode) out.println("[SLP]  - Incrementing Input Queue End Ptr from " + i + " to " + inputQueueEnd);
 	return i;
 }
+
 protected int incInputQueueStart() throws SLP_QueueOverrunException {
 	int i = inputQueueStart;
 	if(inputQueueStart == inputQueueEnd) throw new SLP_QueueOverrunException("Attempt to move start pointer beyond end pointer!");
@@ -290,6 +308,7 @@ protected int incInputQueueStart() throws SLP_QueueOverrunException {
 	if(debugMode) out.println("[SLP]  - Incrementing Receive Start Ptr from " + i + " to " + inputQueueStart);
 	return i;
 }
+
 protected int incOutputQueueEnd() throws SLP_QueueOverrunException {
 	int i = outputQueueEnd;
 	if((outputQueueEnd + 1) % 4 == outputQueueStart) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Output Queue end pointer over start pointer!");
@@ -297,6 +316,7 @@ protected int incOutputQueueEnd() throws SLP_QueueOverrunException {
 	if(debugMode) out.println("[SLP]  - Incrementing Output Queue End Ptr from " + i + " to " + outputQueueEnd);
 	return i;
 }
+
 protected int incOutputQueueStart() throws SLP_QueueOverrunException {
 	int i = outputQueueStart;
 	if(outputQueueStart == outputQueueEnd) throw new SLP_QueueOverrunException("[SLP]  - Attempt to move Output Queue start pointer beyond end pointer!");
@@ -304,6 +324,7 @@ protected int incOutputQueueStart() throws SLP_QueueOverrunException {
 	if(debugMode) out.println("[SLP]  - Incrementing Output Queue Start Ptr from " + i + " to " + outputQueueStart);
 	return i;
 }
+
 public synchronized GenericPacket readPacket() throws NotConnectedException {
 	if(!connected) throw new NotConnectedException("[SLP]  - No connection.");
 
@@ -320,9 +341,11 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
 	}
 	while(true);
 }
+
 public void setDebugOutputStream(PrintStream printstream) {
 	out = printstream;
 }
+
 public synchronized void writePacket(byte abyte0[], byte byte0, byte byte1, byte byte2) throws NotConnectedException {
 	if(!connected) throw new NotConnectedException("[SLP]  - Not connected.");
 	if(debugMode) out.println("[SLP]  > Processing packet for transmission...");

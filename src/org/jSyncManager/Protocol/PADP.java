@@ -16,7 +16,7 @@ public class PADP extends Thread implements PacketTimerInterface {
 	private volatile PacketTimer interPktTimer;
 	private volatile PacketTimer tickleTimer;
 	public static long ACK_TIMEOUT = 2000L;
-	public static long IP_TIMEOUT = 30000L;
+	public static long IP_TIMEOUT = 10000L;
 
 	// The following is a tri-state variable:
 	//		0 - disconnected
@@ -38,6 +38,7 @@ public class PADP extends Thread implements PacketTimerInterface {
 	private volatile boolean more;
 	private volatile boolean tx;
 	private static final long TICKLE_TIME = 3000L;
+
 public PADP(SLP slp) {
 	transID = -1;
 	lastFragSent = null;
@@ -53,7 +54,13 @@ public PADP(SLP slp) {
 	slpHandler = slp;
 	setPriority(8);
 	setDaemon(false);
+
+	if(System.getProperty("jsyncman.padpdebug")!=null &&
+      System.getProperty("jsyncman.padpdebug").toLowerCase().equals("true")) {
+      enableDebugMode();
+	}
 }
+
 public void connect() {
 	// we start in suspended mode - if we're already at this state
 	// or better, just return
@@ -82,14 +89,17 @@ public synchronized void disconnect() {
 	connectState--;
 	notifyAll();
 }
+
 public void enableDebugMode() {
-	out.println("[PADP] > PADP Debugging Mode enabled.  Build 2000-08-04-2015");
+	out.println("[PADP] > PADP Debugging Mode enabled.  Build 2002-10-31-0558");
 	debugMode = true;
 }
+
 protected void handleAbort(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] < Received Abort Packet...");
 	selfDisconnect();
 }
+
 protected void handleACK(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] < Received ACK packet...");
 	if(lastFragSent != null && padp_packet.transactionID == lastFragSent.transactionID) {
@@ -109,7 +119,12 @@ protected void handleACK(PADP_Packet padp_packet) {
 
 	if(padp_packet1 != null) {
 		if(debugMode) out.println("[PADP] - Sending packet with size or offset " + (int)padp_packet1.packetSize);
-		sendPacket(padp_packet1);
+      try {
+         sendPacket(padp_packet1);
+      } /* endtry */
+      catch (NotConnectedException ex) {
+         // Do nothing
+      } /* endcatch */
 	} else {
 		outputQueue = null;
 		synchronized(this) {
@@ -121,7 +136,7 @@ protected void handleACK(PADP_Packet padp_packet) {
 protected void handleData(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] < Received Data Packet...");
 	if(interPktTimer != null && interPktTimer.isAlive()) interPktTimer.interrupt();
-	interPktTimer = new PacketTimer(30000L, this, debugMode);
+	interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
 	interPktTimer.start();
 	sendAck(padp_packet);
 
@@ -169,7 +184,7 @@ protected void handleNACK(PADP_Packet padp_packet) {
 protected void handleTickle(PADP_Packet padp_packet) {
 	if(debugMode) System.out.println("[PADP] < Received Tickle Packet...");
 	if(interPktTimer!=null && interPktTimer.isAlive()) interPktTimer.interrupt();
-	interPktTimer = new PacketTimer(30000L, this, debugMode);
+	interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
 	interPktTimer.start();
 }
 protected int incReadyQueueEnd() throws PADP_QueueOverrunException {
@@ -246,6 +261,7 @@ protected synchronized void processPacket(PADP_Packet padp_packet) {
 		return;
 	}
 }
+
 public synchronized GenericPacket readPacket() throws NotConnectedException {
 	if(connectState<1) throw new NotConnectedException("[PADP] - Not connected.");
 
@@ -273,19 +289,20 @@ public synchronized GenericPacket readPacket() throws NotConnectedException {
 	}
 	return genericpacket;
 }
+
 public void run() {
 	if(debugMode) out.println("[PADP] - Incoming packet thread started...");
 
 	while(connectState>0)  {
 		if((lastFragSent != null) & (!tx)) {
 			if(debugMode) out.println("[PADP] - Starting IPT thread. (State: " + interPktTimer.isAlive() + ")");
-			if(interPktTimer == null) interPktTimer = new PacketTimer(30000L, this, debugMode);
+			if(interPktTimer == null) interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
 
 			if(!interPktTimer.isAlive()) {
 				interPktTimer.start();
 			} else {
 				interPktTimer.interrupt();
-				interPktTimer = new PacketTimer(30000L, this, debugMode);
+				interPktTimer = new PacketTimer(IP_TIMEOUT, this, debugMode);
 				interPktTimer.start();
 			}
 		}
@@ -316,6 +333,7 @@ public void run() {
 
 	if(debugMode) out.println("[PADP] - PADP Read Thread ending...");
 }
+
 protected synchronized void selfDisconnect() {
 	if(connectState<1) return;
 	if(ackTimer!=null && ackTimer.isAlive()) ackTimer.interrupt();
@@ -325,6 +343,7 @@ protected synchronized void selfDisconnect() {
 	suspendPADP();
 	notifyAll();
 }
+
 protected void sendAck(PADP_Packet padp_packet) {
 	if(debugMode) out.println("[PADP] > Sending ACKnowledgement...");
 	PADP_Packet padp_packet1 = new PADP_Packet();
@@ -342,7 +361,8 @@ protected void sendAck(PADP_Packet padp_packet) {
 		if(debugMode) out.println("[PADP] > ACK not sent due to not connected exception.");
 	}
 }
-protected void sendPacket(PADP_Packet padp_packet) {
+
+protected void sendPacket(PADP_Packet padp_packet) throws NotConnectedException {
 	if(padp_packet == null) return;
 	if(debugMode) out.println("[PADP] > Sending packet with transaction ID: " + (padp_packet.transactionID < 0 ? padp_packet.transactionID + 256 : padp_packet.transactionID));
 	lastFragSent = padp_packet;
@@ -351,7 +371,7 @@ protected void sendPacket(PADP_Packet padp_packet) {
 		slpHandler.writePacket(padp_packet.packet2Bytes(), padp_packet.sourceSocket, padp_packet.destinationSocket, padp_packet.transactionID);
 	} catch(NotConnectedException ex) {
 		if(debugMode) out.println("[PADP] - Connection to SLP layer lost.");
-		return;
+      throw ex;
 	}
 
 	padp_packet.sent = true;
@@ -409,17 +429,19 @@ public synchronized void stopTickles() {
 	}
 
 	if(interPktTimer == null) {
-		interPktTimer = new PacketTimer(30000L, this, false);
+		interPktTimer = new PacketTimer(IP_TIMEOUT, this, false);
 		interPktTimer.start();
 	}
 }
+
 public synchronized void suspendPADP() {
 	connectState=1;
-	notifyAll();
 	transID = -1;
 	ackTimer = null;
 	interPktTimer = null;
+	notifyAll();
 }
+
 public synchronized void timerExpired(PacketTimer packettimer) {
 	if(ackTimer != null && packettimer == ackTimer) {
 		if(debugMode) out.println("[PADP] - ACK Timer timed-out.  Retries=" + (retries + 1));
@@ -433,7 +455,12 @@ public synchronized void timerExpired(PacketTimer packettimer) {
 				if(debugMode) out.println("[PADP] - Warning - variable \"lastFragSent\" is null!");
 				return;
 			}
-			sendPacket(lastFragSent);
+         try {
+			   sendPacket(lastFragSent);
+         } /* endtry */
+         catch (NotConnectedException ex) {
+            return;
+         } /* endcatch */
 		}
 	}
 
@@ -457,9 +484,11 @@ public synchronized void timerExpired(PacketTimer packettimer) {
 public synchronized void transmitPacket(GenericPacket pkt) throws NotConnectedException, PADP_PacketTooBigException {
 	transmitPacket(pkt.data, pkt.source, pkt.destination, false);
 }
+
 public synchronized void transmitPacket(byte data[], byte hostSocket, byte serverSocket) throws NotConnectedException, PADP_PacketTooBigException {
 	transmitPacket(data, hostSocket, serverSocket, false);
 }
+
 protected synchronized void transmitPacket(byte data[], byte hostSocket, byte serverSocket, boolean flag) throws NotConnectedException, PADP_PacketTooBigException {
 	if(connectState<1) throw new NotConnectedException("[PADP] - Connection was lost.");
 
