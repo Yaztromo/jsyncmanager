@@ -99,7 +99,7 @@
                   property="comm.exists" value="true"/>
    </target>
    
-   <target name="compile" depends="compile.init, compile.core, compile.usb, compile.serial"
+   <target name="compile" depends="compile.init, compile.core, compile.usb, compile.serial, compile.rmi"
             description="Compiles all the source files"/>
    
    <target name="compile.core" depends="compile.init" description="Compiles the core classes">
@@ -141,7 +141,11 @@
    	    <param name="javac.debug" value="off"/>
    	 </antcall>
    </target>
-   
+
+   <target name="compile.rmi" depends="compile.core" description="Compiles the RMI Skeleton and Stubs for classes that require them">
+      <rmic    base="${build.classes.dir}" verify="true" classpath="${build.classes.dir}"
+               includesfile="${tools.conf.dir}/rmi.inc"/>
+   </target>
    
    <!-- ======================================================================= -->
    <!-- DOCUMENTATION TARGETS -->

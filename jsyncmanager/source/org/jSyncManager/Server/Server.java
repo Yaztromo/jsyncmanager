@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.12 2004/10/08 05:24:22 yaztromo Exp $
+// $Id: Server.java,v 3.13 2004/10/08 05:51:02 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -31,10 +31,13 @@ import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Transport.*;
 import org.jSyncManager.Transport.*;
 import org.jSyncManager.API.Security.*;
+
 import java.net.*;
 import java.util.*;
 import java.io.*;
 import java.util.zip.*;
+import java.rmi.*;
+import java.rmi.server.*;
 
 // ==========================================================================
 
@@ -45,11 +48,11 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:24:22 $.
-  * @version $Revision: 3.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:51:02 $.
+  * @version $Revision: 3.13 $
   */
 
-public class Server implements SynchronizerListener {
+public class Server extends UnicastRemoteObject implements SynchronizerListener, ServerRMIInterface {
    private Vector conduits=new Vector();
    private Thread threads[];
    private Hashtable socketThreads;
@@ -140,7 +143,7 @@ public class Server implements SynchronizerListener {
 
    /** Creates a new instance of the jSyncManager MultiPort Server.
      */
-   public Server() {
+   public Server() throws RemoteException {
       super();
       // Display copyright notice.
       System.err.println("\njSyncManager Multiport Server "+VersionInfo.getCurrentVersion().toString()+".");
@@ -204,7 +207,7 @@ public class Server implements SynchronizerListener {
    
       // ..........................................................................
 
-      String userValidatorClassName=props.getProperty("jsyncman.server.user_validator").trim();
+      String userValidatorClassName=props.getProperty("jsyncman.server.user_validator");
       if(userValidatorClassName!=null) {
          try {
             Class validatorClass = Class.forName(userValidatorClassName);
@@ -267,7 +270,7 @@ public class Server implements SynchronizerListener {
          InetAddress addr;
          try {
             addr = InetAddress.getByName(tcpAdapterAddress);
-         } catch (UnknownHostException e) {
+         } catch (java.net.UnknownHostException e) {
             // Assume connections are allowed on any port
             System.err.println("*** TCP Sync Engine will permit connections on any/all adapters.");
             addr = null;
@@ -422,14 +425,23 @@ public class Server implements SynchronizerListener {
      * @param args The application recognises no arguments.
      */
    public static void main(java.lang.String[] args) {
+      Server server = null;
+      //SecurityManager security = System.getSecurityManager();
       try {
-         Server server=new Server();
-         server.startServer();
+         //if (System.getSecurityManager() == null) System.setSecurityManager(new RMISecurityManager());
+         server=new Server();
+         Naming.rebind("jsm_server", server);
+      } catch (java.rmi.ConnectException e) {
+         System.out.println("The RMI Registry service isn't running.  Continuing without RMI support.");
+         //System.setSecurityManager(security);
       } catch (Exception e) {
          // This should never happen
          System.err.println("Exception encountered starting server: \n"+e.toString());
+         e.printStackTrace(System.err);
          System.exit(99);
-      }
+      } finally {
+         server.startServer();
+      } // end-finally
    } // end-method
 
 // --------------------------------------------------------------------------
@@ -499,7 +511,7 @@ public class Server implements SynchronizerListener {
      * <b>true</b> == request accepted, <b>false</b> otherwise.
      * @exception java.rmi.RemoteException Any exception thrown while processing the request.
      */
-   public Boolean stopServer(String password) throws Exception {
+   public Boolean stopServer(String password) throws RemoteException {
       if(!password.toLowerCase().equals(props.getProperty("jsyncman.server.admin.password"))) return new Boolean(false);
       System.err.print("*** Received stop server request from remote administration client. \nShutting down...");
       for(int i=0;i<threads.length;i++) {
