@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CMP_DLP.java,v 3.4 2004/07/20 01:22:48 yaztromo Exp $
+// $Id: CMP_DLP.java,v 3.5 2004/08/03 02:35:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -32,8 +32,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 /** CMP_DLP class.
   * This class provides the black-box for handling CMP and DLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/20 01:22:48 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/03 02:35:10 $.
+  * @version $Revision: 3.5 $
   */
 
 public class CMP_DLP {
@@ -159,7 +159,7 @@ public void disconnect(char c) {
    UnsignedByte.copyCharToByteArray(c, data[0], 0);
 
 	if(connected) {
-		DLP_Packet dlp_packet = new DLP_Packet((byte)47, data);
+		DLP_Packet dlp_packet = new DLP_Packet((byte)DLP_Packet.END_OF_SYNC, data);
 		dlp_packet.hostSocket = 3;
 		dlp_packet.serverSocket = 3;
 
