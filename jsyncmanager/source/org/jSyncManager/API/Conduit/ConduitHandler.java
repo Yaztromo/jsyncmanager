@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.17 2004/08/11 16:20:16 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.18 2004/08/12 02:14:32 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/11 16:20:16 $.
- * @version $Revision: 3.17 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/12 02:14:32 $.
+ * @version $Revision: 3.18 $
  */
 
 public final class ConduitHandler {
@@ -1957,7 +1957,7 @@ public int writeVFSFileFromStream(FileReference file, InputStream stream, int le
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException if we're not connected, or the connection is lost during processing.
   */
-public int enumerateDirectory(FileReference file, int iterator)  throws ConduitHandlerException, NotConnectedException {
+public DirectoryEntryEnumeration enumerateDirectory(FileReference file, int iterator)  throws ConduitHandlerException, NotConnectedException {
    try {
       return jHotSync.enumerateDirectory(file, iterator);
    } catch (DLPFunctionCallException e) {
