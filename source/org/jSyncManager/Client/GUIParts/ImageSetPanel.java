@@ -126,43 +126,49 @@ public class ImageSetPanel extends javax.swing.JPanel {
     }
 
     public void loadImages() {
-        java.net.URL resURL=getClass().getResource("Resources/Images/start.gif");
+        java.net.URL resURL=getClass().getResource("/org/jSyncManager/Client/LegacyClient/Resources/Images/start.gif");
         if (resURL==null) {
+            System.out.println("*** start.gif not loaded!");
             return;
         }
         images[0] = Toolkit.getDefaultToolkit().getImage(resURL);
         getTracker().addImage(images[0], START_NORM);
 
-        resURL=getClass().getResource("Resources/Images/start-dim.gif");
+        resURL=getClass().getResource("/org/jSyncManager/Client/LegacyClient/Resources/Images/start-dim.gif");
         if (resURL==null) {
+            System.out.println("*** start-dim.gif not loaded!");
             return;
         }
         images[1] = Toolkit.getDefaultToolkit().getImage(resURL);
         getTracker().addImage(images[1], START_DIM);
 
-        resURL=getClass().getResource("Resources/Images/sync.gif");
+        resURL=getClass().getResource("/org/jSyncManager/Client/LegacyClient/Resources/Images/sync.gif");
         if (resURL==null) {
+            System.out.println("*** sync.gif not loaded!");
             return;
         }
         images[2] = Toolkit.getDefaultToolkit().getImage(resURL);
         getTracker().addImage(images[2], MID_NORM);
 
-        resURL=getClass().getResource("Resources/Images/sync-dim.gif");
+        resURL=getClass().getResource("/org/jSyncManager/Client/LegacyClient/Resources/Images/sync-dim.gif");
         if (resURL==null) {
+            System.out.println("*** sync-dim.gif not loaded!");
             return;
         }
         images[3] = Toolkit.getDefaultToolkit().getImage(resURL);
         getTracker().addImage(images[3], MID_DIM);
 
-        resURL=getClass().getResource("Resources/Images/done.gif");
+        resURL=getClass().getResource("/org/jSyncManager/Client/LegacyClient/Resources/Images/done.gif");
         if (resURL==null) {
+            System.out.println("*** done.gif not loaded!");
             return;
         }
         images[4] = Toolkit.getDefaultToolkit().getImage(resURL);
         getTracker().addImage(images[4], END_NORM);
 
-        resURL=getClass().getResource("Resources/Images/done-dim.gif");
+        resURL=getClass().getResource("/org/jSyncManager/Client/LegacyClient/Resources/Images/done-dim.gif");
         if (resURL==null) {
+            System.out.println("*** done-dim.gif not loaded!");
             return;
         }
         images[5] = Toolkit.getDefaultToolkit().getImage(resURL);
