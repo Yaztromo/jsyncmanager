@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.10 2004/12/15 09:23:06 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.11 2004/12/15 09:26:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 09:23:06 $.
-  * @version $Revision: 3.10 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 09:26:09 $.
+  * @version $Revision: 3.11 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -439,7 +439,7 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
       // Read the database name
       byte temp[] = new byte[32];
       while (buf[i] != 0) temp[i] = buf[i++];
-      dbinfo.setName(new String(temp));
+      dbinfo.setName(new String(temp, 0, i));
 
       // Read the database header
       i = 32;
