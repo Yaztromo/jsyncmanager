@@ -6,12 +6,12 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: AddConduitDialog.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.GUIParts;
 
-import jSyncManager.Conduit.Conduit;
+import jSyncManager.Conduit.AbstractConduit;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.EventObject;
@@ -19,8 +19,8 @@ import java.util.ListResourceBundle;
 
 /** This class is a simple dialog used for accepting user input for user-installed Conduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.3 $
   */
 
 public class AddConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -226,20 +226,20 @@ private void initialize() {
 private void okButton_ActionPerformed(ActionEvent actionevent) {
 	String s = getTextField1().getText();
 	Object obj = null;
-	Conduit conduit = null;
+	AbstractConduit conduit = null;
 	if(s.equals("")) return;
 	dispose();
 
 	try {
 		Class class1 = Class.forName("jSyncManager.Conduit." +s+".JConduit");
-		conduit = (Conduit)class1.newInstance();
+		conduit = (AbstractConduit)class1.newInstance();
 	} catch(Exception exception) {
 		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "Unable to load class " + s + "\n due to exception: " + exception.toString());
 		return;
 	}
 	
-	if(!(conduit instanceof Conduit)) {
-		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "The specified class, \ncom.ibm.jSyncManager.Conduit." + s + "\nis not a valid conduit class.");
+	if(!(conduit instanceof AbstractConduit)) {
+		mDlg.show("Error installing Conduit Plug-In!", "Unable to find selected conduit (see details)", "The specified package, \ncom.ibm.jSyncManager.Conduit." + s + "\ndoes not contain a valid conduit class.");
 		return;
 	} else {
 		parent.addConduit(conduit);

@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: JSyncManagerFrame.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
+// $Id: JSyncManagerFrame.java,v 1.4 2002/11/02 09:28:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.GUIParts;
@@ -15,7 +15,7 @@ import jSyncManager.GUIParts.*;
 import jSyncManager.Protocol.*;
 import jSyncManager.Protocol.Util.*;
 import jSyncManager.Transport.*;
-import jSyncManager.Conduit.Conduit;
+import jSyncManager.Conduit.AbstractConduit;
 import jSyncManager.Conduit.DefaultConduit;
 import jSyncManager.Resources.*;
 import jSyncManager.Threads.*;
@@ -25,12 +25,13 @@ import java.awt.event.*;
 import java.io.*;
 import java.lang.reflect.Constructor;
 import java.util.*;
+import javax.swing.*;
 
 /** The JSyncManager class.
   * This class provides a GUI for end-user synchronization, and for managing jConduits.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.3 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 09:28:16 $.
+  * @version $Revision: 1.4 $
   */
 
 public final class JSyncManagerFrame extends Frame implements ActionListener, ItemListener, WindowListener, SynchronizerListener {
@@ -242,14 +243,14 @@ public void actionPerformed(ActionEvent actionevent) {
 		return;
 	}
 }
-void addConduit(Conduit conduit) {
+void addConduit(AbstractConduit conduit) {
 	registry.registerConduit(conduit);
 
-	if(conduit.hasMenuItem()) {
-		MenuItem menuitem = new MenuItem(conduit.getMenuName());
+	if(conduit.getConfigurationPanel()!=null) {
+		MenuItem menuitem = new MenuItem(conduit.getConduitName());
 		conduitMenuItems.addElement(menuitem);
 		menuitem.addActionListener(this);
-		menuitem.setActionCommand(conduit.getMenuName());
+		menuitem.setActionCommand(conduit.getConduitName());
 		getConduitsMenu().add(menuitem);
 	}
 }
@@ -800,6 +801,7 @@ private MenuItem getInstallConduitMenuItem() {
 	}
 	return ivjInstallConduitMenuItem;
 }
+
 /**
  * Returns a handle to the current language resource bundle.
  * @return a handle to the current language resource bundle.
@@ -808,6 +810,7 @@ private MenuItem getInstallConduitMenuItem() {
 public ListResourceBundle getLanguageBundle() {
 	return resEnglishStrings;
 }
+
 private TextField getlastGoodSyncField() {
 	if(ivjlastGoodSyncField == null) {
 		try {
@@ -1362,10 +1365,18 @@ private Label getVersionLabel() {
 }
 private void handleConduitMenuSelection(ActionEvent actionevent) {
 	for(int i = 0; i < registry.getConduitCount(); i++) {
-		if(!actionevent.getActionCommand().equals(registry.getConduit(i).getMenuName())) {
-				continue;
+		if(!actionevent.getActionCommand().equals(registry.getConduit(i).getConduitName())) {
+			continue;
 		}
-		registry.getConduit(i).activateMenu();
+      
+      if (registry.getConduit(i).getConfigurationPanel()!=null) {
+         JFrame tempFrame=new JFrame(registry.getConduit(i).getConduitName());
+         tempFrame.getContentPane().add(registry.getConduit(i).getConfigurationPanel());
+         tempFrame.pack();
+         Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();
+	      tempFrame.setBounds((dimension.width - tempFrame.getBounds().width) / 2, (dimension.height - tempFrame.getBounds().height)/2, tempFrame.getBounds().width, tempFrame.getBounds().height);
+         tempFrame.show();
+      } /* endif */
 		break;
 	}
 }
@@ -1447,11 +1458,11 @@ private void initialize() {
 	getUseSyncFrameMenuItem().setState(registry.useFrame());
 
 	for(int i = 0; i < registry.getConduitCount(); i++) {
-		if(registry.getConduit(i).hasMenuItem()) {
-			MenuItem menuitem = new MenuItem(registry.getConduit(i).getMenuName());
+		if(registry.getConduit(i).getConfigurationPanel()!=null) {
+			MenuItem menuitem = new MenuItem(registry.getConduit(i).getConduitName());
 			conduitMenuItems.addElement(menuitem);
 			menuitem.addActionListener(this);
-			menuitem.setActionCommand(registry.getConduit(i).getMenuName());
+			menuitem.setActionCommand(registry.getConduit(i).getConduitName());
 			getConduitsMenu().add(menuitem);
 		}
 	}
@@ -1625,8 +1636,8 @@ void removeConduit(String s) {
 	if(registry.getConduitCount() == 0) return;
 	for(int i = 0; i < registry.getConduitCount(); i++) {
 		if(registry.getConduit(i).getConduitName().equals(s)) {
-			if (registry.getConduit(i).hasMenuItem()) {
-				temp=new String(registry.getConduit(i).getMenuName());
+			if (registry.getConduit(i).getConfigurationPanel()!=null) {
+				temp=new String(registry.getConduit(i).getConduitName());
 			}
 			
 			registry.removeConduit(i);

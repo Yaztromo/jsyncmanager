@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: SynchronizerListener.java,v 1.3 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Threads;
@@ -28,8 +28,8 @@ import jSyncManager.Protocol.Util.*;
   * Note that every call provides as a parameter the Synchronizer that generated the call.
   * Applications that implement multiple Synchronizers should use this to differentiate between them.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.3 $
   */
 
 public interface SynchronizerListener {
@@ -61,15 +61,6 @@ java.util.Vector getConduits(Synchronizer s);
  * @param s a reference to the Synchronizer that has completed a sync job.
  */
 DefaultConduit getDefaultConduit(Synchronizer s);
-
-// --------------------------------------------------------------------------
-
-/**
- * This method is to be removed in a future release.  You should simply return null.
- * @return a null ListResourceBundle.
- * @deprecated This method is to be removed in a future release.  It is currently unused.
- */
-java.util.ListResourceBundle getLanguageBundle();
 
 // --------------------------------------------------------------------------
 

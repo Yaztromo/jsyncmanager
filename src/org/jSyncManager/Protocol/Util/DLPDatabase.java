@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DLPDatabase.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Protocol.Util;
@@ -20,8 +20,8 @@ import java.util.Vector;
 /** DLPDatabase class.
   * This class holds a single database.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.2 $
   */
   
 public class DLPDatabase implements Serializable {
@@ -437,7 +437,12 @@ private static DLPDatabase importDB(InputStream inputStream) throws DatabaseForm
 		throw new DatabaseFormatException(throwable.toString());
 	}
 }
+
 public static DLPDatabase importFromFile(String filename) throws DatabaseFormatException {
+   return importFromFile(new File(filename));
+} // end-method
+
+public static DLPDatabase importFromFile(File filename) throws DatabaseFormatException {
 	FileInputStream inputStream;
 	DLPDatabase db;
 
@@ -461,6 +466,7 @@ public static DLPDatabase importFromFile(String filename) throws DatabaseFormatE
 		throw new DatabaseFormatException(throwable.toString());
 	}
 }
+
 public static DLPDatabase importFromURL(URL url) throws DatabaseFormatException {
 	DLPDatabase db;
 	DataInputStream inputStream;

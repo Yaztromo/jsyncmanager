@@ -6,88 +6,98 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JConduit.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Conduit.Installer;
 
-import jSyncManager.GUIParts.InstallerFrame;
 import jSyncManager.Protocol.Util.*;
 import jSyncManager.ConduitHandler;
 import jSyncManager.ConduitHandlerException;
 import java.awt.Component;
-import java.io.PrintStream;
+import java.io.*;
 import java.net.URL;
 import java.util.Vector;
 import jSyncManager.Protocol.NotConnectedException;
-import jSyncManager.Conduit.Conduit;
+import jSyncManager.Conduit.AbstractConduit;
+import java.awt.*;
+import javax.swing.*;
+import java.awt.event.*;
+import javax.swing.filechooser.FileFilter;
 
 /** A jConduit used to install PRC and PDB files.
   * This jConduit allows the user to install PRC and PDB files from
   * either a local or network filesystem, or via a specified URL.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.2 $
   */
 
-public class JConduit extends Conduit {
+// ==========================================================================
+
+public class JConduit extends AbstractConduit implements ActionListener {
 	private Vector dbList;
-	private transient InstallerFrame frame;
+   private transient JButton addFromDisk=null;
+   private transient JButton addFromURL=null;
+   private transient JButton removeDB=null;
+   private transient JList dblist=null;
+   private transient DefaultListModel dlm=null;
+   private transient JDialog loadFromURLDlg=null;
+   private transient JButton urlOkButton=null;
+   private transient JButton urlCancelButton=null;
+   private transient JTextField urlEntryField=null;
+
+   class DatabaseFileFilter extends FileFilter {
+      public boolean accept(File file) {
+         // Accept only PRC and PDB files
+         if (file.getName().toUpperCase().endsWith("PRC") 
+             || file.getName().toUpperCase().endsWith("PDB")
+             || file.isDirectory()) {
+            return true;
+         } else {
+            return false;
+         } /* endif */
+      } // end-method
+
+      public String getDescription() {
+         return getConduitResourceBundle().getString("installer.chooser.description");
+      } // end-method
+   } // end-class
+
+   private transient DatabaseFileFilter dbFileFilter=null;
+
+// ==========================================================================
 
 public JConduit() {
 	dbList = new Vector();
-	frame = new InstallerFrame();
-}
+} // end-constructor
 
-/** Activates this jConduits menu.
-  */
+// ==========================================================================
 
-public void activateMenu() {
-	if(frame == null) frame = new InstallerFrame();
-	frame.clear();
-	String s = System.getProperty("jsyncman.home");
-	if(s == null) s = System.getProperty("user.home");
-	frame.setHomeDirectory(s);
-
-	for(int i = 0; i < dbList.size(); i++) {
-		frame.addDatabaseEntry(((DLPDatabase)dbList.elementAt(i)).getDatabaseInfo().getName());
-	}
-
-	frame.setInstaller(this);
-	frame.setVisible(true);
-}
-public void addDatabase(String s) {
+private void addDBFromFile(File file) {
 	try {
-		DLPDatabase dlpdatabase = DLPDatabase.importFromFile(s);
+		DLPDatabase dlpdatabase = DLPDatabase.importFromFile(file);
 		dbList.addElement(dlpdatabase);
-		frame.addDatabaseEntry(dlpdatabase.getDatabaseInfo().getName());
+      dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
 	} catch(DatabaseFormatException databaseformatexception) {
-		System.out.println("Unable to load database: " + databaseformatexception.toString());
+		System.out.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
 	}
-}
-/** Returns the name of this jConduit for display.
-  * @return the name of this jConduit (Database Installer).
-  */
-  
-public String getConduitName() {
-	return "Database Installer";
-}
-public void getFromURL(URL url) {
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private void addDBFromURL(URL url) {
 	try {
 		DLPDatabase dlpdatabase = DLPDatabase.importFromURL(url);
 		dbList.addElement(dlpdatabase);
-		frame.addDatabaseEntry(dlpdatabase.getDatabaseInfo().getName());
+      dlm.addElement(dlpdatabase.getDatabaseInfo().getName());
 	} catch(DatabaseFormatException databaseformatexception) {
-		System.out.println("Unable to load database: " + databaseformatexception.toString());
+		System.out.println(getConduitResourceBundle().getString("installer.dbopenerror") + databaseformatexception.toString());
 	}
-}
-/** Gets the text string to be used in the menu item.
-  * @return the name for the menu item label (Install Database...).
-  */
+} // end-method
 
-public String getMenuName() {
-	return "Install Database...";
-}
+// --------------------------------------------------------------------------
+
 /**
  * Insert the method's description here.
  * Creation date: (02-09-23 18:46:12)
@@ -95,35 +105,194 @@ public String getMenuName() {
  */
 public byte getPriority() {
 	return (byte)-127;
-}
-/** Used to query wether this jConduit has a menu item.
-  * @return <B>true</B> - this jConduit does require a menu item.
-  */  
+} // end-method
 
-public boolean hasMenuItem() {
-	return true;
-}
+// --------------------------------------------------------------------------
+
 public void removeDatabase(String s) {
 	for(int i = 0; i < dbList.size(); i++) {
 		if(((DLPDatabase)dbList.elementAt(i)).getDatabaseInfo().getName().equals(s)) {
 			dbList.removeElementAt(i);
 		}
 	}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /** This method is called when this jConduit is given the opportunity to synchronize.
   * @param conduithandler he handle to the active ConduitHandler to use for synchronization.
   * @exception NotConnectedException thrown if the connection to the Palm is lost.
   */
 
-public void startSync(ConduitHandler conduithandler) throws NotConnectedException {
+public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws NotConnectedException {
 	for(int i = 0; i < dbList.size(); i++) {
 		try {
-			conduithandler.setStatus("Writing Database: " + ((DLPDatabase)dbList.elementAt(i)).getDatabaseInfo().getName());
+			conduithandler.setStatus(getConduitResourceBundle().getString("installer.writingdb") + ((DLPDatabase)dbList.elementAt(i)).getDatabaseInfo().getName());
 			conduithandler.writeDatabase((DLPDatabase)dbList.elementAt(i));
 		} catch(ConduitHandlerException conduithandlerexception) {
-			conduithandler.postToLog("Unable to install database due to: " + conduithandlerexception.toString());
+			conduithandler.postToLog(getConduitResourceBundle().getString("installer.instdberror") + conduithandlerexception.toString());
 		}
 	}
 	dbList.removeAllElements();
-}
-}
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Retrieves the name of the class to use as the Conduits Resource Bundle.
+  * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
+  */
+
+protected String getResourceBundleName() {
+   return "jSyncManager.Resources.Conduit.InstallerConduitResources";
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Constructs a configuration panel for this jConduit.
+  * @return a JPanel containing the configuration widgets for the Installer jConduit.
+  */
+
+protected JPanel constructConfigPanel() {
+   // Init our components
+   JPanel ret=null;
+   JLabel topLabel=null;
+   JScrollPane scrollPane=null;
+   JPanel buttonPanel=null;
+
+   ret=new JPanel();
+   topLabel=new JLabel(getConduitResourceBundle().getString("installer.toplabel"));
+   dlm=new DefaultListModel();
+   dblist=new JList(dlm);
+   scrollPane = new JScrollPane(dblist);
+   buttonPanel=new JPanel();
+   addFromDisk=new JButton(getConduitResourceBundle().getString("installer.addfromdisk"));
+   addFromURL=new JButton(getConduitResourceBundle().getString("installer.addfromURL"));
+   removeDB=new JButton(getConduitResourceBundle().getString("installer.removedb"));
+
+   // Init our layouts
+   ret.setLayout(new BorderLayout());
+   buttonPanel.setLayout(new FlowLayout());
+
+   // Init the button listeners
+   addFromDisk.addActionListener(this);
+   addFromURL.addActionListener(this);
+   removeDB.addActionListener(this);
+
+   // Put the components into their panels
+   buttonPanel.add(addFromDisk);
+   buttonPanel.add(addFromURL);
+   buttonPanel.add(removeDB);
+
+   ret.add(topLabel, BorderLayout.NORTH);
+   ret.add(scrollPane, BorderLayout.CENTER);
+   ret.add(buttonPanel, BorderLayout.SOUTH);
+
+   // Done!
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Implementation of ActionListener.actionPerformed(ActionEvent).
+  * Whenever one of the config buttons is pressed, this method will be called.
+  * @param e the incoming action event.
+  */
+
+public void actionPerformed(ActionEvent e) {
+   Object source=e.getSource();
+
+   if (source==addFromDisk) {
+      // Bring up a file dialog, and get the selected file
+      JFileChooser chooser=new JFileChooser();
+      if (dbFileFilter==null) dbFileFilter=new DatabaseFileFilter();
+      chooser.setFileFilter(dbFileFilter);
+      int ret_val=chooser.showOpenDialog(getConfigurationPanel());
+   
+      if (ret_val==JFileChooser.APPROVE_OPTION) {
+         // Get the file object selected, and attempt to load it.
+         File selected=chooser.getSelectedFile();
+         addDBFromFile(chooser.getSelectedFile());
+      } /* endif */
+      return;
+   } /* endif */
+
+   if (source==addFromURL) {
+      // Bring up the add from URL input dialog.
+      getLoadFromURLDialog().show();
+      return;
+   } /* endif */
+
+   if (source==removeDB) {
+      // Remove the selected database.
+      int index=dblist.getSelectedIndex();
+      if (index==-1) return;
+      String dbname=(String)dlm.getElementAt(index);
+      dlm.remove(index);
+      removeDatabase(dbname);
+      return;
+   } /* endif */
+
+   if (source==urlOkButton) {
+      // User hit "Ok" on the URL selection dialog.
+      try {
+         addDBFromURL(new URL(urlEntryField.getText()));
+      } /* endtry */
+      catch (Throwable t) {
+         // Eventually we should display an error dialog.  But for now, do nothing.
+         // We get here if the entry field has no text, if the URL is invalid, or if any errors occur.
+      } finally {
+         // Hide the dialog
+         getLoadFromURLDialog().hide();
+      } /* endcatch */
+      return;
+   } /* endif */
+
+   if (source==urlCancelButton) {
+      // User hit "Ok" on the URL selection dialog.
+      getLoadFromURLDialog().hide();
+      return;
+   } /* endif */
+
+} // end-method
+
+// --------------------------------------------------------------------------
+
+private JDialog getLoadFromURLDialog() {
+   //urlEntryField=null;
+
+   if (loadFromURLDlg==null) {
+      // Init the dialog.
+      urlOkButton=new JButton(getConduitResourceBundle().getString("installer.urldlg.okbtn"));
+      urlCancelButton=new JButton(getConduitResourceBundle().getString("installer.urldlg.cancelbtn"));
+      JLabel urlLabel=new JLabel(getConduitResourceBundle().getString("installer.urldlg.label"));
+      urlEntryField=new JTextField();
+      loadFromURLDlg=new JDialog();
+      loadFromURLDlg.setLocationRelativeTo(getConfigurationPanel());
+      loadFromURLDlg.setTitle(getConduitResourceBundle().getString("installer.urldlg.title"));
+
+      // Setup button panel
+      JPanel btnPane=new JPanel();
+      btnPane.setLayout(new FlowLayout());
+      btnPane.add(urlOkButton);
+      btnPane.add(urlCancelButton);
+
+      // Add the button listener
+      urlOkButton.addActionListener(this);
+      urlCancelButton.addActionListener(this);
+
+      // Setup dialog
+      loadFromURLDlg.getContentPane().setLayout(new BorderLayout());
+      loadFromURLDlg.getContentPane().add(urlLabel, BorderLayout.NORTH);
+      loadFromURLDlg.getContentPane().add(urlEntryField, BorderLayout.CENTER);
+      loadFromURLDlg.getContentPane().add(btnPane, BorderLayout.SOUTH);
+
+      // Pack it up
+      loadFromURLDlg.pack();
+   } /* endif */
+
+   return loadFromURLDlg;
+} // end-method
+
+// ==========================================================================
+
+} // end-class

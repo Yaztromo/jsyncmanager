@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id: Synchronizer.java,v 1.6 2002/11/02 08:27:01 yaztromo Exp $
+// $Id: Synchronizer.java,v 2.5 2002/11/02 09:27:03 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Threads;
@@ -27,8 +27,8 @@ import java.io.*;
   * a seperate Runnable class, allowing it to be incorporated into multithreaded
   * applications which listen to multiple synchronization ports at once.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
-  * @version $Revision: 1.6 $
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 09:27:03 $.
+  * @version $Revision: 2.5 $
   */
 
 public class Synchronizer implements Runnable, ConduitManager {
@@ -40,7 +40,7 @@ public class Synchronizer implements Runnable, ConduitManager {
    /** Denotes the Restore sync type.    */
 	public static final int RESTORE_SYNC = 2;
    /** This class variable holds the version of this Synchronizer Engine.     */
-   protected static final String version = "$Revision: 3.0 $";
+   protected static final String version = "$Revision: 2.5 $";
    /** This class variable holds the name and e-mail address of the Synchronization engine author. */
 	public static final String author = new String("Brad BARCLAY <bbarclay@acm.org>");
 
@@ -71,10 +71,10 @@ public class Synchronizer implements Runnable, ConduitManager {
 	private StringBuffer palmSyncLogBuffer = null;
 
 	class ConduitList {
-		Conduit conduit=null;
+		AbstractConduit conduit=null;
 		ConduitList next=null;
 
-		ConduitList(Conduit c) {
+		ConduitList(AbstractConduit c) {
 			conduit=c;
 		}
 	}
@@ -239,12 +239,12 @@ protected void finalize() throws Throwable {
 
 /**
  * Called internally to get the conduit with the specified index.
- * @return the Conduit object with the specified index, or null if the index doesn't exist.
- * @param i the index value for the Conduit object to be retrieved.
+ * @return the AbstractConduit object with the specified index, or null if the index doesn't exist.
+ * @param i the index value for the AbstractConduit object to be retrieved.
  */
 
-private Conduit getConduit(int i) {
-	return (Conduit)parent.getConduits(this).elementAt(i);
+private AbstractConduit getConduit(int i) {
+	return (AbstractConduit)parent.getConduits(this).elementAt(i);
 } /* end-method */
 
 // --------------------------------------------------------------------------
@@ -604,7 +604,7 @@ private void standardSync() throws NotConnectedException {
 		setStatus("Calling Conduit " + curr.conduit.toString() + "...");
 		try {
 			jhsHandler.openConduit();
-			curr.conduit.startSync(conduithandler);
+			curr.conduit.startSync(conduithandler, getUserInfo());
 		} catch(DLPFunctionCallException ex) {
 			setStatus("Encountered error syncing " + curr.conduit.toString() + "!");
 		} finally {
@@ -622,7 +622,7 @@ private void standardSync() throws NotConnectedException {
 		jhsHandler.openConduit();
 		if (!(System.getProperty("jsyncman.bypassdefault")!=null && System.getProperty("jsyncman.bypassdefault").equals("true")) && parent.getDefaultConduit(this)!=null) {
 			setStatus("Backing up flagged Databases");
-			parent.getDefaultConduit(this).startSync(conduithandler);
+			parent.getDefaultConduit(this).startSync(conduithandler, getUserInfo());
 		}
 	} catch(Throwable throwable) {
 		setStatus("Caught exception in default conduit: " + throwable.toString());

@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: DefaultConduit.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Conduit;
@@ -18,37 +18,70 @@ import jSyncManager.ConduitHandlerException;
 import java.io.IOException;
 import java.util.Vector;
 import jSyncManager.Protocol.NotConnectedException;
+import javax.swing.*;
 
 /** The default jConduit.  This jConduit is always used during synchronization.
   * It provides backup and restore capabilities for database flagged as
   * requiring backup.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.2 $
   */
 
-public class DefaultConduit extends Conduit {
+// ==========================================================================
+
+public class DefaultConduit extends AbstractConduit {
 	private RestoreDBVerifyDlg RestoreDlg;
+
+// ==========================================================================
+
 public DefaultConduit() {
+   super();
 	RestoreDlg = new RestoreDBVerifyDlg();
 }
-/** Returns the name of this jConduit for display.
-  * @return the name of this jConduit (Default Conduit).
+
+// ==========================================================================
+
+/** Retrieves the name of the class to use as the Conduits Resource Bundle.
+  * This method should return a String containing the fully-qualified classname
+  * of the class to use for this jConduits textual resources.
+  * You may return null from this method, however if you do so you're expected to 
+  * override the getConduitName and getConduitDescription methods to return suitable data.
+  * We suggest using Resource Bundles to ensure that your jConduits can be translated to other 
+  * languages.
+  * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
   */
-  
-public String getConduitName() {
-	return "Default Conduit";
-}
+
+protected String getResourceBundleName() {
+   return "jSyncManager.Resources.Conduit.DefaultConduitResources";
+} // end-method
+
+// --------------------------------------------------------------------------
+
 private void restoreDatabase(ConduitHandler conduithandler, DLPDatabase dlpdatabase) throws ConduitHandlerException, NotConnectedException {
 	conduithandler.setStatus("Restoring Database: " + dlpdatabase.getDatabaseInfo().getName());
 	conduithandler.writeDatabase(dlpdatabase);
 }
+
+// --------------------------------------------------------------------------
+
+/** Constructs a configuration panel for this jConduit.
+  * This jConduit doesn't require a configuration panel.
+  * @return null.
+  */
+
+protected JPanel constructConfigPanel() {
+   return null;
+} // end-method
+
+// --------------------------------------------------------------------------
+
 /** This method is called when this jConduit is given the opportunity to synchronize.
   * @param conduithandler he handle to the active ConduitHandler to use for synchronization.
   * @exception NotConnectedException thrown if the connection to the Palm is lost.
   */
 
-public void startSync(ConduitHandler conduithandler) throws NotConnectedException {
+public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws NotConnectedException {
 	DLPDatabaseSet dlpdatabaseset;
 	Vector vector = conduithandler.getDatabaseInfoList();
 	boolean flag = false;
@@ -58,7 +91,7 @@ public void startSync(ConduitHandler conduithandler) throws NotConnectedExceptio
 	String s2;
 
 	try {
-		s2 = conduithandler.getUserInfo().getUserName().replace(' ', '_');
+		s2 = user.getUserName().replace(' ', '_');
 	} catch(NullPointerException ex) {
 		s2 = "jSyncMan";
 	}
@@ -125,5 +158,8 @@ public void startSync(ConduitHandler conduithandler) throws NotConnectedExceptio
 		conduithandler.postToLog("Write failed: "+ex.toString());
 		return;
 	}
-}
-}
+} // end-method
+
+// ==========================================================================
+
+} // end-class

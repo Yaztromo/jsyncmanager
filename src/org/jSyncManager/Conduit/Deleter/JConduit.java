@@ -6,92 +6,89 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: JConduit.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.Conduit.Deleter;
 
 import jSyncManager.GUIParts.DeleterFrame;
 import jSyncManager.GUIParts.DeleterSelectionFrame;
-import jSyncManager.Protocol.Util.DLPDatabaseInfo;
+import jSyncManager.Protocol.Util.*;
 import jSyncManager.ConduitHandler;
 import jSyncManager.ConduitHandlerException;
-import java.awt.Component;
 import java.util.Vector;
 import jSyncManager.Protocol.NotConnectedException;
-import jSyncManager.Conduit.Conduit;
+import jSyncManager.Conduit.AbstractConduit;
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.BorderLayout;
+
+// ==========================================================================
 
 /** The Deleter jConduit.  This jConduit allows the user to delete 
   * selected databases.  It is particularily useful in deleting the
   * data databases for ROM based application, which are otherwise
   * non-deletable.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.2 $
   */
 
-public class JConduit extends Conduit {
+public class JConduit extends AbstractConduit implements ItemListener {
 	private transient boolean useNextSync;
 	private transient String dbList[];
+   private transient JCheckBox checkbox=null;
+
+// ==========================================================================
 
 public JConduit() {
 	useNextSync = false;
 	dbList = null;
-}
+} // end-constructor
 
-/** Activates this jConduits menu.
+// ==========================================================================
+
+/** Retrieves the name of the class to use as the Conduits Resource Bundle.
+  * @return the fully-qualified classname of the class to use as this jConduits resource bundle.
   */
 
-public void activateMenu() {
-	DeleterFrame deleterframe = new DeleterFrame();
-	deleterframe.setDeleter(this);
-	deleterframe.setActiveState(useNextSync);
-	deleterframe.setVisible(true);
-}
-/** Returns the name of this jConduit for display.
-  * @return the name of this jConduit (Delete Conduit).
-  */
-  
-public String getConduitName() {
-	return "Delete Conduit";
-}
-/** Gets the text string to be used in the menu item.
-  * @return the name for the menu item label (Delete Databases...).
+protected String getResourceBundleName() {
+   return "jSyncManager.Resources.Conduit.DeleterConduitResources";
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Returns the Deleter jConduits priority byte (-126).
+  * @return the Deleter jConduits priority byte (-126).
   */
 
-public String getMenuName() {
-	return "Delete Databases...";
-}
-/**
- * Insert the method's description here.
- * Creation date: (02-09-23 18:46:12)
- * @return byte
- */
 public byte getPriority() {
 	return (byte)-126;
 }
-/** Used to query wether this jConduit has a menu item.
-  * @return <B>true</B> - this jConduit does require a menu item.
-  */  
 
-public boolean hasMenuItem() {
-	return true;
-}
+// --------------------------------------------------------------------------
+
 public void setDbList(String as[]) {
 	dbList = as;
 }
+
+// --------------------------------------------------------------------------
+
 public void setState(boolean flag) {
 	useNextSync = flag;
 }
+
+// --------------------------------------------------------------------------
+
 /** This method is called when this jConduit is given the opportunity to synchronize.
   * @param conduithandler he handle to the active ConduitHandler to use for synchronization.
   * @exception NotConnectedException thrown if the connection to the Palm is lost.
   */
 
-public void startSync(ConduitHandler conduithandler) throws NotConnectedException {
+public void startSync(ConduitHandler conduithandler, DLPUserInfo user) throws NotConnectedException {
 	// This jConduit does nothing if this is a modem sync - log it and exit.
 	if (conduithandler.isModemSync()) {
-		conduithandler.postToLog("Deleter> The Deleter jConduit cannot function during a Modem Sync.  Bypassing...");
+		conduithandler.postToLog(getConduitResourceBundle().getString("deleter.bypassmodemsync"));
 		useNextSync=false;
 		return;
 	}
@@ -118,11 +115,43 @@ public void startSync(ConduitHandler conduithandler) throws NotConnectedExceptio
 		String as[] = dbList;
 		for(int j = 0; j < as.length; j++) {
 			try {
-				conduithandler.setStatus("Deleting database: " + as[j]);
+				conduithandler.setStatus(getConduitResourceBundle().getString("deleter.deletedb") + as[j]);
 				conduithandler.deleteDatabase(as[j]);
 			} catch(ConduitHandlerException ex) {}
 		}
 	}
 	setState(false);
 }
-}
+
+// --------------------------------------------------------------------------
+
+/** Constructs the configuration panel for this jConduit.
+  * @return a JPanel containing the configuration widgets for the Deleter jConduit.
+  */
+
+protected JPanel constructConfigPanel() {
+   JPanel ret=new JPanel();
+   checkbox=new JCheckBox(getConduitResourceBundle().getString("deleter.onoff.text"));
+   checkbox.setSelected(false);
+   checkbox.addItemListener(this);
+   ret.setLayout(new BorderLayout());
+   ret.add(checkbox, BorderLayout.CENTER);
+
+   return ret;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** ItemListener interface method.
+  * @see javax.swing.ItemListener
+  */
+
+public void itemStateChanged(ItemEvent e) {
+   if (e.getItemSelectable()==checkbox) {
+      setState(checkbox.isSelected());
+   } /* endif */
+} // end-method
+
+// ==========================================================================
+
+} // end-class

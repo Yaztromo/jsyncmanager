@@ -6,12 +6,12 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: RegistrationData.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager;
 
-import jSyncManager.Conduit.Conduit;
+import jSyncManager.Conduit.AbstractConduit;
 import jSyncManager.Conduit.DefaultConduit;
 import java.awt.Rectangle;
 import java.io.*;
@@ -25,8 +25,8 @@ import java.util.zip.InflaterInputStream;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.2 $
   */
 
 public final class RegistrationData implements Serializable {
@@ -66,13 +66,13 @@ protected void finalize() throws Throwable {
 public int[] getAllowedIDs() {
 	return allowedIDs;
 }
-public Conduit getConduit(int i) {
-	return (Conduit)getConduits().elementAt(i);
+public AbstractConduit getConduit(int i) {
+	return (AbstractConduit)getConduits().elementAt(i);
 }
-public Conduit getConduit(String s) throws ConduitNotFoundException {
+public AbstractConduit getConduit(String s) throws ConduitNotFoundException {
 	for (int i = 0; i < getConduits().size(); i++) {
-		if (s.equals(((Conduit) getConduits().elementAt(i)).getMenuName())) {
-			return (Conduit) getConduits().elementAt(i);
+		if (s.equals(((AbstractConduit) getConduits().elementAt(i)).getConduitName())) {
+			return (AbstractConduit) getConduits().elementAt(i);
 		}
 	}
 	throw new ConduitNotFoundException("Conduit \"" + s + "\" not found.");
@@ -167,13 +167,13 @@ public static RegistrationData loadRegistrationData() {
 
 	return registrationdata;
 }
-public void registerConduit(Conduit conduit) {
+public void registerConduit(AbstractConduit conduit) {
 	conduits.addElement(conduit);
 }
 public void removeConduit(int i) {
 	conduits.removeElementAt(i);
 }
-public void removeConduit(Conduit conduit) {
+public void removeConduit(AbstractConduit conduit) {
 	conduits.removeElement(conduit);
 }
 public void saveSettings() throws Exception {

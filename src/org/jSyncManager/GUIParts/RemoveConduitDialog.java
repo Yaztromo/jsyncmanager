@@ -6,7 +6,7 @@
 // This file is licensed under the GNU General Public License, version 2.
 // http://www.opensource.org/licenses/gpl-license.php
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: RemoveConduitDialog.java,v 1.2 2002/11/02 08:27:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package jSyncManager.GUIParts;
@@ -19,8 +19,8 @@ import java.util.*;
 
 /** A simple dialog to allow the user to select a jConduit for removal.
   * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/02 08:27:01 $.
+  * @version $Revision: 1.2 $
   */
 
 public class RemoveConduitDialog extends Dialog implements ActionListener, WindowListener {
@@ -246,7 +246,7 @@ public void setConduitVector(java.util.Vector vector) {
 public void show() {
 	if(conduits.size() == 0) return;
 	getConduitChoice().removeAll();
-	for(int i = 0; i < conduits.size(); i++) getConduitChoice().addItem(((Conduit)conduits.elementAt(i)).getConduitName());
+	for(int i = 0; i < conduits.size(); i++) getConduitChoice().addItem(((AbstractConduit)conduits.elementAt(i)).getConduitName());
 	super.show();
 }
 /** Method to handle events for the WindowListener interface. 
