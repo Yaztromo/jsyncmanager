@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ModemTransport.java,v 1.1 2003/10/29 18:11:10 yaztromo Exp $
+// $Id: ModemTransport.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -41,11 +41,11 @@ import org.jSyncManager.API.Transport.*;
   * connection and configuration methods required for synchronizing through
   * a modem connection.  It assumes a modem with a standard response set.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:10 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
-public class ModemTransport extends SLPTransportInterface implements ActionListener {
+public class ModemTransport extends SerialTransportInterface implements ActionListener {
 
    /** The default serial speed to use if none is specified.                  */
    public static final int DEFAULT_SPEED = 57600;
@@ -57,35 +57,35 @@ public class ModemTransport extends SLPTransportInterface implements ActionListe
    /** Hold a handle to the underlying CommPortIdentifier object for the 
      * selected serial port.  
      */
-	protected transient CommPortIdentifier port = null;
+   protected transient CommPortIdentifier port = null;
 
    /** The selected serial port object.                                       */
-	protected transient SerialPort ser = null;
+   protected transient SerialPort ser = null;
 
    /** The input data stream attached to the selected serial port.            */
-	protected transient DataInputStream dis = null;
+   protected transient DataInputStream dis = null;
 
    /** The output data stream attached to the selected serial port.           */
-	protected transient DataOutputStream dos = null;
+   protected transient DataOutputStream dos = null;
 
    /** Serial connectivity flag.  <b>true</b> if we have an active serial port 
      * connection, <b>false</b> otherwise.
      */
-	protected transient boolean connected = false;
+   protected transient boolean connected = false;
 
    /** Modem connectivity flag.  <b>true</b> if we have an active modem 
      * connection, <b>false</b> otherwise.
      */
-	protected transient boolean modemConnected = false;
+   protected transient boolean modemConnected = false;
 
    /** The platform-specific name of the serial port in use.                  */
    protected String portName = null;
 
    /** The initialization string used to setup the modem.                     */
-	protected String initString = DEFAULT_INIT_STRING;
+   protected String initString = DEFAULT_INIT_STRING;
 
    /** The serial speed to use for the serial port connected to the modem.    */
-	protected static int serialSpeed = DEFAULT_SPEED;
+   protected static int serialSpeed = DEFAULT_SPEED;
 
    /** A combo box to hold the communications port names.                     */
    protected transient JComboBox comSelectBox = null;
@@ -103,7 +103,7 @@ public class ModemTransport extends SLPTransportInterface implements ActionListe
   */
 
 public ModemTransport() throws TransportException {
-	super();
+   super();
    try {
       Class.forName("javax.comm.SerialPort");
       getPortNames().elementAt(0);
@@ -142,7 +142,7 @@ public void close() throws TransportException {
   */
 
 public void disconnect() {
-	modemConnected=false;
+   modemConnected=false;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -152,7 +152,7 @@ public void disconnect() {
   */
 
 protected void finalize() throws Throwable {
-	close();
+   close();
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -181,7 +181,7 @@ public void flush() throws TransportException {
   */
 
 public String getTransportName() {
-	return getResourceBundle().getString("transport.modemapi.name");
+   return getResourceBundle().getString("transport.modemapi.name");
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -192,21 +192,21 @@ public String getTransportName() {
   */
 
 private static Vector getPortNames() {
-	Vector v  = new Vector();
-	Enumeration enumeration = null;
+   Vector v  = new Vector();
+   Enumeration enumeration = null;
 
-	try {
-		enumeration = CommPortIdentifier.getPortIdentifiers();
-	} catch(NoClassDefFoundError ex) {
-		return null;
-	}
-	
-	while(enumeration.hasMoreElements()) {
+   try {
+      enumeration = CommPortIdentifier.getPortIdentifiers();
+   } catch(NoClassDefFoundError ex) {
+      return null;
+   }
+   
+   while(enumeration.hasMoreElements()) {
       CommPortIdentifier cpi=(CommPortIdentifier)enumeration.nextElement();
-		if (cpi.getPortType()==CommPortIdentifier.PORT_SERIAL) v.addElement(cpi.getName());
-	}
+      if (cpi.getPortType()==CommPortIdentifier.PORT_SERIAL) v.addElement(cpi.getName());
+   }
 
-	return v;
+   return v;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -217,24 +217,24 @@ private static Vector getPortNames() {
   */
 
 public void open() throws TransportException {
-	if(connected) return;
-	else {
+   if(connected) return;
+   else {
       try {
          ser = (SerialPort)port.open("SLP_Transport", 100);
          ser.setSerialPortParams(serialSpeed, 8, 1, 0);
          ser.setFlowControlMode(3);
          dis = new DataInputStream(ser.getInputStream());
-         dos = new DataOutputStream(ser.getOutputStream());		
-		
+         dos = new DataOutputStream(ser.getOutputStream());      
+      
          // Send the modem INIT string
          dos.writeBytes(initString+"\n");
-		
+      
          connected = true;
       } /* endtry */
       catch (Exception e) {
          throw new TransportException(e);
       } /* endcatch */
-	}
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -243,14 +243,14 @@ public void open() throws TransportException {
   * @return the byte read from the data input stream attached to the serial port.
   */
 public byte readByte() {
-	waitForModemConnection();
-	
-	try {
-		byte data = dis.readByte();
-		return data;
-	} catch(IOException ex) {
-		return 0;
-	}
+   waitForModemConnection();
+   
+   try {
+      byte data = dis.readByte();
+      return data;
+   } catch(IOException ex) {
+      return 0;
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -259,46 +259,46 @@ public byte readByte() {
   */
 
 private void waitForModemConnection() {
-	int stage=0;
-	char data=0;
-	
-	if(modemConnected) return;
-	
-	// Wait for the modem to connect
-	while(true) {
-		// Try to get the string "CONNECT"
-		try {
-			data=(char)dis.readByte();
-		} catch (Exception e) {}
+   int stage=0;
+   char data=0;
+   
+   if(modemConnected) return;
+   
+   // Wait for the modem to connect
+   while(true) {
+      // Try to get the string "CONNECT"
+      try {
+         data=(char)dis.readByte();
+      } catch (Exception e) {}
 
-		switch(stage) {
-			case 0:		if(data=='C') stage++;
-						break;
-			case 1:		if(data=='O') stage++;
-						else stage=0;
-						break;
-			case 2:		if(data=='N') stage++;
-						else stage=0;
-						break;
-			case 3:		if(data=='N') stage++;
-						else stage=0;
-						break;
-			case 4:		if(data=='E') stage++;
-						else stage=0;
-						break;
-			case 5:		if(data=='C') stage++;
-						else stage=0;
-						break;
-			case 6:		if(data=='T') stage++;
-						else stage=0;
-						break;
-			default:	stage=0;
-		}
+      switch(stage) {
+         case 0:      if(data=='C') stage++;
+                  break;
+         case 1:      if(data=='O') stage++;
+                  else stage=0;
+                  break;
+         case 2:      if(data=='N') stage++;
+                  else stage=0;
+                  break;
+         case 3:      if(data=='N') stage++;
+                  else stage=0;
+                  break;
+         case 4:      if(data=='E') stage++;
+                  else stage=0;
+                  break;
+         case 5:      if(data=='C') stage++;
+                  else stage=0;
+                  break;
+         case 6:      if(data=='T') stage++;
+                  else stage=0;
+                  break;
+         default:   stage=0;
+      }
 
-		if (stage==7) break;
-	}
+      if (stage==7) break;
+   }
 
-	modemConnected=true;
+   modemConnected=true;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -308,9 +308,9 @@ private void waitForModemConnection() {
   */
 
 public void writeBytes(byte data[]) {
-	try {
-		dos.write(data, 0, data.length);
-	} catch(IOException ex) {}
+   try {
+      dos.write(data, 0, data.length);
+   } catch(IOException ex) {}
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -386,7 +386,7 @@ protected JPanel constructConfigPanel() {
   */
 
 public void initialize() throws TransportException {
-	connected = false;
+   connected = false;
 
    // If the init string entry field has been changed, set it up here.
    // We do this here because we don't want to have to listen to events on the entry field itself.
@@ -584,8 +584,34 @@ public String toString() {
   * @return the description for this transport interface.
   */
 public String getTransportDescription() {
-	return getResourceBundle().getString("transport.modemapi.description");
+   return getResourceBundle().getString("transport.modemapi.description");
 } // end-method
+
+// --------------------------------------------------------------------------
+
+/** Changes the speed of the underlying transport mechanism. 
+  * This method is required by the parent class, however the implementation here is null.
+  * @param speed - The speed to set the transport to.
+  * @exception TransportException any exception the underlying code may throw.
+  */
+
+protected void setSpeed(int speed) throws TransportException {
+   // Do nothing
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** A method to retreive the users preferred sync speed.
+  * As the transport takes care of storing user selections on its own, and as the
+  * CMP layer negotiates the speed for the transfer after connecting, it needs a way to
+  * determine at what speed the user prefers to sync at.
+  * @return the maximum serial rate the user has selected to sync at.
+  */
+
+public int getPreferredSyncSpeed() {
+   return serialSpeed;
+} // end-method
+
 
 // ==========================================================================
 
