@@ -1,3 +1,28 @@
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This program is free software; you can redistribute it and/or modify it 
+// under the terms of the GNU General Public License as published by the Free 
+// Software Foundation; either version 2 of the License, or (at your option) 
+// any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or 
+// FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for 
+// more details.
+//
+// You should have received a copy of the GNU General Public License along 
+// with this program; if not, write to the Free Software Foundation, Inc., 
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: gpl_java_source_header.txt,v 1.1 2003/04/23 03:35:23 yaztromo Exp $
+// --------------------------------------------------------------------------
+
 /*
  * StatusDialog.java
  *
@@ -17,7 +42,7 @@ import org.jSyncManager.API.Protocol.Util.DLPUserInfo;
  *
  * @author  dingodave
  */
-//public class StatusDialog extends javax.swing.JDialog implements org.jSyncManager.API.Threads.SynchronizerListener {
+
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
 	private java.util.ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
     

@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2003 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,6 +20,6 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: source_header.txt,v 1.2 2002/11/15 14:36:03 yaztromo Exp $
+// $Id: gpl_java_source_header.txt,v 1.1 2003/04/23 03:35:23 yaztromo Exp $
 // --------------------------------------------------------------------------
 
