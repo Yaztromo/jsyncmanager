@@ -1,6 +1,6 @@
 // --------------------------------------------------------------------------
 // The jSyncManager Project -- Source File.
-// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@acm.org>
+// Copyright (c) 1998 - 2002 Brad BARCLAY <bbarclay@jsyncmanager.org>
 // --------------------------------------------------------------------------
 // OSI Certified Open Source Software
 // --------------------------------------------------------------------------
@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PacketTimerInterface.java,v 1.4 2002/11/19 00:25:29 yaztromo Exp $
+// $Id: PacketTimerInterface.java,v 1.1.1.1 2002/11/27 17:28:01 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -28,9 +28,9 @@ package org.jSyncManager.API.Protocol;
 /** The PacketTimerInterface Interface.
   * This interface should be implemented by all classes wishing to listen
   * to the PacketTimer class when timing events occur.
-  * @author Brad BARCLAY &lt;bbarclay@acm.org&gt;
-  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/19 00:25:29 $.
-  * @version $Revision: 1.4 $
+  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
+  * @author Lost modified by: $Author: yaztromo $ on $Date: 2002/11/27 17:28:01 $.
+  * @version $Revision: 1.1.1.1 $
   * @see PacketTimer
   */
 
