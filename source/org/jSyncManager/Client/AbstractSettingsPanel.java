@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractSettingsPanel.java,v 1.12 2003/07/15 17:19:22 yaztromo Exp $
+// $Id: AbstractSettingsPanel.java,v 1.13 2003/08/01 04:06:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -37,8 +37,8 @@ import java.awt.event.*;
 /** The Abstract Settings Panel.
   * This class is the abstract parent of all settings panels.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
-  * @version $Revision: 1.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/08/01 04:06:43 $.
+  * @version $Revision: 1.13 $
   */
 
 public abstract class AbstractSettingsPanel extends JPanel implements ActionListener {
@@ -121,13 +121,6 @@ public abstract class AbstractSettingsPanel extends JPanel implements ActionList
     	JPanel fieldsPanel = settings.getFieldsJPanel();
 
       pluginSettingsPanel.removeAll();
-
-    	//GridBagConstraints constraints = new java.awt.GridBagConstraints();
-    	//constraints.gridx = 0;
-    	//constraints.gridy = 0;
-    	//constraints.fill = java.awt.GridBagConstraints.BOTH;
-    	//constraints.insets = new Insets(0,0,0,0);
-    	//pluginSettingsPanel.add(fieldsPanel, constraints);
       pluginSettingsPanel.add(fieldsPanel);
 
       setPluginDescription(settings.getDescription(), fieldsPanel.getPreferredSize().height, fieldsPanel.getMaximumSize().height);
