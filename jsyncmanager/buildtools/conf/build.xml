@@ -23,9 +23,12 @@
    <property name="bin.jar"                  value="${ant.project.name}.jar"/>
    <property name="api.jar"                  value="${ant.project.name}-api.jar"/>
    <property name="apisrc.jar"            value="${ant.project.name}-api-src.jar"/>
+   <property name="jconduit.jar"                  value="${ant.project.name}-jconduits.jar"/>
+   <property name="jconduitsrc.jar"            value="${ant.project.name}-jconduits-src.jar"/>
    <property name="dist.zip"               value="${ant.project.name}.zip"/>
    <property name="manifest.file"         value="${tools.conf.dir}/manifest"/>
    <property name="api.manifest.file"         value="${tools.conf.dir}/manifest.api"/>
+   <property name="jconduit.manifest.file"         value="${tools.conf.dir}/manifest.jconduits"/>
 
    <!-- ======================================================================= -->
    
@@ -205,12 +208,34 @@
             <include name="**/org/jSyncManager/API/**"/>
             <include name="**/org/jSyncManager/Transport/**"/>
          </fileset>
-         <fileset dir="${img.dir}">
-            <include name="**/org/jSyncManager/API/**"/>
-            <include name="**/org/jSyncManager/Transport/**"/>
+      </jar>
+   </target>
+
+   <target name="jconduitjar" depends="init, dist.init, compile"
+            description="Creates a jar containing the org.jSyncManager.Conduit package (and sub-packages)">
+      <jar destfile="${dist.dir}/${jconduit.jar}" manifest="${jconduit.manifest.file}" index="true">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE"/>
+         </fileset>
+         <fileset dir="${build.classes.dir}">
+            <include name="**/org/jSyncManager/Conduit/**"/>
          </fileset>
       </jar>
    </target>
+
+
+   <target name="jconduitsrcjar" depends="dist.init"
+            description="Creates a jar containing the jConduit src files">
+      <jar destfile="${dist.dir}/${jconduitsrc.jar}">
+         <fileset dir="${basedir}">
+         	   <include name="LICENSE"/>
+         </fileset>
+         <fileset dir="${src.dir}">
+            <include name="**/org/jSyncManager/Conduit/**"/>
+         </fileset>
+      </jar>
+   </target>
+
 
    <target name="srcjar" depends="dist.init"
             description="Creates a jar containing the src files">
@@ -219,7 +244,6 @@
          	   <include name="LICENSE"/>
          </fileset>
          <fileset dir="${src.dir}"/>
-         <fileset dir="${img.dir}"/>
       </jar>
    </target>
    
@@ -235,14 +259,20 @@
    
    <target name="binjar" depends="init, dist.init, compile"
             description="Creates a jar containing all compiled classes">
-      <jar destfile="${dist.dir}/${bin.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}" index="true">
+      <jar destfile="${dist.dir}/${bin.jar}" manifest="${manifest.file}" index="true">
          <fileset dir="${basedir}">
          	   <include name="LICENSE"/>
+         </fileset>
+         <fileset dir="${build.classes.dir}">
+            <include name="**/org/jSyncManager/**"/>
+            <exclude name="**/org/jSyncManager/API/**"/>
+            <exclude name="**/org/jSyncManager/Transport/**"/>
+            <exclude name="**/org/jSyncManager/Conduit/**"/>
          </fileset>
 		 </jar>
    </target>
    
-   <target name="dist" depends="dist.init, javadoc, binjar"
+   <target name="dist" depends="dist.init, javadoc, binjar, apijar, jconduitjar"
             description="Creates a zip file containing src files, documentation, and compiled binaries">
       <zip destfile="${dist.dir}/${dist.zip}">
          <zipfileset dir="${src.dir}" prefix="${ant.project.name}/src"/>
