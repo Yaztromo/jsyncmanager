@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: OS2USBTransport.java,v 1.2 2003/11/11 12:01:30 yaztromo Exp $
+// $Id: TCPSocketTransport.java,v 1.1 2003/11/20 21:10:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -37,8 +37,8 @@ import java.awt.GridLayout;
 /** TCP Socket-based Transport.
   * This class provides the transport code for TCP Socket access.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author$ on $Date$.
-  * @version $Revision$
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 21:10:13 $.
+  * @version $Revision: 1.1 $
   */
 public final class TCPSocketTransport extends USBTransportInterface {
    private transient Socket socket = null;
@@ -66,6 +66,7 @@ public void close() throws TransportException {
       socket.close();
    } /* endtry */
    catch (Throwable t) {
+      t.printStackTrace(System.err);
       throw new TransportException(t);
    } /* endcatch */
 } // end-method
@@ -77,10 +78,12 @@ public void close() throws TransportException {
   */
 
 public void flush() throws TransportException {
+   if (dos==null) return;
    try {
       dos.flush();
    } /* endtry */
    catch (Exception e) {
+      e.printStackTrace(System.err);
       throw new TransportException(e);
    } /* endcatch */
 } // end-method
@@ -123,10 +126,13 @@ public void open() throws TransportException {
 public byte readByte() {
    if (!isConnected()) {
       try {
+         System.out.println("TCPSocket> Listening to socket...");
          socket=serverSocket.accept();
+         System.out.println("TCPSocket> Got a connection!!!");
          dis = new DataInputStream(socket.getInputStream());
          dos = new DataOutputStream(socket.getOutputStream());
          connected=true;
+         System.out.println("TCPSocket> Connected!!!");
       } /* endtry */
       catch (Exception e) {
          e.printStackTrace(System.err);
@@ -155,7 +161,9 @@ public void writeBytes(byte data[]) {
    if (!isConnected()) return;
 	try {
 		dos.write(data, 0, data.length);
-	} catch(IOException ex) {}
+	} catch(IOException ex) {
+      ex.printStackTrace(System.err);
+   }
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -204,6 +212,7 @@ public void initialize() throws TransportException {
       serverSocket=new ServerSocket(LISTENER_PORT);
       initialized=true;
    } catch (Throwable e) {
+      e.printStackTrace(System.err);
       throw (new TransportException(e));
    }
 } // end-method
