@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: jConduitsPanel.java,v 1.17 2003/06/26 02:25:23 yaztromo Exp $
+// $Id: jConduitsPanel.java,v 1.18 2003/07/15 17:19:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -40,8 +40,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The jConduits Panel.
  * This class handles the jConduits panel.
  * @author Ian DALLAS 
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/06/26 02:25:23 $.
- * @version $Revision: 1.17 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/07/15 17:19:22 $.
+ * @version $Revision: 1.18 $
  */
 public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing.event.ListSelectionListener, java.awt.event.ActionListener {
    protected JList jConduitList;
@@ -125,16 +125,19 @@ public class jConduitsPanel extends AbstractSettingsPanel implements javax.swing
       constraints.weightx = 1.0;
       constraints.weighty = 1.0;
       panel.add(scrollPane, constraints);
+
       constraints.gridx = 1;
       constraints.gridy = 0;
       constraints.insets = new Insets(5, 5, 5, 5);
       constraints.fill = GridBagConstraints.HORIZONTAL;
       panel.add(install);
+
       constraints.gridx = 1;
       constraints.gridy = 1;
       constraints.insets = new Insets(5, 5, 5, 5);
       constraints.fill = GridBagConstraints.HORIZONTAL;
       panel.add(remove);
+
       panel.setBorder(BorderFactory.createEmptyBorder(10,10,10,9));
       panel.setBackground(java.awt.Color.white);
         
