@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerExternalBookmarkRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerExternalBookmarkRecord.java,v 1.1 2004/12/09 05:32:57 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/09 05:32:57 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerExternalBookmarkRecord extends PluckerAbstractDataRecord {
@@ -282,7 +282,7 @@ public void setBookmarkOffset(int index, char offset) {
 /** Creates a new bookmark element at the end of the vector.
   * @param url the URL for this bookmark.
   * @param uid the unique ID for the bookmark.
-  * @param offset the paragraph offset or the bookmark.
+  * @param offset the paragraph offset for the bookmark.
   */
 public void addBookmark(String url, char uid, char offset) {
    bookmarks.addElement(new ExternalBookmark(url, uid, offset));

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PublicationDateSubrecord.java,v 1.2 2004/11/27 03:25:00 yaztromo Exp $
+// $Id: PublicationDateSubrecord.java,v 1.3 2004/12/15 19:10:43 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -34,8 +34,8 @@ import java.util.Calendar;
 
 /** A class to hold the Plucker metadata sub-record for the publication date.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:25:00 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:43 $.
+  * @version $Revision: 1.3 $
   */  
 public class PublicationDateSubrecord extends AbstractMetadataSubrecord {
 
@@ -46,7 +46,7 @@ public class PublicationDateSubrecord extends AbstractMetadataSubrecord {
 
 /** The default constructor.
   */
-protected PublicationDateSubrecord() {
+public PublicationDateSubrecord() {
    // Do nothing
 } // end-method
 

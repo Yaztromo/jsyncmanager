@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id$
+// $Id: CharSetSubrecord.java,v 1.1 2004/11/27 03:25:00 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -31,7 +31,7 @@ import org.jSyncManager.API.Tools.UnsignedByte;
 
 /** A class to hold the Plucker metadata character set sub-record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/25 06:12:39 $.
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:25:00 $.
   * @version $Revision: 1.1 $
   */  
 public class CharSetSubrecord extends AbstractMetadataSubrecord {
@@ -44,7 +44,7 @@ public class CharSetSubrecord extends AbstractMetadataSubrecord {
 
 /** The default constructor.
   */
-protected CharSetSubrecord() {
+public CharSetSubrecord() {
    // Do nothing
 } // end-method
 
@@ -94,7 +94,7 @@ public char getDataLength() {
   * @return this sub-record as a byte array.
   */
 public byte[] generateSubrecordBlock() {
-   int size = getDataLength()*2;
+   int size = getDataLength()*2+AbstractMetadataSubrecord.HEADER_SIZE;
    byte[] ret = new byte[size];
    int i=0;
 

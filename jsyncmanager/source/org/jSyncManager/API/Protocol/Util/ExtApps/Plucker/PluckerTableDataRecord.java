@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerTableDataRecord.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: PluckerTableDataRecord.java,v 1.1 2004/12/15 08:24:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,8 +36,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 08:24:35 $.
+  * @version $Revision: 1.1 $
   */
 
 public class PluckerTableDataRecord extends PluckerAbstractDataRecord {
@@ -119,7 +119,7 @@ protected void parseFields() throws ParseException {
    // If the data is compressed, decompress it.
    if (getRecordType()==PluckerAbstractDataRecord.DATATYPE_TABLE_COMPRESSED) {
       try {
-         if (getIndexRecord().getCompressionType() == PluckerIndexRecord.ZLIB_COMPRESSED) {
+         if (getIndexRecord().getCompressionType() == PluckerIndexRecord.ZLIB_COMPRESSION) {
             workingData = PluckerAbstractDataRecord.zlibDecompress(workingData, decompressedDataSize-startOfData);
          } else if (getIndexRecord().getCompressionType() == PluckerIndexRecord.DOC_COMPRESSION) {
             workingData = PluckerAbstractDataRecord.docDecompress(workingData);

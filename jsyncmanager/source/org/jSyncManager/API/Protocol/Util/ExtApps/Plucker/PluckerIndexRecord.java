@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerIndexRecord.java,v 1.3 2004/11/03 10:13:10 yaztromo Exp $
+// $Id: PluckerIndexRecord.java,v 1.4 2004/11/05 04:27:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -36,14 +36,14 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/03 10:13:10 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/05 04:27:13 $.
+  * @version $Revision: 1.4 $
   */
 
 public class PluckerIndexRecord extends DLPRecord {
 
    /** A constant to denote Zlib compression type.          */
-   public static final char ZLIB_COMPRESSED = 0x0002;
+   public static final char ZLIB_COMPRESSION = 0x0002;
    
    /** A constant to denote DOC compression.
      * Please note that the jSyncManager does not support DOC compression at this time.
@@ -172,7 +172,7 @@ public String toString() {
    switch (compressionType) {
       case NO_COMPRESSION:    sb.append("NO_COMPRESSION\n");break;
       case DOC_COMPRESSION:   sb.append("DOC_COMPRESSION\n");break;
-      case ZLIB_COMPRESSED:   sb.append("ZLIB_COMPRESSED\n");break;
+      case ZLIB_COMPRESSION:  sb.append("ZLIB_COMPRESSION\n");break;
       default:                sb.append("Unknown type: ").append((int)compressionType).append('\n');
    } // end-switch
    

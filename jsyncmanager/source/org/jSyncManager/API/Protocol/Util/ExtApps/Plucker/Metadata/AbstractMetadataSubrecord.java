@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractMetadataSubrecord.java,v 1.3 2004/11/27 03:54:42 yaztromo Exp $
+// $Id: AbstractMetadataSubrecord.java,v 1.4 2004/12/15 19:10:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker.Metadata;
@@ -34,8 +34,8 @@ import java.util.*;
 /** The Abstract Metadata Sub-record class.
   * This class is the abstract parent for all metadata subrecords.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/27 03:54:42 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 19:10:44 $.
+  * @version $Revision: 1.4 $
   */  
 
 public abstract class AbstractMetadataSubrecord {
@@ -174,7 +174,6 @@ private static ParserReturnType parseSubrecordInstance(byte[] data, int index) {
 
 /** A method to parse all of the sub-records in the supplied data array.
   * @param data the data byte array to be parsed.
-  * @param numRecs the number of records to be parsed.
   * @return an array of AbstractMetadataSubrecords.
   */
 public static AbstractMetadataSubrecord[] parseSubRecords(byte data[]) {

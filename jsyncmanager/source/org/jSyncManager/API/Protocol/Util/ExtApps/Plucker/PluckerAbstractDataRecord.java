@@ -51,7 +51,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerAbstractDataRecord.java,v 1.6 2004/11/23 05:57:58 yaztromo Exp $
+// $Id: PluckerAbstractDataRecord.java,v 1.7 2004/12/15 09:35:33 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -71,8 +71,8 @@ import java.util.zip.*;
   * <B>NOTE:</B> Portions of this class are taken from the JPluck project (http://jpluck.sf.net),
   * and are licensed under the BSD license.  See source for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
-  * @version $Revision: 1.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/15 09:35:33 $.
+  * @version $Revision: 1.7 $
   */
 public abstract class PluckerAbstractDataRecord extends DLPRecord {
  
@@ -171,7 +171,7 @@ protected final synchronized void generateData() {
       // Compress the data if necessary
       if (supportsCompression()) {
          switch (indexRecord.getCompressionType()) {
-            case PluckerIndexRecord.ZLIB_COMPRESSED:  temp = PluckerAbstractDataRecord.zlibCompress(temp);
+            case PluckerIndexRecord.ZLIB_COMPRESSION:  temp = PluckerAbstractDataRecord.zlibCompress(temp);
                                                       break;
                                                    
             case PluckerIndexRecord.DOC_COMPRESSION:   temp = PluckerAbstractDataRecord.docCompress(temp);

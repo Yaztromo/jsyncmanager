@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PluckerDefaultCategoryRecord.java,v 1.2 2004/11/23 05:57:58 yaztromo Exp $
+// $Id: PluckerDefaultCategoryRecord.java,v 1.3 2004/11/28 04:49:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.ExtApps.Plucker;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** 
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/23 05:57:58 $.
-  * @version $Revision: 1.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/28 04:49:13 $.
+  * @version $Revision: 1.3 $
   */
 
 public class PluckerDefaultCategoryRecord extends PluckerAbstractDataRecord {
@@ -186,6 +186,18 @@ public String getDefaultCategoryByIndex(int i) {
   */
 public void addDefaultCategory(String cat) {
    defaultCategories.addElement(cat);
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Sets all of the default categories from the specified array of String.
+  * @param categories the names of the default categories to use.
+  */
+public void setDefaultCategories(String[] categories) {
+   defaultCategories.clear();
+   for (int i=0;i<categories.length;i++) {
+      if (categories[i]!=null) addDefaultCategory(categories[i]);
+   } // end-for
 } // end-method
 
 // --------------------------------------------------------------------------
