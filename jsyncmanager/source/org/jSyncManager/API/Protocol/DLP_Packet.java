@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Packet.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: DLP_Packet.java,v 3.2 2003/12/21 02:11:25 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -33,8 +33,8 @@ import java.io.Serializable;
 /** DLPPacket class.
   * This class provides the class representation of a DLP packet.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 02:11:25 $.
+  * @version $Revision: 3.2 $
   */
 
 public class DLP_Packet implements Serializable {
@@ -762,7 +762,12 @@ public class DLP_Packet implements Serializable {
    /** DLP function code to resize a file.                                 */
    public static final byte VFS_FILE_RESIZE = 91;
 
-   /** DLP function code to do ??? (apparently unused).                    */
+   /** DLP function code to do nothing (apparently unused).                
+     * Palm doesn't appear to actually implement this function.  I have a feeling
+     * someone started to implement this function, not realizing it already existed,
+     * and that it's been left-in to ensure the enumeration of the functions that follow
+     * remains intact.
+     */
    public static final byte VFS_FILE_SIZE = 92;
 
    /** DLP function code to check the expansion media type.                */

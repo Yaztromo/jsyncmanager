@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: JHotSync.java,v 3.2 2003/12/21 03:40:09 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,8 +35,8 @@ import java.util.Calendar;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/12/21 03:40:09 $.
+  * @version $Revision: 3.2 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1612,7 +1612,7 @@ public DLPNetSyncInfo readNetSyncInfo() throws DLPFunctionCallException, NotConn
 // --------------------------------------------------------------------------
 
 /** Writes the network synchronization information to the handheld.
-  * @param the DLPNetSyncInfo object to write.
+  * @param netSyncInfo the DLPNetSyncInfo object to write.
   */
 public void writeNetSyncInfo(DLPNetSyncInfo netSyncInfo) throws DLPFunctionCallException, NotConnectedException {
    byte blockData[] = netSyncInfo.object2Bytes();
