@@ -26,7 +26,7 @@ import javax.mail.*;
  * databases to nicely formatted text files in the users home directory.
  * @author David Bartmess &lt;dingodave@edingo.net&gt;
  * @author Last modified by: $Author: dingodave $.
- * @version $Revision: 1.1 $
+ * @version $Revision: 1.2 $
  */
 
 public class Email extends AbstractConduit {
@@ -93,7 +93,9 @@ public class Email extends AbstractConduit {
         conduitHdlr = conduitHandler;
         // Attempt to open Connection properties file. If it fails, 
         // return immediately after closing down, because no email can be sent or retrieved
-        (new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator"))).mkdirs();
+        
+        //(new File(Synchronizer.getHomeDirectory()+System.getProperty("file.separator"))).mkdirs();
+
         try {
             getConfig().load(new FileInputStream(propname));
         }
@@ -104,7 +106,8 @@ public class Email extends AbstractConduit {
                 pw.close();
                 sw.close();
             } catch (Exception e1) {
-                // Ignore
+               if (e1 instanceof NotConnectedException) throw (NotConnectedException)e1;
+               // Ignore if its anything else.
             }
             return;
         }
@@ -115,7 +118,8 @@ public class Email extends AbstractConduit {
                 pw.close();
                 sw.close();
             } catch (Exception e1) {
-                // Ignore
+               if (e1 instanceof NotConnectedException) throw (NotConnectedException)e1;
+               // Ignore if its anything else.
             }
             return;
         }
@@ -182,7 +186,7 @@ public class Email extends AbstractConduit {
             }
             
             // First, send all email pending in OUTBOX
-            conduitHdlr.startTickles();
+            //conduitHdlr.startTickles();
             for(int i=0;i<count;i++) {
                 mailRec = new MailRecord(conduitHdlr.readRecordByIndex(dbHandle, (char)i));
                 if (mailRec.getCategory() == outbox) {
@@ -199,7 +203,7 @@ public class Email extends AbstractConduit {
                 }
  */
             }
-            conduitHdlr.stopTickles();
+            //conduitHdlr.stopTickles();
             
             for (int i = 0; i < getEmail_connections().size(); i++) {
                 if (getEmail_connections().elementAt(i) instanceof PopMail) {
@@ -210,7 +214,7 @@ public class Email extends AbstractConduit {
                         tmpvec.addAll(((PopMail)getEmail_connections().elementAt(i)).fetch());
                         for (int k = 0; k < tmpvec.size(); k++) {
                             PopMail tmpmail = new PopMail((MailRecord)tmpvec.elementAt(k), popbase);
-                            tmpmail.setAttributes(DLPRecord.DIRTY);
+                            //tmpmail.setAttributes(DLPRecord.DIRTY);
                             getVEmails().addElement(tmpmail);
                         }
                         conduitHdlr.stopTickles();
@@ -244,9 +248,11 @@ public class Email extends AbstractConduit {
             try {
                 conduitHdlr.closeDatabase(dbHandle);
             } catch (Exception e1) {
-                // Ignore
+               if (e1 instanceof NotConnectedException) throw (NotConnectedException)e1;
+               // Ignore if its anything else.
             }
         } catch (Throwable e) {
+            if (e instanceof NotConnectedException) throw (NotConnectedException)e;
             e.printStackTrace(pw);
             conduitHdlr.postToLog("\nEmail 2>Caught exception: "+e.toString());
             conduitHdlr.postToLog(sw.toString());
@@ -258,7 +264,8 @@ public class Email extends AbstractConduit {
             try {
                 conduitHdlr.closeDatabase(dbHandle);
             } catch (Exception e1) {
-                // Ignore
+               if (e1 instanceof NotConnectedException) throw (NotConnectedException)e1;
+               // Ignore if anything else
             }
         }
         

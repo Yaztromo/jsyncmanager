@@ -89,7 +89,7 @@ public class ConnectionsPanel extends javax.swing.JPanel {
 
         connSettingsPanel.add(connList, java.awt.BorderLayout.WEST);
 
-        SettingsPanel.setFocusTraversalPolicy(getFocusTraversalPolicy());
+        //SettingsPanel.setFocusTraversalPolicy(getFocusTraversalPolicy());
         SettingsPanel.setMaximumSize(new java.awt.Dimension(300, 300));
         SettingsPanel.setMinimumSize(new java.awt.Dimension(275, 54));
         SettingsPanel.setPreferredSize(new java.awt.Dimension(200, 200));

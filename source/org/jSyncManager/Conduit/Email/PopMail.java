@@ -1,247 +1,251 @@
-package org.jSyncManager.Conduit.Email;
+package org.jSyncManager.Conduit.Email;
+
+import java.io.*;
+import java.util.*;
+
+import javax.mail.*;
+import javax.mail.internet.*;
+import javax.activation.*;
+
+import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
+
+/**
+ * Demonstrate POP mail using JavaMail.  Requires mail.jar activation.jar
+ * Sample run: java -cp .;mail.jar;activation.jar PopMail
+ **/
+public class PopMail extends Email_Base {
+    private transient Session session = null;
+    private transient Store store = null;
+    private transient Vector emails = null;
+
+    public PopMail() throws NoSuchProviderException, MessagingException {
+        setSession(Session.getDefaultInstance(getProps()));
+    }
+    
+    public PopMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException {
+        super(record, base);
+        setStore(getSession().getStore("pop3"));
+    }
+    
+    public PopMail(Email_Base base) throws NoSuchProviderException, MessagingException {
+        super(base);
+        setStore(getSession().getStore("pop3"));
+    }
+    
+    public static void main(String args[]) {
+        try{
+            PopMail pop3 = new PopMail();
+            pop3.setHost(args[0]);
+            pop3.setPort(args[1]);
+            pop3.setUserid(args[2]);
+            pop3.setPwd(args[3]);
+            pop3.fetch();
+        }
+        catch (NoSuchProviderException exc) {
+            exc.printStackTrace(System.out);
+        }
+        catch (MessagingException exc) {
+            exc.printStackTrace(System.out);
+        }
+        catch (IOException exc) {
+            exc.printStackTrace(System.out);
+        }
+    }
+    
+    public Vector fetch() throws NoSuchProviderException, MessagingException, IOException {
+        store.connect(getHost(), getPort(), getUserid(), getPwd());
+
+        System.out.println("Fetching from " + getHost());
+        // Open the default folder
+        Folder folder = store.getDefaultFolder();
+        if (folder == null)
+            throw new NullPointerException("No default mail folder");
+        
+        folder = folder.getFolder("INBOX");
+        if (folder == null)
+            throw new NullPointerException("Unable to get folder: " + folder);
+
+        // Get message count
+        folder.open(Folder.READ_WRITE);
+        int totalMessages = folder.getMessageCount();
+        if (totalMessages == 0) {
+            System.out.println("No messages found in inbox");
+            folder.close(false);
+            store.close();
+            return getEmails();
+        }
+        
+        // Get attributes & flags for all messages
+        Message[] messages = folder.getMessages();
+        FetchProfile fp = new FetchProfile();
+        fp.add(FetchProfile.Item.ENVELOPE);
+        fp.add(FetchProfile.Item.CONTENT_INFO);
+        fp.add(FetchProfile.Item.FLAGS);
+        fp.add("X-Mailer");
+        folder.fetch(messages, fp);
+        
+        // Process each message
+        for (int i = 0; i < messages.length; i++) {
+            process((MimeMessage)messages[i]);
+        }
+        
+        folder.close(true);
+        store.close();
+        
+        return getEmails();
+    }
+    
+    private void process(MimeMessage message) throws IOException, MessagingException {
+        MailRecord mailrec = new MailRecord();
+        Object genContent = message.getContent();
+
+        mailrec.setSubject(message.getSubject());
+        System.out.println("Recv: " + message.getSubject());
+        mailrec.setFrom(((Address)message.getFrom()[0]).toString());
+        
+        Address sentTo[] = message.getRecipients(Message.RecipientType.TO);
+        String to = new String(sentTo[0].toString());
+        for (int i = 1; i < sentTo.length; i++) {
+            to += "," + sentTo[i].toString();
+        }
+        mailrec.setSentTo(to);
+        
+        Address sentCc[] = message.getRecipients(Message.RecipientType.CC);
+        if (sentCc != null && sentCc.length > 0) {
+            String cc = new String(sentCc[0].toString());
+            for (int i = 1; i < sentCc.length; i++) {
+                cc += "," + sentCc[i].toString();
+            }
+            mailrec.setCC(cc);
+        }
+        
+        Address sentBcc[] = message.getRecipients(Message.RecipientType.BCC);
+        if (sentBcc != null && sentBcc.length > 0) {
+            String bcc = new String(sentBcc[0].toString());
+            for (int i = 1; i < sentBcc.length; i++) {
+                bcc += "," + sentBcc[i].toString();
+            }
+            mailrec.setBCC(bcc);
+        }
+        
+        mailrec.setReadFlag(message.isSet(Flags.Flag.SEEN));
+        
+        java.util.GregorianCalendar sentDate = new java.util.GregorianCalendar();
+        sentDate.setTime(message.getSentDate());
+        mailrec.setTime(sentDate);
 
-import java.io.*;
-import java.util.*;
-
-import javax.mail.*;
-import javax.mail.internet.*;
-import javax.activation.*;
-
-import org.jSyncManager.API.Protocol.Util.StdApps.MailRecord;
-
-/**
- * Demonstrate POP mail using JavaMail.  Requires mail.jar activation.jar
- * Sample run: java -cp .;mail.jar;activation.jar PopMail
- **/
-public class PopMail extends Email_Base {
-    private transient Session session = null;
-    private transient Store store = null;
-    private transient Vector emails = null;
-
-    public PopMail() throws NoSuchProviderException, MessagingException {
-        setSession(Session.getDefaultInstance(getProps()));
-    }
-    
-    public PopMail(MailRecord record, Email_Base base) throws NoSuchProviderException, MessagingException {
-        super(record, base);
-        setStore(getSession().getStore("pop3"));
-    }
-    
-    public PopMail(Email_Base base) throws NoSuchProviderException, MessagingException {
-        super(base);
-        setStore(getSession().getStore("pop3"));
-    }
-    
-    public static void main(String args[]) {
-        try{
-            PopMail pop3 = new PopMail();
-            pop3.setHost(args[0]);
-            pop3.setPort(args[1]);
-            pop3.setUserid(args[2]);
-            pop3.setPwd(args[3]);
-            pop3.fetch();
-        }
-        catch (NoSuchProviderException exc) {
-            exc.printStackTrace(System.out);
-        }
-        catch (MessagingException exc) {
-            exc.printStackTrace(System.out);
-        }
-        catch (IOException exc) {
-            exc.printStackTrace(System.out);
-        }
-    }
-    
-    public Vector fetch() throws NoSuchProviderException, MessagingException, IOException {
-        store.connect(getHost(), getPort(), getUserid(), getPwd());
-
-        System.out.println("Fetching from " + getHost());
-        // Open the default folder
-        Folder folder = store.getDefaultFolder();
-        if (folder == null)
-            throw new NullPointerException("No default mail folder");
-        
-        folder = folder.getFolder("INBOX");
-        if (folder == null)
-            throw new NullPointerException("Unable to get folder: " + folder);
-
-        // Get message count
-        folder.open(Folder.READ_WRITE);
-        int totalMessages = folder.getMessageCount();
-        if (totalMessages == 0) {
-            System.out.println("No messages found in inbox");
-            folder.close(false);
-            store.close();
-            return getEmails();
-        }
-        
-        // Get attributes & flags for all messages
-        Message[] messages = folder.getMessages();
-        FetchProfile fp = new FetchProfile();
-        fp.add(FetchProfile.Item.ENVELOPE);
-        fp.add(FetchProfile.Item.CONTENT_INFO);
-        fp.add(FetchProfile.Item.FLAGS);
-        fp.add("X-Mailer");
-        folder.fetch(messages, fp);
-        
-        // Process each message
-        for (int i = 0; i < messages.length; i++) {
-            process((MimeMessage)messages[i]);
-        }
-        
-        folder.close(true);
-        store.close();
-        
-        return getEmails();
-    }
-    
-    private void process(MimeMessage message) throws IOException, MessagingException {
-        MailRecord mailrec = new MailRecord();
-        Object genContent = message.getContent();
-
-        mailrec.setSubject(message.getSubject());
-        System.out.println("Recv: " + message.getSubject());
-        mailrec.setFrom(((Address)message.getFrom()[0]).toString());
-        
-        Address sentTo[] = message.getRecipients(Message.RecipientType.TO);
-        String to = new String(sentTo[0].toString());
-        for (int i = 1; i < sentTo.length; i++) {
-            to += "," + sentTo[i].toString();
-        }
-        mailrec.setSentTo(to);
-        
-        Address sentCc[] = message.getRecipients(Message.RecipientType.CC);
-        if (sentCc != null && sentCc.length > 0) {
-            String cc = new String(sentCc[0].toString());
-            for (int i = 1; i < sentCc.length; i++) {
-                cc += "," + sentCc[i].toString();
-            }
-            mailrec.setCC(cc);
-        }
-        
-        Address sentBcc[] = message.getRecipients(Message.RecipientType.BCC);
-        if (sentBcc != null && sentBcc.length > 0) {
-            String bcc = new String(sentBcc[0].toString());
-            for (int i = 1; i < sentBcc.length; i++) {
-                bcc += "," + sentBcc[i].toString();
-            }
-            mailrec.setBCC(bcc);
-        }
-        
-        mailrec.setReadFlag(message.isSet(Flags.Flag.SEEN));
-        
-        java.util.GregorianCalendar sentDate = new java.util.GregorianCalendar();
-        sentDate.setTime(message.getSentDate());
-        mailrec.setTime(sentDate);
+        if (genContent instanceof String) {
+           mailrec.setMessageBody(((String)genContent).replace('\r', ' '));
+        } /* endif */
         
         if (genContent instanceof Multipart) {
-            Multipart contents = (Multipart) genContent;
-            System.out.println("Multipart Email: " + contents.getCount() + " Parts");
-            
-            // Find body text (actual written message)
-            for (int i = 0; i < contents.getCount(); i++) {
-                System.out.println("Content Type: " + contents.getBodyPart(i).getContentType());
-                if (contents.getBodyPart(i).getContentType().indexOf("text/plain") >= 0) {
-                    Enumeration enum = message.getAllHeaders();
-                    while (enum.hasMoreElements()) {
-                        System.out.println(((Header)enum.nextElement()).getName() + ": " + ((Header)enum.nextElement()).getValue());
-                    }
-                    System.out.println("Body: " + contents.getBodyPart(i).getDataHandler().getContent());
-                    mailrec.setMessageBody((String)contents.getBodyPart(i).getDataHandler().getContent());
-                }
-                else {
-                    mailrec.setMessageBody("An undisplayable attachment was not included in the sync. User should check the email on the host machine for further information");
-                }
-            }
-        }
-        
-        getEmails().addElement(mailrec);
-    }
-    
-    public boolean equals(PopMail obj) {
-        boolean retValue = false;
-        
-        if (obj instanceof PopMail &&
-            this.getHost().equalsIgnoreCase(obj.getHost()) &&
-            this.getPort() == obj.getPort() &&
-            this.getUserid().equals(obj.getUserid()) &&
-            this.getPwd().equals(obj.getPwd())) {
-            retValue = true;
-        }
-        
-        return retValue;
-    }
-    
-    /** Getter for property emails.
-     * @return Value of property emails.
-     *
-     */
-    public java.util.Vector getEmails() {
-        if (emails == null) {
-            emails = new Vector(1,1);
-        }
-        return emails;
-    }
-    
-    /** Setter for property emails.
-     * @param emails New value of property emails.
-     *
-     */
-    public void setEmails(java.util.Vector emails) {
-        this.emails = emails;
-    }
-
-    /** Getter for property store.
-     * @return Value of property store.
-     *
-     */
-    public javax.mail.Store getStore() throws NoSuchProviderException {
-        if (store == null) {
-            setStore();
-        }
-        return store;
-    }
-    
-    /** Setter for property store.
-     * Gets store from session
-     *
-     */
-    public void setStore() throws NoSuchProviderException {
-        setStore(getSession().getStore("pop3"));
-    }
-    
-    /** Setter for property store.
-     * @param store New value of property store.
-     *
-     */
-    public void setStore(javax.mail.Store store) {
-        this.store = store;
-    }
-    
-    /** Getter for property session.
-     * @return Value of property session.
-     *
-     */
-    public javax.mail.Session getSession() {
-        if (session == null) {
-            setSession(Session.getDefaultInstance(getProps()));
-        }
-        return session;
-    }
-
-    /** Setter for property session.
-     * Sets session from default
-     *
-     */
-    public void setSession() {
-        getSession();
-    }
-    
-    /** Setter for property session.
-     * @param session New value of property session.
-     *
-     */
-    public void setSession(javax.mail.Session session) {
-        this.session = session;
-    }
-}
+            Multipart contents = (Multipart) genContent;
+            System.out.println("Multipart Email: " + contents.getCount() + " Parts");
+            
+            // Find body text (actual written message)
+            for (int i = 0; i < contents.getCount(); i++) {
+                System.out.println("Content Type: " + contents.getBodyPart(i).getContentType());
+                if (contents.getBodyPart(i).getContentType().indexOf("text/plain") >= 0) {
+                    Enumeration enum = message.getAllHeaders();
+                    while (enum.hasMoreElements()) {
+                        System.out.println(((Header)enum.nextElement()).getName() + ": " + ((Header)enum.nextElement()).getValue());
+                    }
+                    System.out.println("Body: " + contents.getBodyPart(i).getDataHandler().getContent());
+                    mailrec.setMessageBody((String)contents.getBodyPart(i).getDataHandler().getContent());
+                }
+                else {
+                    mailrec.setMessageBody("An undisplayable attachment was not included in the sync. User should check the email on the host machine for further information");
+                }
+            }
+        }
+        
+        getEmails().addElement(mailrec);
+    }
+    
+    public boolean equals(PopMail obj) {
+        boolean retValue = false;
+        
+        if (obj instanceof PopMail &&
+            this.getHost().equalsIgnoreCase(obj.getHost()) &&
+            this.getPort() == obj.getPort() &&
+            this.getUserid().equals(obj.getUserid()) &&
+            this.getPwd().equals(obj.getPwd())) {
+            retValue = true;
+        }
+        
+        return retValue;
+    }
+    
+    /** Getter for property emails.
+     * @return Value of property emails.
+     *
+     */
+    public java.util.Vector getEmails() {
+        if (emails == null) {
+            emails = new Vector(1,1);
+        }
+        return emails;
+    }
+    
+    /** Setter for property emails.
+     * @param emails New value of property emails.
+     *
+     */
+    public void setEmails(java.util.Vector emails) {
+        this.emails = emails;
+    }
+
+    /** Getter for property store.
+     * @return Value of property store.
+     *
+     */
+    public javax.mail.Store getStore() throws NoSuchProviderException {
+        if (store == null) {
+            setStore();
+        }
+        return store;
+    }
+    
+    /** Setter for property store.
+     * Gets store from session
+     *
+     */
+    public void setStore() throws NoSuchProviderException {
+        setStore(getSession().getStore("pop3"));
+    }
+    
+    /** Setter for property store.
+     * @param store New value of property store.
+     *
+     */
+    public void setStore(javax.mail.Store store) {
+        this.store = store;
+    }
+    
+    /** Getter for property session.
+     * @return Value of property session.
+     *
+     */
+    public javax.mail.Session getSession() {
+        if (session == null) {
+            setSession(Session.getDefaultInstance(getProps()));
+        }
+        return session;
+    }
+
+    /** Setter for property session.
+     * Sets session from default
+     *
+     */
+    public void setSession() {
+        getSession();
+    }
+    
+    /** Setter for property session.
+     * @param session New value of property session.
+     *
+     */
+    public void setSession(javax.mail.Session session) {
+        this.session = session;
+    }
+}
