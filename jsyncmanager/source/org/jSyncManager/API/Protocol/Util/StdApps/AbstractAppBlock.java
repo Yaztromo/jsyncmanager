@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractAppBlock.java,v 1.3 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: AbstractAppBlock.java,v 1.4 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ import org.jSyncManager.API.Protocol.Util.*;
 
 /** This interface provides the common method signatures for App Block classes.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 1.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+  * @version $Revision: 1.4 $
   */
 public abstract class AbstractAppBlock extends DLPBlock {
    /** An array to hold category information.                              */
@@ -65,7 +65,7 @@ public AbstractAppBlock(DLPBlock block) throws ParseException {
 
 /** Find a category info object, given the category ID.
  * @param categoryName the name of the category to search for.
- * @return Index of the category info block.
+ * @return the index of the category info block, or -1 if not found.
  */
 public int findCategoryInfoByName(String categoryName) {
    for(int j = 0; j < 16; j++) {
