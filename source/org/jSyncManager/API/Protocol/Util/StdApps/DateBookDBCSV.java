@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookDBCSV.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: DateBookDBCSV.java,v 1.8 2003/04/23 00:22:52 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -51,8 +51,9 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
  *
  */
 public class DateBookDBCSV extends DLPRecordCSV {
-   /** org.w3c.dom.Document document */
+    /** Name of CSV record type. */
    public static String CSVNAME = "jSyncManagerDateBookDB";
+   /** Transient copy of DateBookRecord input. */   
    public transient DateBookRecord record = null;
 
    private final static int typelist[] = {
@@ -96,21 +97,29 @@ public DateBookDBCSV()  {
 
 // --------------------------------------------------------------------------
     
-/** Create new DateBookDBCSV */
+/** Create new DateBookDBCSV with DateBookRecord input.
+ * @param rec DateBookRecord
+ */
 public DateBookDBCSV(DateBookRecord rec)  {
    this.record = rec;
 } // end-constructor
 
 // --------------------------------------------------------------------------
     
-/** Create new DateBookDBSCSV */
+/** Create new DateBookDBSCSV with File input.
+ * @param document File input.
+ * @throws IOException IOException thrown.
+ */
 public DateBookDBCSV(File document) throws java.io.IOException {
    super(document);
 } // end-constructor
 
 // --------------------------------------------------------------------------
     
-/** Create new DateBookDBCSV */
+/** Create new DateBookDBCSV with InputStreamReader stream input.
+ * @throws IOException IOException thrown.
+ * @param inputfile InputStreamReader input stream.
+ */
 public DateBookDBCSV(InputStreamReader inputfile) throws java.io.IOException {
    super(inputfile);
    readDocument(inputfile);
@@ -118,6 +127,10 @@ public DateBookDBCSV(InputStreamReader inputfile) throws java.io.IOException {
 
 // ==========================================================================
     
+/** Insert column data types.
+ * @param rec DateBookRecord input.
+ * @return Number of columns in the record.
+ */
 public int insertTypes(DateBookRecord rec) {
    record = rec;
    int col = 0;
@@ -132,6 +145,10 @@ public int insertTypes(DateBookRecord rec) {
 
 // --------------------------------------------------------------------------
     
+/** Insert titles columns from the DateBookRecord.
+ * @param rec DateBookRecord input.
+ * @return Number of columns in the record.
+ */
 public int insertTitles(DateBookRecord rec) {
    record = rec;
    int col = 0;
@@ -147,6 +164,9 @@ public int insertTitles(DateBookRecord rec) {
 
 // --------------------------------------------------------------------------
     
+/** Insert record into the database.
+ * @param rec DateBookRecord input.
+ */
 public void insertRecord(DateBookRecord rec) {
    this.record = rec;
    int col = 0;
@@ -211,7 +231,10 @@ public void insertRecord(DateBookRecord rec) {
 
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVDocument document. */
+/** Read JSCSVDocument document contents into database.
+ * @param inputfile InputStreamReader stream input.
+ * @throws IOException IOException thrown.
+ */
 public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
    super.readDocument(inputfile);
 } // end-method

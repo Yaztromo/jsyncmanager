@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBCSV.java,v 1.8 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: AddressDBCSV.java,v 1.9 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -32,17 +32,15 @@ import org.jSyncManager.API.Protocol.Util.StdApps.*;
 
 // ==========================================================================
 
-/**
- * This is a scanner of the AddressDB CSV tree.
- *
+/** This is a synchronization JConduit for the AddressDB database.
  * @see org.jSyncManager.API.Protocol.Util.JSCSVCell
  * @see org.jSyncManager.API.Protocol.Util.JSCSVDocument
  * @see org.jSyncManager.API.Protocol.Util.DLPRecordCSV
- *
  */
 public class AddressDBCSV extends DLPRecordCSV {
-   /** org.w3c.dom.Document document */
-   public static String XMLNAME = "jSyncManagerAddressDB";
+    /** Name of the CSV record type. */
+   public static String CSVNAME = "jSyncManagerAddressDB";
+   /** AddressRecord for this CSV conversion. */   
    public transient AddressRecord record = null;
    private transient int phone_title_ctr = 0;
    private transient int phone_ctr = 0;
@@ -106,28 +104,36 @@ public class AddressDBCSV extends DLPRecordCSV {
 
 // ==========================================================================
     
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
+   /** Create new AddressDBScanner. */
 public AddressDBCSV()  {
    super();
 } // end-constructor
 
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
+/** Create new AddressDBScanner with AddressRecord given.
+ * @param rec AddressRecord
+ */
 public AddressDBCSV(AddressRecord rec)  {
    this.record = rec;
 } // end-constructor
 
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
+/** Create new AddressDBScanner from File.
+ * @param document CSV Document file
+ * @throws IOException IOException thrown
+ */
 public AddressDBCSV(File document) throws java.io.IOException {
    super(document);
 } // end-constructor
 
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with org.w3c.dom.Document. */
+/** Create new AddressDBScanner with InputStreamReader stream.
+ * @param inputfile InputStreamReader input
+ * @throws IOException IOException thrown
+ */
 public AddressDBCSV(InputStreamReader inputfile) throws java.io.IOException {
    super(inputfile);
    readDocument(inputfile);
@@ -135,6 +141,10 @@ public AddressDBCSV(InputStreamReader inputfile) throws java.io.IOException {
 
 // ==========================================================================
     
+/** Insert column types from AddressRecord for CSV conversion and output.
+ * @param rec AddressRecord input
+ * @return Number of columns in record
+ */
 public int insertTypes(AddressRecord rec) {
    record = rec;
    int col = 0;
@@ -149,6 +159,10 @@ public int insertTypes(AddressRecord rec) {
 
 // --------------------------------------------------------------------------
     
+/** Insert titles
+ * @param rec AddressRecord
+ * @return Number of columns in titles
+ */
 public int insertTitles(AddressRecord rec) {
    record = rec;
    int col = 0;
@@ -164,6 +178,9 @@ public int insertTitles(AddressRecord rec) {
 
 // --------------------------------------------------------------------------
     
+/** Insert record into database
+ * @param rec AddressRecord
+ */
 public void insertRecord(AddressRecord rec) {
    this.record = rec;
    int col = 0;
@@ -279,7 +296,10 @@ public void insertRecord(AddressRecord rec) {
 
 // --------------------------------------------------------------------------
     
-/** Scan through JSCSVDocument document. */
+/** Scan through JSCSVDocument document.
+ * @param inputfile InputStreamReader
+ * @throws IOException IOException
+ */
 public void readDocument(InputStreamReader inputfile) throws java.io.IOException {
    super.readDocument(inputfile);
 } // end-method

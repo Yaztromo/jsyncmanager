@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AddressDBXML.java,v 1.7 2003/04/13 22:48:09 yaztromo Exp $
+// $Id: AddressDBXML.java,v 1.8 2003/04/23 00:22:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -36,15 +36,14 @@ import org.jdom.*;
 
 // ==========================================================================
     
-/**
- * This is a scanner of the AddressDB JDOM tree.
- *
+/** This is a synchronization JConduit for the AddressDB database.
  * @see org.jSyncManager.API.Protocol.Util.JSXMLDocument
  * @see org.jSyncManager.API.Protocol.Util.JSXMLElement
- *
  */
 public class AddressDBXML extends DLPRecordXML {
+    /** XML Database name. */    
     public static String XMLNAME = "jSyncManagerAddressDB";
+    /** AddressRecord type name. */    
     public static String RECORDNAME = "jSyncManagerAddressRecord";
     AddressRecord record = null;
     private static int phone_title_ctr = 0;
@@ -61,7 +60,9 @@ public AddressDBXML() {
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLDocument. */
+/** Create new AddressDBScanner with JSXMLDocument and given AddressRecord.
+ * @param rec AddressRecord
+ */
 public AddressDBXML(AddressRecord rec) {
    this();
    this.record = rec;
@@ -69,14 +70,20 @@ public AddressDBXML(AddressRecord rec) {
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLDocument. */
+/** Create new AddressDBScanner with JSXMLDocument.
+ * @param document The JSXMLDocument to be read and input.
+ */
 public AddressDBXML(JSXMLDocument document) {
    setDocument(document);
 } // end-constructor
     
 // --------------------------------------------------------------------------
     
-/** Create new AddressDBScanner with JSXMLDocument. */
+/** Create new AddressDBScanner with InputStreamReader stream input.
+ * @param inputfile InputStreamReader
+ * @throws JDOMException JDOMException thrown.
+ * @throws IOException IOException thrown.
+ */
 public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    super(inputfile);
    readDocument(inputfile);
@@ -84,6 +91,10 @@ public AddressDBXML(InputStreamReader inputfile) throws org.jdom.JDOMException, 
     
 // ==========================================================================
     
+/** Insert AddressRecord into database.
+ * @param rec AddressRecord input.
+ * @return Return the AddressRecord for further processing.
+ */
 public AddressRecord insertRecord(AddressRecord rec) {
    this.record = rec;
 
@@ -161,6 +172,9 @@ public AddressRecord insertRecord(AddressRecord rec) {
     
 // --------------------------------------------------------------------------
     
+/** Get the complete DTD for this database.
+ * @return String containing complete DTD, delimited by System.Properties.line.separator
+ */
 public String getDTD() {
    String dtd = "<!ELEMENT " + XMLNAME + " (" + RECORDNAME + "*)>\n";
    dtd += "\t<!ELEMENT " + RECORDNAME + " (" + super.RECORDNAME + ", ";
@@ -188,7 +202,11 @@ public String getDTD() {
 
 // --------------------------------------------------------------------------
     
-/** Scan through JSXMLDocument document. */
+/** Read JSXMLDocument through InputStreamReader.
+ * @param inputfile InputStreamReader input.
+ * @throws JDOMException JDOMException thrown.
+ * @throws IOException IOException thrown.
+ */
 public void readDocument(InputStreamReader inputfile) throws org.jdom.JDOMException, IOException {
    super.readDocument(inputfile);
    JSXMLElement element = (JSXMLElement)this.getRootElement();
