@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: LogJFrame.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: LogJFrame.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -42,8 +42,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The Log Frame.
   * This class contains the frame for the sync log.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
 public final class LogJFrame extends JFrame {
@@ -169,7 +169,7 @@ public final class LogJFrame extends JFrame {
       chooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
       int returnValue = chooser.showSaveDialog(this);
 
-      if (returnValue == chooser.APPROVE_OPTION) {
+      if (returnValue == JFileChooser.APPROVE_OPTION) {
          try {
             // Save the log file to disk
             File file = chooser.getSelectedFile();

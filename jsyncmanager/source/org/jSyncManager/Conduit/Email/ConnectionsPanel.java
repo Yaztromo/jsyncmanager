@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConnectionsPanel.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: ConnectionsPanel.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -35,8 +35,8 @@ import java.util.*;
 /** The GUI configuration panel class for the Email jConduit.
   * This class provides the panel for configuring the Email jConduit.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 public class ConnectionsPanel extends javax.swing.JPanel {
    private javax.swing.JTextField txtHost;
@@ -378,7 +378,7 @@ public class ConnectionsPanel extends javax.swing.JPanel {
 // --------------------------------------------------------------------------
 
    private void txtPortKeyTyped(java.awt.event.KeyEvent evt) {
-      if (!evt.isActionKey() && !Character.isDigit(evt.getKeyChar()) && evt.getKeyChar() != evt.VK_BACK_SPACE) {
+      if (!evt.isActionKey() && !Character.isDigit(evt.getKeyChar()) && evt.getKeyChar() != java.awt.event.KeyEvent.VK_BACK_SPACE) {
          evt.consume();
       }
    } // end-method
@@ -1062,7 +1062,7 @@ public class ConnectionsPanel extends javax.swing.JPanel {
       frame.getContentPane().add(new ConnectionsPanel());
       frame.setSize(400,400);
       frame.setVisible(true);
-      frame.setDefaultCloseOperation(frame.DISPOSE_ON_CLOSE);
+      frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
    } // end-method
     
 // --------------------------------------------------------------------------

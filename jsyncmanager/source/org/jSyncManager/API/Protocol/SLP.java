@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SLP.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
+// $Id: SLP.java,v 3.2 2003/10/30 00:11:10 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,8 +36,8 @@ import java.io.PrintStream;
 /** The Serial Link Protocol Handler class.
   * This class provides the black-box for handling SLP packets.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
-  * @version $Revision: 3.0001 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/30 00:11:10 $.
+  * @version $Revision: 3.2 $
   */
 
 public class SLP {
@@ -64,7 +64,7 @@ public class SLP {
 						stringbuffer.append(nextPktObj.toString());
 						System.err.println(stringbuffer.toString());
 					}
-               if (this.interrupted()) {
+               if (Thread.interrupted()) {
                   // This thread has been interrupted -- abort output.
                   continue;
                } /* endif */

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JSCSVCell.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: JSCSVCell.java,v 3.0001 2003/10/29 19:39:16 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -38,8 +38,8 @@ import java.util.GregorianCalendar;
  * for all the data items.
  * All binary values will be encoded using the "0x<hex>;" XML-compatible encoding.
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
- * @version $Revision: 1.1 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:16 $.
+ * @version $Revision: 3.0001 $
  */
 
 public class JSCSVCell extends java.lang.Object implements java.io.Serializable {
@@ -69,7 +69,8 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     };
     
     private String value = null;
-    private static String valueseparator = "\n";
+    private static String DEFAULT_VALUE_SEPARATOR = "\n";
+    private String valueseparator = DEFAULT_VALUE_SEPARATOR;
     private int type = 0;
     
     // ==========================================================================
@@ -485,7 +486,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Getter for property value.
      * @return String Value of property value.
      */
-    public java.lang.String getValue() {
+    public String getValue() {
         return value;
     } // end-method
     
@@ -494,7 +495,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Setter for property value.
      * @param value New String value of property value.
      */
-    public void setValue(java.lang.String value) {
+    public void setValue(String value) {
         this.value = value;
     } // end-method
     
@@ -531,7 +532,7 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Getter for property valueseparator.
      * @return Value of property valueseparator.
      */
-    public static java.lang.String getValueseparator() {
+    public String getValueseparator() {
         return valueseparator;
     } // end-method
     
@@ -540,8 +541,26 @@ public class JSCSVCell extends java.lang.Object implements java.io.Serializable 
     /** Setter for property valueseparator.
      * @param valueseparator New String value of property valueseparator.
      */
-    public void setValueseparator(java.lang.String valueseparator) {
+    public void setValueseparator(String valueseparator) {
         this.valueseparator = valueseparator;
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    /** Getter for the default value separator.
+     * @return Value of the default value separator.
+     */
+    public static String getDefaultValueseparator() {
+        return DEFAULT_VALUE_SEPARATOR;
+    } // end-method
+    
+    // --------------------------------------------------------------------------
+    
+    /** Setter for property valueseparator.
+     * @param valueseparator New String value of property valueseparator.
+     */
+    public static void setDefaultValueseparator(String valueseparator) {
+        DEFAULT_VALUE_SEPARATOR = valueseparator;
     } // end-method
     
     // ==========================================================================

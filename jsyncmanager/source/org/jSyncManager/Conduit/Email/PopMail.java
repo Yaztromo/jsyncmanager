@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: PopMail.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: PopMail.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 
 /** A class for handling POP e-mail for the Email jConduit.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 public class PopMail extends Email_Base {
    private transient Session session = null;
@@ -336,8 +336,8 @@ public class PopMail extends Email_Base {
      * @return Value of property messages.
      */
    public Vector getMsgs() {
-      if (this.msgs == null) {
-         this.msgs = new Vector(1,1);
+      if (PopMail.msgs == null) {
+         PopMail.msgs = new Vector(1,1);
       }
       return this.msgs;
    } // end-method

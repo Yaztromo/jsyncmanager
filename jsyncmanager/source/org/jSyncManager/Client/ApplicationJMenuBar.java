@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJMenuBar.java,v 1.1 2003/10/29 18:11:09 yaztromo Exp $
+// $Id: ApplicationJMenuBar.java,v 3.0001 2003/10/29 19:39:17 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Threads.Synchronizer;
 /** The main menu bar class.
   * This class handled the menu bar for the jSyncmanager Swing GUI.
   * @author Ian DALLAS 
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 18:11:09 $.
-  * @version $Revision: 1.1 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/10/29 19:39:17 $.
+  * @version $Revision: 3.0001 $
   */
 
 public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInterface {
@@ -98,9 +98,9 @@ public final class ApplicationJMenuBar extends JMenuBar implements LogStreamInte
       about       = new JMenuItem(rb.getString("about_jsyncmanager"));
 
       JMenu     onSync      = new JMenu(rb.getString("sync_type"));
-      synchronize = new JRadioButtonMenuItem(this.ON_SYNC_STANDARD_SYNC);
-      backup      = new JRadioButtonMenuItem(this.ON_SYNC_BACKUP);
-   	restore     = new JRadioButtonMenuItem(this.ON_SYNC_RESTORE);
+      synchronize = new JRadioButtonMenuItem(ApplicationJMenuBar.ON_SYNC_STANDARD_SYNC);
+      backup      = new JRadioButtonMenuItem(ApplicationJMenuBar.ON_SYNC_BACKUP);
+   	restore     = new JRadioButtonMenuItem(ApplicationJMenuBar.ON_SYNC_RESTORE);
 
       onSyncOptionsGroup = new ButtonGroup();
       onSyncOptionsGroup.add(synchronize);

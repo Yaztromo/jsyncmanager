@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: SmtpMail.java,v 3.2 2003/12/31 22:21:37 dingodave Exp $
+// $Id: SmtpMail.java,v 3.3 2004/01/01 16:44:47 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Email;
@@ -38,8 +38,8 @@ import org.jSyncManager.API.Conduit.ConduitHandler;
 
 /** Class to implement sending of email via SMTP.
  * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: dingodave $ on $Date: 2003/12/31 22:21:37 $.
- * @version $Revision: 3.2 $
+ * <br>Last modified by: $Author: dingodave $ on $Date: 2004/01/01 16:44:47 $.
+ * @version $Revision: 3.3 $
  */
 public class SmtpMail extends Email_Base {
    private static Session session = null;
@@ -164,7 +164,7 @@ public class SmtpMail extends Email_Base {
       
       msg.setContent(mp);
       try {
-         transport.send(msg);
+         Transport.send(msg);
       } catch (SendFailedException exc) {
          String tmpstr = exc.getMessage() + "\n" + exc.getInvalidAddresses();
          postToLog(handler, tmpstr);
@@ -249,7 +249,7 @@ public class SmtpMail extends Email_Base {
     * @param session New value of property session.
     */
    public void setSession(javax.mail.Session session) {
-      this.session = session;
+      SmtpMail.session = session;
    } // end-method
    
    // --------------------------------------------------------------------------
