@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 1.4 2003/06/04 07:21:33 yaztromo Exp $
+// $Id: Launcher.java,v 1.5 2003/06/18 05:32:16 dingodave Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -43,8 +43,8 @@ import java.util.ResourceBundle;
   * <DT>Lists the possible targets.</DT>
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: dingodave $.
+  * @version $Revision: 1.5 $
   */
 
 public class Launcher {
@@ -152,7 +152,7 @@ private static void showHelp(String prefix) {
       System.exit(99);
    } /* endcatch */
 
-   for (int j=0;j<i;j++) System.err.println(rb.getString(prefix+j));
+   for (int j=0;j<i;j++) System.out.println(rb.getString(prefix+j));
    
    return;
 } // end-static-method
