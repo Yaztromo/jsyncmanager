@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.5 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: Server.java,v 3.6 2004/07/14 04:43:20 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -44,8 +44,8 @@ import java.util.zip.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:43:20 $.
+  * @version $Revision: 3.6 $
   */
 
 public class Server implements SynchronizerListener {
@@ -59,6 +59,9 @@ public class Server implements SynchronizerListener {
    private Properties props=new Properties();
    private ServerSocket tcpConnListener;
    private int tcpMaxConnections = -1;    // -1 == unlimited connections
+   
+   /** The default filename for the jConduit serialization file.  */
+   public static final String JCONDUIT_FILE = "jsyncmanserver.jconduits";
 
 // --------------------------------------------------------------------------
 
@@ -380,7 +383,7 @@ public class Server implements SynchronizerListener {
      */
    private void loadConduits(String path) {
       try {
-         FileInputStream fis2 = new FileInputStream(path + "jsyncmanserver.jconduits");
+         FileInputStream fis2 = new FileInputStream(path + JCONDUIT_FILE);
          InflaterInputStream inflaterinputstream = new InflaterInputStream(fis2);
          ObjectInputStream objectinputstream = new ObjectInputStream(inflaterinputstream);
          conduits = (Vector)objectinputstream.readObject();

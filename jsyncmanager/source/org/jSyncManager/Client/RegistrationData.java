@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: RegistrationData.java,v 3.2 2003/11/20 18:16:38 yaztromo Exp $
+// $Id: RegistrationData.java,v 3.3 2004/07/14 04:31:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -45,8 +45,8 @@ import org.jSyncManager.API.Conduit.ConduitNotFoundException;
   * This class can be used by developers for auto-installing jConduits
   * when the jSyncManager is not active.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2003/11/20 18:16:38 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
+  * @version $Revision: 3.3 $
   */
 
 public final class RegistrationData implements Serializable {
@@ -64,6 +64,12 @@ public final class RegistrationData implements Serializable {
    private boolean configured = false;
    private boolean useFrameFlag=false;
    private SLPTransportInterface transport=null;
+   
+   /** The name of the default jConduit storage file.       */
+   public static String JCONDUIT_FILE = "jsyncman.jconduits";
+
+   /** The name off the ddefault preferences file.          */
+   public static String PREFERENCES_FILE = "jsyncman.prefs";
 
 // ==========================================================================
 
@@ -80,7 +86,7 @@ public final class RegistrationData implements Serializable {
    protected void finalize() throws Throwable {
       String s = Synchronizer.getHomeDirectory();
       String s1 = System.getProperty("file.separator");
-      FileOutputStream fileoutputstream = new FileOutputStream(s + s1 + "jsyncman.prefs");
+      FileOutputStream fileoutputstream = new FileOutputStream(s + s1 + PREFERENCES_FILE);
       DeflaterOutputStream deflateroutputstream = new DeflaterOutputStream(fileoutputstream);
       ObjectOutputStream objectoutputstream = new ObjectOutputStream(fileoutputstream);
       objectoutputstream.writeObject(this);
@@ -237,7 +243,7 @@ public final class RegistrationData implements Serializable {
       String s1 = System.getProperty("file.separator");
    
       try {
-         FileInputStream fis1 = new FileInputStream(s + s1 + "jsyncman.prefs");
+         FileInputStream fis1 = new FileInputStream(s + s1 + PREFERENCES_FILE);
          InflaterInputStream inflaterinputstream = new InflaterInputStream(fis1);
          ObjectInputStream objectinputstream = new ObjectInputStream(inflaterinputstream);
          registrationdata = (RegistrationData)objectinputstream.readObject();
@@ -249,7 +255,7 @@ public final class RegistrationData implements Serializable {
       }
 
       try {
-         FileInputStream fis2 = new FileInputStream(s + s1 + "jsyncman.jconduits");
+         FileInputStream fis2 = new FileInputStream(s + s1 + JCONDUIT_FILE);
          InflaterInputStream inflaterinputstream = new InflaterInputStream(fis2);
          ObjectInputStream objectinputstream = new ObjectInputStream(inflaterinputstream);
          registrationdata.conduits = (Vector)objectinputstream.readObject();
@@ -301,7 +307,7 @@ public final class RegistrationData implements Serializable {
       configured=true;
       String s = Synchronizer.getHomeDirectory();
       String s1 = System.getProperty("file.separator");
-      FileOutputStream fis1 = new FileOutputStream(s + s1 + "jsyncman.prefs");
+      FileOutputStream fis1 = new FileOutputStream(s + s1 + PREFERENCES_FILE);
       DeflaterOutputStream deflateroutputstream = new DeflaterOutputStream(fis1);
       ObjectOutputStream objectoutputstream = new ObjectOutputStream(deflateroutputstream);
       objectoutputstream.writeObject(this);
@@ -309,7 +315,7 @@ public final class RegistrationData implements Serializable {
       deflateroutputstream.close();
       fis1.close();
 
-      FileOutputStream fis2 = new FileOutputStream(s + s1 + "jsyncman.jconduits");
+      FileOutputStream fis2 = new FileOutputStream(s + s1 + JCONDUIT_FILE);
       deflateroutputstream = new DeflaterOutputStream(fis2);
       objectoutputstream = new ObjectOutputStream(deflateroutputstream);
       objectoutputstream.writeObject(conduits);
