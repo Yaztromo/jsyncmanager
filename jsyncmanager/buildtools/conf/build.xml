@@ -220,9 +220,9 @@
       </jar>
    </target>
 
-   <target name="jconduitjar" depends="init, dist.init, compile"
+   <target name="jconduitjar" depends="init, dist.init, compile, apijar"
             description="Creates a jar containing the org.jSyncManager.Conduit package (and sub-packages)">
-      <jar destfile="${dist.lib.dir}/${jconduit.jar}" manifest="${jconduit.manifest.file}" index="true">
+      <jar destfile="${dist.lib.dir}/${jconduit.jar}" manifest="${jconduit.manifest.file}" index="false">
          <fileset dir="${basedir}">
          	   <include name="LICENSE"/>
          </fileset>
