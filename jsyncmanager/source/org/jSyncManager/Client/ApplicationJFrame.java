@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ApplicationJFrame.java,v 3.5 2004/10/08 05:51:17 yaztromo Exp $
+// $Id: ApplicationJFrame.java,v 3.6 2004/11/14 19:34:46 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client;
@@ -32,6 +32,7 @@ import java.io.*;
 import java.util.ResourceBundle;
 
 import org.jSyncManager.API.Threads.*;
+import org.jSyncManager.API.Tools.LogStream;
 import org.jSyncManager.Conduit.DefaultConduit;
 import org.jSyncManager.API.Conduit.AbstractConduit;
 import org.jSyncManager.API.Protocol.Util.*;
@@ -43,8 +44,8 @@ import org.jSyncManager.Client.GUIParts.*;
 /** The main jSyncManager Frame.
   * This class contains the main jSyncManager Swing GUI frame.
   * @author Ian DALLAS
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/08 05:51:17 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/14 19:34:46 $.
+  * @version $Revision: 3.6 $
   */
 
 public final class ApplicationJFrame extends JFrame implements WindowListener, SynchronizerListener, TransportChangedListener, ActionListener {
@@ -58,7 +59,7 @@ public final class ApplicationJFrame extends JFrame implements WindowListener, S
    private Thread syncThread = null;
    private RegistrationData prefs = null;
    private StatusDialog statusdlg = new StatusDialog(this, false);
-   private PrintWriter statusStream=new PrintWriter(new org.jSyncManager.Client.LogStream(statusdlg));
+   private PrintWriter statusStream=new PrintWriter(new LogStream(statusdlg));
    private RestoreDialog restoreDlg = null;
    private ResourceBundle rb=ResourceBundle.getBundle("org.jSyncManager.Client.Resources.Text.JSyncManClientResources");
 

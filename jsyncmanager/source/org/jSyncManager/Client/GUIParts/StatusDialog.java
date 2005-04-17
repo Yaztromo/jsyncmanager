@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: StatusDialog.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: StatusDialog.java,v 3.3 2005/02/11 20:11:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Client.GUIParts;
@@ -29,14 +29,15 @@ import java.awt.*;
 import java.util.ResourceBundle;
 import javax.swing.*;
 import org.jSyncManager.Client.*;
+import org.jSyncManager.API.Tools.LogStreamInterface;
 
 // ==========================================================================
 
 /** The synchronization status pop-up dialog class.
   * This class displays the synchronization status dialog during synchronization.
   * @author Dave BARTMESS &lt;dbartmess@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/02/11 20:11:31 $.
+  * @version $Revision: 3.3 $
   */
 public class StatusDialog extends javax.swing.JDialog implements LogStreamInterface {
    private ResourceBundle resEnglishStrings = (java.util.ResourceBundle)java.util.ResourceBundle.getBundle("org.jSyncManager.Client.GUIParts.Resources.Text.StatusDialogResources");
