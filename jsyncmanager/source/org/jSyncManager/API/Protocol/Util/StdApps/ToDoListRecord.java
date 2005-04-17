@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListRecord.java,v 3.4 2004/10/12 17:12:35 yaztromo Exp $
+// $Id: ToDoListRecord.java,v 3.5 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** This class represents a ToDoList record.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:12:35 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+  * @version $Revision: 3.5 $
   */
 public class ToDoListRecord extends DLPRecord {
    private Calendar dueDate;
@@ -78,7 +78,7 @@ public ToDoListRecord(DLPRecord record) throws ParseException {
 /** Generate the raw data block from the existing fields.
   */
 protected synchronized void generateData() {
-   data = new byte[6 + description.length() + note.length()];
+   data = new byte[5 + description.length() + note.length()];
    int k = 0;
    int l = 65535;
    if(hasDueDate()) l = DLP_Date.calendar2DateType(dueDate);
