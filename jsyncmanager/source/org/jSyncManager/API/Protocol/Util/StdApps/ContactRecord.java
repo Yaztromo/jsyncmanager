@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ContactRecord.java,v 3.1 2005/01/04 18:46:54 yaztromo Exp $
+// $Id: ContactRecord.java,v 3.10 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -39,16 +39,19 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * A class to represent the structure and data of a record from the Contact handheld application only for Palm T5
  * 
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt; <br>
- *         Last modified by: $Author: yaztromo $ on $Date: 2005/01/04 18:46:54 $.
- * @version $Revision: 3.1 $
+ *         Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+ * @version $Revision: 3.10 $
  */
 
 //TODO Photo-Support is missing
 //TODO birthday-reminder-support is missing
 
 public class ContactRecord extends DLPRecord {
-   /** The maximum number of phone/fax/mobile/e-mail fields. */
-   public static final int MAX_PHONES = 7;
+	   /** The maximum number of phone/fax/mobile/e-mail fields. */
+	   public static final int MAX_PHONES = 7;
+
+	   /** The maximum number of address fields. */
+	   public static final int MAX_ADDRESSES = 3;
 
    /** The maximum number of custom fields allowed. */
    public static final int MAX_CUSTOMFIELDS = 9;
@@ -57,11 +60,8 @@ public class ContactRecord extends DLPRecord {
    public static final int MAX_PHONELABELS = 8;
 
    /** The maximum number of instantmessangers allowed. */
-   public static final int MAX_IM = 2;
+   public static final int MAX_INSTANTMESSENGERS = 2;
    
-   /** The maximum number of instantmassenger labels allowed. */
-   public static final int MAX_IMLABELS = 5;
-
    private static java.util.ResourceBundle resJSyncManResources = java.util.ResourceBundle.getBundle("org.jSyncManager.API.Resources.Text.JSyncManAPIResources");
    private String surname = null;
    private String givenName = null;
@@ -70,8 +70,9 @@ public class ContactRecord extends DLPRecord {
    private Date birthday = null;
    private boolean birthday_reminder=false;
    private String company = null;
+   private java.lang.String[] addresses = new String[MAX_ADDRESSES];
    private java.lang.String[] phones = new String[MAX_PHONES];
-   private java.lang.String[] im = new String[MAX_IM];
+   private java.lang.String[] instantmessengers = new String[MAX_INSTANTMESSENGERS];
    private String website = null;
 
    private String private_address = null;
@@ -96,20 +97,21 @@ public class ContactRecord extends DLPRecord {
    private long contentFlags = 0;
    private int displayForList = 0;
    private int[] phoneFieldOrders = new int[MAX_PHONES];
-   private int[] instantmessangerFieldOrders = new int[MAX_IM];
+   private int[] instantmessengerFieldOrders = new int[MAX_INSTANTMESSENGERS];
+   private int[] addressFieldOrders = new int[MAX_ADDRESSES];
 
    // Record flags
    // Note: the first 13 bits are currently unused.
 
    /** A flag to denote that a birthday is present in this record. */
-   public static final long BIRTHDAY_FLAG_1         =   0x00000800;//TODO why 2?
-   public static final long BIRTHDAY_FLAG_2         =   0x00001000;//TODO why 2?
+   public static final long BIRTHDAY_FLAG_1         =   0x00000800;//TODO why 2 times?
+   public static final long BIRTHDAY_FLAG_2         =   0x00001000;//TODO why 2 times?
 
    /** A flag to denote that a birthday-reminder is present in this record. */
    public static final long BIRTHDAY_REMEMBER_FLAG  =   0x00002000;
 
    /** A flag to denote that a photo is present in this record. */
-   public static final long PHOTO_FLAG  =   0x00000000;//TODO seems not to be filled?!
+   public static final long PHOTO_FLAG  =   0x00000000;//TODO seems to be not filled?!
 
    /** A flag to denote that a note is present in this record. */
    public static final long NOTE_FLAG         =   0x00000400;
@@ -345,8 +347,8 @@ public synchronized void generateData() {
    if (checkFlags(COMPANY_FLAG)) size+=company.length()+1;
    if (checkFlags(TITLE_FLAG)) size+=title.length()+1;
    
-   if (checkFlags(IM1_FLAG)) size+=im[0].length()+1;
-   if (checkFlags(IM2_FLAG)) size+=im[1].length()+1;
+   if (checkFlags(IM1_FLAG)) size+=instantmessengers[0].length()+1;
+   if (checkFlags(IM2_FLAG)) size+=instantmessengers[1].length()+1;
    if (checkFlags(WEBSITE_FLAG)) size+=website.length()+1;
 
    if (checkFlags(PHONE1_FLAG)) size+=phones[0].length()+1;
@@ -398,24 +400,22 @@ public synchronized void generateData() {
    	}
    }
 
-//TODO if (checkFlags(BIRTHDAY_REMEMBER_FLAG)) size+=1; //correct?
+//TODO if (checkFlags(BIRTHDAY_REMEMBER_FLAG)) size+=1; //XXX correct?
 
    data=new byte[size];
    
    // Next, add in the two bitmapped fields
    data[i++]=0;
-   data[i++]=(byte)((displayForList << 4) | (byte)phoneFieldOrders[6]);
+   
+   
    data[i++]=(byte)((phoneFieldOrders[5] << 4) | (byte)phoneFieldOrders[4]);
    data[i++]=(byte)((phoneFieldOrders[3] << 4) | (byte)phoneFieldOrders[2]);
    data[i++]=(byte)((phoneFieldOrders[1] << 4) | (byte)phoneFieldOrders[0]);
+   data[i++]=(byte)((phoneFieldOrders[6] << 4) | (byte)addressFieldOrders[2]);
 
-//TODO why 3 empty-bytes?
-   //seems to be imFieldOrders and addressFieldOrders
-   //confirmed!
-   //TODO set them correctly
- data[i++]=0;
- data[i++]=0;
- data[i++]=0;
+   data[i++]=(byte)((addressFieldOrders[1] << 4) | (byte)addressFieldOrders[0]);
+   data[i++]=0;
+   data[i++]=(byte)((instantmessengerFieldOrders[1] << 4) | (byte)instantmessengerFieldOrders[0]);
 
    i = UnsignedByte.copyLongToByteArray(contentFlags, data, i);
 
@@ -503,14 +503,14 @@ public synchronized void generateData() {
  }
 
    if (checkFlags(IM1_FLAG)) {
-    byte[] temp=im[0].getBytes();
+    byte[] temp=instantmessengers[0].getBytes();
     System.arraycopy(temp, 0, data, i, temp.length);
     i+=temp.length;
     data[i++]=0;
  }
    
    if (checkFlags(IM2_FLAG)) {
-    byte[] temp=im[1].getBytes();
+    byte[] temp=instantmessengers[1].getBytes();
     System.arraycopy(temp, 0, data, i, temp.length);
     i+=temp.length;
     data[i++]=0;
@@ -889,7 +889,7 @@ public int[] getPhoneFields() {
  * Gets the specified phone field type.
  * 
  * @param i
- *            the index of the phone field tyte to query.
+ *            the index of the phone field type to query.
  * @return the phone field type indentifier.
  */
 public int getPhoneField(int i) {
@@ -899,20 +899,66 @@ public int getPhoneField(int i) {
 //--------------------------------------------------------------------------
 
 /**
- * Gets the title for the specified instantmessanger field. This method will check the instantmessanger field type for
+ * Gets the specified instantmessenger field type.
+ * 
+ * @param i
+ *            the index of the instantmessenger field type to query.
+ * @return the instantmassenger field type indentifier.
+ */
+public int getInstantmessengerField(int i) {
+   return instantmessengerFieldOrders[i%MAX_INSTANTMESSENGERS];
+} // end-method
+
+//--------------------------------------------------------------------------
+
+/**
+ * Gets the specified address field type.
+ * 
+ * @param i
+ *            the index of the address field type to query.
+ * @return the address field type indentifier.
+ */
+public int getAddressField(int i) {
+   return addressFieldOrders[i%MAX_ADDRESSES];
+} // end-method
+
+//--------------------------------------------------------------------------
+
+/**
+ * Gets the title for the specified address field. This method will check the address field type for the selected field
+ * ID, and will return the name of this field.
+ * 
+ * @param fieldID
+ *            the ID of the field to retreive the name for.
+ * @return the title for the specified address field.
+ */
+
+public String getAddressFieldTitle(int fieldID) {
+   switch(fieldID % MAX_ADDRESSES) {
+    case 0:  return resJSyncManResources.getString("Address_Private"); 
+    case 1:  return resJSyncManResources.getString("Address_Work"); 
+    case 2:  return resJSyncManResources.getString("Address_Other"); 
+    default: return resJSyncManResources.getString("Address_Unknown")+" ("+fieldID+"):"; 
+   }
+} // end-method
+// --------------------------------------------------------------------------
+
+/**
+ * Gets the title for the specified instantmessenger field. This method will check the instantmessenger field type for
  * the selected field ID, and will return the name of this field.
  * 
  * @param fieldID
  *            the ID of the field to retreive the name for.
- * @return the title for the specified instantmessanger field.
+ * @return the title for the specified instantmessenger field.
  */
+
 public String getInstantmessangerFieldTitle(int fieldID) {
-   switch(fieldID % MAX_IMLABELS) {
-      case 0:  return resJSyncManResources.getString("AIM"); 
-      case 1:  return resJSyncManResources.getString("MSN"); 
-      case 2:  return resJSyncManResources.getString("Yahoo"); 
-      case 3:  return resJSyncManResources.getString("AOL ICQ"); 
-      case 4:  return resJSyncManResources.getString("IM"); 
+   switch((fieldID+1) % MAX_INSTANTMESSENGERS) {
+      case 1:  return resJSyncManResources.getString("AIM"); 
+      case 2:  return resJSyncManResources.getString("MSN"); 
+      case 3:  return resJSyncManResources.getString("Yahoo"); 
+      case 4:  return resJSyncManResources.getString("AOL_ICQ"); 
+      case 5:  return resJSyncManResources.getString("IM"); 
       default: return resJSyncManResources.getString("Unknown")+" ("+fieldID+"):"; 
    }
 } // end-method
@@ -966,7 +1012,7 @@ public java.lang.String getPhones(int i) {
 
 //--------------------------------------------------------------------------
 public java.lang.String getInstantmessanger(int i) {
-	   return im[i%MAX_IM];
+	   return instantmessengers[i%MAX_INSTANTMESSENGERS];
 	} // end-method
 
 //--------------------------------------------------------------------------
@@ -1020,6 +1066,7 @@ public String getOtherProvince() {
  * that this method is identical to calling getProvince().
  * 
  * @return the information from the state field, or null if it's not present.
+ * @see ContactRecord#getProvince
  */
 public String getPrivateState() {
    return private_province;
@@ -1109,24 +1156,25 @@ protected void parseFields() throws ParseException {
       return;
    }
    
-   displayForList=(byte)((data[i]&0xF0)/0x10);
+   phoneFieldOrders[5]=(byte)((data[i]&0xF0)/0x10);
 
-   phoneFieldOrders[6]=data[i++]&0x0F;
-   phoneFieldOrders[5]=(byte)((data[i]&0xF0) >> 4);
    phoneFieldOrders[4]=data[i++]&0x0F;
    phoneFieldOrders[3]=(byte)((data[i]&0xF0) >> 4);
    phoneFieldOrders[2]=data[i++]&0x0F;
    phoneFieldOrders[1]=(byte)((data[i]&0xF0) >> 4);
    phoneFieldOrders[0]=data[i++]&0x0F;
 
-// TODO read the flags for instantmessangerFieldOrder/"Address-Type"
-   System.out.println("Einlesen 1->"+(data[i++]&0x0F));
-   System.out.println("Einlesen 2->"+(byte)((data[i]&0xF0) >> 4));
-   System.out.println("Einlesen 3->"+(data[i++]&0x0F));
-   System.out.println("Einlesen 4->"+(byte)((data[i]&0xF0) >> 4));
-   System.out.println("Einlesen 5->"+(data[i++]&0x0F));
-   System.out.println("Einlesen 6->"+(byte)((data[i]&0xF0) >> 4));
-   System.out.println("-----");
+   phoneFieldOrders[6]=(byte)((data[i]&0xF0) >> 4);
+   addressFieldOrders[2]=data[i++]&0x0F;
+
+
+   addressFieldOrders[1]=(byte)((data[i]&0xF0) >> 4);
+   addressFieldOrders[0]=(data[i++]&0x0F);
+   int dummy1 = (byte)((data[i]&0xF0) >> 4);
+   int dummy2 = (data[i++]&0x0F);
+   instantmessengerFieldOrders[1]=(byte)((data[i]&0xF0) >> 4);
+   instantmessengerFieldOrders[0]=(data[i++]&0x0F);
+
 //      i+=3;
 
       // Next 8 bytes denote which entries are present
@@ -1136,8 +1184,6 @@ protected void parseFields() throws ParseException {
 
    i++;               // Skip alignment byte
 
-//
-//   System.out.println(i);
    if (checkFlags(SURNAME_FLAG)) {
    	// Parse out the surname
       temp=new byte[256];
@@ -1147,16 +1193,9 @@ protected void parseFields() throws ParseException {
       }
       i++;
       surname=StringManipulator.strip(new String(temp));
+
    }
    else surname = null;
-
-//   System.out.println("DEBUG: "+surname);
-//   System.out.println("DEBUG: "+Long.toBinaryString(contentFlags));
-// System.out.println("DEBUG: "+contentFlags);
-// System.out.println("DEBUG: "+TITLE_FLAG);
-//   System.out.println("DEBUG: "+checkFlags(NOTE_FLAG));
-//   System.out.println("DEBUG: "+checkFlags(PHOTO_FLAG));
-//   System.out.println("------");
 
    if (checkFlags(GIVENNAME_FLAG)) {
       // Parse out the given name
@@ -1169,8 +1208,6 @@ protected void parseFields() throws ParseException {
       givenName=StringManipulator.strip(new String(temp));
    }
    else givenName = null;
-//   System.out.println(givenName);
-//   System.out.println("-----");
 
    if (checkFlags(COMPANY_FLAG)) {
       // Parse out the company
@@ -1288,9 +1325,9 @@ protected void parseFields() throws ParseException {
        temp[j++]=data[i++];
     }
     i++;
-    im[0]=StringManipulator.strip(new String(temp));
+    instantmessengers[0]=StringManipulator.strip(new String(temp));
  }
- else im[0] = null;
+ else instantmessengers[0] = null;
 
    if (checkFlags(IM2_FLAG)) {
     temp=new byte[256];
@@ -1299,9 +1336,9 @@ protected void parseFields() throws ParseException {
        temp[j++]=data[i++];
     }
     i++;
-    im[1]=StringManipulator.strip(new String(temp));
+    instantmessengers[1]=StringManipulator.strip(new String(temp));
  }
- else im[1] = null;
+ else instantmessengers[1] = null;
    //InstantMessanger-Ende
 
    //Website - Anfang
@@ -1963,6 +2000,150 @@ public void setPhone(java.lang.String newValue, int num) {
 // --------------------------------------------------------------------------
 
 /**
+ * Sets the instantmassenger fields for this record.
+ * 
+ * @param tmpOrders
+ *            the new instantmassenger field orders for this object.
+ */
+public void setInstantmassengerFields(int tmpOrders[]) {
+    instantmessengerFieldOrders = tmpOrders;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Sets the type of a instantmassenger.
+ * 
+ * @param num
+ *            the instantmassenger entry index to set.
+ * @param newValue
+ *            the new type for the given instantmassenger entry.
+ * @deprecated use setInstantmassengerType (changed parameter sequence matching setInstantmassenger to avoid confusion).
+ */
+public void setInstantmassengerField(int num, int newValue) {
+   if (num < 0 || num > MAX_INSTANTMESSENGERS) return;
+   instantmessengerFieldOrders[num % MAX_INSTANTMESSENGERS]=newValue;
+} // end-method
+
+//--------------------------------------------------------------------------
+
+/**
+ * Sets the type of a instantmassenger field.
+ * 
+ * @param newValue
+ *            the new type for the given instantmassenger entry.
+ * @param num
+ *            the index number for the instantmassenger type to set.
+ */
+public void setInstantmassengerType(int newValue, int num) {
+   if (num < 0 || num > MAX_INSTANTMESSENGERS) return;
+   instantmessengerFieldOrders[num % MAX_INSTANTMESSENGERS]=newValue;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Set the instantmassenger data array to the specified value.
+ * 
+ * @param newValue
+ *            a new array containing instantmassenger data.
+ */
+public void setInstantmassengers(java.lang.String newValue[]) {
+   long FLAG;
+   for (int i = 0; i < MAX_INSTANTMESSENGERS; i++) {
+      String tmpstr = null;
+      if (i >= newValue.length) {
+         tmpstr = null;
+      }
+      else {
+         tmpstr = newValue[i];
+      }
+      switch (i) {
+         case 0:     FLAG=IM1_FLAG;
+                     break;
+         case 1:     FLAG=IM2_FLAG;
+                     break;
+         default:    FLAG=IM1_FLAG;
+       }
+
+      setFlags(FLAG, tmpstr!=null);
+      this.instantmessengers[i] = tmpstr;
+   }
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Sets the specified instantmassenger field to the specified value.
+ * 
+ * @param newValue
+ *            the data to write to the specified instantmassenger entry.
+ * @param num
+ *            the index of the instantmassenger entry to write the specified data to.
+ */
+public void setInstantmassenger(java.lang.String newValue, int num) {
+    if (num<0 || num > MAX_INSTANTMESSENGERS) return;
+    long FLAG;
+
+    switch (num) {
+        case 0:     FLAG=IM1_FLAG;
+                    break;
+        case 1:     FLAG=IM2_FLAG;
+                    break;
+        default:    FLAG=IM1_FLAG;
+    }
+
+   setFlags(FLAG, newValue!=null);
+   this.instantmessengers[num % MAX_INSTANTMESSENGERS] = newValue;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Sets the address fields for this record.
+ * 
+ * @param tmpOrders
+ *            the new address field orders for this object.
+ */
+public void setAddressFields(int tmpOrders[]) {
+    addressFieldOrders = tmpOrders;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/**
+ * Sets the type of a address.
+ * 
+ * @param num
+ *            the address entry index to set.
+ * @param newValue
+ *            the new type for the given address entry.
+ * @deprecated use setAddressType (changed parameter sequence matching setAddress to avoid confusion).
+ */
+public void setAddressField(int num, int newValue) {
+   if (num < 0 || num > MAX_ADDRESSES) return;
+   addressFieldOrders[num % MAX_ADDRESSES]=newValue;
+} // end-method
+
+//--------------------------------------------------------------------------
+
+/**
+ * Sets the type of a address field.
+ * 
+ * @param newValue
+ *            the new type for the given address entry.
+ * @param num
+ *            the index number for the address type to set.
+ */
+public void setAddressType(int newValue, int num) {
+   if (num < 0 || num > MAX_ADDRESSES) return;
+   addressFieldOrders[num % MAX_ADDRESSES]=newValue;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+
+/**
  * Sets the postal (zip) code line for this record.
  * 
  * @param newValue
@@ -2011,6 +2192,7 @@ public void setOtherProvince(String newValue) {
 /**
  * Sets the state line for this record. Note that this method is functionally identical to setProvince().
  * 
+ * @see ContactRecord#setProvince
  * @param newValue
  *            the state line for this record.
  */
@@ -2061,9 +2243,9 @@ public void setTitle(String newValue) {
  *            the birthday line for this record.
  */
 public void setBirthday(Date newValue) {
-   setFlags(BIRTHDAY_FLAG, newValue!=null); //TODO warum 2 flags?
-   setFlags(BIRTHDAY_FLAG_1, newValue!=null); //TODO warum 2 flags?
-   setFlags(BIRTHDAY_FLAG_2, newValue!=null); //TODO warum 2 flags?
+   setFlags(BIRTHDAY_FLAG, newValue!=null); //TODO why 3 flags?
+   setFlags(BIRTHDAY_FLAG_1, newValue!=null); //TODO why 3 flags?
+   setFlags(BIRTHDAY_FLAG_2, newValue!=null); //TODO why 3 flags?
    
    this.birthday = newValue;
 } // end-method
@@ -2111,7 +2293,7 @@ public String toString() {
       }
    }
    
-   for(int i=0;i<MAX_IM;i++) if(getInstantmessanger(i)!=null) buf.append("IM "+i+":                    "+getInstantmessanger(i)+"\n");
+   for(int i=0;i<MAX_INSTANTMESSENGERS;i++) if(getInstantmessanger(i)!=null) buf.append("IM "+i+":                    "+getInstantmessanger(i)+"\n");
 
    if(getWebsite()!=null)  				buf.append("Website:                 "+getWebsite()+"\n");
 
@@ -2165,7 +2347,7 @@ public String toString(AddressAppBlock appBlock) {
       }
    }
    
-   for(int i=0;i<MAX_IM;i++) if(getInstantmessanger(i)!=null) buf.append("IM "+i+":                    "+getInstantmessanger(i)+"\n");
+   for(int i=0;i<MAX_INSTANTMESSENGERS;i++) if(getInstantmessanger(i)!=null) buf.append("IM "+i+":                    "+getInstantmessanger(i)+"\n");
 
    if(getWebsite()!=null)  				buf.append("Website:                 "+getWebsite()+"\n");
 
