@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 3.7 2005/02/21 19:39:48 yaztromo Exp $
+// $Id: DLP_Date.java,v 3.8 2005/05/17 21:02:56 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/02/21 19:39:48 $.
-  * @version $Revision: 3.7 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/05/17 21:02:56 $.
+  * @version $Revision: 3.8 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -84,7 +84,7 @@ public DLP_Date() {
    GregorianCalendar gregoriancalendar = new GregorianCalendar();
    gregoriancalendar.setTime(new Date());
    year = (char)gregoriancalendar.get(Calendar.YEAR);
-   month = (byte)gregoriancalendar.get(Calendar.MONTH);
+   month = (byte)(gregoriancalendar.get(Calendar.MONTH)+1);
    day = (byte)gregoriancalendar.get(Calendar.DAY_OF_MONTH);
    hour = (byte)gregoriancalendar.get(Calendar.HOUR);
    if(hour == 24) hour = 0;
