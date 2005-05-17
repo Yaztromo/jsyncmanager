@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLP_Date.java,v 3.6 2004/08/09 04:54:00 yaztromo Exp $
+// $Id: DLP_Date.java,v 3.7 2005/02/21 19:39:48 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -35,8 +35,8 @@ import java.util.*;
 /** A class to hold a Palm DLP protocol Date element.
   * This class holds date information.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/09 04:54:00 $.
-  * @version $Revision: 3.6 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/02/21 19:39:48 $.
+  * @version $Revision: 3.7 $
   */
 public class DLP_Date implements Serializable {
    /** The year this date represents.                       */
@@ -83,13 +83,13 @@ public class DLP_Date implements Serializable {
 public DLP_Date() {
    GregorianCalendar gregoriancalendar = new GregorianCalendar();
    gregoriancalendar.setTime(new Date());
-   year = (char)gregoriancalendar.get(1);
-   month = (byte)gregoriancalendar.get(2);
-   day = (byte)gregoriancalendar.get(5);
-   hour = (byte)gregoriancalendar.get(11);
+   year = (char)gregoriancalendar.get(Calendar.YEAR);
+   month = (byte)gregoriancalendar.get(Calendar.MONTH);
+   day = (byte)gregoriancalendar.get(Calendar.DAY_OF_MONTH);
+   hour = (byte)gregoriancalendar.get(Calendar.HOUR);
    if(hour == 24) hour = 0;
-   minute = (byte)gregoriancalendar.get(12);
-   second = (byte)gregoriancalendar.get(13);
+   minute = (byte)gregoriancalendar.get(Calendar.MINUTE);
+   second = (byte)gregoriancalendar.get(Calendar.SECOND);
 } // end-constructor
 
 // --------------------------------------------------------------------------
