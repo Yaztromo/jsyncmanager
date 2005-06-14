@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USBTransportInterface.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: USBTransportInterface.java,v 3.3 2004/11/21 21:20:31 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Transport;
@@ -33,8 +33,8 @@ package org.jSyncManager.API.Transport;
  * This class provides a bridge between the Java USB API
  * and the SLP Protocol class.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * @author Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
- * @version $Revision: 3.2 $
+ * @author Last modified by: $Author: yaztromo $ on $Date: 2004/11/21 21:20:31 $.
+ * @version $Revision: 3.3 $
  */
 
 public abstract class USBTransportInterface extends SLPTransportInterface {
@@ -55,6 +55,8 @@ public abstract class USBTransportInterface extends SLPTransportInterface {
 	public static final int HANDSPRING_VISOR_ID = 0x0100;
    /** The Handspring Treo Device ID.                       */
 	public static final int HANDSPRING_TREO_ID = 0x0200;
+   /** The PalmOne Treo 600 Device ID.                      */
+   public static final int PALM_TREO_600_ID = 0x0300;
 
    /** The Palm m500 Device ID.                             */
 	public static final int PALM_M500_ID = 0x0001;
@@ -97,7 +99,7 @@ public abstract class USBTransportInterface extends SLPTransportInterface {
 	public static final int SAMSUNG_SCH_I330_ID = 0x8001;
 
    /** An array containing all the HandSpring device IDs.   */
-   public static final int[] HANDSPRING_DEVICE_IDS =  {  HANDSPRING_VISOR_ID, HANDSPRING_TREO_ID};
+   public static final int[] HANDSPRING_DEVICE_IDS =  {  HANDSPRING_VISOR_ID, HANDSPRING_TREO_ID, PALM_TREO_600_ID};
 
    /** An array containing all the Palm device IDs.   */
    public static final int[] PALM_DEVICE_IDS =  {  PALM_M500_ID, PALM_M505_ID, PALM_M515_ID, PALM_I705_ID, 
