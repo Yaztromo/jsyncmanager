@@ -1,0 +1,90 @@
+{\rtf1\mac\ansicpg10000\cocoartf102
+{\fonttbl\f0\fswiss\fcharset77 Helvetica-Bold;\f1\fswiss\fcharset77 Helvetica;\f2\fnil\fcharset77 AndaleMono;
+}
+{\colortbl;\red255\green255\blue255;}
+\margl1440\margr1440\vieww14280\viewh9440\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\ql\qnatural
+
+\f0\b\fs30 \cf0 \ul \ulc0 USB Device Access Notes:\
+\
+
+\fs26 \ul 	
+\f1\b0 \ulnone - Setup a matching dictionary:
+\fs30 \
+\
+
+\f2 		
+\fs24 CFMutableDictionaryRef myUSBMatchDictionary = NULL;\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\ql\qnatural
+\cf0 		myUSBMatchDictionary = IOServiceMatching(kIOUSBDeviceName);
+\f1 \
+\
+	- Add keys to the matching dictionary:\
+\
+		- Add vendor/device ID values for each handheld device\
+\
+	1. Use the IONotificationPortCreate function  to create a notification object that can listen for I/O Kit notifications, \
+	either on a run loop or a Mach port (these steps show only the recommended run-loop approach\'d1for a brief \
+	description of the functions you use to set up a notification mechanism with a Mach port, see \'d2The IOKitLib API\'d3):\
+\
+
+\f2 		IONotificationPortRef notificationObject;\
+		mach_port_t masterPort; //This is the port you received from IOMasterPort.\
+		//Alternatively, you can pass kIOMasterPortDefault to the\
+		//IONotificationPortCreate function.\
+		notificationObject = IONotificationPortCreate(masterPort);
+\f1 \
+\
+	2. Create a run-loop source for the notification object, using the IONotificationPortGetRunLoopSource function :\
+\
+
+\f2 		CFRunLoopSourceRef notificationRunLoopSource;\
+		//Use the notification object received from IONotificationPortCreate\
+		notificationRunLoopSource = IONotificationPortGetRunLoopSource(notificationObject);\
+
+\f1 \
+	3. Add the run-loop source to your run loop (usually, your application\'d5s current run loop), using the Core \
+	Foundation CFRunLoopAddSource function :\
+\
+
+\f2 		CFRunLoopAddSource(CFRunLoopGetCurrent(), notificationRunLoopSource, kCFRunLoopDefaultMode);\
+
+\f1 \
+ 	4. Call the 
+\f2 IOServiceAddMatchingNotification
+\f1  function, passing it the following arguments:\
+          * the notification object you received from 
+\f2 IONotificationPortCreate
+\f1 \
+\
+          * a constant defining the type of event you want notification of, such as device registration or termination (these constants are \
+	defined in 
+\f2 IOKitKeys.h
+\f1  in the I/O Kit framework)\
+\
+          * the Core Foundation matching dictionary you\'d5ve created to define the types of devices you\'d5re interested in\
+\
+          * the function you want called when a matching device\'d5s state changes in the way you\'d5ve identified\
+\
+          * an optional reference constant for your callback function\'d5s use\
+\
+          * an 
+\f2 io_iterator_t
+\f1  object to access the list of matching devices\
+\
+	5. Call 
+\f2 IOIteratorNext
+\f1  (discussed in \'d2Examining Matching Objects\'d3) to access the matching devices that are already present \
+	in the I/O Registry and to arm the notification mechanism so you will receive notifications of future matching devices as your run \
+	loop runs.\
+\
+	6. Call the Core Foundation 
+\f2 CFRunLoopRun
+\f1  function to start the run loop and receive notifications when new matching devices \
+	arrive.\
+\
+	- Call 
+\f2 IOIteratorNext
+\f1  to get the next matching device\
+\
+	}
