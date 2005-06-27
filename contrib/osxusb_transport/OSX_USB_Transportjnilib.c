@@ -1,11 +1,30 @@
-/*
- *  OSX_USB_Transportjnilib.c
- *  OSX_USB_Transport
- *
- *  Created by Brad Barclay on 2005-05-29.
- *  Copyright (c) 2005 __MyCompanyName__. All rights reserved. 
- *
- */
+// --------------------------------------------------------------------------
+// The jSyncManager Project -- Source File.
+// Copyright (c) 2005 Brad BARCLAY <bbarclay@jsyncmanager.org>
+// Portions Copyright (c) 2004-2005, Florent Pillet.
+// Portions Copyright (c) 2003 Apple Computer, Inc. All rights reserved.
+// --------------------------------------------------------------------------
+// OSI Certified Open Source Software
+// --------------------------------------------------------------------------
+//
+// This library is free software; you can redistribute it and/or modify it
+// under the terms of the GNU Lesser General Public License as published 
+// by the Free Software Foundation; either version 2.1 of the License, or 
+// (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU 
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public 
+// License along with this library; if not, write to the Free Software
+// Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// --------------------------------------------------------------------------
+// $Id: OSXUsbTransport.java,v 1.1 2005/06/27 03:34:22 yaztromo Exp $
+// --------------------------------------------------------------------------
+
 
 #include "org_jSyncManager_Transport_OSXUsbTransport.h"
 
