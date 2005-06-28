@@ -22,7 +22,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: OSXUsbTransport.java,v 1.1 2005/06/27 03:34:22 yaztromo Exp $
+// $Id: OSX_USB_Transportjnilib.c,v 1.2 2005/06/27 22:35:50 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 
@@ -35,6 +35,7 @@
 #include <IOKit/IOCFPlugIn.h>
 #include <IOKit/usb/IOUSBLib.h>
 #include <unistd.h>
+#include <string.h>
 
 #include <mach/mach.h>
 
@@ -100,95 +101,6 @@ void ReadCompletion(void *refCon, IOReturn result, void *arg0) {
 
 // ==========================================================================
 
-IOReturn
-control_request(IOUSBDeviceInterface **dev, UInt8 requestType, UInt8 request, UInt16 value, UInt16 index, void *pData, UInt16 maxReplyLength)
-{
-	IOReturn kr;
-	IOUSBDevRequest req;
-	void *pReply = pData;
-   
-	if (!pReply && maxReplyLength)
-		pReply = malloc(maxReplyLength);
-   
-	req.bmRequestType = requestType;			// 0xc2=kUSBIn, kUSBVendor, kUSBEndpoint
-	req.bRequest = request;
-	req.wValue = value;
-	req.wIndex = index;
-	req.wLength = maxReplyLength;
-	req.pData = pReply;
-	req.wLenDone = 0;
-   
-	kr = (*dev)->DeviceRequest (dev, &req);
-   
-	if (pReply && !pData)
-		free (pReply);
-   
-	return kr;
-}
-
-// ==========================================================================
-
-static IOReturn
-decode_generic_connection_information(palm_ext_connection_info *ci, int *port_number, int *input_pipe, int *output_pipe)
-{
-	int i;
-   
-	for (i=0; i < ci->num_ports; i++)
-	{
-		if (ci->connections[i].port_function_id == 'Lsfr')
-		{
-			/* This is a T5 in USB connected but not synchronizing:
-         * don't bother trying to talk to it
-         */
-			return kIOReturnNotReady;
-		}
-		if (ci->connections[i].port_function_id == 'cnys')
-		{
-			/* 'sync': we found the port/pipes to use for synchronization
-         * If endpoint_numbers_different is != 0, then the number of each
-         * endpoint to use for IN and OUT is stored in endpoint_info.
-         * Otherwise, the port number (same for both endpoints) is in
-         * port.
-         */
-			if (!ci->endpoint_numbers_different)
-			{
-				if (port_number)
-					*port_number = ci->connections[i].port;
-			}
-			else if (ci->connections[i].endpoint_info)
-			{
-				if (input_pipe)
-					*input_pipe = ci->connections[i].endpoint_info >> 4;
-				if (output_pipe)
-					*output_pipe = ci->connections[i].endpoint_info & 0x0f;
-			}
-		}
-	}
-   
-	return kIOReturnSuccess;
-}
-
-// ==========================================================================
-
-
-
-static IOReturn
-read_generic_connection_information (IOUSBDeviceInterface **dev, int *port_number, int *input_pipe, int *output_pipe)
-{
-	kern_return_t  kr;
-	palm_ext_connection_info ci;
-   
-	memset(&ci, 0, sizeof(ci));
-	kr = control_request (dev, 0xc2, 0x04, 0, 0, &ci, sizeof(ci));
-	if (kr != kIOReturnSuccess)
-	{
-		return kr;
-	}
-	return decode_generic_connection_information(&ci, port_number, input_pipe, output_pipe);
-}
-
-// ==========================================================================
-
 IOReturn FindInterfaces(IOUSBDeviceInterface **device) {
    IOReturn                    kr;
    IOUSBFindInterfaceRequest   request;
@@ -197,7 +109,7 @@ IOReturn FindInterfaces(IOUSBDeviceInterface **device) {
    IOCFPlugInInterface         **plugInInterface = NULL;
    HRESULT                     result;
    SInt32                      score;
-   UInt8                       numEndpoints;
+   //UInt8                       numEndpoints;
    int i;
    //CFRunLoopSourceRef          runLoopSource;
 
@@ -237,13 +149,14 @@ IOReturn FindInterfaces(IOUSBDeviceInterface **device) {
       
       //Now open the interface. This will cause the pipes associated with
       //the endpoints in the interface descriptor to be instantiated
-      kr = (*interface)->USBInterfaceOpen(interface);
+      kr = ((IOUSBInterfaceInterface190*)(*interface))->USBInterfaceOpenSeize(interface);
       if (kr != kIOReturnSuccess) {
          printf("Unable to open interface (%08x)\n", kr);
          (void) (*interface)->Release(interface);
          break;
       }
       
+      /*
       kr = (*interface)->GetNumEndpoints(interface, &numEndpoints);
 		if (kr != kIOReturnSuccess) {
          printf("Unable to query number of endpoints (%08x)\n", kr);
@@ -260,6 +173,7 @@ IOReturn FindInterfaces(IOUSBDeviceInterface **device) {
             printf("Pipe %d has direction %d, number %d, transferType %d, maxPktSize %d, and interval %d.\n", i, direction, number, transferType, maxPktSize, interval);
          } // end-if
       } // end-for
+      */
 
       /*
       //As with service matching notifications, to receive asynchronous
@@ -288,7 +202,7 @@ IOReturn FindInterfaces(IOUSBDeviceInterface **device) {
       // Try to pre-fill the read buffer...
       UInt32 numBytesRead;
       numBytesRead = 64;
-      kr = (*interface)->ReadPipe(interface, 3, readBuffer, &numBytesRead);
+      kr = ((IOUSBInterfaceInterface190*)(*interface))->ReadPipeTO(interface, 3, readBuffer, &numBytesRead, 5000, 5000);
       if (kr != kIOReturnSuccess) {
          printf("Unable to perform bulk read (%08x)!\n", kr);
          kr = kIOReturnSuccess;
@@ -326,28 +240,31 @@ IOReturn ConfigureDevice(IOUSBDeviceInterface **dev) {
    //Get the number of configurations. The sample code always chooses
    //the first configuration (at index 0) but your code may need a
    //different one
-   kr = (*dev)->GetNumberOfConfigurations(dev, &numConfig);
-   if (!numConfig)
-      return -1;
-   
-   printf("Got %d configurations.\n", numConfig);
-   //Get the configuration descriptor for index 0
-   kr = (*dev)->GetConfigurationDescriptorPtr(dev, 0, &configDesc);
-   if (kr)
-   {
-      printf("Couldn’t get configuration descriptor for index %d (err = %08x)\n", 0, kr);
-      return -1;
-   }
-   
-   //Set the device’s configuration. The configuration value is found in
-   //the bConfigurationValue field of the configuration descriptor
-   printf("Configuration Value = %d\n", configDesc->bConfigurationValue);
-   kr = (*dev)->SetConfiguration(dev, configDesc->bConfigurationValue);
-   if (kr) {
-      printf("Couldn’t set configuration to value %d (err = %08x)\n", 0, kr);
-      return -1;
+   if (FALSE) {
+      kr = (*dev)->GetNumberOfConfigurations(dev, &numConfig);
+      if (!numConfig)
+         return -1;
+      
+      printf("Got %d configurations.\n", numConfig);
+      //Get the configuration descriptor for index 0
+      kr = (*dev)->GetConfigurationDescriptorPtr(dev, 0, &configDesc);
+      if (kr)
+      {
+         printf("Couldn’t get configuration descriptor for index %d (err = %08x)\n", 0, kr);
+         return -1;
+      }
+      
+      //Set the device’s configuration. The configuration value is found in
+      //the bConfigurationValue field of the configuration descriptor
+      printf("Configuration Value = %d\n", configDesc->bConfigurationValue);
+      kr = (*dev)->SetConfiguration(dev, configDesc->bConfigurationValue);
+      if (kr) {
+         printf("Couldn’t set configuration to value %d (err = %08x)\n", 0, kr);
+         return -1;
+      }
    }
 
+   /*
    int portNum = 0;
    int inputPipeNum = 0;
    int outputPipeNum = 0;
@@ -357,6 +274,7 @@ IOReturn ConfigureDevice(IOUSBDeviceInterface **dev) {
    } else {
       printf("PortNum = %d, input pipe num = %d, output pipe num = %d.\n", portNum, inputPipeNum, outputPipeNum);
    } // end-if
+   */
    
    //kr = control_request (di, 0xc2, GENERIC_REQUEST_BYTES_AVAILABLE, 0, 0, &ba[0] , 2);
    //control_request(IOUSBDeviceInterface **dev, UInt8 requestType, UInt8 request, UInt16 value, UInt16 index, void *pData, UInt16 maxReplyLength)   
@@ -596,6 +514,7 @@ JNIEXPORT jbyte JNICALL Java_org_jSyncManager_Transport_OSXUsbTransport_readByte
    //printf("readByteNative() called.\n");
 
    if (nextByte==lastByte) {
+      memset(readBuffer, 0, 64);
       /*
       kr = (*interface)->ReadPipeAsync(interface, 3, readBuffer, 64, ReadCompletion, (void *) interface);
       if (kr != kIOReturnSuccess) {
@@ -610,7 +529,7 @@ JNIEXPORT jbyte JNICALL Java_org_jSyncManager_Transport_OSXUsbTransport_readByte
       printf("Refilling the input buffer...\n");
       numBytesRead = sizeof(readBuffer);
 
-      kr = (*interface)->ReadPipe(interface, 3, readBuffer, &numBytesRead);
+      kr = ((IOUSBInterfaceInterface190*)(*interface))->ReadPipeTO(interface, 3, readBuffer, &numBytesRead, 5000, 5000);
       if (kr != kIOReturnSuccess) {
          printf("Unable to perform bulk read (%08x): ", kr);
       } // end-if
@@ -638,18 +557,88 @@ JNIEXPORT jbyte JNICALL Java_org_jSyncManager_Transport_OSXUsbTransport_readByte
 */
 JNIEXPORT void JNICALL Java_org_jSyncManager_Transport_OSXUsbTransport_writeBytes(JNIEnv *env, jobject obj, jbyteArray data) {
    kern_return_t		kr;
+   int i;
 
    jsize numBytes = (*env)->GetArrayLength(env, data);
    jbyte* dataBytes = (*env)->GetByteArrayElements(env, data, NULL);
 
+   if(dataBytes==NULL) {
+      printf("Call to GetByteArrayElements failed!");
+      return;
+   } // end-if
+
    printf("writeBytes() called to write %d bytes.\n", (int)numBytes);
 
-   kr = (*interface)->WritePipe(interface, 2, dataBytes, numBytes);
-   (*env)->ReleaseByteArrayElements(env, data, dataBytes, JNI_ABORT);
+   kr = (*interface)->GetPipeStatus(interface, 2);
+   if (kr==kIOUSBPipeStalled) {
+      printf("The output pipe is stalled.  Resetting...\n");
+      kr = (*interface)->ClearPipeStall(interface, 2);
+      if (kr != kIOReturnSuccess) {
+         printf("Unable to clear write pipe stall (%08x)\n", kr);
+      } // end-if
+   } // end-if
+   printf("Pipe status returned (%08x)\n", kr);
+
+   kr = ((IOUSBInterfaceInterface190*)(*interface))->WritePipeTO(interface, 2, dataBytes, numBytes, 5000, 5000);
    if (kr != kIOReturnSuccess) {
+      if (kr==kIOUSBPipeStalled) {
+         printf("Pipe stalled -- retrying.\n");
+         kr = (*interface)->ClearPipeStall(interface, 2);
+         kr = ((IOUSBInterfaceInterface190*)(*interface))->WritePipeTO(interface, 2, dataBytes, numBytes, 5000, 5000);
+      } else {
       printf("Unable to perform bulk write (%08x)\n", kr);
+      } // end-if
    } // end-if
    printf("writeBytes wrote %d bytes.\n", (int)numBytes);
+
+/*
+   kr = ((IOUSBInterfaceInterface190*)(*interface))->ClearPipeStallBothEnds(interface, 3);
+   if (kr != kIOReturnSuccess) {
+      printf("Unable to clear read pipe stall (%08x)\n", kr);
+   } // end-if
+*/
+    
+   // Try to pre-fill the read buffer...
+   printf("Getting pipe status...\n");
+   kr = (*interface)->GetPipeStatus(interface, 3);
+   if (kr==kIOUSBPipeStalled) {
+      printf("The input pipe is stalled.  Resetting...\n");
+      kr = (*interface)->ClearPipeStall(interface, 3);
+      if (kr != kIOReturnSuccess) {
+         printf("Unable to clear read pipe stall (%08x)\n", kr);
+      } // end-if
+   } // end-if
+   printf("Pipe status returned (%08x)\n", kr);
+   
+   UInt32 numBytesRead = 6;
+   memset(readBuffer, 0, numBytesRead);
+   printf("writeBytes is trying to fill the read buffer...\n");
+   kr = ((IOUSBInterfaceInterface190*)(*interface))->ReadPipeTO(interface, 3, readBuffer, &numBytesRead, 5000, 5000);
+   if (kr != kIOReturnSuccess) {
+      if (kr==kIOUSBPipeStalled) {
+         printf("Pipe stalled -- retrying.\n");
+         kr = (*interface)->ClearPipeStall(interface, 3);
+         kr = ((IOUSBInterfaceInterface190*)(*interface))->ReadPipeTO(interface, 3, readBuffer, &numBytesRead, 5000, 5000);
+      } else {
+         printf("Unable to perform bulk read (%08x)!\n", kr);
+      } // end-if
+   } // end-if
+   
+   printf("writeBytes() read %d bytes.\n", (int)numBytesRead);
+   
+   if (!numBytesRead>0 || numBytesRead <=64) {
+      for(i=0;i<numBytesRead;i++) {
+         printf("%X ", readBuffer[i]);
+      } // end-for
+      printf("\n");
+   } else {
+      numBytesRead=0;
+   } // end-if
+   
+   lastByte = numBytesRead;
+   nextByte = 0;
+   
+   (*env)->ReleaseByteArrayElements(env, data, dataBytes, JNI_ABORT);
 } // end-function
 
 // ==========================================================================

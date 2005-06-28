@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JavaxUSBTransport.java,v 1.4 2005/02/18 16:01:53 yaztromo Exp $
+// $Id: OSXUsbTransport.java,v 1.1 2005/06/27 03:34:22 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Transport;
@@ -123,7 +123,7 @@ public class OSXUsbTransport extends USBTransportInterface implements Runnable {
       } // end-if
 
       byte b = readByteNative();
-      System.out.println(">>> "+b);
+      //System.out.println(">>> "+b);
       return b;
    } // end-method
    
