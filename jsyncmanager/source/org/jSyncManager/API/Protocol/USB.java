@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: USB.java,v 3.10 2004/11/08 17:08:45 yaztromo Exp $
+// $Id: USB.java,v 3.11 2005/02/18 16:01:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -36,7 +36,7 @@ import java.io.*;
   * USB device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
   * @author Last modified by: $Author: yaztromo $.
-  * @version $Revision: 3.10 $
+  * @version $Revision: 3.11 $
   */
 
 public class USB implements CMPDLPTransferInterface {
@@ -113,7 +113,7 @@ public synchronized void enableDebugMode() {
       } // end-catch
    } // end-if
 
-	out.println("[USB]  - USB Debugging Mode enabled.  Build $Date: 2004/11/08 17:08:45 $");
+	out.println("[USB]  - USB Debugging Mode enabled.  Build $Date: 2005/02/18 16:01:44 $");
 	debugMode = true;
 
 } // end-method
@@ -174,8 +174,17 @@ public void transmitPacket(byte[] data, byte srcSocket, byte destSocket)  throws
 
    USB_Packet pkt=new USB_Packet(USB_Packet.DATA, transactionID++, data);
    byte[] pktData=pkt.packet2Bytes();
+   
+   byte[] temp1 = new byte[6];
+   System.arraycopy(pktData, 0, temp1, 0, temp1.length);
+   
+   byte[] temp2 = new byte[pktData.length-6];
+   System.arraycopy(pktData, 6, temp2, 0, temp2.length);
+   
    try {
       transport.writeBytes(pktData);
+      //transport.writeBytes(temp1);
+      //transport.writeBytes(temp2);
    } catch (TransportException e) {
       throw new NotConnectedException();
    } // end-catch

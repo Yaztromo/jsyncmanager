@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.22 2004/10/12 20:37:30 yaztromo Exp $
+// $Id: JHotSync.java,v 3.23 2004/10/21 10:04:15 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.io.*;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 20:37:30 $.
-  * @version $Revision: 3.22 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/21 10:04:15 $.
+  * @version $Revision: 3.23 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1381,7 +1381,9 @@ public int writeRecord(byte dbID, byte flags, DLPRecord record) throws DLPFuncti
 
    i = 0;
    byte ret[] = tempPacket.readArgument(1);
-   return UnsignedByte.unsignedBytes2Int(ret[i++], ret[i++], ret[i++], ret[i++]);
+   int retVal = UnsignedByte.unsignedBytes2Int(ret[i++], ret[i++], ret[i++], ret[i++]);
+   record.setRecordID(retVal);
+   return retVal;
 } //end-method
 
 // --------------------------------------------------------------------------

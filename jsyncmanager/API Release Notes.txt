@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2005/03/07 01:59:50 $
+Date:  $Date: 2005/04/05 18:55:00 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -365,3 +365,6 @@ This release sees some major additions over alpha 03, including:
    core jSyncManager API.
    
  - Removed all deprecated members in preparation of the v3.2 beta 01 release.
+ 
+ - JHotSync.writeRecord(byte, DLPRecord) will now set the returned record ID value back into the 
+   passed DLPRecord instance.  This affects the ConduitHandler method of the same name.

@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.26 2005/03/10 17:55:37 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.27 2005/04/05 18:54:35 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/03/10 17:55:37 $.
- * @version $Revision: 3.26 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/04/05 18:54:35 $.
+ * @version $Revision: 3.27 $
  */
 
 public final class ConduitHandler {
@@ -1091,6 +1091,7 @@ public int writeRecord(byte dbID, byte flags, int recordID, byte attributes, byt
   * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
   * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
   * @see org.jSyncManager.API.Protocol.Util.DLPRecord
+  * @return the records ID number.
   */
 
 public int writeRecord(byte dbID, byte flags, DLPRecord record) throws ConduitHandlerException, NotConnectedException {
