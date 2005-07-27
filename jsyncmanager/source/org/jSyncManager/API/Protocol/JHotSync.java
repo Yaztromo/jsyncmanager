@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: JHotSync.java,v 3.23 2004/10/21 10:04:15 yaztromo Exp $
+// $Id: JHotSync.java,v 3.24 2005/07/14 01:50:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -37,8 +37,8 @@ import java.io.*;
 /** JHotSync class.
   * This class provides high-level access to HotSync function calls.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/21 10:04:15 $.
-  * @version $Revision: 3.23 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/07/14 01:50:51 $.
+  * @version $Revision: 3.24 $
   */
 public class JHotSync {
    /** The transport class to use for all protocol I/O.                    */
@@ -1694,7 +1694,10 @@ public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVe
    if (dbName!=null) {
       argSize+=dbName.length();
       if (!dbName.endsWith("\0")) argSize++;
+   } else {
+      argSize++;  // Just add a null.
    } /* endif */
+
    byte[][] argument=new byte[1][argSize];
 
    int i=0;
@@ -1734,10 +1737,15 @@ public void setDatabaseInfo(byte dbID, char clearFlags, char setFlags, char dbVe
    i = UnsignedByte.copyIntToByteArray(dbTypeID, argument[0], i);
    i = UnsignedByte.copyIntToByteArray(dbCreator, argument[0], i);
 
-   dateTemp = dbName.getBytes();
-   System.arraycopy(dateTemp, 0, argument[0], i, dateTemp.length);
-
-   if (dateTemp[dateTemp.length-1]!='\0') argument[0][i++]=(byte)0;
+   if (dbName!=null && dbName.length()!=0) {
+      dateTemp = dbName.getBytes();
+      System.arraycopy(dateTemp, 0, argument[0], i, dateTemp.length);
+      
+      if (dateTemp[dateTemp.length-1]!='\0') argument[0][i++]=(byte)0;      
+   } else {
+      // Just add a null to the end
+      argument[0][i++]=(byte)0;
+   } // end-if
    
    try {
       DLP_Packet reqPkt=new DLP_Packet(DLP_Packet.SET_DB_INFO, argument);
