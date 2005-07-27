@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: AbstractAppBlock.java,v 1.4 2004/10/29 15:54:42 yaztromo Exp $
+// $Id: AbstractAppBlock.java,v 1.5 2004/11/09 19:03:13 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ import org.jSyncManager.API.Protocol.Util.*;
 
 /** This interface provides the common method signatures for App Block classes.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
-  * @version $Revision: 1.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/09 19:03:13 $.
+  * @version $Revision: 1.5 $
   */
 public abstract class AbstractAppBlock extends DLPBlock {
    /** An array to hold category information.                              */
@@ -191,7 +191,17 @@ public CategoryInfo[] getCategories() {
    return categories;
 } // end-method
 
+// --------------------------------------------------------------------------
+
+/** Adds a category to this application block.
+  * @param newCategory the new category to be added.
+  * @throws ArrayIndexOutOfBoundsException thrown if the maximum number of categories has been reached.
+  */
+public void addCategory(CategoryInfo newCategory) {
+	setCategoryInfo(newCategory, getNumCategories());
+	numCategories++;
+} // end-method
+
 // ==========================================================================
 
 } // end-class
-

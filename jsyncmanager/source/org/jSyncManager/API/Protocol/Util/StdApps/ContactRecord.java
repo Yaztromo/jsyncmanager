@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ContactRecord.java,v 3.10 2004/10/29 15:54:42 yaztromo Exp $
+// $Id: ContactRecord.java,v 3.3 2005/04/23 23:42:07 wareagle Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -39,8 +39,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * A class to represent the structure and data of a record from the Contact handheld application only for Palm T5
  * 
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt; <br>
- *         Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
- * @version $Revision: 3.10 $
+ *         Last modified by: $Author: wareagle $ on $Date: 2005/04/23 23:42:07 $.
+ * @version $Revision: 3.3 $
  */
 
 //TODO Photo-Support is missing
@@ -1063,10 +1063,10 @@ public String getOtherProvince() {
 
 /**
  * Gets the state information from this record, if present. If state data is not present, null will be returned. Note
- * that this method is identical to calling getProvince().
+ * that this method is identical to calling getPrivateProvince().
  * 
  * @return the information from the state field, or null if it's not present.
- * @see ContactRecord#getProvince
+ * @see ContactRecord#getPrivateProvince
  */
 public String getPrivateState() {
    return private_province;
@@ -2190,9 +2190,9 @@ public void setOtherProvince(String newValue) {
 // --------------------------------------------------------------------------
 
 /**
- * Sets the state line for this record. Note that this method is functionally identical to setProvince().
+ * Sets the state line for this record. Note that this method is functionally identical to setPrivateProvince().
  * 
- * @see ContactRecord#setProvince
+ * @see ContactRecord#setPrivateProvince
  * @param newValue
  *            the state line for this record.
  */

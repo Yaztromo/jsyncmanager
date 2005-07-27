@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: CategoryInfo.java,v 3.3 2005/02/11 20:10:27 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -31,8 +31,8 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
   * This class is also usuable for any other databases that follow the PalmOS 
   * categury information standards.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/02/11 20:10:27 $.
+  * @version $Revision: 3.3 $
   */
 
 public class CategoryInfo {
@@ -60,6 +60,18 @@ public class CategoryInfo {
 /** Construct a new Category Info object using null information.
   */
 public CategoryInfo() {
+} // end-constructor
+
+// --------------------------------------------------------------------------
+
+/** Construct a new CategoryInfo object using the supplied name and ID.
+  * @param name the name of the category.
+  * @param id the category ID value.
+  */
+public CategoryInfo(String name, byte id) {
+	categoryName = name;
+	categoryID = id;
+	modifiedFlag = true;
 } // end-constructor
 
 // ==========================================================================
