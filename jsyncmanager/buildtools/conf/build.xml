@@ -299,6 +299,8 @@
       </zip>
    </target>
 
+   <target name="distjars" depends="dist.init, docjar, binjar, apijar, jconduitjar, srcjar, apisrcjar, jconduitsrcjar"
+            description="Creates the jSyncManager Distribution Files"/>
    
    <!-- ======================================================================= -->
    <!-- AUTOBUILD TARGETS -->
