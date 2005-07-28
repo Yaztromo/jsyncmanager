@@ -3,7 +3,7 @@ The jSyncManager API v3. ALPHA 03 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2005/04/05 18:55:00 $
+Date:  $Date: 2005/07/14 01:50:51 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -361,10 +361,15 @@ This release sees some major additions over alpha 03, including:
    
  - Removed the Plucker support classes from the core API.  These now exist as their own sub-project 
    in the CVS "contrib" directory, and will undergo their own separate release cycle until such time
-   that it is suitable stable and feature complete, at which point it may be re-integrated into the
+   that they are suitably stable and feature complete, at which point they may be re-integrated into the
    core jSyncManager API.
    
  - Removed all deprecated members in preparation of the v3.2 beta 01 release.
  
  - JHotSync.writeRecord(byte, DLPRecord) will now set the returned record ID value back into the 
    passed DLPRecord instance.  This affects the ConduitHandler method of the same name.
+   
+ - Added a new constructor to CategoryInfo to make it easier to create new categories.
+ 
+ - Added a new addCategory() method to the AbstractAppBlock class to make it easier to add new categories.
+ 
