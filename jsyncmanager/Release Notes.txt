@@ -1,9 +1,9 @@
-The jSyncManager Core Application Set v3.2 ALPHA 03 -- RELEASE NOTES
+The jSyncManager Core Application Set v3.2 BETA 01 -- RELEASE NOTES
 ====================================================================
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2004/11/23 01:19:23 $
+Date:  $Date: 2005/01/23 23:07:50 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -97,7 +97,7 @@ For full text of this license, please see:
 
    Please read the following section carefully:
 
-   THIS SOFTWARE IS PRE-RELEASE ALPHA SOFTWARE.  IT HAS NOT BEEN
+   THIS SOFTWARE IS PRE-RELEASE BETA SOFTWARE.  IT HAS NOT BEEN
 FULLY TESTED FOR DEFECTS, AND DOES NOT CONTAIN ALL THE FEATURES
 PLANNED FOR THE FINAL RELEASE.  YOU USE THIS SOFTWARE COMPLETELY
 AT YOUR OWN RISK.
@@ -238,7 +238,7 @@ source repository, please visit:
 
 https://sourceforge.net/cvs/?group_id=63234
 
-This program's sources are tagged as follows:  JSYNCMAN_CAS_3-2_alpha_03
+This program's sources are tagged as follows:  JSYNCMAN_CAS_3-2_beta_01
 
 
 2.7 -- Dependencies
@@ -250,10 +250,10 @@ required, some which are optional depending on your systems needs:
    i.    REQUIRED:
       - The Core Java API v1.3 or higher
 
-      - The jSyncManager API v3.2 alpha 03
+      - The jSyncManager API v3.2 beta 01
 
    ii.   OPTIONAL:
-      - The jSyncManager jConduit Pack v3.2 alpha 03
+      - The jSyncManager jConduit Pack v3.2 beta 01
 
       - Java API for XML Processing
          -- http://java.sun.com/xml
