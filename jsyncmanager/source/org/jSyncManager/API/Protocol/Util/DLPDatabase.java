@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DLPDatabase.java,v 3.12 2005/01/05 02:16:27 yaztromo Exp $
+// $Id: DLPDatabase.java,v 3.13 2005/02/11 20:11:08 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util;
@@ -37,8 +37,8 @@ import java.util.Vector;
   * readable or writable to or from a handheld device -- instead it's a container class 
   * that can hold all of the other elements that can be read or written to the handheld device.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/01/05 02:16:27 $.
-  * @version $Revision: 3.12 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/02/11 20:11:08 $.
+  * @version $Revision: 3.13 $
   */
 public class DLPDatabase implements Serializable {
    private boolean isResourceDB = false;
@@ -731,21 +731,27 @@ public String toString() {
 
    if (applicationBlock!=null) {
       sb.append("==========================================================================\n");
-      sb.append("Application Block:\n");
+      sb.append("Application Block: ("+applicationBlock.getData().length+" bytes)\n");
       sb.append("--------------------------------------------------------------------------\n");
       sb.append(applicationBlock.toString()).append('\n');
    } // end-if
 
    if (sortBlock!=null) {
       sb.append("==========================================================================\n");
-      sb.append("Sort Block:\n");
+      sb.append("Sort Block: ("+sortBlock.getData().length+" bytes)\n");
       sb.append("--------------------------------------------------------------------------\n");
       sb.append(sortBlock.toString()).append('\n');
    } // end-if
    
    for(int i=0;i<data.size();i++) {
       sb.append("==========================================================================\n");
-      sb.append(data.elementAt(i).getClass().getName()).append('\n');
+      sb.append(data.elementAt(i).getClass().getName());
+      if (data.elementAt(i) instanceof DLPRecord) {
+         sb.append(" ("+((DLPRecord)data.elementAt(i)).getData().length+" bytes):");
+      } else {
+         sb.append(" ("+((DLPResource)data.elementAt(i)).getData().length+" bytes):");
+      }
+      sb.append('\n');
       sb.append("--------------------------------------------------------------------------\n");
       sb.append(data.elementAt(i).toString()).append('\n');
    } // end-for

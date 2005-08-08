@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Launcher.java,v 3.3 2004/08/16 03:10:19 yaztromo Exp $
+// $Id: Launcher.java,v 3.4 2004/08/17 01:23:34 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager;
@@ -47,8 +47,8 @@ import java.util.ResourceBundle;
   * <DD>Runs the Java Communications API testsuite.</DD>
   * </DL>
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/28 08:40:50 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/17 01:23:34 $.
+  * @version $Revision: 3.4 $
   */
 
 public final class Launcher {
@@ -110,6 +110,11 @@ public static final void main(String args[]) {
          org.jSyncManager.Tools.CommAPITester.main(getParams(args));
          return;
       } /* endif */
+
+      if (args[0].equals("--inspectdb")) {
+         org.jSyncManager.Tools.DatabaseInspector.main(getParams(args));
+         return;
+      } /* endif */
    } /* endif */
 
    // If no parameters are specified, run the Swing GUI client
@@ -138,7 +143,7 @@ private static String[] getParams(String[] args) {
    if (args[0].equals("--gui") || args[0].equals("--legacy-gui") || 
        args[0].equals("--server") || args[0].equals("--help") || args[0].equals("--inst-conduits") || 
        args[0].equals("--warranty") || args[0].equals("--conditions") || 
-       args[0].equals("--test-class") || args[0].equals("--comm-api-test")) {
+       args[0].equals("--test-class") || args[0].equals("--comm-api-test") || args[0].equals("--inspectdb")) {
 
       ret=new String[args.length-1];
       for (int i=1;i<args.length;ret[i-1]=args[i++]);
