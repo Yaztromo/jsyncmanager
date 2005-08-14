@@ -3,7 +3,7 @@ The jSyncManager API v3. BETA 01 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2005/07/28 00:43:11 $
+Date:  $Date: 2005/08/07 06:39:57 $
 
 Welcome to the jSyncManager API Release Notes.  This document contains 
 important information on this release.  Please be sure to read it before 
@@ -33,6 +33,7 @@ A.0      -- APPENDICES
    A.2   -- Appendix 2 -- What's New since alpha 01
    A.3   -- Appendix 3 -- What's New since alpha 02
    A.4   -- Appendix 4 -- What's New since alpha 03
+   A.4   -- Appendix 5 -- What's New since beta 01
 
 1.0 -- NOTICES
 ==============
@@ -289,7 +290,7 @@ This release sees some major additions over alpha 02, including:
  
  - Added support for long PAD Packets in the serial protocol stack for both send and receive.
 
-A.3 -- Appendix 3 -- What's New since alpha 03
+A.4 -- Appendix 4 -- What's New since alpha 03
 ----------------------------------------------
 
 This release sees some major additions over alpha 03, including:
@@ -340,3 +341,6 @@ This release sees some major additions over alpha 03, including:
  
  - Added a new addCategory() method to the AbstractAppBlock class to make it easier to add new categories.
  
+A.5 -- Appendix 5 -- What's New since beta 01
+---------------------------------------------
+
