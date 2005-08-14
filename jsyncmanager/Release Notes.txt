@@ -3,7 +3,7 @@ The jSyncManager Core Application Set v3.2 BETA 01 -- RELEASE NOTES
 
 Copyright (c) 2004 Brad BARCLAY <bbarclay@jsyncmanager.org>
 
-Date:  $Date: 2005/01/23 23:07:50 $
+Date:  $Date: 2005/08/07 06:39:57 $
 
 Welcome to the jSyncManager Core Application Set Release Notes.  This
 document contains important information on this release.  Please be sure
@@ -28,6 +28,7 @@ CONTENTS
    2.8   -- Program Control Properties
    2.9   -- MultiPort Server Properties File
    2.10  -- Java Communications API Test Utility
+   2.11  -- Required port for network synchronization
 
 A.0      -- APPENDICES 
    A.1   -- Appendix 1 -- Acknowledgements 
@@ -145,15 +146,16 @@ running the following command:
 
    The jSyncManager Launcher understands the following parameters:
 
-   --gui		Launches the jSyncManager in GUI mode (Default).
+   --gui             Launches the jSyncManager in GUI mode (Default).
    --legacy-gui		Launches the jSyncManager in Legacy (AWT) GUI mode.
-   --server		Launches the jSyncManager in MultiPort Server mode.
+   --server          Launches the jSyncManager in MultiPort Server mode.
    --inst-conduits	Install the specified list of jConduits.
    --test-class		Tests to see if the specified class exists.
    --comm-api-test	Tests the Java Communications API installation.
-   --warranty		jSyncManager warranty information.
+   --inspectdb       Runs a PRC/PDB/PQA file through the database inspector.   
+   --warranty        jSyncManager warranty information.
    --conditions		jSyncManager redistribution conditions.
-   --help		Lists the acceptable launch parameters.
+   --help            Lists the acceptable launch parameters.
 
    For those who wish to run the jSyncManager CAS Launcher directly, run
 the class "org.jSyncManager.Launcher".
@@ -411,6 +413,14 @@ jSyncManager.org website via the following URLs:
 
    Note that if you don't have a local loopback adapter, the hardware byte 
 tests may be skipped.
+
+
+2.11  -- Required port for network synchronization
+--------------------------------------------------
+
+   If you plan on running the jSyncManager via a TCP/IP connection, and
+are running a firewall, you need to ensure that port 14238 is open between
+the handheld and the synchronization host machine.
 
 
 A.0 -- APPENDICES
