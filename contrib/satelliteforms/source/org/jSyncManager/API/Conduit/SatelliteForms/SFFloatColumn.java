@@ -1,15 +1,15 @@
 /*
- * $Id: SFFloatColumn.java,v 1.15 2005/08/03 15:49:52 mschwarz Exp $
+ * $Id: SFFloatColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  * 
  * Created on Jun 15, 2005
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 /**
  * This class handles the SatelliteForms floating point field type.
  * 
- * @version $Revision: 1.15 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public class SFFloatColumn extends SFColumn {
 
@@ -25,7 +25,7 @@ public class SFFloatColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
 	 *      java.lang.String)
 	 */
 	public byte[] getDBItem() throws SFTableException {
@@ -57,7 +57,7 @@ public class SFFloatColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
 	 */
 	public String getValue() throws SFTableException {
 		byte[] val = null;

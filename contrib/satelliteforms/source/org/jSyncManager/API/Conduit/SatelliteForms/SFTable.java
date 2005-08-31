@@ -1,8 +1,8 @@
 /*
  * Created on Jun 8, 2005
- * $Id: SFTable.java,v 1.21 2005/06/29 23:39:16 mschwarz Exp $
+ * $Id: SFTable.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 import java.util.*;
 import org.jSyncManager.API.Protocol.Util.*;
@@ -13,8 +13,8 @@ import org.jSyncManager.API.Protocol.*;
  * produce a HashMap of data table columns (column name is the String key) of
  * the abstract {@link SFColumn}type.
  * 
- * @version $Revision: 1.21 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  *  
  */
 public class SFTable {

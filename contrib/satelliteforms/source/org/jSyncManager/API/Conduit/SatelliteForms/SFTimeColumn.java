@@ -1,8 +1,8 @@
 /*
- * $Id: SFTimeColumn.java,v 1.10 2005/07/28 17:48:42 mschwarz Exp $
+ * $Id: SFTimeColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  * Created on Jun 15, 2005
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -10,8 +10,8 @@ import java.text.SimpleDateFormat;
 /**
  * This class represents a SatelliteForms time field.
  * 
- * @version $Revision: 1.10 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public class SFTimeColumn extends SFColumn {
 
@@ -27,7 +27,7 @@ public class SFTimeColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
 	 *      java.lang.String)
 	 */
 	public byte[] getDBItem() throws SFTableException {
@@ -67,7 +67,7 @@ public class SFTimeColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
 	 */
 	public String getValue() throws SFTableException {
 		SimpleDateFormat df = new SimpleDateFormat("HH:mm:ss");

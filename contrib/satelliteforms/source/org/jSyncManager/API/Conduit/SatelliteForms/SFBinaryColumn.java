@@ -1,8 +1,8 @@
 /*
- * $Id: SFBinaryColumn.java,v 1.10 2005/06/29 23:39:16 mschwarz Exp $
+ * $Id: SFBinaryColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  * Created on Jun 15, 2005
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 /**
  * This class is the concrete implementation of {@link SFColumn}that handles
@@ -10,8 +10,8 @@ package org.jSyncManager.SatelliteForms;
  * of these, and in fact this class has special methods for handling ink
  * controls.
  * 
- * @version $Revision: 1.10 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public class SFBinaryColumn extends SFColumn {
 
@@ -26,7 +26,7 @@ public class SFBinaryColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
 	 *      java.lang.String)
 	 */
 	public byte[] getDBItem() throws SFTableException {
@@ -62,7 +62,7 @@ public class SFBinaryColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
 	 */
 	public String getValue() throws SFTableException {
 		byte[] data = new byte[getDataSize()];

@@ -1,15 +1,15 @@
 /*
- * $Id: SFLongColumn.java,v 1.12 2005/07/28 17:48:42 mschwarz Exp $
+ * $Id: SFLongColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  * 
  * Created on Jun 15, 2005
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 /**
  * This is the concrete class for a 64-bit integer.
  * 
- * @version $Revision: 1.12 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public class SFLongColumn extends SFColumn {
 
@@ -53,7 +53,7 @@ public class SFLongColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
 	 */
 	public String getValue() throws SFTableException {
 		byte[] val = null;

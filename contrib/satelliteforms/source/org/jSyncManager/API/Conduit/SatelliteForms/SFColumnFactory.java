@@ -1,15 +1,15 @@
 /*
- * $Id: SFColumnFactory.java,v 1.13 2005/06/22 21:39:45 mschwarz Exp $
+ * $Id: SFColumnFactory.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  * Created on Jun 13, 2005
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 /**
  * This class will instantiate a specific subclass of SFColumn, returning it as
  * a reference to the abstract class. This is a static factory class.
  * 
- * @version $Revision: 1.13 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public class SFColumnFactory {
 	/**

@@ -1,16 +1,16 @@
 /*
- * $Id: SFStringColumn.java,v 1.15 2005/06/29 23:39:16 mschwarz Exp $
+ * $Id: SFStringColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  * 
  * Created on Jun 8, 2005
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 /**
  * This class is a concrete instance of {@link SFColumn}that handles String
  * type SatelliteForms fields.
  * 
- * @version $Revision: 1.15 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public class SFStringColumn extends SFColumn {
 
@@ -21,7 +21,7 @@ public class SFStringColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#setValue(java.lang.String)
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(java.lang.String)
 	 */
 	public byte[] getDBItem() throws SFTableException {
 		byte[] dbitem = null;
@@ -62,7 +62,7 @@ public class SFStringColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#getValue()
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#getValue()
 	 */
 	public String getValue() throws SFTableException {
 		String rv = null;

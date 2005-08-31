@@ -1,16 +1,16 @@
 /*
- * $Id: SFDateColumn.java,v 1.12 2005/07/28 17:48:42 mschwarz Exp $
+ * $Id: SFDateColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  * Created on Jun 15, 2005
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 import java.text.*;
 
 /**
  * This is a concrete class that implements a SatelliteForms Date field.
  * 
- * @version $Revision: 1.12 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public class SFDateColumn extends SFColumn {
 
@@ -28,7 +28,7 @@ public class SFDateColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
 	 *      java.lang.String)
 	 */
 	public byte[] getDBItem() throws SFTableException {
@@ -66,7 +66,7 @@ public class SFDateColumn extends SFColumn {
 	/*
 	 * (non-Javadoc)
 	 * 
-	 * @see org.jSyncManager.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
+	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#getValue(org.jSyncManager.API.Protocol.Util.DLPRecord)
 	 */
 	public String getValue() throws SFTableException {
 		SimpleDateFormat df = new SimpleDateFormat("yyyyMMdd");

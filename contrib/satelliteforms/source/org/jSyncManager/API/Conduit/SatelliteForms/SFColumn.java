@@ -1,16 +1,16 @@
 /*
  * Created on Jun 8, 2005
- * $Id: SFColumn.java,v 1.23 2005/07/28 23:52:42 mschwarz Exp $
+ * $Id: SFColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
  */
-package org.jSyncManager.SatelliteForms;
+package org.jSyncManager.API.Conduit.SatelliteForms;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 
 /**
  * This class represents a SatelliteForms column description.
  * 
- * @version $Revision: 1.23 $
- * @author $Author: mschwarz $
+ * @version $Revision: 1.1 $
+ * @author $Author: evilpenguin $
  */
 public abstract class SFColumn {
 
