@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Server.java,v 3.20 2004/12/03 02:20:06 yaztromo Exp $
+// $Id: Server.java,v 3.21 2004/12/07 23:40:29 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Server;
@@ -48,8 +48,8 @@ import java.rmi.server.*;
   * Use of this application requires the "jsyncmanserver.properties" file.  
   * See the release notes for details.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/03 02:20:06 $.
-  * @version $Revision: 3.20 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/12/07 23:40:29 $.
+  * @version $Revision: 3.21 $
   */
 
 public class Server extends UnicastRemoteObject implements SynchronizerListener, ServerRMIInterface {
@@ -155,7 +155,7 @@ public class Server extends UnicastRemoteObject implements SynchronizerListener,
       super();
       // Display copyright notice.
       System.err.println("\njSyncManager Multiport Server "+VersionInfo.getCurrentVersion().toString()+".");
-      System.err.println("Copyright (c) 1999 - 2004 "+Synchronizer.author);
+      System.err.println("Copyright (c) 1999 - 2005 "+Synchronizer.author);
       System.err.println("=============================================================================\n");
    
       // ..........................................................................
