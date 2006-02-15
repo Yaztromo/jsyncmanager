@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: Argument.java,v 3.2 2004/08/10 23:27:10 yaztromo Exp $
+// $Id: Argument.java,v 3.3 2004/10/21 11:56:40 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol;
@@ -35,8 +35,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
   * argument formats.  Argument types must implement this interface to be accessable by the
   * DLP_Packet class.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/08/20 08:11:47 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/21 11:56:40 $.
+  * @version $Revision: 3.3 $
   */
 abstract class Argument implements Serializable {
 
@@ -126,7 +126,7 @@ public static Argument createArgument(byte data[], int i) {
 
    if((long)data.length <= MAX_SMALL_ARG_SIZE) {
       ret = new SmallArgument();
-      ((SmallArgument)ret).argumentID = (byte)(i | SMALL_ARGUMENT_FLAG);
+      ((SmallArgument)ret).argumentID = (byte)(i | SMALL_ARGUMENT_ID_MASK);
       ((SmallArgument)ret).argumentSize = (char)data.length;
       ((SmallArgument)ret).data = data;
    }
