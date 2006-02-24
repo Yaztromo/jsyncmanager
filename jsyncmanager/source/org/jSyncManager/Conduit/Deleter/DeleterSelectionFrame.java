@@ -20,7 +20,7 @@
 // 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DeleterSelectionFrame.java,v 3.2 2004/07/14 04:31:15 yaztromo Exp $
+// $Id: DeleterSelectionFrame.java,v 3.3 2004/11/18 04:37:44 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.Conduit.Deleter;
@@ -34,8 +34,8 @@ import javax.swing.*;
 
 /** Used by the Deleter jConduit to allow the user to select which databases to flag for deletion.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:15 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/11/18 04:37:44 $.
+  * @version $Revision: 3.3 $
   */
 
 final class DeleterSelectionFrame extends JDialog implements ActionListener, WindowListener {
@@ -99,8 +99,16 @@ public void actionPerformed(ActionEvent actionevent) {
  */
 
 public synchronized void addEntry(String s) {
-   ((DefaultListModel)(getList1().getModel())).addElement(s);
-}
+   int size = ((DefaultListModel)(getList1().getModel())).getSize();
+   if (((DefaultListModel)(getList1().getModel())).getSize() == 0) {
+      ((DefaultListModel)(getList1().getModel())).addElement(s);
+   } else {
+      int i=0;
+      while(i<size && ((String)((DefaultListModel)(getList1().getModel())).elementAt(i)).compareTo(s)<=0) i++;
+      if (i>((DefaultListModel)(getList1().getModel())).getSize()) ((DefaultListModel)(getList1().getModel())).addElement(s);
+      else ((DefaultListModel)(getList1().getModel())).insertElementAt(s, i);
+   } // end-if
+} // end-method
 
 // --------------------------------------------------------------------------
 
