@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ConduitHandler.java,v 3.27 2005/04/05 18:54:35 yaztromo Exp $
+// $Id: ConduitHandler.java,v 3.28 2005/07/14 01:50:51 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit;
@@ -41,8 +41,8 @@ import java.io.*;
  * Note that this class cannot be constructed outside its parent package.
  * jConduits are passed an active instance of the ConduitHandler at sync time.
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/04/05 18:54:35 $.
- * @version $Revision: 3.27 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/07/14 01:50:51 $.
+ * @version $Revision: 3.28 $
  */
 
 public final class ConduitHandler {
@@ -1951,6 +1951,35 @@ public int writeVFSFileFromStream(FileReference file, InputStream stream)  throw
    } catch (DLPFunctionCallException e) {
 		throw new ConduitHandlerException(e.toString(), e);
    } // end-catch
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Attempts to open the specified database, optionally creating it if it is not present.
+  * If the database exists, it will be opened in read/write mode.  Otherwise, it will be created.
+  * @param creator the 4 character creator ID for the database being created (if more than 4 characters are present, only the first four will be used).
+  * @param type the 4 character database type identifier for the database being created (if more than 4 characters are present, only the first four will be used).
+  * @param dbName the name of the database to create.
+  * @param flags the database creation flags.
+  * @param version the version number for the database being created.
+  * @return the database handle for the newly created database.
+  * @exception ConduitHandlerException thrown if the underlying DLP protocol layer reports an error.
+  * @exception NotConnectedException thrown if the connection to the Palm has been or is lost during this method call.
+  */
+public byte openOrCreateDatabase(String creator, String type, String dbName, char flags, char version) throws ConduitHandlerException, NotConnectedException {
+    // Open the handheld database
+    try {
+       DLPFindDBResponse findReslt = findDatabaseByName((byte)0, (byte)0, dbName);
+       return openDatabase(dbName, (byte)(DLPDatabase.READ_MODE | DLPDatabase.WRITE_MODE));
+    } catch (ConduitHandlerException e) {
+       if (e.getDlpException().getErrorCode()==DLP_Packet.ERR_NOT_FOUND) {
+          // The database wasn't found -- create it.
+          return createDatabase(creator, type, dbName, flags, version);
+       } else {
+          // Rethrow the exception
+          throw e;
+       } // end-if
+    } // end-catch
 } // end-method
 
 // ==========================================================================
