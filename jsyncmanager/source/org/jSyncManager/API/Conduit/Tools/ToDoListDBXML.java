@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListDBXML.java,v 1.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: ToDoListDBXML.java,v 1.3 2004/10/13 03:07:11 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Conduit.Tools;
@@ -42,8 +42,8 @@ import org.jdom.*;
  * @see org.jSyncManager.API.Conduit.Tools.DLPRecordXML
  *
  * @author David A. Bartmess &lt;dingodave@edingo.net&gt;
- * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
- * @version $Revision: 1.2 $
+ * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/13 03:07:11 $.
+ * @version $Revision: 1.3 $
  */
 public class ToDoListDBXML extends DLPRecordXML {
     public static String XMLNAME = "jSyncManagerToDoListDB";
@@ -145,8 +145,8 @@ public class ToDoListDBXML extends DLPRecordXML {
      * @param inputfile InputStreamReader input.
      * @exception IOException IOException thrown.
      */
-    public void readDocument(InputStreamReader inputfile) throws IOException {
-        readDocument(inputfile);
+    public void readDocument(InputStreamReader inputfile) throws IOException,JDOMException {
+        super.readDocument(inputfile);
         JSXMLElement element = (JSXMLElement)this.getRootElement();
         if ((element != null) && element.getName().equals(XMLNAME)) {
             List nodes = element.getChildren();
