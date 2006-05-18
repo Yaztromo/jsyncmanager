@@ -1,0 +1,699 @@
+// !$*UTF8*$!
+{
+	00E6828EFEC88D1A11DB9C8B /* Project object */ = {
+		activeBuildConfigurationName = Deployment;
+		activeBuildStyle = 130F8B95001BDF0A11CA292A /* Development */;
+		activeExecutable = 6A9FA6570246BA6C0CC91562 /* JNIWrapper */;
+		activeTarget = 6A9FA557024694440CC91562 /* OSX USB Transport */;
+		addToTargets = (
+			6A9FA557024694440CC91562 /* OSX USB Transport */,
+		);
+		breakpoints = (
+			8B2D531C084AB7E700183DE0 /* USBNotificationExample.c:353 */,
+			8B2D54A3084AC49B00183DE0 /* USBNotificationExample.c:373 */,
+			8B3068CA086525B200A52632 /* OSX_USB_Transportjnilib.c:680 */,
+			8B30690C086534D900A52632 /* OSX_USB_Transportjnilib.c:521 */,
+			8BEEDF97086CE9E800BA779C /* darwinusb.c:943 */,
+			8BEEDF99086CEA2E00BA779C /* darwinusb.c:1147 */,
+			8BEEDF9B086CEAED00BA779C /* darwinusb.c:1149 */,
+			8BEEDFB5086CEEE900BA779C /* OSX_USB_Transportjnilib.c:499 */,
+			8BEEDFB8086CEFCC00BA779C /* OSX_USB_Transportjnilib.c:56 */,
+			8BEEE03C086D168400BA779C /* darwinusb.c:1018 */,
+			8BEEE097086D2C5500BA779C /* OSX_USB_Transportjnilib.c:202 */,
+			8BEEE0BD086D35BB00BA779C /* OSX_USB_Transportjnilib.c:214 */,
+			8BD697E1086D412F009C4A66 /* OSX_USB_Transportjnilib.c:420 */,
+			8BD697E3086D416A009C4A66 /* OSX_USB_Transportjnilib.c:482 */,
+			8BD697E5086D4197009C4A66 /* OSX_USB_Transportjnilib.c:427 */,
+		);
+		codeSenseManager = 8B6EAF7008497CA600AEF75B /* Code sense */;
+		executables = (
+			6A9FA6570246BA6C0CC91562 /* JNIWrapper */,
+		);
+		perUserDictionary = {
+			PBXConfiguration.PBXFileTableDataSource3.PBXFileTableDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					543,
+					20,
+					48,
+					43,
+					43,
+					20,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+					PBXFileDataSource_Target_ColumnID,
+				);
+			};
+			PBXConfiguration.PBXFileTableDataSource3.XCSCMDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					20,
+					519,
+					20,
+					48,
+					43,
+					43,
+					20,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_SCM_ColumnID,
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+					PBXFileDataSource_Target_ColumnID,
+				);
+			};
+			PBXConfiguration.PBXTargetDataSource.PBXTargetDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					200,
+					397,
+					20,
+					48,
+					43,
+					43,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXTargetDataSource_PrimaryAttribute,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+				);
+			};
+			PBXPerProjectTemplateStateSaveDate = 169680576;
+			PBXWorkspaceStateSaveDate = 169680576;
+		};
+		perUserProjectItems = {
+			8B0941480A1D1E9100F2E044 = 8B0941480A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B09414A0A1D1E9100F2E044 = 8B09414A0A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B09414C0A1D1E9100F2E044 = 8B09414C0A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B09414D0A1D1E9100F2E044 = 8B09414D0A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B09414F0A1D1E9100F2E044 = 8B09414F0A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B0941510A1D1E9100F2E044 = 8B0941510A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B0941520A1D1E9100F2E044 = 8B0941520A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B0941540A1D1E9100F2E044 = 8B0941540A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B0941560A1D1E9100F2E044 = 8B0941560A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B0941570A1D1E9100F2E044 = 8B0941570A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B0941590A1D1E9100F2E044 = 8B0941590A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B09415B0A1D1E9100F2E044 = 8B09415B0A1D1E9100F2E044 /* PBXTextBookmark */;
+			8B2D54B8084AC95200183DE0 = 8B2D54B8084AC95200183DE0 /* PBXTextBookmark */;
+			8B2D5517084ADD1D00183DE0 = 8B2D5517084ADD1D00183DE0 /* PBXTextBookmark */;
+			8B6EB0BF084A854600AEF75B = 8B6EB0BF084A854600AEF75B /* PBXTextBookmark */;
+			8B88B8B4087113D100A88EDF = 8B88B8B4087113D100A88EDF /* PBXTextBookmark */;
+			8BD698D80870ED20009C4A66 = 8BD698D80870ED20009C4A66 /* PBXTextBookmark */;
+			8BD698DD0870ED20009C4A66 = 8BD698DD0870ED20009C4A66 /* PBXTextBookmark */;
+			8BEEDFEB086CF92200BA779C = 8BEEDFEB086CF92200BA779C /* PBXTextBookmark */;
+		};
+		sourceControlManager = 8B6EAF6F08497CA600AEF75B /* Source Control */;
+		userBuildSettings = {
+		};
+	};
+	363028F90383184400C91562 /* Manifest */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {775, 403}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRect = "{{0, 0}, {775, 403}}";
+		};
+	};
+	6A46BB2D022D9DFF0CC91562 /* OSXUsbTransport.java */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {741, 3710}}";
+			sepNavSelRange = "{5125, 0}";
+			sepNavVisRect = "{{0, 1556}, {741, 403}}";
+		};
+	};
+	6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {1028, 9940}}";
+			sepNavSelRange = "{3466, 0}";
+			sepNavVisRect = "{{0, 4}, {741, 402}}";
+		};
+	};
+	6A9FA557024694440CC91562 /* OSX USB Transport */ = {
+		activeExec = 0;
+	};
+	6A9FA55B024695C00CC91562 /* OSXUSBTransport */ = {
+		activeExec = 0;
+	};
+	6A9FA570024696E90CC91562 /* JNILib */ = {
+		activeExec = 0;
+	};
+	6A9FA6030246AD840CC91562 /* Headers */ = {
+		activeExec = 0;
+	};
+	6A9FA6570246BA6C0CC91562 /* JNIWrapper */ = {
+		isa = PBXExecutable;
+		activeArgIndex = 0;
+		activeArgIndices = (
+			YES,
+		);
+		argumentStrings = (
+			"-cp JNIWrapper.jar JNIWrapper",
+		);
+		autoAttachOnCrash = 1;
+		configStateDict = {
+		};
+		customDataFormattersEnabled = 1;
+		debuggerPlugin = GDBDebugging;
+		disassemblyDisplayState = 0;
+		dylibVariantSuffix = "";
+		enableDebugStr = 1;
+		environmentEntries = (
+		);
+		executableSystemSymbolLevel = 0;
+		executableUserSymbolLevel = 0;
+		launchableReference = 6A9FA6590246BA770CC91562 /* java */;
+		libgmallocEnabled = 0;
+		name = JNIWrapper;
+		sourceDirectories = (
+		);
+	};
+	6A9FA6590246BA770CC91562 /* java */ = {
+		isa = PBXFileReference;
+		explicitFileType = "compiled.mach-o.executable";
+		name = java;
+		path = /usr/bin/java;
+		sourceTree = "<absolute>";
+	};
+	8B0941480A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B0941490A1D1E9100F2E044 /* OSXUsbTransport.java */;
+		name = "(null): 126";
+		rLen = 0;
+		rLoc = 5125;
+		rType = 0;
+		vrLen = 1164;
+		vrLoc = 4738;
+	};
+	8B0941490A1D1E9100F2E044 /* OSXUsbTransport.java */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.java;
+		name = OSXUsbTransport.java;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/OSXUsbTransport.java;
+		sourceTree = "<absolute>";
+	};
+	8B09414A0A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B09414B0A1D1E9100F2E044 /* OSXUsbTransportResources.properties */;
+		name = "(null): 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1570;
+		vrLoc = 0;
+	};
+	8B09414B0A1D1E9100F2E044 /* OSXUsbTransportResources.properties */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text;
+		name = OSXUsbTransportResources.properties;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/OSXUsbTransportResources.properties;
+		sourceTree = "<absolute>";
+	};
+	8B09414C0A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B6EAFC0084A3ECA00AEF75B /* org_jSyncManager_Transport_OSXUsbTransport.h */;
+		name = "org_jSyncManager_Transport_OSXUsbTransport.h: 4";
+		rLen = 0;
+		rLoc = 137;
+		rType = 0;
+		vrLen = 1685;
+		vrLoc = 0;
+	};
+	8B09414D0A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B09414E0A1D1E9100F2E044 /* LICENSE.OSXUSB_TRANSPORT */;
+		name = "(null): 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1295;
+		vrLoc = 0;
+	};
+	8B09414E0A1D1E9100F2E044 /* LICENSE.OSXUSB_TRANSPORT */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text;
+		name = LICENSE.OSXUSB_TRANSPORT;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/LICENSE.OSXUSB_TRANSPORT;
+		sourceTree = "<absolute>";
+	};
+	8B09414F0A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B0941500A1D1E9100F2E044 /* OSX_USB_Transportjnilib.c */;
+		name = "(null): 96";
+		rLen = 0;
+		rLoc = 3466;
+		rType = 0;
+		vrLen = 1539;
+		vrLoc = 0;
+	};
+	8B0941500A1D1E9100F2E044 /* OSX_USB_Transportjnilib.c */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.c.c;
+		name = OSX_USB_Transportjnilib.c;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/OSX_USB_Transportjnilib.c;
+		sourceTree = "<absolute>";
+	};
+	8B0941510A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		name = "OSX_USB_Transportjnilib.c: 96";
+		rLen = 0;
+		rLoc = 3466;
+		rType = 0;
+		vrLen = 1539;
+		vrLoc = 0;
+	};
+	8B0941520A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B0941530A1D1E9100F2E044 /* OSXUsbTransport.java */;
+		name = "(null): 126";
+		rLen = 0;
+		rLoc = 5125;
+		rType = 0;
+		vrLen = 1164;
+		vrLoc = 4738;
+	};
+	8B0941530A1D1E9100F2E044 /* OSXUsbTransport.java */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.java;
+		name = OSXUsbTransport.java;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/OSXUsbTransport.java;
+		sourceTree = "<absolute>";
+	};
+	8B0941540A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B0941550A1D1E9100F2E044 /* OSXUsbTransportResources.properties */;
+		name = "(null): 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1570;
+		vrLoc = 0;
+	};
+	8B0941550A1D1E9100F2E044 /* OSXUsbTransportResources.properties */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text;
+		name = OSXUsbTransportResources.properties;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/OSXUsbTransportResources.properties;
+		sourceTree = "<absolute>";
+	};
+	8B0941560A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B6EAFC0084A3ECA00AEF75B /* org_jSyncManager_Transport_OSXUsbTransport.h */;
+		name = "org_jSyncManager_Transport_OSXUsbTransport.h: 4";
+		rLen = 0;
+		rLoc = 137;
+		rType = 0;
+		vrLen = 1685;
+		vrLoc = 0;
+	};
+	8B0941570A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B0941580A1D1E9100F2E044 /* LICENSE.OSXUSB_TRANSPORT */;
+		name = "(null): 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1295;
+		vrLoc = 0;
+	};
+	8B0941580A1D1E9100F2E044 /* LICENSE.OSXUSB_TRANSPORT */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text;
+		name = LICENSE.OSXUSB_TRANSPORT;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/LICENSE.OSXUSB_TRANSPORT;
+		sourceTree = "<absolute>";
+	};
+	8B0941590A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B09415A0A1D1E9100F2E044 /* OSX_USB_Transportjnilib.c */;
+		name = "(null): 96";
+		rLen = 0;
+		rLoc = 3466;
+		rType = 0;
+		vrLen = 1539;
+		vrLoc = 0;
+	};
+	8B09415A0A1D1E9100F2E044 /* OSX_USB_Transportjnilib.c */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.c.c;
+		name = OSX_USB_Transportjnilib.c;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/OSX_USB_Transportjnilib.c;
+		sourceTree = "<absolute>";
+	};
+	8B09415B0A1D1E9100F2E044 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B09415C0A1D1E9100F2E044 /* Manifest */;
+		name = "(null): 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1;
+		vrLoc = 0;
+	};
+	8B09415C0A1D1E9100F2E044 /* Manifest */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text;
+		name = Manifest;
+		path = /Users/yaztromo/Development/jsyncmanager_old/contrib/osxusb_transport/Manifest;
+		sourceTree = "<absolute>";
+	};
+	8B2D531A084AB7E700183DE0 /* USBNotificationExample.c */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.c.c;
+		name = USBNotificationExample.c;
+		path = "/Developer/Examples/IOKit/usb/Another USB Notification Example/USBNotificationExample.c";
+		sourceTree = "<absolute>";
+	};
+	8B2D531C084AB7E700183DE0 /* USBNotificationExample.c:353 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 8B2D531A084AB7E700183DE0 /* USBNotificationExample.c */;
+		functionName = "main()";
+		hitCount = 0;
+		lineNumber = 353;
+		modificationTime = 0;
+		state = 1;
+	};
+	8B2D54A3084AC49B00183DE0 /* USBNotificationExample.c:373 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 8B2D531A084AB7E700183DE0 /* USBNotificationExample.c */;
+		functionName = "main()";
+		hitCount = 0;
+		lineNumber = 373;
+		modificationTime = 0;
+		state = 1;
+	};
+	8B2D54B8084AC95200183DE0 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 6A46BB2D022D9DFF0CC91562 /* OSXUsbTransport.java */;
+		name = "OSXUsbTransport.java: 39";
+		rLen = 0;
+		rLoc = 1822;
+		rType = 0;
+		vrLen = 1128;
+		vrLoc = 648;
+	};
+	8B2D5502084AD5AC00183DE0 /* OSXUsbTransportResources.properties */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {2144, 714}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRect = "{{0, 0}, {776, 178}}";
+		};
+	};
+	8B2D5517084ADD1D00183DE0 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B2D5502084AD5AC00183DE0 /* OSXUsbTransportResources.properties */;
+		name = "OSXUsbTransportResources.properties: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1572;
+		vrLoc = 0;
+	};
+	8B3068CA086525B200A52632 /* OSX_USB_Transportjnilib.c:680 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "Java_org_jSyncManager_Transport_OSXUsbTransport_run()";
+		hitCount = 0;
+		lineNumber = 680;
+		modificationTime = 140850407.259161;
+		state = 2;
+	};
+	8B30690C086534D900A52632 /* OSX_USB_Transportjnilib.c:521 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "Java_org_jSyncManager_Transport_OSXUsbTransport_readByteNative()";
+		hitCount = 0;
+		lineNumber = 521;
+		modificationTime = 140850393.135064;
+		state = 1;
+	};
+	8B6EAF6F08497CA600AEF75B /* Source Control */ = {
+		isa = PBXSourceControlManager;
+		fallbackIsa = XCSourceControlManager;
+		isSCMEnabled = 1;
+		scmConfiguration = {
+			CVSToolPath = /usr/bin/cvs;
+			CVSUseSSH = YES;
+		};
+		scmType = scm.cvs;
+	};
+	8B6EAF7008497CA600AEF75B /* Code sense */ = {
+		isa = PBXCodeSenseManager;
+		indexTemplatePath = "";
+	};
+	8B6EAFC0084A3ECA00AEF75B /* org_jSyncManager_Transport_OSXUsbTransport.h */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {741, 1400}}";
+			sepNavSelRange = "{137, 0}";
+			sepNavVisRect = "{{0, 0}, {741, 403}}";
+		};
+	};
+	8B6EB0BF084A854600AEF75B /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 363028F90383184400C91562 /* Manifest */;
+		name = "Manifest: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1;
+		vrLoc = 0;
+	};
+	8B6EB0F8084AAF8A00AEF75B /* USB Device Access.rtf */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {775, 801}}";
+			sepNavSelRange = "{251, 0}";
+			sepNavVisRect = "{{0, 0}, {775, 418}}";
+		};
+	};
+	8B88B8B4087113D100A88EDF /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 363028F90383184400C91562 /* Manifest */;
+		name = "Manifest: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1;
+		vrLoc = 0;
+	};
+	8BD697E1086D412F009C4A66 /* OSX_USB_Transportjnilib.c:420 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "DeviceAdded()";
+		hitCount = 0;
+		lineNumber = 420;
+		modificationTime = 141377942.035153;
+		state = 2;
+	};
+	8BD697E3086D416A009C4A66 /* OSX_USB_Transportjnilib.c:482 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "DeviceAdded()";
+		hitCount = 0;
+		lineNumber = 482;
+		modificationTime = 141377898.740632;
+		state = 1;
+	};
+	8BD697E5086D4197009C4A66 /* OSX_USB_Transportjnilib.c:427 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "DeviceAdded()";
+		hitCount = 0;
+		lineNumber = 427;
+		modificationTime = 141377943.057373;
+		state = 1;
+	};
+	8BD698C80870B60C009C4A66 /* LICENSE.OSXUSB_TRANSPORT */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {741, 6706}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRect = "{{0, 0}, {741, 403}}";
+		};
+	};
+	8BD698D80870ED20009C4A66 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8B6EAFC0084A3ECA00AEF75B /* org_jSyncManager_Transport_OSXUsbTransport.h */;
+		name = "org_jSyncManager_Transport_OSXUsbTransport.h: 5";
+		rLen = 0;
+		rLoc = 193;
+		rType = 0;
+		vrLen = 1685;
+		vrLoc = 0;
+	};
+	8BD698DD0870ED20009C4A66 /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 8BD698C80870B60C009C4A66 /* LICENSE.OSXUSB_TRANSPORT */;
+		name = "LICENSE.OSXUSB_TRANSPORT: 1";
+		rLen = 0;
+		rLoc = 0;
+		rType = 0;
+		vrLen = 1295;
+		vrLoc = 0;
+	};
+	8BEEDF95086CE9E800BA779C /* darwinusb.c */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.c.c;
+		name = darwinusb.c;
+		path = "/Users/yaztromo/Downloads/pilot-link-0.12.0-pre4/libpisock/darwinusb.c";
+		sourceTree = "<absolute>";
+	};
+	8BEEDF97086CE9E800BA779C /* darwinusb.c:943 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 8BEEDF95086CE9E800BA779C /* darwinusb.c */;
+		functionName = "configure_device()";
+		hitCount = 0;
+		lineNumber = 943;
+		modificationTime = 141355496.094478;
+		state = 1;
+	};
+	8BEEDF99086CEA2E00BA779C /* darwinusb.c:1147 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 8BEEDF95086CE9E800BA779C /* darwinusb.c */;
+		functionName = "control_request()";
+		hitCount = 0;
+		lineNumber = 1147;
+		modificationTime = 141355756.858959;
+		state = 2;
+	};
+	8BEEDF9B086CEAED00BA779C /* darwinusb.c:1149 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 8BEEDF95086CE9E800BA779C /* darwinusb.c */;
+		functionName = "control_request()";
+		hitCount = 0;
+		lineNumber = 1149;
+		modificationTime = 141355757.709699;
+		state = 1;
+	};
+	8BEEDFB5086CEEE900BA779C /* OSX_USB_Transportjnilib.c:499 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "DeviceAdded()";
+		hitCount = 0;
+		lineNumber = 499;
+		modificationTime = 141368635.343843;
+		state = 2;
+	};
+	8BEEDFB8086CEFCC00BA779C /* OSX_USB_Transportjnilib.c:56 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		hitCount = 0;
+		lineNumber = 56;
+		modificationTime = 141375520.502571;
+		state = 2;
+	};
+	8BEEDFEB086CF92200BA779C /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		name = "OSX_USB_Transportjnilib.c: 275";
+		rLen = 0;
+		rLoc = 16518;
+		rType = 0;
+		vrLen = 1512;
+		vrLoc = 9601;
+	};
+	8BEEE03C086D168400BA779C /* darwinusb.c:1018 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 8BEEDF95086CE9E800BA779C /* darwinusb.c */;
+		functionName = "find_interfaces()";
+		hitCount = 0;
+		lineNumber = 1018;
+		modificationTime = 141366916.069504;
+		state = 1;
+	};
+	8BEEE097086D2C5500BA779C /* OSX_USB_Transportjnilib.c:202 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "FindInterfaces()";
+		hitCount = 0;
+		lineNumber = 202;
+		modificationTime = 141374906.45977;
+		state = 2;
+	};
+	8BEEE0BD086D35BB00BA779C /* OSX_USB_Transportjnilib.c:214 */ = {
+		isa = PBXFileBreakpoint;
+		actions = (
+		);
+		continueAfterActions = 0;
+		delayBeforeContinue = 0;
+		fileReference = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */;
+		functionName = "FindInterfaces()";
+		hitCount = 0;
+		lineNumber = 214;
+		modificationTime = 141374907.681949;
+		state = 1;
+	};
+}

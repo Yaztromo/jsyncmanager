@@ -1,0 +1,777 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 42;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		6A9FA557024694440CC91562 /* OSX USB Transport */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 8BE281650855314300EEFF10 /* Build configuration list for PBXAggregateTarget "OSX USB Transport" */;
+			buildPhases = (
+			);
+			buildSettings = {
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = "OSX USB Transport";
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			dependencies = (
+				6A9FA55D024695C10CC91562 /* PBXTargetDependency */,
+				6A9FA6060246ADAE0CC91562 /* PBXTargetDependency */,
+				6A9FA5910246996C0CC91562 /* PBXTargetDependency */,
+			);
+			name = "OSX USB Transport";
+			productName = JNIApplication;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		363028FA0383184400C91562 /* Manifest in JavaArchive */ = {isa = PBXBuildFile; fileRef = 363028F90383184400C91562 /* Manifest */; settings = {JAVA_ARCHIVE_SUBDIR = ""; }; };
+		6A9FA562024695DC0CC91562 /* OSXUsbTransport.java in Sources */ = {isa = PBXBuildFile; fileRef = 6A46BB2D022D9DFF0CC91562 /* OSXUsbTransport.java */; };
+		6A9FA572024696FD0CC91562 /* OSX_USB_Transportjnilib.c in Sources */ = {isa = PBXBuildFile; fileRef = 6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */; };
+		6A9FA587024697120CC91562 /* JavaVM.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6AE2200B0208CA9C0CC91562 /* JavaVM.framework */; };
+		8B2D53F7084AB8A900183DE0 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B6EAFDB084A84BA00AEF75B /* IOKit.framework */; };
+		8B2D53F8084AB8A900183DE0 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B6EB006084A84FA00AEF75B /* CoreFoundation.framework */; };
+		8B2D5503084AD5B000183DE0 /* OSXUsbTransportResources.properties in JavaArchive */ = {isa = PBXBuildFile; fileRef = 8B2D5502084AD5AC00183DE0 /* OSXUsbTransportResources.properties */; settings = {JAVA_ARCHIVE_SUBDIR = ""; }; };
+		8BD69886086FABAF009C4A66 /* jsyncmanager-api.jar in Frameworks */ = {isa = PBXBuildFile; fileRef = 8BD69883086FAB8A009C4A66 /* jsyncmanager-api.jar */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXBuildStyle section */
+		130F8B95001BDF0A11CA292A /* Development */ = {
+			isa = PBXBuildStyle;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ZERO_LINK = YES;
+			};
+			name = Development;
+		};
+		130F8B96001BDF0A11CA292A /* Deployment */ = {
+			isa = PBXBuildStyle;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				ZERO_LINK = NO;
+			};
+			name = Deployment;
+		};
+/* End PBXBuildStyle section */
+
+/* Begin PBXContainerItemProxy section */
+		36ABB269061E0EED00C43093 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00E6828EFEC88D1A11DB9C8B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A9FA570024696E90CC91562;
+			remoteInfo = JNILib;
+		};
+		36ABB26A061E0EED00C43093 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00E6828EFEC88D1A11DB9C8B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A9FA6030246AD840CC91562;
+			remoteInfo = Headers;
+		};
+		36ABB26B061E0EED00C43093 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00E6828EFEC88D1A11DB9C8B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A9FA55B024695C00CC91562;
+			remoteInfo = JNIWrapper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		363028F90383184400C91562 /* Manifest */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = Manifest; path = ../../../jsyncmanager/contrib/osxusb_transport/Manifest; sourceTree = "<group>"; };
+		6A46BB2D022D9DFF0CC91562 /* OSXUsbTransport.java */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.java; name = OSXUsbTransport.java; path = ../../../jsyncmanager/contrib/osxusb_transport/OSXUsbTransport.java; sourceTree = "<group>"; };
+		6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = OSX_USB_Transportjnilib.c; path = ../../../jsyncmanager/contrib/osxusb_transport/OSX_USB_Transportjnilib.c; sourceTree = "<group>"; };
+		6AE2200B0208CA9C0CC91562 /* JavaVM.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaVM.framework; path = /System/Library/Frameworks/JavaVM.framework; sourceTree = "<absolute>"; };
+		8B09416F0A1D1EBF00F2E044 /* libOSX_USB_Transport.jnilib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; name = libOSX_USB_Transport.jnilib; path = build/Deployment/libOSX_USB_Transport.jnilib; sourceTree = "<group>"; };
+		8B0941700A1D1EBF00F2E044 /* OSXUSBTransport.jar */ = {isa = PBXFileReference; explicitFileType = archive.jar; includeInIndex = 0; name = OSXUSBTransport.jar; path = build/Deployment/OSXUSBTransport.jar; sourceTree = "<group>"; };
+		8B0941710A1D1EBF00F2E044 /* Headers/org_jSyncManager_Transport_OSXUsbTransport.h */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; name = Headers/org_jSyncManager_Transport_OSXUsbTransport.h; path = /Users/yaztromo/Development/jsyncmanager/contrib/osxusb_transport/build/Deployment/Headers/org_jSyncManager_Transport_OSXUsbTransport.h; sourceTree = "<absolute>"; };
+		8B2D5502084AD5AC00183DE0 /* OSXUsbTransportResources.properties */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; name = OSXUsbTransportResources.properties; path = ../../../jsyncmanager/contrib/osxusb_transport/OSXUsbTransportResources.properties; sourceTree = "<group>"; };
+		8B6EAFC0084A3ECA00AEF75B /* org_jSyncManager_Transport_OSXUsbTransport.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = org_jSyncManager_Transport_OSXUsbTransport.h; path = build/Headers/org_jSyncManager_Transport_OSXUsbTransport.h; sourceTree = "<group>"; };
+		8B6EAFDB084A84BA00AEF75B /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = /System/Library/Frameworks/IOKit.framework; sourceTree = "<absolute>"; };
+		8B6EB006084A84FA00AEF75B /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = /System/Library/Frameworks/CoreFoundation.framework; sourceTree = "<absolute>"; };
+		8B6EB0F8084AAF8A00AEF75B /* USB Device Access.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; path = "USB Device Access.rtf"; sourceTree = "<group>"; };
+		8BD69883086FAB8A009C4A66 /* jsyncmanager-api.jar */ = {isa = PBXFileReference; lastKnownFileType = archive.jar; name = "jsyncmanager-api.jar"; path = "../../../jsyncmanager/jsyncmanager/build/jars/lib/jsyncmanager-api.jar"; sourceTree = SOURCE_ROOT; };
+		8BD698C80870B60C009C4A66 /* LICENSE.OSXUSB_TRANSPORT */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; name = LICENSE.OSXUSB_TRANSPORT; path = ../../../jsyncmanager/contrib/osxusb_transport/LICENSE.OSXUSB_TRANSPORT; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6A9FA55A024695C00CC91562 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8BD69886086FABAF009C4A66 /* jsyncmanager-api.jar in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A9FA56E024696E90CC91562 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B2D53F7084AB8A900183DE0 /* IOKit.framework in Frameworks */,
+				8B2D53F8084AB8A900183DE0 /* CoreFoundation.framework in Frameworks */,
+				6A9FA587024697120CC91562 /* JavaVM.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A9FA6020246AD840CC91562 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00E6828FFEC88D1A11DB9C8B = {
+			isa = PBXGroup;
+			children = (
+				8BD698C80870B60C009C4A66 /* LICENSE.OSXUSB_TRANSPORT */,
+				8B6EAFC0084A3ECA00AEF75B /* org_jSyncManager_Transport_OSXUsbTransport.h */,
+				8B2D5502084AD5AC00183DE0 /* OSXUsbTransportResources.properties */,
+				8B6EAF8F0849859E00AEF75B /* org */,
+				6A52677B022AFE3B0CC91562 /* OSX_USB_Transportjnilib.c */,
+				363028F90383184400C91562 /* Manifest */,
+				8BD69883086FAB8A009C4A66 /* jsyncmanager-api.jar */,
+				0120612AFEC8923411DB9C8B /* Products */,
+				6AE2200B0208CA9C0CC91562 /* JavaVM.framework */,
+				8B6EAFDB084A84BA00AEF75B /* IOKit.framework */,
+				8B6EB006084A84FA00AEF75B /* CoreFoundation.framework */,
+				8B6EB0F8084AAF8A00AEF75B /* USB Device Access.rtf */,
+			);
+			sourceTree = "<group>";
+		};
+		0120612AFEC8923411DB9C8B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8B09416F0A1D1EBF00F2E044 /* libOSX_USB_Transport.jnilib */,
+				8B0941700A1D1EBF00F2E044 /* OSXUSBTransport.jar */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8B6EAF8F0849859E00AEF75B /* org */ = {
+			isa = PBXGroup;
+			children = (
+				8B6EAF90084985AC00AEF75B /* jSyncManager */,
+			);
+			name = org;
+			sourceTree = "<group>";
+		};
+		8B6EAF90084985AC00AEF75B /* jSyncManager */ = {
+			isa = PBXGroup;
+			children = (
+				8B6EAF91084985B500AEF75B /* Transport */,
+			);
+			name = jSyncManager;
+			sourceTree = "<group>";
+		};
+		8B6EAF91084985B500AEF75B /* Transport */ = {
+			isa = PBXGroup;
+			children = (
+				6A46BB2D022D9DFF0CC91562 /* OSXUsbTransport.java */,
+			);
+			name = Transport;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		6A9FA56C024696E90CC91562 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXJavaArchiveBuildPhase section */
+		6A9FA559024695C00CC91562 /* JavaArchive */ = {
+			isa = PBXJavaArchiveBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B2D5503084AD5B000183DE0 /* OSXUsbTransportResources.properties in JavaArchive */,
+				363028FA0383184400C91562 /* Manifest in JavaArchive */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A9FA6010246AD840CC91562 /* JavaArchive */ = {
+			isa = PBXJavaArchiveBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXJavaArchiveBuildPhase section */
+
+/* Begin PBXLibraryTarget section */
+		6A9FA55B024695C00CC91562 /* OSXUSBTransport */ = {
+			isa = PBXLibraryTarget;
+			buildConfigurationList = 8BE281590855314300EEFF10 /* Build configuration list for PBXLibraryTarget "OSXUSBTransport" */;
+			buildPhases = (
+				6A9FA558024695C00CC91562 /* Sources */,
+				6A9FA559024695C00CC91562 /* JavaArchive */,
+				6A9FA55A024695C00CC91562 /* Frameworks */,
+			);
+			buildSettings = {
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_ARCHIVE_TYPE = JAR;
+				JAVA_COMPILER = /usr/bin/javac;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				JAVA_MANIFEST_FILE = Manifest;
+				JAVA_SOURCE_SUBDIR = .;
+				LIBRARY_STYLE = STATIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = OSXUSBTransport;
+				PURE_JAVA = YES;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			dependencies = (
+			);
+			name = OSXUSBTransport;
+			productInstallPath = /usr/local/lib;
+			productName = JNIWrapper;
+			productReference = 8B0941700A1D1EBF00F2E044 /* OSXUSBTransport.jar */;
+		};
+		6A9FA570024696E90CC91562 /* JNILib */ = {
+			isa = PBXLibraryTarget;
+			buildConfigurationList = 8BE281610855314300EEFF10 /* Build configuration list for PBXLibraryTarget "JNILib" */;
+			buildPhases = (
+				6A9FA56C024696E90CC91562 /* Headers */,
+				6A9FA56D024696E90CC91562 /* Sources */,
+				6A9FA56E024696E90CC91562 /* Frameworks */,
+				6A9FA56F024696E90CC91562 /* Rez */,
+			);
+			buildSettings = {
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				HEADER_SEARCH_PATHS = (
+					"${OBJROOT}/Headers",
+					"$(SYSTEM_LIBRARY_DIR)/Frameworks/JavaVM.framework/Headers",
+				);
+				LIBRARY_STYLE = DYNAMIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PREBINDING = NO;
+				PRODUCT_NAME = libOSX_USB_Transport.jnilib;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			dependencies = (
+			);
+			name = JNILib;
+			productName = ExampleJNILib;
+			productReference = 8B09416F0A1D1EBF00F2E044 /* libOSX_USB_Transport.jnilib */;
+		};
+		6A9FA6030246AD840CC91562 /* Headers */ = {
+			isa = PBXLibraryTarget;
+			buildConfigurationList = 8BE2815D0855314300EEFF10 /* Build configuration list for PBXLibraryTarget "Headers" */;
+			buildPhases = (
+				6A9FA6000246AD840CC91562 /* Sources */,
+				6A9FA6050246AD8E0CC91562 /* ShellScript */,
+				6A9FA6010246AD840CC91562 /* JavaArchive */,
+				6A9FA6020246AD840CC91562 /* Frameworks */,
+			);
+			buildSettings = {
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				PRODUCT_NAME = Headers/org_jSyncManager_Transport_OSXUsbTransport.h;
+				REZ_EXECUTABLE = YES;
+			};
+			dependencies = (
+			);
+			name = Headers;
+			productInstallPath = /usr/local/lib;
+			productName = CreateHeaders;
+			productReference = 8B0941710A1D1EBF00F2E044 /* Headers/org_jSyncManager_Transport_OSXUsbTransport.h */;
+		};
+/* End PBXLibraryTarget section */
+
+/* Begin PBXProject section */
+		00E6828EFEC88D1A11DB9C8B /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 8BE281690855314300EEFF10 /* Build configuration list for PBXProject "OSX USB Transport" */;
+			buildSettings = {
+			};
+			buildStyles = (
+				130F8B95001BDF0A11CA292A /* Development */,
+				130F8B96001BDF0A11CA292A /* Deployment */,
+			);
+			hasScannedForEncodings = 1;
+			mainGroup = 00E6828FFEC88D1A11DB9C8B;
+			productRefGroup = 0120612AFEC8923411DB9C8B /* Products */;
+			projectDirPath = "";
+			targets = (
+				6A9FA557024694440CC91562 /* OSX USB Transport */,
+				6A9FA55B024695C00CC91562 /* OSXUSBTransport */,
+				6A9FA570024696E90CC91562 /* JNILib */,
+				6A9FA6030246AD840CC91562 /* Headers */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXRezBuildPhase section */
+		6A9FA56F024696E90CC91562 /* Rez */ = {
+			isa = PBXRezBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXRezBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		6A9FA6050246AD8E0CC91562 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "javah -classpath \"${BUILD_DIR}/Deployment/OSXUSBTransport.jar:/Users/yaztromo/Development/jsyncmanager/jsyncmanager/dist/lib/jsyncmanager-api.jar\" -force -d \"${OBJROOT}/Headers\" \"org.jSyncManager.Transport.OSXUsbTransport\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6A9FA558024695C00CC91562 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A9FA562024695DC0CC91562 /* OSXUsbTransport.java in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A9FA56D024696E90CC91562 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A9FA572024696FD0CC91562 /* OSX_USB_Transportjnilib.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A9FA6000246AD840CC91562 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6A9FA55D024695C10CC91562 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A9FA55B024695C00CC91562 /* OSXUSBTransport */;
+			targetProxy = 36ABB26B061E0EED00C43093 /* PBXContainerItemProxy */;
+		};
+		6A9FA5910246996C0CC91562 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A9FA570024696E90CC91562 /* JNILib */;
+			targetProxy = 36ABB269061E0EED00C43093 /* PBXContainerItemProxy */;
+		};
+		6A9FA6060246ADAE0CC91562 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A9FA6030246AD840CC91562 /* Headers */;
+			targetProxy = 36ABB26A061E0EED00C43093 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8BE2815A0855314300EEFF10 /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_ARCHIVE_TYPE = JAR;
+				JAVA_COMPILER = /usr/bin/javac;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				JAVA_MANIFEST_FILE = Manifest;
+				JAVA_SOURCE_SUBDIR = .;
+				LIBRARY_STYLE = STATIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = OSXUSBTransport;
+				PURE_JAVA = YES;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				ZERO_LINK = YES;
+			};
+			name = Development;
+		};
+		8BE2815B0855314300EEFF10 /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_ARCHIVE_TYPE = JAR;
+				JAVA_COMPILER = /usr/bin/javac;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				JAVA_MANIFEST_FILE = Manifest;
+				JAVA_SOURCE_SUBDIR = .;
+				LIBRARY_STYLE = STATIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = OSXUSBTransport;
+				PURE_JAVA = YES;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				ZERO_LINK = NO;
+			};
+			name = Deployment;
+		};
+		8BE2815C0855314300EEFF10 /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_ARCHIVE_TYPE = JAR;
+				JAVA_COMPILER = /usr/bin/javac;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				JAVA_MANIFEST_FILE = Manifest;
+				JAVA_SOURCE_SUBDIR = .;
+				LIBRARY_STYLE = STATIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = OSXUSBTransport;
+				PURE_JAVA = YES;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Default;
+		};
+		8BE2815E0855314300EEFF10 /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				PRODUCT_NAME = Headers/org_jSyncManager_Transport_OSXUsbTransport.h;
+				REZ_EXECUTABLE = YES;
+				ZERO_LINK = YES;
+			};
+			name = Development;
+		};
+		8BE2815F0855314300EEFF10 /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				PRODUCT_NAME = Headers/org_jSyncManager_Transport_OSXUsbTransport.h;
+				REZ_EXECUTABLE = YES;
+				ZERO_LINK = NO;
+			};
+			name = Deployment;
+		};
+		8BE281600855314300EEFF10 /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				JAVA_ARCHIVE_COMPRESSION = YES;
+				JAVA_COMPILER_DEPRECATED_WARNINGS = YES;
+				PRODUCT_NAME = Headers/org_jSyncManager_Transport_OSXUsbTransport.h;
+				REZ_EXECUTABLE = YES;
+			};
+			name = Default;
+		};
+		8BE281620855314300EEFF10 /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = (
+					"${OBJROOT}/Headers",
+					"$(SYSTEM_LIBRARY_DIR)/Frameworks/JavaVM.framework/Headers",
+				);
+				LIBRARY_STYLE = DYNAMIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PREBINDING = NO;
+				PRODUCT_NAME = libOSX_USB_Transport.jnilib;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				ZERO_LINK = YES;
+			};
+			name = Development;
+		};
+		8BE281630855314300EEFF10 /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				HEADER_SEARCH_PATHS = (
+					"${OBJROOT}/Headers",
+					"$(SYSTEM_LIBRARY_DIR)/Frameworks/JavaVM.framework/Headers",
+				);
+				LIBRARY_STYLE = DYNAMIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PREBINDING = NO;
+				PRODUCT_NAME = libOSX_USB_Transport.jnilib;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				ZERO_LINK = NO;
+			};
+			name = Deployment;
+		};
+		8BE281640855314300EEFF10 /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				HEADER_SEARCH_PATHS = (
+					"${OBJROOT}/Headers",
+					"$(SYSTEM_LIBRARY_DIR)/Frameworks/JavaVM.framework/Headers",
+				);
+				LIBRARY_STYLE = DYNAMIC;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOL_FLAGS = "";
+				OTHER_REZFLAGS = "";
+				PREBINDING = NO;
+				PRODUCT_NAME = libOSX_USB_Transport.jnilib;
+				REZ_EXECUTABLE = YES;
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Default;
+		};
+		8BE281660855314300EEFF10 /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = "OSX USB Transport";
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				ZERO_LINK = YES;
+			};
+			name = Development;
+		};
+		8BE281670855314300EEFF10 /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = "OSX USB Transport";
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+				ZERO_LINK = NO;
+			};
+			name = Deployment;
+		};
+		8BE281680855314300EEFF10 /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				OTHER_REZFLAGS = "";
+				PRODUCT_NAME = "OSX USB Transport";
+				SECTORDER_FLAGS = "";
+				WARNING_CFLAGS = (
+					"-Wmost",
+					"-Wno-four-char-constants",
+					"-Wno-unknown-pragmas",
+				);
+			};
+			name = Default;
+		};
+		8BE2816A0855314300EEFF10 /* Development */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(NATIVE_ARCH)";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
+			};
+			name = Development;
+		};
+		8BE2816B0855314300EEFF10 /* Deployment */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = (
+					ppc,
+					i386,
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
+			};
+			name = Deployment;
+		};
+		8BE2816C0855314300EEFF10 /* Default */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(NATIVE_ARCH)";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				SDKROOT = /Developer/SDKs/MacOSX10.4u.sdk;
+			};
+			name = Default;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8BE281590855314300EEFF10 /* Build configuration list for PBXLibraryTarget "OSXUSBTransport" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BE2815A0855314300EEFF10 /* Development */,
+				8BE2815B0855314300EEFF10 /* Deployment */,
+				8BE2815C0855314300EEFF10 /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+		8BE2815D0855314300EEFF10 /* Build configuration list for PBXLibraryTarget "Headers" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BE2815E0855314300EEFF10 /* Development */,
+				8BE2815F0855314300EEFF10 /* Deployment */,
+				8BE281600855314300EEFF10 /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+		8BE281610855314300EEFF10 /* Build configuration list for PBXLibraryTarget "JNILib" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BE281620855314300EEFF10 /* Development */,
+				8BE281630855314300EEFF10 /* Deployment */,
+				8BE281640855314300EEFF10 /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+		8BE281650855314300EEFF10 /* Build configuration list for PBXAggregateTarget "OSX USB Transport" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BE281660855314300EEFF10 /* Development */,
+				8BE281670855314300EEFF10 /* Deployment */,
+				8BE281680855314300EEFF10 /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+		8BE281690855314300EEFF10 /* Build configuration list for PBXProject "OSX USB Transport" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BE2816A0855314300EEFF10 /* Development */,
+				8BE2816B0855314300EEFF10 /* Deployment */,
+				8BE2816C0855314300EEFF10 /* Default */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Default;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 00E6828EFEC88D1A11DB9C8B /* Project object */;
+}
