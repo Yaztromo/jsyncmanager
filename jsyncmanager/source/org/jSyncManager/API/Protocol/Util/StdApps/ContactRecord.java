@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ContactRecord.java,v 3.3 2005/04/23 23:42:07 wareagle Exp $
+// $Id: ContactRecord.java,v 3.5 2006/03/02 09:52:56 wareagle Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -40,8 +40,8 @@ import org.jSyncManager.API.Tools.UnsignedByte;
  * only for Palm T5
  * 
  * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt; <br>
- *         Last modified by: $Author: wareagle $ on $Date: 2005/04/23 23:42:07 $.
- * @version $Revision: 3.3 $
+ *         Last modified by: $Author: wareagle $ on $Date: 2006/03/02 09:52:56 $.
+ * @version $Revision: 3.5 $
  */
 
 /*
@@ -370,7 +370,7 @@ public class ContactRecord extends DLPRecord {
 	 * Generates a byte array representation of this object, storing it in this objects data byte
 	 * array.
 	 * 
-	 * @see CopyOfContactRecord#data
+	 * @see ContactRecord#data
 	 */
 	public synchronized void generateData() {
 		// protected synchronized void generateData() {//XXX
@@ -1226,7 +1226,7 @@ public class ContactRecord extends DLPRecord {
 	 * will be returned. Note that this method is identical to calling getProvince().
 	 * 
 	 * @return the information from the state field, or null if it's not present.
-	 * @see CopyOfContactRecord#getProvince
+	 * @see ContactRecord#getPrivateProvince
 	 */
 	public String getPrivateState() {
 		return private_province;
@@ -1878,7 +1878,7 @@ public class ContactRecord extends DLPRecord {
 
 			tmp1 = data[i++];
 
-			tmp2 = data[i++];// =100 (Auflösung?)
+			tmp2 = data[i++];// =100 (AuflË†sung?)
 			tmp3 = data[i++];// Hoehe?
 			tmp4 = data[i++];// Breite?
 			tmp5 = data[i++];// =Anzahl Bytes 1/2
@@ -2427,7 +2427,7 @@ public class ContactRecord extends DLPRecord {
 	 * Sets the state line for this record. Note that this method is functionally identical to
 	 * setProvince().
 	 * 
-	 * @see CopyOfContactRecord#setProvince
+	 * @see ContactRecord#setPrivateProvince
 	 * @param newValue
 	 *            the state line for this record.
 	 */

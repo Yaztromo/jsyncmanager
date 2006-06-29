@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: MailRecord.java,v 3.2 2004/07/14 04:31:14 yaztromo Exp $
+// $Id: MailRecord.java,v 3.3 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -35,8 +35,8 @@ import java.util.*;
 
 /** Record parser/generater for the Mail Database record format.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/07/14 04:31:14 $.
-  * @version $Revision: 3.2 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+  * @version $Revision: 3.3 $
   */
 
 public class MailRecord extends DLPRecord {
@@ -418,7 +418,7 @@ public byte getFlags() {
 // --------------------------------------------------------------------------
 
 /** Set the time value from a Calendar object.
-  * @return s the time value for this record.
+  * @param s the time value for this record.
   */
 public void setTime(Calendar s) {
    messageTime = s;
@@ -427,7 +427,7 @@ public void setTime(Calendar s) {
 // --------------------------------------------------------------------------
 
 /** Set the subject value from a String object.
-  * @return s the subject value for this object.
+  * @param s the subject value for this object.
   */
 public void setSubject(String s) {
    subject = s;
@@ -436,7 +436,7 @@ public void setSubject(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the From value from a String object.
-  * @return s the From value for this object.
+  * @param s the From value for this object.
   */
 public void setFrom(String s) {
    from = s;
@@ -445,7 +445,7 @@ public void setFrom(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the To value from a String object.
-  * @return s the To value for this object.
+  * @param s the To value for this object.
   */
 public void setTo(String s) {
    to = s;
@@ -454,7 +454,7 @@ public void setTo(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the CC value from a String object.
-  * @return s the CC value for this object.
+  * @param s the CC value for this object.
   */
 public void setCC(String s) {
    cc = s;
@@ -463,7 +463,7 @@ public void setCC(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the BCC value from a String object.
-  * @return s the BCC vlue for this object.
+  * @param s the BCC vlue for this object.
   */
 public void setBCC(String s) {
    bcc = s;
@@ -472,7 +472,7 @@ public void setBCC(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the ReplyTo value from a String object.
-  * @return s the Reply-To value for this object.
+  * @param s the Reply-To value for this object.
   */
 public void setReplyTo(String s) {
    replyTo = s;
@@ -481,7 +481,7 @@ public void setReplyTo(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the SentTo value from a String object.
-  * @return s the SentTo value for this object.
+  * @param s the SentTo value for this object.
   */
 public void setSentTo(String s) {
    sentTo = s;
@@ -490,7 +490,7 @@ public void setSentTo(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the message body value from a String object.
-  * @return s the message body for this object.
+  * @param s the message body for this object.
   */
 public void setMessageBody(String s) {
    body = s;
@@ -499,7 +499,7 @@ public void setMessageBody(String s) {
 // --------------------------------------------------------------------------
 
 /** Set the message flag values from a byte value.
-  * @return newflags the message flags for this object.
+  * @param newflags the message flags for this object.
   */
 public void setFlags(byte newflags) {
    flags = newflags;
