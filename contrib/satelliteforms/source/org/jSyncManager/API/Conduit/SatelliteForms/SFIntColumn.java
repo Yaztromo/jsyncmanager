@@ -1,5 +1,5 @@
 /*
- * $Id: SFIntColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
+ * $Id: SFIntColumn.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
  * 
  * Created on Jun 14, 2005
  */
@@ -19,8 +19,11 @@ public class SFIntColumn extends SFColumn {
 		colSize = 4;
 	}
 
-	/*
-	 * (non-Javadoc)
+	/**
+	 * Create the data column fragment from the "futureValue" of this
+	 * column. This takes the value set for the column and
+	 * converts it to a byte array compatible with a SatelliteForms
+	 * table.
 	 * 
 	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
 	 *      java.lang.String)

@@ -5,7 +5,7 @@ package org.jSyncManager.API.Conduit.SatelliteForms;
  * because the character prefix of the data type is "L").
  * 
  * @author Michael Schwarz
- * @version $Id: SFLogicalColumn.java,v 1.6 2006/04/03 21:13:14 mschwarz Exp $
+ * @version $Id: SFLogicalColumn.java,v 1.1 2007/03/11 19:58:31 evilpenguin Exp $
  * 
  */
 public class SFLogicalColumn extends SFColumn {
@@ -16,6 +16,12 @@ public class SFLogicalColumn extends SFColumn {
 		colSize = 1;
 	}
 
+	/**
+	 * Create the data column fragment from the "futureValue" of this
+	 * column. This takes the value set for the column and
+	 * converts it to a byte array compatible with a SatelliteForms
+	 * table.
+	 */
 	public byte[] getDBItem() throws SFTableException {
 		byte[] rv = new byte[2];
 

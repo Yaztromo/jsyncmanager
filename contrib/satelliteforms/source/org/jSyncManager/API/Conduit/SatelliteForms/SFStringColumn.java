@@ -1,5 +1,5 @@
 /*
- * $Id: SFStringColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
+ * $Id: SFStringColumn.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
  * 
  * Created on Jun 8, 2005
  */
@@ -18,8 +18,11 @@ public class SFStringColumn extends SFColumn {
 		super(cdef, pos);
 	}
 
-	/*
-	 * (non-Javadoc)
+	/**
+	 * Create the data column fragment from the "futureValue" of this
+	 * column. This takes the value set for the column and
+	 * converts it to a byte array compatible with a SatelliteForms
+	 * table.
 	 * 
 	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(java.lang.String)
 	 */

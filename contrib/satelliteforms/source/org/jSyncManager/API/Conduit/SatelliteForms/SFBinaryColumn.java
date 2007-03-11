@@ -1,5 +1,5 @@
 /*
- * $Id: SFBinaryColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
+ * $Id: SFBinaryColumn.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
  * Created on Jun 15, 2005
  */
 package org.jSyncManager.API.Conduit.SatelliteForms;
@@ -16,6 +16,9 @@ package org.jSyncManager.API.Conduit.SatelliteForms;
 public class SFBinaryColumn extends SFColumn {
 
 	/**
+	 * Constructor. Generally, the superclass constructor in
+	 * {@link SFColumn} is sufficient.
+	 *
 	 * @param cdef
 	 * @param pos
 	 */
@@ -23,8 +26,11 @@ public class SFBinaryColumn extends SFColumn {
 		super(cdef, pos);
 	}
 
-	/*
-	 * (non-Javadoc)
+	/**
+	 * Create the data column fragment from the "futureValue" of this
+	 * column. This takes the value set for the column and
+	 * converts it to a byte array compatible with a SatelliteForms
+	 * table.
 	 * 
 	 * @see org.jSyncManager.API.Conduit.SatelliteForms.SFColumn#setValue(org.jSyncManager.API.Protocol.Util.DLPRecord,
 	 *      java.lang.String)

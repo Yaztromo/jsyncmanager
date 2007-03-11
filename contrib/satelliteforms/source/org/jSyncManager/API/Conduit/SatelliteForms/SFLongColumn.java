@@ -1,5 +1,5 @@
 /*
- * $Id: SFLongColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
+ * $Id: SFLongColumn.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
  * 
  * Created on Jun 15, 2005
  */
@@ -23,6 +23,12 @@ public class SFLongColumn extends SFColumn {
 		colSize = 8;
 	}
 
+	/**
+	 * Create the data column fragment from the "futureValue" of this
+	 * column. This takes the value set for the column and
+	 * converts it to a byte array compatible with a SatelliteForms
+	 * table.
+	 */
 	public byte[] getDBItem() throws SFTableException {
 		byte[] rv = new byte[9];
 		Long i;

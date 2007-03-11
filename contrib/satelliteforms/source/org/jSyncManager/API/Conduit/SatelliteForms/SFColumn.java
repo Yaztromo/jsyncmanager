@@ -1,13 +1,17 @@
 /*
  * Created on Jun 8, 2005
- * $Id: SFColumn.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
+ * $Id: SFColumn.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
  */
 package org.jSyncManager.API.Conduit.SatelliteForms;
 
 import org.jSyncManager.API.Protocol.Util.DLPRecord;
 
 /**
- * This class represents a SatelliteForms column description.
+ * This class represents a SatelliteForms column description. This is
+ * an abstract base class. Derived classes implement the specific
+ * SatelliteForms data types. Alse see {@link SFColumnFactory} which
+ * will pass through a table and produce a set of derived classes
+ * for that the table's column types.
  * 
  * @version $Revision: 1.1 $
  * @author $Author: evilpenguin $
