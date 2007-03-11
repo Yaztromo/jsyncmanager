@@ -1,6 +1,6 @@
 /*
  * Created on Jun 8, 2005
- * $Id: SFTable.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
+ * $Id: SFTable.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
  */
 package org.jSyncManager.API.Conduit.SatelliteForms;
 
@@ -18,14 +18,19 @@ import org.jSyncManager.API.Protocol.*;
  *  
  */
 public class SFTable {
+	/** The size of an SF byte (in bytes) */
 	public static final int SFBYTESIZE = 1;
 
+	/** The size of a SF column definition structure */
 	public static final int SFCOLDEFSIZE = 44;
 
+	/** The SF data version stamp supported by this library */
 	public static final int SFDBVER = 0x0210;
 
+	/** The size of an SF integer type (in bytes) */
 	public static final int SFINTSIZE = 2;
 
+	/** The size of an SF long type (in bytes) */
 	public static final int SFLONGSIZE = 4;
 
 	public static void main(String[] args) {
