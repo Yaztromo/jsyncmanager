@@ -1,5 +1,5 @@
 /*
- * $Id: SFColumnFactory.java,v 1.1 2005/08/31 17:08:39 evilpenguin Exp $
+ * $Id: SFColumnFactory.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
  * Created on Jun 13, 2005
  */
 package org.jSyncManager.API.Conduit.SatelliteForms;
@@ -64,7 +64,8 @@ public class SFColumnFactory {
 			break;
 
 		case 'L':
-		// TODO: Implement logical type
+			rv = new SFLogicalColumn(cdef, pos);
+			break;
 
 		case 'S':
 		// TODO: Implement timestamp
