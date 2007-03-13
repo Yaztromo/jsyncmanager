@@ -1,6 +1,6 @@
 /*
  * Created on Jun 8, 2005
- * $Id: SFTable.java,v 1.1 2005/08/31 18:03:57 evilpenguin Exp $
+ * $Id: SFTable.java,v 1.2 2007/03/11 20:30:30 evilpenguin Exp $
  */
 package org.jSyncManager.API.Conduit.SatelliteForms;
 
@@ -9,11 +9,24 @@ import org.jSyncManager.API.Protocol.Util.*;
 import org.jSyncManager.API.Protocol.*;
 
 /**
- * This class takes the AppBlock returned from a SatelliteForms table and will
+ * <p>This class takes the AppBlock returned from a SatelliteForms table and will
  * produce a HashMap of data table columns (column name is the String key) of
- * the abstract {@link SFColumn}type.
+ * the abstract {@link SFColumn}type.</p>
+ *
+ * <p>How to use Conduit.SatelliteForms:</p>
+ *
+ * <p>As you should know from using jSyncManager, a Palm DB has an
+ * "AppBlock" in addition to the data table. What SatelliteForms does
+ * is to store the "column definitions" for the data table in the
+ * AppBlock. Pass the AppBlock (as a jSyncManager DLPRecord type)
+ * to the constructor for this class, and it will parse the structure,
+ * allowing you to get at data from the corresponding data records.</p>
+ *
+ * <p>See the documentation for the various methods on this class
+ * to see how to get at data.</p>
+ *
  * 
- * @version $Revision: 1.1 $
+ * @version $Revision: 1.2 $
  * @author $Author: evilpenguin $
  *  
  */
@@ -149,6 +162,15 @@ public class SFTable {
 		return cols;
 	}
 
+	/**
+	 * Load the table's internal column set with data from the
+	 * DLPRecord passed in. So long as the DLPRecord is a data
+	 * record from the SatelliteForms table whose AppBlock was used
+	 * as this instance's constructor, the result is a HashMap
+	 * whose keys are the SatelliteForms column names and whose
+	 * values are {@link SFColumn} subclasses that may be used
+	 * to get or set the data stored in that column.
+	 */
 	public HashMap getColumns(DLPRecord d) {
 		Iterator i;
 		SFColumn col;
@@ -163,15 +185,28 @@ public class SFTable {
 		return cols;
 	}
 
+	/**
+	 * Set the column named by "key" to the value specified in "value."
+	 * This method, the {@link getColumns} method, and the
+	 * {@link getDataRecord} method provide all you need to read and
+	 * write data to/from a SatelliteForms application. The
+	 * {@link getColumns} method provides a means to read data.
+	 * This method provides the means to write data, and the
+	 * {@link getDataRecord} method provides a DLPRecord you can
+	 * send back to the Palm device with jSyncManager to save your
+	 * changes on the handheld.
+	 * 
+	 */
 	public void setColumn(String key, String value) throws SFTableException {
 		SFColumn col = (SFColumn) cols.get(key);
 		col.setValue(value);
 	}
 
 	/**
-	 * Pass in a DLPRecord that is of the correct type and a HashMap to
-	 * repopulate it.
-	 * 
+	 * Make a SatelliteForms record out of the current columns contents
+	 * of this class. That DLPRecord is suitable for write back to the
+	 * Palm device with jSyncManager.
+	 *
 	 * @param d
 	 * @param h
 	 * @return
