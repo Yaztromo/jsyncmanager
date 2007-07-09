@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: ToDoListAppBlock.java,v 3.5 2004/10/12 17:35:39 yaztromo Exp $
+// $Id: ToDoListAppBlock.java,v 3.6 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -33,8 +33,8 @@ import org.jSyncManager.API.Tools.*;
 
 /** Application information block for the Palm ToDoList database.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
-  * @version $Revision: 3.5 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+  * @version $Revision: 3.6 $
   */
 public class ToDoListAppBlock extends AbstractAppBlock {
 	private int dirtyAppInfo;
@@ -123,26 +123,27 @@ public int getDirtyAppInfo() {
   * @throws ParseException if the data cannot be parsed correctly.
   */
 protected void parseFields() throws ParseException {
-	int i1 = 0;
+	int counter = 0;
+   int flags=(int)UnsignedByte.unsignedBytes2Char(data[counter++], data[counter++]);
 
 	for(int i = 0; i < 16; i++) {
 		categories[i] = new CategoryInfo();
-		categories[i].setModifiedFlag((data[i1++] >> i & 0x1) != 0);
+		categories[i].setModifiedFlag((flags >> i & 0x1) != 0);
 	}
 
 	for(int j = 0; j < 16; j++) {
-		byte abyte0[] = new byte[16];
-		for(int l = 0; l < 16; l++) abyte0[l] = data[i1++];
-		categories[j].setCategoryName(StringManipulator.strip(new String(abyte0)));
+		byte temp[] = new byte[16];
+		for(int l = 0; l < 16; l++) temp[l] = data[counter++];
+		categories[j].setCategoryName(StringManipulator.strip(new String(temp)));
 		if (categories[j].getCategoryName().length()>0) numCategories++;
 	}
 
-	for(int k = 0; k < 16; k++) categories[k].setCategoryID(data[i1++]);
+	for(int k = 0; k < 16; k++) categories[k].setCategoryID(data[counter++]);
 
-	lastUniqueID = data[i1++];
-	i1 += 3;
-	dirtyAppInfo = UnsignedByte.unsignedBytes2Int(data[i1++], data[i1++], data[i1++], data[i1++]);
-	sortOrder = data[i1++];
+	lastUniqueID = data[counter++];
+	counter += 3;
+	dirtyAppInfo = (int)UnsignedByte.unsignedBytes2Char(data[counter++], data[counter++]);
+	sortOrder = data[counter++];
 } // end-method
 
 // --------------------------------------------------------------------------
