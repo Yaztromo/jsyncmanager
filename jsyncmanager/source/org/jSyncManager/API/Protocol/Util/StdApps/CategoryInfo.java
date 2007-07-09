@@ -20,10 +20,12 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: CategoryInfo.java,v 3.3 2005/02/11 20:10:27 yaztromo Exp $
+// $Id: CategoryInfo.java,v 3.4 2005/07/27 07:46:55 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
+
+import org.jSyncManager.API.Tools.UnsignedByte;
 
 // ==========================================================================
 
@@ -31,8 +33,8 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
   * This class is also usuable for any other databases that follow the PalmOS 
   * categury information standards.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/02/11 20:10:27 $.
-  * @version $Revision: 3.3 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2005/07/27 07:46:55 $.
+  * @version $Revision: 3.4 $
   */
 
 public class CategoryInfo {
@@ -126,6 +128,35 @@ public void setCategoryName(String name) {
   */
 public void setModifiedFlag(boolean flag) {
 	modifiedFlag = flag;
+} // end-method
+
+// --------------------------------------------------------------------------
+
+/** Converts the information in this CategoryInfo object to a human-readable String.
+  * @return this CategoryInfo as a human-readable string.
+  */
+public String toString() {
+   StringBuffer sb = new StringBuffer("      ");
+   String catIDStr = UnsignedByte.toString(getCategoryID());
+   sb.append(catIDStr).append(':');
+   
+   // Alignment spaces
+   if (catIDStr.length()<3) {
+      if (catIDStr.length()<2) sb.append("  ");
+      else sb.append(' ');
+   } // end-if
+   
+   sb.append(getCategoryName());
+   
+   // Alignment spaces
+   for(int i=0;i<17-getCategoryName().length();i++) sb.append(' ');
+   
+   // If this category has been modified, append (M).
+   if (getModifiedFlag()) sb.append("(M)");
+   
+   sb.append('\n');
+   
+   return sb.toString();
 } // end-method
 
 // ==========================================================================
