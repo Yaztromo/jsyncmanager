@@ -20,7 +20,7 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 //
 // --------------------------------------------------------------------------
-// $Id: DateBookAppBlock.java,v 3.4 2004/10/12 17:35:39 yaztromo Exp $
+// $Id: DateBookAppBlock.java,v 3.5 2004/10/29 15:54:42 yaztromo Exp $
 // --------------------------------------------------------------------------
 
 package org.jSyncManager.API.Protocol.Util.StdApps;
@@ -28,7 +28,7 @@ package org.jSyncManager.API.Protocol.Util.StdApps;
 import org.jSyncManager.API.Protocol.Util.DLPBlock;
 import org.jSyncManager.API.Protocol.Util.ParseException;
 
-import org.jSyncManager.API.Tools.StringManipulator;
+import org.jSyncManager.API.Tools.*;
 
 // ==========================================================================
 
@@ -36,8 +36,8 @@ import org.jSyncManager.API.Tools.StringManipulator;
   * This class provides all of the parsing and access routines for the data
   * contained within the application block belonging to the DateBook handheld application.
   * @author Brad BARCLAY &lt;bbarclay@jsyncmanager.org&gt;
-  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/12 17:35:39 $.
-  * @version $Revision: 3.4 $
+  * <br>Last modified by: $Author: yaztromo $ on $Date: 2004/10/29 15:54:42 $.
+  * @version $Revision: 3.5 $
   */
 
 public class DateBookAppBlock extends AbstractAppBlock {
@@ -67,20 +67,18 @@ public DateBookAppBlock(DLPBlock block) throws ParseException {
 /** Generate the raw data block from the existing fields.
  */
 protected void generateData() {
-	data = new byte[392];
+	data = new byte[280];
 	int l = 0;
-	data[l++] = 0;
-	data[l++] = 0;
 	data[l++] = 0;
 	data[l++] = 0;
 
 	for(int i = 0; i < 16; i++) {
-		byte abyte0[] = categories[i].getCategoryName().getBytes();
-		int k = abyte0.length <= 16 ? abyte0.length : 16;
-		for(int i1 = 0; i1 < k; i1++) data[l++] = abyte0[i1];
+		byte temp[] = categories[i].getCategoryName().getBytes();
+		int k = temp.length <= 16 ? temp.length : 16;
+		for(int i1 = 0; i1 < k; i1++) data[l++] = temp[i1];
 
-		if(abyte0.length < 16) {
-			for(int j1 = 0; j1 < 16 - abyte0.length; j1++) data[l++] = 0;
+		if(temp.length < 16) {
+			for(int j1 = 0; j1 < 16 - temp.length; j1++) data[l++] = 0;
 		}
 	}
 
@@ -91,6 +89,7 @@ protected void generateData() {
 	data[l++] = 0;
 	data[l++] = 0;
 	data[l++] = startOfWeek;
+   data[l++] = 0;
 } // end-method
 
 // --------------------------------------------------------------------------
@@ -111,9 +110,11 @@ public byte getStartOfWeek() {
 protected void parseFields() throws ParseException {
 	int counter = 0;
 
+   int flags=(int)UnsignedByte.unsignedBytes2Char(data[counter++], data[counter++]);
+   
 	for(int i = 0; i < 16; i++) {
 		categories[i] = new CategoryInfo();
-		categories[i].setModifiedFlag((data[counter++] >> i & 0x1) != 0);
+		categories[i].setModifiedFlag((flags >> i & 0x1) != 0);
 	} 
 	
 	for(int j = 0; j < 16; j++) {
