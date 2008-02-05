@@ -1,6 +1,6 @@
 /*
  * Created on Jun 8, 2005
- * $Id: SFColumn.java,v 1.2 2007/03/11 20:25:57 evilpenguin Exp $
+ * $Id: SFColumn.java,v 1.3 2007/03/13 20:48:29 evilpenguin Exp $
  */
 package org.jSyncManager.API.Conduit.SatelliteForms;
 
@@ -16,7 +16,7 @@ import org.jSyncManager.API.Protocol.Util.DLPRecord;
  * only treat data columns as instances of this type. Everything is
  * a string when you use this class.
  * 
- * @version $Revision: 1.2 $
+ * @version $Revision: 1.3 $
  * @author $Author: evilpenguin $
  */
 public abstract class SFColumn {
@@ -249,6 +249,7 @@ public abstract class SFColumn {
  	 * the value set by this method (if any) and the original value
  	 * if none is set, and add a new method called "getOriginalValue" 
  	 * that works like the current "getValue" works.
+ 	 */
 	public void setValue(String st) throws SFTableException {
 		futureValue = st;
 	}
